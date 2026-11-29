@@ -2771,11 +2771,11 @@ def entity_matches_source_category(acq_route, role_id, sf):
     return True
 
 
-BROWSE_FILTER_COMBINE_MODES = frozenset({'and', 'or', 'and_or'})
+BROWSE_FILTER_COMBINE_MODES = frozenset({'and', 'or', 'and_or', 'not'})
 
 
 def normalize_filter_combine_op(raw, default):
-    """browse filter combine mode: 'and' | 'or' | 'and_or'. Invalid / missing uses default."""
+    """browse filter combine mode: 'and' | 'or' | 'and_or' | 'not'. Invalid / missing uses default."""
     s = (raw or '').strip().lower()
     if s in BROWSE_FILTER_COMBINE_MODES:
         return s
@@ -2797,10 +2797,12 @@ def browse_combine_ordered_items(want):
 
 
 def apply_browse_combine_match(items, match_one, combine='and'):
-    """Multi-select combine: and = all · or = any · and_or = first required, any of rest."""
+    """Multi-select combine: and = all · or = any · and_or = first required, any of rest · not = none of the selected items."""
     seq = browse_combine_ordered_items(items)
     if not seq:
         return True
+    if combine == 'not':
+        return not any(match_one(x) for x in seq)
     if len(seq) == 1:
         return match_one(seq[0])
     if combine == 'or':
@@ -5503,11 +5505,15 @@ def unit_matches_ability_effect_filter(uid, want_filter, combine='and', info=Non
     if want_filter is None:
         return True
     finfo = info if info is not None else unit_info_map.get(normalize_id(uid), {})
+    hits = []
     for fid in _unit_ids_for_terrain_filter(uid, finfo):
         have = collect_unit_ability_effect_keys(fid, ld, lc)
-        if apply_browse_combine_match(want_filter, lambda k, _h=have: k in _h, combine):
-            return True
-    return False
+        hits.append(apply_browse_combine_match(want_filter, lambda k, _h=have: k in _h, combine))
+    if not hits:
+        return False
+    if combine == 'not':
+        return all(hits)
+    return any(hits)
 
 
 def _lang_data_for_weapon_debuff_filter(ld_request, lc_request):
@@ -6034,11 +6040,9 @@ def _entity_matches_one_lineage(lin_map, eid, want_lid):
 
 
 def entity_matches_lineage(lin_map, eid, want_lid, combine='and'):
-    """combine 'and': every selected tag · 'or': any · 'and_or': first tag AND any of rest."""
+    """combine 'and': every selected tag · 'or': any · 'and_or': first tag AND any of rest · 'not': none of the selected tags."""
     if want_lid is None:
         return True
-    if isinstance(want_lid, str):
-        return _entity_matches_one_lineage(lin_map, eid, want_lid)
     return apply_browse_combine_match(
         want_lid,
         lambda w: _entity_matches_one_lineage(lin_map, eid, w),
@@ -6059,6 +6063,8 @@ def entity_matches_series(ser_set_id, want_series_id, lc, combine='or'):
         if not want_ids:
             return True
         entity_ids = {normalize_id(s.get('id', '')) for s in resolved if s.get('id')}
+        if combine == 'not':
+            return entity_ids.isdisjoint(want_ids)
         if combine == 'and_or':
             ordered = browse_combine_ordered_items(want_series_id)
             norms = [normalize_id(w) for w in ordered if str(w).strip()]
@@ -6072,10 +6078,8 @@ def entity_matches_series(ser_set_id, want_series_id, lc, combine='or'):
             return want_ids.issubset(entity_ids)
         return not entity_ids.isdisjoint(want_ids)
     ws = normalize_id(want_series_id)
-    for s in resolved:
-        if normalize_id(s.get('id', '')) == ws:
-            return True
-    return False
+    hit = any(normalize_id(s.get('id', '')) == ws for s in resolved)
+    return (not hit) if combine == 'not' else hit
 
 
 def all_series_for_browse(ld):
@@ -7012,7 +7016,7 @@ def collect_unit_mechanism_mids(info, uid=None):
 
 
 def parse_unit_mechanism_filter(val):
-    """Comma-separated mechanism ids (MECH_MAP_TABLE); unit must have every selected mechanism (AND)."""
+    """Comma-separated mechanism ids (MECH_MAP_TABLE); matching uses mechanism_op (and / or / and_or / not)."""
     if val is None:
         return None
     s = (val or '').strip()
@@ -32751,10 +32755,13 @@ def entity_matches_char_skills(cid, want_lid, top_combine='and'):
     if isinstance(want_lid, (set, frozenset)):
         if not want_lid:
             return True
-        return any(_char_has_skill_id(cid, w) for w in want_lid)
+        hit = any(_char_has_skill_id(cid, w) for w in want_lid)
+        return (not hit) if top_combine == 'not' else hit
     if isinstance(want_lid, (list, tuple)):
         if not want_lid:
             return True
+        if top_combine == 'not':
+            return not any(entity_matches_char_skills(cid, w, 'and') for w in want_lid)
         if top_combine == 'or':
             return any(entity_matches_char_skills(cid, w, 'and') for w in want_lid)
         if top_combine == 'and_or':
@@ -32762,7 +32769,8 @@ def entity_matches_char_skills(cid, want_lid, top_combine='and'):
                 entity_matches_char_skills(cid, w, 'and') for w in want_lid[1:]
             )
         return all(entity_matches_char_skills(cid, w, 'and') for w in want_lid)
-    return _char_has_skill_id(cid, want_lid)
+    hit = _char_has_skill_id(cid, want_lid)
+    return (not hit) if top_combine == 'not' else hit
 
 
 def _char_has_ability_id(cid, ability_id):
@@ -32806,10 +32814,13 @@ def entity_matches_char_abilities(cid, want_lid, top_combine='and'):
     if isinstance(want_lid, (set, frozenset)):
         if not want_lid:
             return True
-        return any(_char_has_ability_id(cid, w) for w in want_lid)
+        hit = any(_char_has_ability_id(cid, w) for w in want_lid)
+        return (not hit) if top_combine == 'not' else hit
     if isinstance(want_lid, (list, tuple)):
         if not want_lid:
             return True
+        if top_combine == 'not':
+            return not any(entity_matches_char_abilities(cid, w, 'and') for w in want_lid)
         if top_combine == 'or':
             return any(entity_matches_char_abilities(cid, w, 'and') for w in want_lid)
         if top_combine == 'and_or':
@@ -32817,7 +32828,8 @@ def entity_matches_char_abilities(cid, want_lid, top_combine='and'):
                 entity_matches_char_abilities(cid, w, 'and') for w in want_lid[1:]
             )
         return all(entity_matches_char_abilities(cid, w, 'and') for w in want_lid)
-    return _char_has_ability_id(cid, want_lid)
+    hit = _char_has_ability_id(cid, want_lid)
+    return (not hit) if top_combine == 'not' else hit
 
 
 def _unit_has_ability_id(uid, ab_id):
@@ -32843,10 +32855,13 @@ def entity_matches_unit_abilities_filter(uid, want_lid, top_combine='and'):
     if isinstance(want_lid, (set, frozenset)):
         if not want_lid:
             return True
-        return any(_unit_has_ability_id(uid, w) for w in want_lid)
+        hit = any(_unit_has_ability_id(uid, w) for w in want_lid)
+        return (not hit) if top_combine == 'not' else hit
     if isinstance(want_lid, (list, tuple)):
         if not want_lid:
             return True
+        if top_combine == 'not':
+            return not any(entity_matches_unit_abilities_filter(uid, w, 'and') for w in want_lid)
         if top_combine == 'or':
             return any(entity_matches_unit_abilities_filter(uid, w, 'and') for w in want_lid)
         if top_combine == 'and_or':
@@ -32854,7 +32869,8 @@ def entity_matches_unit_abilities_filter(uid, want_lid, top_combine='and'):
                 entity_matches_unit_abilities_filter(uid, w, 'and') for w in want_lid[1:]
             )
         return all(entity_matches_unit_abilities_filter(uid, w, 'and') for w in want_lid)
-    return _unit_has_ability_id(uid, want_lid)
+    hit = _unit_has_ability_id(uid, want_lid)
+    return (not hit) if top_combine == 'not' else hit
 
 
 def collect_character_grid_skills(cid, ld, use_sp=False):
@@ -33574,11 +33590,16 @@ def _unit_form_matches_terrain_filter(uid, info, want_filter, stat_mode='normal'
 def unit_matches_terrain_filter(uid, info, want_filter, stat_mode='normal', combine='and'):
     if want_filter is None:
         return True
+    hits = []
     for fid in _unit_ids_for_terrain_filter(uid, info):
         finfo = unit_info_map.get(fid)
-        if finfo and _unit_form_matches_terrain_filter(fid, finfo, want_filter, stat_mode, combine):
-            return True
-    return False
+        if finfo:
+            hits.append(_unit_form_matches_terrain_filter(fid, finfo, want_filter, stat_mode, combine))
+    if not hits:
+        return False
+    if combine == 'not':
+        return all(hits)
+    return any(hits)
 
 
 def _unit_form_matches_role_filter(uid, info, role_filter):
@@ -35322,8 +35343,6 @@ def option_part_matches_lineage_filter(opid, item, ld, want_lid, combine='and'):
     if want_lid is None:
         return True
     tag_ids = option_part_browse_tag_ids(opid, item, ld)
-    if isinstance(want_lid, str):
-        return _tag_id_list_matches_lineage_want(tag_ids, want_lid)
     return apply_browse_combine_match(
         want_lid,
         lambda w: _tag_id_list_matches_lineage_want(tag_ids, w),
