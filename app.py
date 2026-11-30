@@ -19314,6 +19314,43 @@ def resolve_scenario_stage_name(ld, title_lang_id, stage_id):
         return str(txt).strip()
     return f"Unknown ({stage_id})"
 
+
+def _requested_stage_category():
+    """Optional /api/stage/?category= to disambiguate ids that exist in more than one table.
+
+    GTower m_tower_event_stage row ids (11000101–11000615) collide with Char's Counterattack
+    challenge scenario ids (11000103, …). Without a category, /es/<id> keeps the historical
+    GTower-first lookup so existing tower permalinks stay valid.
+    """
+    try:
+        raw = (request.args.get('category') or request.args.get('stage_category') or '').strip().lower()
+    except RuntimeError:
+        raw = ''
+    return {
+        'challenge': 'challenge_stage',
+        'challenge_stage': 'challenge_stage',
+        'challenges': 'challenge_stage',
+        'ch': 'challenge_stage',
+        'tower': 'tower_stage',
+        'tower_stage': 'tower_stage',
+        'gtower': 'tower_stage',
+        'gt': 'tower_stage',
+        'score_attack': 'score_attack',
+        'score-attack': 'score_attack',
+        'go': 'score_attack',
+        'grand-offensive': 'score_attack',
+        'special': 'special_stage',
+        'special_stage': 'special_stage',
+        'collab': 'collaboration_stage',
+        'collaboration': 'collaboration_stage',
+        'collaboration_stage': 'collaboration_stage',
+        'chronicle': 'chronicle',
+        'eternal': 'eternal',
+        'fierce_enemy_assault': 'fierce_enemy_assault',
+        'fea': 'fierce_enemy_assault',
+    }.get(raw, '')
+
+
 def resolve_challenge_series_name(ld, series_challenge_id):
     sc = (main_stage_series_challenge_map or {}).get(normalize_id(series_challenge_id), {})
     sid = normalize_id(sc.get('main_stage_series_id', '0'))
@@ -41449,6 +41486,13 @@ def get_stage(stage_id):
         ses = special_event_stage_map.get(stage_id) if special_event_stage_map else None
         tes = tower_event_stage_map.get(stage_id) if tower_event_stage_map else None
         ch = main_scenario_stage_challenge_map.get(stage_id) if main_scenario_stage_challenge_map else None
+        # GTower row ids collide with CCA challenge ids (e.g. 11000103). Honor ?category=
+        # from browse/permalinks so Challenge detail is not served as a tower floor.
+        _wanted_stage_cat = _requested_stage_category()
+        if _wanted_stage_cat == 'challenge_stage' and ch:
+            tes = None
+        elif _wanted_stage_cat == 'tower_stage' and tes:
+            ch = None
         est_er = eternal_stage_map.get(stage_id)
         lite_row = (lite_scenario_event_stage_map or {}).get(stage_id) if lite_scenario_event_stage_map else None
         ssc_map = (scenario_stage_map or {}).get(stage_id) if scenario_stage_map else None
@@ -42971,8 +43015,20 @@ _SPA_TAB_PATHS = frozenset({
     # Stage category deep-links (Stages tab sources)
     'gtower', 'gt', 'challenge', 'challenges', 'ch', 'go', 'score', 'score-attack', 'grand-offensive', 'special',
     'fea', 'fierce-enemy-assault',
+    'collab', 'collaboration',
 })
 _SPA_DETAIL_PREFIXES = frozenset({'u', 'c', 's', 'op', 'pt', 'es', 'item'})
+# /challenge/<id>, /gtower/<id>, … — disambiguate stage types whose master ids collide.
+_SPA_STAGE_SOURCE_PREFIXES = frozenset({
+    'st', 'es', 'esim',
+    'gtower', 'gt',
+    'challenge', 'challenges', 'ch',
+    'go', 'score', 'score-attack', 'grand-offensive',
+    'special',
+    'collab', 'collaboration',
+    'fea', 'fierce-enemy-assault',
+})
+_SPA_ALL_DETAIL_PREFIXES = _SPA_DETAIL_PREFIXES | _SPA_STAGE_SOURCE_PREFIXES
 _SPA_DEVELOP_SERIES_RE = re.compile(r'^\d{1,10}$')
 # Entity detail ids are numeric MasterData ids. Reject glued CJK/junk
 # (e.g. /u/1017000510有這台最優先派) so we 404/301 instead of emitting a non-ASCII Link header
@@ -43011,7 +43067,7 @@ def _is_spa_client_path(path):
         return bool(re.fullmatch(r'[A-Za-z0-9_-]{1,64}', parts[1] or ''))
     if len(parts) == 2 and parts[0].lower() == 'develop':
         return bool(_SPA_DEVELOP_SERIES_RE.fullmatch(parts[1] or ''))
-    if len(parts) == 2 and parts[0].lower() in _SPA_DETAIL_PREFIXES:
+    if len(parts) == 2 and parts[0].lower() in _SPA_ALL_DETAIL_PREFIXES:
         return bool(_SPA_DETAIL_ID_RE.fullmatch(parts[1] or ''))
     return False
 
@@ -43037,11 +43093,15 @@ def _page_canonical_path():
         if len(parts) == 1:
             return '/' + parts[0].lower()
         if len(parts) == 2:
-            return '/' + parts[0].lower() + '/' + parts[1]
+            root = '/' + parts[0].lower()
+            alias_root = _SPA_CANONICAL_ALIASES.get(root)
+            if alias_root:
+                root = alias_root
+            return root + '/' + parts[1]
         return path
     # Mangling like /u/1017000510有這台… → canonical tab root (not the junk URL).
     parts = [p for p in rel.split('/') if p]
-    if len(parts) == 2 and parts[0].lower() in _SPA_DETAIL_PREFIXES:
+    if len(parts) == 2 and parts[0].lower() in _SPA_ALL_DETAIL_PREFIXES:
         return '/' + parts[0].lower()
     return '/'
 
@@ -43601,7 +43661,7 @@ def serve_spa(path):
     parts = [p for p in (path or '').replace('\\', '/').split('/') if p]
     if (
         len(parts) == 2
-        and parts[0].lower() in _SPA_DETAIL_PREFIXES
+        and parts[0].lower() in _SPA_ALL_DETAIL_PREFIXES
         and not _SPA_DETAIL_ID_RE.fullmatch(parts[1] or '')
     ):
         m = _SPA_DETAIL_ID_PREFIX_RE.match(parts[1] or '')
