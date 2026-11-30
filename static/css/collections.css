@@ -1743,27 +1743,24 @@ html[data-ui-lang="HK"] .collections-btn{
 .collections-maxcp-ic{
   width:auto;height:14px;max-width:22px;object-fit:contain;display:block;flex-shrink:0;
 }
+.collections-save-row.is-maxcp-ask{
+  border-radius:8px;
+  outline:1px solid rgba(0,212,255,.45);
+  outline-offset:3px;
+}
 .collections-maxcp-toast{
-  position:fixed;z-index:240;
-  right:max(16px,env(safe-area-inset-right,0px));
-  bottom:max(16px,env(safe-area-inset-bottom,0px));
-  left:auto;
+  position:relative;z-index:2;
   display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;
-  max-width:min(420px,calc(100vw - 32px));
+  width:100%;max-width:100%;
+  margin:2px 0 10px;
   padding:10px 36px 10px 12px;
   border-radius:12px;
-  border:1px solid rgba(0,212,255,.4);
+  border:1px solid rgba(0,212,255,.45);
   background:rgba(12,18,28,.96);
-  box-shadow:0 10px 28px rgba(0,0,0,.4);
+  box-shadow:0 6px 18px rgba(0,0,0,.28);
   color:var(--text-primary);
   pointer-events:auto;
-  opacity:0;
-  transform:translateY(8px);
-  transition:opacity 200ms var(--motion-ease-enter,cubic-bezier(0.05,0.7,0.1,1)),
-    transform 200ms var(--motion-ease-enter,cubic-bezier(0.05,0.7,0.1,1));
-}
-.collections-maxcp-toast.is-open{
-  opacity:1;transform:none;
+  opacity:1;
 }
 .collections-maxcp-toast[hidden]{display:none!important}
 .collections-maxcp-toast .col-maxcp-modal-ic{
@@ -1781,6 +1778,3 @@ html[data-ui-lang="HK"] .collections-btn{
   font-size:18px;line-height:1;cursor:pointer;padding:2px 4px;
 }
 .collections-maxcp-toast-close:hover{color:var(--text-primary)}
-@media (prefers-reduced-motion:reduce){
-  .collections-maxcp-toast{transition:none;transform:none}
-}

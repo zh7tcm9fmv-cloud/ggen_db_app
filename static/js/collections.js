@@ -6187,6 +6187,9 @@
     overlay.hidden = true;
     overlay.setAttribute('aria-hidden', 'true');
     overlay.removeAttribute('data-maxcp-idx');
+    document.querySelectorAll('.collections-save-row.is-maxcp-ask').forEach(function (row) {
+      row.classList.remove('is-maxcp-ask');
+    });
     document.removeEventListener('keydown', onMaxCpAskEsc, true);
   }
 
@@ -6225,11 +6228,21 @@
     if (close) close.setAttribute('aria-label', t('alipay_close') || 'Close');
     var img = overlay.querySelector('.col-maxcp-modal-ic');
     if (img) img.src = maxCpIconUrl();
+    var saves = document.getElementById('colSaves');
+    if (saves) saves.open = true;
+    document.querySelectorAll('.collections-save-row.is-maxcp-ask').forEach(function (row) {
+      row.classList.remove('is-maxcp-ask');
+    });
+    var row = document.querySelector('.collections-save-row[data-slot="' + String(idx) + '"]');
+    if (row) row.classList.add('is-maxcp-ask');
     overlay.hidden = false;
-    overlay.classList.remove('active');
     overlay.classList.add('is-open');
+    overlay.classList.add('active');
     overlay.setAttribute('aria-hidden', 'false');
     document.addEventListener('keydown', onMaxCpAskEsc, true);
+    try {
+      overlay.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    } catch (_) {}
   }
 
   function wireMaxCpAsk() {
@@ -6387,19 +6400,17 @@
     host._colSavesWired = true;
     host.addEventListener('click', function (ev) {
       var tEl = ev.target;
-      if (!tEl || !tEl.getAttribute) return;
-      var wi = tEl.getAttribute('data-save-write');
-      var li = tEl.getAttribute('data-save-load');
-      var ci = tEl.getAttribute('data-save-clear');
-      var mi = tEl.getAttribute('data-save-maxcp');
-      if (mi == null && tEl.closest) {
-        var maxBtn = tEl.closest('[data-save-maxcp]');
-        if (maxBtn) mi = maxBtn.getAttribute('data-save-maxcp');
-      }
-      if (wi != null) saveCollectionSlot(parseInt(wi, 10));
-      else if (li != null) loadCollectionSlot(parseInt(li, 10));
-      else if (ci != null) clearCollectionSlot(parseInt(ci, 10));
-      else if (mi != null) showMaxCpAsk(parseInt(mi, 10));
+      if (!tEl) return;
+      if (tEl.nodeType !== 1 && tEl.parentElement) tEl = tEl.parentElement;
+      if (!tEl.closest) return;
+      var writeBtn = tEl.closest('[data-save-write]');
+      var loadBtn = tEl.closest('[data-save-load]');
+      var clearBtn = tEl.closest('[data-save-clear]');
+      var maxBtn = tEl.closest('[data-save-maxcp]');
+      if (writeBtn) saveCollectionSlot(parseInt(writeBtn.getAttribute('data-save-write'), 10));
+      else if (loadBtn) loadCollectionSlot(parseInt(loadBtn.getAttribute('data-save-load'), 10));
+      else if (clearBtn) clearCollectionSlot(parseInt(clearBtn.getAttribute('data-save-clear'), 10));
+      else if (maxBtn) showMaxCpAsk(parseInt(maxBtn.getAttribute('data-save-maxcp'), 10));
     });
     host.addEventListener('change', function (ev) {
       var tEl = ev.target;

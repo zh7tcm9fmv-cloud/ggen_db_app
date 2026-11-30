@@ -278,6 +278,15 @@ Never share account credentials with any third-party site</p>
         <span id="colSavesTitle">Saved Collections</span>
       </summary>
       <div id="colSavesList" class="collections-saves-body"></div>
+      <div class="collections-maxcp-toast" id="colMaxCpOverlay" hidden aria-hidden="true" role="status" aria-live="polite" aria-labelledby="colMaxCpAskTitle">
+        <img class="col-maxcp-modal-ic" src="/static/images/UI/Profile/profile_achievements_list_icon_enhance.webp" alt="" width="20" height="14" decoding="async">
+        <p class="collections-maxcp-toast-msg" id="colMaxCpAskTitle">Would you like to find out your max CP squads?</p>
+        <div class="collections-maxcp-toast-actions">
+          <button type="button" class="collections-btn collections-btn--save" id="colMaxCpAskYes">Yes</button>
+          <button type="button" class="collections-btn" id="colMaxCpAskNo">Not now</button>
+        </div>
+        <button type="button" class="collections-maxcp-toast-close" id="colMaxCpAskClose" aria-label="Close">×</button>
+      </div>
     </details>
   </div>
 
@@ -325,16 +334,7 @@ Never share account credentials with any third-party site</p>
   <img src="{% if image_cdn %}{{ image_cdn }}/images/UI/UI_Battle_Button_Skill_Base.webp{% else %}/static/images/UI/UI_Battle_Button_Skill_Base.webp{% endif %}" alt="" aria-hidden="true" class="scroll-top-fab-ic" width="22" height="22" decoding="async" loading="lazy">
 </button>
 
-<div class="collections-maxcp-toast" id="colMaxCpOverlay" hidden aria-hidden="true" role="status" aria-live="polite" aria-labelledby="colMaxCpAskTitle">
-    <img class="col-maxcp-modal-ic" src="/static/images/UI/Profile/profile_achievements_list_icon_enhance.webp" alt="" width="20" height="14" decoding="async">
-    <p class="collections-maxcp-toast-msg" id="colMaxCpAskTitle">Would you like to find out your max CP squads?</p>
-    <div class="collections-maxcp-toast-actions">
-      <button type="button" class="collections-btn collections-btn--save" id="colMaxCpAskYes">Yes</button>
-      <button type="button" class="collections-btn" id="colMaxCpAskNo">Not now</button>
-    </div>
-    <button type="button" class="collections-maxcp-toast-close" id="colMaxCpAskClose" aria-label="Close">×</button>
-  </div>
-  <div id="colPreviewModal" class="collections-preview-modal" hidden>
+<div id="colPreviewModal" class="collections-preview-modal" hidden>
   <p class="collections-preview-msg" id="colPreviewMsg">If download does not start, long-press (mobile) or right-click the image and choose Save image.</p>
   <img id="colPreviewImg" alt="Collections Report">
   <div class="collections-preview-row">
