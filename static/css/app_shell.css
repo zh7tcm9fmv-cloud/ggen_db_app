@@ -1427,7 +1427,7 @@ html.cmp-bar-open.search-recall-open .scroll-top-fab,html.cmp-bar-open.search-re
 .er-stage-blackout-icon{font-size:56px;line-height:1;margin-bottom:16px;opacity:.9;filter:grayscale(.2)}
 .er-stage-blackout-title{font-size:18px;font-weight:800;color:var(--text-secondary);letter-spacing:.04em;margin-bottom:8px}
 .er-stage-redacted-cell{color:var(--text-muted);font-style:italic}
-.list-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap;position:relative;z-index:1}
+.list-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap;position:relative;z-index:50}
 .list-toolbar-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.list-toolbar-right{display:flex;align-items:center;gap:12px}
 .tm-browse-shortcut{
   position:relative;
@@ -1640,10 +1640,13 @@ button.search-spotlight-row:focus-visible{outline:2px solid rgba(0,212,255,.5);o
 }
 /*
  * Browse filter vs sticky thead — worldwide, all list tabs (/c /u /s /st /op /ml /r …).
- * Sticky thead uses z-index:40 and can paint in the scrollport layer; toolbar-left at
- * z-index:2 loses → filters buried under Name/Series/Boost headers (and Esc “ghost bar”
- * if thead is flipped 40↔1). Keep toolbar-left ALWAYS above thead (50>40); never flip
- * thead. Isolate list-view so sticky stays under the filter stack.
+ * Sticky thead uses z-index:40 and can paint in the scrollport layer. .list-toolbar was
+ * z-index:1, which trapped toolbar-left’s z-index:50 and let Name/Series/Boost headers
+ * cover open filter dropdowns (and an Esc “ghost bar” if thead is flipped 40↔1).
+ * /c and /u nest the list-view inside the toolbar, so child isolation already worked.
+ * /s, /op and /st keep the list-view as a sibling, so those child selectors never
+ * matched and thead z-index leaked. Keep the toolbar itself at 50>40; isolate both
+ * nested and sibling list-views so sticky headers still work when the dropdown is closed.
  */
 .list-toolbar>.list-toolbar-left{
   position:relative;
@@ -1654,7 +1657,11 @@ button.search-spotlight-row:focus-visible{outline:2px solid rgba(0,212,255,.5);o
 .list-toolbar>#suppListViewArea,
 .list-toolbar>#modListViewArea,
 .list-toolbar>#stageListViewArea,
-.list-toolbar>.list-view-area{
+.list-toolbar>.list-view-area,
+.tab-panel>.list-view-area,
+#panel-supporters>#suppListViewArea,
+#panel-modifications>#modListViewArea,
+#panel-stages>#stageListViewArea{
   position:relative;
   z-index:1;
   isolation:isolate
