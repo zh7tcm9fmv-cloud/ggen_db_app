@@ -18062,7 +18062,34 @@ function _tbCloseCollectionsSyncFan(){const fan=document.getElementById('tbSyncF
 function _tbSyncFanOutside(ev){const fan=document.getElementById('tbSyncFan');if(!fan||!fan.classList.contains('is-open'))return;if(ev&&ev.target&&fan.contains(ev.target))return;_tbCloseCollectionsSyncFan()}
 function _tbSyncFanEsc(ev){if(ev&&ev.key==='Escape')_tbCloseCollectionsSyncFan()}
 function _tbMaxCpReady(){initTeamBuilder();if(!tbWantUseCollections()){const filled=_tbFilledCollectionsSlots();if(!filled.length)return{ok:false,tip:t('tb_sync_no_saves')||t('tb_max_cp_need_slot')||''};return{ok:false,tip:t('tb_max_cp_need_slot')||t('tb_sync_collections_tip')||''}}const owned=_tbCollectionsOwned();const units=_tbCollectionsOwnedIds(owned.units);const supps=_tbCollectionsOwnedIds(owned.supporters);if(!units.length)return{ok:false,tip:t('tb_max_cp_empty')||''};if(units.length<5)return{ok:false,tip:t('tb_max_cp_need_five')||t('tb_max_cp_empty')||''};if(!supps.length)return{ok:false,tip:t('tb_max_cp_need_supp')||''};return{ok:true,tip:t('tb_max_cp_tip')||t('tb_max_cp')||'Max CP'}}
-function _tbSyncMaxCpBtnDom(){const btn=document.getElementById('tbBtnMaxCp');const lbl=document.getElementById('tbBtnMaxCpLbl');if(!btn)return;if(S.tb&&S.tb._tbMaxCpBusy)return;const r=_tbMaxCpReady();btn.disabled=!r.ok;btn.classList.toggle('is-gated',!r.ok);btn.classList.remove('is-busy');if(r.tip)btn.title=r.tip;if(lbl)lbl.textContent=t('tb_max_cp')||'Max CP'}
+function _tbEnsureMaxCpButtonIcon(){
+  const btn=document.getElementById('tbBtnMaxCp');
+  if(!btn)return;
+  const fallback='/static/images/UI/Profile/profile_achievements_list_icon_enhance.webp';
+  let img=btn.querySelector('img.tb-toolbar-ic--cp');
+  const keep=btn.getAttribute('data-cp-icon')||(img&&(img.getAttribute('src')||img.getAttribute('data-src')))||fallback;
+  if(!btn.getAttribute('data-cp-icon'))btn.setAttribute('data-cp-icon',keep);
+  if(!img){
+    img=document.createElement('img');
+    img.className='tb-toolbar-ic tb-toolbar-ic--cp';
+    img.alt='';
+    img.width=20;
+    img.height=14;
+    img.decoding='async';
+    const lbl=document.getElementById('tbBtnMaxCpLbl');
+    btn.insertBefore(img,lbl||btn.firstChild);
+  }
+  img.onerror=function(){
+    if(img.dataset.cpFallback)return;
+    img.dataset.cpFallback='1';
+    img.removeAttribute('style');
+    img.src=fallback;
+  };
+  if(!img.getAttribute('src'))img.src=keep;
+  img.style.display='';
+  img.style.visibility='visible';
+}
+function _tbSyncMaxCpBtnDom(){const btn=document.getElementById('tbBtnMaxCp');const lbl=document.getElementById('tbBtnMaxCpLbl');if(!btn)return;_tbEnsureMaxCpButtonIcon();if(S.tb&&S.tb._tbMaxCpBusy)return;const r=_tbMaxCpReady();btn.disabled=!r.ok;btn.classList.toggle('is-gated',!r.ok);btn.classList.remove('is-busy');if(r.tip)btn.title=r.tip;if(lbl)lbl.textContent=t('tb_max_cp')||'Max CP'}
 function _tbCollectionsSlotCountLabel(slot){const bag=_tbSlotOwnedBags(slot&&slot.data);const nu=_tbCollectionsOwnedIds(bag.units).length;const ns=_tbCollectionsOwnedIds(bag.supporters).length;const nm=(slot&&slot.name)||'';return nm?`${nm} · ${nu}u/${ns}s`:`${nu}u/${ns}s`}
 function _tbSyncCollectionsBtnDom(){const b=document.getElementById('tbBtnSyncCollections');const lbl=document.getElementById('tbBtnSyncCollectionsLbl');if(b){const on=tbWantUseCollections();b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');let tip=t('tb_sync_collections_tip')||'';if(on){const slots=_tbReadCollectionsSaveSlots();const slot=slots[S.tb.collectionsSlotIdx];const label=_tbCollectionsSlotCountLabel(slot)||('#'+((S.tb.collectionsSlotIdx|0)+1));if(lbl)lbl.textContent=(t('tb_sync_collections')||'Sync')+' · '+label;tip=tip+(tip?' · ':'')+label}else if(lbl)lbl.textContent=t('tb_sync_collections')||'Sync';if(tip)b.title=tip}_tbSyncMaxCpBtnDom()}
 function _tbFilledCollectionsSlots(){const slots=_tbReadCollectionsSaveSlots();const out=[];for(let i=0;i<slots.length;i++){if(slots[i]&&slots[i].data)out.push({idx:i,slot:slots[i]})}return out}
@@ -18287,7 +18314,7 @@ async function _tbPrefetchMaxCpAssets(squads){
   if(jobs.length)await Promise.all(jobs);
   return {unitMap,charMap,suppMap,opMap};
 }
-function _tbMaxCpSetBusyUi(on,msg){const btn=document.getElementById('tbBtnMaxCp');const lbl=document.getElementById('tbBtnMaxCpLbl');if(btn){btn.disabled=!!on;btn.classList.toggle('is-busy',!!on);if(msg)btn.title=msg}if(lbl&&msg)lbl.textContent=msg;if(on){if(!(S.tb&&S.tb._maxCpProg))_tbShowMaxCpProgress(msg);else if(msg){const st=S.tb._maxCpProg;st.caption=msg;_tbPaintMaxCpProgress(st.shown,msg)}}else if(!(S.tb&&S.tb._maxCpProg&&S.tb._maxCpProg._finishing)){_tbHideMaxCpProgress()}}
+function _tbMaxCpSetBusyUi(on,msg){const btn=document.getElementById('tbBtnMaxCp');const lbl=document.getElementById('tbBtnMaxCpLbl');_tbEnsureMaxCpButtonIcon();if(btn){btn.disabled=!!on;btn.classList.toggle('is-busy',!!on);if(msg)btn.title=msg}if(lbl&&msg)lbl.textContent=msg;if(on){if(!(S.tb&&S.tb._maxCpProg))_tbShowMaxCpProgress(msg);else if(msg){const st=S.tb._maxCpProg;st.caption=msg;_tbPaintMaxCpProgress(st.shown,msg)}}else if(!(S.tb&&S.tb._maxCpProg&&S.tb._maxCpProg._finishing)){_tbHideMaxCpProgress()}}
 function _tbPaintTeamPanelV(v){const el=document.getElementById('tbTeamPanelV');if(!el)return;const n=Number(v);if(!(n>0)){el.hidden=true;el.innerHTML='';return}let num=el.querySelector('.detail-panel-v-num');if(!num||!el.querySelector('.detail-panel-v-plate')){el.innerHTML=_detailPanelVShellHtml(n,'total');num=el.querySelector('.detail-panel-v-num')}else{const lab=el.querySelector('.detail-panel-v-label');if(lab)lab.textContent=_detailPanelVLabelText('total');if(!el.querySelector('.detail-panel-v-breaker')){const row=el.querySelector('.detail-panel-v-label-row');if(row)row.insertAdjacentHTML('afterend','<div class="detail-panel-v-breaker" aria-hidden="true"></div>')}}el.hidden=false;if(num)num.textContent=fmtN(n)}
 async function _tbRefreshTeamPanelV(){initTeamBuilder();const gen=(S.tb._panelVGen=(S.tb._panelVGen|0)+1);let total=0;const jobs=[];const goOn=!!S.tb.grandOffensive;for(let si=1;si<=2;si++){const squ=S.tb.squads[si];const se=S.tb.supBySide[si];const sid=se&&se.id?String(se.id):'';const slb=se?Math.min(3,Math.max(0,se.lbTier|0)):3;const slv=se?Math.min(100,Math.max(1,se.level!=null?se.level|0:100)):100;if(!squ||!Array.isArray(squ.slots))continue;for(let i=0;i<squ.slots.length;i++){const sl=squ.slots[i];if(!sl||!sl.unitId||!sl.charId)continue;const lb=Math.min(3,Math.max(0,sl.lbTier|0));const mode=_tbSlotUnitPanelMode(sl);const opId=sl.optionParts&&sl.optionParts[0]&&sl.optionParts[0].id;const mlOn=_tbUnitGetsMasterLeagueBuff(sl.unitData);jobs.push(_tbPanelFusedSlot(sl.unitId,sl.charId,lb,mode,opId,sid,slb,slv,_tbSlotCharPanelOn(sl)?'sp':'n',mlOn,goOn,_tbSlotUltAlt(sl)).then(r=>{total+=(r&&r.f)||0}))}}await Promise.all(jobs);if(S.tb&&(S.tb._panelVGen|0)===gen)_tbPaintTeamPanelV(total)}
 async function _tbUltimateUnitIdSet(){if(S.tb&&S.tb._ultUnitIds instanceof Set)return S.tb._ultUnitIds;const rows=await _dcFetchAllListRows('/api/units','rarity=ALL');const s=new Set();for(const row of rows||[]){if(row&&row.is_ultimate)s.add(String(row.id))}if(S.tb)S.tb._ultUnitIds=s;return s}

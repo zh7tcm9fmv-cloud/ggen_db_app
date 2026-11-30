@@ -1743,16 +1743,44 @@ html[data-ui-lang="HK"] .collections-btn{
 .collections-maxcp-ic{
   width:auto;height:14px;max-width:22px;object-fit:contain;display:block;flex-shrink:0;
 }
-.col-maxcp-modal-card{
-  display:flex;flex-direction:column;align-items:center;gap:14px;
-  text-align:center;max-width:min(420px,92vw);width:auto;min-height:0;padding:28px 24px 22px;
+.collections-maxcp-toast{
+  position:fixed;z-index:240;
+  right:max(16px,env(safe-area-inset-right,0px));
+  bottom:max(16px,env(safe-area-inset-bottom,0px));
+  left:auto;
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;
+  max-width:min(420px,calc(100vw - 32px));
+  padding:10px 36px 10px 12px;
+  border-radius:12px;
+  border:1px solid rgba(0,212,255,.4);
+  background:rgba(12,18,28,.96);
+  box-shadow:0 10px 28px rgba(0,0,0,.4);
+  color:var(--text-primary);
+  pointer-events:auto;
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity 200ms var(--motion-ease-enter,cubic-bezier(0.05,0.7,0.1,1)),
+    transform 200ms var(--motion-ease-enter,cubic-bezier(0.05,0.7,0.1,1));
 }
-.col-maxcp-modal-icon{
-  display:grid;place-items:center;width:72px;height:72px;border-radius:50%;
-  background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.35);
+.collections-maxcp-toast.is-open{
+  opacity:1;transform:none;
 }
-.col-maxcp-modal-ic{width:auto;height:32px;max-width:48px;object-fit:contain;display:block}
-.col-maxcp-modal-card h2{
-  margin:0;font-size:18px;line-height:1.4;font-weight:800;color:var(--text-primary);
+.collections-maxcp-toast[hidden]{display:none!important}
+.collections-maxcp-toast .col-maxcp-modal-ic{
+  width:auto;height:16px;max-width:24px;object-fit:contain;display:block;flex-shrink:0;
 }
-.col-maxcp-modal-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.collections-maxcp-toast-msg{
+  margin:0;flex:1 1 160px;font-size:13px;line-height:1.4;font-weight:700;
+  color:var(--text-primary);
+}
+.collections-maxcp-toast-actions{display:flex;flex-wrap:wrap;gap:6px;flex:0 0 auto}
+.collections-maxcp-toast-actions .collections-btn{font-size:12px;padding:6px 10px}
+.collections-maxcp-toast-close{
+  position:absolute;top:4px;right:6px;
+  border:0;background:transparent;color:var(--text-muted);
+  font-size:18px;line-height:1;cursor:pointer;padding:2px 4px;
+}
+.collections-maxcp-toast-close:hover{color:var(--text-primary)}
+@media (prefers-reduced-motion:reduce){
+  .collections-maxcp-toast{transition:none;transform:none}
+}

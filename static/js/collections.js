@@ -6182,7 +6182,9 @@
   function hideMaxCpAsk() {
     var overlay = document.getElementById('colMaxCpOverlay');
     if (!overlay) return;
+    overlay.classList.remove('is-open');
     overlay.classList.remove('active');
+    overlay.hidden = true;
     overlay.setAttribute('aria-hidden', 'true');
     overlay.removeAttribute('data-maxcp-idx');
     document.removeEventListener('keydown', onMaxCpAskEsc, true);
@@ -6223,19 +6225,17 @@
     if (close) close.setAttribute('aria-label', t('alipay_close') || 'Close');
     var img = overlay.querySelector('.col-maxcp-modal-ic');
     if (img) img.src = maxCpIconUrl();
-    overlay.classList.add('active');
+    overlay.hidden = false;
+    overlay.classList.remove('active');
+    overlay.classList.add('is-open');
     overlay.setAttribute('aria-hidden', 'false');
     document.addEventListener('keydown', onMaxCpAskEsc, true);
-    if (yes) yes.focus();
   }
 
   function wireMaxCpAsk() {
     var overlay = document.getElementById('colMaxCpOverlay');
     if (!overlay || overlay._colMaxCpWired) return;
     overlay._colMaxCpWired = true;
-    overlay.addEventListener('click', function (ev) {
-      if (ev.target === overlay) hideMaxCpAsk();
-    });
     var close = document.getElementById('colMaxCpAskClose');
     if (close) close.addEventListener('click', hideMaxCpAsk);
     var no = document.getElementById('colMaxCpAskNo');
