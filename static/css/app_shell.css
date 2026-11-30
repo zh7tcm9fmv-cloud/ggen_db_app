@@ -8859,3 +8859,37 @@ html.ggen-offhost .dc-panel{
     height:16px;
   }
 }
+
+/* AND/OR recipe + role badges: make required vs optional terms obvious, and allow promoting a new primary. */
+.browse-combine-recipe{display:none;flex-direction:column;gap:6px;margin:0;padding:8px 10px 8px;border-top:1px solid rgba(255,255,255,.08);background:rgba(8,14,30,.96);box-sizing:border-box;min-width:0}
+.browse-combine-recipe.is-visible{display:flex}
+.browse-combine-recipe-row{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.browse-combine-recipe-op{flex:0 0 auto;min-width:2.6em;margin-top:3px;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:.06em;line-height:1.2;text-align:center;box-sizing:border-box}
+.browse-combine-recipe-row--and .browse-combine-recipe-op{color:rgba(232,220,255,.98);-webkit-text-fill-color:rgba(232,220,255,.98);background:rgba(168,120,255,.28);border:1px solid rgba(168,120,255,.5)}
+.browse-combine-recipe-row--or .browse-combine-recipe-op{color:rgba(210,245,255,.98);-webkit-text-fill-color:rgba(210,245,255,.98);background:rgba(0,212,255,.16);border:1px solid rgba(0,212,255,.42)}
+.browse-combine-recipe-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0;flex:1 1 auto;max-height:76px;overflow:auto}
+.browse-combine-recipe-chip{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:4px 8px;border-radius:6px;border:1px solid var(--border-color);background:rgba(26,34,54,.75);color:var(--text-primary);-webkit-text-fill-color:var(--text-primary);font-size:12px;font-weight:700;line-height:1.2;text-align:left;cursor:default}
+.browse-combine-recipe-chip-lab{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.browse-combine-recipe-chip--and{border-color:rgba(168,120,255,.7);background:linear-gradient(135deg,rgba(168,120,255,.3),rgba(168,120,255,.1));background:linear-gradient(135deg in oklch,rgba(168,120,255,.3),rgba(168,120,255,.1));box-shadow:0 0 0 1px rgba(168,120,255,.35)}
+.browse-combine-recipe-chip--or{padding-right:6px;border-color:rgba(0,212,255,.45);background:linear-gradient(135deg,rgba(0,212,255,.2),rgba(0,212,255,.06));background:linear-gradient(135deg in oklch,rgba(0,212,255,.2),rgba(0,212,255,.06));cursor:pointer;font:inherit;color:var(--text-primary);-webkit-text-fill-color:var(--text-primary)}
+.browse-combine-recipe-chip--or:hover,.browse-combine-recipe-chip--or:focus-visible{border-color:rgba(168,120,255,.7);box-shadow:0 0 0 1px rgba(168,120,255,.35)}
+.browse-combine-recipe-promote{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border-radius:4px;background:rgba(168,120,255,.22);color:rgba(232,220,255,.98);-webkit-text-fill-color:rgba(232,220,255,.98);font-size:10px;font-weight:800;letter-spacing:.02em;line-height:1}
+.browse-combine-recipe-hint{margin:0;padding:4px 2px;color:var(--text-muted);-webkit-text-fill-color:var(--text-muted);font-size:11px;font-weight:600;line-height:1.35}
+.browse-combine-role-badge{position:absolute;top:2px;right:2px;z-index:2;display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:16px;padding:0 4px;border-radius:3px;border:0;font-family:var(--font-body);font-size:9px;font-weight:800;letter-spacing:.05em;line-height:1;cursor:default;pointer-events:none;box-sizing:border-box}
+.browse-combine-role-badge--and{background:rgba(80,48,140,.94);color:rgba(232,220,255,.98);-webkit-text-fill-color:rgba(232,220,255,.98);box-shadow:0 0 0 1px rgba(168,120,255,.55)}
+.browse-combine-role-badge--or{background:rgba(8,40,56,.94);color:rgba(180,240,255,.98);-webkit-text-fill-color:rgba(180,240,255,.98);box-shadow:0 0 0 1px rgba(0,212,255,.45);cursor:pointer;pointer-events:auto}
+.browse-combine-role-badge--or:hover,.browse-combine-role-badge--or:focus-visible{background:rgba(80,48,140,.94);color:rgba(232,220,255,.98);-webkit-text-fill-color:rgba(232,220,255,.98);box-shadow:0 0 0 1px rgba(168,120,255,.6)}
+.filter-panel--combine-and-or .list-filter-tag-item,.filter-panel--combine-and-or .unit-terrain-item,.filter-panel--combine-and-or .unit-debuff-item{position:relative}
+.filter-panel--combine-and-or .list-filter-tag-item:has(.browse-combine-role-badge) .list-filter-tag-composite.tag-composite,.filter-panel--combine-and-or .list-filter-tag-item:has(.browse-combine-role-badge) .tag-part-value{padding-right:32px;box-sizing:border-box}
+.filter-panel--combine-and-or .unit-terrain-item.is-active,.filter-panel--combine-and-or .unit-debuff-item.is-active{padding-right:34px}
+.filter-panel--combine-and-or .browse-lineage-grid .list-filter-tag-item.browse-combine-role-or:has(input:checked) .list-filter-tag-composite.tag-composite,.filter-panel--combine-and-or .browse-series-grid .list-filter-tag-item.browse-combine-role-or:has(input:checked) .list-filter-tag-composite.tag-composite{border-color:rgba(0,212,255,.55);box-shadow:0 0 0 1px rgba(0,212,255,.28)}
+.filter-panel--combine-and-or .unit-terrain-item.browse-combine-priority-a.is-active,.filter-panel--combine-and-or .unit-debuff-item.browse-combine-priority-a.is-active{border-color:rgba(168,120,255,.78);background:linear-gradient(135deg,rgba(168,120,255,.28),rgba(168,120,255,.08));background:linear-gradient(135deg in oklch,rgba(168,120,255,.28),rgba(168,120,255,.08));box-shadow:0 0 0 1px rgba(168,120,255,.45)}
+.filter-panel--combine-and-or .unit-terrain-item.browse-combine-role-or.is-active,.filter-panel--combine-and-or .unit-debuff-item.browse-combine-role-or.is-active{border-color:rgba(0,212,255,.55);box-shadow:0 0 0 1px rgba(0,212,255,.25)}
+@media (prefers-reduced-motion:reduce){
+  .browse-combine-recipe-chip--or,.browse-combine-role-badge--or{transition:none}
+}
+.filter-panel--combine-and-or .list-filter-tag-item.browse-combine-priority-a:has(input:checked) .list-filter-tag-composite.tag-composite{border-color:rgba(168,120,255,.78);background:linear-gradient(135deg,rgba(168,120,255,.32),rgba(168,120,255,.1));background:linear-gradient(135deg in oklch,rgba(168,120,255,.32),rgba(168,120,255,.1));box-shadow:0 0 0 1px rgba(168,120,255,.55),0 0 12px rgba(168,120,255,.2)}
+.filter-panel--combine-and-or .list-filter-tag-item.browse-combine-priority-a:has(input:checked) .list-filter-tag-composite .tag-part-value{color:rgba(232,220,255,.98);font-weight:800}
+.filter-panel--combine-and-or .list-filter-tag-item.browse-combine-priority-a:has(input:checked) .list-filter-tag-composite .tag-part-icon{background:linear-gradient(135deg,rgba(168,120,255,.52),rgba(100,60,180,.58));background:linear-gradient(135deg in oklch,rgba(168,120,255,.52),rgba(100,60,180,.58));border-right-color:rgba(168,120,255,.58)}
+.filter-panel--combine-and-or .browse-series-grid .list-filter-tag-item.browse-combine-role-or:has(input:checked) .list-filter-tag-composite.tag-composite,
+.filter-panel--combine-and-or .list-filter-tag-item.skill-browse-row.browse-combine-role-or:has(input:checked) .list-filter-tag-composite.tag-composite{border-color:rgba(0,212,255,.55);box-shadow:0 0 0 1px rgba(0,212,255,.28)}
