@@ -42333,6 +42333,82 @@ def _panel_parse_wl(raw):
     return out or None
 
 
+def _panel_norm_ult_alt(raw):
+    """Ult Alteration LV for panel APIs: 0 / 50 / 100. Empty → 0."""
+    if raw is None or str(raw).strip() == '':
+        return 0
+    fn = getattr(ms_panel, '_norm_ult_alt', None)
+    if callable(fn):
+        try:
+            return int(fn(raw) or 0)
+        except (TypeError, ValueError):
+            return 0
+    try:
+        n = int(raw)
+    except (TypeError, ValueError):
+        return 0
+    if n >= 100:
+        return 100
+    if n >= 50:
+        return 50
+    return 0
+
+
+def _panel_request_ult_alt():
+    """Read alt/ult_alt from the current request (query or JSON body)."""
+    raw = request.args.get('alt')
+    if raw is None or str(raw).strip() == '':
+        raw = request.args.get('ult_alt')
+    if raw is None or str(raw).strip() == '':
+        body = request.get_json(silent=True) or {}
+        if isinstance(body, dict):
+            raw = body.get('alt', body.get('ult_alt'))
+    return _panel_norm_ult_alt(raw)
+
+
+def _panel_vu(uid, **kwargs):
+    """Call ms_panel.vu with alt, falling back if an older formula has no alt kw."""
+    alt = kwargs.pop('alt', None)
+    if alt:
+        try:
+            return ms_panel.vu(uid, alt=alt, **kwargs)
+        except TypeError:
+            bag = getattr(ms_panel, '_unit_alt', None)
+            if isinstance(bag, dict):
+                prev_present = int(uid) in bag
+                prev = bag.get(int(uid))
+                bag[int(uid)] = int(alt)
+                try:
+                    return ms_panel.vu(uid, **kwargs)
+                finally:
+                    if prev_present:
+                        bag[int(uid)] = prev
+                    else:
+                        bag.pop(int(uid), None)
+    return ms_panel.vu(uid, **kwargs)
+
+
+def _panel_vslot(uid, cid, **kwargs):
+    alt = kwargs.pop('alt', None)
+    if alt:
+        try:
+            return ms_panel.vslot(uid, cid, alt=alt, **kwargs)
+        except TypeError:
+            bag = getattr(ms_panel, '_unit_alt', None)
+            if isinstance(bag, dict):
+                prev_present = int(uid) in bag
+                prev = bag.get(int(uid))
+                bag[int(uid)] = int(alt)
+                try:
+                    return ms_panel.vslot(uid, cid, **kwargs)
+                finally:
+                    if prev_present:
+                        bag[int(uid)] = prev
+                    else:
+                        bag.pop(int(uid), None)
+    return ms_panel.vslot(uid, cid, **kwargs)
+
+
 @app.route('/api/panel/status')
 def api_panel_status():
     """Opaque readiness only — never exposes formula/source body."""
@@ -42370,8 +42446,9 @@ def api_panel_u(unit_id):
         go = str(request.args.get('go') or '').strip().lower() in ('1', 'true', 'yes', 'on')
         rf = safe_int(request.args.get('rf'), 10)
         rf = max(1, min(20, rf))
-        v = int(ms_panel.vu(uid, lb=lb, mode=mode, op=op, wl=wl, ml=ml, go=go, rf=rf) or 0)
-        return jsonify_cacheable({'v': v}, f'pu_{uid_s}_{lb}_{mode}_{op}_{wl_key}_{1 if ml else 0}_{1 if go else 0}_{rf}', public=False, max_age=120, private=True)
+        alt = _panel_request_ult_alt()
+        v = int(_panel_vu(uid, lb=lb, mode=mode, op=op, wl=wl, ml=ml, go=go, rf=rf, alt=alt) or 0)
+        return jsonify_cacheable({'v': v}, f'pu_{uid_s}_{lb}_{mode}_{op}_{wl_key}_{1 if ml else 0}_{1 if go else 0}_{rf}_{alt}', public=False, max_age=120, private=True)
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
@@ -42419,13 +42496,14 @@ def api_panel_f(unit_id):
         slb = max(0, min(3, safe_int(request.args.get('slb'), 3)))
         slv = max(1, min(100, safe_int(request.args.get('slv'), 100)))
         csp = str(request.args.get('cm') or '').strip().lower() in ('sp', '1', 'true', 'yes', 'on')
-        slot = ms_panel.vslot(uid, cid, lb=lb, mode=mode, op=op, wl=wl, ml=ml, go=go, rf=rf, sid=sid, slb=slb, slv=slv, csp=csp)
+        alt = _panel_request_ult_alt()
+        slot = _panel_vslot(uid, cid, lb=lb, mode=mode, op=op, wl=wl, ml=ml, go=go, rf=rf, sid=sid, slb=slb, slv=slv, csp=csp, alt=alt)
         scp = int(ms_panel.supp_table_cp(sid, slb) or 0) if sid else 0
         out = {'u': int(slot.get('u') or 0), 'p': int(slot.get('p') or 0), 'f': int(slot.get('f') or 0), 'scp': scp}
         wl_key = ','.join(str(x) for x in (wl or [])) or '-'
         return jsonify_cacheable(
             out,
-            f"pf_{uid_s}_{cid}_{lb}_{mode}_{op}_{wl_key}_{1 if ml else 0}_{1 if go else 0}_{rf}_{sid}_{slb}_{slv}_{1 if csp else 0}",
+            f"pf_{uid_s}_{cid}_{lb}_{mode}_{op}_{wl_key}_{1 if ml else 0}_{1 if go else 0}_{rf}_{sid}_{slb}_{slv}_{1 if csp else 0}_{alt}",
             public=False, max_age=60, private=True,
         )
     except Exception as e:
