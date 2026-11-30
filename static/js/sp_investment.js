@@ -1712,28 +1712,60 @@
 
 
   function _ggenImeComposing(ev) {
-    /* Sticky data-ggen-ime alone must not block — mobile often skips compositionend. */
-    return !!(ev && ev.isComposing);
+    /* 速成/倉頡 may omit isComposing; also honor keyCode 229 and composition inputTypes.
+       Sticky data-ggen-ime alone must not block — mobile often skips compositionend. */
+    if (!ev) return false;
+    if (ev.isComposing || ev.keyCode === 229 || ev.which === 229 || ev.key === 'Process') return true;
+    var typ = String(ev.inputType || '');
+    if (typ === 'insertCompositionText' || typ === 'deleteCompositionText') return true;
+    var el = ev.target;
+    if (el && el._ggenIme229 && typ !== 'insertFromComposition' && typ !== 'deleteByComposition') return true;
+    return false;
   }
   function _ggenBindImeSafeInput(el, onCommit) {
     if (!el || el._ggenImeBound) return;
     el._ggenImeBound = 1;
-    el.addEventListener('compositionstart', function () {
+    function mark(on) {
+      el._ggenImeSession = on ? 1 : 0;
+      if (!on) el._ggenIme229 = 0;
       try {
-        el.setAttribute('data-ggen-ime', '1');
+        if (on) el.setAttribute('data-ggen-ime', '1');
+        else el.removeAttribute('data-ggen-ime');
       } catch (_) {}
+    }
+    function scheduleCommit(ev) {
+      if (el._ggenImeCommitTimer) clearTimeout(el._ggenImeCommitTimer);
+      el._ggenImeCommitTimer = setTimeout(function () {
+        el._ggenImeCommitTimer = 0;
+        if (el._ggenImeSession || el._ggenIme229) return;
+        onCommit(ev);
+      }, 0);
+    }
+    el.addEventListener('keydown', function (ev) {
+      if (ev.isComposing || ev.keyCode === 229 || ev.which === 229 || ev.key === 'Process') {
+        if (el._ggenImeCommitTimer) {
+          clearTimeout(el._ggenImeCommitTimer);
+          el._ggenImeCommitTimer = 0;
+        }
+        el._ggenIme229 = 1;
+        mark(true);
+      }
+    });
+    el.addEventListener('compositionstart', function () {
+      if (el._ggenImeCommitTimer) {
+        clearTimeout(el._ggenImeCommitTimer);
+        el._ggenImeCommitTimer = 0;
+      }
+      el._ggenIme229 = 1;
+      mark(true);
     });
     el.addEventListener('compositionend', function (ev) {
-      try {
-        el.removeAttribute('data-ggen-ime');
-      } catch (_) {}
-      onCommit(ev);
+      mark(false);
+      scheduleCommit(ev);
     });
     el.addEventListener('input', function (ev) {
-      if (ev && ev.isComposing) return;
-      try {
-        el.removeAttribute('data-ggen-ime');
-      } catch (_) {}
+      if (_ggenImeComposing(ev)) return;
+      mark(false);
       onCommit(ev);
     });
   }
@@ -1751,6 +1783,7 @@
       syncClear();
     });
     search.addEventListener('keydown', (e) => {
+      if (e.isComposing || e.keyCode === 229 || e.which === 229 || e.key === 'Process') return;
       if (e.key === 'Escape') {
         e.preventDefault();
         e.stopPropagation();

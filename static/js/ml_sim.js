@@ -15043,9 +15043,49 @@
     document.getElementById('mlsPicker') && document.getElementById('mlsPicker').addEventListener('click', function (e) {
       if (e.target && e.target.id === 'mlsPicker') closePicker();
     });
-    document.getElementById('mlsPickerSearch') && document.getElementById('mlsPickerSearch').addEventListener('input', function (e) {
-      schedulePickerSearch(e.target.value);
-    });
+    (function bindMlsPickerSearchIme() {
+      var el = document.getElementById('mlsPickerSearch');
+      if (!el) return;
+      function composing(ev) {
+        if (!ev) return false;
+        if (ev.isComposing || ev.keyCode === 229 || ev.which === 229 || ev.key === 'Process') return true;
+        var typ = String(ev.inputType || '');
+        if (typ === 'insertCompositionText' || typ === 'deleteCompositionText') return true;
+        if (el._ggenIme229 && typ !== 'insertFromComposition' && typ !== 'deleteByComposition') return true;
+        return false;
+      }
+      function runSearch() { schedulePickerSearch(el.value); }
+      el.addEventListener('keydown', function (ev) {
+        if (ev.isComposing || ev.keyCode === 229 || ev.which === 229 || ev.key === 'Process') {
+          if (el._ggenImeCommitTimer) {
+            clearTimeout(el._ggenImeCommitTimer);
+            el._ggenImeCommitTimer = 0;
+          }
+          el._ggenIme229 = 1;
+        }
+      });
+      el.addEventListener('compositionstart', function () {
+        if (el._ggenImeCommitTimer) {
+          clearTimeout(el._ggenImeCommitTimer);
+          el._ggenImeCommitTimer = 0;
+        }
+        el._ggenIme229 = 1;
+      });
+      el.addEventListener('compositionend', function () {
+        el._ggenIme229 = 0;
+        if (el._ggenImeCommitTimer) clearTimeout(el._ggenImeCommitTimer);
+        el._ggenImeCommitTimer = setTimeout(function () {
+          el._ggenImeCommitTimer = 0;
+          if (el._ggenIme229) return;
+          runSearch();
+        }, 0);
+      });
+      el.addEventListener('input', function (e) {
+        if (composing(e)) return;
+        el._ggenIme229 = 0;
+        runSearch();
+      });
+    })();
 
     document.getElementById('mlsFight') && document.getElementById('mlsFight').addEventListener('click', function () {
       onFight();

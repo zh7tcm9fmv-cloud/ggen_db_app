@@ -2521,14 +2521,52 @@
     }
     if (backdrop) backdrop.addEventListener('click', closeSeriesPanel);
     if (closeBtn) closeBtn.addEventListener('click', closeSeriesPanel);
+    function devImeComposing(ev) {
+      if (!ev) return false;
+      if (ev.isComposing || ev.keyCode === 229 || ev.which === 229 || ev.key === 'Process') return true;
+      var typ = String(ev.inputType || '');
+      if (typ === 'insertCompositionText' || typ === 'deleteCompositionText') return true;
+      if (search && search._ggenIme229 && typ !== 'insertFromComposition' && typ !== 'deleteByComposition') return true;
+      return false;
+    }
     if (search) {
-      search.addEventListener('input', function () {
+      search.addEventListener('keydown', function (e) {
+        if (e.isComposing || e.keyCode === 229 || e.which === 229 || e.key === 'Process') {
+          if (search._ggenImeCommitTimer) {
+            clearTimeout(search._ggenImeCommitTimer);
+            search._ggenImeCommitTimer = 0;
+          }
+          search._ggenIme229 = 1;
+        }
+      });
+      search.addEventListener('compositionstart', function () {
+        if (search._ggenImeCommitTimer) {
+          clearTimeout(search._ggenImeCommitTimer);
+          search._ggenImeCommitTimer = 0;
+        }
+        search._ggenIme229 = 1;
+      });
+      search.addEventListener('compositionend', function () {
+        search._ggenIme229 = 0;
+        if (search._ggenImeCommitTimer) clearTimeout(search._ggenImeCommitTimer);
+        search._ggenImeCommitTimer = setTimeout(function () {
+          search._ggenImeCommitTimer = 0;
+          if (search._ggenIme229) return;
+          renderSeriesGrid(search.value);
+          resetSeriesGridScroll();
+          requestAnimationFrame(resetSeriesGridScroll);
+        }, 0);
+      });
+      search.addEventListener('input', function (e) {
+        if (devImeComposing(e)) return;
+        search._ggenIme229 = 0;
         renderSeriesGrid(search.value);
         resetSeriesGridScroll();
         requestAnimationFrame(resetSeriesGridScroll);
       });
     }
     document.addEventListener('keydown', function (e) {
+      if (e.isComposing || e.keyCode === 229 || e.which === 229 || e.key === 'Process') return;
       if (e.key === 'Escape') {
         if (panel && !panel.hidden) {
           closeSeriesPanel();

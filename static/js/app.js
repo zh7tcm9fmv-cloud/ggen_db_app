@@ -377,7 +377,7 @@ sel.innerHTML='<option value="">-- Select Stage --</option>'+stages.map(s=>`<opt
 if(prev&&[...sel.options].some(o=>String(o.value)===String(prev)))sel.value=prev;
 _dcUpdateDcStageDdLabel();
 }
-function _dcOnDcStageSearchInput(ev){if(ev&&ev.isComposing)return;clearImeComposingState(ev&&ev.target);void _dcRebuildDcStageUi()}
+function _dcOnDcStageSearchInput(ev){if(isImeComposingEvent(ev))return;clearImeComposingState(ev&&ev.target);void _dcRebuildDcStageUi()}
 function _dcUpdateDcStageDdLabel(){
 const sel=document.getElementById('dcStageSelect');
 const btn=document.getElementById('dcStageDdBtn');
@@ -1342,7 +1342,7 @@ function clearRankingBrowseFilters(which){if(which==='rankChar'){S.listRankCharS
 function refreshRankingFilterLabels(){updateRarityFilterButtonLabel('rankChar');updateRoleFilterButtonLabel('rankChar');updateSourceFilterButtonLabel('rankChar');updateLineageFilterButtonLabel('rankChar');updateSeriesFilterButtonLabel('rankChar');updateSkillBrowseFilterLabel('rankChar');updateAbilBrowseFilterLabel('rankChar');updateRarityFilterButtonLabel('rankUnit');updateRoleFilterButtonLabel('rankUnit');updateSourceFilterButtonLabel('rankUnit');updateLineageFilterButtonLabel('rankUnit');updateSeriesFilterButtonLabel('rankUnit');updateSkillBrowseFilterLabel('rankUnit');updateUnitTerrainFilterLabel();updateUnitMovFilterLabel();updateUnitWeaponDebuffFilterLabel();updateUnitWeaponAttrSetFilterLabel();updateUnitMapWeaponRangeFilterLabel('rankUnit');updateUnitWeaponRangeFilterLabel('rankUnit');updateUnitWeaponRangeNonMapFilterLabel('rankUnit');updateUnitMechanismFilterLabel();updateUnitAbilityEffectFilterLabel('rankUnit');fillSourcePanel('rankChar');fillSourcePanel('rankUnit');syncRankListStatToggleUi()}
 function onRankingTabShown(){document.querySelectorAll('.ranking-mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.rankingMode===S.ranking.mode));const ch=document.getElementById('rankingCharToolbarHost'),un=document.getElementById('rankingUnitToolbarHost');if(ch)ch.style.display=S.ranking.mode==='characters'?'block':'none';if(un)un.style.display=S.ranking.mode==='units'?'block':'none';if(S.ranking.mode==='units')ensureUnitWeaponRangeFilterDom();syncRankingFiltersFromBrowse();invalidateRankingBrowseFilterPanels();refreshRankingFilterLabels();syncMapWeaponRangeFilterVisibility();renderRankingStatPills();syncRankListStatToggleUi();syncRankingViewModeUi();const ibTab=S.ranking.mode==='units'?'rankUnits':'rankCharacters';scheduleInstantBrowseWarm(ibTab);void loadRankingList(S.ranking.mode==='characters'?S.ranking.pageChar:S.ranking.pageUnit)}
 function resetEphemeralBrowseFilterDomState(){['char','unit','mod','rankChar','rankUnit'].forEach(which=>{const rp=rarityPrefix(which);rarityKeysFor(which).forEach(k=>{const el=document.getElementById(rp+'Rarity'+k);if(el)el.checked=true});if(which!=='mod'){const ltEl=document.getElementById(rp+'RarityLT');if(ltEl)ltEl.checked=true}});['char','unit','rankChar','rankUnit'].forEach(which=>{const rpf=rolePrefix(which);ROLE_LIST_IDS.forEach(id=>{const el=document.getElementById(rpf+'Role'+id);if(el)el.checked=true})})}
-document.addEventListener('DOMContentLoaded',async()=>{removeLegacyBrowseTableStickyBars();try{bindFilterDdEnterOnce()}catch(_){}try{const _bsd=sessionStorage.getItem('ggen_bt_sort');if(_bsd==='asc'||_bsd==='desc')S.btBannerSortDir=_bsd}catch(_){}loadPersistedListView();loadPersistedListGridVariant();applyModEffectDropdownIcons();(function(){const saved=readPersistedLang();if(saved)S.lang=displayLangCode(saved);else{const h=window.__GGEN_LANG_HINT__;const sug=h&&(h.suggested||h.lang);if(sug)S.lang=displayLangCode(sug)}syncUiLangDocumentAttr()})();void loadLangs();loadPersistedListStatToggles();resetEphemeralBrowseFilterDomState();applyLang();['characters','units','supporters','stages','modifications'].forEach(t=>{syncListViewToggleUI(t);applyListViewVisibility(t)});syncGridVariantBadge('char');syncGridVariantBadge('unit');buildTableHeaders();initSearchHints();syncBrowseSearchWidths();let _bwResize;window.addEventListener('resize',()=>{clearTimeout(_bwResize);_bwResize=setTimeout(()=>{syncBrowseSearchWidths();syncRankingTailControlsPlacement()},120)});initSeriesIconNav();bindSearchRecallObserver();syncListCharToggle();syncListUnitStatToggles();syncListCondToggles();setupKeys();initDetailBrowseSwipe();initDetailModalChromeScroll();initDetailModalOutsideScroll();initScrollTopFab();initNavTabsAutoHide();initBannerTimelineExtras();bindBannerTimelineNavPrefetch();bindHeavyTabNavPrefetch();initCmpSafeArea();initBrowseHistory();syncCmpMobilePickChrome();initDetailPrefetchIntentHandlers();bindRewardDetailDelegation();bindUnitLbVideoDelegation();wireTbPickerBodyClicks();wireDcPickerBodyClicks();wireStageMapNpcClicks();const _qs=new URLSearchParams(location.search);const _hasDcShare=!!(_qs.get('d')||_qs.get('dc'));const _tabRaw=String(_qs.get('tab')||'').trim();const _hasTbShare=!!_qs.get('team')&&(_tabRaw==='TB'||_tabRaw==='team_builder');const _tabBlocksShort=urlTabParamBlocksBrowseShortPath(_qs.get('tab'));let _shortRouted=false;if(!_tabBlocksShort)_shortRouted=!!applyBrowseShortPathOnLoad();if(!_shortRouted){stagesOrModsTabFromQueryOnLoad();if(S.currentTab==='characters'&&!_tabBlocksShort)primeBrowseTabIfNeeded('characters')}else{stagesOrModsTabFromQueryOnLoad()}if(_hasDcShare)try{await _dcCheckUrlParams()}catch(e){console.warn('dc share restore',e)}if(_hasTbShare)_tbCheckUrlParams();updateCompareUI();setTimeout(()=>{if(!S._contentBootstrapDone)scheduleDeferredContentBootstraps(false)},8000)});
+document.addEventListener('DOMContentLoaded',async()=>{removeLegacyBrowseTableStickyBars();try{bindFilterDdEnterOnce()}catch(_){}try{installGgenImeGuards();_ggenWireAllPickerSearchReadonly()}catch(_){}try{const _bsd=sessionStorage.getItem('ggen_bt_sort');if(_bsd==='asc'||_bsd==='desc')S.btBannerSortDir=_bsd}catch(_){}loadPersistedListView();loadPersistedListGridVariant();applyModEffectDropdownIcons();(function(){const saved=readPersistedLang();if(saved)S.lang=displayLangCode(saved);else{const h=window.__GGEN_LANG_HINT__;const sug=h&&(h.suggested||h.lang);if(sug)S.lang=displayLangCode(sug)}syncUiLangDocumentAttr()})();void loadLangs();loadPersistedListStatToggles();resetEphemeralBrowseFilterDomState();applyLang();['characters','units','supporters','stages','modifications'].forEach(t=>{syncListViewToggleUI(t);applyListViewVisibility(t)});syncGridVariantBadge('char');syncGridVariantBadge('unit');buildTableHeaders();initSearchHints();syncBrowseSearchWidths();let _bwResize;window.addEventListener('resize',()=>{clearTimeout(_bwResize);_bwResize=setTimeout(()=>{syncBrowseSearchWidths();syncRankingTailControlsPlacement()},120)});initSeriesIconNav();bindSearchRecallObserver();syncListCharToggle();syncListUnitStatToggles();syncListCondToggles();setupKeys();initDetailBrowseSwipe();initDetailModalChromeScroll();initDetailModalOutsideScroll();initScrollTopFab();initNavTabsAutoHide();initBannerTimelineExtras();bindBannerTimelineNavPrefetch();bindHeavyTabNavPrefetch();initCmpSafeArea();initBrowseHistory();syncCmpMobilePickChrome();initDetailPrefetchIntentHandlers();bindRewardDetailDelegation();bindUnitLbVideoDelegation();wireTbPickerBodyClicks();wireDcPickerBodyClicks();wireStageMapNpcClicks();const _qs=new URLSearchParams(location.search);const _hasDcShare=!!(_qs.get('d')||_qs.get('dc'));const _tabRaw=String(_qs.get('tab')||'').trim();const _hasTbShare=!!_qs.get('team')&&(_tabRaw==='TB'||_tabRaw==='team_builder');const _tabBlocksShort=urlTabParamBlocksBrowseShortPath(_qs.get('tab'));let _shortRouted=false;if(!_tabBlocksShort)_shortRouted=!!applyBrowseShortPathOnLoad();if(!_shortRouted){stagesOrModsTabFromQueryOnLoad();if(S.currentTab==='characters'&&!_tabBlocksShort)primeBrowseTabIfNeeded('characters')}else{stagesOrModsTabFromQueryOnLoad()}if(_hasDcShare)try{await _dcCheckUrlParams()}catch(e){console.warn('dc share restore',e)}if(_hasTbShare)_tbCheckUrlParams();updateCompareUI();setTimeout(()=>{if(!S._contentBootstrapDone)scheduleDeferredContentBootstraps(false)},8000)});
 const LANG_STORAGE_KEY='ggen_lang';
 function readPersistedLang(){try{const s=localStorage.getItem(LANG_STORAGE_KEY);return s&&String(s).trim()||''}catch(e){return''}}
 /** Persist UI display codes only (JP / KR), never internal JA / HR pack ids. */
@@ -2013,9 +2013,9 @@ flushFilterDdSearchNow(t);
 applyFilterDdEnter(t);
 },true);
 }
-function debounceFilterSkillDropdown(evOrP,pMaybe,force){let p=evOrP,ev=null;if(typeof evOrP==='object'&&evOrP&&evOrP.target!=null){ev=evOrP;p=pMaybe}if(ev)clearImeComposingState(ev.target);const k='_skSchFt'+p;clearTimeout(S[k]);S[k]=_imeDeferDropdownFilter(()=>{S[k]=null;const el=document.getElementById(p+'SkillFilterSearch');filterSkillDropdown(p,el&&el.value||'')},!!force)}
-function debounceFilterBrowseDropdown(a,b,c,d){let ev=null,p,kind,force=false;if(typeof a==='object'&&a&&a.target!=null){ev=a;p=b;kind=c;force=!!d}else{p=a;kind=b;force=!!c}if(ev)clearImeComposingState(ev.target);const k='_brDd_'+kind+p;clearTimeout(S[k]);S[k]=_imeDeferDropdownFilter(()=>{S[k]=null;const body=document.getElementById(p+(kind==='lineage'?'LineageFilterBody':'SeriesFilterBody'));const inp=body&&body.querySelector('.filter-dd-search');filterBrowseDropdown(p,kind,inp&&inp.value||'')},!!force)}
-function debounceFilterAbilDropdown(evOrP,pMaybe,force){let p=evOrP,ev=null;if(typeof evOrP==='object'&&evOrP&&evOrP.target!=null){ev=evOrP;p=pMaybe}if(ev)clearImeComposingState(ev.target);const k='_abilSchFt'+p;clearTimeout(S[k]);S[k]=_imeDeferDropdownFilter(()=>{S[k]=null;const el=document.getElementById(p+'AbilFilterSearch');filterAbilDropdown(p,el&&el.value||'')},!!force)}
+function debounceFilterSkillDropdown(evOrP,pMaybe,force){let p=evOrP,ev=null;if(typeof evOrP==='object'&&evOrP&&evOrP.target!=null){ev=evOrP;p=pMaybe}if(ev&&!isImeComposingEvent(ev))clearImeComposingState(ev.target);const k='_skSchFt'+p;clearTimeout(S[k]);S[k]=_imeDeferDropdownFilter(()=>{S[k]=null;const el=document.getElementById(p+'SkillFilterSearch');filterSkillDropdown(p,el&&el.value||'')},!!force)}
+function debounceFilterBrowseDropdown(a,b,c,d){let ev=null,p,kind,force=false;if(typeof a==='object'&&a&&a.target!=null){ev=a;p=b;kind=c;force=!!d}else{p=a;kind=b;force=!!c}if(ev&&!isImeComposingEvent(ev))clearImeComposingState(ev.target);const k='_brDd_'+kind+p;clearTimeout(S[k]);S[k]=_imeDeferDropdownFilter(()=>{S[k]=null;const body=document.getElementById(p+(kind==='lineage'?'LineageFilterBody':'SeriesFilterBody'));const inp=body&&body.querySelector('.filter-dd-search');filterBrowseDropdown(p,kind,inp&&inp.value||'')},!!force)}
+function debounceFilterAbilDropdown(evOrP,pMaybe,force){let p=evOrP,ev=null;if(typeof evOrP==='object'&&evOrP&&evOrP.target!=null){ev=evOrP;p=pMaybe}if(ev&&!isImeComposingEvent(ev))clearImeComposingState(ev.target);const k='_abilSchFt'+p;clearTimeout(S[k]);S[k]=_imeDeferDropdownFilter(()=>{S[k]=null;const el=document.getElementById(p+'AbilFilterSearch');filterAbilDropdown(p,el&&el.value||'')},!!force)}
 function focusFilterSearchInput(panelId,preferredId){setTimeout(()=>{const panel=document.getElementById(panelId);if(!panel||panel.hidden)return;let el=preferredId?document.getElementById(preferredId):null;if(!el||!panel.contains(el))el=panel.querySelector('input[type="search"], .filter-dd-search');if(!el)return;try{el.focus({preventScroll:true})}catch(_){try{el.focus()}catch(__){}}try{if(typeof el.select==='function')el.select()}catch(_){}},0)}
 function onSkillBrowseItemChange(p){const key=skillBrowseListKey(p);const nm=skillBrowseInputName(p);const checked=Array.from(document.querySelectorAll(`input[name="${nm}"].skill-browse-item:checked`)).map(i=>i.value);S[key]=checked.length?checked:[];updateSkillBrowseFilterLabel(p);if(p==='char'){browseListJsonCacheClearPrefix('/api/characters?',{keepInstant:true});scheduleBrowseListReload('characters')}else if(p==='unit'){browseListJsonCacheClearPrefix('/api/units?',{keepInstant:true});scheduleBrowseListReload('units')}else scheduleRankingListReload()}
 function syncSkillBrowseCheckboxes(p){const key=skillBrowseListKey(p);const nm=skillBrowseInputName(p);let sel=S[key];if(sel==='ALL'||!sel)sel=[];if(!Array.isArray(sel))sel=[];const items=document.querySelectorAll(`input[name="${nm}"].skill-browse-item`);if(!sel.length){items.forEach(i=>i.checked=false)}else{items.forEach(i=>{i.checked=sel.some(s=>String(s)===String(i.value))})}}
@@ -2597,7 +2597,7 @@ function initSearchHints(){document.querySelectorAll('.filter-input-wrap').forEa
 function getActiveSearchInput(){if(S.currentTab==='ranking'){const id=S.ranking.mode==='characters'?'rankCharFilter':'rankUnitFilter';return document.getElementById(id)}const m={characters:'charFilter',units:'unitFilter',supporters:'suppFilter',stages:'stageFilter',modifications:'modFilter'};const id=m[S.currentTab];return id?document.getElementById(id):null}
 function getTabSearchPlaceholderKey(){if(S.currentTab==='ranking')return S.ranking.mode==='characters'?'search_char':'search_unit';const m={characters:'search_char',units:'search_unit',supporters:'search_supporter',stages:'search_stage',modifications:'search_mod'};return m[S.currentTab]||'search_char'}
 function getTabNameForSpotlight(){if(S.currentTab==='ranking')return t('tab_ranking');if(S.currentTab==='meta_synergy')return t('tab_meta_synergy');const m={characters:'tab_char',units:'tab_unit',supporters:'tab_supporter',stages:'tab_stage',modifications:'tab_mod'};return t(m[S.currentTab]||'tab_char')}
-function onSearchSpotlightInput(ev){const real=getActiveSearchInput();const inp=document.getElementById('searchSpotlightInput');if(!real||!inp)return;real.value=inp.value;updateSearchHintVisibility(real.id);if(real.classList.contains('filter-input--organic'))syncBrowseSearchWidth(real.id);if(ev&&ev.isComposing)return;clearImeComposingState(inp);const tabById={charFilter:'characters',unitFilter:'units',suppFilter:'supporters',stageFilter:'stages',modFilter:'modifications'};const tab=tabById[real.id];if(real.id==='rankCharFilter'||real.id==='rankUnitFilter')scheduleRankingListReload();else if(tab)debounceLoad(tab);debounceSpotlightResults()}
+function onSearchSpotlightInput(ev){const real=getActiveSearchInput();const inp=document.getElementById('searchSpotlightInput');if(!real||!inp)return;real.value=inp.value;updateSearchHintVisibility(real.id);if(real.classList.contains('filter-input--organic'))syncBrowseSearchWidth(real.id);if(isImeComposingEvent(ev))return;clearImeComposingState(inp);const tabById={charFilter:'characters',unitFilter:'units',suppFilter:'supporters',stageFilter:'stages',modFilter:'modifications'};const tab=tabById[real.id];if(real.id==='rankCharFilter'||real.id==='rankUnitFilter')scheduleRankingListReload();else if(tab)debounceLoad(tab);debounceSpotlightResults()}
 function clearSpotlightResults(){const box=document.getElementById('searchSpotlightResults');if(box){box.innerHTML='';box.hidden=true}}
 function debounceSpotlightResults(){clearTimeout(S._spotlightFt);S._spotlightFt=setTimeout(refreshSpotlightResults,220)}
 async function refreshSpotlightResults(){const ov=document.getElementById('searchSpotlightOverlay');const box=document.getElementById('searchSpotlightResults');if(!ov||!ov.classList.contains('active')||!box)return;const qEl=getActiveSearchInput();const q=qEl?qEl.value.trim():'';if(!q){clearSpotlightResults();return}box.hidden=false;box.innerHTML='<div class="search-spotlight-results-loading">…</div>';const tab=S.currentTab;const pp=8;try{let url='';if(tab==='characters'){const s=S.characters;const roleQ=getRoleQuerySuffix('char');const rq=getRarityQuerySuffix('char');const stQ=getListStatQuery('char');const srcQ=getSourceQuerySuffix('char');const linQ=getLineageQuerySuffix('char');const linOp=getLineageOpSuffix('char');const serQ=getSeriesQuerySuffix('char');const serOp=getSeriesOpSuffix('char');const skillQ=getSkillOrAbilityQuerySuffix('char');const skOp=getCharSkillOpSuffix();const abilQ=getAbilityQuerySuffix('char');const traitOp=getCharTraitAbilityOpSuffix();const gsQ=getListViewMode('characters')==='grid'&&getListGridVariant('characters')===2?'&grid_skills=1':'';url=`/api/characters?lang=${S.lang}&page=1&per_page=${pp}&sort=${s.sort}&dir=${s.dir}&q=${encodeURIComponent(q)}${roleQ}${rq}${stQ}${srcQ}${linQ}${linOp}${serQ}${serOp}${skillQ}${skOp}${abilQ}${traitOp}${gsQ}`}else if(tab==='units'){const s=S.units;const qU=expandUnitSearchQuery(q);const roleQ=getRoleQuerySuffix('unit');const rq=getRarityQuerySuffix('unit');const stQ=getListStatQuery('unit');const srcQ=getSourceQuerySuffix('unit');const terrQ=getUnitTerrainQuerySuffix();const terrOp=getTerrainOpSuffix();const aeQ=getUnitAbilityEffectQuerySuffix();const aeOp=getAbilityEffectOpSuffix();const debQ=getUnitWeaponDebuffQuerySuffix();const debOp=getWeaponDebuffOpSuffix();const mechQ=getUnitMechanismQuerySuffix();const mechOp=getMechanismOpSuffix();const linQ=getLineageQuerySuffix('unit');const linOp=getLineageOpSuffix('unit');const serQ=getSeriesQuerySuffix('unit');const serOp=getSeriesOpSuffix('unit');const abQ=getSkillOrAbilityQuerySuffix('unit');const abOp=getUnitBrowseAbilityOpSuffix();const gsU=getListViewMode('units')==='grid'&&getListGridVariant('units')===2?'&grid_skills=1':'';url=`/api/units?lang=${S.lang}&page=1&per_page=${pp}&sort=${s.sort}&dir=${s.dir}&q=${encodeURIComponent(qU)}${roleQ}${rq}${stQ}${srcQ}${terrQ}${terrOp}${aeQ}${aeOp}${debQ}${debOp}${mechQ}${mechOp}${linQ}${linOp}${serQ}${serOp}${abQ}${abOp}${gsU}`}else if(tab==='supporters'){const s=S.supporters;const rq=getRarityQuerySuffix('supp');const linQ=getLineageQuerySuffix('supp');const linOp=getLineageOpSuffix('supp');const skQ=getSuppSkillQuerySuffix();url=`/api/supporters?lang=${S.lang}&page=1&per_page=${pp}&sort=${s.sort}&dir=${s.dir}&q=${encodeURIComponent(q)}${rq}${linQ}${linOp}${skQ}`}else if(tab==='stages'){const s=S.stages;const df=s.difficultyFilter==='ALL'?'':s.difficultyFilter;const cat=s.source||'eternal';url=`/api/stages?lang=${S.lang}&page=1&per_page=${pp}&q=${encodeURIComponent(q)}&difficulty=${encodeURIComponent(df)}&sort=${s.sort}&dir=${s.dir}&category=${encodeURIComponent(cat)}`}else if(tab==='modifications'){const s=S.modifications;const rq=getRarityQuerySuffix('mod');const ef=encodeURIComponent(s.effectFilter||'ALL');const linQ=getLineageQuerySuffix('mod');const linOp=getLineageOpSuffix('mod');url=`/api/option_parts?lang=${S.lang}&page=1&per_page=${pp}&sort=${s.sort}&dir=${s.dir}&q=${encodeURIComponent(q)}${rq}&effect=${ef}${linQ}${linOp}`}else if(tab==='ranking'){url=S.ranking.mode==='characters'?buildRankingCharactersListUrl(1,pp):buildRankingUnitsListUrl(1,pp)}else{clearSpotlightResults();return}const r=await fetch(url);const d=await r.json();const rows=d.rows||[];if(!rows.length){box.innerHTML=`<div class="search-spotlight-results-empty">${esc(t('search_spotlight_empty'))}</div>`;return}let h='';if(tab==='characters'){rows.forEach(row=>{h+=`<button type="button" class="search-spotlight-row" data-detail-type="character" data-detail-id="${escAttr(String(row.id))}" onclick="openDetail('character','${escJs(row.id)}')">${renderListThumb(row,'char',44)}<div class="search-spotlight-row-text"><div class="search-spotlight-row-name">${esc(row.name)}</div><div class="search-spotlight-row-meta">${esc(row.rarity||'')}</div></div></button>`})}else if(tab==='units'){rows.forEach(row=>{h+=`<button type="button" class="search-spotlight-row" data-detail-type="unit" data-detail-id="${escAttr(String(row.id))}" onclick="openDetail('unit','${escJs(row.id)}')">${renderListThumb(row,'unit',44)}<div class="search-spotlight-row-text"><div class="search-spotlight-row-name">${esc(row.name)}</div><div class="search-spotlight-row-meta">${esc(row.rarity||'')}</div></div></button>`})}else if(tab==='supporters'){rows.forEach(row=>{h+=`<button type="button" class="search-spotlight-row" data-detail-type="supporter" data-detail-id="${escAttr(String(row.id))}" onclick="openDetail('supporter','${escJs(row.id)}')">${renderListThumb(row,'supp',44)}<div class="search-spotlight-row-text"><div class="search-spotlight-row-name">${esc(row.name)}</div><div class="search-spotlight-row-meta">${esc(row.rarity||'')}</div></div></button>`})}else if(tab==='stages'){rows.forEach(row=>{const locked=!!row.content_locked;const rowName=locked?esc(t('er_stage_redacted_row')):esc(row.name);const metaLn=locked?'—':row.stage_category==='score_attack'?`#${fmtN(row.stage_number)}`:`${esc(row.difficulty_name||'')} · #${fmtN(row.stage_number)}`;h+=`<button type="button" class="search-spotlight-row" data-detail-type="stage" data-detail-id="${escAttr(String(row.id))}" onclick="openDetail('stage','${escJs(row.id)}',{stageCategory:'${escJs(String(row.stage_category||''))}'})"><div class="search-spotlight-stage-thumb">${renderStageBrowseThumb(row,{variant:'compact'})}</div><div class="search-spotlight-row-text"><div class="search-spotlight-row-name">${rowName}</div><div class="search-spotlight-row-meta">${metaLn}</div></div></button>`})}else if(tab==='modifications'){rows.forEach(row=>{const vt=escJs(String(row.variant_tag_id||''));h+=`<button type="button" class="search-spotlight-row" data-detail-type="option_part" data-detail-id="${escAttr(String(row.id))}" onclick="closeSearchSpotlight();openOptionPartDetail('${escJs(String(row.id))}','${vt}')">${renderListThumb(row,'mod',44,{pickerThumb:true})}<div class="search-spotlight-row-text"><div class="search-spotlight-row-name">${esc(row.name)}</div><div class="search-spotlight-row-meta">${esc(row.rarity||'')}</div></div></button>`})}else if(tab==='ranking'){if(S.ranking.mode==='characters'){rows.forEach(row=>{const ro=rankingDetailOptsFromContext('character');h+=`<button type="button" class="search-spotlight-row" data-detail-type="character" data-detail-id="${escAttr(String(row.id))}" onclick='openDetail("character","${escJs(row.id)}",${JSON.stringify(ro)})'>${renderListThumb(row,'char',44)}<div class="search-spotlight-row-text"><div class="search-spotlight-row-name">${esc(row.name)}</div><div class="search-spotlight-row-meta">${esc(row.rarity||'')}</div></div></button>`})}else{rows.forEach(row=>{const ro=rankingDetailOptsFromContext('unit');h+=`<button type="button" class="search-spotlight-row" data-detail-type="unit" data-detail-id="${escAttr(String(row.id))}" onclick='openDetail("unit","${escJs(row.id)}",${JSON.stringify(ro)})'>${renderListThumb(row,'unit',44)}<div class="search-spotlight-row-text"><div class="search-spotlight-row-name">${esc(row.name)}</div><div class="search-spotlight-row-meta">${esc(row.rarity||'')}</div></div></button>`})}}box.innerHTML=h}catch(e){box.innerHTML=`<div class="search-spotlight-results-empty">${esc(String(e))}</div>`}}
@@ -4266,7 +4266,7 @@ window.addEventListener('resize',updateScrollTopFabVisibility,{passive:true});
 }
 function initBannerTimelineExtras(){initScrollTopFab();if(S._bannerTimelineExtras)return;S._bannerTimelineExtras=1;if(typeof S.btVoteMode!=='boolean'){try{S.btVoteMode=sessionStorage.getItem('ggen_bt_vote_mode')==='1'}catch(_){S.btVoteMode=false}}if(!S.btVoteMine)S.btVoteMine={};btBindVoteDelegation();initNavTabsOverflowHints();/* notices: scheduleDeferredContentBootstraps after browse paint */}
 function goHome(){closeAlipayhkModal();closeWhatsNew();closeModal();switchTab('characters')}
-function setupKeys(){document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;const m=document.getElementById('detailModal');if(!m||!m.classList.contains('active')||!detailBrowseNavEligible())return;const ae=document.activeElement;if(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'||ae.tagName==='SELECT'||ae.isContentEditable))return;e.preventDefault();void detailBrowseNavStep(e.key==='ArrowLeft'?-1:1);return}if(e.key==='Escape'){if(S.currentTab==='sales_tracking'){e.preventDefault();closeSalesTrackingTab();return}const sdp=document.getElementById('dcStageDdPanel');if(sdp&&!sdp.hidden){e.preventDefault();_dcCloseDcStageDd();return}if(document.getElementById('searchSpotlightOverlay')&&document.getElementById('searchSpotlightOverlay').classList.contains('active')){e.preventDefault();closeSearchSpotlight();return}const tbPickOv=document.getElementById('tbPickerOverlay');if(tbPickOv&&tbPickOv.classList.contains('active')){e.preventDefault();closeTbPicker();return}const aho=document.getElementById('alipayhkOverlay');if(aho&&aho.classList.contains('active')){e.preventDefault();closeAlipayhkModal();return}const wno=document.getElementById('whatsNewOverlay');if(wno&&wno.classList.contains('active')){e.preventDefault();closeWhatsNew();return}const sfo=document.getElementById('siteFeedbackOverlay');if(sfo&&sfo.classList.contains('active')){e.preventDefault();closeSupportFeedback();return}const tbf=document.getElementById('tbFormationOverlay');if(tbf&&tbf.classList.contains('active')){e.preventDefault();closeTbFormationModal();return}const tbr=document.getElementById('tbRearrangeOverlay');if(tbr&&tbr.classList.contains('active')){e.preventDefault();tbRearrangeCancel();return}if(document.querySelector('.list-toolbar [id$="FilterPanel"]:not([hidden])')){e.preventDefault();closeAllFilterPanels();return}const _mvo=_mediaVideoOverlay();if(_mvo&&_mvo.classList.contains('active')){e.preventDefault();closeMediaVideoOverlay();return}if(document.getElementById('skillModal').classList.contains('active'))closeSkillModalForce();else if(document.getElementById('tagModal').classList.contains('active'))closeTagModalForce();else closeModal()}})}
+function setupKeys(){document.addEventListener('keydown',e=>{if(e.isComposing||e.keyCode===229||e.which===229||e.key==='Process')return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;const m=document.getElementById('detailModal');if(!m||!m.classList.contains('active')||!detailBrowseNavEligible())return;const ae=document.activeElement;if(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'||ae.tagName==='SELECT'||ae.isContentEditable))return;e.preventDefault();void detailBrowseNavStep(e.key==='ArrowLeft'?-1:1);return}if(e.key==='Escape'){if(S.currentTab==='sales_tracking'){e.preventDefault();closeSalesTrackingTab();return}const sdp=document.getElementById('dcStageDdPanel');if(sdp&&!sdp.hidden){e.preventDefault();_dcCloseDcStageDd();return}if(document.getElementById('searchSpotlightOverlay')&&document.getElementById('searchSpotlightOverlay').classList.contains('active')){e.preventDefault();closeSearchSpotlight();return}const tbPickOv=document.getElementById('tbPickerOverlay');if(tbPickOv&&tbPickOv.classList.contains('active')){e.preventDefault();closeTbPicker();return}const aho=document.getElementById('alipayhkOverlay');if(aho&&aho.classList.contains('active')){e.preventDefault();closeAlipayhkModal();return}const wno=document.getElementById('whatsNewOverlay');if(wno&&wno.classList.contains('active')){e.preventDefault();closeWhatsNew();return}const sfo=document.getElementById('siteFeedbackOverlay');if(sfo&&sfo.classList.contains('active')){e.preventDefault();closeSupportFeedback();return}const tbf=document.getElementById('tbFormationOverlay');if(tbf&&tbf.classList.contains('active')){e.preventDefault();closeTbFormationModal();return}const tbr=document.getElementById('tbRearrangeOverlay');if(tbr&&tbr.classList.contains('active')){e.preventDefault();tbRearrangeCancel();return}if(document.querySelector('.list-toolbar [id$="FilterPanel"]:not([hidden])')){e.preventDefault();closeAllFilterPanels();return}const _mvo=_mediaVideoOverlay();if(_mvo&&_mvo.classList.contains('active')){e.preventDefault();closeMediaVideoOverlay();return}if(document.getElementById('skillModal').classList.contains('active'))closeSkillModalForce();else if(document.getElementById('tagModal').classList.contains('active'))closeTagModalForce();else closeModal()}})}
 
 function openRoadmapCalendar(opts){
 opts=opts||{};
@@ -5365,56 +5365,135 @@ clearTimeout(S[tid]);
 S._softListReload=1;
 S[tid]=setTimeout(()=>{S[tid]=null;if(tab==='characters')loadCharacters(pg);else if(tab==='units')loadUnits(pg);else if(tab==='supporters')loadSupporters(pg);else if(tab==='stages')loadStages(pg);else if(tab==='modifications')loadModifications(pg)},BROWSE_LIST_RELOAD_MS);
 }
-/* IME / composition-safe search: skip reload while composing (JA/KR/TW/CN).
-   Mobile often commits without compositionend — never block on sticky flags alone
-   or tag/droplist search stays dead after picking a candidate (e.g. 紅). */
+/* IME / composition-safe search: skip reload while composing (JA/KR/TW/CN,
+   including 速成/倉頡). Some IMEs (notably Windows Sucheng/Cangjie) fire
+   `input` with isComposing=false mid-composition, use keyCode 229 without
+   composition events, or fire compositionend before the final input.
+   Do not treat sticky data-ggen-ime alone as a hard block — mobile often
+   skips compositionend, which used to jam tag/droplist search (e.g. 紅). */
 const _imeComposingById=Object.create(null);
-function clearImeComposingState(el){
-if(!el)return;
-const id=el.id||'';
-if(id)delete _imeComposingById[id];
-try{el.removeAttribute('data-ggen-ime')}catch(_){}
+function _ggenImeCompositionInputType(typ){
+ typ=String(typ||'');
+ return typ==='insertCompositionText'||typ==='deleteCompositionText';
 }
 function isImeComposingEvent(ev){
-/* Only trust the event flag. Sticky data-ggen-ime/_imeComposingById used to jam
-   filters when compositionend never fired (common on mobile Zhuyin/Hangul). */
-return !!(ev&&ev.isComposing);
+ if(!ev)return false;
+ if(ev.isComposing||ev.keyCode===229||ev.which===229||ev.key==='Process')return true;
+ if(_ggenImeCompositionInputType(ev.inputType))return true;
+ const el=ev.target;
+ if(el&&el._ggenIme229){
+  const typ=String(ev.inputType||'');
+  if(typ==='insertFromComposition'||typ==='deleteByComposition')return false;
+  return true;
+ }
+ return false;
 }
-function markImeComposing(inputId,on){
-if(!inputId)return;
-if(on)_imeComposingById[inputId]=1;
-else delete _imeComposingById[inputId];
+function clearImeComposingState(el){
+ if(!el)return;
+ if(el._ggenImeCommitTimer){clearTimeout(el._ggenImeCommitTimer);el._ggenImeCommitTimer=0}
+ el._ggenIme229=0;
+ el._ggenImeSession=0;
+ const id=el.id||'';
+ if(id)delete _imeComposingById[id];
+ try{el.removeAttribute('data-ggen-ime')}catch(_){}
+}
+function markImeComposing(elOrId,on){
+ const el=elOrId&&elOrId.tagName?elOrId:null;
+ const id=el?(el.id||''):String(elOrId||'');
+ if(el){
+  el._ggenImeSession=on?1:0;
+  if(!on)el._ggenIme229=0;
+  try{if(on)el.setAttribute('data-ggen-ime','1');else el.removeAttribute('data-ggen-ime')}catch(_){}
+ }
+ if(!id)return;
+ if(on)_imeComposingById[id]=1;
+ else delete _imeComposingById[id];
+}
+function scheduleImeCommitted(el,fn){
+ if(!fn)return;
+ if(!el){fn();return}
+ if(el._ggenImeCommitTimer)clearTimeout(el._ggenImeCommitTimer);
+ el._ggenImeCommitTimer=setTimeout(function(){
+  el._ggenImeCommitTimer=0;
+  if(el._ggenImeSession||el._ggenIme229)return;
+  fn();
+ },0);
 }
 function onBrowseFilterCompositionStart(ev){
-const el=ev&&ev.target;if(!el)return;
-markImeComposing(el.id||'',true);
-try{el.setAttribute('data-ggen-ime','1')}catch(_){}
+ const el=ev&&ev.target;if(!el)return;
+ if(el._ggenImeCommitTimer){clearTimeout(el._ggenImeCommitTimer);el._ggenImeCommitTimer=0}
+ el._ggenIme229=1;
+ markImeComposing(el,true);
 }
 function onBrowseFilterCompositionEnd(ev,kind){
-const el=ev&&ev.target;if(!el)return;
-const id=el.id||'';
-clearImeComposingState(el);
-updateSearchHintVisibility(id);
-if(el.classList&&el.classList.contains('filter-input--organic'))syncBrowseSearchWidth(id);
-if(kind==='rank')scheduleRankingListReload();
-else if(kind)debounceLoad(kind);
+ const el=ev&&ev.target;if(!el)return;
+ markImeComposing(el,false);
+ scheduleImeCommitted(el,function(){
+  const id=el.id||'';
+  updateSearchHintVisibility(id);
+  if(el.classList&&el.classList.contains('filter-input--organic'))syncBrowseSearchWidth(id);
+  if(kind==='rank')scheduleRankingListReload();
+  else if(kind)debounceLoad(kind);
+ });
 }
 function onBrowseFilterInput(ev,kind){
-const el=ev&&ev.target;const id=el&&el.id;
-if(id){updateSearchHintVisibility(id);if(el.classList&&el.classList.contains('filter-input--organic'))syncBrowseSearchWidth(id)}
-if(ev&&ev.isComposing)return;
-clearImeComposingState(el);
-if(kind==='rank')scheduleRankingListReload();
-else debounceLoad(kind);
+ const el=ev&&ev.target;const id=el&&el.id;
+ if(isImeComposingEvent(ev))return;
+ if(id){updateSearchHintVisibility(id);if(el.classList&&el.classList.contains('filter-input--organic'))syncBrowseSearchWidth(id)}
+ clearImeComposingState(el);
+ if(kind==='rank')scheduleRankingListReload();
+ else debounceLoad(kind);
 }
 function onSearchSpotlightCompositionEnd(ev){
-clearImeComposingState(ev&&ev.target);
-onSearchSpotlightInput(ev);
+ const el=ev&&ev.target;
+ markImeComposing(el,false);
+ scheduleImeCommitted(el,function(){onSearchSpotlightInput(ev)});
 }
 function _dcOnDcStageSearchCompositionEnd(ev){
-clearImeComposingState(ev&&ev.target);
-_dcOnDcStageSearchInput(ev);
+ const el=ev&&ev.target;
+ markImeComposing(el,false);
+ scheduleImeCommitted(el,function(){_dcOnDcStageSearchInput(ev)});
 }
+function installGgenImeGuards(){
+ if(typeof document==='undefined'||!document.documentElement||document.documentElement._ggenImeGuards)return;
+ document.documentElement._ggenImeGuards=1;
+ const isField=function(el){
+  if(!el||!el.tagName)return false;
+  const tag=el.tagName;
+  return tag==='INPUT'||tag==='TEXTAREA'||!!el.isContentEditable;
+ };
+ document.addEventListener('keydown',function(ev){
+  const el=ev&&ev.target;
+  if(!isField(el))return;
+  if(ev.isComposing||ev.keyCode===229||ev.which===229||ev.key==='Process'){
+   if(el._ggenImeCommitTimer){clearTimeout(el._ggenImeCommitTimer);el._ggenImeCommitTimer=0}
+   el._ggenIme229=1;
+   markImeComposing(el,true);
+  }
+ },true);
+ document.addEventListener('compositionstart',function(ev){
+  const el=ev&&ev.target;
+  if(!isField(el))return;
+  if(el._ggenImeCommitTimer){clearTimeout(el._ggenImeCommitTimer);el._ggenImeCommitTimer=0}
+  el._ggenIme229=1;
+  markImeComposing(el,true);
+ },true);
+ document.addEventListener('compositionend',function(ev){
+  const el=ev&&ev.target;
+  if(!isField(el))return;
+  el._ggenIme229=0;
+  markImeComposing(el,false);
+ },true);
+ document.addEventListener('focusout',function(ev){
+  const el=ev&&ev.target;
+  if(!isField(el))return;
+  if(el._ggenImeSession||el._ggenIme229){
+   el._ggenIme229=0;
+   markImeComposing(el,false);
+  }
+ },true);
+}
+installGgenImeGuards();
 function debounceLoad(tab){const ib=instantBrowseTabFromUi(tab);if(_instantBrowse[ib]&&instantBrowseReady(ib)){const q=instantBrowseQ(ib);if(!instantBrowseQueryNeedsServer(q,ib)&&!instantBrowseFiltersNeedsServer(ib)){clearTimeout(S.ft);S._ftTab=null;cancelBrowseListReloadTimer(tab);if(instantBrowseApply(ib,1,q))return}}clearTimeout(S.ft);S._ftTab=tab;S._softListReload=1;S.ft=setTimeout(()=>{S.ft=null;const tb=S._ftTab;S._ftTab=null;if(tb==='characters'){cancelBrowseListReloadTimer('characters');loadCharacters(1)}else if(tb==='units'){cancelBrowseListReloadTimer('units');loadUnits(1)}else if(tb==='supporters'){cancelBrowseListReloadTimer('supporters');loadSupporters(1)}else if(tb==='stages'){cancelBrowseListReloadTimer('stages');loadStages(1)}else if(tb==='modifications'){cancelBrowseListReloadTimer('modifications');loadModifications(1)}},BROWSE_SEARCH_DEBOUNCE_MS)}
 function isLikelyIdQuery(q){return/^\d{4,}$/.test(String(q||'').trim())}
 async function maybeUnlockNpcView(q,data){if(!isLikelyIdQuery(q))return false;const total=(data&&typeof data.total==='number')?data.total:0;if(total>0)return false;try{const st=await fetch('/api/npc_view/status',{credentials:'same-origin'}).then(r=>r.json());if(!st||!st.password_required||st.unlocked)return false;const pw=window.prompt(t('npc_unlock_prompt'));if(!pw)return false;const res=await fetch('/api/npc_view/unlock',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});if(!res.ok){alert(t('npc_unlock_wrong'));return false}return true}catch(_){return false}}
@@ -13783,13 +13862,17 @@ pickerOverlay.classList.add('active');
 document.getElementById('cmpPickerSearch').value='';
 document.getElementById('cmpPickerSearch').placeholder=S.compareType==='character'?t('cmp_search_char'):t('cmp_search_unit');
 document.getElementById('cmpPickerBody').innerHTML=`<div style="padding:24px;text-align:center;color:var(--text-muted);font-size:15px;">${t('cmp_type_to_search')}</div>`;
+_ggenDisarmPickerSearchReadonly(document.getElementById('cmpPickerSearch'));
 document.getElementById('cmpPickerSearch').focus();
 }
 
-function _ggenArmPickerSearchReadonly(id){const inp=document.getElementById(id);if(inp)inp.setAttribute('readonly','')}
+function _ggenDisarmPickerSearchReadonly(el){if(!el)return;try{el.removeAttribute('readonly')}catch(_){}}
+function _ggenArmPickerSearchReadonly(id){const inp=typeof id==='string'?document.getElementById(id):id;if(inp)inp.setAttribute('readonly','')}
+function _ggenWirePickerSearchReadonly(id){const inp=document.getElementById(id);if(!inp||inp._ggenRoWired)return;inp._ggenRoWired=1;const disarm=function(){_ggenDisarmPickerSearchReadonly(inp)};inp.addEventListener('pointerdown',disarm);inp.addEventListener('mousedown',disarm);inp.addEventListener('touchstart',disarm,{passive:true});inp.addEventListener('focus',disarm)}
+function _ggenWireAllPickerSearchReadonly(){['tbPickerSearch','cmpPickerSearch','dcPickerSearch'].forEach(_ggenWirePickerSearchReadonly)}
 function closeCompPicker(){document.getElementById('cmpPickerOverlay').classList.remove('active');_ggenArmPickerSearchReadonly('cmpPickerSearch')}
 
-function filterCompPicker(ev,force){if(ev&&ev.isComposing&&!force)return;if(ev&&ev.target)clearImeComposingState(ev.target);clearTimeout(S._cmpPickerDebounce);S._cmpPickerDebounce=setTimeout(()=>searchCompPicker(),280)}
+function filterCompPicker(ev,force){if(!force&&isImeComposingEvent(ev))return;const go=function(){if(ev&&ev.target)clearImeComposingState(ev.target);clearTimeout(S._cmpPickerDebounce);S._cmpPickerDebounce=setTimeout(()=>searchCompPicker(),280)};if(force){markImeComposing(ev&&ev.target,false);scheduleImeCommitted(ev&&ev.target,go);return}go()}
 
 async function searchCompPicker(){
 const q=document.getElementById('cmpPickerSearch').value.trim();
@@ -18062,6 +18145,7 @@ S.tb.picker={type,slotKey,abort:null,gen:0,rows:[],opReplaceIdx:opRep};
 _tbPickerGen++;
 const ov=document.getElementById('tbPickerOverlay'),inp=document.getElementById('tbPickerSearch'),body=document.getElementById('tbPickerBody');
 if(!ov||!inp||!body)return;
+_ggenDisarmPickerSearchReadonly(inp);
 inp.value='';
 ov.classList.add('active');ov.setAttribute('aria-hidden','false');
 if(type==='option'){
@@ -18097,7 +18181,7 @@ else body.innerHTML=`<div style="padding:12px;color:var(--text-muted)">…</div>
 setTimeout(()=>inp.focus(),50);
 await _tbDoPickerSearch();
 }
-function filterTbPicker(ev,force){if(ev&&ev.isComposing&&!force)return;if(ev&&ev.target)clearImeComposingState(ev.target);clearTimeout(_tbPickerDebounce);_tbPickerDebounce=setTimeout(()=>{const typ=S.tb.picker&&S.tb.picker.type;if(typ==='unit'||typ==='character')_tbDoPickerSearch();else if(typ==='supporter')_tbDoSupporterPickerSearch();else filterTbPickerList()},55)}
+function filterTbPicker(ev,force){if(!force&&isImeComposingEvent(ev))return;const go=function(){if(ev&&ev.target)clearImeComposingState(ev.target);clearTimeout(_tbPickerDebounce);_tbPickerDebounce=setTimeout(()=>{const typ=S.tb.picker&&S.tb.picker.type;if(typ==='unit'||typ==='character')_tbDoPickerSearch();else if(typ==='supporter')_tbDoSupporterPickerSearch();else filterTbPickerList()},55)};if(force){markImeComposing(ev&&ev.target,false);scheduleImeCommitted(ev&&ev.target,go);return}go()}
 function wireTbPickerBodyClicks(){
 const body=document.getElementById('tbPickerBody');
 if(!body||body.dataset.tbPickWired)return;
@@ -22867,6 +22951,7 @@ const overlay=document.getElementById('dcPickerOverlay');
 overlay.classList.add('active');
 const inp=document.getElementById('dcPickerSearch');
 const body=document.getElementById('dcPickerBody');
+_ggenDisarmPickerSearchReadonly(inp);
 inp.value='';
 if(type==='option_parts'||type==='supporter'||type==='def_option_parts'||type==='def_supporter'){
 _dcPickerHideFilterUi();
@@ -22909,7 +22994,8 @@ _dcPickerHideFilterUi();
 document.getElementById('dcPickerOverlay').classList.remove('active');
 _ggenArmPickerSearchReadonly('dcPickerSearch')}
 function filterDcPicker(ev,force){
-if(ev&&ev.isComposing&&!force)return;
+if(!force&&isImeComposingEvent(ev))return;
+if(force){markImeComposing(ev&&ev.target,false);scheduleImeCommitted(ev&&ev.target,function(){filterDcPicker(null,false)});return}
 if(ev&&ev.target)clearImeComposingState(ev.target);
 clearTimeout(_dcPickerDebounce);
 _dcPickerDebounce=setTimeout(()=>{
