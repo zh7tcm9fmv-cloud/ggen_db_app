@@ -16171,8 +16171,11 @@ const sl=squ.slots[i];
 }
 if(!seen.size)return'';
 const rows=[...seen.values()].map(p=>{
+const g=_tbOptionPartGlanceMeta(p);
 const th=p.thum?`<img class="tb-fpv-op-thum" src="${imgUrl(p.thum)}" alt="" loading="lazy">`:'';
-return`<li class="tb-fpv-op-li">${th}<span class="tb-fpv-op-name">${esc(p.name||p.id||'')}</span></li>`;
+const hintChip=g.hint?`<span class="tb-fpv-op-hint">${esc(g.hint)}</span>`:'';
+const sum=g.sum?`<span class="tb-fpv-op-sum">${esc(g.sum)}</span>`:'';
+return`<li class="tb-fpv-op-li">${th}<div class="tb-fpv-op-text"><span class="tb-fpv-op-name">${esc(g.name||p.id||'')}</span><div class="tb-fpv-op-meta">${sum}${hintChip}</div></div></li>`;
 }).join('');
 const squadLabel=si===1?t('tb_squad1'):t('tb_squad2');
 return`<div class="tb-fpv-opsec tb-fpv-opsec--squad"><div class="tb-fpv-op-title">${esc(squadLabel)} — ${esc(t('tb_option_parts_used'))}</div><ul class="tb-fpv-op-list">${rows}</ul></div>`;
@@ -17462,6 +17465,26 @@ P('ATK',b.Attack);P('HP',b.HP);P('DEF',b.Defense);P('MOB',b.Mobility);P('MOV',b.
 return out.slice(0,3).join(' ')||(details?String(details).trim().slice(0,48):'');
 }catch(_){return details?String(details).trim().slice(0,48):''}
 }
+/** Cond target names from sim_effects — disambiguates same-name OPs (Rival vs Red, unit-specific FEA, …). */
+function _tbOptionPartCondHints(p){
+const out=[];const seen=new Set();
+const se=(p&&Array.isArray(p.sim_effects))?p.sim_effects:[];
+for(let i=0;i<se.length;i++){
+const names=(se[i]&&Array.isArray(se[i].cond_unit_tag_names))?se[i].cond_unit_tag_names:[];
+for(let j=0;j<names.length;j++){
+const s=String(names[j]||'').trim();
+if(!s||seen.has(s))continue;seen.add(s);out.push(s);
+}
+}
+return out;
+}
+function _tbOptionPartGlanceMeta(p){
+const name=String((p&&p.name)||(p&&p.id)||'').trim();
+const sum=_tbFormatOptionBonusesShort(p&&p.details);
+const hints=_tbOptionPartCondHints(p);
+const hint=hints.slice(0,2).join(' · ');
+return{name,sum,hint,hints};
+}
 function _tbOptionPartIsSsr(p){
 // Unique across TB squads — match panel: SSR + UR (RarityTypeIndex >= 3).
 if(!p)return false;
@@ -17683,14 +17706,17 @@ const swapLbl=t('tb_op_swap')||'Change option part';
 const clrLbl=escAttr(t('tb_op_clear')||'Clear');
 const opClrIc=imgUrlWebp(TB_TRASH_ICON);
 const opRows=(sl.optionParts||[]).map((p,i)=>{
+const g=_tbOptionPartGlanceMeta(p);
 const th=p.thum?`<img class="tb-op-thum" src="${imgUrl(p.thum)}" alt="" loading="lazy" onerror="this.style.display='none'">`:'';
-const sum=esc(_tbFormatOptionBonusesShort(p.details));
-const nm=String(p.name||'').trim();
+const nm=g.name;
 const lineage=(p.tags||[]).map(tg=>String(tg.name||'').trim()).filter(Boolean).join(' · ');
-const hoverRaw=[nm,lineage].filter(Boolean).join(' — ')||swapLbl;
+const hoverRaw=[nm,g.hint,g.sum,lineage].filter(Boolean).join(' — ')||swapLbl;
 const hoverTip=escAttr(hoverRaw);
-const ariaSwap=escAttr(swapLbl+(nm||lineage?(': '+[nm,lineage].filter(Boolean).join(' — ')):''));
-return`<div class="tb-op-row tb-op-row--rich tb-op-row--pick-row"><div class="tb-op-row-hit tb-op-row--pick" role="button" tabindex="0" title="${hoverTip}" aria-label="${ariaSwap}" onclick="event.stopPropagation();tbOpenOptionReplacePicker(${key},${i},event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tbOpenOptionReplacePicker(${key},${i},event)}">${th}<span class="tb-op-sum">${sum}</span></div><button type="button" class="tb-op-clear" title="${clrLbl}" aria-label="${clrLbl}" onclick="event.stopPropagation();tbClearOptionPart(${key},${i},event)"><img src="${opClrIc}" alt="" loading="lazy" decoding="async"></button></div>`;
+const ariaSwap=escAttr(swapLbl+(nm||g.hint||lineage?(': '+[nm,g.hint,lineage].filter(Boolean).join(' — ')):''));
+const hintChip=g.hint?`<span class="tb-op-limiter-tag">${esc(g.hint)}</span>`:'';
+const nameLine=nm?`<span class="tb-op-name tb-op-name--sub">${esc(nm)}</span>`:'';
+const sum=g.sum?`<span class="tb-op-sum">${esc(g.sum)}</span>`:'';
+return`<div class="tb-op-row tb-op-row--rich tb-op-row--pick-row"><div class="tb-op-row-hit tb-op-row--pick" role="button" tabindex="0" title="${hoverTip}" aria-label="${ariaSwap}" onclick="event.stopPropagation();tbOpenOptionReplacePicker(${key},${i},event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tbOpenOptionReplacePicker(${key},${i},event)}">${th}<div class="tb-op-row-mid">${nameLine}<div class="tb-op-sum-row">${sum}${hintChip}</div></div></div><button type="button" class="tb-op-clear" title="${clrLbl}" aria-label="${clrLbl}" onclick="event.stopPropagation();tbClearOptionPart(${key},${i},event)"><img src="${opClrIc}" alt="" loading="lazy" decoding="async"></button></div>`;
 }).join('');
 const addBtn=opN>=1?'':`<button type="button" class="tb-op-add" onclick="event.stopPropagation();tbOpenOptionPartsPicker(${key})">+</button>`;
 return`<div class="tb-slot-op-outside" onclick="event.stopPropagation()"><div class="tb-op-box tb-op-box--under-slot"><div class="tb-op-head"><span class="tb-op-title">${esc(t('tb_option_part')||'Option Part')}</span>${addBtn}</div>${opRows?opRows:`<div class="tb-op-empty">${esc(t('none'))}</div>`}</div></div>`;
@@ -18241,9 +18267,11 @@ const sz=Math.min(th||40,40);
 const thumb=r.thum
 ?pictureRasterHtml(r.thum,{cls:'dc-picker-mod-thum',loading:'eager',decoding:'async',alt:'',extra:`style="width:${sz}px;height:${sz}px;object-fit:contain;flex-shrink:0"`,onerror:"this.style.display='none'",lazy:false})
 :`<div class="dc-picker-mod-thum dc-picker-mod-thum--ph" style="width:${sz}px;height:${sz}px" aria-hidden="true">⚙</div>`;
+const g=_tbOptionPartGlanceMeta(r);
+const hint=g.hint?`<span class="tb-picker-item-hint">${esc(g.hint)}</span>`:'';
 const details=String(r.details||'').trim();
 const meta=details?`<span class="tb-picker-item-meta">${esc(details)}</span>`:'';
-return`<div class="tb-picker-item tb-picker-item--rich" role="button" tabindex="0" ${attr}="${id}">${thumb}<div class="tb-picker-item-body"><span class="tb-picker-item-name">${esc(r.name||'')}</span>${meta}</div></div>`;
+return`<div class="tb-picker-item tb-picker-item--rich" role="button" tabindex="0" ${attr}="${id}">${thumb}<div class="tb-picker-item-body"><span class="tb-picker-item-name">${esc(r.name||'')}</span>${hint}${meta}</div></div>`;
 }
 function renderSupporterPickerCell(r,th,pickIdAttr){
 const id=escAttr(String(r.id));

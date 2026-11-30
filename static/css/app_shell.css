@@ -7013,6 +7013,9 @@ display:flex;flex-direction:column;gap:12px;align-items:stretch;width:100%;min-w
 .tb-op-row--pick:hover{border-color:rgba(148,163,184,.35);background:rgba(0,0,0,.2)}
 .tb-op-row--rich .tb-op-sum{font-size:8px;line-height:1.2;color:var(--accent-cyan);font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tb-op-box--under-slot .tb-op-row--rich .tb-op-sum{white-space:normal;overflow:visible;text-overflow:clip;word-break:break-word;flex:1 1 auto;min-width:48px}
+.tb-op-sum-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}
+.tb-op-box--under-slot .tb-op-name--sub{display:block;max-width:100%}
+.tb-op-box--under-slot .tb-op-limiter-tag{font-size:8px;line-height:1.2;color:var(--accent-gold);background:rgba(234,179,8,.12);border:1px solid rgba(234,179,8,.28);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tb-op-row--pick-row{display:flex;align-items:center;gap:3px;width:100%;min-width:0}
 .tb-op-row-hit.tb-op-row--pick{flex:1;min-width:0;display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-start;cursor:pointer;border-radius:6px;padding:2px 4px;margin-bottom:0;border:1px solid transparent;transition:border-color .12s,background .12s}
 .tb-op-row-hit.tb-op-row--pick:hover{border-color:rgba(148,163,184,.35);background:rgba(0,0,0,.2)}
@@ -7432,7 +7435,11 @@ display:flex;flex-direction:column;gap:12px;align-items:stretch;width:100%;min-w
 .tb-fpv-op-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .tb-fpv-op-li{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text)}
 .tb-fpv-op-thum{width:24px;height:24px;object-fit:contain;border-radius:4px;background:rgba(0,0,0,.25);flex-shrink:0}
-.tb-fpv-op-name{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tb-fpv-op-text{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.tb-fpv-op-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-fpv-op-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.tb-fpv-op-sum{font-size:11px;font-weight:600;color:var(--accent-cyan)}
+.tb-fpv-op-hint{font-size:10px;font-weight:600;color:var(--accent-gold);padding:1px 6px;border-radius:4px;background:rgba(234,179,8,.12);border:1px solid rgba(234,179,8,.28);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tb-form-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .tb-form-row--saved{flex-wrap:wrap;align-items:stretch}
 .tb-form-slot-idx{min-width:22px;font-weight:700;flex-shrink:0;line-height:32px}
@@ -7490,6 +7497,7 @@ display:flex;flex-direction:column;gap:12px;align-items:stretch;width:100%;min-w
 #dcPickerBody .tb-picker-item--rich .tb-picker-item-body,#panel-team_builder #tbPickerBody .tb-picker-item--rich .tb-picker-item-body,.tb-picker-body .tb-picker-item--rich .tb-picker-item-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left}
 #dcPickerBody .tb-picker-item--rich .tb-picker-item-name,#panel-team_builder #tbPickerBody .tb-picker-item--rich .tb-picker-item-name,.tb-picker-body .tb-picker-item--rich .tb-picker-item-name{flex:0 1 auto;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.25}
 #dcPickerBody .tb-picker-item-meta,#panel-team_builder #tbPickerBody .tb-picker-item-meta,.tb-picker-body .tb-picker-item-meta{font-size:11px;line-height:1.35;color:var(--text-muted);white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;width:100%}
+#dcPickerBody .tb-picker-item-hint,#panel-team_builder #tbPickerBody .tb-picker-item-hint,.tb-picker-body .tb-picker-item-hint{display:inline-block;margin:2px 0 4px;font-size:11px;font-weight:600;color:var(--accent-gold);padding:1px 7px;border-radius:4px;background:rgba(234,179,8,.12);border:1px solid rgba(234,179,8,.28);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #dcPickerBody .tb-picker-item-tags,#panel-team_builder #tbPickerBody .tb-picker-item-tags,.tb-picker-body .tb-picker-item-tags{width:100%;margin-top:1px}
 #dcPickerBody .tb-picker-item-tags .detail-tags-row,#panel-team_builder #tbPickerBody .tb-picker-item-tags .detail-tags-row,.tb-picker-body .tb-picker-item-tags .detail-tags-row{flex-wrap:wrap;gap:4px;justify-content:flex-start;margin:0}
 #dcPickerBody .tb-picker-grid--rich .tb-picker-item,#panel-team_builder #tbPickerBody .tb-picker-grid--rich .tb-picker-item,.tb-picker-body .tb-picker-grid--rich .tb-picker-item{align-items:flex-start}
