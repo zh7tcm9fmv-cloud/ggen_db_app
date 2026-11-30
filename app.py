@@ -18355,7 +18355,7 @@ def _resolve_series_sp_material_layers(item_id):
     """Series SP chips/badges with blank master ResourceId → layered thumbs.
 
     - 24000001XXXX (ItemType 23 chips): Sp_Bg + Sp_Frame + logo_l_series_XXXX
-    - 24000002XXXX (ItemType 31 badges): Sp_Chara_Bg + Sp_Chara_Frame + logo
+    - 24000002XXXX / 25000001XXXX (ItemType 31 badges): Sp_Chara_Bg + Sp_Chara_Frame + logo
 
     XXXX is the series logo pad (e.g. 2100 → logo_l_series_2100).
     Client paints Sp_Bg at native offset (2,2) inside a 135x146 Sp_Frame plate,
@@ -18363,7 +18363,7 @@ def _resolve_series_sp_material_layers(item_id):
     """
     iid = normalize_id(item_id)
     m_chip = re.match(r'^24000001(\d+)$', iid)
-    m_badge = re.match(r'^24000002(\d+)$', iid)
+    m_badge = re.match(r'^(?:24000002|25000001)(\d+)$', iid)
     if m_chip:
         pad = f'{int(m_chip.group(1)):04d}'
         bg = _SP_SERIES_CHIP_BG
