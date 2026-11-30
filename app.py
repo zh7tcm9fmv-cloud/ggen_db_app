@@ -40725,11 +40725,12 @@ def api_banner_timeline_vote():
         return jsonify({'error': 'voter_ip_required'}), 403
     if not _bt_vote_gasha_allowed(gasha_id) or not _bt_vote_banner_enabled(gasha_id):
         return jsonify({'error': 'voting_disabled'}), 403
-    # Merge GitHub before mutating so this worker does not clobber peer votes on push.
-    try:
-        _banner_pool_votes_hydrate_from_remote(force=True)
-    except Exception as e:
-        print(f'banner_pool_votes: pre-vote hydrate failed: {e}')
+    # Do not force-hydrate GitHub on this request path. Live Railway used to
+    # download the vote snapshot (timeout=45s, retries) before every ballot
+    # write, so the UI waited on a slow round-trip; localhost has no
+    # GGEN_BANNER_VOTES_GITHUB_TOKEN and the same handler felt instant.
+    # Peer ballots are still merged on the throttled GET /votes hydrate
+    # and again in _banner_pool_votes_push_from_disk before a snapshot commit.
     data = _banner_pool_votes_load(hydrate=False)
     totals = data['totals']
     g_tot = totals.setdefault(gasha_id, {})
