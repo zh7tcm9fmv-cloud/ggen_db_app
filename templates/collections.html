@@ -325,7 +325,20 @@ Never share account credentials with any third-party site</p>
   <img src="{% if image_cdn %}{{ image_cdn }}/images/UI/UI_Battle_Button_Skill_Base.webp{% else %}/static/images/UI/UI_Battle_Button_Skill_Base.webp{% endif %}" alt="" aria-hidden="true" class="scroll-top-fab-ic" width="22" height="22" decoding="async" loading="lazy">
 </button>
 
-<div id="colPreviewModal" class="collections-preview-modal" hidden>
+<div class="whats-new-overlay" id="colMaxCpOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="colMaxCpAskTitle">
+    <div class="whats-new-card col-maxcp-modal-card" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close" id="colMaxCpAskClose" aria-label="Close"><span class="ui-close-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>
+      <div class="col-maxcp-modal-icon" aria-hidden="true">
+        <img class="col-maxcp-modal-ic" src="/static/images/UI/Profile/profile_achievements_list_icon_enhance.webp" alt="" width="48" height="34" decoding="async">
+      </div>
+      <h2 id="colMaxCpAskTitle">Would you like to find out your max CP squads?</h2>
+      <div class="col-maxcp-modal-actions">
+        <button type="button" class="collections-btn collections-btn--save" id="colMaxCpAskYes">Yes</button>
+        <button type="button" class="collections-btn" id="colMaxCpAskNo">Not now</button>
+      </div>
+    </div>
+  </div>
+  <div id="colPreviewModal" class="collections-preview-modal" hidden>
   <p class="collections-preview-msg" id="colPreviewMsg">If download does not start, long-press (mobile) or right-click the image and choose Save image.</p>
   <img id="colPreviewImg" alt="Collections Report">
   <div class="collections-preview-row">

@@ -1358,7 +1358,7 @@ async function ensureJpModeUnlockedForSwitch(l){const lc=(l||'').toUpperCase();i
 async function selLang(l){if(!(await ensureJpModeUnlockedForSwitch(l)))return;S.lang=l;persistLang(l);syncUiLangDocumentAttr();try{if(typeof window.__ggenInjectBrandFonts==='function')window.__ggenInjectBrandFonts()}catch(_){}try{if(typeof window.__ggenEnsureNotoForStageUi==='function')window.__ggenEnsureNotoForStageUi()}catch(_){}S._softListReload=1;try{instantBrowseInvalidate('*')}catch(_){}S.lrCacheKey=null;S.lrCacheData=null;S.btCacheKey=null;S.btCacheData=null;S.mlCacheKey=null;S.mlCacheData=null;S._btVoteStatusLoaded=false;S._browseFilters=null;S._bfMetaWarmKey=null;_dcStagesCache=null;_dcStagesFetchLang=null;S._browsePrimed={};S._browsePrefetchDone=0;try{_detailJsonPrefetchCache.clear()}catch(_){}invalidateBrowseFilterPanels();if(window.ESimulator)ESimulator.invalidate();if(window.GgenUnitBestPilots&&typeof GgenUnitBestPilots.onLangChange==='function')GgenUnitBestPilots.onLangChange();if(window.GgenGachaSim&&typeof GgenGachaSim.onLangChange==='function')GgenGachaSim.onLangChange();if(window.GgenKofiSupporterWall&&typeof GgenKofiSupporterWall.onLangChange==='function')GgenKofiSupporterWall.onLangChange();if(window.GgenSpInvestment&&typeof GgenSpInvestment.onLangChange==='function')void GgenSpInvestment.onLangChange();document.getElementById('langLabel').textContent=l;document.getElementById('langDropdown').classList.remove('active');renderLangDD();applyLang();buildTableHeaders();updateRoleFilterButtons();
 // Reload only the visible browse tab — other tabs load on switch (switchTab → reloadBrowseTab).
 (function(){const tab=S.currentTab;const browse={characters:1,units:1,supporters:1,stages:1,modifications:1};if(browse[tab]){primeBrowseTabIfNeeded(tab);S._browsePrimed[tab]=1}})();
-if(S.currentTab==='latest_release')tryLoadLatestRelease();if(S.currentTab==='banner_timeline')loadBannerTimeline();else if(S.currentTab==='master_league'){loadMasterLeague();mlApplyCalcLang()}else if(S.currentTab==='investment_priority')void loadInvestmentPriority();else if(S.currentTab==='develop')void loadDevelop();else if(S.currentTab==='game_news')void loadGameNews();if(S.currentTab==='gacha_sim')void loadGachaSim();if(S.currentTab==='ml_sim'){if(window.GgenMlSim&&typeof GgenMlSim.onLangChange==='function')void GgenMlSim.onLangChange();else void loadMlSim()}scheduleDeferredContentBootstraps(true);if(S.currentTab==='team_builder'){S._tbPickerRowCache=null;initTeamBuilder();void (async()=>{try{await _tbMaybeRestoreWorkBoard()}catch(_){};await tbRefreshSlottedUnitData();await tbAutoFillEmptyOptionParts({skipRender:true});renderTeamBuilder();setTimeout(tbPrimePickerCaches,0)})()}if(document.getElementById('tagModal').classList.contains('active')){if(S._tagModalMode==='series')fetchAndRenderSeriesModal();else if(S._currentTagStr)fetchAndRenderTagModal()}if(S.currentTab==='calculator'){await renderDcStageDropdown();await _dcRefreshSlottedEntityDataForLang()}else if(S.dc&&S.dc.atkSlots)void _dcRefreshSlottedEntityDataForLang();if(S.currentTab==='ranking')onRankingTabShown()}
+if(S.currentTab==='latest_release')tryLoadLatestRelease();if(S.currentTab==='banner_timeline')loadBannerTimeline();else if(S.currentTab==='master_league'){loadMasterLeague();mlApplyCalcLang()}else if(S.currentTab==='investment_priority')void loadInvestmentPriority();else if(S.currentTab==='develop')void loadDevelop();else if(S.currentTab==='game_news')void loadGameNews();if(S.currentTab==='gacha_sim')void loadGachaSim();if(S.currentTab==='ml_sim'){if(window.GgenMlSim&&typeof GgenMlSim.onLangChange==='function')void GgenMlSim.onLangChange();else void loadMlSim()}scheduleDeferredContentBootstraps(true);if(S.currentTab==='team_builder'){S._tbPickerRowCache=null;initTeamBuilder();void (async()=>{try{await _tbMaybeRestoreWorkBoard()}catch(_){};await tbRefreshSlottedUnitData();await tbAutoFillEmptyOptionParts({skipRender:true});renderTeamBuilder();setTimeout(tbPrimePickerCaches,0);try{await _tbMaybeAutorunMaxCpFromUrl()}catch(_){}})()}if(document.getElementById('tagModal').classList.contains('active')){if(S._tagModalMode==='series')fetchAndRenderSeriesModal();else if(S._currentTagStr)fetchAndRenderTagModal()}if(S.currentTab==='calculator'){await renderDcStageDropdown();await _dcRefreshSlottedEntityDataForLang()}else if(S.dc&&S.dc.atkSlots)void _dcRefreshSlottedEntityDataForLang();if(S.currentTab==='ranking')onRankingTabShown()}
 document.addEventListener('click',e=>{if(!e.target.closest('.dc-stage-dd-wrap'))_dcCloseDcStageDd();if(!e.target.closest('.lang-selector'))document.getElementById('langDropdown').classList.remove('active');if(!e.target.closest('.rarity-filter-wrap')&&!e.target.closest('.role-filter-wrap')&&!e.target.closest('.source-filter-wrap')&&!e.target.closest('.terrain-filter-wrap')&&!e.target.closest('.debuff-filter-wrap')&&!e.target.closest('.mechanism-filter-wrap')&&!e.target.closest('.lineage-filter-wrap')&&!e.target.closest('.series-filter-wrap')&&!e.target.closest('.skill-filter-wrap')&&!e.target.closest('.ability-filter-wrap')&&!e.target.closest('#stageDiffWrap')&&!e.target.closest('#stageChallengeSeriesWrap'))closeAllFilterPanels()});
 function fillLrLockTexts(){const t1=document.getElementById('lrLockTitleEl'),t2=document.getElementById('lrLockHintEl'),b=document.getElementById('lrUnlockBtn');if(t1)t1.textContent=t('lr_lock_title');if(t2)t2.textContent=t('lr_lock_hint');if(b)b.textContent=t('lr_unlock_btn')}
 function setNavTabText(id,txt){const el=document.getElementById(id);if(!el)return;const sp=el.querySelector('.nav-tab-label');if(sp)sp.textContent=txt;else el.textContent=txt}
@@ -15956,7 +15956,7 @@ return;
 if(S.tb.pickerSort==null)S.tb.pickerSort='rarity';
 if(S.tb.pickerSortDir==null)S.tb.pickerSortDir='desc';
 if(!Array.isArray(S.tb.pickerWeaponAttr))S.tb.pickerWeaponAttr=[];
-if(S.tb.useCollections==null)S.tb.useCollections=false;if(S.tb.collectionsSlotIdx===undefined)S.tb.collectionsSlotIdx=null;if(!S.tb._collectionsSlotHydrated){S.tb._collectionsSlotHydrated=true;try{const _csi=localStorage.getItem('ggen_tb_collections_slot');if(_csi!=null&&_csi!==''){const _n=parseInt(_csi,10);if(!isNaN(_n)&&_n>=0&&_n<5){let _ok=false;try{const _a=JSON.parse(localStorage.getItem('ggen_collections_saves_v1')||'null');_ok=!!(Array.isArray(_a)&&_a[_n]&&_a[_n].data)}catch(_e){_ok=false}if(_ok){S.tb.collectionsSlotIdx=_n;S.tb.useCollections=true}else{S.tb.collectionsSlotIdx=null;S.tb.useCollections=false;try{localStorage.removeItem('ggen_tb_collections_slot')}catch(_e2){}}}}}catch(_){}}
+if(S.tb.useCollections==null)S.tb.useCollections=false;if(S.tb.collectionsSlotIdx===undefined)S.tb.collectionsSlotIdx=null;if(!S.tb._collectionsSlotHydrated){S.tb._collectionsSlotHydrated=true;try{let _csi=null;try{const _q=new URLSearchParams(location.search||'');_csi=_q.get('syncSlot')||_q.get('colSlot')||_q.get('slot')}catch(_qe){_csi=null}if(_csi==null||_csi===''){try{_csi=localStorage.getItem('ggen_tb_collections_slot')}catch(_ls){_csi=null}}if(_csi!=null&&_csi!==''){const _n=parseInt(_csi,10);if(!isNaN(_n)&&_n>=0&&_n<5){let _ok=false;try{const _a=JSON.parse(localStorage.getItem('ggen_collections_saves_v1')||'null');_ok=!!(Array.isArray(_a)&&_a[_n]&&_a[_n].data)}catch(_e){_ok=false}if(_ok){S.tb.collectionsSlotIdx=_n;S.tb.useCollections=true;try{localStorage.setItem('ggen_tb_collections_slot',String(_n))}catch(_ps){}}else{S.tb.collectionsSlotIdx=null;S.tb.useCollections=false;try{localStorage.removeItem('ggen_tb_collections_slot')}catch(_e2){}}}}}catch(_){}}
 if(!S.tb.supBySide){
 const legId=S.tb.supporterId!=null?S.tb.supporterId:null;
 const legData=S.tb.supporterData||null;
@@ -18097,27 +18097,367 @@ if(boost){boost.hidden=!showBoost;boost.disabled=false;boost.title=t('tb_max_cp_
 if(boostLbl)boostLbl.textContent=t('tb_max_cp_boost')||'500,000';
 box.hidden=false;
 }
-function _tbMaxCpSetBusyUi(on,msg){const btn=document.getElementById('tbBtnMaxCp');const lbl=document.getElementById('tbBtnMaxCpLbl');if(btn){btn.disabled=!!on;btn.classList.toggle('is-busy',!!on);if(msg)btn.title=msg}if(lbl&&msg)lbl.textContent=msg}
+
+function _tbEaseInOutCubic(t){t=Math.max(0,Math.min(1,Number(t)||0));return t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function _tbMaxCpPrefersReducedMotion(){try{return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(_){return false}}
+function _tbEnsureMaxCpProgressDom(){
+  let box=document.getElementById('tbMaxCpProgress');
+  if(box)return box;
+  box=document.createElement('div');
+  box.id='tbMaxCpProgress';
+  box.className='tb-maxcp-progress';
+  box.hidden=true;
+  box.setAttribute('aria-hidden','true');
+  box.setAttribute('role','status');
+  box.setAttribute('aria-live','polite');
+  box.innerHTML='<div class="tb-maxcp-progress-card"><div class="tb-maxcp-ring-wrap"><svg class="tb-maxcp-ring" viewBox="0 0 110 110" width="110" height="110" aria-hidden="true"><circle class="tb-maxcp-ring-track" cx="55" cy="55" r="37"></circle><circle class="tb-maxcp-ring-fill" cx="55" cy="55" r="37" pathLength="1"></circle></svg><div class="tb-maxcp-ring-value"><span class="tb-maxcp-ring-num">0</span><span class="tb-maxcp-ring-unit">%</span></div></div><p class="tb-maxcp-progress-caption" id="tbMaxCpProgressCaption">Max CP</p></div>';
+  document.body.appendChild(box);
+  return box;
+}
+function _tbPaintMaxCpProgress(pct,caption){
+  const box=_tbEnsureMaxCpProgressDom();
+  const fill=box.querySelector('.tb-maxcp-ring-fill');
+  const num=box.querySelector('.tb-maxcp-ring-num');
+  const cap=document.getElementById('tbMaxCpProgressCaption')||box.querySelector('.tb-maxcp-progress-caption');
+  const p=Math.max(0,Math.min(100,pct));
+  const shown=Math.floor(p);
+  if(fill)fill.style.strokeDashoffset=String(1-(p/100));
+  if(num)num.textContent=String(shown);
+  if(cap&&caption)cap.textContent=caption;
+  box.setAttribute('aria-valuenow',String(shown));
+  box.setAttribute('aria-valuemin','0');
+  box.setAttribute('aria-valuemax','100');
+}
+function _tbStopMaxCpProgressAnim(){
+  const st=S.tb&&S.tb._maxCpProg;
+  if(!st)return;
+  if(st.raf){try{cancelAnimationFrame(st.raf)}catch(_){}}
+  if(st.waitTimer){try{clearInterval(st.waitTimer)}catch(_){}}
+  st.raf=0;st.waitTimer=0;
+}
+function _tbHideMaxCpProgress(){
+  _tbStopMaxCpProgressAnim();
+  if(S.tb)S.tb._maxCpProg=null;
+  const box=document.getElementById('tbMaxCpProgress');
+  if(!box)return;
+  box.hidden=true;
+  box.setAttribute('aria-hidden','true');
+}
+function _tbAnimateMaxCpProgressTo(target,opts){
+  opts=opts||{};
+  initTeamBuilder();
+  const st=S.tb._maxCpProg||(S.tb._maxCpProg={shown:0,target:0,raf:0,waitTimer:0,caption:'',t0:0,from:0,delay:0,dur:0,hold:0,done:null});
+  const caption=opts.caption||st.caption||'';
+  st.caption=caption;
+  st.target=Math.max(0,Math.min(100,Number(target)||0));
+  const reduced=_tbMaxCpPrefersReducedMotion();
+  const finish=()=>{
+    st.shown=st.target;
+    st.raf=0;
+    _tbPaintMaxCpProgress(st.shown,st.caption);
+    if(typeof st.done==='function'){const d=st.done;st.done=null;try{d()}catch(_){}}
+  };
+  if(reduced||opts.instant){finish();return Promise.resolve()}
+  /* Reference circular-progress: 1400ms easeInOutCubic; first grow waits 12% then eases 12–70%. */
+  const first=!!opts.fromZero || st.shown<=0.01;
+  const total=1400;
+  st.delay=first?total*0.12:0;
+  st.dur=first?total*0.58:Math.max(280,Math.min(812,total*0.58));
+  st.from=st.shown;
+  st.t0=(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();
+  if(st.raf){try{cancelAnimationFrame(st.raf)}catch(_){}}
+  return new Promise(resolve=>{
+    const prev=st.done;
+    st.done=function(){if(typeof prev==='function')try{prev()}catch(_){};resolve()};
+    const tick=now=>{
+      const t=now-st.t0;
+      if(t<st.delay){
+        st.shown=st.from;
+        _tbPaintMaxCpProgress(st.shown,st.caption);
+        st.raf=requestAnimationFrame(tick);
+        return;
+      }
+      const u=_tbEaseInOutCubic(Math.max(0,Math.min(1,(t-st.delay)/st.dur)));
+      st.shown=st.from+(st.target-st.from)*u;
+      _tbPaintMaxCpProgress(st.shown,st.caption);
+      if(u>=1){finish();return}
+      st.raf=requestAnimationFrame(tick);
+    };
+    st.raf=requestAnimationFrame(tick);
+  });
+}
+function _tbShowMaxCpProgress(caption){
+  const box=_tbEnsureMaxCpProgressDom();
+  box.hidden=false;
+  box.setAttribute('aria-hidden','false');
+  initTeamBuilder();
+  _tbStopMaxCpProgressAnim();
+  S.tb._maxCpProg={shown:0,target:0,raf:0,waitTimer:0,caption:caption||(t('tb_max_cp_working')||'Max CP'),t0:0,from:0,delay:0,dur:0,hold:0,done:null};
+  _tbPaintMaxCpProgress(0,S.tb._maxCpProg.caption);
+  void _tbAnimateMaxCpProgressTo(8,{fromZero:true,caption:S.tb._maxCpProg.caption});
+}
+function _tbSetMaxCpProgress(pct,caption){
+  if(!(S.tb&&S.tb._maxCpProg))_tbShowMaxCpProgress(caption);
+  void _tbAnimateMaxCpProgressTo(pct,{caption:caption});
+}
+function _tbStartMaxCpSearchWait(caption){
+  initTeamBuilder();
+  const st=S.tb._maxCpProg;
+  if(!st)return;
+  if(st.waitTimer){try{clearInterval(st.waitTimer)}catch(_){}}
+  const start=(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();
+  const from=Math.max(st.shown,22);
+  const cap=72;
+  const span=10000;
+  st.caption=caption||st.caption;
+  st.waitTimer=setInterval(function(){
+    if(!(S.tb&&S.tb._maxCpProg===st))return;
+    const now=(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();
+    const u=_tbEaseInOutCubic(Math.max(0,Math.min(1,(now-start)/span)));
+    const p=from+(cap-from)*u;
+    if(p>st.target){st.target=p;st.shown=p;_tbPaintMaxCpProgress(st.shown,st.caption)}
+    if(u>=1){try{clearInterval(st.waitTimer)}catch(_){};st.waitTimer=0}
+  },80);
+}
+async function _tbFinishMaxCpProgress(){
+  if(S.tb&&S.tb._maxCpProg)S.tb._maxCpProg._finishing=true;
+  _tbStopMaxCpProgressAnim();
+  await _tbAnimateMaxCpProgressTo(100);
+  await new Promise(r=>setTimeout(r,_tbMaxCpPrefersReducedMotion()?0:280));
+  _tbHideMaxCpProgress();
+}
+async function _tbMaybeAutorunMaxCpFromUrl(){
+  initTeamBuilder();
+  let run=false;
+  try{
+    const q=new URLSearchParams(location.search||'');
+    const v=String(q.get('maxcp')||'').toLowerCase();
+    run=v==='1'||v==='true'||v==='yes';
+    if(run){
+      q.delete('maxcp');
+      const qs=q.toString();
+      const next=location.pathname+(qs?('?'+qs):'')+(location.hash||'');
+      try{history.replaceState(null,'',next)}catch(_){}
+    }
+  }catch(_){}
+  try{
+    if(sessionStorage.getItem('ggen_tb_autorun_maxcp')==='1'){run=true;sessionStorage.removeItem('ggen_tb_autorun_maxcp')}
+  }catch(_){}
+  if(!run)return;
+  if(typeof tbFillMaxCpFromCollections==='function')await tbFillMaxCpFromCollections();
+}
+async function _tbPrefetchMaxCpAssets(squads){
+  const unitMap=new Map();
+  const charMap=new Map();
+  const suppMap=new Map();
+  const opMap=new Map();
+  const jobs=[];
+  const take=(p,onok)=>{jobs.push(Promise.resolve(p).then(onok).catch(()=>null))};
+  for(const squad of squads||[]){
+    if(!squad)continue;
+    const sid=squad.supporter_id!=null?String(squad.supporter_id):'';
+    if(sid){
+      const lb=Math.min(3,Math.max(0,squad.supporter_lb|0));
+      const lv=Math.min(100,Math.max(1,squad.supporter_level|0||100));
+      const key=sid+'|'+lb+'|'+lv;
+      if(!suppMap.has(key)){
+        suppMap.set(key,null);
+        const url=`/api/supporter/${encodeURIComponent(sid)}?lang=${S.lang}&level=${lv}&lb_tier=${lb}`;
+        take(_ggenFetchSupporterDetail(url),d=>{suppMap.set(key,d&&!d.error?d:null)});
+      }
+    }
+    for(const row of squad.slots||[]){
+      if(!row||!row.unit_id)continue;
+      const uid=String(row.unit_id);
+      if(!unitMap.has(uid)){
+        unitMap.set(uid,null);
+        take(fetchDetailPayload('unit',uid,{}),d=>{unitMap.set(uid,d&&!d.error?d:null)});
+      }
+      const cid=row.char_id!=null?String(row.char_id):'';
+      if(cid&&!charMap.has(cid)){
+        charMap.set(cid,null);
+        take(fetchDetailPayload('character',cid,{}),d=>{charMap.set(cid,d&&!d.error?d:null)});
+      }
+      if(!opMap.has(uid)){
+        opMap.set(uid,null);
+        take(_tbEnsureOpRowsForUnit(uid),rows=>{opMap.set(uid,rows||[])});
+      }
+    }
+  }
+  if(jobs.length)await Promise.all(jobs);
+  return {unitMap,charMap,suppMap,opMap};
+}
+function _tbMaxCpSetBusyUi(on,msg){const btn=document.getElementById('tbBtnMaxCp');const lbl=document.getElementById('tbBtnMaxCpLbl');if(btn){btn.disabled=!!on;btn.classList.toggle('is-busy',!!on);if(msg)btn.title=msg}if(lbl&&msg)lbl.textContent=msg;if(on){if(!(S.tb&&S.tb._maxCpProg))_tbShowMaxCpProgress(msg);else if(msg){const st=S.tb._maxCpProg;st.caption=msg;_tbPaintMaxCpProgress(st.shown,msg)}}else if(!(S.tb&&S.tb._maxCpProg&&S.tb._maxCpProg._finishing)){_tbHideMaxCpProgress()}}
 function _tbPaintTeamPanelV(v){const el=document.getElementById('tbTeamPanelV');if(!el)return;const n=Number(v);if(!(n>0)){el.hidden=true;el.innerHTML='';return}let num=el.querySelector('.detail-panel-v-num');if(!num||!el.querySelector('.detail-panel-v-plate')){el.innerHTML=_detailPanelVShellHtml(n,'total');num=el.querySelector('.detail-panel-v-num')}else{const lab=el.querySelector('.detail-panel-v-label');if(lab)lab.textContent=_detailPanelVLabelText('total');if(!el.querySelector('.detail-panel-v-breaker')){const row=el.querySelector('.detail-panel-v-label-row');if(row)row.insertAdjacentHTML('afterend','<div class="detail-panel-v-breaker" aria-hidden="true"></div>')}}el.hidden=false;if(num)num.textContent=fmtN(n)}
 async function _tbRefreshTeamPanelV(){initTeamBuilder();const gen=(S.tb._panelVGen=(S.tb._panelVGen|0)+1);let total=0;const jobs=[];const goOn=!!S.tb.grandOffensive;for(let si=1;si<=2;si++){const squ=S.tb.squads[si];const se=S.tb.supBySide[si];const sid=se&&se.id?String(se.id):'';const slb=se?Math.min(3,Math.max(0,se.lbTier|0)):3;const slv=se?Math.min(100,Math.max(1,se.level!=null?se.level|0:100)):100;if(!squ||!Array.isArray(squ.slots))continue;for(let i=0;i<squ.slots.length;i++){const sl=squ.slots[i];if(!sl||!sl.unitId||!sl.charId)continue;const lb=Math.min(3,Math.max(0,sl.lbTier|0));const mode=_tbSlotUnitPanelMode(sl);const opId=sl.optionParts&&sl.optionParts[0]&&sl.optionParts[0].id;const mlOn=_tbUnitGetsMasterLeagueBuff(sl.unitData);jobs.push(_tbPanelFusedSlot(sl.unitId,sl.charId,lb,mode,opId,sid,slb,slv,_tbSlotCharPanelOn(sl)?'sp':'n',mlOn,goOn,_tbSlotUltAlt(sl)).then(r=>{total+=(r&&r.f)||0}))}}await Promise.all(jobs);if(S.tb&&(S.tb._panelVGen|0)===gen)_tbPaintTeamPanelV(total)}
 async function _tbUltimateUnitIdSet(){if(S.tb&&S.tb._ultUnitIds instanceof Set)return S.tb._ultUnitIds;const rows=await _dcFetchAllListRows('/api/units','rarity=ALL');const s=new Set();for(const row of rows||[]){if(row&&row.is_ultimate)s.add(String(row.id))}if(S.tb)S.tb._ultUnitIds=s;return s}
 function _tbMaxCpLbForUnit(id,requestedLb,isUlt){if(isUlt)return 0;const n=requestedLb!=null?parseInt(requestedLb,10):3;if(isNaN(n)||n<0)return 3;return Math.max(0,Math.min(3,n))}
-async function _tbLoadMaxCpUnitIds(useCol,owned){const ult=await _tbUltimateUnitIdSet();if(useCol){return _tbCollectionsOwnedIds(owned.units).map(id=>{const isUlt=ult.has(String(id));const row={id,lb:_tbMaxCpLbForUnit(id,_tbCollectionsLb(owned.units,id),isUlt)};if(isUlt)row.ult_alt=_tbCollectionsUltAlt(owned,id);return row})}const rows=await _dcFetchAllListRows('/api/units','rarity=ALL');const out=[];const seen=new Set();for(const row of rows||[]){const id=String(row&&row.id||'');if(!id||seen.has(id))continue;if(row.is_transform_alternate)continue;const isUlt=!!row.is_ultimate||ult.has(id);seen.add(id);out.push({id,lb:_tbMaxCpLbForUnit(id,3,isUlt)})}return out}
+async function _tbLoadMaxCpUnitIds(useCol,owned){if(useCol){return _tbCollectionsOwnedIds(owned.units).map(id=>{const alt=_tbCollectionsUltAlt(owned,id);const row={id,lb:_tbMaxCpLbForUnit(id,_tbCollectionsLb(owned.units,id),false)};if(alt)row.ult_alt=alt;return row})}const ult=await _tbUltimateUnitIdSet();const rows=await _dcFetchAllListRows('/api/units','rarity=ALL');const out=[];const seen=new Set();for(const row of rows||[]){const id=String(row&&row.id||'');if(!id||seen.has(id))continue;if(row.is_transform_alternate)continue;const isUlt=!!row.is_ultimate||ult.has(id);seen.add(id);out.push({id,lb:_tbMaxCpLbForUnit(id,3,isUlt)})}return out}
 async function _tbLoadMaxCpSupporterIds(useCol,owned){if(useCol)return _tbCollectionsOwnedIds(owned.supporters).map(id=>{const lb=_tbCollectionsLb(owned.supporters,id);return{id,lb:lb!=null?lb:0,level:100}});const rows=await _dcFetchAllListRows('/api/supporters','rarity=ALL');const out=[];const seen=new Set();for(const row of rows||[]){const id=String(row&&row.id||'');if(!id||seen.has(id))continue;seen.add(id);out.push({id,lb:3,level:100})}return out}
-async function _tbApplyMaxCpSquad(si,squad){if(!squad||!Array.isArray(squad.slots))return;const squ=S.tb.squads[si];for(let i=0;i<5;i++)squ.slots[i]=_tbEmptySlot();const sid=squad.supporter_id!=null?String(squad.supporter_id):'';if(sid){try{const lb=Math.min(3,Math.max(0,squad.supporter_lb|0));const lv=Math.min(100,Math.max(1,squad.supporter_level|0||100));const d=await _ggenFetchSupporterDetail(`/api/supporter/${encodeURIComponent(sid)}?lang=${S.lang}&level=${lv}&lb_tier=${lb}`);S.tb.supBySide[si]={id:sid,data:d&&!d.error?d:null,lbTier:lb,level:lv}}catch(_){S.tb.supBySide[si]={id:null,data:null,lbTier:3,level:100}}}else{S.tb.supBySide[si]={id:null,data:null,lbTier:3,level:100}}for(let i=0;i<Math.min(5,squad.slots.length);i++){const row=squad.slots[i];const sl=squ.slots[i];if(!row||!row.unit_id)continue;const uid=String(row.unit_id);let d=null;try{d=await fetchDetailPayload('unit',uid,{})}catch(_){d=null}if(!d||d.error)continue;const lbUse=_tbMaxCpLbForUnit(uid,row.lb,!!d.is_ultimate);const modeUse=row.mode==='sp'?'sp':(row.mode==='ssp'?'ssp':'normal');sl.lbTier=lbUse;sl.unitStatMode=modeUse;await _tbAssignUnitDataToSlot(sl,d,uid);sl.lbTier=lbUse;sl.unitStatMode=modeUse;let cid=row.char_id!=null?String(row.char_id):'';if(_tbUnitIsSd(d)){const rc=d.recommend_character&&d.recommend_character.id?String(d.recommend_character.id):'';if(!(cid&&rc&&cid===rc))cid=''}if(cid){try{const cd=await fetchDetailPayload('character',cid,{});if(cd&&!cd.error){sl.charId=cid;sl.charData=cd;sl.charStatMode=(row.csp&&_tbCharCanSp(cd))?'sp':'normal';_tbSyncSlotCondPassives(sl)}}catch(_){}}const oid=parseInt(row.op_id,10);if(oid>0){try{const rows=await _tbEnsureOpRowsForUnit(uid);const op=(rows||[]).find(r=>String(r.id)===String(oid));if(op)sl.optionParts=[op];else sl.optionParts=[{id:oid,rarity:''}]}catch(_){sl.optionParts=[{id:oid,rarity:''}]}}}
+async function _tbApplyMaxCpSquad(si,squad,pref){
+  if(!squad||!Array.isArray(squad.slots))return;
+  const squ=S.tb.squads[si];
+  for(let i=0;i<5;i++)squ.slots[i]=_tbEmptySlot();
+  const sid=squad.supporter_id!=null?String(squad.supporter_id):'';
+  const bag=pref||{};
+  const unitMap=bag.unitMap||new Map();
+  const charMap=bag.charMap||new Map();
+  const suppMap=bag.suppMap||new Map();
+  const opMap=bag.opMap||new Map();
+  if(sid){
+    try{
+      const lb=Math.min(3,Math.max(0,squad.supporter_lb|0));
+      const lv=Math.min(100,Math.max(1,squad.supporter_level|0||100));
+      const key=sid+'|'+lb+'|'+lv;
+      let d=suppMap.has(key)?suppMap.get(key):null;
+      if(d==null){
+        d=await _ggenFetchSupporterDetail(`/api/supporter/${encodeURIComponent(sid)}?lang=${S.lang}&level=${lv}&lb_tier=${lb}`);
+      }
+      S.tb.supBySide[si]={id:sid,data:d&&!d.error?d:null,lbTier:lb,level:lv}
+    }catch(_){
+      S.tb.supBySide[si]={id:null,data:null,lbTier:3,level:100}
+    }
+  }else{
+    S.tb.supBySide[si]={id:null,data:null,lbTier:3,level:100}
+  }
+  for(let i=0;i<Math.min(5,squad.slots.length);i++){
+    const row=squad.slots[i];
+    const sl=squ.slots[i];
+    if(!row||!row.unit_id)continue;
+    const uid=String(row.unit_id);
+    let d=unitMap.has(uid)?unitMap.get(uid):null;
+    if(d==null){
+      try{d=await fetchDetailPayload('unit',uid,{})}catch(_){d=null}
+    }
+    if(!d||d.error)continue;
+    const lbUse=_tbMaxCpLbForUnit(uid,row.lb,!!d.is_ultimate);
+    const modeUse=row.mode==='sp'?'sp':(row.mode==='ssp'?'ssp':'normal');
+    sl.lbTier=lbUse;
+    sl.unitStatMode=modeUse;
+    await _tbAssignUnitDataToSlot(sl,d,uid);
+    sl.lbTier=lbUse;
+    sl.unitStatMode=modeUse;
+    let cid=row.char_id!=null?String(row.char_id):'';
+    if(_tbUnitIsSd(d)){
+      const rc=d.recommend_character&&d.recommend_character.id?String(d.recommend_character.id):'';
+      if(!(cid&&rc&&cid===rc))cid='';
+    }
+    if(cid){
+      try{
+        let cd=charMap.has(cid)?charMap.get(cid):null;
+        if(cd==null)cd=await fetchDetailPayload('character',cid,{});
+        if(cd&&!cd.error){
+          sl.charId=cid;
+          sl.charData=cd;
+          sl.charStatMode=(row.csp&&_tbCharCanSp(cd))?'sp':'normal';
+          _tbSyncSlotCondPassives(sl)
+        }
+      }catch(_){}
+    }
+    const oid=parseInt(row.op_id,10);
+    if(oid>0){
+      try{
+        let rows=opMap.has(uid)?opMap.get(uid):null;
+        if(rows==null)rows=await _tbEnsureOpRowsForUnit(uid);
+        const op=(rows||[]).find(r=>String(r.id)===String(oid));
+        if(op)sl.optionParts=[op];
+        else sl.optionParts=[{id:oid,rarity:''}]
+      }catch(_){
+        sl.optionParts=[{id:oid,rarity:''}]
+      }
+    }
+  }
 }
 async function _tbPostMaxCp(units,supporters,opts){const body={units,supporters,squads:2};if(opts&&opts.catalog_ssp)body.catalog_ssp=true;const r=await fetch('/api/panel/maxcp',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify(body)});if(!r.ok)throw new Error('maxcp '+r.status);return r.json()}
-async function _tbRunMaxCpFill(opts){const catalog=!!(opts&&opts.catalog_ssp);const gate=_tbMaxCpReady();if(!gate.ok&&!catalog){_tbSyncMaxCpBtnDom();return null}const prevTip=gate.tip||t('tb_max_cp_tip')||t('tb_max_cp')||'Max CP';const owned=_tbCollectionsOwned();{const slots=_tbReadCollectionsSaveSlots();const slot=slots[S.tb.collectionsSlotIdx|0];const who=_tbCollectionsSlotCountLabel(slot)||'Collections';_tbMaxCpSetBusyUi(true,`${t('tb_max_cp_working')||'…'} · ${who}`)}let unitEntries=await _tbLoadMaxCpUnitIds(true,owned);// Next keeps strong owned UR; server may place catalog SSR/lower LB3 SSP on weak slots.
-if(!unitEntries.length){_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');_tbSyncMaxCpBtnDom();return null}if(unitEntries.length<5){_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');_tbSyncMaxCpBtnDom();return null}let sEntries=await _tbLoadMaxCpSupporterIds(true,owned);if(!sEntries.length){_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');_tbSyncMaxCpBtnDom();return null}_tbMaxCpSetBusyUi(true,`${t('tb_max_cp_working')||'…'} search`);const data=await _tbPostMaxCp(unitEntries,sEntries,{catalog_ssp:catalog});const squads=(data&&data.squads)||[];if(!squads.length){_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');const btn=document.getElementById('tbBtnMaxCp');if(btn)btn.title=t('tb_max_cp_fail')||prevTip;return null}for(let si=1;si<=2;si++){const squ=S.tb.squads[si];for(let i=0;i<5;i++)squ.slots[i]=_tbEmptySlot();S.tb.supBySide[si]={id:null,data:null,lbTier:3,level:100}}for(let i=0;i<Math.min(2,squads.length);i++){_tbMaxCpSetBusyUi(true,`${t('tb_max_cp_working')||'…'} squad ${i+1}`);await _tbApplyMaxCpSquad(i+1,squads[i])}
-// Strip duplicate SSR/UR first, then autofill any empty OP — Max CP must not leave a kit bare.
-try{_tbDedupeOptionPartsAcrossTeam()}catch(_){}
-try{await tbAutoFillEmptyOptionParts({skipRender:true})}catch(_){}
-S.tb._leaderApplyCache={};tbInvalidateTbPickerUnitCache();renderTeamBuilder();
-// Prefer server Max CP total for the plate + advice (client fused recount can under-count SSP/OP).
-const serverTotal=Number(data&&data.total)||0;
-if(serverTotal>0){_tbPaintTeamPanelV(serverTotal);if(data){data.total=serverTotal;const gap=(Array.isArray(data.advice)?data.advice:[]).find(a=>a&&a.id==='gap');if(gap){gap.have=serverTotal;gap.need=Math.max(0,(Number(data.target)||TB_MAXCP_TARGET)-serverTotal);gap.target=Number(data.target)||TB_MAXCP_TARGET}}}
-else{try{await _tbRefreshTeamPanelV()}catch(_){}}
-return{data,prevTip}}
+async function _tbRunMaxCpFill(opts){
+  const catalog=!!(opts&&opts.catalog_ssp);
+  const gate=_tbMaxCpReady();
+  if(!gate.ok&&!catalog){
+    _tbSyncMaxCpBtnDom();
+    return null
+  }
+  const prevTip=gate.tip||t('tb_max_cp_tip')||t('tb_max_cp')||'Max CP';
+  const owned=_tbCollectionsOwned();
+  {
+    const slots=_tbReadCollectionsSaveSlots();
+    const slot=slots[S.tb.collectionsSlotIdx|0];
+    const who=_tbCollectionsSlotCountLabel(slot)||'Collections';
+    _tbMaxCpSetBusyUi(true,`${t('tb_max_cp_working')||'…'} · ${who}`);
+    _tbSetMaxCpProgress(16,`${t('tb_max_cp_working')||'…'} · ${who}`);
+  }
+  let unitEntries=await _tbLoadMaxCpUnitIds(true,owned);
+  // Next keeps strong owned UR;
+  // server may place catalog SSR/lower LB3 SSP on weak slots.
+  if(!unitEntries.length){
+    _tbHideMaxCpProgress();
+    _tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');
+    _tbSyncMaxCpBtnDom();
+    return null
+  }
+  if(unitEntries.length<5){
+    _tbHideMaxCpProgress();
+    _tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');
+    _tbSyncMaxCpBtnDom();
+    return null
+  }
+  let sEntries=await _tbLoadMaxCpSupporterIds(true,owned);
+  if(!sEntries.length){
+    _tbHideMaxCpProgress();
+    _tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');
+    _tbSyncMaxCpBtnDom();
+    return null
+  }
+  const searchMsg=`${t('tb_max_cp_working')||'…'} search`;
+  _tbMaxCpSetBusyUi(true,searchMsg);
+  _tbSetMaxCpProgress(22,searchMsg);
+  _tbStartMaxCpSearchWait(searchMsg);
+  const data=await _tbPostMaxCp(unitEntries,sEntries,{catalog_ssp:catalog});
+  if(S.tb&&S.tb._maxCpProg&&S.tb._maxCpProg.waitTimer){try{clearInterval(S.tb._maxCpProg.waitTimer)}catch(_){};S.tb._maxCpProg.waitTimer=0}
+  const squads=(data&&data.squads)||[];
+  if(!squads.length){
+    _tbHideMaxCpProgress();
+    _tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');
+    const btn=document.getElementById('tbBtnMaxCp');
+    if(btn)btn.title=t('tb_max_cp_fail')||prevTip;
+    return null
+  }
+  _tbSetMaxCpProgress(78,`${t('tb_max_cp_working')||'…'} squads`);
+  const pref=await _tbPrefetchMaxCpAssets(squads);
+  for(let si=1;si<=2;si++){
+    const squ=S.tb.squads[si];
+    for(let i=0;i<5;i++)squ.slots[i]=_tbEmptySlot();
+    S.tb.supBySide[si]={id:null,data:null,lbTier:3,level:100}
+  }
+  for(let i=0;i<Math.min(2,squads.length);i++){
+    _tbMaxCpSetBusyUi(true,`${t('tb_max_cp_working')||'…'} squad ${i+1}`);
+    _tbSetMaxCpProgress(i===0?86:93,`${t('tb_max_cp_working')||'…'} squad ${i+1}`);
+    await _tbApplyMaxCpSquad(i+1,squads[i],pref)
+  }
+  // Strip duplicate SSR/UR first, then autofill any empty OP — Max CP must not leave a kit bare.
+  try{_tbDedupeOptionPartsAcrossTeam()}catch(_){}
+  try{await tbAutoFillEmptyOptionParts({skipRender:true})}catch(_){}
+  S.tb._leaderApplyCache={};
+  tbInvalidateTbPickerUnitCache();
+  renderTeamBuilder();
+  // Prefer server Max CP total for the plate + advice (client fused recount can under-count SSP/OP).
+  const serverTotal=Number(data&&data.total)||0;
+  if(serverTotal>0){
+    _tbPaintTeamPanelV(serverTotal);
+    if(data){
+      data.total=serverTotal;
+      const gap=(Array.isArray(data.advice)?data.advice:[]).find(a=>a&&a.id==='gap');
+      if(gap){
+        gap.have=serverTotal;
+        gap.need=Math.max(0,(Number(data.target)||TB_MAXCP_TARGET)-serverTotal);
+        gap.target=Number(data.target)||TB_MAXCP_TARGET
+      }
+    }
+  }else{
+    try{await _tbRefreshTeamPanelV()}catch(_){}
+  }
+  await _tbFinishMaxCpProgress();
+  return {data,prevTip}
+}
 async function tbFillMaxCpFromCollections(){initTeamBuilder();if(S.tb._tbMaxCpBusy)return;const gate=_tbMaxCpReady();if(!gate.ok){_tbSyncMaxCpBtnDom();return}S.tb._tbMaxCpBusy=true;try{tbHideMaxCpAdvice()}catch(_){}_tbMaxCpSetBusyUi(true,t('tb_max_cp_working')||'…');try{const out=await _tbRunMaxCpFill({catalog_ssp:false});if(!out)return;S.tb._maxCpAdvice=out.data||null;try{tbShowMaxCpAdvice(out.data)}catch(_){};try{_tbPersistWorkBoard()}catch(_){};_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');const doneBtn=document.getElementById('tbBtnMaxCp');if(doneBtn)doneBtn.title=out.prevTip}catch(err){try{console.error('tbFillMaxCpFromCollections',err)}catch(_){}_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');const btn=document.getElementById('tbBtnMaxCp');if(btn)btn.title=(t('tb_max_cp_fail')||'Max CP failed')+': '+(err&&err.message?err.message:String(err))}finally{S.tb._tbMaxCpBusy=false;const lbl=document.getElementById('tbBtnMaxCpLbl');if(lbl)lbl.textContent=t('tb_max_cp')||'Max CP';_tbSyncMaxCpBtnDom()}}
 async function tbBoostMaxCpToTarget(){initTeamBuilder();if(S.tb._tbMaxCpBusy)return;S.tb._tbMaxCpBusy=true;const boost=document.getElementById('tbBtnMaxCpBoost');if(boost){boost.disabled=true}try{tbHideMaxCpAdvice()}catch(_){}_tbMaxCpSetBusyUi(true,t('tb_max_cp_boost_working')||t('tb_max_cp_working')||'…');try{const out=await _tbRunMaxCpFill({catalog_ssp:true});if(!out)return;const total=Number(out.data&&out.data.total)||0;const target=Number(out.data&&out.data.target)||TB_MAXCP_TARGET;S.tb._maxCpAdvice=(total<target)?(out.data||null):null;if(total<target){try{tbShowMaxCpAdvice(out.data)}catch(_){}}try{_tbPersistWorkBoard()}catch(_){};_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');const doneBtn=document.getElementById('tbBtnMaxCp');if(doneBtn)doneBtn.title=out.prevTip}catch(err){try{console.error('tbBoostMaxCpToTarget',err)}catch(_){}_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP')}finally{S.tb._tbMaxCpBusy=false;if(boost)boost.disabled=false;const lbl=document.getElementById('tbBtnMaxCpLbl');if(lbl)lbl.textContent=t('tb_max_cp')||'Max CP';_tbSyncMaxCpBtnDom()}}
 try{window.tbFillMaxCpFromCollections=tbFillMaxCpFromCollections;window.tbBoostMaxCpToTarget=tbBoostMaxCpToTarget;window.tbHideMaxCpAdvice=tbHideMaxCpAdvice;window.toggleTbUseCollections=toggleTbUseCollections;window.tbToggleCollectionsSyncFan=tbToggleCollectionsSyncFan;window.tbSelectCollectionsSyncSlot=tbSelectCollectionsSyncSlot}catch(_){}

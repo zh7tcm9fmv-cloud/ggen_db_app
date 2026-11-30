@@ -23,6 +23,9 @@
   --motion-dur-ripple:420ms;
   --motion-dur-quick:120ms;
   --motion-dur-standard:220ms;
+  /* Takayu circular-progress: 1400ms easeInOutCubic, stroke from 12 o'clock */
+  --motion-ease-in-out-cubic:cubic-bezier(0.65,0,0.35,1);
+  --motion-dur-circular-progress:1400ms;
   --motion-dur-modal:320ms;
   /* Detail morph off for now (owner) — keep tokens for a future snappy recipe. */
   --motion-dur-modal-morph:0ms;

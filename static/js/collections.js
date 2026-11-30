@@ -194,6 +194,11 @@
       load_slot_confirm: 'Replace this browser’s current Collections with “{name}”?',
       clear_slot_ok: 'Cleared slot {i}.',
       default_save_name: 'Collection {i}',
+      maxcp_shortcut: 'Max CP',
+      maxcp_shortcut_tip: 'Find max CP squads in Team Builder from this saved collection',
+      maxcp_ask: 'Would you like to find out your max CP squads?',
+      maxcp_ask_yes: 'Yes',
+      maxcp_ask_no: 'Not now',
       special_design: 'Special Design',
       classic: 'Classic',
       nav_section: 'Section',
@@ -345,6 +350,11 @@
       load_slot_confirm: '現在のコレクションを「{name}」で置き換えますか？',
       clear_slot_ok: 'スロット {i} をクリアしました。',
       default_save_name: 'コレクション {i}',
+      maxcp_shortcut: '最大CP',
+      maxcp_shortcut_tip: 'この保存済みコレクションでチーム編成を開き、最大CP編成を確認する',
+      maxcp_ask: '最大CP編成を確認しますか？',
+      maxcp_ask_yes: 'はい',
+      maxcp_ask_no: 'いまはしない',
       special_design: '特設デザイン',
       classic: 'Classic',
       nav_section: 'セクション',
@@ -494,6 +504,11 @@
       load_slot_confirm: '要用「{name}」取代目前的收藏嗎？',
       clear_slot_ok: '已清除欄位 {i}。',
       default_save_name: '收藏 {i}',
+      maxcp_shortcut: '最大 CP',
+      maxcp_shortcut_tip: '以這份已儲存收藏開啟隊伍編成，查看最大 CP 隊伍',
+      maxcp_ask: '要查看你的最大 CP 隊伍嗎？',
+      maxcp_ask_yes: '好',
+      maxcp_ask_no: '暫時不要',
       special_design: '特別設計',
       classic: 'Classic',
       nav_section: '區塊',
@@ -643,6 +658,11 @@
       load_slot_confirm: '要用「{name}」取代目前的收藏嗎？',
       clear_slot_ok: '已清除欄位 {i}。',
       default_save_name: '收藏 {i}',
+      maxcp_shortcut: '最大 CP',
+      maxcp_shortcut_tip: '以這份已儲存收藏開啟隊伍編成，查看最大 CP 隊伍',
+      maxcp_ask: '要查看你的最大 CP 隊伍嗎？',
+      maxcp_ask_yes: '好',
+      maxcp_ask_no: '暫時不要',
       special_design: '特別設計',
       classic: 'Classic',
       nav_section: '區塊',
@@ -787,6 +807,11 @@
       load_slot_confirm: '현재 브라우저 컬렉션을 “{name}”으로 바꿀까요?',
       clear_slot_ok: '슬롯 {i}을 비웠습니다.',
       default_save_name: '컬렉션 {i}',
+      maxcp_shortcut: '최대 CP',
+      maxcp_shortcut_tip: '이 저장된 컬렉션으로 팀 빌더를 열고 최대 CP 스쿼드를 확인합니다',
+      maxcp_ask: '최대 CP 스쿼드를 확인할까요?',
+      maxcp_ask_yes: '예',
+      maxcp_ask_no: '나중에',
       special_design: '특별 디자인',
       classic: '클래식',
       nav_section: '섹션',
@@ -6035,6 +6060,17 @@
           esc(t('save_slot_ph')) +
           '">' +
           codeNote +
+          (slot.data && slotCanMaxCp(slot.data)
+            ? '<button type="button" class="collections-btn collections-btn--maxcp" data-save-maxcp="' +
+              i +
+              '" title="' +
+              esc(t('maxcp_shortcut_tip')) +
+              '">' +
+              maxCpIconHtml() +
+              '<span>' +
+              esc(t('maxcp_shortcut')) +
+              '</span></button>'
+            : '') +
           '<button type="button" class="collections-btn" data-save-clear="' +
           i +
           '">' +
@@ -6110,10 +6146,109 @@
 
   function slotOwnedCount(data) {
     if (!data || typeof data !== 'object') return 0;
+    var c = slotUnitSuppCounts(data);
+    return c.units + c.supporters;
+  }
+
+  function slotUnitSuppCounts(data) {
+    if (!data || typeof data !== 'object') return { units: 0, supporters: 0 };
+    return {
+      units: Object.keys(data.u || data.units || {}).length,
+      supporters: Object.keys(data.s || data.supporters || {}).length
+    };
+  }
+
+  function slotCanMaxCp(data) {
+    var c = slotUnitSuppCounts(data);
+    return c.units >= 5 && c.supporters >= 1;
+  }
+
+  var MAXCP_ICON = '/static/images/UI/Profile/profile_achievements_list_icon_enhance.webp';
+
+  function maxCpIconUrl() {
+    return imgUrl(MAXCP_ICON);
+  }
+
+  function maxCpIconHtml(cls) {
     return (
-      Object.keys(data.u || data.units || {}).length +
-      Object.keys(data.s || data.supporters || {}).length
+      '<img class="' +
+      (cls || 'collections-maxcp-ic') +
+      '" src="' +
+      esc(maxCpIconUrl()) +
+      '" alt="" width="20" height="14" decoding="async">'
     );
+  }
+
+  function hideMaxCpAsk() {
+    var overlay = document.getElementById('colMaxCpOverlay');
+    if (!overlay) return;
+    overlay.classList.remove('active');
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.removeAttribute('data-maxcp-idx');
+    document.removeEventListener('keydown', onMaxCpAskEsc, true);
+  }
+
+  function onMaxCpAskEsc(ev) {
+    if (ev && ev.key === 'Escape') {
+      ev.preventDefault();
+      hideMaxCpAsk();
+    }
+  }
+
+  function goToTeamBuilderWithSlot(idx) {
+    try {
+      localStorage.setItem('ggen_tb_collections_slot', String(idx));
+    } catch (_) {}
+    try {
+      sessionStorage.setItem('ggen_tb_autorun_maxcp', '1');
+    } catch (_) {}
+    window.location.href =
+      '/tb?syncSlot=' + encodeURIComponent(idx) + '&maxcp=1';
+  }
+
+  function showMaxCpAsk(idx) {
+    var slots = readSaveSlots();
+    var slot = slots[idx];
+    if (!slot || !slotCanMaxCp(slot.data)) return;
+    var overlay = document.getElementById('colMaxCpOverlay');
+    if (!overlay) return;
+    overlay.setAttribute('data-maxcp-idx', String(idx));
+    var title = document.getElementById('colMaxCpAskTitle');
+    if (title) title.textContent = t('maxcp_ask');
+    var yes = document.getElementById('colMaxCpAskYes');
+    if (yes) yes.textContent = t('maxcp_ask_yes');
+    var no = document.getElementById('colMaxCpAskNo');
+    if (no) no.textContent = t('maxcp_ask_no');
+    var close = document.getElementById('colMaxCpAskClose');
+    if (close) close.setAttribute('aria-label', t('alipay_close') || 'Close');
+    var img = overlay.querySelector('.col-maxcp-modal-ic');
+    if (img) img.src = maxCpIconUrl();
+    overlay.classList.add('active');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.addEventListener('keydown', onMaxCpAskEsc, true);
+    if (yes) yes.focus();
+  }
+
+  function wireMaxCpAsk() {
+    var overlay = document.getElementById('colMaxCpOverlay');
+    if (!overlay || overlay._colMaxCpWired) return;
+    overlay._colMaxCpWired = true;
+    overlay.addEventListener('click', function (ev) {
+      if (ev.target === overlay) hideMaxCpAsk();
+    });
+    var close = document.getElementById('colMaxCpAskClose');
+    if (close) close.addEventListener('click', hideMaxCpAsk);
+    var no = document.getElementById('colMaxCpAskNo');
+    if (no) no.addEventListener('click', hideMaxCpAsk);
+    var yes = document.getElementById('colMaxCpAskYes');
+    if (yes) {
+      yes.addEventListener('click', function () {
+        var raw = overlay.getAttribute('data-maxcp-idx');
+        var idx = parseInt(raw, 10);
+        hideMaxCpAsk();
+        if (idx >= 0 && idx < SAVE_SLOT_COUNT) goToTeamBuilderWithSlot(idx);
+      });
+    }
   }
 
   function confirmShareSave() {
@@ -6164,6 +6299,7 @@
         code: pending.code || ''
       });
     }
+    if (slotCanMaxCp(nextData)) showMaxCpAsk(idx);
   }
 
   function persistSaveSlotName(i, name) {
@@ -6199,6 +6335,7 @@
     renderSaveSlots();
     var status = document.getElementById('colStatus');
     if (status) status.textContent = t('save_slot_ok', { name: name });
+    if (slotCanMaxCp(nextData)) showMaxCpAsk(i);
   }
 
   function loadCollectionSlot(i) {
@@ -6254,9 +6391,15 @@
       var wi = tEl.getAttribute('data-save-write');
       var li = tEl.getAttribute('data-save-load');
       var ci = tEl.getAttribute('data-save-clear');
+      var mi = tEl.getAttribute('data-save-maxcp');
+      if (mi == null && tEl.closest) {
+        var maxBtn = tEl.closest('[data-save-maxcp]');
+        if (maxBtn) mi = maxBtn.getAttribute('data-save-maxcp');
+      }
       if (wi != null) saveCollectionSlot(parseInt(wi, 10));
       else if (li != null) loadCollectionSlot(parseInt(li, 10));
       else if (ci != null) clearCollectionSlot(parseInt(ci, 10));
+      else if (mi != null) showMaxCpAsk(parseInt(mi, 10));
     });
     host.addEventListener('change', function (ev) {
       var tEl = ev.target;
@@ -6264,6 +6407,7 @@
       var ni = tEl.getAttribute('data-save-name');
       if (ni != null) persistSaveSlotName(parseInt(ni, 10), tEl.value);
     });
+    wireMaxCpAsk();
     var confirmBtn = document.getElementById('colShareSaveConfirm');
     if (confirmBtn) {
       confirmBtn.addEventListener('click', function () {

@@ -556,6 +556,18 @@
 <button type="button" id="tbBtnMaxCp" class="tb-btn-max-cp" onclick="tbFillMaxCpFromCollections()" title="Highest CP from Collections"><img class="tb-toolbar-ic tb-toolbar-ic--cp" src="{% if image_cdn %}{{ image_cdn }}/images/UI/Profile/profile_achievements_list_icon_enhance.webp{% else %}/static/images/UI/Profile/profile_achievements_list_icon_enhance.webp{% endif %}" alt="" width="20" height="14" loading="lazy" decoding="async" onerror="this.style.display='none'"><span id="tbBtnMaxCpLbl">Max CP</span></button>
 <div id="tbTeamPanelV" class="stat-card detail-panel-v-card tb-team-panel-v" hidden></div>
 </div>
+<div id="tbMaxCpProgress" class="tb-maxcp-progress" hidden aria-hidden="true" role="status" aria-live="polite">
+<div class="tb-maxcp-progress-card">
+<div class="tb-maxcp-ring-wrap">
+<svg class="tb-maxcp-ring" viewBox="0 0 110 110" width="110" height="110" aria-hidden="true">
+<circle class="tb-maxcp-ring-track" cx="55" cy="55" r="37"></circle>
+<circle class="tb-maxcp-ring-fill" cx="55" cy="55" r="37" pathLength="1"></circle>
+</svg>
+<div class="tb-maxcp-ring-value"><span class="tb-maxcp-ring-num">0</span><span class="tb-maxcp-ring-unit">%</span></div>
+</div>
+<p class="tb-maxcp-progress-caption" id="tbMaxCpProgressCaption">Max CP</p>
+</div>
+</div>
 <aside id="tbMaxCpAdvice" class="tb-maxcp-advice" hidden>
 <div class="tb-maxcp-advice-head"><span id="tbMaxCpAdviceTitle" class="tb-maxcp-advice-title"></span><button type="button" class="tb-maxcp-advice-close" id="tbMaxCpAdviceClose" onclick="tbHideMaxCpAdvice()" aria-label="Close">×</button></div>
 <p id="tbMaxCpAdviceGap" class="tb-maxcp-advice-gap"></p>
