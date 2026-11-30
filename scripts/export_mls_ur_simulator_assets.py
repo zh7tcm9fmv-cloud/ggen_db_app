@@ -55,6 +55,11 @@ COMPACT_FACING_RE = re.compile(
     r"^(?P<rid>g\d+[uw]\d+)_(?P<facing>front|back|left|right)(?P<tail>(?:_f_\d+)?)$",
     re.I,
 )
+# Odd compact facing: 0010u02800_00_front.webp (no leading g, no "standby" token)
+ODD_COMPACT_FACING_RE = re.compile(
+    r"^(?P<a>\d{4})(?P<kind>[uw])(?P<b>\d+)_\d+_(?P<facing>front|back|left|right)(?P<tail>(?:_\d+)?(?:_f_\d+)?)$",
+    re.I,
+)
 KOMA_BUNDLE_SUFFIXES = (
     "_standby",
     "_motion",
@@ -65,6 +70,9 @@ KOMA_BUNDLE_SUFFIXES = (
     "_event01",
     "_event02",
 )
+KOMA_ID_RE = re.compile(r"(g\d+[uw]\d+)", re.I)
+KOMA_BUNDLE_HINTS = KOMA_BUNDLE_SUFFIXES
+
 
 
 def _parse_rarity_idxs(names: list[str]) -> set[str]:
@@ -95,6 +103,28 @@ def load_koma_ids(rarity_idxs: set[str]) -> list[str]:
         }
     )
     return [k for k in ids if k]
+
+
+
+def scan_dump_koma_ids(ab: Path) -> list[str]:
+    """Ingame koma ids present in the dump (standby/motion/etc.), including those not yet in m_unit.json."""
+    if not ab.is_dir():
+        return []
+    found: set[str] = set()
+    skip_pfx = ("thum_", "ub_", "ogk_", "win_", "cb_", "cc_", "ef_", "stage_")
+    for p in ab.iterdir():
+        if not p.is_file():
+            continue
+        name = p.name
+        low = name.lower()
+        if low.startswith(skip_pfx):
+            continue
+        m = KOMA_ID_RE.search(name)
+        if not m:
+            continue
+        if KOMA_ID_RE.fullmatch(name) or any(h in low for h in KOMA_BUNDLE_HINTS):
+            found.add(m.group(1).lower())
+    return sorted(found)
 
 
 def unit_rows_for_rarities(rarity_idxs: set[str]) -> list[dict]:
@@ -202,7 +232,7 @@ def run_cli(cli: Path, inputs: list[Path], out_dir: Path, types: str, work: Path
     if r.returncode != 0:
         sys.stderr.write(r.stdout[-2000:] if r.stdout else "")
         sys.stderr.write(r.stderr[-2000:] if r.stderr else "")
-        raise RuntimeError(f"CLI failed rc={r.returncode} for {len(inputs)} inputs → {out_dir}")
+        raise RuntimeError(f"CLI failed rc={r.returncode} for {len(inputs)} inputs -> {out_dir}")
 
 
 def clean_sprite_name(name: str) -> str | None:
@@ -277,9 +307,18 @@ def collect_sprites(export_root: Path, koma_id: str, dest_dir: Path) -> dict:
         if m3 and m3.group("rid").lower() == kid_l:
             facing = m3.group("facing").lower()
             tail = m3.group("tail") or ""
-            # Map g8500u01350_front.webp → g8500u01350_standby_front.webp
+            # Map g8500u01350_front.webp -> g8500u01350_standby_front.webp
             rest = f"standby_{facing}{tail}"
             _keep(cleaned, p, native=True)
+            _alias_standby(rest, p)
+            continue
+        m4 = ODD_COMPACT_FACING_RE.match(stem)
+        if m4:
+            facing = m4.group("facing").lower()
+            tail = m4.group("tail") or ""
+            # Map 0010u02800_00_front.webp -> g0010u02800_standby_front.webp
+            rest = f"standby_{facing}{tail}"
+            _keep(cleaned, p, native=False)
             _alias_standby(rest, p)
             continue
         # Legacy / odd names: only keep exact koma_id prefix.
@@ -398,7 +437,34 @@ def collect_fx_images(export_root: Path, dest_dir: Path) -> int:
     return n
 
 
+def _configure_stdio() -> None:
+    """Keep prints from crashing on Windows cp1252 consoles/pipes."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, OSError, ValueError):
+            pass
+
+
+def _resume_skip(dest: Path, bundles: list[Path]) -> bool:
+    """Skip only when dest webps exist and are at least as new as source bundles."""
+    if not dest.is_dir():
+        return False
+    webps = list(dest.glob("*.webp"))
+    if not webps:
+        return False
+    if not bundles:
+        return True
+    try:
+        newest_dest = max(p.stat().st_mtime for p in webps)
+        newest_src = max(p.stat().st_mtime for p in bundles)
+    except OSError:
+        return False
+    return newest_dest >= newest_src
+
+
 def main() -> int:
+    _configure_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("--ab", type=Path, default=DEFAULT_AB)
     ap.add_argument("--cli", type=Path, default=DEFAULT_CLI)
@@ -412,7 +478,7 @@ def main() -> int:
     ap.add_argument("--only", action="append", default=[], help="Only these koma ids")
     ap.add_argument("--limit", type=int, default=0, help="Process at most N koma ids")
     ap.add_argument("--skip-fx", action="store_true")
-    ap.add_argument("--resume", action="store_true", help="Skip koma dirs that already have webps")
+    ap.add_argument("--resume", action="store_true", help="Skip koma dirs whose webps are at least as new as the source bundles")
     args = ap.parse_args()
 
     if not args.cli.is_file():
@@ -441,7 +507,18 @@ def main() -> int:
     all_ids = load_koma_ids(rarity_idxs)
     if args.only:
         want = set(args.only)
-        all_ids = [k for k in all_ids if k in want]
+        known = [k for k in all_ids if k in want]
+        known_set = set(known)
+        extra = [k for k in args.only if k not in known_set]
+        all_ids = known + extra
+    else:
+        known_set = set(all_ids)
+        dump_extra = [k for k in scan_dump_koma_ids(args.ab) if k not in known_set]
+        if dump_extra:
+            print(
+                f"Also queuing {len(dump_extra)} koma id(s) in the dump but not yet in m_unit.json"
+            )
+            all_ids = all_ids + dump_extra
     if args.limit and args.limit > 0:
         all_ids = all_ids[: args.limit]
 
@@ -470,20 +547,28 @@ def main() -> int:
     print(f"{label_join} koma ids to process: {len(all_ids)}  work={work}")
     for i, kid in enumerate(all_ids, 1):
         dest = koma_out / kid
-        if args.resume and dest.is_dir() and any(dest.glob("*.webp")):
+        bundles = list_koma_bundles(args.ab, kid)
+        if args.resume and _resume_skip(dest, bundles):
             print(f"[{i}/{len(all_ids)}] SKIP resume {kid}")
             ok += 1
             skipped += 1
             continue
 
-        bundles = list_koma_bundles(args.ab, kid)
         if not bundles:
-            print(f"[{i}/{len(all_ids)}] MISS bundles {kid}")
-            fail.append({"koma_id": kid, "reason": "no_bundles"})
+            related = sorted(p.name for p in args.ab.glob(f"*{kid}*") if p.is_file())
+            if related:
+                print(
+                    f"[{i}/{len(all_ids)}] MISS bundles {kid} "
+                    f"(found {', '.join(related)}; no ingame koma strips)"
+                )
+                fail.append({"koma_id": kid, "reason": "no_ingame_koma_bundles", "found": related})
+            else:
+                print(f"[{i}/{len(all_ids)}] MISS bundles {kid}")
+                fail.append({"koma_id": kid, "reason": "no_bundles"})
             continue
 
         exp = work / f"exp_{kid}"
-        print(f"[{i}/{len(all_ids)}] {kid}  bundles={len(bundles)} …", flush=True)
+        print(f"[{i}/{len(all_ids)}] {kid}  bundles={len(bundles)} ...", flush=True)
         try:
             run_cli(args.cli, bundles, exp, "sprite,monoBehaviour,tex2dArray", work)
         except Exception as e:
@@ -505,6 +590,8 @@ def main() -> int:
             "fx_refs": sorted(fx_names),
         }
         print(f"  sprites={info['files']} meta={len(metas)} fx_refs={len(fx_names)}")
+        if info["files"] == 0:
+            print("  WARN no sprites collected (export may have used an unexpected name)")
         ok += 1
 
         # free disk of per-koma export tree
@@ -558,8 +645,17 @@ def main() -> int:
         encoding="utf-8",
     )
     print("\nDONE", json.dumps(manifest["stats"], indent=2))
-    print("manifest →", man_path)
-    return 0 if not fail else 1
+    print("manifest ->", man_path)
+    expected_miss_reasons = {"no_bundles", "no_ingame_koma_bundles"}
+    expected_miss = [f for f in fail if f.get("reason") in expected_miss_reasons]
+    hard_fail = [f for f in fail if f.get("reason") not in expected_miss_reasons]
+    if expected_miss and not hard_fail:
+        print(
+            f"WARN {len(expected_miss)} koma(s) have no ingame bundles in this dump "
+            "(listed above; not a crash)"
+        )
+        return 0
+    return 0 if not hard_fail else 1
 
 
 if __name__ == "__main__":

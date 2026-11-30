@@ -135,6 +135,21 @@
     "AssetDownloadTimingTypeIndex": 3
   },
   {
+    "Id": 1029000150,
+    "NameLanguageId": 160100001029000150,
+    "DescriptionLanguageId": 0,
+    "SortNameLanguageId": 160300001029000150,
+    "RarityIndex": 5,
+    "MaxHpAdditionValue": 2500,
+    "MaxAttackAdditionValue": 250,
+    "ResourceId": "g0290s00100",
+    "LimitBreakItemId": 0,
+    "SupporterAcquisitionRouteTypeIndex": 1,
+    "GashaObtainedWordLanguageId": 160800001029000150,
+    "ScheduleId": 2611409901,
+    "AssetDownloadTimingTypeIndex": 3
+  },
+  {
     "Id": 1031000150,
     "NameLanguageId": 160100001031000150,
     "DescriptionLanguageId": 0,
@@ -402,6 +417,21 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001110000350,
     "ScheduleId": 2605509901,
+    "AssetDownloadTimingTypeIndex": 3
+  },
+  {
+    "Id": 1110000450,
+    "NameLanguageId": 160100001110000450,
+    "DescriptionLanguageId": 0,
+    "SortNameLanguageId": 160300001110000450,
+    "RarityIndex": 4,
+    "MaxHpAdditionValue": 2250,
+    "MaxAttackAdditionValue": 225,
+    "ResourceId": "g1100s00400",
+    "LimitBreakItemId": 0,
+    "SupporterAcquisitionRouteTypeIndex": 1,
+    "GashaObtainedWordLanguageId": 0,
+    "ScheduleId": 2611409901,
     "AssetDownloadTimingTypeIndex": 3
   },
   {

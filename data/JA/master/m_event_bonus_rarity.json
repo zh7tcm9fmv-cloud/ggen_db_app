@@ -1328,6 +1328,78 @@
     "LimitBreakBonusDamageUpRatePercent": 2
   },
   {
+    "EventBonusRaritySetId": 20002010,
+    "RarityTypeIndex": 1,
+    "ItemDropUpRatePercent": 5,
+    "DamageUpRatePercent": 5,
+    "LimitBreakBonusItemDropUpRatePercent": 1,
+    "LimitBreakBonusDamageUpRatePercent": 1
+  },
+  {
+    "EventBonusRaritySetId": 20002010,
+    "RarityTypeIndex": 2,
+    "ItemDropUpRatePercent": 5,
+    "DamageUpRatePercent": 5,
+    "LimitBreakBonusItemDropUpRatePercent": 1,
+    "LimitBreakBonusDamageUpRatePercent": 1
+  },
+  {
+    "EventBonusRaritySetId": 20002010,
+    "RarityTypeIndex": 3,
+    "ItemDropUpRatePercent": 7,
+    "DamageUpRatePercent": 7,
+    "LimitBreakBonusItemDropUpRatePercent": 1,
+    "LimitBreakBonusDamageUpRatePercent": 1
+  },
+  {
+    "EventBonusRaritySetId": 20002010,
+    "RarityTypeIndex": 4,
+    "ItemDropUpRatePercent": 10,
+    "DamageUpRatePercent": 10,
+    "LimitBreakBonusItemDropUpRatePercent": 2,
+    "LimitBreakBonusDamageUpRatePercent": 2
+  },
+  {
+    "EventBonusRaritySetId": 20002011,
+    "RarityTypeIndex": 1,
+    "ItemDropUpRatePercent": 5,
+    "DamageUpRatePercent": 5,
+    "LimitBreakBonusItemDropUpRatePercent": 1,
+    "LimitBreakBonusDamageUpRatePercent": 1
+  },
+  {
+    "EventBonusRaritySetId": 20002011,
+    "RarityTypeIndex": 2,
+    "ItemDropUpRatePercent": 5,
+    "DamageUpRatePercent": 5,
+    "LimitBreakBonusItemDropUpRatePercent": 1,
+    "LimitBreakBonusDamageUpRatePercent": 1
+  },
+  {
+    "EventBonusRaritySetId": 20002011,
+    "RarityTypeIndex": 3,
+    "ItemDropUpRatePercent": 5,
+    "DamageUpRatePercent": 5,
+    "LimitBreakBonusItemDropUpRatePercent": 1,
+    "LimitBreakBonusDamageUpRatePercent": 1
+  },
+  {
+    "EventBonusRaritySetId": 20002011,
+    "RarityTypeIndex": 4,
+    "ItemDropUpRatePercent": 7,
+    "DamageUpRatePercent": 7,
+    "LimitBreakBonusItemDropUpRatePercent": 1,
+    "LimitBreakBonusDamageUpRatePercent": 1
+  },
+  {
+    "EventBonusRaritySetId": 20002011,
+    "RarityTypeIndex": 5,
+    "ItemDropUpRatePercent": 10,
+    "DamageUpRatePercent": 10,
+    "LimitBreakBonusItemDropUpRatePercent": 2,
+    "LimitBreakBonusDamageUpRatePercent": 2
+  },
+  {
     "EventBonusRaritySetId": 25000101,
     "RarityTypeIndex": 1,
     "ItemDropUpRatePercent": 0,

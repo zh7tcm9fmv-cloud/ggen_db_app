@@ -216,6 +216,12 @@
     "StageSortieRestrictionSetGroupId": 120024
   },
   {
+    "StageSortieRestrictionSetId": 120025,
+    "SortieRestrictionTargetTypeIndex": 3,
+    "IsAnd": false,
+    "StageSortieRestrictionSetGroupId": 120025
+  },
+  {
     "StageSortieRestrictionSetId": 130001,
     "SortieRestrictionTargetTypeIndex": 1,
     "IsAnd": false,

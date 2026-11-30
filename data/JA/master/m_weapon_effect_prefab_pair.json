@@ -2148,6 +2148,30 @@
     "DamagedEffectId": "ef_mpd_0023_000_wirefunnelbit_neozeong"
   },
   {
+    "Id": 290185,
+    "WeaponEffectPrefabPairSetId": 290185,
+    "WeaponEffectId": "ef_mpa_0023_000_hyperknucklebuster_todesritter",
+    "DamagedEffectId": "ef_mpd_0023_000_hyperknucklebuster_todesritter"
+  },
+  {
+    "Id": 290186,
+    "WeaponEffectPrefabPairSetId": 290186,
+    "WeaponEffectId": "ef_mpa_0023_000_hugebeamsaber_quinmantha",
+    "DamagedEffectId": "ef_mpd_0023_000_hugebeamsaber_quinmantha"
+  },
+  {
+    "Id": 290187,
+    "WeaponEffectPrefabPairSetId": 290187,
+    "WeaponEffectId": "ef_mpa_0023_000_megacannon_quinmantha",
+    "DamagedEffectId": "ef_mpd_0023_000_megacannon_quinmantha"
+  },
+  {
+    "Id": 290188,
+    "WeaponEffectPrefabPairSetId": 290188,
+    "WeaponEffectId": "ef_mpa_0023_000_twinaguni",
+    "DamagedEffectId": "ef_mpd_0023_000_twinaguni"
+  },
+  {
     "Id": 310001,
     "WeaponEffectPrefabPairSetId": 310001,
     "WeaponEffectId": "ef_mpa_0029_001_funnelbeam",
@@ -3054,6 +3078,12 @@
     "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
   },
   {
+    "Id": 340056,
+    "WeaponEffectPrefabPairSetId": 340056,
+    "WeaponEffectId": "ef_mpa_0024_006_funnel_quinmantha_annerose",
+    "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
+  },
+  {
     "Id": 350001,
     "WeaponEffectPrefabPairSetId": 350001,
     "WeaponEffectId": "ef_mpa_0025_002_funnel_newtypeusegmjuggler",
@@ -3291,6 +3321,12 @@
     "Id": 350040,
     "WeaponEffectPrefabPairSetId": 350040,
     "WeaponEffectId": "ef_mpa_0025_001_funnel_hydra",
+    "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
+  },
+  {
+    "Id": 350041,
+    "WeaponEffectPrefabPairSetId": 350041,
+    "WeaponEffectId": "ef_mpa_0025_006_funnel_todesritter",
     "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
   },
   {
@@ -3622,6 +3658,18 @@
     "WeaponEffectPrefabPairSetId": 490006,
     "WeaponEffectId": "ef_mpa_0039_006_twinbeambuster",
     "DamagedEffectId": "ef_mpd_0039_006_twinbeambuster"
+  },
+  {
+    "Id": 520001,
+    "WeaponEffectPrefabPairSetId": 520001,
+    "WeaponEffectId": "ef_mpa_0040_001_twinbazooka",
+    "DamagedEffectId": "ef_mpd_0040_001_twinbazooka"
+  },
+  {
+    "Id": 530001,
+    "WeaponEffectPrefabPairSetId": 530001,
+    "WeaponEffectId": "ef_mpa_0041_001_twincanon",
+    "DamagedEffectId": "ef_mpd_0041_001_twincanon"
   },
   {
     "Id": 900001,
@@ -4884,6 +4932,36 @@
     "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
   },
   {
+    "Id": 900244,
+    "WeaponEffectPrefabPairSetId": 900244,
+    "WeaponEffectId": "ef_mpw_018_00_multipleburst_palerider",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900245,
+    "WeaponEffectPrefabPairSetId": 900245,
+    "WeaponEffectId": "ef_mpw_061_13_tackle",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900246,
+    "WeaponEffectPrefabPairSetId": 900246,
+    "WeaponEffectId": "ef_mpw_080_16_funnel_quinmantha",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900247,
+    "WeaponEffectPrefabPairSetId": 900247,
+    "WeaponEffectId": "ef_mpw_018_00_multipleburst_slavewraith",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900248,
+    "WeaponEffectPrefabPairSetId": 900248,
+    "WeaponEffectId": "ef_mpw_061_12_tackle",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
     "Id": 900251,
     "WeaponEffectPrefabPairSetId": 900251,
     "WeaponEffectId": "ef_mpw_114_00_bomb_deathscythehell_ew",
@@ -4905,6 +4983,24 @@
     "Id": 900254,
     "WeaponEffectPrefabPairSetId": 900254,
     "WeaponEffectId": "ef_mpw_114_00_bomb_altron_ew",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900267,
+    "WeaponEffectPrefabPairSetId": 900267,
+    "WeaponEffectId": "ef_mpw_080_18_funnel_nugundam_double_normal",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900270,
+    "WeaponEffectPrefabPairSetId": 900270,
+    "WeaponEffectId": "ef_mpw_018_00_multipleburst_guncannontyped",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900271,
+    "WeaponEffectPrefabPairSetId": 900271,
+    "WeaponEffectId": "ef_mpw_018_00_multipleburst_destinyimpulser",
     "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
   },
   {
@@ -10342,6 +10438,144 @@
     "WeaponEffectPrefabPairSetId": 80093,
     "WeaponEffectId": "ef_mpa_1000_000_beambuster_hydra",
     "DamagedEffectId": "ef_mpd_1000_000_beambuster_hydra"
+  },
+  {
+    "Id": 8009401,
+    "WeaponEffectPrefabPairSetId": 80094,
+    "WeaponEffectId": "ef_mpa_1000_000_textaura_todesritter",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8009402,
+    "WeaponEffectPrefabPairSetId": 80094,
+    "WeaponEffectId": "ef_mpa_1000_000_energy_todesritter",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8009403,
+    "WeaponEffectPrefabPairSetId": 80094,
+    "WeaponEffectId": "ef_mpa_1000_000_trailvernier_todesritter",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8009404,
+    "WeaponEffectPrefabPairSetId": 80094,
+    "WeaponEffectId": "ef_mpa_1000_000_bullet_todesritter",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8009405,
+    "WeaponEffectPrefabPairSetId": 80094,
+    "WeaponEffectId": "ef_mpa_1000_000_multiplemissile_todesritter",
+    "DamagedEffectId": "ef_mpd_1000_000_multiplemissile_todesritter"
+  },
+  {
+    "Id": 8009406,
+    "WeaponEffectPrefabPairSetId": 80094,
+    "WeaponEffectId": "ef_mpa_1000_000_stab_todesritter_ex1",
+    "DamagedEffectId": "ef_mpd_1000_000_stab_todesritter_ex1"
+  },
+  {
+    "Id": 8009407,
+    "WeaponEffectPrefabPairSetId": 80094,
+    "WeaponEffectId": "ef_mpa_1000_000_stab_todesritter_ex2",
+    "DamagedEffectId": "ef_mpd_1000_000_stab_todesritter_ex2"
+  },
+  {
+    "Id": 8009408,
+    "WeaponEffectPrefabPairSetId": 80094,
+    "WeaponEffectId": "ef_mpa_1000_000_stab_todesritter_ex3",
+    "DamagedEffectId": "ef_mpd_1000_000_stab_todesritter_ex3"
+  },
+  {
+    "Id": 8009409,
+    "WeaponEffectPrefabPairSetId": 80094,
+    "WeaponEffectId": "ef_mpa_1000_000_spinslash_todesritter",
+    "DamagedEffectId": "ef_mpd_1000_000_spinslash_todesritter"
+  },
+  {
+    "Id": 8009410,
+    "WeaponEffectPrefabPairSetId": 80094,
+    "WeaponEffectId": "ef_mpa_1000_000_slash_todesritter",
+    "DamagedEffectId": "ef_mpd_1000_000_slash_todesritter"
+  },
+  {
+    "Id": 8009411,
+    "WeaponEffectPrefabPairSetId": 80094,
+    "WeaponEffectId": "ef_mpa_1000_000_incom_todesritter",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8009412,
+    "WeaponEffectPrefabPairSetId": 80094,
+    "WeaponEffectId": "ef_mpsc_1000_000_todesritter",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8009501,
+    "WeaponEffectPrefabPairSetId": 80095,
+    "WeaponEffectId": "ef_mpa_1000_000_funnel_quinmantha_ar",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8009502,
+    "WeaponEffectPrefabPairSetId": 80095,
+    "WeaponEffectId": "ef_mpa_1000_000_beamsaberpose_quinmantha_ar",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8009503,
+    "WeaponEffectPrefabPairSetId": 80095,
+    "WeaponEffectId": "ef_mpa_1000_000_beamsaber_quinmantha_ar_ex1",
+    "DamagedEffectId": "ef_mpd_1000_000_beamsaber_quinmantha_ar_ex1"
+  },
+  {
+    "Id": 8009504,
+    "WeaponEffectPrefabPairSetId": 80095,
+    "WeaponEffectId": "ef_mpa_1000_000_beamsaber_quinmantha_ar_ex2",
+    "DamagedEffectId": "ef_mpd_1000_000_beamsaber_quinmantha_ar_ex2"
+  },
+  {
+    "Id": 8009505,
+    "WeaponEffectPrefabPairSetId": 80095,
+    "WeaponEffectId": "ef_mpa_1000_000_beamsaber_quinmantha_ar_ex3",
+    "DamagedEffectId": "ef_mpd_1000_000_beamsaber_quinmantha_ar_ex3"
+  },
+  {
+    "Id": 8009506,
+    "WeaponEffectPrefabPairSetId": 80095,
+    "WeaponEffectId": "ef_mpa_1000_000_beamsaber_quinmantha_ar_ex4",
+    "DamagedEffectId": "ef_mpd_1000_000_beamsaber_quinmantha_ar_ex4"
+  },
+  {
+    "Id": 8009507,
+    "WeaponEffectPrefabPairSetId": 80095,
+    "WeaponEffectId": "ef_mpa_1000_000_twinbeamrifle_quinmantha_ar",
+    "DamagedEffectId": "ef_mpd_1000_000_twinbeamrifle_quinmantha_ar"
+  },
+  {
+    "Id": 8009508,
+    "WeaponEffectPrefabPairSetId": 80095,
+    "WeaponEffectId": "ef_mpa_1000_000_twinbeambuster_quinmantha_ar",
+    "DamagedEffectId": "ef_mpd_1000_000_twinbeambuster_quinmantha_ar"
+  },
+  {
+    "Id": 8009509,
+    "WeaponEffectPrefabPairSetId": 80095,
+    "WeaponEffectId": "ef_mpa_1000_000_finishbeamslash_quinmantha_ar",
+    "DamagedEffectId": "ef_mpd_1000_000_finishbeamslash_quinmantha_ar"
+  },
+  {
+    "Id": 8009510,
+    "WeaponEffectPrefabPairSetId": 80095,
+    "WeaponEffectId": "ef_mpa_1000_000_trailvernier_quinmantha_ar",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8009511,
+    "WeaponEffectPrefabPairSetId": 80095,
+    "WeaponEffectId": "ef_mpa_1000_000_null",
+    "DamagedEffectId": "ef_mpd_1000_000_null"
   },
   {
     "Id": 99999990,

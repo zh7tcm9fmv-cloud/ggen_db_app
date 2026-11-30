@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Freestyle AssetStudio export: pick assetbundle files by Windows creation date
+Freestyle AssetStudio export: pick assetbundle files by Windows last-write date
 and dump textures/sprites as WebP into a destination folder.
 
 Example (latest drop ~2026-11-17):
@@ -32,13 +32,17 @@ DEFAULT_TYPES = "tex2d,tex2dArray,sprite"
 
 
 def files_for_dates(ab: Path, dates: set[str]) -> list[Path]:
-    """Return files whose local creation date (YYYY-MM-DD) is in dates."""
+    """Return files whose local last-write date (YYYY-MM-DD) is in dates.
+
+    Update drops often overwrite existing bundles, which keeps the original
+    Windows creation time (ctime) and only changes mtime.
+    """
     out: list[Path] = []
     for p in ab.iterdir():
         if not p.is_file():
             continue
         try:
-            day = datetime.fromtimestamp(p.stat().st_ctime).strftime("%Y-%m-%d")
+            day = datetime.fromtimestamp(p.stat().st_mtime).strftime("%Y-%m-%d")
         except OSError:
             continue
         if day in dates:
@@ -53,7 +57,7 @@ def list_date_counts(ab: Path) -> list[tuple[str, int]]:
         if not p.is_file():
             continue
         try:
-            day = datetime.fromtimestamp(p.stat().st_ctime).strftime("%Y-%m-%d")
+            day = datetime.fromtimestamp(p.stat().st_mtime).strftime("%Y-%m-%d")
         except OSError:
             continue
         buckets[day] = buckets.get(day, 0) + 1

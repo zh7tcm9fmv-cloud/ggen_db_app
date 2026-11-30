@@ -1,5 +1,21 @@
 [
   {
+    "Id": 1114000801,
+    "MaxHp": 7443,
+    "MaxEn": 32,
+    "MaxAttack": 717,
+    "MaxDefense": 748,
+    "MaxMobility": 747
+  },
+  {
+    "Id": 1114000802,
+    "MaxHp": 8588,
+    "MaxEn": 37,
+    "MaxAttack": 827,
+    "MaxDefense": 864,
+    "MaxMobility": 862
+  },
+  {
     "Id": 1308000501,
     "MaxHp": 9360,
     "MaxEn": 27,

@@ -247,6 +247,19 @@
     "EventTopDisplayPriority": 26105001
   },
   {
+    "Id": 100021,
+    "EventTypeIndex": 3,
+    "ResourceId": "ie_banner_100021",
+    "ScheduleId": 2611401001,
+    "ChallengeScheduleId": 2611401001,
+    "EventBonusSetId": 0,
+    "PickupRewardSetId": 0,
+    "TitleLanguageId": 250100000000100001,
+    "PointItemId": 0,
+    "ShopId": 0,
+    "EventTopDisplayPriority": 26114001
+  },
+  {
     "Id": 110001,
     "EventTypeIndex": 5,
     "ResourceId": "te_banner_100",
@@ -583,6 +596,19 @@
     "PointItemId": 222000190001,
     "ShopId": 0,
     "EventTopDisplayPriority": 26112001
+  },
+  {
+    "Id": 200020,
+    "EventTypeIndex": 2,
+    "ResourceId": "se_banner_200020",
+    "ScheduleId": 2611401302,
+    "ChallengeScheduleId": 2611401301,
+    "EventBonusSetId": 200020,
+    "PickupRewardSetId": 36200020000000,
+    "TitleLanguageId": 250100000000200020,
+    "PointItemId": 222000200001,
+    "ShopId": 0,
+    "EventTopDisplayPriority": 26114002
   },
   {
     "Id": 210001,

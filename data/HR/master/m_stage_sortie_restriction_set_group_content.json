@@ -216,6 +216,12 @@
     "SlotIndex": 0
   },
   {
+    "StageSortieRestrictionSetGroupId": 120025,
+    "SortieRestrictionTypeIndex": 1,
+    "TargetId": 290,
+    "SlotIndex": 0
+  },
+  {
     "StageSortieRestrictionSetGroupId": 130001,
     "SortieRestrictionTypeIndex": 2,
     "TargetId": 1001,

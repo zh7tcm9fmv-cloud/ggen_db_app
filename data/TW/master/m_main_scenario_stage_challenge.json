@@ -385,6 +385,62 @@
     "MainStageSeriesChallengeId": 950
   },
   {
+    "Id": 11000103,
+    "MainStageChallengeId": 11000103,
+    "ScenarioStageId": 11000103,
+    "StageNumber": 1,
+    "MainStageSeriesChallengeId": 1100
+  },
+  {
+    "Id": 11000202,
+    "MainStageChallengeId": 11000202,
+    "ScenarioStageId": 11000202,
+    "StageNumber": 2,
+    "MainStageSeriesChallengeId": 1100
+  },
+  {
+    "Id": 11000304,
+    "MainStageChallengeId": 11000304,
+    "ScenarioStageId": 11000304,
+    "StageNumber": 3,
+    "MainStageSeriesChallengeId": 1100
+  },
+  {
+    "Id": 11000402,
+    "MainStageChallengeId": 11000402,
+    "ScenarioStageId": 11000402,
+    "StageNumber": 4,
+    "MainStageSeriesChallengeId": 1100
+  },
+  {
+    "Id": 11000502,
+    "MainStageChallengeId": 11000502,
+    "ScenarioStageId": 11000502,
+    "StageNumber": 5,
+    "MainStageSeriesChallengeId": 1100
+  },
+  {
+    "Id": 11000601,
+    "MainStageChallengeId": 11000601,
+    "ScenarioStageId": 11000601,
+    "StageNumber": 1,
+    "MainStageSeriesChallengeId": 1100
+  },
+  {
+    "Id": 11000701,
+    "MainStageChallengeId": 11000701,
+    "ScenarioStageId": 11000701,
+    "StageNumber": 2,
+    "MainStageSeriesChallengeId": 1100
+  },
+  {
+    "Id": 11000801,
+    "MainStageChallengeId": 11000801,
+    "ScenarioStageId": 11000801,
+    "StageNumber": 3,
+    "MainStageSeriesChallengeId": 1100
+  },
+  {
     "Id": 21000203,
     "MainStageChallengeId": 21000203,
     "ScenarioStageId": 21000203,

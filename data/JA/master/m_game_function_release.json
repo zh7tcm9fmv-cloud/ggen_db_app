@@ -208,5 +208,10 @@
     "GameFunctionReleaseGroupId": 140,
     "GameFunctionTypeIndex": 45,
     "ReleaseScheduleId": 2611202001
+  },
+  {
+    "GameFunctionReleaseGroupId": 141,
+    "GameFunctionTypeIndex": 0,
+    "ReleaseScheduleId": 2612304001
   }
 ]

@@ -36,6 +36,18 @@
     "RecommendedCombatPower": 130000
   },
   {
+    "Id": 1100,
+    "MainStageSeriesId": 1100,
+    "ScheduleId": 2611403301,
+    "ReleaseConditionCompleteMainStageSeriesId": 1100,
+    "SeriesClearRewardSetId": 43000011000000,
+    "CompleteRewardSetId": 41110000000001,
+    "SeriesGroupFormationStageStatusBuffId": 0,
+    "FreeGroupFormationStageStatusBuffId": 0,
+    "BromideResourceId": "g1100u00500",
+    "RecommendedCombatPower": 130000
+  },
+  {
     "Id": 2100,
     "MainStageSeriesId": 2100,
     "ScheduleId": 2607503301,

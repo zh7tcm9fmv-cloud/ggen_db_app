@@ -695,6 +695,21 @@
     "TargetId": 200019
   },
   {
+    "OptionPartsId": 300251,
+    "AcquisitionMethodTypeIndex": 22,
+    "TargetId": 9023002604
+  },
+  {
+    "OptionPartsId": 300252,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200020
+  },
+  {
+    "OptionPartsId": 300253,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200020
+  },
+  {
     "OptionPartsId": 400001,
     "AcquisitionMethodTypeIndex": 3,
     "TargetId": 90520001
@@ -1028,5 +1043,15 @@
     "OptionPartsId": 400102,
     "AcquisitionMethodTypeIndex": 21,
     "TargetId": 11000610
+  },
+  {
+    "OptionPartsId": 400104,
+    "AcquisitionMethodTypeIndex": 22,
+    "TargetId": 9023002608
+  },
+  {
+    "OptionPartsId": 400105,
+    "AcquisitionMethodTypeIndex": 3,
+    "TargetId": 90520035
   }
 ]

@@ -126,6 +126,24 @@
     "SeriesId": 0
   },
   {
+    "Id": 290,
+    "TitleNameLanguageId": 130200000000000290,
+    "LogoResourceId": "series_0290",
+    "BromideResourceId": "",
+    "ReleaseConditionScenarioStageClearCount": 0,
+    "ReleaseConditionScenarioStageId": 0,
+    "DifficultyIndex": 0,
+    "ScheduleId": 0,
+    "LaneNumber": 0,
+    "SortOrder": 0,
+    "Bgm": "bgm_0000_0124",
+    "AssetDownloadTimingTypeIndex": 3,
+    "RecommendedCombatPower": 25000,
+    "UnitDevelopmentSeriesId": 290,
+    "GlobalSortOrder": 0,
+    "SeriesId": 0
+  },
+  {
     "Id": 320,
     "TitleNameLanguageId": 130200000000000320,
     "LogoResourceId": "series_0320",

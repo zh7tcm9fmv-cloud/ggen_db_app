@@ -16180,6 +16180,26 @@
     "WeaponTraitId": 700761202
   },
   {
+    "MapNpcWeaponTraitSetId": 700770901,
+    "SortOrder": 1,
+    "WeaponTraitId": 700770901
+  },
+  {
+    "MapNpcWeaponTraitSetId": 700770901,
+    "SortOrder": 2,
+    "WeaponTraitId": 700770902
+  },
+  {
+    "MapNpcWeaponTraitSetId": 700780901,
+    "SortOrder": 1,
+    "WeaponTraitId": 700780902
+  },
+  {
+    "MapNpcWeaponTraitSetId": 700780901,
+    "SortOrder": 2,
+    "WeaponTraitId": 700780901
+  },
+  {
     "MapNpcWeaponTraitSetId": 700800501,
     "SortOrder": 1,
     "WeaponTraitId": 700800501
@@ -16188,6 +16208,11 @@
     "MapNpcWeaponTraitSetId": 700800501,
     "SortOrder": 2,
     "WeaponTraitId": 700800502
+  },
+  {
+    "MapNpcWeaponTraitSetId": 700820101,
+    "SortOrder": 1,
+    "WeaponTraitId": 700820101
   },
   {
     "MapNpcWeaponTraitSetId": 710030501,

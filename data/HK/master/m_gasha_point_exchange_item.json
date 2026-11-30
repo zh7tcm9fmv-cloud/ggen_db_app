@@ -3334,5 +3334,101 @@
     "SortOrder": 8,
     "ResourceId": "",
     "ItemGroupingGashaId": 0
+  },
+  {
+    "Id": 261140030101,
+    "GashaPointExchangeId": 2611400301,
+    "GashaContentDetailId": 0,
+    "GashaPointExchangeItemTypeIndex": 1,
+    "TargetId": 11029000750,
+    "Point": 200,
+    "Limit": 0,
+    "SortOrder": 1,
+    "ResourceId": "",
+    "ItemGroupingGashaId": 0
+  },
+  {
+    "Id": 261140030102,
+    "GashaPointExchangeId": 2611400301,
+    "GashaContentDetailId": 0,
+    "GashaPointExchangeItemTypeIndex": 1,
+    "TargetId": 11029002350,
+    "Point": 200,
+    "Limit": 0,
+    "SortOrder": 2,
+    "ResourceId": "",
+    "ItemGroupingGashaId": 0
+  },
+  {
+    "Id": 261140030103,
+    "GashaPointExchangeId": 2611400301,
+    "GashaContentDetailId": 0,
+    "GashaPointExchangeItemTypeIndex": 1,
+    "TargetId": 11095002550,
+    "Point": 200,
+    "Limit": 0,
+    "SortOrder": 3,
+    "ResourceId": "",
+    "ItemGroupingGashaId": 0
+  },
+  {
+    "Id": 261140030104,
+    "GashaPointExchangeId": 2611400301,
+    "GashaContentDetailId": 0,
+    "GashaPointExchangeItemTypeIndex": 1,
+    "TargetId": 11029000510,
+    "Point": 40,
+    "Limit": 0,
+    "SortOrder": 5,
+    "ResourceId": "",
+    "ItemGroupingGashaId": 0
+  },
+  {
+    "Id": 261140030105,
+    "GashaPointExchangeId": 2611400301,
+    "GashaContentDetailId": 0,
+    "GashaPointExchangeItemTypeIndex": 1,
+    "TargetId": 11029001310,
+    "Point": 40,
+    "Limit": 0,
+    "SortOrder": 6,
+    "ResourceId": "",
+    "ItemGroupingGashaId": 0
+  },
+  {
+    "Id": 261140030106,
+    "GashaPointExchangeId": 2611400301,
+    "GashaContentDetailId": 0,
+    "GashaPointExchangeItemTypeIndex": 1,
+    "TargetId": 11125004110,
+    "Point": 40,
+    "Limit": 0,
+    "SortOrder": 7,
+    "ResourceId": "",
+    "ItemGroupingGashaId": 0
+  },
+  {
+    "Id": 261140030107,
+    "GashaPointExchangeId": 2611400301,
+    "GashaContentDetailId": 0,
+    "GashaPointExchangeItemTypeIndex": 1,
+    "TargetId": 21029000150,
+    "Point": 300,
+    "Limit": 1,
+    "SortOrder": 4,
+    "ResourceId": "",
+    "ItemGroupingGashaId": 0
+  },
+  {
+    "Id": 261140030108,
+    "GashaPointExchangeId": 2611400301,
+    "GashaContentDetailId": 0,
+    "GashaPointExchangeItemTypeIndex": 1,
+    "TargetId": 21110000450,
+    "Point": 60,
+    "Limit": 0,
+    "SortOrder": 10,
+    "ResourceId": "",
+    "ItemGroupingGashaId": 0
   }
 ]

@@ -531,6 +531,141 @@
     "IsHideVoiceButton": false
   },
   {
+    "Id": 2900001,
+    "DefaultCharacterId": 1029000100,
+    "SortOrder": 2900001,
+    "SeriesId": 290,
+    "DescriptionLanguageId": 100200001029000100,
+    "ScheduleId": 2611409901,
+    "IsHideVoiceButton": false
+  },
+  {
+    "Id": 2900003,
+    "DefaultCharacterId": 1029000200,
+    "SortOrder": 2900003,
+    "SeriesId": 290,
+    "DescriptionLanguageId": 100200001029000200,
+    "ScheduleId": 2611409901,
+    "IsHideVoiceButton": false
+  },
+  {
+    "Id": 2900004,
+    "DefaultCharacterId": 1029000201,
+    "SortOrder": 2900004,
+    "SeriesId": 290,
+    "DescriptionLanguageId": 100200001029000201,
+    "ScheduleId": 2611409901,
+    "IsHideVoiceButton": false
+  },
+  {
+    "Id": 2900005,
+    "DefaultCharacterId": 1029000300,
+    "SortOrder": 2900005,
+    "SeriesId": 290,
+    "DescriptionLanguageId": 100200001029000300,
+    "ScheduleId": 2611409901,
+    "IsHideVoiceButton": false
+  },
+  {
+    "Id": 2900006,
+    "DefaultCharacterId": 1029000500,
+    "SortOrder": 2900006,
+    "SeriesId": 290,
+    "DescriptionLanguageId": 100200001029000500,
+    "ScheduleId": 2611409901,
+    "IsHideVoiceButton": false
+  },
+  {
+    "Id": 2900007,
+    "DefaultCharacterId": 1029000700,
+    "SortOrder": 2900007,
+    "SeriesId": 290,
+    "DescriptionLanguageId": 100200001029000700,
+    "ScheduleId": 2611409901,
+    "IsHideVoiceButton": false
+  },
+  {
+    "Id": 2900009,
+    "DefaultCharacterId": 1029000800,
+    "SortOrder": 2900009,
+    "SeriesId": 290,
+    "DescriptionLanguageId": 100200001029000800,
+    "ScheduleId": 2611409901,
+    "IsHideVoiceButton": false
+  },
+  {
+    "Id": 2900010,
+    "DefaultCharacterId": 1029000900,
+    "SortOrder": 2900010,
+    "SeriesId": 290,
+    "DescriptionLanguageId": 100200001029000900,
+    "ScheduleId": 2611409901,
+    "IsHideVoiceButton": false
+  },
+  {
+    "Id": 2900011,
+    "DefaultCharacterId": 1029001000,
+    "SortOrder": 2900011,
+    "SeriesId": 290,
+    "DescriptionLanguageId": 100200001029001000,
+    "ScheduleId": 2611409901,
+    "IsHideVoiceButton": false
+  },
+  {
+    "Id": 2900012,
+    "DefaultCharacterId": 1029001400,
+    "SortOrder": 2900012,
+    "SeriesId": 290,
+    "DescriptionLanguageId": 100200001029001400,
+    "ScheduleId": 2611409901,
+    "IsHideVoiceButton": false
+  },
+  {
+    "Id": 2900013,
+    "DefaultCharacterId": 1029001200,
+    "SortOrder": 2900013,
+    "SeriesId": 290,
+    "DescriptionLanguageId": 100200001029001200,
+    "ScheduleId": 2611409901,
+    "IsHideVoiceButton": false
+  },
+  {
+    "Id": 2900014,
+    "DefaultCharacterId": 1029001300,
+    "SortOrder": 2900014,
+    "SeriesId": 290,
+    "DescriptionLanguageId": 100200001029001300,
+    "ScheduleId": 2611409901,
+    "IsHideVoiceButton": false
+  },
+  {
+    "Id": 2900015,
+    "DefaultCharacterId": 1029001301,
+    "SortOrder": 2900015,
+    "SeriesId": 290,
+    "DescriptionLanguageId": 100200001029001301,
+    "ScheduleId": 2611409901,
+    "IsHideVoiceButton": false
+  },
+  {
+    "Id": 2900016,
+    "DefaultCharacterId": 1029000600,
+    "SortOrder": 2900016,
+    "SeriesId": 290,
+    "DescriptionLanguageId": 100200001029000600,
+    "ScheduleId": 2611409901,
+    "IsHideVoiceButton": false
+  },
+  {
+    "Id": 2900017,
+    "DefaultCharacterId": 1029000601,
+    "SortOrder": 2900017,
+    "SeriesId": 290,
+    "DescriptionLanguageId": 100200001029000601,
+    "ScheduleId": 2611409901,
+    "IsHideVoiceButton": false
+  },
+  {
     "Id": 3100001,
     "DefaultCharacterId": 1031000100,
     "SortOrder": 3100001,

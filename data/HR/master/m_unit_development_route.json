@@ -4890,6 +4890,156 @@
     "RequiredLevel": 30
   },
   {
+    "Id": 20290100001,
+    "StartUnitDevelopmentPieceId": 202901000000,
+    "EndUnitDevelopmentPieceId": 202901002000,
+    "RequiredLevel": 5
+  },
+  {
+    "Id": 20290100002,
+    "StartUnitDevelopmentPieceId": 202901002000,
+    "EndUnitDevelopmentPieceId": 202901004000,
+    "RequiredLevel": 15
+  },
+  {
+    "Id": 20290100003,
+    "StartUnitDevelopmentPieceId": 202901004000,
+    "EndUnitDevelopmentPieceId": 202901006000,
+    "RequiredLevel": 15
+  },
+  {
+    "Id": 20290100004,
+    "StartUnitDevelopmentPieceId": 202901004002,
+    "EndUnitDevelopmentPieceId": 202901006000,
+    "RequiredLevel": 15
+  },
+  {
+    "Id": 20290100005,
+    "StartUnitDevelopmentPieceId": 202901002000,
+    "EndUnitDevelopmentPieceId": 202901004002,
+    "RequiredLevel": 15
+  },
+  {
+    "Id": 20290100006,
+    "StartUnitDevelopmentPieceId": 202901004002,
+    "EndUnitDevelopmentPieceId": 202901008002,
+    "RequiredLevel": 20
+  },
+  {
+    "Id": 20290100007,
+    "StartUnitDevelopmentPieceId": 202901004004,
+    "EndUnitDevelopmentPieceId": 202901008002,
+    "RequiredLevel": 20
+  },
+  {
+    "Id": 20290100008,
+    "StartUnitDevelopmentPieceId": 202901008002,
+    "EndUnitDevelopmentPieceId": 202901012004,
+    "RequiredLevel": 30
+  },
+  {
+    "Id": 20290100009,
+    "StartUnitDevelopmentPieceId": 202901008006,
+    "EndUnitDevelopmentPieceId": 202901012004,
+    "RequiredLevel": 30
+  },
+  {
+    "Id": 20290100010,
+    "StartUnitDevelopmentPieceId": 202901004006,
+    "EndUnitDevelopmentPieceId": 202901008006,
+    "RequiredLevel": 20
+  },
+  {
+    "Id": 20290100011,
+    "StartUnitDevelopmentPieceId": 202901004008,
+    "EndUnitDevelopmentPieceId": 202901008006,
+    "RequiredLevel": 20
+  },
+  {
+    "Id": 20290100012,
+    "StartUnitDevelopmentPieceId": 202901004008,
+    "EndUnitDevelopmentPieceId": 202901006008,
+    "RequiredLevel": 15
+  },
+  {
+    "Id": 20290100013,
+    "StartUnitDevelopmentPieceId": 202901002004,
+    "EndUnitDevelopmentPieceId": 202901004004,
+    "RequiredLevel": 15
+  },
+  {
+    "Id": 20290100014,
+    "StartUnitDevelopmentPieceId": 202901000004,
+    "EndUnitDevelopmentPieceId": 202901002004,
+    "RequiredLevel": 5
+  },
+  {
+    "Id": 20290100015,
+    "StartUnitDevelopmentPieceId": 202901002004,
+    "EndUnitDevelopmentPieceId": 202901004006,
+    "RequiredLevel": 15
+  },
+  {
+    "Id": 20290100016,
+    "StartUnitDevelopmentPieceId": 202901002004,
+    "EndUnitDevelopmentPieceId": 202901004008,
+    "RequiredLevel": 15
+  },
+  {
+    "Id": 20290100017,
+    "StartUnitDevelopmentPieceId": 202901002004,
+    "EndUnitDevelopmentPieceId": 202901004010,
+    "RequiredLevel": 15
+  },
+  {
+    "Id": 20290100018,
+    "StartUnitDevelopmentPieceId": 202901008006,
+    "EndUnitDevelopmentPieceId": 202901010006,
+    "RequiredLevel": 20
+  },
+  {
+    "Id": 20290100019,
+    "StartUnitDevelopmentPieceId": 202901004010,
+    "EndUnitDevelopmentPieceId": 202901014008,
+    "RequiredLevel": 30
+  },
+  {
+    "Id": 20290100020,
+    "StartUnitDevelopmentPieceId": 202901006008,
+    "EndUnitDevelopmentPieceId": 202901014008,
+    "RequiredLevel": 30
+  },
+  {
+    "Id": 20290100021,
+    "StartUnitDevelopmentPieceId": 202901010006,
+    "EndUnitDevelopmentPieceId": 202901014008,
+    "RequiredLevel": 30
+  },
+  {
+    "Id": 20290100022,
+    "StartUnitDevelopmentPieceId": 202901008002,
+    "EndUnitDevelopmentPieceId": 202901014002,
+    "RequiredLevel": 30
+  },
+  {
+    "Id": 20290100023,
+    "StartUnitDevelopmentPieceId": 202901010006,
+    "EndUnitDevelopmentPieceId": 202901014002,
+    "RequiredLevel": 30
+  },
+  {
+    "Id": 20290100024,
+    "StartUnitDevelopmentPieceId": 202901006000,
+    "EndUnitDevelopmentPieceId": 202901014000,
+    "RequiredLevel": 30
+  },
+  {
+    "Id": 20290100025,
+    "StartUnitDevelopmentPieceId": 202901008002,
+    "EndUnitDevelopmentPieceId": 202901014000,
+    "RequiredLevel": 30
+  },
+  {
     "Id": 20320100001,
     "StartUnitDevelopmentPieceId": 203201000000,
     "EndUnitDevelopmentPieceId": 203201002000,

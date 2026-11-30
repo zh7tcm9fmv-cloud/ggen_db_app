@@ -50,6 +50,16 @@
     "SeriesId": 0
   },
   {
+    "Id": 290,
+    "DefaultBackgroundResourceId": "",
+    "CompleteBackgroundResourceId": "",
+    "LogoResourceId": "series_0290",
+    "IsVisibleTop": false,
+    "ScenarioStageSeriesId": 290,
+    "ScheduleId": 2611409901,
+    "SeriesId": 290
+  },
+  {
     "Id": 320,
     "DefaultBackgroundResourceId": "",
     "CompleteBackgroundResourceId": "",

@@ -355,6 +355,81 @@
     "CharacterId": 1024000500
   },
   {
+    "CharacterCollectionBookId": 2900001,
+    "DisplayPriority": 1029000100,
+    "CharacterId": 1029000100
+  },
+  {
+    "CharacterCollectionBookId": 2900003,
+    "DisplayPriority": 1029000200,
+    "CharacterId": 1029000200
+  },
+  {
+    "CharacterCollectionBookId": 2900004,
+    "DisplayPriority": 1029000201,
+    "CharacterId": 1029000201
+  },
+  {
+    "CharacterCollectionBookId": 2900005,
+    "DisplayPriority": 1029000300,
+    "CharacterId": 1029000300
+  },
+  {
+    "CharacterCollectionBookId": 2900006,
+    "DisplayPriority": 1029000500,
+    "CharacterId": 1029000500
+  },
+  {
+    "CharacterCollectionBookId": 2900007,
+    "DisplayPriority": 1029000700,
+    "CharacterId": 1029000700
+  },
+  {
+    "CharacterCollectionBookId": 2900009,
+    "DisplayPriority": 1029000800,
+    "CharacterId": 1029000800
+  },
+  {
+    "CharacterCollectionBookId": 2900010,
+    "DisplayPriority": 1029000900,
+    "CharacterId": 1029000900
+  },
+  {
+    "CharacterCollectionBookId": 2900011,
+    "DisplayPriority": 1029001000,
+    "CharacterId": 1029001000
+  },
+  {
+    "CharacterCollectionBookId": 2900012,
+    "DisplayPriority": 1029001400,
+    "CharacterId": 1029001400
+  },
+  {
+    "CharacterCollectionBookId": 2900013,
+    "DisplayPriority": 1029001200,
+    "CharacterId": 1029001200
+  },
+  {
+    "CharacterCollectionBookId": 2900014,
+    "DisplayPriority": 1029001300,
+    "CharacterId": 1029001300
+  },
+  {
+    "CharacterCollectionBookId": 2900015,
+    "DisplayPriority": 1029001301,
+    "CharacterId": 1029001301
+  },
+  {
+    "CharacterCollectionBookId": 2900016,
+    "DisplayPriority": 1029000600,
+    "CharacterId": 1029000600
+  },
+  {
+    "CharacterCollectionBookId": 2900017,
+    "DisplayPriority": 1029000601,
+    "CharacterId": 1029000601
+  },
+  {
     "CharacterCollectionBookId": 3100001,
     "DisplayPriority": 1,
     "CharacterId": 1031000100
@@ -868,6 +943,11 @@
     "CharacterCollectionBookId": 11000006,
     "DisplayPriority": 1,
     "CharacterId": 1110000700
+  },
+  {
+    "CharacterCollectionBookId": 11000006,
+    "DisplayPriority": 1110000701,
+    "CharacterId": 1110000701
   },
   {
     "CharacterCollectionBookId": 11000007,

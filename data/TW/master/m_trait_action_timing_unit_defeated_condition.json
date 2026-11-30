@@ -180,6 +180,36 @@
     "CharacterIds": "1001004800"
   },
   {
+    "Id": 100000033,
+    "AllyTypeIndex": 1,
+    "MainUnitIds": "1080000800",
+    "CharacterIds": ""
+  },
+  {
+    "Id": 100000034,
+    "AllyTypeIndex": 1,
+    "MainUnitIds": "1080000400",
+    "CharacterIds": ""
+  },
+  {
+    "Id": 100000035,
+    "AllyTypeIndex": 1,
+    "MainUnitIds": "",
+    "CharacterIds": "1080001300"
+  },
+  {
+    "Id": 100000036,
+    "AllyTypeIndex": 1,
+    "MainUnitIds": "",
+    "CharacterIds": "1080000200"
+  },
+  {
+    "Id": 100000037,
+    "AllyTypeIndex": 1,
+    "MainUnitIds": "",
+    "CharacterIds": "1095001801"
+  },
+  {
     "Id": 100000038,
     "AllyTypeIndex": 1,
     "MainUnitIds": "",

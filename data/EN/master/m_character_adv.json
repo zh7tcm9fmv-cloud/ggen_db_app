@@ -678,6 +678,108 @@
     "AbbreviationLanguageId": 100400001024000500
   },
   {
+    "Id": 1029000100,
+    "MapToolId": "g0290c00100",
+    "ResourceId": "g0290c00100",
+    "AbbreviationLanguageId": 100400001029000100
+  },
+  {
+    "Id": 1029000200,
+    "MapToolId": "g0290c00200",
+    "ResourceId": "g0290c00200",
+    "AbbreviationLanguageId": 100400001029000200
+  },
+  {
+    "Id": 1029000201,
+    "MapToolId": "g0290c00201",
+    "ResourceId": "g0290c00201",
+    "AbbreviationLanguageId": 100400001029000201
+  },
+  {
+    "Id": 1029000300,
+    "MapToolId": "g0290c00300",
+    "ResourceId": "g0290c00300",
+    "AbbreviationLanguageId": 100400001029000300
+  },
+  {
+    "Id": 1029000400,
+    "MapToolId": "g0290c00400",
+    "ResourceId": "g0290c00400",
+    "AbbreviationLanguageId": 100400001029000400
+  },
+  {
+    "Id": 1029000500,
+    "MapToolId": "g0290c00500",
+    "ResourceId": "g0290c00500",
+    "AbbreviationLanguageId": 100400001029000500
+  },
+  {
+    "Id": 1029000600,
+    "MapToolId": "g0290c00600",
+    "ResourceId": "g0290c00600",
+    "AbbreviationLanguageId": 100400001029000600
+  },
+  {
+    "Id": 1029000601,
+    "MapToolId": "g0290c00601",
+    "ResourceId": "g0290c00601",
+    "AbbreviationLanguageId": 100400001029000601
+  },
+  {
+    "Id": 1029000602,
+    "MapToolId": "g0290c00602",
+    "ResourceId": "g0290c00602",
+    "AbbreviationLanguageId": 100400001029000602
+  },
+  {
+    "Id": 1029000700,
+    "MapToolId": "g0290c00700",
+    "ResourceId": "g0290c00700",
+    "AbbreviationLanguageId": 100400001029000700
+  },
+  {
+    "Id": 1029000800,
+    "MapToolId": "g0290c00800",
+    "ResourceId": "g0290c00800",
+    "AbbreviationLanguageId": 100400001029000800
+  },
+  {
+    "Id": 1029000900,
+    "MapToolId": "g0290c00900",
+    "ResourceId": "g0290c00900",
+    "AbbreviationLanguageId": 100400001029000900
+  },
+  {
+    "Id": 1029001000,
+    "MapToolId": "g0290c01000",
+    "ResourceId": "g0290c01000",
+    "AbbreviationLanguageId": 100400001029001000
+  },
+  {
+    "Id": 1029001200,
+    "MapToolId": "g0290c01200",
+    "ResourceId": "g0290c01200",
+    "AbbreviationLanguageId": 100400001029001200
+  },
+  {
+    "Id": 1029001300,
+    "MapToolId": "g0290c01300",
+    "ResourceId": "g0290c01300",
+    "AbbreviationLanguageId": 100400001029001300
+  },
+  {
+    "Id": 1029001301,
+    "MapToolId": "g0290c01301",
+    "ResourceId": "g0290c01301",
+    "AbbreviationLanguageId": 100400001029001301
+  },
+  {
+    "Id": 1029001400,
+    "MapToolId": "g0290c01400",
+    "ResourceId": "g0290c01400",
+    "AbbreviationLanguageId": 100400001029001400
+  },
+  {
     "Id": 1031000100,
     "MapToolId": "g0310c00100",
     "ResourceId": "g0310c00100",

@@ -105,6 +105,76 @@
     "AbilityId": 2001405
   },
   {
+    "MapNpcCharacterAbilitySetId": 10000001029000101,
+    "SortOrder": 1,
+    "AbilityId": 2001405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 10000001029000201,
+    "SortOrder": 1,
+    "AbilityId": 2001405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 10000001029000301,
+    "SortOrder": 1,
+    "AbilityId": 2001405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 10000001029000401,
+    "SortOrder": 1,
+    "AbilityId": 2001405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 10000001029000501,
+    "SortOrder": 1,
+    "AbilityId": 2001405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 10000001029000601,
+    "SortOrder": 1,
+    "AbilityId": 2002303
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 10000001029000601,
+    "SortOrder": 2,
+    "AbilityId": 2001405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 10000001029000701,
+    "SortOrder": 1,
+    "AbilityId": 2001405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 10000001029000801,
+    "SortOrder": 1,
+    "AbilityId": 2001405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 10000001029000901,
+    "SortOrder": 1,
+    "AbilityId": 2001405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 10000001029001001,
+    "SortOrder": 1,
+    "AbilityId": 2001405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 10000001029001201,
+    "SortOrder": 1,
+    "AbilityId": 2001405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 10000001029001301,
+    "SortOrder": 1,
+    "AbilityId": 2001802
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 10000001029001301,
+    "SortOrder": 2,
+    "AbilityId": 2001405
+  },
+  {
     "MapNpcCharacterAbilitySetId": 10000001031000101,
     "SortOrder": 1,
     "AbilityId": 2000404
@@ -1710,6 +1780,46 @@
     "AbilityId": 2004701
   },
   {
+    "MapNpcCharacterAbilitySetId": 12900001029000701,
+    "SortOrder": 1,
+    "AbilityId": 6102101
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 12900001029000901,
+    "SortOrder": 1,
+    "AbilityId": 6101801
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 12900001029000901,
+    "SortOrder": 2,
+    "AbilityId": 6108601
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 12900001029001001,
+    "SortOrder": 1,
+    "AbilityId": 6101801
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 12900001029001001,
+    "SortOrder": 2,
+    "AbilityId": 6108601
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 12900001029001301,
+    "SortOrder": 1,
+    "AbilityId": 2001802
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 12900001029001301,
+    "SortOrder": 2,
+    "AbilityId": 6101801
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 12900001029001301,
+    "SortOrder": 3,
+    "AbilityId": 6108601
+  },
+  {
     "MapNpcCharacterAbilitySetId": 13080021305000701,
     "SortOrder": 1,
     "AbilityId": 2012201
@@ -2776,6 +2886,16 @@
   },
   {
     "MapNpcCharacterAbilitySetId": 20000001022000701,
+    "SortOrder": 1,
+    "AbilityId": 2001802
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20000001029000601,
+    "SortOrder": 1,
+    "AbilityId": 2002303
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20000001029001301,
     "SortOrder": 1,
     "AbilityId": 2001802
   },
@@ -4070,6 +4190,16 @@
     "AbilityId": 2011001
   },
   {
+    "MapNpcCharacterAbilitySetId": 20000002125000201,
+    "SortOrder": 1,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20000002125000301,
+    "SortOrder": 1,
+    "AbilityId": 5100405
+  },
+  {
     "MapNpcCharacterAbilitySetId": 20000002300000401,
     "SortOrder": 1,
     "AbilityId": 2001901
@@ -4913,6 +5043,191 @@
     "MapNpcCharacterAbilitySetId": 20240502001000204,
     "SortOrder": 1,
     "AbilityId": 6102201
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290041029000601,
+    "SortOrder": 1,
+    "AbilityId": 6101702
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290041029000602,
+    "SortOrder": 1,
+    "AbilityId": 6101702
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290041029000602,
+    "SortOrder": 2,
+    "AbilityId": 6102301
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290041029001301,
+    "SortOrder": 1,
+    "AbilityId": 2001801
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290112001000101,
+    "SortOrder": 1,
+    "AbilityId": 6101801
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290112001000102,
+    "SortOrder": 1,
+    "AbilityId": 6102101
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290121029000601,
+    "SortOrder": 1,
+    "AbilityId": 2002301
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290122095000101,
+    "SortOrder": 1,
+    "AbilityId": 6101801
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290122095000102,
+    "SortOrder": 1,
+    "AbilityId": 6102101
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290131029001301,
+    "SortOrder": 1,
+    "AbilityId": 2001801
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290131029001301,
+    "SortOrder": 2,
+    "AbilityId": 6103701
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290141029000101,
+    "SortOrder": 1,
+    "AbilityId": 6102301
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290141029000201,
+    "SortOrder": 1,
+    "AbilityId": 6101901
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290142001000101,
+    "SortOrder": 1,
+    "AbilityId": 6102101
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290142001000102,
+    "SortOrder": 1,
+    "AbilityId": 6101801
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290142001000701,
+    "SortOrder": 1,
+    "AbilityId": 6130801
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290151029000601,
+    "SortOrder": 1,
+    "AbilityId": 6101702
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290151029000701,
+    "SortOrder": 1,
+    "AbilityId": 6102301
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290151029000901,
+    "SortOrder": 1,
+    "AbilityId": 6101901
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290161029000101,
+    "SortOrder": 1,
+    "AbilityId": 6102301
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290161029000801,
+    "SortOrder": 1,
+    "AbilityId": 6102301
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290161029000801,
+    "SortOrder": 2,
+    "AbilityId": 6102606
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290162001000201,
+    "SortOrder": 1,
+    "AbilityId": 6102101
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290162001000202,
+    "SortOrder": 1,
+    "AbilityId": 6101801
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290171029000101,
+    "SortOrder": 1,
+    "AbilityId": 6102001
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290171029000601,
+    "SortOrder": 1,
+    "AbilityId": 2002301
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290171029000601,
+    "SortOrder": 2,
+    "AbilityId": 6102301
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290171029001301,
+    "SortOrder": 1,
+    "AbilityId": 2001801
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290171029001301,
+    "SortOrder": 2,
+    "AbilityId": 6103701
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290172095000101,
+    "SortOrder": 1,
+    "AbilityId": 6131001
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290172095000102,
+    "SortOrder": 1,
+    "AbilityId": 6102101
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290172095000103,
+    "SortOrder": 1,
+    "AbilityId": 6101801
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290181029000102,
+    "SortOrder": 1,
+    "AbilityId": 6102301
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290181029001302,
+    "SortOrder": 1,
+    "AbilityId": 2001801
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290181029001302,
+    "SortOrder": 2,
+    "AbilityId": 6102101
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290182001000101,
+    "SortOrder": 1,
+    "AbilityId": 6102101
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 20290182001000102,
+    "SortOrder": 1,
+    "AbilityId": 6101801
   },
   {
     "MapNpcCharacterAbilitySetId": 20320081031000601,
@@ -7908,6 +8223,61 @@
     "MapNpcCharacterAbilitySetId": 22300222230000502,
     "SortOrder": 1,
     "AbilityId": 6102001
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 22900001029000101,
+    "SortOrder": 1,
+    "AbilityId": 6102303
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 22900001029000102,
+    "SortOrder": 1,
+    "AbilityId": 6102201
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 22900001029000201,
+    "SortOrder": 1,
+    "AbilityId": 6102303
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 22900001029000202,
+    "SortOrder": 1,
+    "AbilityId": 6102201
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 22900001029000301,
+    "SortOrder": 1,
+    "AbilityId": 6102001
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 22900001029000302,
+    "SortOrder": 1,
+    "AbilityId": 6101901
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 22900001029000601,
+    "SortOrder": 1,
+    "AbilityId": 6101702
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 22900001029000602,
+    "SortOrder": 1,
+    "AbilityId": 6101703
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 22900001029000602,
+    "SortOrder": 2,
+    "AbilityId": 6103701
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 22900001029000603,
+    "SortOrder": 1,
+    "AbilityId": 6101703
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 22900001029000603,
+    "SortOrder": 2,
+    "AbilityId": 6102301
   },
   {
     "MapNpcCharacterAbilitySetId": 23050011300003901,
@@ -11240,6 +11610,21 @@
     "AbilityId": 6102301
   },
   {
+    "MapNpcCharacterAbilitySetId": 29020002999000109,
+    "SortOrder": 1,
+    "AbilityId": 2004701
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29020002999000110,
+    "SortOrder": 1,
+    "AbilityId": 6101801
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29020002999000110,
+    "SortOrder": 2,
+    "AbilityId": 6108601
+  },
+  {
     "MapNpcCharacterAbilitySetId": 29020022080001001,
     "SortOrder": 1,
     "AbilityId": 6101801
@@ -11723,6 +12108,26 @@
     "MapNpcCharacterAbilitySetId": 29021002999000104,
     "SortOrder": 2,
     "AbilityId": 6102505
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29021002999000105,
+    "SortOrder": 1,
+    "AbilityId": 2004701
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29021002999000106,
+    "SortOrder": 1,
+    "AbilityId": 6101901
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29021002999000106,
+    "SortOrder": 2,
+    "AbilityId": 6108601
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29021002999000107,
+    "SortOrder": 1,
+    "AbilityId": 6101701
   },
   {
     "MapNpcCharacterAbilitySetId": 29021071700000101,
@@ -12385,6 +12790,26 @@
     "AbilityId": 6102505
   },
   {
+    "MapNpcCharacterAbilitySetId": 29022002999000105,
+    "SortOrder": 1,
+    "AbilityId": 2004701
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29022002999000106,
+    "SortOrder": 1,
+    "AbilityId": 6101901
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29022002999000106,
+    "SortOrder": 2,
+    "AbilityId": 6108601
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29022002999000107,
+    "SortOrder": 1,
+    "AbilityId": 6101701
+  },
+  {
     "MapNpcCharacterAbilitySetId": 29022021001001701,
     "SortOrder": 1,
     "AbilityId": 6102401
@@ -12663,6 +13088,26 @@
     "MapNpcCharacterAbilitySetId": 29023002999000104,
     "SortOrder": 2,
     "AbilityId": 6102505
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29023002999000105,
+    "SortOrder": 1,
+    "AbilityId": 2004701
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29023002999000106,
+    "SortOrder": 1,
+    "AbilityId": 6101901
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29023002999000106,
+    "SortOrder": 2,
+    "AbilityId": 6108601
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29023002999000107,
+    "SortOrder": 1,
+    "AbilityId": 6101701
   },
   {
     "MapNpcCharacterAbilitySetId": 29023021001001701,
@@ -15003,6 +15448,346 @@
     "MapNpcCharacterAbilitySetId": 29051382001000202,
     "SortOrder": 1,
     "AbilityId": 6102201
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001001000101,
+    "SortOrder": 1,
+    "AbilityId": 2001805
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001001000101,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001001001801,
+    "SortOrder": 1,
+    "AbilityId": 2001804
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001001001801,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001001001901,
+    "SortOrder": 1,
+    "AbilityId": 2001802
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001001001901,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001001001901,
+    "SortOrder": 3,
+    "AbilityId": 6103701
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001001003101,
+    "SortOrder": 1,
+    "AbilityId": 2001802
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001001003101,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001001003101,
+    "SortOrder": 3,
+    "AbilityId": 6103701
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001001003901,
+    "SortOrder": 1,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001001003901,
+    "SortOrder": 2,
+    "AbilityId": 6103701
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001001004801,
+    "SortOrder": 1,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001001004801,
+    "SortOrder": 2,
+    "AbilityId": 6103701
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080000101,
+    "SortOrder": 1,
+    "AbilityId": 2001805
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080000101,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080000101,
+    "SortOrder": 3,
+    "AbilityId": 6129401
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080000101,
+    "SortOrder": 4,
+    "AbilityId": 6129501
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080000201,
+    "SortOrder": 1,
+    "AbilityId": 2001802
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080000201,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080000501,
+    "SortOrder": 1,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080000501,
+    "SortOrder": 2,
+    "AbilityId": 6101901
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080000701,
+    "SortOrder": 1,
+    "AbilityId": 2001802
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080000701,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080000701,
+    "SortOrder": 3,
+    "AbilityId": 6101801
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080001201,
+    "SortOrder": 1,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080001201,
+    "SortOrder": 2,
+    "AbilityId": 6101801
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080001301,
+    "SortOrder": 1,
+    "AbilityId": 2001802
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080001301,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080001901,
+    "SortOrder": 1,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080002101,
+    "SortOrder": 1,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080002701,
+    "SortOrder": 1,
+    "AbilityId": 2001802
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080002701,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080002701,
+    "SortOrder": 3,
+    "AbilityId": 6102301
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080002801,
+    "SortOrder": 1,
+    "AbilityId": 2001802
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080002801,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001080002801,
+    "SortOrder": 3,
+    "AbilityId": 6101901
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095000101,
+    "SortOrder": 1,
+    "AbilityId": 2001804
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095000101,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095000201,
+    "SortOrder": 1,
+    "AbilityId": 2001802
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095000201,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095000201,
+    "SortOrder": 3,
+    "AbilityId": 6102201
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095000301,
+    "SortOrder": 1,
+    "AbilityId": 2001801
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095000301,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095000401,
+    "SortOrder": 1,
+    "AbilityId": 2001801
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095000401,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095000601,
+    "SortOrder": 1,
+    "AbilityId": 2001801
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095000601,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095000601,
+    "SortOrder": 3,
+    "AbilityId": 6102201
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095001801,
+    "SortOrder": 1,
+    "AbilityId": 2001805
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095001801,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095001801,
+    "SortOrder": 3,
+    "AbilityId": 6103501
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095001801,
+    "SortOrder": 4,
+    "AbilityId": 6129602
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095002001,
+    "SortOrder": 1,
+    "AbilityId": 2002302
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095002001,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095002001,
+    "SortOrder": 3,
+    "AbilityId": 6129701
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095002901,
+    "SortOrder": 1,
+    "AbilityId": 2002302
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095002901,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095002901,
+    "SortOrder": 3,
+    "AbilityId": 6102201
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095003401,
+    "SortOrder": 1,
+    "AbilityId": 2011002
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095003401,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001095003401,
+    "SortOrder": 3,
+    "AbilityId": 6102201
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001125000101,
+    "SortOrder": 1,
+    "AbilityId": 2010302
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001125000101,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001125000201,
+    "SortOrder": 1,
+    "AbilityId": 2010302
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001125000201,
+    "SortOrder": 2,
+    "AbilityId": 5100405
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001125000301,
+    "SortOrder": 1,
+    "AbilityId": 2002302
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 29052001125000301,
+    "SortOrder": 2,
+    "AbilityId": 5100405
   },
   {
     "MapNpcCharacterAbilitySetId": 29052001200001201,
@@ -20883,6 +21668,11 @@
     "MapNpcCharacterAbilitySetId": 90300232299900012,
     "SortOrder": 1,
     "AbilityId": 6102101
+  },
+  {
+    "MapNpcCharacterAbilitySetId": 90302062300000301,
+    "SortOrder": 1,
+    "AbilityId": 6103701
   },
   {
     "MapNpcCharacterAbilitySetId": 90500019112500021,

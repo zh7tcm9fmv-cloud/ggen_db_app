@@ -2410,5 +2410,140 @@
     "BattleSideAnotherEnemyBgmId": 121700007,
     "BattleSideSecretEnemyBgmId": 121700007,
     "BattleSideSecretAnotherEnemyBgmId": 121700007
+  },
+  {
+    "Id": 10269,
+    "BattleSideOwnBgmId": 102900001,
+    "BattleSideFriendBgmId": 102900003,
+    "BattleSideEnemyBgmId": 102900004,
+    "BattleSideAnotherEnemyBgmId": 102900004,
+    "BattleSideSecretEnemyBgmId": 102900004,
+    "BattleSideSecretAnotherEnemyBgmId": 102900004
+  },
+  {
+    "Id": 10270,
+    "BattleSideOwnBgmId": 102900001,
+    "BattleSideFriendBgmId": 102900001,
+    "BattleSideEnemyBgmId": 102900002,
+    "BattleSideAnotherEnemyBgmId": 102900002,
+    "BattleSideSecretEnemyBgmId": 102900002,
+    "BattleSideSecretAnotherEnemyBgmId": 102900002
+  },
+  {
+    "Id": 10271,
+    "BattleSideOwnBgmId": 102900002,
+    "BattleSideFriendBgmId": 102900002,
+    "BattleSideEnemyBgmId": 102900004,
+    "BattleSideAnotherEnemyBgmId": 102900004,
+    "BattleSideSecretEnemyBgmId": 102900004,
+    "BattleSideSecretAnotherEnemyBgmId": 102900004
+  },
+  {
+    "Id": 10272,
+    "BattleSideOwnBgmId": 102900006,
+    "BattleSideFriendBgmId": 102900006,
+    "BattleSideEnemyBgmId": 102900006,
+    "BattleSideAnotherEnemyBgmId": 102900006,
+    "BattleSideSecretEnemyBgmId": 102900006,
+    "BattleSideSecretAnotherEnemyBgmId": 102900006
+  },
+  {
+    "Id": 10273,
+    "BattleSideOwnBgmId": 102900002,
+    "BattleSideFriendBgmId": 102900002,
+    "BattleSideEnemyBgmId": 102900001,
+    "BattleSideAnotherEnemyBgmId": 102900001,
+    "BattleSideSecretEnemyBgmId": 102900001,
+    "BattleSideSecretAnotherEnemyBgmId": 102900001
+  },
+  {
+    "Id": 10274,
+    "BattleSideOwnBgmId": 102900004,
+    "BattleSideFriendBgmId": 102900004,
+    "BattleSideEnemyBgmId": 102900004,
+    "BattleSideAnotherEnemyBgmId": 102900004,
+    "BattleSideSecretEnemyBgmId": 102900004,
+    "BattleSideSecretAnotherEnemyBgmId": 102900004
+  },
+  {
+    "Id": 10275,
+    "BattleSideOwnBgmId": 102900001,
+    "BattleSideFriendBgmId": 102900001,
+    "BattleSideEnemyBgmId": 102900003,
+    "BattleSideAnotherEnemyBgmId": 102900003,
+    "BattleSideSecretEnemyBgmId": 102900003,
+    "BattleSideSecretAnotherEnemyBgmId": 102900003
+  },
+  {
+    "Id": 10276,
+    "BattleSideOwnBgmId": 100700002,
+    "BattleSideFriendBgmId": 100700002,
+    "BattleSideEnemyBgmId": 100700002,
+    "BattleSideAnotherEnemyBgmId": 100700002,
+    "BattleSideSecretEnemyBgmId": 100700002,
+    "BattleSideSecretAnotherEnemyBgmId": 100700002
+  },
+  {
+    "Id": 10277,
+    "BattleSideOwnBgmId": 102900003,
+    "BattleSideFriendBgmId": 102900003,
+    "BattleSideEnemyBgmId": 102900003,
+    "BattleSideAnotherEnemyBgmId": 102900003,
+    "BattleSideSecretEnemyBgmId": 102900003,
+    "BattleSideSecretAnotherEnemyBgmId": 102900003
+  },
+  {
+    "Id": 10278,
+    "BattleSideOwnBgmId": 102900004,
+    "BattleSideFriendBgmId": 102900004,
+    "BattleSideEnemyBgmId": 102900003,
+    "BattleSideAnotherEnemyBgmId": 102900003,
+    "BattleSideSecretEnemyBgmId": 102900003,
+    "BattleSideSecretAnotherEnemyBgmId": 102900003
+  },
+  {
+    "Id": 10279,
+    "BattleSideOwnBgmId": 102900002,
+    "BattleSideFriendBgmId": 102900002,
+    "BattleSideEnemyBgmId": 102900003,
+    "BattleSideAnotherEnemyBgmId": 102900003,
+    "BattleSideSecretEnemyBgmId": 102900003,
+    "BattleSideSecretAnotherEnemyBgmId": 102900003
+  },
+  {
+    "Id": 10280,
+    "BattleSideOwnBgmId": 102900004,
+    "BattleSideFriendBgmId": 102900004,
+    "BattleSideEnemyBgmId": 102900003,
+    "BattleSideAnotherEnemyBgmId": 102900006,
+    "BattleSideSecretEnemyBgmId": 102900006,
+    "BattleSideSecretAnotherEnemyBgmId": 102900006
+  },
+  {
+    "Id": 10281,
+    "BattleSideOwnBgmId": 102900002,
+    "BattleSideFriendBgmId": 102900002,
+    "BattleSideEnemyBgmId": 102900006,
+    "BattleSideAnotherEnemyBgmId": 102900006,
+    "BattleSideSecretEnemyBgmId": 102900006,
+    "BattleSideSecretAnotherEnemyBgmId": 102900006
+  },
+  {
+    "Id": 10282,
+    "BattleSideOwnBgmId": 102900002,
+    "BattleSideFriendBgmId": 102900002,
+    "BattleSideEnemyBgmId": 102900006,
+    "BattleSideAnotherEnemyBgmId": 102900003,
+    "BattleSideSecretEnemyBgmId": 102900003,
+    "BattleSideSecretAnotherEnemyBgmId": 102900003
+  },
+  {
+    "Id": 10283,
+    "BattleSideOwnBgmId": 102900004,
+    "BattleSideFriendBgmId": 102900004,
+    "BattleSideEnemyBgmId": 102900005,
+    "BattleSideAnotherEnemyBgmId": 102900005,
+    "BattleSideSecretEnemyBgmId": 102900005,
+    "BattleSideSecretAnotherEnemyBgmId": 102900005
   }
 ]

@@ -1,5 +1,95 @@
 [
   {
+    "Id": 11140008001,
+    "UnitUltGroupId": 11140008,
+    "PhaseNumber": 1,
+    "SortOrder": 1,
+    "GameEventConditionId": 320011000101,
+    "TargetProgressCount": 17,
+    "DescriptionLanguageId": 101300320011000101,
+    "TransitionId": 39000000001100
+  },
+  {
+    "Id": 11140008002,
+    "UnitUltGroupId": 11140008,
+    "PhaseNumber": 1,
+    "SortOrder": 2,
+    "GameEventConditionId": 320011000102,
+    "TargetProgressCount": 10,
+    "DescriptionLanguageId": 101300320011000102,
+    "TransitionId": 39000000001100
+  },
+  {
+    "Id": 11140008003,
+    "UnitUltGroupId": 11140008,
+    "PhaseNumber": 1,
+    "SortOrder": 3,
+    "GameEventConditionId": 320011000103,
+    "TargetProgressCount": 10,
+    "DescriptionLanguageId": 101300320011000103,
+    "TransitionId": 21000000000000
+  },
+  {
+    "Id": 11140008004,
+    "UnitUltGroupId": 11140008,
+    "PhaseNumber": 1,
+    "SortOrder": 4,
+    "GameEventConditionId": 320011000104,
+    "TargetProgressCount": 1,
+    "DescriptionLanguageId": 101300320011000104,
+    "TransitionId": 14000090510018
+  },
+  {
+    "Id": 11140008005,
+    "UnitUltGroupId": 11140008,
+    "PhaseNumber": 2,
+    "SortOrder": 1,
+    "GameEventConditionId": 320011000201,
+    "TargetProgressCount": 30,
+    "DescriptionLanguageId": 101300320011000201,
+    "TransitionId": 39000000001100
+  },
+  {
+    "Id": 11140008006,
+    "UnitUltGroupId": 11140008,
+    "PhaseNumber": 2,
+    "SortOrder": 2,
+    "GameEventConditionId": 320011000202,
+    "TargetProgressCount": 30,
+    "DescriptionLanguageId": 101300320011000202,
+    "TransitionId": 21000000000000
+  },
+  {
+    "Id": 11140008007,
+    "UnitUltGroupId": 11140008,
+    "PhaseNumber": 2,
+    "SortOrder": 3,
+    "GameEventConditionId": 320011000203,
+    "TargetProgressCount": 1,
+    "DescriptionLanguageId": 101300320011000203,
+    "TransitionId": 55000000000000
+  },
+  {
+    "Id": 11140008008,
+    "UnitUltGroupId": 11140008,
+    "PhaseNumber": 2,
+    "SortOrder": 4,
+    "GameEventConditionId": 320011000204,
+    "TargetProgressCount": 100,
+    "DescriptionLanguageId": 101300320011000204,
+    "TransitionId": 21000000000000
+  },
+  {
+    "Id": 11140008009,
+    "UnitUltGroupId": 11140008,
+    "PhaseNumber": 2,
+    "SortOrder": 5,
+    "GameEventConditionId": 320011000205,
+    "TargetProgressCount": 5000000,
+    "DescriptionLanguageId": 101300320011000205,
+    "TransitionId": 21000000000000
+  },
+  {
     "Id": 13080005001,
     "UnitUltGroupId": 13080005,
     "PhaseNumber": 1,

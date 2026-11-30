@@ -56,6 +56,22 @@
     "CharacterId": 1022000100
   },
   {
+    "GashaContentDetailId": 11029000510,
+    "CharacterId": 1029000100
+  },
+  {
+    "GashaContentDetailId": 11029000750,
+    "CharacterId": 1029000601
+  },
+  {
+    "GashaContentDetailId": 11029001310,
+    "CharacterId": 1029000700
+  },
+  {
+    "GashaContentDetailId": 11029002350,
+    "CharacterId": 1029001301
+  },
+  {
     "GashaContentDetailId": 11031000150,
     "CharacterId": 1031000100
   },
@@ -178,6 +194,10 @@
   {
     "GashaContentDetailId": 11125003310,
     "CharacterId": 1125000900
+  },
+  {
+    "GashaContentDetailId": 11125004110,
+    "CharacterId": 1029000201
   },
   {
     "GashaContentDetailId": 11125005110,

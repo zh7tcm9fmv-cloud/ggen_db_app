@@ -803,6 +803,17 @@
     "FilterNameLanguageId": 200300000000003390
   },
   {
+    "Id": 3400,
+    "WorldId": 0,
+    "NameLanguageId": 200100000000003400,
+    "DescriptionLanguageId": 200200000000003400,
+    "ResourceId": "series_3400",
+    "SortOrder": 16300,
+    "ScheduleId": 0,
+    "ScenarioStageSeriesId": 0,
+    "FilterNameLanguageId": 200300000000003400
+  },
+  {
     "Id": 3420,
     "WorldId": 0,
     "NameLanguageId": 200100000000003420,

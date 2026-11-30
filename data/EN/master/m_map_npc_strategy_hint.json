@@ -1,5 +1,47 @@
 [
   {
+    "MapNpcId": 29006000102000001,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5112105,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 29006000102000019,
+    "StrategyHintTypeIndex": 1,
+    "StrategyHintTargetValue": 102900110003,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 29006000202000001,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5112105,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 29006000202000019,
+    "StrategyHintTypeIndex": 1,
+    "StrategyHintTargetValue": 102900110003,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 29006000302000001,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5112105,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 29006000302000019,
+    "StrategyHintTypeIndex": 1,
+    "StrategyHintTargetValue": 102900110003,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
     "MapNpcId": 705200600202000030,
     "StrategyHintTypeIndex": 1,
     "StrategyHintTargetValue": 170500220003,
@@ -507,6 +549,48 @@
     "MapNpcId": 902000002502000021,
     "StrategyHintTypeIndex": 4,
     "StrategyHintTargetValue": 6127701,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902000002602000001,
+    "StrategyHintTypeIndex": 1,
+    "StrategyHintTargetValue": 134000020004,
+    "AttentionResourceId": "strategy_hint_0003",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902000002602000002,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5117601,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902000002602000003,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5109402,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902000002602000004,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5109402,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902000002602000005,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5109402,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902000002602000006,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5117601,
     "AttentionResourceId": "strategy_hint_0000",
     "DisplayTypeIndex": 0
   },
@@ -1032,6 +1116,48 @@
     "MapNpcId": 902100002502000025,
     "StrategyHintTypeIndex": 4,
     "StrategyHintTargetValue": 6126901,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902100002602000001,
+    "StrategyHintTypeIndex": 1,
+    "StrategyHintTargetValue": 134000020004,
+    "AttentionResourceId": "strategy_hint_0003",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902100002602000002,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5117601,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902100002602000003,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5109402,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902100002602000004,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5109402,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902100002602000005,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5109402,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902100002602000006,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5117601,
     "AttentionResourceId": "strategy_hint_0000",
     "DisplayTypeIndex": 0
   },
@@ -1610,6 +1736,48 @@
     "DisplayTypeIndex": 0
   },
   {
+    "MapNpcId": 902200002602000001,
+    "StrategyHintTypeIndex": 1,
+    "StrategyHintTargetValue": 134000020004,
+    "AttentionResourceId": "strategy_hint_0003",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902200002602000002,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5117601,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902200002602000003,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5109402,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902200002602000004,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5109402,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902200002602000005,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5109402,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902200002602000006,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5117601,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
     "MapNpcId": 902300000102000021,
     "StrategyHintTypeIndex": 4,
     "StrategyHintTargetValue": 6102606,
@@ -2152,6 +2320,48 @@
     "MapNpcId": 902300002502000031,
     "StrategyHintTypeIndex": 4,
     "StrategyHintTargetValue": 6127401,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902300002602000001,
+    "StrategyHintTypeIndex": 1,
+    "StrategyHintTargetValue": 134000020004,
+    "AttentionResourceId": "strategy_hint_0003",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902300002602000002,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5117601,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902300002602000003,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5109402,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902300002602000004,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5109402,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902300002602000005,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5109402,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 902300002602000006,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5117601,
     "AttentionResourceId": "strategy_hint_0000",
     "DisplayTypeIndex": 0
   },
@@ -5009,6 +5219,62 @@
     "StrategyHintTypeIndex": 3,
     "StrategyHintTargetValue": 5117301,
     "AttentionResourceId": "strategy_hint_0002",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 905200003502000006,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5116701,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 905200003502000011,
+    "StrategyHintTypeIndex": 4,
+    "StrategyHintTargetValue": 6129602,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 905200003502000012,
+    "StrategyHintTypeIndex": 4,
+    "StrategyHintTargetValue": 6129701,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 905200003502000015,
+    "StrategyHintTypeIndex": 7,
+    "StrategyHintTargetValue": 0,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 905200003502000018,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5116301,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 905200003502000019,
+    "StrategyHintTypeIndex": 3,
+    "StrategyHintTargetValue": 5116401,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 905200003502000029,
+    "StrategyHintTypeIndex": 1,
+    "StrategyHintTargetValue": 112500020002,
+    "AttentionResourceId": "strategy_hint_0000",
+    "DisplayTypeIndex": 0
+  },
+  {
+    "MapNpcId": 905200003502000030,
+    "StrategyHintTypeIndex": 1,
+    "StrategyHintTargetValue": 112500110002,
+    "AttentionResourceId": "strategy_hint_0000",
     "DisplayTypeIndex": 0
   },
   {

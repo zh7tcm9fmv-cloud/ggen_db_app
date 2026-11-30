@@ -924,6 +924,12 @@
     "IsDefender": true
   },
   {
+    "TraitId": 101570201,
+    "IsHitOnly": true,
+    "IsAttacker": false,
+    "IsDefender": true
+  },
+  {
     "TraitId": 101570301,
     "IsHitOnly": true,
     "IsAttacker": false,
@@ -4560,6 +4566,12 @@
     "IsDefender": true
   },
   {
+    "TraitId": 201510104,
+    "IsHitOnly": true,
+    "IsAttacker": true,
+    "IsDefender": false
+  },
+  {
     "TraitId": 201520102,
     "IsHitOnly": true,
     "IsAttacker": true,
@@ -5452,6 +5464,36 @@
     "IsHitOnly": true,
     "IsAttacker": true,
     "IsDefender": false
+  },
+  {
+    "TraitId": 203200103,
+    "IsHitOnly": true,
+    "IsAttacker": true,
+    "IsDefender": false
+  },
+  {
+    "TraitId": 203200104,
+    "IsHitOnly": true,
+    "IsAttacker": false,
+    "IsDefender": true
+  },
+  {
+    "TraitId": 203210104,
+    "IsHitOnly": true,
+    "IsAttacker": true,
+    "IsDefender": false
+  },
+  {
+    "TraitId": 203230201,
+    "IsHitOnly": true,
+    "IsAttacker": true,
+    "IsDefender": false
+  },
+  {
+    "TraitId": 203230202,
+    "IsHitOnly": true,
+    "IsAttacker": false,
+    "IsDefender": true
   },
   {
     "TraitId": 203400101,

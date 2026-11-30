@@ -1,5 +1,19 @@
 [
   {
+    "Id": 102900075000,
+    "NameLanguageId": 141300102900075000,
+    "DescriptionLanguageId": 141400102900075000,
+    "ResourceId": "trait_12010101",
+    "StartEffectResourceId": "ef_mpc_0091_03_unitskill",
+    "ActiveEffectResourceId": "ef_mpc_0091_03_unitskill_loop",
+    "Duration": 1,
+    "UsageLimit": 1,
+    "MultiTargetTypeIndex": 0,
+    "MultiTargetRangeMin": 0,
+    "MultiTargetRangeMax": 0,
+    "MultiTargetCount": 0
+  },
+  {
     "Id": 109900055000,
     "NameLanguageId": 141300109900055000,
     "DescriptionLanguageId": 141400109900055000,
@@ -171,6 +185,20 @@
     "Id": 200070100001,
     "NameLanguageId": 141300200070100001,
     "DescriptionLanguageId": 141400200070100001,
+    "ResourceId": "trait_10270101",
+    "StartEffectResourceId": "ef_mpc_0027_01_statusup",
+    "ActiveEffectResourceId": "",
+    "Duration": 1,
+    "UsageLimit": 1,
+    "MultiTargetTypeIndex": 0,
+    "MultiTargetRangeMin": 0,
+    "MultiTargetRangeMax": 0,
+    "MultiTargetCount": 0
+  },
+  {
+    "Id": 200080100001,
+    "NameLanguageId": 141300200080100001,
+    "DescriptionLanguageId": 141400200080100001,
     "ResourceId": "trait_10270101",
     "StartEffectResourceId": "ef_mpc_0027_01_statusup",
     "ActiveEffectResourceId": "",

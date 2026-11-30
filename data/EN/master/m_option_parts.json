@@ -7488,6 +7488,42 @@
     "UnitId": 0
   },
   {
+    "Id": 300251,
+    "ResourceId": "op_000000002",
+    "RarityTypeIndex": 3,
+    "TraitSetId": 407270100,
+    "ScheduleId": 0,
+    "SortNameLanguageId": 270100000000300251,
+    "SearchWordGroupId": 0,
+    "SeriesId": 0,
+    "SortOrder": 0,
+    "UnitId": 0
+  },
+  {
+    "Id": 300252,
+    "ResourceId": "op_000000001",
+    "RarityTypeIndex": 3,
+    "TraitSetId": 407300101,
+    "ScheduleId": 0,
+    "SortNameLanguageId": 270100000000300252,
+    "SearchWordGroupId": 0,
+    "SeriesId": 290,
+    "SortOrder": 0,
+    "UnitId": 0
+  },
+  {
+    "Id": 300253,
+    "ResourceId": "op_000000005",
+    "RarityTypeIndex": 3,
+    "TraitSetId": 407310101,
+    "ScheduleId": 0,
+    "SortNameLanguageId": 270100000000300253,
+    "SearchWordGroupId": 0,
+    "SeriesId": 290,
+    "SortOrder": 0,
+    "UnitId": 0
+  },
+  {
     "Id": 400001,
     "ResourceId": "op_000000004",
     "RarityTypeIndex": 4,
@@ -8684,6 +8720,30 @@
     "SortNameLanguageId": 270100000000400103,
     "SearchWordGroupId": 0,
     "SeriesId": 2170,
+    "SortOrder": 0,
+    "UnitId": 0
+  },
+  {
+    "Id": 400104,
+    "ResourceId": "op_000000001",
+    "RarityTypeIndex": 4,
+    "TraitSetId": 407280100,
+    "ScheduleId": 0,
+    "SortNameLanguageId": 270100000000400104,
+    "SearchWordGroupId": 0,
+    "SeriesId": 0,
+    "SortOrder": 0,
+    "UnitId": 0
+  },
+  {
+    "Id": 400105,
+    "ResourceId": "op_000000055",
+    "RarityTypeIndex": 4,
+    "TraitSetId": 407290100,
+    "ScheduleId": 0,
+    "SortNameLanguageId": 270100000000400105,
+    "SearchWordGroupId": 0,
+    "SeriesId": 0,
     "SortOrder": 0,
     "UnitId": 0
   }

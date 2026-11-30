@@ -142,5 +142,13 @@
     "ScheduleId": 2611201302,
     "MaxPhaseNumber": 7,
     "ReleaseConditionStageId": 21700703
+  },
+  {
+    "Id": 200020,
+    "ConsumeItemId": 222000200002,
+    "ConsumeItemCount": 5,
+    "ScheduleId": 2611401302,
+    "MaxPhaseNumber": 7,
+    "ReleaseConditionStageId": 2901103
   }
 ]

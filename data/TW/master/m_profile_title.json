@@ -336,6 +336,20 @@
     "IsSimpleThumbnail": false
   },
   {
+    "Id": 10100004000026,
+    "ProfileTitleTypeIndex": 2,
+    "ProfileTitleRarityTypeIndex": 5,
+    "BackgroundResourceId": "profile_title_10100004000026",
+    "TitleImageDisplayLanguageId": 0,
+    "TitleNameLanguageId": 240210100004000026,
+    "AcquisitionRouteLanguageId": 240310100004000026,
+    "SortOrder": 26114001,
+    "ScheduleId": 0,
+    "BaseBackgroundResourceId": "profile_title_localization_invasion",
+    "RarityTypeIndex": 4,
+    "IsSimpleThumbnail": false
+  },
+  {
     "Id": 10110001000001,
     "ProfileTitleTypeIndex": 2,
     "ProfileTitleRarityTypeIndex": 5,
@@ -792,6 +806,20 @@
     "TitleNameLanguageId": 240210200019000002,
     "AcquisitionRouteLanguageId": 240310200019000002,
     "SortOrder": 26112002,
+    "ScheduleId": 0,
+    "BaseBackgroundResourceId": "",
+    "RarityTypeIndex": 4,
+    "IsSimpleThumbnail": false
+  },
+  {
+    "Id": 10200020000001,
+    "ProfileTitleTypeIndex": 2,
+    "ProfileTitleRarityTypeIndex": 5,
+    "BackgroundResourceId": "profile_title_10200020000020",
+    "TitleImageDisplayLanguageId": 0,
+    "TitleNameLanguageId": 240210200020000001,
+    "AcquisitionRouteLanguageId": 240310200020000001,
+    "SortOrder": 26114001,
     "ScheduleId": 0,
     "BaseBackgroundResourceId": "",
     "RarityTypeIndex": 4,

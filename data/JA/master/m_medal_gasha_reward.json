@@ -37339,5 +37339,1967 @@
     "IsResetTarget": false,
     "MaxCount": 415,
     "RewardSetId": 15200019070120
+  },
+  {
+    "Id": 200020010001,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 1,
+    "SortOrder": 1,
+    "IsResetTarget": true,
+    "MaxCount": 3,
+    "RewardSetId": 15200020010001
+  },
+  {
+    "Id": 200020010017,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 1,
+    "SortOrder": 17,
+    "IsResetTarget": true,
+    "MaxCount": 3,
+    "RewardSetId": 15200020010017
+  },
+  {
+    "Id": 200020010021,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 1,
+    "SortOrder": 21,
+    "IsResetTarget": true,
+    "MaxCount": 3,
+    "RewardSetId": 15200020010021
+  },
+  {
+    "Id": 200020010030,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 1,
+    "SortOrder": 30,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020010030
+  },
+  {
+    "Id": 200020010051,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 1,
+    "SortOrder": 51,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020010051
+  },
+  {
+    "Id": 200020010052,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 1,
+    "SortOrder": 52,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020010052
+  },
+  {
+    "Id": 200020010053,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 1,
+    "SortOrder": 53,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020010053
+  },
+  {
+    "Id": 200020010061,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 1,
+    "SortOrder": 61,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020010061
+  },
+  {
+    "Id": 200020010062,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 1,
+    "SortOrder": 62,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020010062
+  },
+  {
+    "Id": 200020010063,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 1,
+    "SortOrder": 63,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020010063
+  },
+  {
+    "Id": 200020010101,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 1,
+    "SortOrder": 101,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020010101
+  },
+  {
+    "Id": 200020010102,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 1,
+    "SortOrder": 102,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020010102
+  },
+  {
+    "Id": 200020010103,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 1,
+    "SortOrder": 103,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020010103
+  },
+  {
+    "Id": 200020010104,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 1,
+    "SortOrder": 104,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020010104
+  },
+  {
+    "Id": 200020010105,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 1,
+    "SortOrder": 105,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020010105
+  },
+  {
+    "Id": 200020010106,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 1,
+    "SortOrder": 106,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020010106
+  },
+  {
+    "Id": 200020010107,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 1,
+    "SortOrder": 107,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020010107
+  },
+  {
+    "Id": 200020010120,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 1,
+    "SortOrder": 120,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020010120
+  },
+  {
+    "Id": 200020020011,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 11,
+    "IsResetTarget": true,
+    "MaxCount": 1,
+    "RewardSetId": 15200020020011
+  },
+  {
+    "Id": 200020020017,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 17,
+    "IsResetTarget": true,
+    "MaxCount": 3,
+    "RewardSetId": 15200020020017
+  },
+  {
+    "Id": 200020020021,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 21,
+    "IsResetTarget": true,
+    "MaxCount": 1,
+    "RewardSetId": 15200020020021
+  },
+  {
+    "Id": 200020020030,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 30,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020020030
+  },
+  {
+    "Id": 200020020041,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 41,
+    "IsResetTarget": false,
+    "MaxCount": 30,
+    "RewardSetId": 15200020020041
+  },
+  {
+    "Id": 200020020042,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 42,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020020042
+  },
+  {
+    "Id": 200020020043,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 43,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020020043
+  },
+  {
+    "Id": 200020020051,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 51,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020020051
+  },
+  {
+    "Id": 200020020052,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 52,
+    "IsResetTarget": false,
+    "MaxCount": 8,
+    "RewardSetId": 15200020020052
+  },
+  {
+    "Id": 200020020053,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 53,
+    "IsResetTarget": false,
+    "MaxCount": 8,
+    "RewardSetId": 15200020020053
+  },
+  {
+    "Id": 200020020091,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 91,
+    "IsResetTarget": false,
+    "MaxCount": 2,
+    "RewardSetId": 15200020020091
+  },
+  {
+    "Id": 200020020092,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 92,
+    "IsResetTarget": false,
+    "MaxCount": 2,
+    "RewardSetId": 15200020020092
+  },
+  {
+    "Id": 200020020093,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 93,
+    "IsResetTarget": false,
+    "MaxCount": 2,
+    "RewardSetId": 15200020020093
+  },
+  {
+    "Id": 200020020094,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 94,
+    "IsResetTarget": false,
+    "MaxCount": 2,
+    "RewardSetId": 15200020020094
+  },
+  {
+    "Id": 200020020095,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 95,
+    "IsResetTarget": false,
+    "MaxCount": 2,
+    "RewardSetId": 15200020020095
+  },
+  {
+    "Id": 200020020096,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 96,
+    "IsResetTarget": false,
+    "MaxCount": 2,
+    "RewardSetId": 15200020020096
+  },
+  {
+    "Id": 200020020097,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 97,
+    "IsResetTarget": false,
+    "MaxCount": 2,
+    "RewardSetId": 15200020020097
+  },
+  {
+    "Id": 200020020101,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 101,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020020101
+  },
+  {
+    "Id": 200020020102,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 102,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020020102
+  },
+  {
+    "Id": 200020020103,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 103,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020020103
+  },
+  {
+    "Id": 200020020104,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 104,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020020104
+  },
+  {
+    "Id": 200020020105,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 105,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020020105
+  },
+  {
+    "Id": 200020020106,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 106,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020020106
+  },
+  {
+    "Id": 200020020107,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 107,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020020107
+  },
+  {
+    "Id": 200020020120,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 2,
+    "SortOrder": 120,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020020120
+  },
+  {
+    "Id": 200020030016,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 16,
+    "IsResetTarget": true,
+    "MaxCount": 1,
+    "RewardSetId": 15200020030016
+  },
+  {
+    "Id": 200020030017,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 17,
+    "IsResetTarget": true,
+    "MaxCount": 3,
+    "RewardSetId": 15200020030017
+  },
+  {
+    "Id": 200020030030,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 30,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020030030
+  },
+  {
+    "Id": 200020030041,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 41,
+    "IsResetTarget": false,
+    "MaxCount": 30,
+    "RewardSetId": 15200020030041
+  },
+  {
+    "Id": 200020030042,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 42,
+    "IsResetTarget": false,
+    "MaxCount": 15,
+    "RewardSetId": 15200020030042
+  },
+  {
+    "Id": 200020030043,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 43,
+    "IsResetTarget": false,
+    "MaxCount": 15,
+    "RewardSetId": 15200020030043
+  },
+  {
+    "Id": 200020030051,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 51,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020030051
+  },
+  {
+    "Id": 200020030052,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 52,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020030052
+  },
+  {
+    "Id": 200020030053,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 53,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020030053
+  },
+  {
+    "Id": 200020030081,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 81,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020030081
+  },
+  {
+    "Id": 200020030082,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 82,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020030082
+  },
+  {
+    "Id": 200020030083,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 83,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020030083
+  },
+  {
+    "Id": 200020030084,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 84,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020030084
+  },
+  {
+    "Id": 200020030085,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 85,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020030085
+  },
+  {
+    "Id": 200020030086,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 86,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020030086
+  },
+  {
+    "Id": 200020030087,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 87,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020030087
+  },
+  {
+    "Id": 200020030091,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 91,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020030091
+  },
+  {
+    "Id": 200020030092,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 92,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020030092
+  },
+  {
+    "Id": 200020030093,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 93,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020030093
+  },
+  {
+    "Id": 200020030094,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 94,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020030094
+  },
+  {
+    "Id": 200020030095,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 95,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020030095
+  },
+  {
+    "Id": 200020030096,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 96,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020030096
+  },
+  {
+    "Id": 200020030097,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 97,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020030097
+  },
+  {
+    "Id": 200020030101,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 101,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020030101
+  },
+  {
+    "Id": 200020030102,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 102,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020030102
+  },
+  {
+    "Id": 200020030103,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 103,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020030103
+  },
+  {
+    "Id": 200020030104,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 104,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020030104
+  },
+  {
+    "Id": 200020030105,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 105,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020030105
+  },
+  {
+    "Id": 200020030106,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 106,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020030106
+  },
+  {
+    "Id": 200020030107,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 107,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020030107
+  },
+  {
+    "Id": 200020030120,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 3,
+    "SortOrder": 120,
+    "IsResetTarget": false,
+    "MaxCount": 70,
+    "RewardSetId": 15200020030120
+  },
+  {
+    "Id": 200020040011,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 11,
+    "IsResetTarget": true,
+    "MaxCount": 1,
+    "RewardSetId": 15200020040011
+  },
+  {
+    "Id": 200020040015,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 15,
+    "IsResetTarget": true,
+    "MaxCount": 1,
+    "RewardSetId": 15200020040015
+  },
+  {
+    "Id": 200020040017,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 17,
+    "IsResetTarget": true,
+    "MaxCount": 1,
+    "RewardSetId": 15200020040017
+  },
+  {
+    "Id": 200020040020,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 20,
+    "IsResetTarget": true,
+    "MaxCount": 4,
+    "RewardSetId": 15200020040020
+  },
+  {
+    "Id": 200020040030,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 30,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020040030
+  },
+  {
+    "Id": 200020040041,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 41,
+    "IsResetTarget": false,
+    "MaxCount": 50,
+    "RewardSetId": 15200020040041
+  },
+  {
+    "Id": 200020040042,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 42,
+    "IsResetTarget": false,
+    "MaxCount": 30,
+    "RewardSetId": 15200020040042
+  },
+  {
+    "Id": 200020040043,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 43,
+    "IsResetTarget": false,
+    "MaxCount": 30,
+    "RewardSetId": 15200020040043
+  },
+  {
+    "Id": 200020040051,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 51,
+    "IsResetTarget": false,
+    "MaxCount": 30,
+    "RewardSetId": 15200020040051
+  },
+  {
+    "Id": 200020040052,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 52,
+    "IsResetTarget": false,
+    "MaxCount": 20,
+    "RewardSetId": 15200020040052
+  },
+  {
+    "Id": 200020040053,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 53,
+    "IsResetTarget": false,
+    "MaxCount": 20,
+    "RewardSetId": 15200020040053
+  },
+  {
+    "Id": 200020040071,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 71,
+    "IsResetTarget": false,
+    "MaxCount": 1,
+    "RewardSetId": 15200020040071
+  },
+  {
+    "Id": 200020040072,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 72,
+    "IsResetTarget": false,
+    "MaxCount": 1,
+    "RewardSetId": 15200020040072
+  },
+  {
+    "Id": 200020040073,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 73,
+    "IsResetTarget": false,
+    "MaxCount": 1,
+    "RewardSetId": 15200020040073
+  },
+  {
+    "Id": 200020040074,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 74,
+    "IsResetTarget": false,
+    "MaxCount": 1,
+    "RewardSetId": 15200020040074
+  },
+  {
+    "Id": 200020040075,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 75,
+    "IsResetTarget": false,
+    "MaxCount": 1,
+    "RewardSetId": 15200020040075
+  },
+  {
+    "Id": 200020040076,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 76,
+    "IsResetTarget": false,
+    "MaxCount": 1,
+    "RewardSetId": 15200020040076
+  },
+  {
+    "Id": 200020040077,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 77,
+    "IsResetTarget": false,
+    "MaxCount": 1,
+    "RewardSetId": 15200020040077
+  },
+  {
+    "Id": 200020040081,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 81,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020040081
+  },
+  {
+    "Id": 200020040082,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 82,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020040082
+  },
+  {
+    "Id": 200020040083,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 83,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020040083
+  },
+  {
+    "Id": 200020040084,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 84,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020040084
+  },
+  {
+    "Id": 200020040085,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 85,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020040085
+  },
+  {
+    "Id": 200020040086,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 86,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020040086
+  },
+  {
+    "Id": 200020040087,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 87,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020040087
+  },
+  {
+    "Id": 200020040091,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 91,
+    "IsResetTarget": false,
+    "MaxCount": 7,
+    "RewardSetId": 15200020040091
+  },
+  {
+    "Id": 200020040092,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 92,
+    "IsResetTarget": false,
+    "MaxCount": 7,
+    "RewardSetId": 15200020040092
+  },
+  {
+    "Id": 200020040093,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 93,
+    "IsResetTarget": false,
+    "MaxCount": 7,
+    "RewardSetId": 15200020040093
+  },
+  {
+    "Id": 200020040094,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 94,
+    "IsResetTarget": false,
+    "MaxCount": 7,
+    "RewardSetId": 15200020040094
+  },
+  {
+    "Id": 200020040095,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 95,
+    "IsResetTarget": false,
+    "MaxCount": 7,
+    "RewardSetId": 15200020040095
+  },
+  {
+    "Id": 200020040096,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 96,
+    "IsResetTarget": false,
+    "MaxCount": 7,
+    "RewardSetId": 15200020040096
+  },
+  {
+    "Id": 200020040097,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 97,
+    "IsResetTarget": false,
+    "MaxCount": 7,
+    "RewardSetId": 15200020040097
+  },
+  {
+    "Id": 200020040101,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 101,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020040101
+  },
+  {
+    "Id": 200020040102,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 102,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020040102
+  },
+  {
+    "Id": 200020040103,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 103,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020040103
+  },
+  {
+    "Id": 200020040104,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 104,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020040104
+  },
+  {
+    "Id": 200020040105,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 105,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020040105
+  },
+  {
+    "Id": 200020040106,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 106,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020040106
+  },
+  {
+    "Id": 200020040107,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 107,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020040107
+  },
+  {
+    "Id": 200020040120,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 4,
+    "SortOrder": 120,
+    "IsResetTarget": false,
+    "MaxCount": 156,
+    "RewardSetId": 15200020040120
+  },
+  {
+    "Id": 200020050010,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 10,
+    "IsResetTarget": true,
+    "MaxCount": 1,
+    "RewardSetId": 15200020050010
+  },
+  {
+    "Id": 200020050012,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 12,
+    "IsResetTarget": true,
+    "MaxCount": 1,
+    "RewardSetId": 15200020050012
+  },
+  {
+    "Id": 200020050020,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 20,
+    "IsResetTarget": true,
+    "MaxCount": 5,
+    "RewardSetId": 15200020050020
+  },
+  {
+    "Id": 200020050030,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 30,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020050030
+  },
+  {
+    "Id": 200020050041,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 41,
+    "IsResetTarget": false,
+    "MaxCount": 80,
+    "RewardSetId": 15200020050041
+  },
+  {
+    "Id": 200020050042,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 42,
+    "IsResetTarget": false,
+    "MaxCount": 60,
+    "RewardSetId": 15200020050042
+  },
+  {
+    "Id": 200020050043,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 43,
+    "IsResetTarget": false,
+    "MaxCount": 60,
+    "RewardSetId": 15200020050043
+  },
+  {
+    "Id": 200020050051,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 51,
+    "IsResetTarget": false,
+    "MaxCount": 50,
+    "RewardSetId": 15200020050051
+  },
+  {
+    "Id": 200020050052,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 52,
+    "IsResetTarget": false,
+    "MaxCount": 40,
+    "RewardSetId": 15200020050052
+  },
+  {
+    "Id": 200020050053,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 53,
+    "IsResetTarget": false,
+    "MaxCount": 40,
+    "RewardSetId": 15200020050053
+  },
+  {
+    "Id": 200020050071,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 71,
+    "IsResetTarget": false,
+    "MaxCount": 1,
+    "RewardSetId": 15200020050071
+  },
+  {
+    "Id": 200020050072,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 72,
+    "IsResetTarget": false,
+    "MaxCount": 1,
+    "RewardSetId": 15200020050072
+  },
+  {
+    "Id": 200020050073,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 73,
+    "IsResetTarget": false,
+    "MaxCount": 1,
+    "RewardSetId": 15200020050073
+  },
+  {
+    "Id": 200020050074,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 74,
+    "IsResetTarget": false,
+    "MaxCount": 1,
+    "RewardSetId": 15200020050074
+  },
+  {
+    "Id": 200020050075,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 75,
+    "IsResetTarget": false,
+    "MaxCount": 1,
+    "RewardSetId": 15200020050075
+  },
+  {
+    "Id": 200020050076,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 76,
+    "IsResetTarget": false,
+    "MaxCount": 1,
+    "RewardSetId": 15200020050076
+  },
+  {
+    "Id": 200020050077,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 77,
+    "IsResetTarget": false,
+    "MaxCount": 1,
+    "RewardSetId": 15200020050077
+  },
+  {
+    "Id": 200020050081,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 81,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020050081
+  },
+  {
+    "Id": 200020050082,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 82,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020050082
+  },
+  {
+    "Id": 200020050083,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 83,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020050083
+  },
+  {
+    "Id": 200020050084,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 84,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020050084
+  },
+  {
+    "Id": 200020050085,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 85,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020050085
+  },
+  {
+    "Id": 200020050086,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 86,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020050086
+  },
+  {
+    "Id": 200020050087,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 87,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020050087
+  },
+  {
+    "Id": 200020050091,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 91,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020050091
+  },
+  {
+    "Id": 200020050092,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 92,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020050092
+  },
+  {
+    "Id": 200020050093,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 93,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020050093
+  },
+  {
+    "Id": 200020050094,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 94,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020050094
+  },
+  {
+    "Id": 200020050095,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 95,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020050095
+  },
+  {
+    "Id": 200020050096,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 96,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020050096
+  },
+  {
+    "Id": 200020050097,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 97,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020050097
+  },
+  {
+    "Id": 200020050101,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 101,
+    "IsResetTarget": false,
+    "MaxCount": 15,
+    "RewardSetId": 15200020050101
+  },
+  {
+    "Id": 200020050102,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 102,
+    "IsResetTarget": false,
+    "MaxCount": 15,
+    "RewardSetId": 15200020050102
+  },
+  {
+    "Id": 200020050103,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 103,
+    "IsResetTarget": false,
+    "MaxCount": 15,
+    "RewardSetId": 15200020050103
+  },
+  {
+    "Id": 200020050104,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 104,
+    "IsResetTarget": false,
+    "MaxCount": 15,
+    "RewardSetId": 15200020050104
+  },
+  {
+    "Id": 200020050105,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 105,
+    "IsResetTarget": false,
+    "MaxCount": 15,
+    "RewardSetId": 15200020050105
+  },
+  {
+    "Id": 200020050106,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 106,
+    "IsResetTarget": false,
+    "MaxCount": 15,
+    "RewardSetId": 15200020050106
+  },
+  {
+    "Id": 200020050107,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 107,
+    "IsResetTarget": false,
+    "MaxCount": 15,
+    "RewardSetId": 15200020050107
+  },
+  {
+    "Id": 200020050120,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 5,
+    "SortOrder": 120,
+    "IsResetTarget": false,
+    "MaxCount": 236,
+    "RewardSetId": 15200020050120
+  },
+  {
+    "Id": 200020060010,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 10,
+    "IsResetTarget": true,
+    "MaxCount": 1,
+    "RewardSetId": 15200020060010
+  },
+  {
+    "Id": 200020060013,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 13,
+    "IsResetTarget": true,
+    "MaxCount": 1,
+    "RewardSetId": 15200020060013
+  },
+  {
+    "Id": 200020060014,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 14,
+    "IsResetTarget": true,
+    "MaxCount": 1,
+    "RewardSetId": 15200020060014
+  },
+  {
+    "Id": 200020060030,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 30,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020060030
+  },
+  {
+    "Id": 200020060041,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 41,
+    "IsResetTarget": false,
+    "MaxCount": 100,
+    "RewardSetId": 15200020060041
+  },
+  {
+    "Id": 200020060042,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 42,
+    "IsResetTarget": false,
+    "MaxCount": 80,
+    "RewardSetId": 15200020060042
+  },
+  {
+    "Id": 200020060043,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 43,
+    "IsResetTarget": false,
+    "MaxCount": 80,
+    "RewardSetId": 15200020060043
+  },
+  {
+    "Id": 200020060051,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 51,
+    "IsResetTarget": false,
+    "MaxCount": 80,
+    "RewardSetId": 15200020060051
+  },
+  {
+    "Id": 200020060052,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 52,
+    "IsResetTarget": false,
+    "MaxCount": 50,
+    "RewardSetId": 15200020060052
+  },
+  {
+    "Id": 200020060053,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 53,
+    "IsResetTarget": false,
+    "MaxCount": 50,
+    "RewardSetId": 15200020060053
+  },
+  {
+    "Id": 200020060071,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 71,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020060071
+  },
+  {
+    "Id": 200020060072,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 72,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020060072
+  },
+  {
+    "Id": 200020060073,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 73,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020060073
+  },
+  {
+    "Id": 200020060074,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 74,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020060074
+  },
+  {
+    "Id": 200020060075,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 75,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020060075
+  },
+  {
+    "Id": 200020060076,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 76,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020060076
+  },
+  {
+    "Id": 200020060077,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 77,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020060077
+  },
+  {
+    "Id": 200020060081,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 81,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020060081
+  },
+  {
+    "Id": 200020060082,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 82,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020060082
+  },
+  {
+    "Id": 200020060083,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 83,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020060083
+  },
+  {
+    "Id": 200020060084,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 84,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020060084
+  },
+  {
+    "Id": 200020060085,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 85,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020060085
+  },
+  {
+    "Id": 200020060086,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 86,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020060086
+  },
+  {
+    "Id": 200020060087,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 87,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020060087
+  },
+  {
+    "Id": 200020060091,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 91,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020060091
+  },
+  {
+    "Id": 200020060092,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 92,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020060092
+  },
+  {
+    "Id": 200020060093,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 93,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020060093
+  },
+  {
+    "Id": 200020060094,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 94,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020060094
+  },
+  {
+    "Id": 200020060095,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 95,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020060095
+  },
+  {
+    "Id": 200020060096,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 96,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020060096
+  },
+  {
+    "Id": 200020060097,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 97,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020060097
+  },
+  {
+    "Id": 200020060101,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 101,
+    "IsResetTarget": false,
+    "MaxCount": 20,
+    "RewardSetId": 15200020060101
+  },
+  {
+    "Id": 200020060102,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 102,
+    "IsResetTarget": false,
+    "MaxCount": 20,
+    "RewardSetId": 15200020060102
+  },
+  {
+    "Id": 200020060103,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 103,
+    "IsResetTarget": false,
+    "MaxCount": 20,
+    "RewardSetId": 15200020060103
+  },
+  {
+    "Id": 200020060104,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 104,
+    "IsResetTarget": false,
+    "MaxCount": 20,
+    "RewardSetId": 15200020060104
+  },
+  {
+    "Id": 200020060105,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 105,
+    "IsResetTarget": false,
+    "MaxCount": 20,
+    "RewardSetId": 15200020060105
+  },
+  {
+    "Id": 200020060106,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 106,
+    "IsResetTarget": false,
+    "MaxCount": 20,
+    "RewardSetId": 15200020060106
+  },
+  {
+    "Id": 200020060107,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 107,
+    "IsResetTarget": false,
+    "MaxCount": 20,
+    "RewardSetId": 15200020060107
+  },
+  {
+    "Id": 200020060120,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 6,
+    "SortOrder": 120,
+    "IsResetTarget": false,
+    "MaxCount": 281,
+    "RewardSetId": 15200020060120
+  },
+  {
+    "Id": 200020070002,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 2,
+    "IsResetTarget": false,
+    "MaxCount": 3,
+    "RewardSetId": 15200020070002
+  },
+  {
+    "Id": 200020070041,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 41,
+    "IsResetTarget": false,
+    "MaxCount": 220,
+    "RewardSetId": 15200020070041
+  },
+  {
+    "Id": 200020070042,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 42,
+    "IsResetTarget": false,
+    "MaxCount": 160,
+    "RewardSetId": 15200020070042
+  },
+  {
+    "Id": 200020070043,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 43,
+    "IsResetTarget": false,
+    "MaxCount": 160,
+    "RewardSetId": 15200020070043
+  },
+  {
+    "Id": 200020070081,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 81,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020070081
+  },
+  {
+    "Id": 200020070082,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 82,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020070082
+  },
+  {
+    "Id": 200020070083,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 83,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020070083
+  },
+  {
+    "Id": 200020070084,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 84,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020070084
+  },
+  {
+    "Id": 200020070085,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 85,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020070085
+  },
+  {
+    "Id": 200020070086,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 86,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020070086
+  },
+  {
+    "Id": 200020070087,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 87,
+    "IsResetTarget": false,
+    "MaxCount": 5,
+    "RewardSetId": 15200020070087
+  },
+  {
+    "Id": 200020070091,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 91,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020070091
+  },
+  {
+    "Id": 200020070092,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 92,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020070092
+  },
+  {
+    "Id": 200020070093,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 93,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020070093
+  },
+  {
+    "Id": 200020070094,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 94,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020070094
+  },
+  {
+    "Id": 200020070095,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 95,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020070095
+  },
+  {
+    "Id": 200020070096,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 96,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020070096
+  },
+  {
+    "Id": 200020070097,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 97,
+    "IsResetTarget": false,
+    "MaxCount": 10,
+    "RewardSetId": 15200020070097
+  },
+  {
+    "Id": 200020070101,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 101,
+    "IsResetTarget": false,
+    "MaxCount": 20,
+    "RewardSetId": 15200020070101
+  },
+  {
+    "Id": 200020070102,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 102,
+    "IsResetTarget": false,
+    "MaxCount": 20,
+    "RewardSetId": 15200020070102
+  },
+  {
+    "Id": 200020070103,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 103,
+    "IsResetTarget": false,
+    "MaxCount": 20,
+    "RewardSetId": 15200020070103
+  },
+  {
+    "Id": 200020070104,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 104,
+    "IsResetTarget": false,
+    "MaxCount": 20,
+    "RewardSetId": 15200020070104
+  },
+  {
+    "Id": 200020070105,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 105,
+    "IsResetTarget": false,
+    "MaxCount": 20,
+    "RewardSetId": 15200020070105
+  },
+  {
+    "Id": 200020070106,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 106,
+    "IsResetTarget": false,
+    "MaxCount": 20,
+    "RewardSetId": 15200020070106
+  },
+  {
+    "Id": 200020070107,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 107,
+    "IsResetTarget": false,
+    "MaxCount": 20,
+    "RewardSetId": 15200020070107
+  },
+  {
+    "Id": 200020070120,
+    "MedalGashaId": 200020,
+    "PhaseNumber": 7,
+    "SortOrder": 120,
+    "IsResetTarget": false,
+    "MaxCount": 415,
+    "RewardSetId": 15200020070120
   }
 ]

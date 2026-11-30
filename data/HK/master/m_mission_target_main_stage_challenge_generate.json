@@ -5,6 +5,11 @@
     "MissionId": 310021000501
   },
   {
+    "Id": 207375880,
+    "MainStageChallengeId": 11000801,
+    "MissionId": 310011000601
+  },
+  {
     "Id": 309191054,
     "MainStageChallengeId": 30001901,
     "MissionId": 300010200901
@@ -85,9 +90,19 @@
     "MissionId": 310037000801
   },
   {
+    "Id": 1521747817,
+    "MainStageChallengeId": 11000701,
+    "MissionId": 310011000401
+  },
+  {
     "Id": 1589966665,
     "MainStageChallengeId": 30001901,
     "MissionId": 300010301001
+  },
+  {
+    "Id": 1827898617,
+    "MainStageChallengeId": 11000801,
+    "MissionId": 310011000501
   },
   {
     "Id": 1918990604,
@@ -165,6 +180,16 @@
     "MissionId": 300010300601
   },
   {
+    "Id": 3048683748,
+    "MainStageChallengeId": 11000701,
+    "MissionId": 310011000301
+  },
+  {
+    "Id": 3219061034,
+    "MainStageChallengeId": 11000601,
+    "MissionId": 310011000201
+  },
+  {
     "Id": 3431334396,
     "MainStageChallengeId": 8101601,
     "MissionId": 310008100101
@@ -188,6 +213,11 @@
     "Id": 3822946040,
     "MainStageChallengeId": 9502101,
     "MissionId": 310009500501
+  },
+  {
+    "Id": 3844780047,
+    "MainStageChallengeId": 11000601,
+    "MissionId": 310011000101
   },
   {
     "Id": 4076397149,

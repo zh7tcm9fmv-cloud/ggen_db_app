@@ -63,6 +63,24 @@
     "ThumbnailResourceId": "hbm_map_bg_0008_03"
   },
   {
+    "MapId": 1110001,
+    "ReleaseConditionTypeIndex": 1,
+    "TargetId": 270001110001,
+    "ScheduleId": 2611403201,
+    "SortOrder": 11001,
+    "NameLanguageId": 370100000001110001,
+    "ThumbnailResourceId": "hbm_map_bg_0224_01"
+  },
+  {
+    "MapId": 1110003,
+    "ReleaseConditionTypeIndex": 1,
+    "TargetId": 270001110003,
+    "ScheduleId": 2611403202,
+    "SortOrder": 11002,
+    "NameLanguageId": 370100000001110003,
+    "ThumbnailResourceId": "hbm_map_bg_0225_01"
+  },
+  {
     "MapId": 1210012,
     "ReleaseConditionTypeIndex": 1,
     "TargetId": 270001210012,

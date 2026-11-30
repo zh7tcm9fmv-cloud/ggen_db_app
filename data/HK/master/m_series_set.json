@@ -350,6 +350,26 @@
     "SortOrder": 1
   },
   {
+    "SeriesSetId": 10000000002901100,
+    "SeriesId": 290,
+    "SortOrder": 1
+  },
+  {
+    "SeriesSetId": 10000000002901100,
+    "SeriesId": 1100,
+    "SortOrder": 2
+  },
+  {
+    "SeriesSetId": 10000000002901250,
+    "SeriesId": 290,
+    "SortOrder": 1
+  },
+  {
+    "SeriesSetId": 10000000002901250,
+    "SeriesId": 1250,
+    "SortOrder": 2
+  },
+  {
     "SeriesSetId": 10000000003100010,
     "SeriesId": 10,
     "SortOrder": 2
@@ -507,6 +527,16 @@
   {
     "SeriesSetId": 10000000011501100,
     "SeriesId": 1150,
+    "SortOrder": 1
+  },
+  {
+    "SeriesSetId": 10000000012500290,
+    "SeriesId": 290,
+    "SortOrder": 2
+  },
+  {
+    "SeriesSetId": 10000000012500290,
+    "SeriesId": 1250,
     "SortOrder": 1
   },
   {
@@ -1272,6 +1302,21 @@
   {
     "SeriesSetId": 10000339030503300,
     "SeriesId": 3390,
+    "SortOrder": 1
+  },
+  {
+    "SeriesSetId": 10000340030503300,
+    "SeriesId": 3050,
+    "SortOrder": 2
+  },
+  {
+    "SeriesSetId": 10000340030503300,
+    "SeriesId": 3300,
+    "SortOrder": 3
+  },
+  {
+    "SeriesSetId": 10000340030503300,
+    "SeriesId": 3400,
     "SortOrder": 1
   },
   {

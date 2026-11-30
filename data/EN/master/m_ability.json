@@ -3048,6 +3048,12 @@
     "AbilityFrameTypeIndex": 1
   },
   {
+    "Id": 1015702,
+    "ResourceId": "trait_10580100",
+    "TraitSetId": 101570200,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
     "Id": 1015703,
     "ResourceId": "trait_10580100",
     "TraitSetId": 101570300,
@@ -6936,6 +6942,12 @@
     "AbilityFrameTypeIndex": 1
   },
   {
+    "Id": 2017201,
+    "ResourceId": "trait_10070700",
+    "TraitSetId": 201720101,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
     "Id": 2017301,
     "ResourceId": "trait_10180100",
     "TraitSetId": 201730101,
@@ -7930,6 +7942,42 @@
     "ResourceId": "thum_g2170c00401",
     "TraitSetId": 203190100,
     "AbilityFrameTypeIndex": 2
+  },
+  {
+    "Id": 2032001,
+    "ResourceId": "thum_g0290c00601",
+    "TraitSetId": 203200100,
+    "AbilityFrameTypeIndex": 2
+  },
+  {
+    "Id": 2032101,
+    "ResourceId": "thum_g0290c01301",
+    "TraitSetId": 203210100,
+    "AbilityFrameTypeIndex": 2
+  },
+  {
+    "Id": 2032302,
+    "ResourceId": "trait_10820100",
+    "TraitSetId": 203230200,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 2032401,
+    "ResourceId": "trait_10180100",
+    "TraitSetId": 203240101,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 2032501,
+    "ResourceId": "trait_10210100",
+    "TraitSetId": 203250101,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 2032601,
+    "ResourceId": "trait_10180100",
+    "TraitSetId": 203260101,
+    "AbilityFrameTypeIndex": 1
   },
   {
     "Id": 2033101,
@@ -9834,6 +9882,12 @@
     "AbilityFrameTypeIndex": 1
   },
   {
+    "Id": 5109402,
+    "ResourceId": "trait_10020500",
+    "TraitSetId": 510940201,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
     "Id": 5109801,
     "ResourceId": "trait_10490100",
     "TraitSetId": 510980101,
@@ -10242,9 +10296,45 @@
     "AbilityFrameTypeIndex": 1
   },
   {
+    "Id": 5116301,
+    "ResourceId": "trait_10030100",
+    "TraitSetId": 511630101,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 5116401,
+    "ResourceId": "trait_12490100",
+    "TraitSetId": 511640101,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 5116411,
+    "ResourceId": "trait_10030100",
+    "TraitSetId": 511640111,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 5116501,
+    "ResourceId": "trait_12500100",
+    "TraitSetId": 511650101,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 5116511,
+    "ResourceId": "trait_10030100",
+    "TraitSetId": 511650111,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
     "Id": 5116601,
     "ResourceId": "trait_10030102",
     "TraitSetId": 511660101,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 5116701,
+    "ResourceId": "trait_10030102",
+    "TraitSetId": 511670101,
     "AbilityFrameTypeIndex": 1
   },
   {
@@ -10263,6 +10353,24 @@
     "Id": 5117301,
     "ResourceId": "trait_10050100",
     "TraitSetId": 511730101,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 5117401,
+    "ResourceId": "trait_10030100",
+    "TraitSetId": 511740101,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 5117501,
+    "ResourceId": "trait_10030100",
+    "TraitSetId": 511750101,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 5117601,
+    "ResourceId": "trait_10020500",
+    "TraitSetId": 511760101,
     "AbilityFrameTypeIndex": 1
   },
   {
@@ -13380,6 +13488,48 @@
     "AbilityFrameTypeIndex": 1
   },
   {
+    "Id": 6129401,
+    "ResourceId": "trait_12510100",
+    "TraitSetId": 612940101,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 6129411,
+    "ResourceId": "trait_10030100",
+    "TraitSetId": 612940111,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 6129501,
+    "ResourceId": "trait_12520100",
+    "TraitSetId": 612950101,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 6129511,
+    "ResourceId": "trait_10030100",
+    "TraitSetId": 612950111,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 6129602,
+    "ResourceId": "trait_10030102",
+    "TraitSetId": 612960201,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 6129701,
+    "ResourceId": "trait_12530100",
+    "TraitSetId": 612970101,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 6129711,
+    "ResourceId": "trait_10030100",
+    "TraitSetId": 612970111,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
     "Id": 6130101,
     "ResourceId": "trait_12410100",
     "TraitSetId": 613010101,
@@ -13407,6 +13557,30 @@
     "Id": 6130501,
     "ResourceId": "trait_12610100",
     "TraitSetId": 613050101,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 6130801,
+    "ResourceId": "trait_12430100",
+    "TraitSetId": 613080101,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 6130901,
+    "ResourceId": "trait_10030100",
+    "TraitSetId": 613090101,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 6131001,
+    "ResourceId": "trait_12170100",
+    "TraitSetId": 613100101,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 6131101,
+    "ResourceId": "trait_10030100",
+    "TraitSetId": 613110101,
     "AbilityFrameTypeIndex": 1
   },
   {

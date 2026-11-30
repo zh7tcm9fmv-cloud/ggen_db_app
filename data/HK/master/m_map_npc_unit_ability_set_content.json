@@ -60,6 +60,11 @@
     "AbilityId": 1000303
   },
   {
+    "MapNpcUnitAbilitySetId": 10000001029002701,
+    "SortOrder": 1,
+    "AbilityId": 6109001
+  },
+  {
     "MapNpcUnitAbilitySetId": 10000001031000101,
     "SortOrder": 1,
     "AbilityId": 1000403
@@ -3725,6 +3730,11 @@
     "AbilityId": 1005002
   },
   {
+    "MapNpcUnitAbilitySetId": 20000001340000201,
+    "SortOrder": 1,
+    "AbilityId": 1005003
+  },
+  {
     "MapNpcUnitAbilitySetId": 20000001350000101,
     "SortOrder": 1,
     "AbilityId": 1000202
@@ -5410,6 +5420,56 @@
     "AbilityId": 6102605
   },
   {
+    "MapNpcUnitAbilitySetId": 20290131029002301,
+    "SortOrder": 1,
+    "AbilityId": 1002101
+  },
+  {
+    "MapNpcUnitAbilitySetId": 20290141029002701,
+    "SortOrder": 1,
+    "AbilityId": 5104101
+  },
+  {
+    "MapNpcUnitAbilitySetId": 20290151029000101,
+    "SortOrder": 1,
+    "AbilityId": 5107802
+  },
+  {
+    "MapNpcUnitAbilitySetId": 20290151029002601,
+    "SortOrder": 1,
+    "AbilityId": 5107201
+  },
+  {
+    "MapNpcUnitAbilitySetId": 20290161029001601,
+    "SortOrder": 1,
+    "AbilityId": 5104802
+  },
+  {
+    "MapNpcUnitAbilitySetId": 20290161029002701,
+    "SortOrder": 1,
+    "AbilityId": 5104101
+  },
+  {
+    "MapNpcUnitAbilitySetId": 20290171029001201,
+    "SortOrder": 1,
+    "AbilityId": 5107201
+  },
+  {
+    "MapNpcUnitAbilitySetId": 20290171029001801,
+    "SortOrder": 1,
+    "AbilityId": 5104101
+  },
+  {
+    "MapNpcUnitAbilitySetId": 20290181029000101,
+    "SortOrder": 1,
+    "AbilityId": 6109001
+  },
+  {
+    "MapNpcUnitAbilitySetId": 20290181029000101,
+    "SortOrder": 2,
+    "AbilityId": 5107802
+  },
+  {
     "MapNpcUnitAbilitySetId": 20330062022000101,
     "SortOrder": 1,
     "AbilityId": 5110601
@@ -5958,6 +6018,16 @@
     "MapNpcUnitAbilitySetId": 22300211230003301,
     "SortOrder": 1,
     "AbilityId": 5107811
+  },
+  {
+    "MapNpcUnitAbilitySetId": 22900001029000301,
+    "SortOrder": 1,
+    "AbilityId": 5112105
+  },
+  {
+    "MapNpcUnitAbilitySetId": 22900001029000301,
+    "SortOrder": 2,
+    "AbilityId": 5111401
   },
   {
     "MapNpcUnitAbilitySetId": 23000171300004601,
@@ -6520,6 +6590,46 @@
     "AbilityId": 5107401
   },
   {
+    "MapNpcUnitAbilitySetId": 29020001330000201,
+    "SortOrder": 1,
+    "AbilityId": 1005002
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29020001330000201,
+    "SortOrder": 2,
+    "AbilityId": 5117601
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29020001330000301,
+    "SortOrder": 1,
+    "AbilityId": 1005002
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29020001330000301,
+    "SortOrder": 2,
+    "AbilityId": 5117601
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29020001330000401,
+    "SortOrder": 1,
+    "AbilityId": 1005002
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29020001330000401,
+    "SortOrder": 2,
+    "AbilityId": 5109402
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29020001330000501,
+    "SortOrder": 1,
+    "AbilityId": 1005002
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29020001330000501,
+    "SortOrder": 2,
+    "AbilityId": 5109402
+  },
+  {
     "MapNpcUnitAbilitySetId": 29020001330001801,
     "SortOrder": 1,
     "AbilityId": 5109101
@@ -6528,6 +6638,31 @@
     "MapNpcUnitAbilitySetId": 29020001330005901,
     "SortOrder": 1,
     "AbilityId": 5103610
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29020001333000101,
+    "SortOrder": 1,
+    "AbilityId": 1005003
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29020001333000101,
+    "SortOrder": 2,
+    "AbilityId": 5109402
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29020001340000201,
+    "SortOrder": 1,
+    "AbilityId": 1005003
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29020001340000201,
+    "SortOrder": 2,
+    "AbilityId": 5117501
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29020001340000201,
+    "SortOrder": 3,
+    "AbilityId": 5117401
   },
   {
     "MapNpcUnitAbilitySetId": 29020001408000301,
@@ -6625,6 +6760,46 @@
     "AbilityId": 1009201
   },
   {
+    "MapNpcUnitAbilitySetId": 29021001330000201,
+    "SortOrder": 1,
+    "AbilityId": 1005002
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29021001330000201,
+    "SortOrder": 2,
+    "AbilityId": 5117601
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29021001330000301,
+    "SortOrder": 1,
+    "AbilityId": 1005002
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29021001330000301,
+    "SortOrder": 2,
+    "AbilityId": 5117601
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29021001330000401,
+    "SortOrder": 1,
+    "AbilityId": 1005002
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29021001330000401,
+    "SortOrder": 2,
+    "AbilityId": 5109402
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29021001330000501,
+    "SortOrder": 1,
+    "AbilityId": 1005002
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29021001330000501,
+    "SortOrder": 2,
+    "AbilityId": 5109402
+  },
+  {
     "MapNpcUnitAbilitySetId": 29021001330001801,
     "SortOrder": 1,
     "AbilityId": 5109101
@@ -6633,6 +6808,31 @@
     "MapNpcUnitAbilitySetId": 29021001330005901,
     "SortOrder": 1,
     "AbilityId": 5103610
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29021001333000101,
+    "SortOrder": 1,
+    "AbilityId": 1005003
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29021001333000101,
+    "SortOrder": 2,
+    "AbilityId": 5109402
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29021001340000201,
+    "SortOrder": 1,
+    "AbilityId": 1005003
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29021001340000201,
+    "SortOrder": 2,
+    "AbilityId": 5117501
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29021001340000201,
+    "SortOrder": 3,
+    "AbilityId": 5117401
   },
   {
     "MapNpcUnitAbilitySetId": 29021001408000301,
@@ -6875,6 +7075,46 @@
     "AbilityId": 5107001
   },
   {
+    "MapNpcUnitAbilitySetId": 29022001330000201,
+    "SortOrder": 1,
+    "AbilityId": 1005002
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29022001330000201,
+    "SortOrder": 2,
+    "AbilityId": 5117601
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29022001330000301,
+    "SortOrder": 1,
+    "AbilityId": 1005002
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29022001330000301,
+    "SortOrder": 2,
+    "AbilityId": 5117601
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29022001330000401,
+    "SortOrder": 1,
+    "AbilityId": 1005002
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29022001330000401,
+    "SortOrder": 2,
+    "AbilityId": 5109402
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29022001330000501,
+    "SortOrder": 1,
+    "AbilityId": 1005002
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29022001330000501,
+    "SortOrder": 2,
+    "AbilityId": 5109402
+  },
+  {
     "MapNpcUnitAbilitySetId": 29022001330001801,
     "SortOrder": 1,
     "AbilityId": 5109101
@@ -6883,6 +7123,31 @@
     "MapNpcUnitAbilitySetId": 29022001330005901,
     "SortOrder": 1,
     "AbilityId": 5103610
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29022001333000101,
+    "SortOrder": 1,
+    "AbilityId": 1005003
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29022001333000101,
+    "SortOrder": 2,
+    "AbilityId": 5109402
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29022001340000201,
+    "SortOrder": 1,
+    "AbilityId": 1005003
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29022001340000201,
+    "SortOrder": 2,
+    "AbilityId": 5117501
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29022001340000201,
+    "SortOrder": 3,
+    "AbilityId": 5117401
   },
   {
     "MapNpcUnitAbilitySetId": 29022001408000301,
@@ -7000,6 +7265,46 @@
     "AbilityId": 1003001
   },
   {
+    "MapNpcUnitAbilitySetId": 29023001330000201,
+    "SortOrder": 1,
+    "AbilityId": 1005002
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29023001330000201,
+    "SortOrder": 2,
+    "AbilityId": 5117601
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29023001330000301,
+    "SortOrder": 1,
+    "AbilityId": 1005002
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29023001330000301,
+    "SortOrder": 2,
+    "AbilityId": 5117601
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29023001330000401,
+    "SortOrder": 1,
+    "AbilityId": 1005002
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29023001330000401,
+    "SortOrder": 2,
+    "AbilityId": 5109402
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29023001330000501,
+    "SortOrder": 1,
+    "AbilityId": 1005002
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29023001330000501,
+    "SortOrder": 2,
+    "AbilityId": 5109402
+  },
+  {
     "MapNpcUnitAbilitySetId": 29023001330001801,
     "SortOrder": 1,
     "AbilityId": 5109101
@@ -7008,6 +7313,31 @@
     "MapNpcUnitAbilitySetId": 29023001330005901,
     "SortOrder": 1,
     "AbilityId": 5103610
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29023001333000101,
+    "SortOrder": 1,
+    "AbilityId": 1005003
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29023001333000101,
+    "SortOrder": 2,
+    "AbilityId": 5109402
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29023001340000201,
+    "SortOrder": 1,
+    "AbilityId": 1005003
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29023001340000201,
+    "SortOrder": 2,
+    "AbilityId": 5117501
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29023001340000201,
+    "SortOrder": 3,
+    "AbilityId": 5117401
   },
   {
     "MapNpcUnitAbilitySetId": 29023001408000301,
@@ -7798,6 +8128,61 @@
     "MapNpcUnitAbilitySetId": 29051371162001601,
     "SortOrder": 5,
     "AbilityId": 5113201
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29052001007001101,
+    "SortOrder": 1,
+    "AbilityId": 5116301
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29052001080000101,
+    "SortOrder": 1,
+    "AbilityId": 5116401
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29052001080000101,
+    "SortOrder": 2,
+    "AbilityId": 5116501
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29052001080003201,
+    "SortOrder": 1,
+    "AbilityId": 5116701
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29052001125000201,
+    "SortOrder": 1,
+    "AbilityId": 1008501
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29052001125000201,
+    "SortOrder": 2,
+    "AbilityId": 1004501
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29052001125000201,
+    "SortOrder": 3,
+    "AbilityId": 1002101
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29052001125001101,
+    "SortOrder": 1,
+    "AbilityId": 1008501
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29052001125001101,
+    "SortOrder": 2,
+    "AbilityId": 1004501
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29052001125001101,
+    "SortOrder": 3,
+    "AbilityId": 1002101
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29052001125001501,
+    "SortOrder": 1,
+    "AbilityId": 1001301
   },
   {
     "MapNpcUnitAbilitySetId": 29052001200003101,

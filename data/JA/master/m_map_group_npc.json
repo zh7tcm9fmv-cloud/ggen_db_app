@@ -1575,6 +1575,244 @@
     "NpcGroupName": "2"
   },
   {
+    "MapGroupId": 29000200302000023,
+    "MapNpcId": 29000200302000012,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "Marchosias"
+  },
+  {
+    "MapGroupId": 29000200302000023,
+    "MapNpcId": 29000200302000013,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "Marchosias"
+  },
+  {
+    "MapGroupId": 29000200302000023,
+    "MapNpcId": 29000200302000014,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "Marchosias"
+  },
+  {
+    "MapGroupId": 29000200302000023,
+    "MapNpcId": 29000200302000015,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "Marchosias"
+  },
+  {
+    "MapGroupId": 29000200302000023,
+    "MapNpcId": 29000200302000016,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "Marchosias"
+  },
+  {
+    "MapGroupId": 29000200302000023,
+    "MapNpcId": 29000200302000017,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "Marchosias"
+  },
+  {
+    "MapGroupId": 29000200302000023,
+    "MapNpcId": 29000200302000018,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "Marchosias"
+  },
+  {
+    "MapGroupId": 29000200302000023,
+    "MapNpcId": 29000200302000019,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "Marchosias"
+  },
+  {
+    "MapGroupId": 29000200302000023,
+    "MapNpcId": 29000200302000020,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "Marchosias"
+  },
+  {
+    "MapGroupId": 29000200302000023,
+    "MapNpcId": 29000200302000021,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "Marchosias"
+  },
+  {
+    "MapGroupId": 29000300302000034,
+    "MapNpcId": 29000300302000019,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "E.F.F"
+  },
+  {
+    "MapGroupId": 29000300302000034,
+    "MapNpcId": 29000300302000020,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "E.F.F"
+  },
+  {
+    "MapGroupId": 29000300302000034,
+    "MapNpcId": 29000300302000021,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "E.F.F"
+  },
+  {
+    "MapGroupId": 29000300302000034,
+    "MapNpcId": 29000300302000022,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "E.F.F"
+  },
+  {
+    "MapGroupId": 29000300302000034,
+    "MapNpcId": 29000300302000023,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "E.F.F"
+  },
+  {
+    "MapGroupId": 29000300302000034,
+    "MapNpcId": 29000300302000024,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "E.F.F"
+  },
+  {
+    "MapGroupId": 29000400302000051,
+    "MapNpcId": 29000400302000007,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "Wraith"
+  },
+  {
+    "MapGroupId": 29000400302000051,
+    "MapNpcId": 29000400302000008,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "Wraith"
+  },
+  {
+    "MapGroupId": 29000400302000051,
+    "MapNpcId": 29000400302000009,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "Wraith"
+  },
+  {
+    "MapGroupId": 29000400302000052,
+    "MapNpcId": 29000400302000020,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "Cannon"
+  },
+  {
+    "MapGroupId": 29000400302000052,
+    "MapNpcId": 29000400302000021,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "Cannon"
+  },
+  {
+    "MapGroupId": 29000400302000052,
+    "MapNpcId": 29000400302000022,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "Cannon"
+  },
+  {
+    "MapGroupId": 29000400302000052,
+    "MapNpcId": 29000400302000032,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "Cannon"
+  },
+  {
+    "MapGroupId": 29000400302000052,
+    "MapNpcId": 29000400302000033,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "Cannon"
+  },
+  {
+    "MapGroupId": 29000600302000034,
+    "MapNpcId": 29000600302000020,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "E.F.F"
+  },
+  {
+    "MapGroupId": 29000600302000034,
+    "MapNpcId": 29000600302000021,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "E.F.F"
+  },
+  {
+    "MapGroupId": 29000600302000034,
+    "MapNpcId": 29000600302000022,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "E.F.F"
+  },
+  {
+    "MapGroupId": 29000600302000034,
+    "MapNpcId": 29000600302000023,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "E.F.F"
+  },
+  {
+    "MapGroupId": 29000600302000034,
+    "MapNpcId": 29000600302000024,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "E.F.F"
+  },
+  {
+    "MapGroupId": 29000600302000034,
+    "MapNpcId": 29000600302000025,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "E.F.F"
+  },
+  {
+    "MapGroupId": 29000600302000034,
+    "MapNpcId": 29000600302000026,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "E.F.F"
+  },
+  {
+    "MapGroupId": 29000600302000034,
+    "MapNpcId": 29000600302000027,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "E.F.F"
+  },
+  {
+    "MapGroupId": 29000600302000034,
+    "MapNpcId": 29000600302000028,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "E.F.F"
+  },
+  {
+    "MapGroupId": 29000600302000034,
+    "MapNpcId": 29000600302000029,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "E.F.F"
+  },
+  {
     "MapGroupId": 33000900102000001,
     "MapNpcId": 33000900102000009,
     "GroupUnitTypeIndex": 3,
@@ -3612,6 +3850,27 @@
     "NpcGroupName": "frost"
   },
   {
+    "MapGroupId": 290004003020000001,
+    "MapNpcId": 29000400302000023,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "wraith01"
+  },
+  {
+    "MapGroupId": 290004003020000001,
+    "MapNpcId": 29000400302000024,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "wraith01"
+  },
+  {
+    "MapGroupId": 290004003020000001,
+    "MapNpcId": 29000400302000025,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "wraith01"
+  },
+  {
     "MapGroupId": 300001300402000032,
     "MapNpcId": 300001300402000025,
     "GroupUnitTypeIndex": 3,
@@ -5600,6 +5859,132 @@
     "NpcGroupName": "<default>"
   },
   {
+    "MapGroupId": 902000002602000000,
+    "MapNpcId": 902000002602000001,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "impulseR"
+  },
+  {
+    "MapGroupId": 902000002602000000,
+    "MapNpcId": 902000002602000002,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 902000002602000000,
+    "MapNpcId": 902000002602000003,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 902000002602000000,
+    "MapNpcId": 902000002602000004,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 902000002602000000,
+    "MapNpcId": 902000002602000005,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 902000002602000000,
+    "MapNpcId": 902000002602000006,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 902100002602000000,
+    "MapNpcId": 902100002602000001,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "impulseR"
+  },
+  {
+    "MapGroupId": 902100002602000000,
+    "MapNpcId": 902100002602000002,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 902100002602000000,
+    "MapNpcId": 902100002602000003,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 902100002602000000,
+    "MapNpcId": 902100002602000004,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 902100002602000000,
+    "MapNpcId": 902100002602000005,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 902100002602000000,
+    "MapNpcId": 902100002602000006,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 902200002602000000,
+    "MapNpcId": 902200002602000001,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "impulseR"
+  },
+  {
+    "MapGroupId": 902200002602000000,
+    "MapNpcId": 902200002602000002,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 902200002602000000,
+    "MapNpcId": 902200002602000003,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 902200002602000000,
+    "MapNpcId": 902200002602000004,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 902200002602000000,
+    "MapNpcId": 902200002602000005,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 902200002602000000,
+    "MapNpcId": 902200002602000006,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "<default>"
+  },
+  {
     "MapGroupId": 902300000102000001,
     "MapNpcId": 902300000102000001,
     "GroupUnitTypeIndex": 3,
@@ -5848,6 +6233,48 @@
     "MapGroupId": 902300000102000001,
     "MapNpcId": 902300000102000036,
     "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 902300002602000000,
+    "MapNpcId": 902300002602000001,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "impulseR"
+  },
+  {
+    "MapGroupId": 902300002602000000,
+    "MapNpcId": 902300002602000002,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 902300002602000000,
+    "MapNpcId": 902300002602000003,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 902300002602000000,
+    "MapNpcId": 902300002602000004,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 902300002602000000,
+    "MapNpcId": 902300002602000005,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 902300002602000000,
+    "MapNpcId": 902300002602000006,
+    "GroupUnitTypeIndex": 0,
     "SortOrder": 0,
     "NpcGroupName": "<default>"
   },

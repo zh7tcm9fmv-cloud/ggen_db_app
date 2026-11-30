@@ -890,6 +890,61 @@
     "TargetId": 20001915
   },
   {
+    "Id": 20002001,
+    "EventBonusTargetTypeIndex": 1,
+    "TargetId": 20002001
+  },
+  {
+    "Id": 20002002,
+    "EventBonusTargetTypeIndex": 1,
+    "TargetId": 20002002
+  },
+  {
+    "Id": 20002003,
+    "EventBonusTargetTypeIndex": 1,
+    "TargetId": 20002003
+  },
+  {
+    "Id": 20002004,
+    "EventBonusTargetTypeIndex": 1,
+    "TargetId": 20002004
+  },
+  {
+    "Id": 20002005,
+    "EventBonusTargetTypeIndex": 1,
+    "TargetId": 20002005
+  },
+  {
+    "Id": 20002006,
+    "EventBonusTargetTypeIndex": 1,
+    "TargetId": 20002006
+  },
+  {
+    "Id": 20002007,
+    "EventBonusTargetTypeIndex": 1,
+    "TargetId": 20002007
+  },
+  {
+    "Id": 20002008,
+    "EventBonusTargetTypeIndex": 1,
+    "TargetId": 20002008
+  },
+  {
+    "Id": 20002009,
+    "EventBonusTargetTypeIndex": 1,
+    "TargetId": 20002009
+  },
+  {
+    "Id": 20002010,
+    "EventBonusTargetTypeIndex": 3,
+    "TargetId": 20002010
+  },
+  {
+    "Id": 20002011,
+    "EventBonusTargetTypeIndex": 3,
+    "TargetId": 20002011
+  },
+  {
     "Id": 25000101,
     "EventBonusTargetTypeIndex": 4,
     "TargetId": 25000101
