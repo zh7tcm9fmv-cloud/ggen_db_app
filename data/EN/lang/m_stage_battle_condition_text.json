@@ -1116,6 +1116,246 @@
     "value": "All of your units are defeated.\nLimit: 3 turns."
   },
   {
+    "id": 130300000290010301,
+    "value": "Defeat all third forces."
+  },
+  {
+    "id": 130300000290010302,
+    "value": "All of your units defeated.\nGuest force Travis Kirkland defeated."
+  },
+  {
+    "id": 130300000290010304,
+    "value": "All of your units defeated.\nGuest force Travis Kirkland defeated."
+  },
+  {
+    "id": 130300000290010305,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300000290020301,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300000290020302,
+    "value": "All of your units are defeated.\nTravis Kirkland and Guest force defeated."
+  },
+  {
+    "id": 130300000290020304,
+    "value": "All of your units are defeated.\nTravis Kirkland and Guest force defeated."
+  },
+  {
+    "id": 130300000290020305,
+    "value": "Travis Kirkland reaches the target area.\nDefeat all enemy units."
+  },
+  {
+    "id": 130300000290030301,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300000290030302,
+    "value": "All of your units are defeated.\nDoug Schneid and Guest force defeated."
+  },
+  {
+    "id": 130300000290030304,
+    "value": "All of your units are defeated.\nDoug Schneid and Guest force defeated."
+  },
+  {
+    "id": 130300000290030305,
+    "value": "Defeat 5 enemies."
+  },
+  {
+    "id": 130300000290040301,
+    "value": "Defeat all Pillbox(s)."
+  },
+  {
+    "id": 130300000290040302,
+    "value": "All of your units are defeated.\nDoug Schneid and Guest force defeated."
+  },
+  {
+    "id": 130300000290040304,
+    "value": "All of your units are defeated.\nDoug Schneid and Guest force defeated."
+  },
+  {
+    "id": 130300000290040305,
+    "value": "Defeat Travis, Fred, or Marvin."
+  },
+  {
+    "id": 130300000290050301,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300000290050302,
+    "value": "All of your units are defeated.\nTravis Kirkland and Guest force defeated."
+  },
+  {
+    "id": 130300000290050304,
+    "value": "All of your units are defeated.\nTravis Kirkland and Guest force defeated."
+  },
+  {
+    "id": 130300000290050305,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300000290060301,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300000290060302,
+    "value": "All of your units are defeated.\nDoug Schneid and Guest force defeated."
+  },
+  {
+    "id": 130300000290060304,
+    "value": "All of your units are defeated.\nDoug Schneid and Guest force defeated."
+  },
+  {
+    "id": 130300000290060305,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300000290070301,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300000290070302,
+    "value": "All of your units are defeated.\nTravis Kirkland and Guest force defeated."
+  },
+  {
+    "id": 130300000290070304,
+    "value": "All of your units are defeated.\nTravis Kirkland and Guest force defeated."
+  },
+  {
+    "id": 130300000290070305,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300000290080301,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300000290080302,
+    "value": "All of your units are defeated.\nTravis Kirkland and Guest force defeated."
+  },
+  {
+    "id": 130300000290080304,
+    "value": "All of your units are defeated.\nTravis Kirkland and Guest force defeated."
+  },
+  {
+    "id": 130300000290080305,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300000290090301,
+    "value": "Musai reaches the target area.\nDefeat all enemy units."
+  },
+  {
+    "id": 130300000290090302,
+    "value": "All of your units are defeated.\nVincent Gleissner and Guest force defeated."
+  },
+  {
+    "id": 130300000290090304,
+    "value": "All of your units are defeated.\nVincent Gleissner and Guest force defeated."
+  },
+  {
+    "id": 130300000290090305,
+    "value": "Defeat 5 enemies."
+  },
+  {
+    "id": 130300000290100301,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300000290100302,
+    "value": "All of your units are defeated.\nVincent Gleissner and Guest force defeated."
+  },
+  {
+    "id": 130300000290100304,
+    "value": "All of your units are defeated.\nVincent Gleissner and Guest force defeated."
+  },
+  {
+    "id": 130300000290100305,
+    "value": "Defeat 10 enemies."
+  },
+  {
+    "id": 130300000290110301,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300000290110302,
+    "value": "All of your units are defeated.\nVincent Gleissner and Guest force defeated."
+  },
+  {
+    "id": 130300000290110304,
+    "value": "All of your units are defeated.\nVincent Gleissner and Guest force defeated."
+  },
+  {
+    "id": 130300000290110305,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300000290140101,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300000290140104,
+    "value": "All of your units are defeated."
+  },
+  {
+    "id": 130300000290150101,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300000290150104,
+    "value": "All of your units are defeated."
+  },
+  {
+    "id": 130300000290500101,
+    "value": "Defeat Pale Rider (Ground Heavy Equipment Type)."
+  },
+  {
+    "id": 130300000290500104,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300000290500201,
+    "value": "Defeat Pale Rider (Ground Heavy Equipment Type)."
+  },
+  {
+    "id": 130300000290500204,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300000290500301,
+    "value": "Defeat Pale Rider (Ground Heavy Equipment Type)."
+  },
+  {
+    "id": 130300000290500304,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300000290600101,
+    "value": "Defeat Pale Rider (Space Type)."
+  },
+  {
+    "id": 130300000290600104,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300000290600201,
+    "value": "Defeat Pale Rider (Space Type)."
+  },
+  {
+    "id": 130300000290600204,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300000290600301,
+    "value": "Defeat Pale Rider (Space Type)."
+  },
+  {
+    "id": 130300000290600304,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
     "id": 130300000320010301,
     "value": "Defeat all enemy units."
   },
@@ -7592,6 +7832,14 @@
     "value": "All of your units are defeated.\nLimit: 5 turns."
   },
   {
+    "id": 130300009020002601,
+    "value": "Defeat Destiny Impulse R."
+  },
+  {
+    "id": 130300009020002604,
+    "value": "All of your units are defeated.\nLimit: 5 turns."
+  },
+  {
     "id": 130300009021000101,
     "value": "Defeat Red Gundam(0085)."
   },
@@ -7777,6 +8025,14 @@
   },
   {
     "id": 130300009021002504,
+    "value": "All of your units are defeated.\nLimit: 5 turns."
+  },
+  {
+    "id": 130300009021002601,
+    "value": "Defeat Destiny Impulse R."
+  },
+  {
+    "id": 130300009021002604,
     "value": "All of your units are defeated.\nLimit: 5 turns."
   },
   {
@@ -7973,6 +8229,14 @@
   },
   {
     "id": 130300009022002504,
+    "value": "All of your units are defeated.\nLimit: 5 turns."
+  },
+  {
+    "id": 130300009022002601,
+    "value": "Defeat Destiny Impulse R."
+  },
+  {
+    "id": 130300009022002604,
     "value": "All of your units are defeated.\nLimit: 5 turns."
   },
   {
@@ -8181,6 +8445,14 @@
   },
   {
     "id": 130300009023002504,
+    "value": "All of your units are defeated.\nLimit: 5 turns."
+  },
+  {
+    "id": 130300009023002601,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009023002604,
     "value": "All of your units are defeated.\nLimit: 5 turns."
   },
   {
@@ -9677,6 +9949,14 @@
   },
   {
     "id": 130300009052003404,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300009052003501,
+    "value": "All enemy units and third force defeated."
+  },
+  {
+    "id": 130300009052003504,
     "value": "All of your units are defeated.\nLimit: 3 turns."
   },
   {

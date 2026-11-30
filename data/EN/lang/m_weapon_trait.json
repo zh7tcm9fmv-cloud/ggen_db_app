@@ -11420,6 +11420,22 @@
     "value": "Decreased MP (1 turn(s))"
   },
   {
+    "id": 140700000700770901,
+    "value": "Absolute Hit"
+  },
+  {
+    "id": 140700000700770902,
+    "value": "Decreased ATK (2 turn(s))"
+  },
+  {
+    "id": 140700000700780901,
+    "value": "Absolute Hit"
+  },
+  {
+    "id": 140700000700780902,
+    "value": "Decreased DEF (2 turn(s))"
+  },
+  {
     "id": 140700000700790101,
     "value": "Increased Weapon Max Range LV 1"
   },
@@ -11438,6 +11454,10 @@
   {
     "id": 140700000700800502,
     "value": "Absolute Hit"
+  },
+  {
+    "id": 140700000700820101,
+    "value": "With More Remaining EN, Higher Weapon Power"
   },
   {
     "id": 140700000710030501,
@@ -22840,6 +22860,22 @@
     "value": "Decrease enemy MP by 12 on hit."
   },
   {
+    "id": 140800000700770901,
+    "value": "Absolute Hit"
+  },
+  {
+    "id": 140800000700770902,
+    "value": "Inflict \"ATK Down 90%\" on enemies (2 turn(s))."
+  },
+  {
+    "id": 140800000700780901,
+    "value": "Absolute Hit"
+  },
+  {
+    "id": 140800000700780902,
+    "value": "Inflict \"DEF Down 90%\" on enemies (2 turn(s))."
+  },
+  {
     "id": 140800000700790101,
     "value": "The max range of Weapon is increased by 1."
   },
@@ -22858,6 +22894,10 @@
   {
     "id": 140800000700800502,
     "value": "Absolute Hit"
+  },
+  {
+    "id": 140800000700820101,
+    "value": "The higher your remaining EN is, the greater Weapon Power increases (up to 500%)."
   },
   {
     "id": 140800000710030501,

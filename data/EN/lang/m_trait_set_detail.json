@@ -2076,6 +2076,10 @@
     "value": "Increased ATK & Advantage: Principality of Zeon LV 5"
   },
   {
+    "id": 140100000101570200,
+    "value": "Fin Funnel Barrier & Psycho-Frame LV 2"
+  },
+  {
     "id": 140100000101570300,
     "value": "Fin Funnel Barrier & Psycho-Frame LV 3"
   },
@@ -4684,6 +4688,10 @@
     "value": "(Cond: Series) Support Defense LV 1"
   },
   {
+    "id": 140100000201720101,
+    "value": "(Cond: Series) Chance Step Increase LV 1"
+  },
+  {
     "id": 140100000201730101,
     "value": "(Cond: Series) Support Attack / Counter Support LV 1"
   },
@@ -5530,6 +5538,30 @@
   {
     "id": 140100000203190100,
     "value": "EX Character Ability"
+  },
+  {
+    "id": 140100000203200100,
+    "value": "EX Character Ability"
+  },
+  {
+    "id": 140100000203210100,
+    "value": "EX Character Ability"
+  },
+  {
+    "id": 140100000203230200,
+    "value": "Affinity: Mobile Suit Gundam Side Story: Missing Link LV 2"
+  },
+  {
+    "id": 140100000203240101,
+    "value": "(Cond: Tag) Support Attack / Counter Support LV 1"
+  },
+  {
+    "id": 140100000203250101,
+    "value": "(Cond: Series) Support Defense LV 1"
+  },
+  {
+    "id": 140100000203260101,
+    "value": "(Cond: Series) Support Attack / Counter Support LV 1"
   },
   {
     "id": 140100000203310101,
@@ -11400,6 +11432,26 @@
     "value": "Limiter OFF SSR (Mobile Suit Gundam Wing Dual Story -G-Unit-)"
   },
   {
+    "id": 140100000407270100,
+    "value": "Reinforced Armor SR (Fierce Enemy Assault)"
+  },
+  {
+    "id": 140100000407280100,
+    "value": "Add-On Armor SSR (Fierce Enemy Assault)"
+  },
+  {
+    "id": 140100000407290100,
+    "value": "Composite Equipment AD SSR (U.C. Series)"
+  },
+  {
+    "id": 140100000407300101,
+    "value": "Add-On Armor SR (Mobile Suit Gundam Side Story: Missing Link)"
+  },
+  {
+    "id": 140100000407310101,
+    "value": "Booster Parts SR (Mobile Suit Gundam Side Story: Missing Link)"
+  },
+  {
     "id": 140100000510010101,
     "value": "Increased ATK LV 1"
   },
@@ -12640,6 +12692,10 @@
     "value": "EN Restoration (All Units)"
   },
   {
+    "id": 140100000510940201,
+    "value": "EN Restoration  (All Units)"
+  },
+  {
     "id": 140100000510980101,
     "value": "(Cond: Turn) Damage Reduction"
   },
@@ -13012,8 +13068,16 @@
     "value": "(Cond: Range) Increased DEF & MOB LV 5"
   },
   {
+    "id": 140100000511640101,
+    "value": "(Destroy Conditions) Increased ATK"
+  },
+  {
     "id": 140100000511660101,
     "value": "(Cond: Vigor) Increased ATK & DEF"
+  },
+  {
+    "id": 140100000511670101,
+    "value": "(Cond: HP) Increased ATK & DEF Lv. 1"
   },
   {
     "id": 140100000511680101,
@@ -13038,6 +13102,18 @@
   {
     "id": 140100000511730101,
     "value": "(Cond: HP) Increased DEF LV 1"
+  },
+  {
+    "id": 140100000511740101,
+    "value": "(Cond: EN) Increased ATK"
+  },
+  {
+    "id": 140100000511750101,
+    "value": "(Cond: EN) Increased ATK"
+  },
+  {
+    "id": 140100000511760101,
+    "value": "EN Restoration  (All Units)"
   },
   {
     "id": 140100000530010100,
@@ -15240,6 +15316,14 @@
     "value": "Increased MOB"
   },
   {
+    "id": 140100000612960201,
+    "value": "(Cond: Vigor) Increased ATK & DEF LV 2"
+  },
+  {
+    "id": 140100000612970101,
+    "value": "(Destroy Conditions) Increased ATK"
+  },
+  {
     "id": 140100000613010101,
     "value": "(Cond: Character) Increased ATK"
   },
@@ -15258,6 +15342,22 @@
   {
     "id": 140100000613050101,
     "value": "(Destroy Conditions) Increased ATK"
+  },
+  {
+    "id": 140100000613080101,
+    "value": "(Cond: Character) Increased DEF"
+  },
+  {
+    "id": 140100000613090101,
+    "value": "Increased DEF"
+  },
+  {
+    "id": 140100000613100101,
+    "value": "(Cond: Character) Increased DEF"
+  },
+  {
+    "id": 140100000613110101,
+    "value": "Increased DEF"
   },
   {
     "id": 140100000613140101,
@@ -16388,8 +16488,20 @@
     "value": "Decreased DEF LV 10"
   },
   {
+    "id": 140100000700770900,
+    "value": "Decreased ATK LV 9"
+  },
+  {
+    "id": 140100000700780900,
+    "value": "Decreased DEF LV 9"
+  },
+  {
     "id": 140100000700800501,
     "value": "Weapons Max Range Down LV 5"
+  },
+  {
+    "id": 140100000700820101,
+    "value": "With More Remaining EN, Higher Weapon Power"
   },
   {
     "id": 140100000710030501,

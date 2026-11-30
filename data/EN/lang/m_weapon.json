@@ -788,6 +788,22 @@
     "value": "Hyper Bazooka SSP"
   },
   {
+    "id": 120100100700030001,
+    "value": "Box-Type Beam Saber Unit"
+  },
+  {
+    "id": 120100100700030002,
+    "value": "Beam Spray Gun"
+  },
+  {
+    "id": 120100100700030003,
+    "value": "L-3 Beam Sniper Rifle"
+  },
+  {
+    "id": 120100100700030004,
+    "value": "Snipe"
+  },
+  {
     "id": 120100100700031001,
     "value": "Box-Type Beam Saber Unit"
   },
@@ -2460,6 +2476,50 @@
     "value": "100mm Machine Gun SSP"
   },
   {
+    "id": 120100102900010001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100102900010002,
+    "value": "Arm Beam Gun"
+  },
+  {
+    "id": 120100102900010003,
+    "value": "90mm Machine Gun"
+  },
+  {
+    "id": 120100102900010004,
+    "value": "HADES"
+  },
+  {
+    "id": 120100102900010090,
+    "value": "HADES SSP"
+  },
+  {
+    "id": 120100102900020001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100102900020002,
+    "value": "90mm Machine Gun"
+  },
+  {
+    "id": 120100102900020003,
+    "value": "Modified 180mm Cannon"
+  },
+  {
+    "id": 120100102900020004,
+    "value": "3-Tube Leg Missile Pod"
+  },
+  {
+    "id": 120100102900020005,
+    "value": "HADES"
+  },
+  {
+    "id": 120100102900020090,
+    "value": "HADES SSP"
+  },
+  {
     "id": 120100102900021001,
     "value": "Beam Saber"
   },
@@ -2484,6 +2544,222 @@
     "value": "HADES SSP"
   },
   {
+    "id": 120100102900030001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100102900030002,
+    "value": "Hyper Beam Rifle"
+  },
+  {
+    "id": 120100102900030003,
+    "value": "Giant Gatling"
+  },
+  {
+    "id": 120100102900030004,
+    "value": "HADES"
+  },
+  {
+    "id": 120100102900030090,
+    "value": "Giant Gatling SSP"
+  },
+  {
+    "id": 120100102900051001,
+    "value": "Shekinah Gatling"
+  },
+  {
+    "id": 120100102900051002,
+    "value": "Shekinah Micro Missile"
+  },
+  {
+    "id": 120100102900051003,
+    "value": "Shekinah Mega Beam"
+  },
+  {
+    "id": 120100102900051004,
+    "value": "HADES"
+  },
+  {
+    "id": 120100102900051090,
+    "value": "HADES SSP"
+  },
+  {
+    "id": 120100102900075001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100102900075002,
+    "value": "Hyper Knuckle Buster"
+  },
+  {
+    "id": 120100102900075003,
+    "value": "Incom"
+  },
+  {
+    "id": 120100102900075004,
+    "value": "HADES"
+  },
+  {
+    "id": 120100102900075005,
+    "value": "HADES EX"
+  },
+  {
+    "id": 120100102900090001,
+    "value": "Heat Hawk"
+  },
+  {
+    "id": 120100102900090002,
+    "value": "Zaku Machine Gun"
+  },
+  {
+    "id": 120100102900090003,
+    "value": "Giant Bazooka"
+  },
+  {
+    "id": 120100102900090090,
+    "value": "Giant Bazooka SSP"
+  },
+  {
+    "id": 120100102900100001,
+    "value": "Heat Hawk"
+  },
+  {
+    "id": 120100102900100002,
+    "value": "Zaku Machine Gun"
+  },
+  {
+    "id": 120100102900100003,
+    "value": "Zaku Bazooka"
+  },
+  {
+    "id": 120100102900100090,
+    "value": "Zaku Bazooka SSP"
+  },
+  {
+    "id": 120100102900110001,
+    "value": "Beam Naginata"
+  },
+  {
+    "id": 120100102900110002,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100102900110003,
+    "value": "Rocket Launcher"
+  },
+  {
+    "id": 120100102900110090,
+    "value": "Beam Naginata SSP"
+  },
+  {
+    "id": 120100102900131001,
+    "value": "Beam Naginata"
+  },
+  {
+    "id": 120100102900131002,
+    "value": "Beam Machine Gun"
+  },
+  {
+    "id": 120100102900131003,
+    "value": "Leg-Mounted Missile Pod"
+  },
+  {
+    "id": 120100102900131004,
+    "value": "HADES"
+  },
+  {
+    "id": 120100102900131005,
+    "value": "Barrage"
+  },
+  {
+    "id": 120100102900131090,
+    "value": "HADES SSP"
+  },
+  {
+    "id": 120100102900150001,
+    "value": "Beam Dagger"
+  },
+  {
+    "id": 120100102900150002,
+    "value": "90mm Machine Gun"
+  },
+  {
+    "id": 120100102900150003,
+    "value": "Reber the Ripper"
+  },
+  {
+    "id": 120100102900150090,
+    "value": "Reber the Ripper SSP"
+  },
+  {
+    "id": 120100102900160001,
+    "value": "Heat Lancer"
+  },
+  {
+    "id": 120100102900160002,
+    "value": "Shotgun"
+  },
+  {
+    "id": 120100102900160003,
+    "value": "Triple 35mm Gatling Cannon"
+  },
+  {
+    "id": 120100102900160004,
+    "value": "Charge"
+  },
+  {
+    "id": 120100102900160090,
+    "value": "Heat Lancer SSP"
+  },
+  {
+    "id": 120100102900170001,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100102900170002,
+    "value": "240mm Cannon"
+  },
+  {
+    "id": 120100102900170003,
+    "value": "Balzac 380mm Rocket Bazooka"
+  },
+  {
+    "id": 120100102900170080,
+    "value": "Barrage"
+  },
+  {
+    "id": 120100102900170090,
+    "value": "Balzac 380mm Rocket Bazooka SSP"
+  },
+  {
+    "id": 120100102900200001,
+    "value": "Heat Hawk"
+  },
+  {
+    "id": 120100102900200002,
+    "value": "90mm Machine Gun"
+  },
+  {
+    "id": 120100102900200003,
+    "value": "Zaku Bazooka"
+  },
+  {
+    "id": 120100102900200090,
+    "value": "Zaku Bazooka SSP"
+  },
+  {
+    "id": 120100102900210001,
+    "value": "5-Barrel Arm Mega Particle Cannon"
+  },
+  {
+    "id": 120100102900210002,
+    "value": "All-Range Attack"
+  },
+  {
+    "id": 120100102900210090,
+    "value": "All-Range Attack SSP"
+  },
+  {
     "id": 120100102900211001,
     "value": "5-Barrel Arm Mega Particle Cannon"
   },
@@ -2494,6 +2770,94 @@
   {
     "id": 120100102900211090,
     "value": "All-Range Attack SSP"
+  },
+  {
+    "id": 120100102900220001,
+    "value": "Super-Large Heat Saber"
+  },
+  {
+    "id": 120100102900220002,
+    "value": "Giant Bazooka"
+  },
+  {
+    "id": 120100102900220090,
+    "value": "Super-Large Heat Saber SSP"
+  },
+  {
+    "id": 120100102900235001,
+    "value": "Giant Beam Saber"
+  },
+  {
+    "id": 120100102900235002,
+    "value": "Diffuse Mega Particle Cannon"
+  },
+  {
+    "id": 120100102900235003,
+    "value": "Funnels"
+  },
+  {
+    "id": 120100102900235004,
+    "value": "Funnels EX"
+  },
+  {
+    "id": 120100102900235005,
+    "value": "Funnels"
+  },
+  {
+    "id": 120100102900240001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100102900240002,
+    "value": "100mm Machine Gun"
+  },
+  {
+    "id": 120100102900240090,
+    "value": "100mm Machine Gun SSP"
+  },
+  {
+    "id": 120100102900250001,
+    "value": "6-Tube Missile Launcher"
+  },
+  {
+    "id": 120100102900250002,
+    "value": "180mm Cannon"
+  },
+  {
+    "id": 120100102900250090,
+    "value": "180mm Cannon SSP"
+  },
+  {
+    "id": 120100102900260001,
+    "value": "Heat Hawk"
+  },
+  {
+    "id": 120100102900260002,
+    "value": "Zaku Machine Gun"
+  },
+  {
+    "id": 120100102900260090,
+    "value": "Zaku Machine Gun SSP"
+  },
+  {
+    "id": 120100102900270001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100102900270002,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100102900270003,
+    "value": "Rocket Launcher"
+  },
+  {
+    "id": 120100102900270004,
+    "value": "Barrage"
+  },
+  {
+    "id": 120100102900270090,
+    "value": "Rocket Launcher SSP"
   },
   {
     "id": 120100103100010001,
@@ -6632,6 +6996,26 @@
     "value": "Funnels SSP"
   },
   {
+    "id": 120100111400040001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100111400040002,
+    "value": "Fin Funnels"
+  },
+  {
+    "id": 120100111400040003,
+    "value": "New Hyper Bazooka"
+  },
+  {
+    "id": 120100111400040004,
+    "value": "Double Fin Funnels"
+  },
+  {
+    "id": 120100111400040090,
+    "value": "Fin Funnels SSP"
+  },
+  {
     "id": 120100111400045001,
     "value": "Beam Saber"
   },
@@ -6700,6 +7084,10 @@
     "value": "Hyper Mega Particle Cannon"
   },
   {
+    "id": 120100111400080170,
+    "value": "Funnels ULT"
+  },
+  {
     "id": 120100111400080201,
     "value": "Funnels"
   },
@@ -6710,6 +7098,10 @@
   {
     "id": 120100111400080203,
     "value": "Hyper Mega Particle Cannon"
+  },
+  {
+    "id": 120100111400080270,
+    "value": "Funnels ULT"
   },
   {
     "id": 120100111400090001,
@@ -7429,6 +7821,22 @@
   },
   {
     "id": 120100112500410090,
+    "value": "Heat Dart SSP"
+  },
+  {
+    "id": 120100112500411001,
+    "value": "Heat Dart"
+  },
+  {
+    "id": 120100112500411002,
+    "value": "Giant Bazooka"
+  },
+  {
+    "id": 120100112500411003,
+    "value": "Reber the Ripper"
+  },
+  {
+    "id": 120100112500411090,
     "value": "Heat Dart SSP"
   },
   {
@@ -17248,6 +17656,30 @@
     "value": "Tactical Arms IIL Maga-no-Ikutachi"
   },
   {
+    "id": 120100134000020001,
+    "value": "M71-AAK Folding Laser Anti-Armor Knife"
+  },
+  {
+    "id": 120100134000020002,
+    "value": "MMI-GAU25A 20mm CIWS"
+  },
+  {
+    "id": 120100134000020003,
+    "value": "MA-BAR-72 High-Energy Beam Rifle"
+  },
+  {
+    "id": 120100134000020004,
+    "value": "Wolfsbane Long-Range Beam Turret"
+  },
+  {
+    "id": 120100134000020080,
+    "value": "Barrage"
+  },
+  {
+    "id": 120100134000020090,
+    "value": "Wolfsbane Long-Range Beam Turret SSP"
+  },
+  {
     "id": 120100134200010001,
     "value": "Ameno Hagoromo"
   },
@@ -25426,6 +25858,14 @@
   {
     "id": 120100202200010003,
     "value": "-"
+  },
+  {
+    "id": 120100202900010001,
+    "value": "Anti-Air Attack"
+  },
+  {
+    "id": 120100202900010002,
+    "value": "Bombard"
   },
   {
     "id": 120100203100010001,

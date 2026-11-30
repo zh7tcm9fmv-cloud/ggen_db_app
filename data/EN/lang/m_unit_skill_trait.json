@@ -1,5 +1,13 @@
 [
   {
+    "id": 141500102900075011,
+    "value": "Increased ATK"
+  },
+  {
+    "id": 141500102900075012,
+    "value": "Activate Guaranteed Critical"
+  },
+  {
     "id": 141500109900055081,
     "value": "Preemptive Strike"
   },
@@ -88,6 +96,10 @@
     "value": "High Speed"
   },
   {
+    "id": 141500200080100001,
+    "value": "Strike and Move"
+  },
+  {
     "id": 141500200100100001,
     "value": "Boost Range"
   },
@@ -102,6 +114,14 @@
   {
     "id": 141500200130100001,
     "value": "MP Up"
+  },
+  {
+    "id": 141600102900075011,
+    "value": "Increase ATK by 10% (1 turn(s))."
+  },
+  {
+    "id": 141600102900075012,
+    "value": "Activate Guaranteed Critical (1 turn)."
   },
   {
     "id": 141600109900055081,
@@ -190,6 +210,10 @@
   {
     "id": 141600200070100001,
     "value": "During the next movement after activating the effect, increase MOV by 1."
+  },
+  {
+    "id": 141600200080100001,
+    "value": "Can move once more after attacking.(Excluding MAP Weapons.)"
   },
   {
     "id": 141600200100100001,

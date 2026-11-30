@@ -512,6 +512,10 @@
     "value": "Boost Range (Range) LV 3"
   },
   {
+    "id": 140500000420310401,
+    "value": "Heavy Boost Critical LV 4"
+  },
+  {
     "id": 140500000900000006,
     "value": "Transmission"
   },
@@ -1046,6 +1050,10 @@
   {
     "id": 140600000410300301,
     "value": "Increase max range of weapons of allies within range by 3 (1 time(s))."
+  },
+  {
+    "id": 140600000420310401,
+    "value": "Increase Critical Rate by 75% (1 turn(s))."
   },
   {
     "id": 140600000900000009,

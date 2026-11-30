@@ -2448,6 +2448,718 @@
     "value": "Don't miss!"
   },
   {
+    "id": 100701029000100001,
+    "value": "Here you go!"
+  },
+  {
+    "id": 100701029000100002,
+    "value": "Here you go!"
+  },
+  {
+    "id": 100701029000100003,
+    "value": "Eat this!"
+  },
+  {
+    "id": 100701029000100004,
+    "value": "Eat this!"
+  },
+  {
+    "id": 100701029000100005,
+    "value": "You're dead!"
+  },
+  {
+    "id": 100701029000100006,
+    "value": "You're dead!"
+  },
+  {
+    "id": 100701029000100007,
+    "value": "Go to hell!"
+  },
+  {
+    "id": 100701029000100008,
+    "value": "Go to hell!"
+  },
+  {
+    "id": 100701029000100009,
+    "value": "I can read you like an open book."
+  },
+  {
+    "id": 100701029000100010,
+    "value": "I can read you like an open book."
+  },
+  {
+    "id": 100701029000100011,
+    "value": "There you are... Funnels!"
+  },
+  {
+    "id": 100701029000100012,
+    "value": "There you are... Funnels!"
+  },
+  {
+    "id": 100701029000100013,
+    "value": "Fly, Fangs!"
+  },
+  {
+    "id": 100701029000100014,
+    "value": "Fly, Fangs!"
+  },
+  {
+    "id": 100701029000100015,
+    "value": "Give 'em hell!"
+  },
+  {
+    "id": 100701029000100016,
+    "value": "Give 'em hell!"
+  },
+  {
+    "id": 100701029000200001,
+    "value": "Not bad!"
+  },
+  {
+    "id": 100701029000200002,
+    "value": "Not bad!"
+  },
+  {
+    "id": 100701029000200003,
+    "value": "You're going down!"
+  },
+  {
+    "id": 100701029000200004,
+    "value": "You're going down!"
+  },
+  {
+    "id": 100701029000200005,
+    "value": "Is that all?"
+  },
+  {
+    "id": 100701029000200006,
+    "value": "Is that all?"
+  },
+  {
+    "id": 100701029000200007,
+    "value": "You're done!"
+  },
+  {
+    "id": 100701029000200008,
+    "value": "You're done!"
+  },
+  {
+    "id": 100701029000200009,
+    "value": "I'll use every tool in my toolbox."
+  },
+  {
+    "id": 100701029000200010,
+    "value": "I'll use every tool in my toolbox."
+  },
+  {
+    "id": 100701029000200011,
+    "value": "There's the enemy!"
+  },
+  {
+    "id": 100701029000200012,
+    "value": "There's the enemy!"
+  },
+  {
+    "id": 100701029000200013,
+    "value": "Fly, Fangs!"
+  },
+  {
+    "id": 100701029000200014,
+    "value": "Fly, Fangs!"
+  },
+  {
+    "id": 100701029000200015,
+    "value": "Found ya!"
+  },
+  {
+    "id": 100701029000200016,
+    "value": "Found ya!"
+  },
+  {
+    "id": 100701029000201001,
+    "value": "Eat this!"
+  },
+  {
+    "id": 100701029000201002,
+    "value": "Eat this!"
+  },
+  {
+    "id": 100701029000201003,
+    "value": "Die!"
+  },
+  {
+    "id": 100701029000201004,
+    "value": "Die!"
+  },
+  {
+    "id": 100701029000201005,
+    "value": "You're soft!"
+  },
+  {
+    "id": 100701029000201006,
+    "value": "You're soft!"
+  },
+  {
+    "id": 100701029000201007,
+    "value": "Take this!"
+  },
+  {
+    "id": 100701029000201008,
+    "value": "Take this!"
+  },
+  {
+    "id": 100701029000201009,
+    "value": "Now watch and learn."
+  },
+  {
+    "id": 100701029000201010,
+    "value": "Now watch and learn."
+  },
+  {
+    "id": 100701029000201011,
+    "value": "Funnels!"
+  },
+  {
+    "id": 100701029000201012,
+    "value": "Funnels!"
+  },
+  {
+    "id": 100701029000201013,
+    "value": "Fangs!"
+  },
+  {
+    "id": 100701029000201014,
+    "value": "Fangs!"
+  },
+  {
+    "id": 100701029000201015,
+    "value": "Go get 'em!"
+  },
+  {
+    "id": 100701029000201016,
+    "value": "Go get 'em!"
+  },
+  {
+    "id": 100701029000300001,
+    "value": "The finishing blow!"
+  },
+  {
+    "id": 100701029000300002,
+    "value": "The finishing blow!"
+  },
+  {
+    "id": 100701029000300003,
+    "value": "Lights, camera, action!"
+  },
+  {
+    "id": 100701029000300004,
+    "value": "Lights, camera, action!"
+  },
+  {
+    "id": 100701029000300005,
+    "value": "Arghhh!"
+  },
+  {
+    "id": 100701029000300006,
+    "value": "Arghhh!"
+  },
+  {
+    "id": 100701029000300007,
+    "value": "This is too easy!"
+  },
+  {
+    "id": 100701029000300008,
+    "value": "This is too easy!"
+  },
+  {
+    "id": 100701029000500001,
+    "value": "Just give up!"
+  },
+  {
+    "id": 100701029000500002,
+    "value": "Just give up!"
+  },
+  {
+    "id": 100701029000500003,
+    "value": "Sucks to be you!"
+  },
+  {
+    "id": 100701029000500004,
+    "value": "Sucks to be you!"
+  },
+  {
+    "id": 100701029000500005,
+    "value": "See ya never!"
+  },
+  {
+    "id": 100701029000500006,
+    "value": "See ya never!"
+  },
+  {
+    "id": 100701029000500007,
+    "value": "There! There!"
+  },
+  {
+    "id": 100701029000500008,
+    "value": "There! There!"
+  },
+  {
+    "id": 100701029000500009,
+    "value": "Might as well give this a whirl."
+  },
+  {
+    "id": 100701029000500010,
+    "value": "Might as well give this a whirl."
+  },
+  {
+    "id": 100701029000600001,
+    "value": "Hyaaah!"
+  },
+  {
+    "id": 100701029000600002,
+    "value": "Hyaaah!"
+  },
+  {
+    "id": 100701029000600003,
+    "value": "Take this!"
+  },
+  {
+    "id": 100701029000600004,
+    "value": "Take this!"
+  },
+  {
+    "id": 100701029000600005,
+    "value": "You jerk!"
+  },
+  {
+    "id": 100701029000600006,
+    "value": "You jerk!"
+  },
+  {
+    "id": 100701029000600007,
+    "value": "Heheh!"
+  },
+  {
+    "id": 100701029000600008,
+    "value": "Heheh!"
+  },
+  {
+    "id": 100701029000600009,
+    "value": "Huh? What's this?"
+  },
+  {
+    "id": 100701029000600010,
+    "value": "Huh? What's this?"
+  },
+  {
+    "id": 100701029000600011,
+    "value": "Funnels? Are you going?"
+  },
+  {
+    "id": 100701029000600012,
+    "value": "Funnels? Are you going?"
+  },
+  {
+    "id": 100701029000600013,
+    "value": "Fangs!"
+  },
+  {
+    "id": 100701029000600014,
+    "value": "Fangs!"
+  },
+  {
+    "id": 100701029000600015,
+    "value": "Take that jerk down!"
+  },
+  {
+    "id": 100701029000600016,
+    "value": "Take that jerk down!"
+  },
+  {
+    "id": 100701029000601001,
+    "value": "From here..."
+  },
+  {
+    "id": 100701029000601002,
+    "value": "From here..."
+  },
+  {
+    "id": 100701029000601003,
+    "value": "Hyaaah!"
+  },
+  {
+    "id": 100701029000601004,
+    "value": "Hyaaah!"
+  },
+  {
+    "id": 100701029000601005,
+    "value": "Grgh!"
+  },
+  {
+    "id": 100701029000601006,
+    "value": "Grgh!"
+  },
+  {
+    "id": 100701029000601007,
+    "value": "I'm sorry!"
+  },
+  {
+    "id": 100701029000601008,
+    "value": "I'm sorry!"
+  },
+  {
+    "id": 100701029000601009,
+    "value": "I sense something... Over there?"
+  },
+  {
+    "id": 100701029000601010,
+    "value": "I sense something... Over there?"
+  },
+  {
+    "id": 100701029000601011,
+    "value": "Funnels! Get them!"
+  },
+  {
+    "id": 100701029000601012,
+    "value": "Funnels! Get them!"
+  },
+  {
+    "id": 100701029000601013,
+    "value": "Fangs! Come on!"
+  },
+  {
+    "id": 100701029000601014,
+    "value": "Fangs! Come on!"
+  },
+  {
+    "id": 100701029000601015,
+    "value": "Will you go there for me?"
+  },
+  {
+    "id": 100701029000601016,
+    "value": "Will you go there for me?"
+  },
+  {
+    "id": 100701029000700001,
+    "value": "There!"
+  },
+  {
+    "id": 100701029000700002,
+    "value": "There!"
+  },
+  {
+    "id": 100701029000700003,
+    "value": "This should do it!"
+  },
+  {
+    "id": 100701029000700004,
+    "value": "This should do it!"
+  },
+  {
+    "id": 100701029000700005,
+    "value": "Arghhh!"
+  },
+  {
+    "id": 100701029000700006,
+    "value": "Arghhh!"
+  },
+  {
+    "id": 100701029000700007,
+    "value": "Too slow!"
+  },
+  {
+    "id": 100701029000700008,
+    "value": "Too slow!"
+  },
+  {
+    "id": 100701029000700009,
+    "value": "Don't miss!"
+  },
+  {
+    "id": 100701029000700010,
+    "value": "Don't miss!"
+  },
+  {
+    "id": 100701029000800001,
+    "value": "Careless!"
+  },
+  {
+    "id": 100701029000800002,
+    "value": "Careless!"
+  },
+  {
+    "id": 100701029000800003,
+    "value": "You won't escape me!"
+  },
+  {
+    "id": 100701029000800004,
+    "value": "You won't escape me!"
+  },
+  {
+    "id": 100701029000800005,
+    "value": "Arghhh!"
+  },
+  {
+    "id": 100701029000800006,
+    "value": "Arghhh!"
+  },
+  {
+    "id": 100701029000800007,
+    "value": "Too slow!"
+  },
+  {
+    "id": 100701029000800008,
+    "value": "Too slow!"
+  },
+  {
+    "id": 100701029000900001,
+    "value": "Die!"
+  },
+  {
+    "id": 100701029000900002,
+    "value": "Die!"
+  },
+  {
+    "id": 100701029000900003,
+    "value": "Eat this!"
+  },
+  {
+    "id": 100701029000900004,
+    "value": "Eat this!"
+  },
+  {
+    "id": 100701029000900005,
+    "value": "Arghhh!"
+  },
+  {
+    "id": 100701029000900006,
+    "value": "Arghhh!"
+  },
+  {
+    "id": 100701029000900007,
+    "value": "Ha! Give it up!"
+  },
+  {
+    "id": 100701029000900008,
+    "value": "Ha! Give it up!"
+  },
+  {
+    "id": 100701029001000001,
+    "value": "Piece of cake!"
+  },
+  {
+    "id": 100701029001000002,
+    "value": "Piece of cake!"
+  },
+  {
+    "id": 100701029001000003,
+    "value": "You're mine!"
+  },
+  {
+    "id": 100701029001000004,
+    "value": "You're mine!"
+  },
+  {
+    "id": 100701029001000005,
+    "value": "Hyahhh!"
+  },
+  {
+    "id": 100701029001000006,
+    "value": "Hyahhh!"
+  },
+  {
+    "id": 100701029001000007,
+    "value": "This is too easy!"
+  },
+  {
+    "id": 100701029001000008,
+    "value": "This is too easy!"
+  },
+  {
+    "id": 100701029001200001,
+    "value": "D-Damn you!"
+  },
+  {
+    "id": 100701029001200002,
+    "value": "D-Damn you!"
+  },
+  {
+    "id": 100701029001200003,
+    "value": "Come on, hit!"
+  },
+  {
+    "id": 100701029001200004,
+    "value": "Come on, hit!"
+  },
+  {
+    "id": 100701029001200005,
+    "value": "Die already!"
+  },
+  {
+    "id": 100701029001200006,
+    "value": "Die already!"
+  },
+  {
+    "id": 100701029001200007,
+    "value": "Hope this works!"
+  },
+  {
+    "id": 100701029001200008,
+    "value": "Hope this works!"
+  },
+  {
+    "id": 100701029001300001,
+    "value": "That's how it's done!"
+  },
+  {
+    "id": 100701029001300002,
+    "value": "That's how it's done!"
+  },
+  {
+    "id": 100701029001300003,
+    "value": "Looks like I'm on a roll!"
+  },
+  {
+    "id": 100701029001300004,
+    "value": "Looks like I'm on a roll!"
+  },
+  {
+    "id": 100701029001300005,
+    "value": "Hah!"
+  },
+  {
+    "id": 100701029001300006,
+    "value": "Hah!"
+  },
+  {
+    "id": 100701029001300007,
+    "value": "There!"
+  },
+  {
+    "id": 100701029001300008,
+    "value": "There!"
+  },
+  {
+    "id": 100701029001300009,
+    "value": "I see it! There!"
+  },
+  {
+    "id": 100701029001300010,
+    "value": "I see it! There!"
+  },
+  {
+    "id": 100701029001300011,
+    "value": "Funnels! There's your enemy!"
+  },
+  {
+    "id": 100701029001300012,
+    "value": "Funnels! There's your enemy!"
+  },
+  {
+    "id": 100701029001300013,
+    "value": "Fangs! Fly!"
+  },
+  {
+    "id": 100701029001300014,
+    "value": "Fangs! Fly!"
+  },
+  {
+    "id": 100701029001300015,
+    "value": "Come on, take the enemy out!"
+  },
+  {
+    "id": 100701029001300016,
+    "value": "Come on, take the enemy out!"
+  },
+  {
+    "id": 100701029001301001,
+    "value": "Get lost!"
+  },
+  {
+    "id": 100701029001301002,
+    "value": "Get lost!"
+  },
+  {
+    "id": 100701029001301003,
+    "value": "Don't get in my way!"
+  },
+  {
+    "id": 100701029001301004,
+    "value": "Don't get in my way!"
+  },
+  {
+    "id": 100701029001301005,
+    "value": "Hahhh!"
+  },
+  {
+    "id": 100701029001301006,
+    "value": "Hahhh!"
+  },
+  {
+    "id": 100701029001301007,
+    "value": "You're through!"
+  },
+  {
+    "id": 100701029001301008,
+    "value": "You're through!"
+  },
+  {
+    "id": 100701029001301009,
+    "value": "I can sense the enemy! There!"
+  },
+  {
+    "id": 100701029001301010,
+    "value": "I can sense the enemy! There!"
+  },
+  {
+    "id": 100701029001301011,
+    "value": "Blow everything to pieces!"
+  },
+  {
+    "id": 100701029001301012,
+    "value": "Blow everything to pieces!"
+  },
+  {
+    "id": 100701029001301013,
+    "value": "Fangs! Crush them!"
+  },
+  {
+    "id": 100701029001301014,
+    "value": "Fangs! Crush them!"
+  },
+  {
+    "id": 100701029001301015,
+    "value": "Destroy everything! EVERYTHING!"
+  },
+  {
+    "id": 100701029001301016,
+    "value": "Destroy everything! EVERYTHING!"
+  },
+  {
+    "id": 100701029001400001,
+    "value": "Go down!"
+  },
+  {
+    "id": 100701029001400002,
+    "value": "Go down!"
+  },
+  {
+    "id": 100701029001400003,
+    "value": "You won't get away!"
+  },
+  {
+    "id": 100701029001400004,
+    "value": "You won't get away!"
+  },
+  {
+    "id": 100701029001400005,
+    "value": "Eat THIS!!!"
+  },
+  {
+    "id": 100701029001400006,
+    "value": "Eat THIS!!!"
+  },
+  {
     "id": 100701031000100001,
     "value": "Amazing!"
   },

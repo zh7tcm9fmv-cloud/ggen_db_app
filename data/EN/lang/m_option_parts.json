@@ -2496,6 +2496,18 @@
     "value": "Booster Parts SR (Mobile Suit Gundam Wing Dual Story -G-Unit-)"
   },
   {
+    "id": 270100000000300251,
+    "value": "Reinforced Armor SR (Fierce Enemy Assault)"
+  },
+  {
+    "id": 270100000000300252,
+    "value": "Add-On Armor SR (Mobile Suit Gundam Side Story: Missing Link)"
+  },
+  {
+    "id": 270100000000300253,
+    "value": "Booster Parts SR (Mobile Suit Gundam Side Story: Missing Link)"
+  },
+  {
     "id": 270100000000400001,
     "value": "Limiter OFF SSR (U.C. Series)"
   },
@@ -2894,5 +2906,13 @@
   {
     "id": 270100000000400103,
     "value": "Limiter OFF SSR (Mobile Suit Gundam Wing Dual Story -G-Unit-)"
+  },
+  {
+    "id": 270100000000400104,
+    "value": "Add-On Armor SSR (Fierce Enemy Assault)"
+  },
+  {
+    "id": 270100000000400105,
+    "value": "Composite Equipment AD SSR (U.C. Series)"
   }
 ]
