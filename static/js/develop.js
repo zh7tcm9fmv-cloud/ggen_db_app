@@ -76,7 +76,7 @@
   function $(id) { return document.getElementById(id); }
 
   /* Bump when ogk_scale / payload shape changes — also keyed into mapCache. */
-  var DEV_API_SV = 'dev26';
+  var DEV_API_SV = 'dev27';
 
   function api(path) {
     /* sv= busts stale public max-age=3600 develop JSON (e.g. series_name "320"). */
