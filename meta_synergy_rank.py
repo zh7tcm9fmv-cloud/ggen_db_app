@@ -2431,8 +2431,18 @@ _ADAPTIVE_TICK_SEC = max(15.0, float(os.environ.get('MSY_ADAPTIVE_TICK_SEC', '30
 # keeps RSS high and the 1-worker gthread process looks 'online but dead'.
 # Background adaptive tick only — never from /health.
 _MALLOC_TRIM_LAST_MONO = 0.0
-_MALLOC_TRIM_MIN_INTERVAL_SEC = max(30.0, float(os.environ.get('MSY_MALLOC_TRIM_MIN_INTERVAL_SEC', '90') or '90'))
-_MALLOC_TRIM_RSS_MB = max(1000.0, float(os.environ.get('MSY_MALLOC_TRIM_RSS_MB', '1400') or '1400'))
+_MALLOC_TRIM_MIN_INTERVAL_SEC = max(15.0, float(os.environ.get('MSY_MALLOC_TRIM_MIN_INTERVAL_SEC', '90') or '90'))
+# 1250 = pressure band. A post-deploy spike (~3GB observed) must return heap
+# before the 1-worker process looks dead; 1400 waited until overload.
+_MALLOC_TRIM_RSS_MB = max(1000.0, float(os.environ.get('MSY_MALLOC_TRIM_RSS_MB', '1250') or '1250'))
+_PROCESS_START_MONO = time.monotonic()
+_MALLOC_TRIM_LAST = {
+    'before_mb': None,
+    'after_mb': None,
+    'freed_mb': None,
+    'mono': 0.0,
+    'ok': False,
+}
 
 
 def _traffic_path_bucket(path):
@@ -2666,6 +2676,80 @@ def try_release_free_heap():
         return False
 
 
+def malloc_trim_status():
+    """Last background malloc_trim snapshot for /health (read-only, no trim)."""
+    last = _MALLOC_TRIM_LAST or {}
+    ago = None
+    try:
+        mono = float(last.get('mono') or 0)
+        if mono:
+            ago = round(time.monotonic() - mono, 1)
+    except (TypeError, ValueError):
+        ago = None
+    return {
+        'last_before_mb': last.get('before_mb'),
+        'last_after_mb': last.get('after_mb'),
+        'last_freed_mb': last.get('freed_mb'),
+        'last_ago_s': ago,
+        'ok': bool(last.get('ok')),
+    }
+
+
+def release_free_heap_if_due(*, force=False, rss=None):
+    """Background-only malloc_trim with a short interval during boot.
+
+    The first three minutes after process start use a 15s interval so a
+    post-deploy ~3GB spike can return heap quickly. Never call from /health.
+    """
+    global _MALLOC_TRIM_LAST_MONO
+    if rss is None:
+        rss = read_process_rss_mb()
+    if rss is None:
+        return None
+    try:
+        rss = float(rss)
+    except (TypeError, ValueError):
+        return None
+    now = time.monotonic()
+    interval = _MALLOC_TRIM_MIN_INTERVAL_SEC
+    threshold = _MALLOC_TRIM_RSS_MB
+    try:
+        if (now - _PROCESS_START_MONO) < 180.0:
+            interval = min(interval, 15.0)
+            threshold = min(threshold, 1250.0)
+    except Exception:
+        pass
+    if not force and rss < threshold:
+        return None
+    if not force and (now - _MALLOC_TRIM_LAST_MONO) < interval:
+        return None
+    _MALLOC_TRIM_LAST_MONO = now
+    before = rss
+    ok = False
+    try:
+        ok = bool(try_release_free_heap())
+    except Exception:
+        ok = False
+    after = read_process_rss_mb()
+    info = {
+        'ok': ok,
+        'before_mb': round(before, 1),
+        'after_mb': None if after is None else round(float(after), 1),
+        'freed_mb': None,
+        'mono': now,
+    }
+    if after is not None:
+        info['freed_mb'] = round(before - float(after), 1)
+    _MALLOC_TRIM_LAST.update(info)
+    if ok and after is not None:
+        print(
+            f'MSY malloc_trim: RSS {before:.0f}→{after:.0f} MB '
+            f'({info["freed_mb"]:+.0f} MB)',
+            flush=True,
+        )
+    return info
+
+
 def _adaptive_tick():
     """Apply one budget step. Shrink immediately; grow only after two calm ticks."""
     global _adaptive_band, _adaptive_pair_max, _adaptive_wpn_max, _adaptive_up_streak
@@ -2759,30 +2843,17 @@ def _adaptive_tick():
         )
     # After shrink, ask glibc to return free arenas (Linux/Railway only).
     # No gc.collect() here — that held the GIL for seconds at ~1.5GB RSS.
-    global _MALLOC_TRIM_LAST_MONO
     try:
-        if rss is not None and float(rss) >= _MALLOC_TRIM_RSS_MB:
-            now = time.monotonic()
-            if (now - _MALLOC_TRIM_LAST_MONO) >= _MALLOC_TRIM_MIN_INTERVAL_SEC:
-                _MALLOC_TRIM_LAST_MONO = now
-                before = float(rss)
-                if try_release_free_heap():
-                    after = read_process_rss_mb()
-                    if after is not None:
-                        aux['malloc_trim_rss'] = round(float(after), 1)
-                        freed = before - float(after)
-                        print(
-                            f'MSY malloc_trim: RSS {before:.0f}→{after:.0f} MB '
-                            f'({freed:+.0f} MB)',
-                            flush=True,
-                        )
+        release_free_heap_if_due(rss=rss)
     except Exception:
         pass
     return band
 
 
 def _adaptive_loop():
-    time.sleep(20)
+    # Start quickly so a post-deploy RSS spike can be trimmed in the first
+    # minute, not after BSP preload's calm-slot wait (up to 2–3 minutes).
+    time.sleep(5)
     while True:
         try:
             _adaptive_tick()

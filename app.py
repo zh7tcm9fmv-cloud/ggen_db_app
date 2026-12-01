@@ -21391,12 +21391,17 @@ def _boot_secondary_prewarm_wait(label, *, max_wait_s=90.0, poll_s=2.5):
 
     Browse char/unit warm stays immediate. Timeline / What's New / BSP preload wait
     so deploy cutover + traffic does not stack a multi‑GB RSS spike on one gthread
-    worker. Features unchanged — only *when* warm runs. Always returns (caller runs).
+    worker. Features unchanged — only *when* warm runs.
+
+    Returns True if a calm slot opened (caller may prewarm). Returns False if
+    still hot after the wait — caller must skip and retry later. Previously this
+    always proceeded after the timeout, which could stack timeline/What's New/BSP
+    preload on a ~3GB post-deploy spike.
     """
     try:
         import meta_synergy_rank as _msr_pw
     except Exception:
-        return
+        return False
     t0 = time.time()
     deadline = t0 + max(5.0, float(max_wait_s or 90.0))
     while time.time() < deadline:
@@ -21407,7 +21412,7 @@ def _boot_secondary_prewarm_wait(label, *, max_wait_s=90.0, poll_s=2.5):
             mid = float(getattr(_msr_pw, '_ADAPTIVE_RSS_MID_MB', 1100) or 1100)
             band = _msr_pw.adaptive_band_for(rss, rpm)
         except Exception:
-            return
+            return False
         # Calm enough: below pressure RSS and not in a request storm.
         rss_ok = rss is None or float(rss) < press
         rpm_ok = rpm < 80
@@ -21419,7 +21424,7 @@ def _boot_secondary_prewarm_wait(label, *, max_wait_s=90.0, poll_s=2.5):
                     f'(rss={None if rss is None else round(float(rss), 1)} rpm={rpm} band={band})',
                     flush=True,
                 )
-            return
+            return True
         time.sleep(max(0.5, float(poll_s or 2.5)))
     try:
         rss = _msr_pw.read_process_rss_mb()
@@ -21427,10 +21432,42 @@ def _boot_secondary_prewarm_wait(label, *, max_wait_s=90.0, poll_s=2.5):
     except Exception:
         rss, rpm = None, 0
     print(
-        f'{label}: secondary prewarm proceeding after {time.time() - t0:.0f}s wait '
-        f'(rss={None if rss is None else round(float(rss), 1)} rpm={rpm})',
+        f'{label}: secondary prewarm skipped after {time.time() - t0:.0f}s wait '
+        f'(rss={None if rss is None else round(float(rss), 1)} rpm={rpm}) — will retry later',
         flush=True,
     )
+    return False
+
+
+def _release_free_heap_bg(*, force=False):
+    """Return freed heap from a background/boot thread. Never on /health."""
+    try:
+        import meta_synergy_rank as _msr_trim
+        _msr_trim.release_free_heap_if_due(force=force)
+    except Exception:
+        pass
+
+
+def _schedule_secondary_prewarm_retry(label, fn, *, delay_s=120.0, max_wait_s=90.0):
+    """Retry a skipped boot prewarm once RSS/rpm are calm. Features unchanged."""
+    def _run():
+        try:
+            time.sleep(max(30.0, float(delay_s or 120.0)))
+        except Exception:
+            return
+        if not _boot_secondary_prewarm_wait(label, max_wait_s=max_wait_s):
+            print(f'{label}: retry still hot — leaving on-demand', flush=True)
+            return
+        try:
+            fn()
+        except Exception as e:
+            print(f'{label}: retry failed: {e}', flush=True)
+        _release_free_heap_bg(force=True)
+
+    try:
+        threading.Thread(target=_run, name=str(label)[:40], daemon=True).start()
+    except Exception as e:
+        print(f'{label}: retry schedule failed: {e}', flush=True)
 
 
 def _schedule_browse_list_performance_caches():
@@ -21455,29 +21492,45 @@ def _schedule_browse_list_performance_caches():
         finally:
             _BROWSE_LIST_CACHE_BUILDING = False
             _BROWSE_LIST_CACHE_READY.set()
+        # Release boot-spike heap before considering secondary warm.
+        _release_free_heap_bg(force=True)
         # Secondary warm — wait out deploy RSS/rpm spikes first (same payloads, later).
-        _boot_secondary_prewarm_wait('browse-secondary')
-        # Stages after browse is ready — must not delay /health or char/unit paint.
-        try:
-            _prewarm_default_browse_list_api_caches(stages_only=True)
-        except Exception as e:
-            print(f'Browse list stage prewarm skipped: {e}')
-        _boot_secondary_prewarm_wait('timeline-prewarm', max_wait_s=60.0)
-        # /tl cold build is multi-second per locale — warm after stages so first open is snappy.
-        try:
-            _prewarm_banner_timeline_caches()
-        except Exception as e:
-            print(f'Banner timeline prewarm skipped: {e}')
-        # /new (latest_release) + What's New: small payloads, cold rebuilds feel "forever"
-        # under traffic when every worker misses. Warm default locales after /tl.
-        try:
-            _prewarm_latest_release_caches()
-        except Exception as e:
-            print(f'Latest release prewarm skipped: {e}')
-        try:
-            _prewarm_whats_new_caches()
-        except Exception as e:
-            print(f'Whats New prewarm skipped: {e}')
+        # If still hot after the wait, skip and retry later — do not stack prewarm
+        # on a ~3GB post-deploy spike (that used to proceed after timeout).
+        if _boot_secondary_prewarm_wait('browse-secondary'):
+            # Stages after browse is ready — must not delay /health or char/unit paint.
+            try:
+                _prewarm_default_browse_list_api_caches(stages_only=True)
+            except Exception as e:
+                print(f'Browse list stage prewarm skipped: {e}')
+        else:
+            _schedule_secondary_prewarm_retry(
+                'browse-secondary-retry',
+                lambda: _prewarm_default_browse_list_api_caches(stages_only=True),
+            )
+        if _boot_secondary_prewarm_wait('timeline-prewarm', max_wait_s=60.0):
+            # /tl cold build is multi-second per locale — warm after stages so first open is snappy.
+            try:
+                _prewarm_banner_timeline_caches()
+            except Exception as e:
+                print(f'Banner timeline prewarm skipped: {e}')
+            # /new (latest_release) + What's New: small payloads, cold rebuilds feel "forever"
+            # under traffic when every worker misses. Warm default locales after /tl.
+            try:
+                _prewarm_latest_release_caches()
+            except Exception as e:
+                print(f'Latest release prewarm skipped: {e}')
+            try:
+                _prewarm_whats_new_caches()
+            except Exception as e:
+                print(f'Whats New prewarm skipped: {e}')
+            _release_free_heap_bg(force=True)
+        else:
+            def _tl_new_warm():
+                _prewarm_banner_timeline_caches()
+                _prewarm_latest_release_caches()
+                _prewarm_whats_new_caches()
+            _schedule_secondary_prewarm_retry('timeline-prewarm-retry', _tl_new_warm)
         # Do NOT prewarm /tm+/dm here. Boards are multi‑MB; boot-prewarm bloated Railway RSS
         # (~1.3GB+) and starved homepage (Oct 2026). Published gzip is served on-demand as
         # bytes (no decoded dict in `_api_cache`).
@@ -21487,6 +21540,13 @@ def _schedule_browse_list_performance_caches():
 
 def _start_browse_cache_warmup():
     """Kick off browse caches without blocking the HTTP listener."""
+    # Start adaptive trim immediately — do not wait for deferred BSP preload
+    # (that used to delay malloc_trim until after a calm-slot wait).
+    try:
+        import meta_synergy_rank as _msr_adapt
+        _msr_adapt.start_adaptive_cache_budget()
+    except Exception:
+        pass
     if CHAR_BROWSE_LIST_ROW_CACHE and UNIT_BROWSE_LIST_ROW_CACHE:
         _BROWSE_LIST_CACHE_READY.set()
         return
@@ -22614,6 +22674,11 @@ def health_check():
         try:
             # Early warning only — does not throttle users.
             mem['traffic_alert'] = _msr_h.traffic_alert_status()
+        except Exception:
+            pass
+        try:
+            # Read-only snapshot — never trim on this path.
+            mem['malloc_trim'] = _msr_h.malloc_trim_status()
         except Exception:
             pass
         mem['bsp_published_memory_keys'] = len(getattr(_msr_h, '_BSP_PUBLISHED_MEMORY', {}) or {})
@@ -43885,8 +43950,16 @@ def _preload_bsp_published_cache_deferred():
         _BROWSE_LIST_CACHE_READY.wait(timeout=180.0)
     except Exception:
         pass
-    _boot_secondary_prewarm_wait('bsp-preload', max_wait_s=120.0)
-    _preload_bsp_published_cache_bg()
+    if _boot_secondary_prewarm_wait('bsp-preload', max_wait_s=120.0):
+        _preload_bsp_published_cache_bg()
+        _release_free_heap_bg(force=True)
+    else:
+        _schedule_secondary_prewarm_retry(
+            'bsp-preload-retry',
+            _preload_bsp_published_cache_bg,
+            delay_s=120.0,
+            max_wait_s=90.0,
+        )
 
 
 threading.Thread(
