@@ -19965,7 +19965,8 @@
     "ip_b7de07400d54d00e278adcbdf7672476:unit:1850001400:sp": "down",
     "ip_d50188e0e5512e9f5cf0941f8f199524:unit:1114000400:sp": "up",
     "ip_d50188e0e5512e9f5cf0941f8f199524:unit:1095002500:sp": "up",
-    "ip_d50188e0e5512e9f5cf0941f8f199524:unit:1110000100:ssp": "down"
+    "ip_d50188e0e5512e9f5cf0941f8f199524:unit:1110000100:ssp": "down",
+    "ip_d50188e0e5512e9f5cf0941f8f199524:unit:1340000200:sp": "up"
   },
   "targets": {
     "unit:1155000700:sp": {
@@ -31269,6 +31270,10 @@
       "down": 0
     },
     "unit:1114000400:sp": {
+      "up": 1,
+      "down": 0
+    },
+    "unit:1340000200:sp": {
       "up": 1,
       "down": 0
     }
