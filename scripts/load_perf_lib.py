@@ -16,7 +16,12 @@ from typing import Any
 
 LIVE_BASE = "https://ggendb.up.railway.app"
 LOCAL_BASE = "http://127.0.0.1:5000"
-UA = "ggen-load-perf-dashboard/1.0"
+UA = "ggen-load-perf-dashboard/1.1"
+DEFAULT_FETCH_TIMEOUT = 12.0
+HEALTH_FETCH_TIMEOUT = 20.0
+MATRIX_FETCH_TIMEOUT = 15.0
+LIVE_HEALTH_ABORT_MS = 5000
+LIVE_RSS_ABORT_MB = 1400.0
 APP_ROOT = Path(__file__).resolve().parent.parent
 # Canary: EX type-2 Range 5 must match without list SSP (Build Strike Full Package EX + SEED).
 LOCAL_RANGE_EX_CANARY_UID = "1604000150"
@@ -43,10 +48,32 @@ DEFAULT_STORE = Path(__file__).with_name("load_perf_dashboard_last.json")
 HISTORY_STORE = Path(__file__).with_name("load_perf_dashboard_history.json")
 
 
-def fetch(base: str, path: str, timeout: float = 45.0) -> dict[str, Any]:
+def _is_health_path(path: str) -> bool:
+    return (path or "").split("?", 1)[0].rstrip("/") == "/health"
+
+
+def _is_matrix_path(path: str) -> bool:
+    p = (path or "").split("?", 1)[0]
+    return p in ("/api/tag_matrix", "/api/debuff_matrix")
+
+
+def fetch(
+    base: str,
+    path: str,
+    timeout: float | None = None,
+    *,
+    keep_body: bool = False,
+) -> dict[str, Any]:
     url = base.rstrip("/") + path
     # Same-origin Referer/Origin so live API guard treats probes as site traffic
     # (bare curl / dashboard UA without Referer gets 403 on /api/*).
+    if timeout is None:
+        if _is_health_path(path):
+            timeout = HEALTH_FETCH_TIMEOUT
+        elif _is_matrix_path(path):
+            timeout = MATRIX_FETCH_TIMEOUT
+        else:
+            timeout = DEFAULT_FETCH_TIMEOUT
     origin = base.rstrip("/")
     req = urllib.request.Request(
         url,
@@ -80,12 +107,14 @@ def fetch(base: str, path: str, timeout: float = 45.0) -> dict[str, Any]:
         }
     ms = int((time.perf_counter() - t0) * 1000)
     body = gzip.decompress(raw) if (enc == "gzip" or raw[:2] == b"\x1f\x8b") else raw
+    # Keep decoded bodies only when needed (/health JSON). Huge boards must not sit in RAM.
+    keep = keep_body or _is_health_path(path)
     return {
         "path": path,
         "ms": ms,
         "status": status,
         "gzip": len(raw),
-        "body": body,
+        "body": body if keep else b"",
         "ok": 200 <= status < 300,
     }
 
@@ -123,6 +152,7 @@ def parse_health(row: dict[str, Any]) -> dict[str, Any]:
         "bsp_lru": m.get("bsp_group_lru"),
         "bsp_lru_max": m.get("bsp_group_lru_max"),
         "bsp_sharded": m.get("bsp_sharded"),
+        "traffic_alert": m.get("traffic_alert"),
     }
 
 
@@ -138,10 +168,71 @@ def _summ(ms_list: list[int]) -> dict[str, Any] | None:
     }
 
 
-def probe_target(base: str, *, label: str, include_matrix: bool = True) -> dict[str, Any]:
+def _live_abort_reasons(health: dict[str, Any]) -> list[str]:
+    """Stop a live audit early when the site is already overloaded."""
+    reasons: list[str] = []
+    if not health.get("reachable") and not health.get("ok"):
+        err = health.get("err") or "no response"
+        reasons.append(f"live /health failed ({err})")
+        return reasons
+    ms = health.get("ms")
+    try:
+        if ms is not None and int(ms) >= LIVE_HEALTH_ABORT_MS:
+            reasons.append(f"live /health took {ms} ms (stop at {LIVE_HEALTH_ABORT_MS}+ ms)")
+    except (TypeError, ValueError):
+        pass
+    try:
+        rss = health.get("rss_mb")
+        if rss is not None and float(rss) >= LIVE_RSS_ABORT_MB:
+            reasons.append(f"live RSS {rss} MB is in the overload zone (≥{int(LIVE_RSS_ABORT_MB)})")
+    except (TypeError, ValueError):
+        pass
+    alert = health.get("traffic_alert") or {}
+    if isinstance(alert, dict) and alert.get("level") == "overload":
+        reasons.append(f"live traffic_alert=overload (rss={alert.get('rss_mb')} rpm={alert.get('rpm')})")
+    return reasons
+
+
+def probe_target(
+    base: str,
+    *,
+    label: str,
+    include_matrix: bool = False,
+    on_progress=None,
+    abort_if_unhealthy: bool = False,
+    steady_rounds: int = 4,
+) -> dict[str, Any]:
     """One full audit of a base URL (live or local)."""
+
+    def prog(msg: str) -> None:
+        if on_progress:
+            try:
+                on_progress(msg)
+            except Exception:
+                pass
+
     t0 = time.perf_counter()
+    prog(f"{label}: /health…")
     health0 = parse_health(fetch(base, "/health"))
+    if abort_if_unhealthy:
+        reasons = _live_abort_reasons(health0)
+        if reasons:
+            wall = int((time.perf_counter() - t0) * 1000)
+            reason = "; ".join(reasons)
+            prog(f"{label}: stopped early — {reason}")
+            return {
+                "label": label,
+                "base": base,
+                "wall_ms": wall,
+                "health": health0,
+                "health_after": health0,
+                "cold": {},
+                "warm": {},
+                "steady": {},
+                "aborted": True,
+                "abort_reason": reason,
+            }
+
     paths = list(CRITICAL_PATHS)
     if include_matrix:
         paths.extend(MATRIX_PATHS)
@@ -149,6 +240,7 @@ def probe_target(base: str, *, label: str, include_matrix: bool = True) -> dict[
     cold: dict[str, Any] = {}
     warm: dict[str, Any] = {}
     for path in paths:
+        prog(f"{label}: {path}")
         a = fetch(base, path)
         b = fetch(base, path)
         cold[path] = {
@@ -171,7 +263,9 @@ def probe_target(base: str, *, label: str, include_matrix: bool = True) -> dict[
     unit_ms = []
     char_ms = []
     bsp_ms = []
-    for _ in range(4):
+    rounds = max(1, min(4, int(steady_rounds or 4)))
+    for i in range(rounds):
+        prog(f"{label}: steady {i + 1}/{rounds}")
         u = fetch(base, "/api/unit/1001000150?lang=EN")
         if u.get("ok"):
             unit_ms.append(int(u["ms"]))
@@ -182,6 +276,7 @@ def probe_target(base: str, *, label: str, include_matrix: bool = True) -> dict[
         if bp.get("ok"):
             bsp_ms.append(int(bp["ms"]))
 
+    prog(f"{label}: /health after…")
     health1 = parse_health(fetch(base, "/health"))
     wall = int((time.perf_counter() - t0) * 1000)
     return {
@@ -214,6 +309,15 @@ def _ms(row: dict[str, Any] | None) -> int | None:
 def build_insights(live: dict[str, Any], local: dict[str, Any] | None) -> list[str]:
     tips: list[str] = []
     lh = live.get("health_after") or live.get("health") or {}
+    if live.get("skipped"):
+        tips.append("Live probe was skipped. Check “Probe live site” only when the site is healthy, or use local first.")
+        return tips
+    if live.get("aborted"):
+        tips.append(
+            "Live audit stopped after /health — " + str(live.get("abort_reason") or "site looks overloaded")
+            + ". Do not re-run a full live audit until after a Railway restart (or RSS drops below 1400 MB)."
+        )
+        return tips
     if not lh.get("reachable") and not lh.get("ok"):
         tips.append("Live /health unreachable — check Railway deploy or network.")
         return tips
@@ -292,6 +396,19 @@ def build_insights(live: dict[str, Any], local: dict[str, Any] | None) -> list[s
 
 def build_verdict(live: dict[str, Any], insights: list[str]) -> dict[str, str]:
     """Short Callout-style headline for the dashboard UI."""
+    if live.get("skipped"):
+        return {
+            "tone": "ok",
+            "title": "Verdict: live probe skipped (local only)",
+            "body": insights[0] if insights else "Check “Probe live site” to measure production. Default is local so the audit cannot slow the live site.",
+        }
+    if live.get("aborted"):
+        return {
+            "tone": "bad",
+            "title": "Verdict: live probe stopped early — site looks overloaded",
+            "body": (live.get("abort_reason") or "Live /health was already slow.")
+            + " Restart the Railway service to drop RSS, then retry a light probe.",
+        }
     lh = live.get("health_after") or live.get("health") or {}
     if not lh.get("reachable") and not lh.get("ok"):
         return {
@@ -403,7 +520,11 @@ def load_history(path: Path | None = None) -> list[dict[str, Any]]:
 def append_history(live: dict[str, Any], at: str, path: Path | None = None) -> list[dict[str, Any]]:
     """Keep last 12 health snaps so RSS-over-day table can grow across Updates."""
     path = path or HISTORY_STORE
+    if live.get("skipped"):
+        return load_history(path)
     lh = live.get("health_after") or live.get("health") or {}
+    if lh.get("rss_mb") is None and not (lh.get("reachable") or lh.get("ok")):
+        return load_history(path)
     entry = {
         "at": at,
         "rss_mb": lh.get("rss_mb"),
@@ -737,15 +858,54 @@ def run_audit(
     live_base: str = LIVE_BASE,
     local_base: str = LOCAL_BASE,
     include_local: bool = True,
-    include_matrix: bool = True,
+    include_matrix: bool = False,
+    include_live: bool = False,
+    on_progress=None,
 ) -> dict[str, Any]:
-    live = probe_target(live_base, label="live", include_matrix=include_matrix)
+    def prog(msg: str) -> None:
+        if on_progress:
+            try:
+                on_progress(msg)
+            except Exception:
+                pass
+
+    if include_live:
+        # Live: /health first, then stop if the site is already sick. Never pile
+        # matrix / steady traffic onto an overloaded 1-worker process.
+        live = probe_target(
+            live_base,
+            label="live",
+            include_matrix=include_matrix,
+            on_progress=prog,
+            abort_if_unhealthy=True,
+            steady_rounds=2,
+        )
+    else:
+        live = {
+            "label": "live",
+            "base": live_base,
+            "skipped": True,
+            "wall_ms": 0,
+            "health": {},
+            "health_after": {},
+            "cold": {},
+            "warm": {},
+            "steady": {},
+        }
     local = None
     if include_local:
         # Quick reachability — skip full probe if down
+        prog("Local: /health…")
         ping = fetch(local_base, "/health", timeout=3.0)
         if ping.get("ok"):
-            local = probe_target(local_base, label="local", include_matrix=include_matrix)
+            local = probe_target(
+                local_base,
+                label="local",
+                include_matrix=include_matrix,
+                on_progress=prog,
+                abort_if_unhealthy=False,
+                steady_rounds=4,
+            )
         else:
             local = {
                 "label": "local",

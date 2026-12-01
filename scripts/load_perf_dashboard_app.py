@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """GGen Load Performance — desktop audit UI matching the Cursor canvas layout.
 
-No browser. Press Update to probe live (optional local). Sections mirror
+No browser. Press Update to probe local Flask by default. Live is opt-in
+(a full live audit can slow production if the site is already sick).
+Sections mirror
 canvases/ggen-load-performance.canvas.tsx: pills, verdict, 8 stats, bar chart,
 steady / critical / matrix / RSS / adaptive / deploy-gate tables.
 
@@ -15,7 +17,7 @@ import argparse
 import sys
 import threading
 from pathlib import Path
-from tkinter import Canvas
+from tkinter import Canvas, messagebox
 
 _SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(_SCRIPTS_DIR) not in sys.path:
@@ -88,7 +90,7 @@ def _tone(t: str | None) -> str:
 
 
 class LoadPerfApp(ctk.CTk):
-    def __init__(self, live_base: str, local_base: str) -> None:
+    def __init__(self, live_base: str, local_base: str, *, probe_live: bool = False) -> None:
         super().__init__()
         ctk.set_appearance_mode("dark")
         ctk.set_default_color_theme("blue")
@@ -102,7 +104,10 @@ class LoadPerfApp(ctk.CTk):
         self._local_base = local_base.rstrip("/")
         self._busy = False
         self._include_local = ctk.BooleanVar(value=True)
-        self._include_matrix = ctk.BooleanVar(value=True)
+        self._include_live = ctk.BooleanVar(value=False)
+        self._include_matrix = ctk.BooleanVar(value=False)
+        if probe_live:
+            self._include_live.set(True)
         self._stat_labels: dict[str, ctk.CTkLabel] = {}
         self._pill_frame: ctk.CTkFrame | None = None
         self._table_hosts: dict[str, ctk.CTkFrame] = {}
@@ -155,7 +160,7 @@ class LoadPerfApp(ctk.CTk):
         ).pack(fill="x")
         self.sub = ctk.CTkLabel(
             left,
-            text="On-demand live audit · press Update · no browser",
+            text="Defaults to local :5000 · live probe is opt-in and stops early if overloaded",
             font=("Segoe UI", 12),
             text_color=MUTED,
             anchor="w",
@@ -176,7 +181,17 @@ class LoadPerfApp(ctk.CTk):
         ).pack(anchor="e", pady=2)
         ctk.CTkCheckBox(
             right,
-            text="Include /tm /dm APIs",
+            text="Probe live site (can slow production)",
+            variable=self._include_live,
+            font=("Segoe UI", 12),
+            text_color=WARN,
+            fg_color=WARN,
+            hover_color=WARN,
+            border_color=BORDER,
+        ).pack(anchor="e", pady=2)
+        ctk.CTkCheckBox(
+            right,
+            text="Include /tm /dm boards (heavy)",
             variable=self._include_matrix,
             font=("Segoe UI", 12),
             text_color=MUTED,
@@ -211,7 +226,7 @@ class LoadPerfApp(ctk.CTk):
         self.verdict_frame.pack(fill="x", padx=8, pady=(0, 12))
         self.verdict_title = ctk.CTkLabel(
             self.verdict_frame,
-            text="Press Update to audit live",
+            text="Press Update to audit local (live is opt-in)",
             font=("Segoe UI", 15, "bold"),
             text_color=OK,
             anchor="w",
@@ -589,13 +604,41 @@ class LoadPerfApp(ctk.CTk):
     def run_update(self) -> None:
         if self._busy:
             return
+        include_local = bool(self._include_local.get())
+        include_live = bool(self._include_live.get())
+        include_matrix = bool(self._include_matrix.get())
+        if not include_local and not include_live:
+            self.verdict_title.configure(text="Nothing to probe", text_color=WARN)
+            self.verdict_body.configure(text="Check Compare local, Probe live site, or both.")
+            return
+        if include_live:
+            ok = messagebox.askokcancel(
+                "Probe the live site?",
+                "This sends requests to the production site.\n\n"
+                "If the site is already slow, a full audit (especially matrix boards) "
+                "can make it worse. The audit now starts with /health and stops early "
+                "if the site is overloaded.\n\n"
+                "Continue?",
+            )
+            if not ok:
+                return
         self._set_busy(True)
         self.verdict_title.configure(text="Running audit…", text_color=ACCENT)
-        self.verdict_body.configure(
-            text="Probing live (and local if checked). Matrix adds EN+JA boards — usually 1–3 minutes."
-        )
-        include_local = bool(self._include_local.get())
-        include_matrix = bool(self._include_matrix.get())
+        if include_live:
+            msg = "Live /health first (stops early if overloaded)."
+            if include_local:
+                msg += " Then local."
+        else:
+            msg = "Probing local :5000."
+        if include_matrix:
+            msg += " Matrix boards are included."
+        self.verdict_body.configure(text=msg)
+
+        def progress(text: str) -> None:
+            def _ui() -> None:
+                self.verdict_body.configure(text=text)
+
+            self.after(0, _ui)
 
         def work() -> None:
             err = None
@@ -605,7 +648,9 @@ class LoadPerfApp(ctk.CTk):
                     live_base=self._live_base,
                     local_base=self._local_base,
                     include_local=include_local,
+                    include_live=include_live,
                     include_matrix=include_matrix,
+                    on_progress=progress,
                 )
                 save_report(report)
             except Exception as e:
@@ -626,10 +671,15 @@ class LoadPerfApp(ctk.CTk):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="GGen Load Performance (desktop, canvas-parity)")
-    ap.add_argument("--live", default=LIVE_BASE)
-    ap.add_argument("--local", default=LOCAL_BASE)
+    ap.add_argument("--live", default=LIVE_BASE, help="Live site base URL")
+    ap.add_argument("--local", default=LOCAL_BASE, help="Local Flask base URL")
+    ap.add_argument(
+        "--probe-live",
+        action="store_true",
+        help="Pre-check the live-site box (still confirms before a run)",
+    )
     args = ap.parse_args()
-    app = LoadPerfApp(live_base=args.live, local_base=args.local)
+    app = LoadPerfApp(live_base=args.live, local_base=args.local, probe_live=bool(args.probe_live))
     app.mainloop()
 
 
