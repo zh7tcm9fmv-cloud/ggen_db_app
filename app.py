@@ -42689,6 +42689,11 @@ def api_panel_maxcp():
         supporters = body.get('supporters') or []
         n = max(1, min(2, safe_int(body.get('squads'), 2)))
         catalog_ssp = bool(body.get('catalog_ssp') or body.get('boost') or False)
+        exclude_durability = bool(
+            body.get('exclude_durability')
+            or body.get('exclude_durab')
+            or body.get('no_durability')
+        )
         if not isinstance(units, list) or not units:
             return jsonify({'error': 'units required'}), 400
         if not isinstance(supporters, list):
@@ -42697,7 +42702,13 @@ def api_panel_maxcp():
         from maxcp_fast import bag_fingerprint, cache_get
         from maxcp_progress import STREAM_HEADERS, build_with_progress, iter_ndjson
 
-        fp = bag_fingerprint(units, supporters, squads=n, catalog_ssp=catalog_ssp)
+        fp = bag_fingerprint(
+            units,
+            supporters,
+            squads=n,
+            catalog_ssp=catalog_ssp,
+            exclude_durability=exclude_durability,
+        )
         cached = cache_get(fp)
         accept = (request.headers.get('Accept') or '').lower()
         flag = body.get('progress')
@@ -42745,7 +42756,12 @@ def api_panel_maxcp():
                 def _maxcp_ndjson():
                     try:
                         yield from iter_ndjson(
-                            ms_panel, units, supporters, squads=n, catalog_ssp=catalog_ssp
+                            ms_panel,
+                            units,
+                            supporters,
+                            squads=n,
+                            catalog_ssp=catalog_ssp,
+                            exclude_durability=exclude_durability,
                         )
                     finally:
                         _MAXCP_INFLIGHT.release()
@@ -42757,7 +42773,13 @@ def api_panel_maxcp():
                     headers=dict(STREAM_HEADERS),
                 )
             result = build_with_progress(
-                ms_panel, units, supporters, squads=n, catalog_ssp=catalog_ssp, fingerprint=fp
+                ms_panel,
+                units,
+                supporters,
+                squads=n,
+                catalog_ssp=catalog_ssp,
+                exclude_durability=exclude_durability,
+                fingerprint=fp,
             )
             return jsonify(result)
         finally:

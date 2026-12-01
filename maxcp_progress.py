@@ -32,13 +32,19 @@ def build_with_progress(
     *,
     squads: int = 2,
     catalog_ssp: bool = False,
+    exclude_durability: bool = False,
     progress: Optional[Callable] = None,
     fingerprint: Optional[str] = None,
 ):
     """Rank-then-deep Max CP with phase/pct progress + result cache."""
     n_sq = max(1, min(2, int(squads or 2)))
+    xd = bool(exclude_durability)
     fp = fingerprint or bag_fingerprint(
-        units, supporters, squads=n_sq, catalog_ssp=bool(catalog_ssp)
+        units,
+        supporters,
+        squads=n_sq,
+        catalog_ssp=bool(catalog_ssp),
+        exclude_durability=xd,
     )
     cached = cache_get(fp)
     if cached is not None:
@@ -66,6 +72,7 @@ def build_with_progress(
             supporters,
             squads=n_sq,
             catalog_ssp=bool(catalog_ssp),
+            exclude_durability=xd,
             progress=report,
         )
         if isinstance(result, dict) and result.get("squads") is not None:
@@ -86,9 +93,17 @@ def iter_ndjson(
     *,
     squads: int = 2,
     catalog_ssp: bool = False,
+    exclude_durability: bool = False,
 ) -> Iterator[bytes]:
     n_sq = max(1, min(2, int(squads or 2)))
-    fp = bag_fingerprint(units, supporters, squads=n_sq, catalog_ssp=bool(catalog_ssp))
+    xd = bool(exclude_durability)
+    fp = bag_fingerprint(
+        units,
+        supporters,
+        squads=n_sq,
+        catalog_ssp=bool(catalog_ssp),
+        exclude_durability=xd,
+    )
     cached = cache_get(fp)
     if cached is not None:
         out = dict(cached)
@@ -110,6 +125,7 @@ def iter_ndjson(
                 supporters,
                 squads=n_sq,
                 catalog_ssp=bool(catalog_ssp),
+                exclude_durability=xd,
                 progress=on_progress,
                 fingerprint=fp,
             )

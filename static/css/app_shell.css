@@ -7249,6 +7249,90 @@ display:flex;flex-direction:column;gap:12px;align-items:stretch;width:100%;min-w
     transition:opacity .15s!important;
   }
 }
+.tb-head-actions .tb-maxcp-group{
+  display:inline-flex;
+  align-items:stretch;
+  gap:0;
+  border-radius:8px;
+  overflow:hidden;
+  border:1px solid var(--border-color);
+  background:var(--card-bg);
+}
+.tb-head-actions .tb-maxcp-group:hover{
+  border-color:var(--accent-cyan);
+}
+.tb-head-actions .tb-maxcp-group > button{
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.tb-head-actions .tb-maxcp-group > button:hover{
+  border-color:transparent;
+  background:rgba(0,212,255,.08);
+}
+.tb-head-actions .tb-maxcp-group > button.tb-btn-maxcp-ex-durab{
+  padding:6px 8px;
+  min-width:36px;
+  justify-content:center;
+  border-right:1px solid rgba(100,170,255,.28);
+}
+.tb-head-actions .tb-maxcp-group > button.tb-btn-max-cp{
+  padding:8px 14px;
+}
+.tb-head-actions .tb-maxcp-ex-durab-ic{
+  position:relative;
+  display:inline-flex;
+  width:18px;
+  height:18px;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.tb-head-actions .tb-maxcp-ex-durab-img{
+  width:18px;
+  height:18px;
+  object-fit:contain;
+  display:block;
+  opacity:.55;
+  filter:grayscale(.35);
+}
+.tb-head-actions .tb-maxcp-ex-durab-x{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 120ms ease;
+}
+.tb-head-actions .tb-maxcp-ex-durab-x::before,
+.tb-head-actions .tb-maxcp-ex-durab-x::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:120%;
+  height:2px;
+  border-radius:1px;
+  background:var(--accent-red, #ff4d6a);
+  box-shadow:0 0 0 1px rgba(0,0,0,.35);
+  transform-origin:center;
+}
+.tb-head-actions .tb-maxcp-ex-durab-x::before{transform:translate(-50%,-50%) rotate(42deg)}
+.tb-head-actions .tb-maxcp-ex-durab-x::after{transform:translate(-50%,-50%) rotate(-42deg)}
+.tb-head-actions button.tb-btn-maxcp-ex-durab.is-on{
+  background:rgba(255,77,106,.12);
+  color:var(--accent-cyan);
+}
+.tb-head-actions button.tb-btn-maxcp-ex-durab.is-on .tb-maxcp-ex-durab-img{
+  opacity:1;
+  filter:none;
+}
+.tb-head-actions button.tb-btn-maxcp-ex-durab.is-on .tb-maxcp-ex-durab-x{opacity:1}
+.tb-head-actions button.tb-btn-maxcp-ex-durab:disabled,
+.tb-head-actions button.tb-btn-maxcp-ex-durab.is-gated{
+  opacity:.45;
+  cursor:not-allowed;
+}
 .tb-head-actions button.tb-btn-max-cp:disabled,
 .tb-head-actions button.tb-btn-max-cp.is-gated{opacity:.45;cursor:not-allowed;filter:grayscale(.35)}
 .tb-head-actions button.tb-btn-max-cp.is-busy{

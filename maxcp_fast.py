@@ -38,6 +38,7 @@ def bag_fingerprint(
     *,
     squads: int = 2,
     catalog_ssp: bool = False,
+    exclude_durability: bool = False,
 ) -> str:
     def urow(e: Any) -> Tuple:
         if isinstance(e, dict):
@@ -62,7 +63,8 @@ def bag_fingerprint(
         "s": sorted(srow(e) for e in (supporters or [])),
         "n": int(squads or 2),
         "c": 1 if catalog_ssp else 0,
-        "v": 8,  # bump when algorithm changes
+        "xd": 1 if exclude_durability else 0,
+        "v": 9,  # bump when algorithm changes
     }
     raw = json.dumps(payload, separators=(",", ":"), ensure_ascii=True)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:40]
@@ -117,7 +119,17 @@ def _yield_gil(n: int = 1) -> None:
         time.sleep(0)
 
 
-def _prep_bag(ms: Any, unit_entries: Sequence[dict], supp_entries: Sequence[dict]):
+# RoleTypeIndex 2 = Durability Type (EN Durability · JA/TW/HK 耐久型).
+_ROLE_DURABILITY = 2
+
+
+def _prep_bag(
+    ms: Any,
+    unit_entries: Sequence[dict],
+    supp_entries: Sequence[dict],
+    *,
+    exclude_durability: bool = False,
+):
     """Mirror maxcp_build prep; returns None if panel not ready."""
     if not getattr(ms, "_ready", False):
         return None
@@ -133,6 +145,8 @@ def _prep_bag(ms: Any, unit_entries: Sequence[dict], supp_entries: Sequence[dict
         info = uinfo[uid]
         main = _i(info.get("MainUnitId"))
         if main and main != uid:
+            continue
+        if exclude_durability and _i(info.get("RoleTypeIndex")) == _ROLE_DURABILITY:
             continue
         is_ult = ms._is_ult_unit(uid, info)
         lb = _i(e.get("lb"), 3) if isinstance(e, dict) else 3
@@ -408,6 +422,7 @@ def rank_then_deep_build(
     *,
     squads: int = 2,
     catalog_ssp: bool = False,
+    exclude_durability: bool = False,
     progress: Optional[Callable] = None,
     top_k: int = DEFAULT_TOP_K,
 ) -> dict:
@@ -417,7 +432,9 @@ def rank_then_deep_build(
     timings: Dict[str, float] = {}
     _emit(progress, {"phase": "prep", "pct": 8})
     t0 = time.perf_counter()
-    bag = _prep_bag(ms, unit_entries, supp_entries)
+    bag = _prep_bag(
+        ms, unit_entries, supp_entries, exclude_durability=bool(exclude_durability)
+    )
     timings["prep"] = round(time.perf_counter() - t0, 3)
     if bag is None:
         return {"squads": [], "total": 0, "target": 500_000, "advice": [], "source": "empty"}
@@ -599,5 +616,6 @@ def rank_then_deep_build(
         "source": "catalog_ssp" if catalog_ssp else "owned",
         "advice": advice,
         "engine": "rank_then_deep",
+        "exclude_durability": bool(exclude_durability),
         "timings": timings,
     }
