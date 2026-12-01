@@ -7354,6 +7354,9 @@ display:flex;flex-direction:column;gap:12px;align-items:stretch;width:100%;min-w
 .tb-maxcp-progress.is-searching .tb-maxcp-ring-fill{
   filter:drop-shadow(0 0 2px rgba(117,228,210,.55));
 }
+.tb-maxcp-progress.is-timeout .tb-maxcp-ring-head{animation:none;opacity:0}
+.tb-maxcp-progress.is-timeout .tb-maxcp-ring-fill{filter:none}
+.tb-maxcp-progress.is-timeout .tb-maxcp-progress-caption{color:#ffd7a8}
 @keyframes tb-maxcp-head-spin{
   from{transform:rotate(-90deg)}
   to{transform:rotate(270deg)}

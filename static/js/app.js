@@ -18246,6 +18246,7 @@ function tbCancelMaxCpProgress(){
   tbDismissMaxCpProgress();
 }
 function _tbMaxCpWasAborted(err){
+  if((S.tb&&S.tb._maxCpTimedOut)||(err&&(err._tbMaxCpTimeout||err._tbMaxCpKey==='tb_max_cp_timeout'||err.name==='TimeoutError')))return false;
   return !!(err&&(err.name==='AbortError'||err._tbMaxCpCancel));
 }
 function _tbStopMaxCpSearchWait(){
@@ -18266,7 +18267,7 @@ function _tbHideMaxCpProgress(){
   if(S.tb)S.tb._maxCpProg=null;
   const box=document.getElementById('tbMaxCpProgress');
   if(!box)return;
-  box.classList.remove('is-wait','is-searching');
+  box.classList.remove('is-wait','is-searching','is-timeout');
   box.hidden=true;
   box.setAttribute('aria-hidden','true');
 }
@@ -18309,8 +18310,10 @@ function _tbShowMaxCpProgress(caption){
   const box=_tbEnsureMaxCpProgressDom();
   initTeamBuilder();
   _tbStopMaxCpProgressAnim();
-  S.tb._maxCpProg={shown:0,target:0,raf:0,waitTimer:0,caption:caption||(t('tb_max_cp_working')||'Max CP'),t0:0,from:0,delay:0,dur:0,hold:0,done:null,dismissed:false};
-  box.classList.remove('is-wait','is-searching');
+  _tbClearMaxCpSearchDeadline();
+  if(S.tb)S.tb._maxCpTimedOut=false;
+  S.tb._maxCpProg={shown:0,target:0,raf:0,waitTimer:0,caption:caption||(t('tb_max_cp_working')||'Max CP'),t0:0,from:0,delay:0,dur:0,hold:0,done:null,dismissed:false,timedOut:false,_holdTimeoutUi:false};
+  box.classList.remove('is-wait','is-searching','is-timeout');
   box.hidden=false;
   box.setAttribute('aria-hidden','false');
   _tbPaintMaxCpProgress(0,S.tb._maxCpProg.caption);
@@ -18327,7 +18330,7 @@ function _tbSetMaxCpProgress(pct,caption){
     return;
   }
   const box=_tbEnsureMaxCpProgressDom();
-  box.classList.remove('is-wait','is-searching');
+  box.classList.remove('is-wait','is-searching','is-timeout');
   box.hidden=false;
   box.setAttribute('aria-hidden','false');
   void _tbAnimateMaxCpProgressTo(pct,{caption:st.caption});
@@ -18356,7 +18359,7 @@ function _tbSetMaxCpSearching(on){
 function _tbNoteMaxCpServerProgress(ev){
   initTeamBuilder();
   const st=S.tb&&S.tb._maxCpProg;
-  if(!st||st._finishing)return;
+  if(!st||st._finishing||st.timedOut||(S.tb&&S.tb._maxCpTimedOut))return;
   st.serverLive=true;
   st.serverEventAt=_tbMaxCpNow();
   const pct=Math.max(0,Math.min(90,Number(ev&&ev.pct)||0));
@@ -18373,6 +18376,125 @@ function _tbNoteMaxCpServerProgress(ev){
   box.hidden=false;
   box.setAttribute('aria-hidden','false');
   void _tbAnimateMaxCpProgressTo(pct,{caption:st.caption});
+}
+/* Search deadline: long enough for live runs (local ~13s warm / ~35s cold;
+   live can be slower under load) but short of the 120s gunicorn worker
+   timeout, which still feels like "forever". Soft 75s, one brief extension
+   if NDJSON progress is still arriving, absolute ceiling 90s. A silent
+   stream after it had been live is treated as stuck. */
+const TB_MAXCP_SEARCH_SOFT_MS=75000;
+const TB_MAXCP_SEARCH_ABS_MS=90000;
+const TB_MAXCP_SEARCH_STALL_MS=20000;
+const TB_MAXCP_SEARCH_EXTEND_GRACE_MS=5000;
+function _tbClearMaxCpSearchDeadline(){
+  const t=S.tb&&S.tb._maxCpDeadlineTimer;
+  if(t)try{clearInterval(t)}catch(_){}
+  if(S.tb)S.tb._maxCpDeadlineTimer=0;
+}
+function _tbPresentMaxCpTimeout(){
+  initTeamBuilder();
+  _tbClearMaxCpSearchDeadline();
+  _tbStopMaxCpSearchWait();
+  const msg=t('tb_max_cp_timeout')||'The search took too long. Try again in a moment.';
+  const st=S.tb&&S.tb._maxCpProg;
+  if(st){
+    st.timedOut=true;
+    st._holdTimeoutUi=true;
+    st.caption=msg;
+  }
+  const box=document.getElementById('tbMaxCpProgress');
+  if(box&&!(st&&st.dismissed)){
+    box.classList.remove('is-searching','is-wait');
+    box.classList.add('is-timeout');
+    box.hidden=false;
+    box.setAttribute('aria-hidden','false');
+    _tbPaintMaxCpProgress(st?st.shown:0,msg);
+  }
+  const btn=document.getElementById('tbBtnMaxCp');
+  if(btn)btn.title=msg;
+}
+function _tbTimeoutMaxCpSearch(){
+  initTeamBuilder();
+  if(S.tb&&S.tb._maxCpTimedOut)return;
+  if(S.tb)S.tb._maxCpTimedOut=true;
+  _tbPresentMaxCpTimeout();
+  try{
+    const ac=S.tb&&S.tb._maxCpAbort;
+    if(ac&&ac.signal&&!ac.signal.aborted){
+      const reason=new Error('maxcp_timeout');
+      reason.name='TimeoutError';
+      reason._tbMaxCpTimeout=true;
+      reason._tbMaxCpKey='tb_max_cp_timeout';
+      try{ac.abort(reason)}catch(_){ac.abort()}
+    }
+  }catch(_){}
+}
+function _tbMaxCpTimeoutError(){
+  const err=new Error(t('tb_max_cp_timeout')||'The search took too long. Try again in a moment.');
+  err._tbMaxCpTimeout=true;
+  err._tbMaxCpKey='tb_max_cp_timeout';
+  err.name='TimeoutError';
+  return err;
+}
+function _tbArmMaxCpSearchDeadline(){
+  initTeamBuilder();
+  _tbClearMaxCpSearchDeadline();
+  const st=S.tb&&S.tb._maxCpProg;
+  const armedAt=_tbMaxCpNow();
+  if(st){
+    if(!st.searchT0)st.searchT0=armedAt;
+    st.searchExtended=false;
+  }
+  const tick=()=>{
+    if(!(S.tb)||S.tb._maxCpTimedOut)return;
+    const ac=S.tb._maxCpAbort;
+    if(ac&&ac.signal&&ac.signal.aborted&&!S.tb._maxCpTimedOut){
+      _tbClearMaxCpSearchDeadline();
+      return;
+    }
+    const now=_tbMaxCpNow();
+    const t0=(st&&st.searchT0)||armedAt;
+    const elapsed=now-t0;
+    if(st&&st.serverLive&&(now-(st.serverEventAt||0))>=TB_MAXCP_SEARCH_STALL_MS){
+      _tbTimeoutMaxCpSearch();
+      return;
+    }
+    if(elapsed>=TB_MAXCP_SEARCH_ABS_MS){
+      _tbTimeoutMaxCpSearch();
+      return;
+    }
+    if(elapsed>=TB_MAXCP_SEARCH_SOFT_MS){
+      const recent=st&&st.serverLive&&(now-(st.serverEventAt||0))<TB_MAXCP_SEARCH_EXTEND_GRACE_MS;
+      if(recent&&st&&!st.searchExtended){
+        st.searchExtended=true;
+        return;
+      }
+      _tbTimeoutMaxCpSearch();
+    }
+  };
+  S.tb._maxCpDeadlineTimer=setInterval(tick,500);
+  tick();
+}
+function _tbHandleMaxCpFillError(err,logLabel){
+  if(_tbMaxCpWasAborted(err)){
+    _tbClearMaxCpSearchDeadline();
+    _tbHideMaxCpProgress();
+    _tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');
+    return;
+  }
+  if((err&&err._tbMaxCpTimeout)||(S.tb&&S.tb._maxCpTimedOut)){
+    _tbPresentMaxCpTimeout();
+    _tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');
+    const btn=document.getElementById('tbBtnMaxCp');
+    if(btn)btn.title=t('tb_max_cp_timeout')||btn.title;
+    return;
+  }
+  try{console.error(logLabel,err)}catch(_){}
+  _tbClearMaxCpSearchDeadline();
+  _tbHideMaxCpProgress();
+  _tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');
+  const btn=document.getElementById('tbBtnMaxCp');
+  if(btn)btn.title=_tbMaxCpErrorTitle(err);
 }
 function _tbStartMaxCpSearchWait(caption){
   initTeamBuilder();
@@ -18485,7 +18607,7 @@ async function _tbPrefetchMaxCpAssets(squads){
   if(jobs.length)await Promise.all(jobs);
   return {unitMap,charMap,suppMap,opMap};
 }
-function _tbMaxCpSetBusyUi(on,msg){const btn=document.getElementById('tbBtnMaxCp');const lbl=document.getElementById('tbBtnMaxCpLbl');_tbEnsureMaxCpButtonIcon();if(btn){btn.disabled=!!on;btn.classList.toggle('is-busy',!!on);if(msg)btn.title=msg}if(lbl&&msg)lbl.textContent=msg;if(on){if(!(S.tb&&S.tb._maxCpProg))_tbShowMaxCpProgress(msg);else if(msg){const st=S.tb._maxCpProg;st.caption=msg;_tbPaintMaxCpProgress(st.shown,msg)}}else if(!(S.tb&&S.tb._maxCpProg&&S.tb._maxCpProg._finishing)){_tbHideMaxCpProgress()}}
+function _tbMaxCpSetBusyUi(on,msg){const btn=document.getElementById('tbBtnMaxCp');const lbl=document.getElementById('tbBtnMaxCpLbl');_tbEnsureMaxCpButtonIcon();if(btn){btn.disabled=!!on;btn.classList.toggle('is-busy',!!on);if(msg)btn.title=msg}if(lbl&&msg)lbl.textContent=msg;if(on){if(!(S.tb&&S.tb._maxCpProg))_tbShowMaxCpProgress(msg);else if(msg){const st=S.tb._maxCpProg;st.caption=msg;_tbPaintMaxCpProgress(st.shown,msg)}}else if(!(S.tb&&S.tb._maxCpProg&&(S.tb._maxCpProg._finishing||S.tb._maxCpProg.timedOut||S.tb._maxCpProg._holdTimeoutUi))){_tbHideMaxCpProgress()}}
 function _tbPaintTeamPanelV(v){const el=document.getElementById('tbTeamPanelV');if(!el)return;const n=Number(v);if(!(n>0)){el.hidden=true;el.innerHTML='';return}let num=el.querySelector('.detail-panel-v-num');if(!num||!el.querySelector('.detail-panel-v-plate')){el.innerHTML=_detailPanelVShellHtml(n,'total');num=el.querySelector('.detail-panel-v-num')}else{const lab=el.querySelector('.detail-panel-v-label');if(lab)lab.textContent=_detailPanelVLabelText('total');if(!el.querySelector('.detail-panel-v-breaker')){const row=el.querySelector('.detail-panel-v-label-row');if(row)row.insertAdjacentHTML('afterend','<div class="detail-panel-v-breaker" aria-hidden="true"></div>')}}el.hidden=false;if(num)num.textContent=fmtN(n)}
 async function _tbRefreshTeamPanelV(){initTeamBuilder();const gen=(S.tb._panelVGen=(S.tb._panelVGen|0)+1);let total=0;const jobs=[];const goOn=!!S.tb.grandOffensive;for(let si=1;si<=2;si++){const squ=S.tb.squads[si];const se=S.tb.supBySide[si];const sid=se&&se.id?String(se.id):'';const slb=se?Math.min(3,Math.max(0,se.lbTier|0)):3;const slv=se?Math.min(100,Math.max(1,se.level!=null?se.level|0:100)):100;if(!squ||!Array.isArray(squ.slots))continue;for(let i=0;i<squ.slots.length;i++){const sl=squ.slots[i];if(!sl||!sl.unitId||!sl.charId)continue;const lb=Math.min(3,Math.max(0,sl.lbTier|0));const mode=_tbSlotUnitPanelMode(sl);const opId=sl.optionParts&&sl.optionParts[0]&&sl.optionParts[0].id;const mlOn=_tbUnitGetsMasterLeagueBuff(sl.unitData);jobs.push(_tbPanelFusedSlot(sl.unitId,sl.charId,lb,mode,opId,sid,slb,slv,_tbSlotCharPanelOn(sl)?'sp':'n',mlOn,goOn,_tbSlotUltAlt(sl)).then(r=>{total+=(r&&r.f)||0}))}}await Promise.all(jobs);if(S.tb&&(S.tb._panelVGen|0)===gen)_tbPaintTeamPanelV(total)}
 async function _tbUltimateUnitIdSet(){if(S.tb&&S.tb._ultUnitIds instanceof Set)return S.tb._ultUnitIds;const rows=await _dcFetchAllListRows('/api/units','rarity=ALL');const s=new Set();for(const row of rows||[]){if(row&&row.is_ultimate)s.add(String(row.id))}if(S.tb)S.tb._ultUnitIds=s;return s}
@@ -18584,6 +18706,7 @@ async function _tbReadMaxCpNdjson(r){
     if(ev.type==='error'){errMsg=ev.error||'maxcp_error'}
   };
   while(true){
+    if(S.tb&&S.tb._maxCpTimedOut)throw _tbMaxCpTimeoutError();
     const step=await reader.read();
     if(step.value)buf+=dec.decode(step.value,{stream:!step.done});
     if(step.done)buf+=dec.decode();
@@ -18611,23 +18734,34 @@ async function _tbPostMaxCp(units,supporters,opts){
   const body={units,supporters,squads:2,progress:true};
   if(opts&&opts.catalog_ssp)body.catalog_ssp=true;
   initTeamBuilder();
+  if(S.tb)S.tb._maxCpTimedOut=false;
   let ac=null;
   try{ac=new AbortController()}catch(_){}
   if(S.tb)S.tb._maxCpAbort=ac;
-  const r=await fetch('/api/panel/maxcp',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/x-ndjson, application/json'},cache:'no-store',body:JSON.stringify(body),signal:ac?ac.signal:undefined});
-  if(!r.ok){
-    let msg='',code='';
-    try{const j=await r.json();code=(j&&j.error)||'';msg=(j&&j.message)||''}catch(_){}
-    const key=r.status===429?'tb_max_cp_busy':r.status===503?'tb_max_cp_overloaded':(r.status===502||r.status===504)?'tb_max_cp_timeout':'tb_max_cp_fail';
-    const err=new Error(msg||('maxcp '+r.status));
-    err._tbMaxCpStatus=r.status;
-    err._tbMaxCpKey=key;
-    err._tbMaxCpCode=code;
+  _tbArmMaxCpSearchDeadline();
+  try{
+    const r=await fetch('/api/panel/maxcp',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/x-ndjson, application/json'},cache:'no-store',body:JSON.stringify(body),signal:ac?ac.signal:undefined});
+    if(S.tb&&S.tb._maxCpTimedOut)throw _tbMaxCpTimeoutError();
+    if(!r.ok){
+      let msg='',code='';
+      try{const j=await r.json();code=(j&&j.error)||'';msg=(j&&j.message)||''}catch(_){}
+      const key=r.status===429?'tb_max_cp_busy':r.status===503?'tb_max_cp_overloaded':(r.status===502||r.status===504)?'tb_max_cp_timeout':'tb_max_cp_fail';
+      const err=new Error(msg||('maxcp '+r.status));
+      err._tbMaxCpStatus=r.status;
+      err._tbMaxCpKey=key;
+      err._tbMaxCpCode=code;
+      throw err;
+    }
+    const ct=r.headers.get('Content-Type')||'';
+    const data=(r.body&&/ndjson|event-stream/i.test(ct))?await _tbReadMaxCpNdjson(r):await r.json();
+    if(S.tb&&S.tb._maxCpTimedOut)throw _tbMaxCpTimeoutError();
+    return data;
+  }catch(err){
+    if((S.tb&&S.tb._maxCpTimedOut)||(err&&err._tbMaxCpTimeout))throw _tbMaxCpTimeoutError();
     throw err;
+  }finally{
+    _tbClearMaxCpSearchDeadline();
   }
-  const ct=r.headers.get('Content-Type')||'';
-  if(r.body&&/ndjson|event-stream/i.test(ct))return _tbReadMaxCpNdjson(r);
-  return r.json();
 }
 async function _tbRunMaxCpFill(opts){
   const catalog=!!(opts&&opts.catalog_ssp);
@@ -18674,6 +18808,7 @@ async function _tbRunMaxCpFill(opts){
   _tbStartMaxCpSearchWait(searchMsg);
   const data=await _tbPostMaxCp(unitEntries,sEntries,{catalog_ssp:catalog});
   _tbStopMaxCpSearchWait();
+  if(S.tb&&S.tb._maxCpTimedOut)throw _tbMaxCpTimeoutError();
   const squads=(data&&data.squads)||[];
   if(!squads.length){
     _tbHideMaxCpProgress();
@@ -18732,8 +18867,8 @@ async function _tbRunMaxCpFill(opts){
   await _tbFinishMaxCpProgress();
   return {data,prevTip}
 }
-async function tbFillMaxCpFromCollections(){initTeamBuilder();if(S.tb._tbMaxCpBusy)return;const gate=_tbMaxCpReady();if(!gate.ok){_tbSyncMaxCpBtnDom();return}S.tb._tbMaxCpBusy=true;try{tbHideMaxCpAdvice()}catch(_){}_tbMaxCpSetBusyUi(true,t('tb_max_cp_working')||'…');try{const out=await _tbRunMaxCpFill({catalog_ssp:false});if(!out)return;S.tb._maxCpAdvice=out.data||null;try{tbShowMaxCpAdvice(out.data)}catch(_){};try{_tbPersistWorkBoard()}catch(_){};_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');const doneBtn=document.getElementById('tbBtnMaxCp');if(doneBtn)doneBtn.title=out.prevTip}catch(err){if(_tbMaxCpWasAborted(err)){_tbHideMaxCpProgress();_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP')}else{try{console.error('tbFillMaxCpFromCollections',err)}catch(_){}_tbHideMaxCpProgress();_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');const btn=document.getElementById('tbBtnMaxCp');if(btn)btn.title=_tbMaxCpErrorTitle(err)}}finally{if(S.tb)S.tb._maxCpAbort=null;S.tb._tbMaxCpBusy=false;const lbl=document.getElementById('tbBtnMaxCpLbl');if(lbl)lbl.textContent=t('tb_max_cp')||'Max CP';_tbSyncMaxCpBtnDom()}}
-async function tbBoostMaxCpToTarget(){initTeamBuilder();if(S.tb._tbMaxCpBusy)return;S.tb._tbMaxCpBusy=true;const boost=document.getElementById('tbBtnMaxCpBoost');if(boost){boost.disabled=true}try{tbHideMaxCpAdvice()}catch(_){}_tbMaxCpSetBusyUi(true,t('tb_max_cp_boost_working')||t('tb_max_cp_working')||'…');try{const out=await _tbRunMaxCpFill({catalog_ssp:true});if(!out)return;const total=Number(out.data&&out.data.total)||0;const target=Number(out.data&&out.data.target)||TB_MAXCP_TARGET;S.tb._maxCpAdvice=(total<target)?(out.data||null):null;if(total<target){try{tbShowMaxCpAdvice(out.data)}catch(_){}}try{_tbPersistWorkBoard()}catch(_){};_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');const doneBtn=document.getElementById('tbBtnMaxCp');if(doneBtn)doneBtn.title=out.prevTip}catch(err){if(_tbMaxCpWasAborted(err)){_tbHideMaxCpProgress();_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP')}else{try{console.error('tbBoostMaxCpToTarget',err)}catch(_){}_tbHideMaxCpProgress();_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP')}}finally{if(S.tb)S.tb._maxCpAbort=null;S.tb._tbMaxCpBusy=false;if(boost)boost.disabled=false;const lbl=document.getElementById('tbBtnMaxCpLbl');if(lbl)lbl.textContent=t('tb_max_cp')||'Max CP';_tbSyncMaxCpBtnDom()}}
+async function tbFillMaxCpFromCollections(){initTeamBuilder();if(S.tb._tbMaxCpBusy)return;const gate=_tbMaxCpReady();if(!gate.ok){_tbSyncMaxCpBtnDom();return}S.tb._tbMaxCpBusy=true;try{tbHideMaxCpAdvice()}catch(_){}_tbMaxCpSetBusyUi(true,t('tb_max_cp_working')||'…');try{const out=await _tbRunMaxCpFill({catalog_ssp:false});if(!out)return;S.tb._maxCpAdvice=out.data||null;try{tbShowMaxCpAdvice(out.data)}catch(_){};try{_tbPersistWorkBoard()}catch(_){};_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');const doneBtn=document.getElementById('tbBtnMaxCp');if(doneBtn)doneBtn.title=out.prevTip}catch(err){_tbHandleMaxCpFillError(err,'tbFillMaxCpFromCollections')}finally{if(S.tb)S.tb._maxCpAbort=null;S.tb._tbMaxCpBusy=false;const lbl=document.getElementById('tbBtnMaxCpLbl');if(lbl)lbl.textContent=t('tb_max_cp')||'Max CP';_tbSyncMaxCpBtnDom()}}
+async function tbBoostMaxCpToTarget(){initTeamBuilder();if(S.tb._tbMaxCpBusy)return;S.tb._tbMaxCpBusy=true;const boost=document.getElementById('tbBtnMaxCpBoost');if(boost){boost.disabled=true}try{tbHideMaxCpAdvice()}catch(_){}_tbMaxCpSetBusyUi(true,t('tb_max_cp_boost_working')||t('tb_max_cp_working')||'…');try{const out=await _tbRunMaxCpFill({catalog_ssp:true});if(!out)return;const total=Number(out.data&&out.data.total)||0;const target=Number(out.data&&out.data.target)||TB_MAXCP_TARGET;S.tb._maxCpAdvice=(total<target)?(out.data||null):null;if(total<target){try{tbShowMaxCpAdvice(out.data)}catch(_){}}try{_tbPersistWorkBoard()}catch(_){};_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');const doneBtn=document.getElementById('tbBtnMaxCp');if(doneBtn)doneBtn.title=out.prevTip}catch(err){_tbHandleMaxCpFillError(err,'tbBoostMaxCpToTarget')}finally{if(S.tb)S.tb._maxCpAbort=null;S.tb._tbMaxCpBusy=false;if(boost)boost.disabled=false;const lbl=document.getElementById('tbBtnMaxCpLbl');if(lbl)lbl.textContent=t('tb_max_cp')||'Max CP';_tbSyncMaxCpBtnDom()}}
 try{window.tbFillMaxCpFromCollections=tbFillMaxCpFromCollections;window.tbBoostMaxCpToTarget=tbBoostMaxCpToTarget;window.tbHideMaxCpAdvice=tbHideMaxCpAdvice;window.tbDismissMaxCpProgress=tbDismissMaxCpProgress;window.tbCancelMaxCpProgress=tbCancelMaxCpProgress;window.toggleTbUseCollections=toggleTbUseCollections;window.tbToggleCollectionsSyncFan=tbToggleCollectionsSyncFan;window.tbSelectCollectionsSyncSlot=tbSelectCollectionsSyncSlot}catch(_){}
 function tbApplyLangStatic(){
 const el=id=>document.getElementById(id);
