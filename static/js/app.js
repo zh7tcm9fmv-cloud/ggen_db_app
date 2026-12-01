@@ -471,10 +471,10 @@ Object.assign(T.EN,{mls_filter_none:'None',roadmap_calendar_title:'1.5 Anniversa
 Object.assign(T.TW,{mls_filter_none:'無',roadmap_calendar_title:'1.5週年活動月曆',tab_sales_tracking:'銷售追蹤',tab_ml_sim:'大師聯盟模擬器',mls_filter_boost_tag:'依 Boost: Tag 篩選',mls_filter_boost_tag_tip:'依本季 Boost: Tag 篩選單位清單（可複選，符合任一即可）。選「無」＝不套用標籤篩選。',mls_filter_boost_tag_none_tip:'清除 Boost: Tag 篩選 — 顯示完整支援人員／賽季清單',mls_tab_formation:'編制',mls_tab_battle:'戰鬥',mls_sync_lb:'從收藏同步突破界限',mls_owned_only:'與我的收藏同步',mls_use_collections_tip:'僅我軍：挑選器只顯示收藏機體；從收藏同步突破界限；未收藏的欄位會變灰且不進戰鬥。敵軍不受影響。',mls_enemy:'敵軍',mls_ally:'我軍',mls_enemy_forces:'敵軍',mls_your_forces:'我軍',mls_action_order:'行動順序',mls_action_order_hint:'單位機動力＋駕駛反應 · 高→低',mls_sim_start:'開始模擬戰',mls_sim_running:'執行中…',mls_battle_log:'戰鬥紀錄',mls_chance_step:'額外行動',mls_auto_chance_step:'自動額外行動',mls_guaranteed_chance_step:'無條件額外行動',mls_limit_break:'突破界限',mls_option_part:'選擇性零件',mls_supporter:'支援人員',mls_season:'賽季',mls_turn:'回合',mls_turn_order:'行動順序',mls_include_enemies:'含敵軍',mls_enemies:'敵軍',mls_enemy_share:'敵軍分享',mls_ally_share:'我軍分享',mls_copy:'複製',mls_load_enemy:'載入敵軍部隊',mls_load_ally:'載入自軍部隊',mls_clear_both:'清除雙方部隊',mls_open_battle_map:'開啟戰鬥地圖',mls_battle_map:'戰鬥地圖',mls_pause:'暫停',mls_resume:'繼續',mls_skip:'略過',mls_reset:'重置',mls_random:'隨機',mls_force_random_tip:'隨機編制 — UR支援人員（隨機突破界限）＋領導標籤單位；常為2耐久型／2支援型／1攻擊型',mls_random_empty:'沒有可用的賽季單位可隨機。',mls_random_done:'隨機{side}編制 · {n}機',mls_aura_debuff:'範圍減益',mls_formation_optimizer:'編制最佳化',mls_try_again:'再試一次',mls_victory:'勝利',mls_time_up:'時間到',mls_battle_won:'戰鬥勝利',mls_both_remain:'雙方殘存',mls_close:'關閉',mls_pick_unit:'選擇單位',mls_pick_supporter:'選擇支援人員',mls_pick_option:'選擇性零件',mls_pick_pilot:'選擇駕駛',mls_search_unit:'搜尋單位名稱…',mls_search_supporter:'搜尋支援人員名稱／標籤…',mls_search_option:'搜尋選擇性零件…',mls_search_pilot:'搜尋駕駛名稱…',mls_all:'全部',mls_any:'不限',mls_simulator:'模擬器',mls_order_empty:'請選擇單位 — 順序為單位機動力＋駕駛反應（高→低）。',mls_opponent_left:'對手 · 左',mls_player_right:'玩家 · 右',mls_back_ml:'← 大師聯盟',mls_note:'左側是對手（<strong>敵軍</strong>）；右側是<strong>自軍</strong>。完整操作請開<strong>幫助</strong>。',mls_guide:'<p><strong>這是什麼</strong> — 大師聯盟自動戰鬥練習工具。編好雙方部隊、選賽季地圖後開始模擬，損傷數字來自損傷計算器。不是正式伺服器，也不保證對戰積分。</p><p><strong>編制</strong> — 左＝對手（<strong>敵軍</strong>）；右＝你（<strong>自軍</strong>）。每邊一名<strong>支援人員</strong>＋五機。點單位頭像／名稱更換單位；點駕駛頭像或駕駛按鈕更換駕駛；<strong>突破界限</strong>與<strong>選擇性零件</strong>操作同隊伍編成。支援人員標籤會篩選單位候補。</p><p><strong>調整順序</strong> — <strong>輕點</strong>更換單位；<strong>按住</strong>（約¼秒）再拖曳卡片（或頭像）到其他欄位可對調 LINE 位置。在<strong>戰鬥</strong>地圖上可拖到該側本季出生格。</p><p><strong>收藏</strong> — 可選「與我的收藏同步」（僅自軍）：挑選器顯示收藏機體、同步突破界限，未收藏會變灰且不進戰鬥。敵軍不受影響。</p><p><strong>分享</strong> — 複製／貼上單側分享碼後載入，可在裝置或朋友間轉移部隊。</p><p><strong>戰鬥</strong> — 選賽季 → 開啟戰鬥地圖 → <strong>開始模擬戰</strong>。可暫停、調速、略過、重置。行動順序依機動力＋反應（雙方）。戰鬥介面有額外行動選項與範圍光環顯示。編制優化會在固定種子下嘗試自軍欄位排列以求更快通關。</p>',mls_help:'幫助'});
 Object.assign(T.HK,{mls_filter_none:'無',roadmap_calendar_title:'1.5週年活動月曆',tab_sales_tracking:'銷售追蹤',tab_ml_sim:'大師聯盟模擬器',mls_filter_boost_tag:'按 Boost: Tag 篩選',mls_filter_boost_tag_tip:'按本季 Boost: Tag 篩選單位清單（可複選，符合任一即可）。選「無」＝不套用標籤篩選。',mls_filter_boost_tag_none_tip:'清除 Boost: Tag 篩選 — 顯示完整支援人員／賽季清單',mls_tab_formation:'編制',mls_tab_battle:'戰鬥',mls_sync_lb:'從收藏同步突破界限',mls_owned_only:'與我的收藏同步',mls_use_collections_tip:'僅我軍：挑選器只顯示收藏機體；從收藏同步突破界限；未收藏的欄位會變灰且不進戰鬥。敵軍不受影響。',mls_enemy:'敵軍',mls_ally:'我軍',mls_enemy_forces:'敵軍',mls_your_forces:'我軍',mls_action_order:'行動順序',mls_action_order_hint:'單位機動力＋駕駛反應 · 高→低',mls_sim_start:'開始模擬戰',mls_sim_running:'執行中…',mls_battle_log:'戰鬥紀錄',mls_chance_step:'額外行動',mls_auto_chance_step:'自動額外行動',mls_guaranteed_chance_step:'無條件額外行動',mls_limit_break:'突破界限',mls_option_part:'選擇性零件',mls_supporter:'支援人員',mls_season:'賽季',mls_turn:'回合',mls_turn_order:'行動順序',mls_include_enemies:'含敵軍',mls_enemies:'敵軍',mls_enemy_share:'敵軍分享',mls_ally_share:'我軍分享',mls_copy:'複製',mls_load_enemy:'載入敵軍',mls_load_ally:'載入自軍',mls_clear_both:'清除雙方部隊',mls_open_battle_map:'開啟戰鬥地圖',mls_battle_map:'戰鬥地圖',mls_pause:'暫停',mls_resume:'繼續',mls_skip:'略過',mls_reset:'重置',mls_random:'隨機',mls_force_random_tip:'隨機編制 — UR支援人員（隨機突破界限）＋領導標籤單位；常為2耐久型／2支援型／1攻擊型',mls_random_empty:'沒有可用的賽季單位可隨機。',mls_random_done:'隨機{side}編制 · {n}機',mls_aura_debuff:'範圍減益',mls_formation_optimizer:'編制最佳化',mls_try_again:'再試一次',mls_victory:'勝利',mls_time_up:'時間到',mls_battle_won:'戰鬥勝利',mls_both_remain:'雙方殘存',mls_close:'關閉',mls_pick_unit:'選擇單位',mls_pick_supporter:'選擇支援人員',mls_pick_option:'選擇性零件',mls_pick_pilot:'選擇駕駛',mls_search_unit:'搜尋單位名稱…',mls_search_supporter:'搜尋支援人員名稱／標籤…',mls_search_option:'搜尋選擇性零件…',mls_search_pilot:'搜尋駕駛名稱…',mls_all:'全部',mls_any:'不限',mls_simulator:'模擬器',mls_order_empty:'請選擇單位 — 順序為單位機動力＋駕駛反應（高→低）。',mls_opponent_left:'對手 · 左',mls_player_right:'玩家 · 右',mls_back_ml:'← 大師聯盟',mls_note:'左側是對手（<strong>敵軍</strong>）；右側是<strong>自軍</strong>。完整操作請開<strong>幫助</strong>。',mls_guide:'<p><strong>這是什麼</strong> — 大師聯盟自動戰鬥練習工具。編好雙方部隊、選賽季地圖後開始模擬，損傷數字來自損傷計算器。不是正式伺服器，也不保證對戰積分。</p><p><strong>編制</strong> — 左＝對手（<strong>敵軍</strong>）；右＝你（<strong>自軍</strong>）。每邊一名<strong>支援人員</strong>＋五機。點單位頭像／名稱更換單位；點駕駛頭像或駕駛按鈕更換駕駛；<strong>突破界限</strong>與<strong>選擇性零件</strong>操作同隊伍編成。支援人員標籤會篩選單位候補。</p><p><strong>調整順序</strong> — <strong>輕點</strong>更換單位；<strong>按住</strong>（約¼秒）再拖曳卡片（或頭像）到其他欄位可對調 LINE 位置。在<strong>戰鬥</strong>地圖上可拖到該側本季出生格。</p><p><strong>收藏</strong> — 可選「與我的收藏同步」（僅自軍）：挑選器顯示收藏機體、同步突破界限，未收藏會變灰且不進戰鬥。敵軍不受影響。</p><p><strong>分享</strong> — 複製／貼上單側分享碼後載入，可在裝置或朋友間轉移部隊。</p><p><strong>戰鬥</strong> — 選賽季 → 開啟戰鬥地圖 → <strong>開始模擬戰</strong>。可暫停、調速、略過、重置。行動順序依機動力＋反應（雙方）。戰鬥介面有額外行動選項與範圍光環顯示。編制優化會在固定種子下嘗試自軍欄位排列以求更快通關。</p>',mls_help:'幫助'});
 T.JA=Object.assign({},T.EN,JP_CORE_LABELS);Object.assign(T.JA,{mls_filter_none:'なし',roadmap_calendar_title:'1.5周年カレンダー',tab_sales_tracking:'セルラン追跡',tab_ml_sim:'マスターリーグシミュレーター',mls_filter_boost_tag:'Boost: Tagで絞り込み',mls_filter_boost_tag_tip:'今シーズンのBoost: Tagでユニット一覧を絞り込み（複数選択・OR）。「なし」＝タグ絞り込みなし。',mls_filter_boost_tag_none_tip:'Boost: Tag絞り込みを解除 — サポーター／シーズンの一覧をすべて表示',mls_tab_formation:'編成',mls_tab_battle:'バトル',mls_sync_lb:'コレクションから限界突破を同期',mls_owned_only:'コレクションと同期',mls_use_collections_tip:'自軍のみ：コレクション所持キットだけ表示；限界突破をコレクションから同期；未所持はグレー表示でバトル非表示。敵軍は対象外。',mls_enemy:'敵軍',mls_ally:'自軍',mls_enemy_forces:'敵軍',mls_your_forces:'自軍',ml_battle_deployment:'バトル配置',mls_action_order:'行動順',mls_action_order_hint:'ユニット機動力＋パイロット反応 · 高→低',mls_sim_start:'バトルシミュレーション開始',mls_sim_running:'実行中…',mls_battle_log:'バトルログ',mls_chance_step:'チャンスステップ',mls_auto_chance_step:'オートチャンスステップ',mls_guaranteed_chance_step:'無条件チャンスステップ',mls_limit_break:'限界突破',mls_option_part:'オプションパーツ',mls_supporter:'サポーター',mls_season:'シーズン',mls_turn:'ターン',mls_turn_order:'行動順',mls_include_enemies:'敵軍を含める',mls_enemies:'敵軍',mls_enemy_share:'敵軍シェア',mls_ally_share:'自軍シェア',mls_copy:'コピー',mls_load_enemy:'敵軍部隊を読込',mls_load_ally:'自軍部隊を読込',mls_clear_both:'両軍をクリア',mls_open_battle_map:'バトルマップを開く',mls_battle_map:'バトルマップ',mls_pause:'一時停止',mls_resume:'再開',mls_skip:'スキップ',mls_reset:'リセット',mls_random:'ランダム',mls_force_random_tip:'ランダム編成 — URサポーター（ランダム限界突破）＋リーダータグ機体；多くは耐久型2／支援型2／攻撃型1',mls_random_empty:'ランダムにできるシーズン機体がありません。',mls_random_done:'ランダム{side}編成 · {n}機',mls_aura_debuff:'範囲デバフ',mls_formation_optimizer:'編成オプティマイザー',mls_try_again:'リトライ',mls_victory:'勝利',mls_time_up:'タイムアップ',mls_battle_won:'バトル勝利',mls_both_remain:'両軍残存',mls_close:'閉じる',mls_pick_unit:'ユニット選択',mls_pick_supporter:'サポーター選択',mls_pick_option:'オプションパーツ選択',mls_pick_pilot:'パイロット選択',mls_search_unit:'ユニット名で検索…',mls_search_supporter:'サポーター名 / タグで検索…',mls_search_option:'オプションパーツを検索…',mls_search_pilot:'パイロット名で検索…',mls_all:'すべて',mls_any:'指定なし',mls_simulator:'シミュレーター',mls_order_empty:'ユニットを選択 — 順序はユニット機動力＋パイロット反応（高→低）。',mls_opponent_left:'相手 · 左',mls_player_right:'プレイヤー · 右',mls_back_ml:'← マスターリーグ',mls_note:'左は相手（<strong>敵軍</strong>）、右は<strong>自軍</strong>。詳しい使い方は<strong>ヘルプ</strong>を開いてください。',mls_guide:'<p><strong>これは何か</strong> — マスターリーグの自動バトル練習ツールです。両軍を編成し、シーズンマップを選んでシミュレートします。ダメージはダメージ計算機の数値です。本番サーバーではなく、ランク結果も保証しません。</p><p><strong>編成</strong> — 左＝相手（<strong>敵軍</strong>）、右＝あなた（<strong>自軍</strong>）。各サイド：<strong>サポーター</strong>1＋ユニット5。ユニット肖像／名前をタップでユニット変更、パイロット肖像またはパイロットボタンで乗換。<strong>限界突破</strong>と<strong>オプションパーツ</strong>はチーム編成と同様。サポーターのタグで候補が絞られます。</p><p><strong>並び替え</strong> — <strong>タップ</strong>でユニット変更。<strong>長押し</strong>（約¼秒）してからカード（または肖像）を別スロットへドラッグしてLINE入替。バトルマップではそのサイドのスポーンマスへドラッグできます。</p><p><strong>コレクション</strong> — 「コレクションと同期」（自軍のみ）：所持キット表示、限界突破同期、未所持はグレーでバトル非表示。敵軍は対象外。</p><p><strong>シェア</strong> — 片側のシェアコードをコピー／貼り付けて読込し、端末や友人と部隊を受け渡せます。</p><p><strong>バトル</strong> — シーズン選択 → バトルマップを開く → <strong>バトルシミュレーション開始</strong>。一時停止・速度・スキップ・リセット可。行動順は機動力＋反応（両軍）。チャンスステップや範囲オーラ表示はバトル画面にあります。編成オプティマイザは固定シードで自軍スロット並びを試し、より早いクリアを探します。</p>',mls_help:'ヘルプ'});Object.assign(T.EN,{mls_support_attack:'Support Attack',mls_support_defense:'Support Defense',mls_support_counter:'Support Counter',mls_support_atk_counter:'Support Attack / Counter',mls_badge_satk:'S. Attack',mls_badge_sdef:'S. Defense',mls_counter_support_defense:'Counter Support Defense'});Object.assign(T.TW,{mls_support_attack:'支援攻擊',mls_support_defense:'支援防禦',mls_support_counter:'支援反擊',mls_support_atk_counter:'支援攻擊／支援反擊',mls_badge_satk:'支援攻擊',mls_badge_sdef:'支援防禦',mls_counter_support_defense:'反擊時支援防禦'});Object.assign(T.HK,{mls_support_attack:'支援攻擊',mls_support_defense:'支援防禦',mls_support_counter:'支援反擊',mls_support_atk_counter:'支援攻擊／支援反擊',mls_badge_satk:'支援攻擊',mls_badge_sdef:'支援防禦',mls_counter_support_defense:'反擊時支援防禦'});Object.assign(T.JA,{mls_support_attack:'支援攻撃',mls_support_defense:'支援防御',mls_support_counter:'支援反撃',mls_support_atk_counter:'支援攻撃・支援反撃',mls_badge_satk:'支援攻撃',mls_badge_sdef:'支援防御',mls_counter_support_defense:'反撃時支援防御'});Object.assign(T.EN,{mls_share_hint:'Copy encodes this side’s force (MLS2|…). Paste that code elsewhere, then Load … force on the target side.',mls_share_copied:'Copied {side} force code',mls_share_loaded:'Loaded {side} force',mls_share_empty:'Force is empty — pick units first.',mls_share_bad:'Not an MLS share code (need MLS2|… or MLS1|…).'});Object.assign(T.TW,{mls_share_hint:'複製可輸出此方部隊代碼（MLS2|…）。貼到目標側後按「載入…部隊」。',mls_share_copied:'已複製{side}部隊代碼',mls_share_loaded:'已載入{side}部隊',mls_share_empty:'部隊是空的 — 請先選擇單位。',mls_share_bad:'不是 MLS 部隊代碼（需 MLS2|… 或 MLS1|…）。'});Object.assign(T.HK,{mls_share_hint:'複製可輸出此方部隊代碼（MLS2|…）。貼到目標側後按「載入…部隊」。',mls_share_copied:'已複製{side}部隊代碼',mls_share_loaded:'已載入{side}部隊',mls_share_empty:'部隊是空的 — 請先選擇單位。',mls_share_bad:'不是 MLS 部隊代碼（需 MLS2|… 或 MLS1|…）。'});Object.assign(T.JA,{mls_share_hint:'コピーでこの部隊コード（MLS2|…）を出力。貼り付け先で「…部隊を読込」を押します。',mls_share_copied:'{side}部隊コードをコピーしました',mls_share_loaded:'{side}部隊を読み込みました',mls_share_empty:'部隊が空です — 先にユニットを選んでください。',mls_share_bad:'MLS部隊コードではありません（MLS2|… / MLS1|… が必要）。'});Object.assign(T.EN,{mls_force_reset_tip:'Reset units — clear this side\'s units (keeps supporter)'});Object.assign(T.TW,{mls_force_reset_tip:'重置單位 — 清除此側單位（保留支援人員）'});Object.assign(T.HK,{mls_force_reset_tip:'重置單位 — 清除此側單位（保留支援人員）'});Object.assign(T.JA,{mls_force_reset_tip:'ユニットをリセット — この部隊のユニットをクリア（サポーターは残す）'});
-Object.assign(T.EN,{mls_clear:'Clear',mls_clear_supporter:'Clear supporter',mls_clear_unit:'Clear unit',mls_set_pilot:'Set pilot',mls_pilot_colon:'Pilot: {name}',mls_tag_boosted_picks:'tag-boosted picks',mls_not_in_collections:'not in Collections',mls_preset_formation:'Formation',mls_turns:'Turns',mls_form_line:'Line',mls_form_standard:'Standard',tb_sync_collections:'Sync',tb_sync_collections_tip:'Pick a Saved Collections slot (generate share code + save on /collections). Pickers, LB, and Max CP use that save.',tb_sync_collections_off:'Off',tb_sync_slot_empty:'empty',tb_sync_no_saves:'No saved Collections yet — on /collections generate a share code and save a slot.',panel_v_cp:'CP',panel_v_total_cp:'Total CP',tb_max_cp:'Max CP',tb_max_cp_tip:'Fill 2 independent squads for highest Combat Power from your synced Saved Collections slot (fused board + supporter). Ultimate kits only if owned in Collections — scored at their Alt LV 50/100 (ULT weapon / full flats). SSR/lower assumed SSP.',tb_max_cp_need_slot:'Sync a Saved Collections slot first (generate share code + save on /collections).',tb_max_cp_empty:'No units in the selected Saved Collections slot. Save units on /collections, then Sync that slot.',tb_max_cp_need_five:'Need at least 5 units in the selected Saved Collections slot for Max CP.',tb_max_cp_need_supp:'This Saved Collections slot has no supporters. Mark supporters on /collections, save the slot again, then Sync.',tb_max_cp_working:'Building Max CP…',tb_max_cp_prep:'Preparing your collection…',tb_max_cp_searching:'Finding max CP squads…',tb_max_cp_loading:'Loading squad data…',tb_max_cp_apply_squad:'Filling squad {n}…',tb_max_cp_finishing:'Applying results…',tb_max_cp_hide:'Hide',tb_max_cp_cancel:'Cancel',tb_max_cp_fail:'Max CP failed — see button status / console.',tb_max_cp_advice_title:'Under 500,000',tb_max_cp_boost:'500,000',tb_max_cp_boost_tip:'Keep strong owned UR/Ult combos. On weak slots, try catalog SSR/lower at LB3 SSP with your owned pilots (Unit Assembly from Collections). Does not invent UR or Ultimate.',tb_max_cp_boost_working:'Searching SSR SSP…',tb_max_cp_advice_gap:'Need about {n} more Combat Power (now {have} / {target}).',tb_max_cp_advice_ssp:'Raise SSP retrofit toward Lv20 on SSR-or-lower kits (Max CP currently scores SSP Lv10).',tb_max_cp_advice_mlb:'Limit Break more units to MLB in Collections ({n} still under LB3).',tb_max_cp_advice_units:'Add more high Combat Power units to Collections (pool now {n}). Prefer kits that match your supporters\' leader conditions.',tb_max_cp_advice_supps:'Add more MLB supporters to Collections (now {n}). Prefer leaders that cover many of your units.',tb_max_cp_advice_leader:'Prioritize units that fully activate your best supporters\' leader skills (all 5 slots).',tb_max_cp_advice_combos_head:'Priority unit + pilot combos to push Combat Power:',tb_max_cp_advice_combo_use:'Use {unit} + {char} ({mode}) — ~{f} fused (+{delta} vs weakest slot).',tb_max_cp_advice_combo_ssp:'Raise SSP to Lv20 on {unit} + {char} — ~+{delta} (est. {f}).',tb_max_cp_advice_combo_get:'Acquire {unit} + pilot {char} ({mode}) — ~{f} fused.',tb_max_cp_advice_ok:'Combat Power is at or above 500,000 for this board.'});
-Object.assign(T.TW,{mls_clear:'清除',mls_clear_supporter:'清除支援人員',mls_clear_unit:'清除單位',mls_set_pilot:'設定駕駛',mls_pilot_colon:'駕駛: {name}',mls_tag_boosted_picks:'標籤強化候補',mls_not_in_collections:'未在收藏中',mls_preset_formation:'編制',mls_turns:'回合',mls_form_line:'一列',mls_form_standard:'標準',tb_sync_collections:'同步',tb_sync_collections_tip:'選擇已儲存的收藏欄位（請先在／collections 生成分享代碼並儲存）。挑選器、突破界限與最高戰鬥力依該欄位。',tb_sync_collections_off:'關',tb_sync_slot_empty:'空',tb_sync_no_saves:'尚無已儲存的收藏 — 請在／collections 生成分享代碼並存入欄位。',panel_v_cp:'戰鬥力',panel_v_total_cp:'總戰鬥力',tb_max_cp:'最高戰鬥力',tb_max_cp_tip:'依已同步的收藏欄位編成兩隊最高戰鬥力（機體／駕駛／支援人員／選擇性零件）。Ultimate 僅限收藏持有，並依改造 LV50／100 計算。',tb_max_cp_need_slot:'請先同步已儲存的收藏欄位（在／collections 生成分享代碼並儲存）。',tb_max_cp_empty:'所選已儲存收藏欄位沒有單位。請先在／collections 存入單位，再同步該欄位。',tb_max_cp_need_five:'所選已儲存收藏欄位至少需要 5 個單位才能編成最高戰鬥力。',tb_max_cp_need_supp:'此已儲存收藏欄位尚未標記支援人員。請在／collections 標記後再儲存欄位，然後同步。',tb_max_cp_working:'編成最高戰鬥力中…',tb_max_cp_prep:'正在準備你的收藏…',tb_max_cp_searching:'正在尋找最高戰鬥力隊伍…',tb_max_cp_loading:'正在載入隊伍資料…',tb_max_cp_apply_squad:'正在填入第 {n} 隊…',tb_max_cp_finishing:'正在套用結果…',tb_max_cp_hide:'隱藏',tb_max_cp_cancel:'取消',tb_max_cp_fail:'最高戰鬥力編成失敗 — 請查看按鈕狀態／主控台。',tb_max_cp_advice_title:'未滿 500,000',tb_max_cp_boost:'500,000',tb_max_cp_boost_tip:'保留強勢所持 UR／Ultimate。弱欄嘗試目錄 SSR／以下（突破界限3・SSP）＋所持駕駛（收藏機體的單位組裝推薦）。不憑空加入 UR／Ultimate。',tb_max_cp_boost_working:'搜尋 SSR SSP 中…',tb_max_cp_advice_gap:'還大約需要 {n} 戰鬥力（目前 {have}／目標 {target}）。',tb_max_cp_advice_ssp:'將 SSR 以下機體的 SSP 改修提升至接近 Lv20（最高戰鬥力目前以 SSP Lv10 計分）。',tb_max_cp_advice_mlb:'在收藏中為更多單位突破界限至滿突破（仍有 {n} 個未滿 LB3）。',tb_max_cp_advice_units:'在收藏中增加更多高戰鬥力單位（目前池 {n}）。優先能吃滿支援人員隊長技能條件的機體。',tb_max_cp_advice_supps:'在收藏中增加更多滿突破支援人員（目前 {n}）。優先能覆蓋多數己方單位的隊長技能。',tb_max_cp_advice_leader:'優先編成能讓最佳支援人員隊長技能對 5 機全數生效的單位。',tb_max_cp_advice_combos_head:'優先單位＋駕駛組合以提升戰鬥力：',tb_max_cp_advice_combo_use:'使用 {unit}＋{char}（{mode}）— 約 {f} 融合（較最弱格 +{delta}）。',tb_max_cp_advice_combo_ssp:'將 {unit}＋{char} 的 SSP 提升至 Lv20 — 約 +{delta}（估 {f}）。',tb_max_cp_advice_combo_get:'入手 {unit}＋駕駛 {char}（{mode}）— 約 {f} 融合。',tb_max_cp_advice_ok:'此編成戰鬥力已達 500,000 以上。'});
-Object.assign(T.HK,{mls_clear:'清除',mls_clear_supporter:'清除支援人員',mls_clear_unit:'清除單位',mls_set_pilot:'設定駕駛',mls_pilot_colon:'駕駛: {name}',mls_tag_boosted_picks:'標籤強化候補',mls_not_in_collections:'未在收藏中',mls_preset_formation:'編制',mls_turns:'回合',mls_form_line:'一列',mls_form_standard:'標準',tb_sync_collections:'同步',tb_sync_collections_tip:'選擇已儲存的收藏欄位（請先在／collections 生成分享代碼並儲存）。挑選器、突破界限與最高戰鬥力依該欄位。',tb_sync_collections_off:'關',tb_sync_slot_empty:'空',tb_sync_no_saves:'尚無已儲存的收藏 — 請在／collections 生成分享代碼並存入欄位。',panel_v_cp:'戰鬥力',panel_v_total_cp:'總戰鬥力',tb_max_cp:'最高戰鬥力',tb_max_cp_tip:'依已同步的收藏欄位編成兩隊最高戰鬥力（機體／駕駛／支援人員／選擇性零件）。Ultimate 僅限收藏持有，並依改造 LV50／100 計算。',tb_max_cp_need_slot:'請先同步已儲存的收藏欄位（在／collections 生成分享代碼並儲存）。',tb_max_cp_empty:'所選已儲存收藏欄位沒有單位。請先在／collections 存入單位，再同步該欄位。',tb_max_cp_need_five:'所選已儲存收藏欄位至少需要 5 個單位才能編成最高戰鬥力。',tb_max_cp_need_supp:'此已儲存收藏欄位尚未標記支援人員。請在／collections 標記後再儲存欄位，然後同步。',tb_max_cp_working:'編成最高戰鬥力中…',tb_max_cp_prep:'正在準備你的收藏…',tb_max_cp_searching:'正在尋找最高戰鬥力隊伍…',tb_max_cp_loading:'正在載入隊伍資料…',tb_max_cp_apply_squad:'正在填入第 {n} 隊…',tb_max_cp_finishing:'正在套用結果…',tb_max_cp_hide:'隱藏',tb_max_cp_cancel:'取消',tb_max_cp_fail:'最高戰鬥力編成失敗 — 請查看按鈕狀態／主控台。',tb_max_cp_advice_title:'未滿 500,000',tb_max_cp_boost:'500,000',tb_max_cp_boost_tip:'保留強勢所持 UR／Ultimate。弱欄嘗試目錄 SSR／以下（突破界限3・SSP）＋所持駕駛（收藏機體的單位組裝推薦）。不憑空加入 UR／Ultimate。',tb_max_cp_boost_working:'搜尋 SSR SSP 中…',tb_max_cp_advice_gap:'還大約需要 {n} 戰鬥力（目前 {have}／目標 {target}）。',tb_max_cp_advice_ssp:'將 SSR 以下機體的 SSP 改修提升至接近 Lv20（最高戰鬥力目前以 SSP Lv10 計分）。',tb_max_cp_advice_mlb:'在收藏中為更多單位突破界限至滿突破（仍有 {n} 個未滿 LB3）。',tb_max_cp_advice_units:'在收藏中增加更多高戰鬥力單位（目前池 {n}）。優先能吃滿支援人員隊長技能條件的機體。',tb_max_cp_advice_supps:'在收藏中增加更多滿突破支援人員（目前 {n}）。優先能覆蓋多數己方單位的隊長技能。',tb_max_cp_advice_leader:'優先編成能讓最佳支援人員隊長技能對 5 機全數生效的單位。',tb_max_cp_advice_combos_head:'優先單位＋駕駛組合以提升戰鬥力：',tb_max_cp_advice_combo_use:'使用 {unit}＋{char}（{mode}）— 約 {f} 融合（較最弱格 +{delta}）。',tb_max_cp_advice_combo_ssp:'將 {unit}＋{char} 的 SSP 提升至 Lv20 — 約 +{delta}（估 {f}）。',tb_max_cp_advice_combo_get:'入手 {unit}＋駕駛 {char}（{mode}）— 約 {f} 融合。',tb_max_cp_advice_ok:'此編成戰鬥力已達 500,000 以上。'});
-Object.assign(T.JA,{mls_clear:'クリア',mls_clear_supporter:'サポーターをクリア',mls_clear_unit:'ユニットをクリア',mls_set_pilot:'パイロット設定',mls_pilot_colon:'パイロット: {name}',mls_tag_boosted_picks:'タグ連動の候補',mls_not_in_collections:'コレクション未所持',mls_preset_formation:'編成',mls_turns:'ターン',mls_form_line:'ライン',mls_form_standard:'スタンダード',tb_sync_collections:'同期',tb_sync_collections_tip:'保存スロットを選ぶ（／collectionsで共有コード生成→保存）。ピッカー・限界突破・最大戦闘力はその保存を使用。',tb_sync_collections_off:'OFF',tb_sync_slot_empty:'空き',tb_sync_no_saves:'保存コレクションがありません。／collectionsで共有コードを生成してスロットに保存してください。',panel_v_cp:'戦闘力',panel_v_total_cp:'総戦闘力',tb_max_cp:'最大戦闘力',tb_max_cp_tip:'同期した保存スロットから最高戦闘力の2部隊（ユニット・パイロット・サポーター・OP）。Ultimateは所持のもののみ、改造LV50／100で計算。',tb_max_cp_need_slot:'先に保存スロットを同期してください（／collectionsで共有コード生成→保存）。',tb_max_cp_empty:'選択した保存スロットにユニットがありません。／collectionsで保存してから同期してください。',tb_max_cp_need_five:'最大戦闘力には選択スロットにユニットが5体以上必要です。',tb_max_cp_need_supp:'この保存スロットにサポーターがありません。／collectionsでサポーターを登録して保存し直してから同期してください。',tb_max_cp_working:'最大戦闘力編成中…',tb_max_cp_prep:'コレクションを準備中…',tb_max_cp_searching:'最大戦闘力編成を検索中…',tb_max_cp_loading:'編成データを読み込み中…',tb_max_cp_apply_squad:'第{n}部隊を編成中…',tb_max_cp_finishing:'結果を反映中…',tb_max_cp_hide:'隠す',tb_max_cp_cancel:'キャンセル',tb_max_cp_fail:'最大戦闘力の編成に失敗しました — ボタン表示／コンソールを確認。',tb_max_cp_advice_title:'500,000 未満',tb_max_cp_boost:'500,000',tb_max_cp_boost_tip:'強い所持UR／Ultimateはそのまま。弱い枠はカタログSSR以下（限界突破3・SSP）＋所持パイロット（コレクション機体のユニットアセンブル推奨）で試す。UR／Ultimateは勝手に追加しない。',tb_max_cp_boost_working:'SSR SSP検索中…',tb_max_cp_advice_gap:'あと約 {n} の戦闘力が必要です（現在 {have}／目標 {target}）。',tb_max_cp_advice_ssp:'SSR以下ユニットのSSP改装をLv20近くまで上げる（最大戦闘力は現状SSP Lv10で計算）。',tb_max_cp_advice_mlb:'コレクションでより多くのユニットを限界突破MAXにする（LB3未満が {n}）。',tb_max_cp_advice_units:'コレクションに高戦闘力ユニットを増やす（現在 {n}）。サポーターのリーダー条件に合う機体を優先。',tb_max_cp_advice_supps:'コレクションに限界突破MAXのサポーターを増やす（現在 {n}）。多くの自軍に効くリーダーを優先。',tb_max_cp_advice_leader:'最良サポーターのリーダーが5機すべてに発動するユニットを優先して編成。',tb_max_cp_advice_combos_head:'戦闘力を伸ばす優先ユニット＋パイロット：',tb_max_cp_advice_combo_use:'{unit}＋{char}（{mode}）を使用 — 融合約 {f}（最弱枠より +{delta}）。',tb_max_cp_advice_combo_ssp:'{unit}＋{char} のSSPをLv20へ — 約 +{delta}（見込み {f}）。',tb_max_cp_advice_combo_get:'{unit}＋パイロット {char}（{mode}）を入手 — 融合約 {f}。',tb_max_cp_advice_ok:'この編成の戦闘力は 500,000 以上です。'});
+Object.assign(T.EN,{mls_clear:'Clear',mls_clear_supporter:'Clear supporter',mls_clear_unit:'Clear unit',mls_set_pilot:'Set pilot',mls_pilot_colon:'Pilot: {name}',mls_tag_boosted_picks:'tag-boosted picks',mls_not_in_collections:'not in Collections',mls_preset_formation:'Formation',mls_turns:'Turns',mls_form_line:'Line',mls_form_standard:'Standard',tb_sync_collections:'Sync',tb_sync_collections_tip:'Pick a Saved Collections slot (generate share code + save on /collections). Pickers, LB, and Max CP use that save.',tb_sync_collections_off:'Off',tb_sync_slot_empty:'empty',tb_sync_no_saves:'No saved Collections yet — on /collections generate a share code and save a slot.',panel_v_cp:'CP',panel_v_total_cp:'Total CP',tb_max_cp:'Max CP',tb_max_cp_tip:'Fill 2 independent squads for highest Combat Power from your synced Saved Collections slot (fused board + supporter). Ultimate kits only if owned in Collections — scored at their Alt LV 50/100 (ULT weapon / full flats). SSR/lower assumed SSP.',tb_max_cp_need_slot:'Sync a Saved Collections slot first (generate share code + save on /collections).',tb_max_cp_empty:'No units in the selected Saved Collections slot. Save units on /collections, then Sync that slot.',tb_max_cp_need_five:'Need at least 5 units in the selected Saved Collections slot for Max CP.',tb_max_cp_need_supp:'This Saved Collections slot has no supporters. Mark supporters on /collections, save the slot again, then Sync.',tb_max_cp_working:'Building Max CP…',tb_max_cp_prep:'Preparing your collection…',tb_max_cp_searching:'Finding max CP squads…',tb_max_cp_loading:'Loading squad data…',tb_max_cp_apply_squad:'Filling squad {n}…',tb_max_cp_finishing:'Applying results…',tb_max_cp_still_searching:'Still searching… {s}s',tb_max_cp_search_squad:'Searching squad {n}…',tb_max_cp_busy:'Max CP is already running. Try again in a moment.',tb_max_cp_overloaded:'Server is under memory pressure. Try Max CP again after a short wait.',tb_max_cp_timeout:'The search took too long. Try again in a moment.',tb_max_cp_hide:'Hide',tb_max_cp_cancel:'Cancel',tb_max_cp_fail:'Max CP failed — see button status / console.',tb_max_cp_advice_title:'Under 500,000',tb_max_cp_boost:'500,000',tb_max_cp_boost_tip:'Keep strong owned UR/Ult combos. On weak slots, try catalog SSR/lower at LB3 SSP with your owned pilots (Unit Assembly from Collections). Does not invent UR or Ultimate.',tb_max_cp_boost_working:'Searching SSR SSP…',tb_max_cp_advice_gap:'Need about {n} more Combat Power (now {have} / {target}).',tb_max_cp_advice_ssp:'Raise SSP retrofit toward Lv20 on SSR-or-lower kits (Max CP currently scores SSP Lv10).',tb_max_cp_advice_mlb:'Limit Break more units to MLB in Collections ({n} still under LB3).',tb_max_cp_advice_units:'Add more high Combat Power units to Collections (pool now {n}). Prefer kits that match your supporters\' leader conditions.',tb_max_cp_advice_supps:'Add more MLB supporters to Collections (now {n}). Prefer leaders that cover many of your units.',tb_max_cp_advice_leader:'Prioritize units that fully activate your best supporters\' leader skills (all 5 slots).',tb_max_cp_advice_combos_head:'Priority unit + pilot combos to push Combat Power:',tb_max_cp_advice_combo_use:'Use {unit} + {char} ({mode}) — ~{f} fused (+{delta} vs weakest slot).',tb_max_cp_advice_combo_ssp:'Raise SSP to Lv20 on {unit} + {char} — ~+{delta} (est. {f}).',tb_max_cp_advice_combo_get:'Acquire {unit} + pilot {char} ({mode}) — ~{f} fused.',tb_max_cp_advice_ok:'Combat Power is at or above 500,000 for this board.'});
+Object.assign(T.TW,{mls_clear:'清除',mls_clear_supporter:'清除支援人員',mls_clear_unit:'清除單位',mls_set_pilot:'設定駕駛',mls_pilot_colon:'駕駛: {name}',mls_tag_boosted_picks:'標籤強化候補',mls_not_in_collections:'未在收藏中',mls_preset_formation:'編制',mls_turns:'回合',mls_form_line:'一列',mls_form_standard:'標準',tb_sync_collections:'同步',tb_sync_collections_tip:'選擇已儲存的收藏欄位（請先在／collections 生成分享代碼並儲存）。挑選器、突破界限與最高戰鬥力依該欄位。',tb_sync_collections_off:'關',tb_sync_slot_empty:'空',tb_sync_no_saves:'尚無已儲存的收藏 — 請在／collections 生成分享代碼並存入欄位。',panel_v_cp:'戰鬥力',panel_v_total_cp:'總戰鬥力',tb_max_cp:'最高戰鬥力',tb_max_cp_tip:'依已同步的收藏欄位編成兩隊最高戰鬥力（機體／駕駛／支援人員／選擇性零件）。Ultimate 僅限收藏持有，並依改造 LV50／100 計算。',tb_max_cp_need_slot:'請先同步已儲存的收藏欄位（在／collections 生成分享代碼並儲存）。',tb_max_cp_empty:'所選已儲存收藏欄位沒有單位。請先在／collections 存入單位，再同步該欄位。',tb_max_cp_need_five:'所選已儲存收藏欄位至少需要 5 個單位才能編成最高戰鬥力。',tb_max_cp_need_supp:'此已儲存收藏欄位尚未標記支援人員。請在／collections 標記後再儲存欄位，然後同步。',tb_max_cp_working:'編成最高戰鬥力中…',tb_max_cp_prep:'正在準備你的收藏…',tb_max_cp_searching:'正在尋找最高戰鬥力隊伍…',tb_max_cp_loading:'正在載入隊伍資料…',tb_max_cp_apply_squad:'正在填入第 {n} 隊…',tb_max_cp_finishing:'正在套用結果…',tb_max_cp_still_searching:'仍在搜尋中… {s} 秒',tb_max_cp_search_squad:'正在搜尋第 {n} 隊…',tb_max_cp_busy:'最高戰鬥力正在計算中，請稍後再試。',tb_max_cp_overloaded:'伺服器記憶體壓力偏高，請稍後再試。',tb_max_cp_timeout:'搜尋時間過長，請稍後再試。',tb_max_cp_hide:'隱藏',tb_max_cp_cancel:'取消',tb_max_cp_fail:'最高戰鬥力編成失敗 — 請查看按鈕狀態／主控台。',tb_max_cp_advice_title:'未滿 500,000',tb_max_cp_boost:'500,000',tb_max_cp_boost_tip:'保留強勢所持 UR／Ultimate。弱欄嘗試目錄 SSR／以下（突破界限3・SSP）＋所持駕駛（收藏機體的單位組裝推薦）。不憑空加入 UR／Ultimate。',tb_max_cp_boost_working:'搜尋 SSR SSP 中…',tb_max_cp_advice_gap:'還大約需要 {n} 戰鬥力（目前 {have}／目標 {target}）。',tb_max_cp_advice_ssp:'將 SSR 以下機體的 SSP 改修提升至接近 Lv20（最高戰鬥力目前以 SSP Lv10 計分）。',tb_max_cp_advice_mlb:'在收藏中為更多單位突破界限至滿突破（仍有 {n} 個未滿 LB3）。',tb_max_cp_advice_units:'在收藏中增加更多高戰鬥力單位（目前池 {n}）。優先能吃滿支援人員隊長技能條件的機體。',tb_max_cp_advice_supps:'在收藏中增加更多滿突破支援人員（目前 {n}）。優先能覆蓋多數己方單位的隊長技能。',tb_max_cp_advice_leader:'優先編成能讓最佳支援人員隊長技能對 5 機全數生效的單位。',tb_max_cp_advice_combos_head:'優先單位＋駕駛組合以提升戰鬥力：',tb_max_cp_advice_combo_use:'使用 {unit}＋{char}（{mode}）— 約 {f} 融合（較最弱格 +{delta}）。',tb_max_cp_advice_combo_ssp:'將 {unit}＋{char} 的 SSP 提升至 Lv20 — 約 +{delta}（估 {f}）。',tb_max_cp_advice_combo_get:'入手 {unit}＋駕駛 {char}（{mode}）— 約 {f} 融合。',tb_max_cp_advice_ok:'此編成戰鬥力已達 500,000 以上。'});
+Object.assign(T.HK,{mls_clear:'清除',mls_clear_supporter:'清除支援人員',mls_clear_unit:'清除單位',mls_set_pilot:'設定駕駛',mls_pilot_colon:'駕駛: {name}',mls_tag_boosted_picks:'標籤強化候補',mls_not_in_collections:'未在收藏中',mls_preset_formation:'編制',mls_turns:'回合',mls_form_line:'一列',mls_form_standard:'標準',tb_sync_collections:'同步',tb_sync_collections_tip:'選擇已儲存的收藏欄位（請先在／collections 生成分享代碼並儲存）。挑選器、突破界限與最高戰鬥力依該欄位。',tb_sync_collections_off:'關',tb_sync_slot_empty:'空',tb_sync_no_saves:'尚無已儲存的收藏 — 請在／collections 生成分享代碼並存入欄位。',panel_v_cp:'戰鬥力',panel_v_total_cp:'總戰鬥力',tb_max_cp:'最高戰鬥力',tb_max_cp_tip:'依已同步的收藏欄位編成兩隊最高戰鬥力（機體／駕駛／支援人員／選擇性零件）。Ultimate 僅限收藏持有，並依改造 LV50／100 計算。',tb_max_cp_need_slot:'請先同步已儲存的收藏欄位（在／collections 生成分享代碼並儲存）。',tb_max_cp_empty:'所選已儲存收藏欄位沒有單位。請先在／collections 存入單位，再同步該欄位。',tb_max_cp_need_five:'所選已儲存收藏欄位至少需要 5 個單位才能編成最高戰鬥力。',tb_max_cp_need_supp:'此已儲存收藏欄位尚未標記支援人員。請在／collections 標記後再儲存欄位，然後同步。',tb_max_cp_working:'編成最高戰鬥力中…',tb_max_cp_prep:'正在準備你的收藏…',tb_max_cp_searching:'正在尋找最高戰鬥力隊伍…',tb_max_cp_loading:'正在載入隊伍資料…',tb_max_cp_apply_squad:'正在填入第 {n} 隊…',tb_max_cp_finishing:'正在套用結果…',tb_max_cp_still_searching:'仍在搜尋中… {s} 秒',tb_max_cp_search_squad:'正在搜尋第 {n} 隊…',tb_max_cp_busy:'最高戰鬥力正在計算中，請稍後再試。',tb_max_cp_overloaded:'伺服器記憶體壓力偏高，請稍後再試。',tb_max_cp_timeout:'搜尋時間過長，請稍後再試。',tb_max_cp_hide:'隱藏',tb_max_cp_cancel:'取消',tb_max_cp_fail:'最高戰鬥力編成失敗 — 請查看按鈕狀態／主控台。',tb_max_cp_advice_title:'未滿 500,000',tb_max_cp_boost:'500,000',tb_max_cp_boost_tip:'保留強勢所持 UR／Ultimate。弱欄嘗試目錄 SSR／以下（突破界限3・SSP）＋所持駕駛（收藏機體的單位組裝推薦）。不憑空加入 UR／Ultimate。',tb_max_cp_boost_working:'搜尋 SSR SSP 中…',tb_max_cp_advice_gap:'還大約需要 {n} 戰鬥力（目前 {have}／目標 {target}）。',tb_max_cp_advice_ssp:'將 SSR 以下機體的 SSP 改修提升至接近 Lv20（最高戰鬥力目前以 SSP Lv10 計分）。',tb_max_cp_advice_mlb:'在收藏中為更多單位突破界限至滿突破（仍有 {n} 個未滿 LB3）。',tb_max_cp_advice_units:'在收藏中增加更多高戰鬥力單位（目前池 {n}）。優先能吃滿支援人員隊長技能條件的機體。',tb_max_cp_advice_supps:'在收藏中增加更多滿突破支援人員（目前 {n}）。優先能覆蓋多數己方單位的隊長技能。',tb_max_cp_advice_leader:'優先編成能讓最佳支援人員隊長技能對 5 機全數生效的單位。',tb_max_cp_advice_combos_head:'優先單位＋駕駛組合以提升戰鬥力：',tb_max_cp_advice_combo_use:'使用 {unit}＋{char}（{mode}）— 約 {f} 融合（較最弱格 +{delta}）。',tb_max_cp_advice_combo_ssp:'將 {unit}＋{char} 的 SSP 提升至 Lv20 — 約 +{delta}（估 {f}）。',tb_max_cp_advice_combo_get:'入手 {unit}＋駕駛 {char}（{mode}）— 約 {f} 融合。',tb_max_cp_advice_ok:'此編成戰鬥力已達 500,000 以上。'});
+Object.assign(T.JA,{mls_clear:'クリア',mls_clear_supporter:'サポーターをクリア',mls_clear_unit:'ユニットをクリア',mls_set_pilot:'パイロット設定',mls_pilot_colon:'パイロット: {name}',mls_tag_boosted_picks:'タグ連動の候補',mls_not_in_collections:'コレクション未所持',mls_preset_formation:'編成',mls_turns:'ターン',mls_form_line:'ライン',mls_form_standard:'スタンダード',tb_sync_collections:'同期',tb_sync_collections_tip:'保存スロットを選ぶ（／collectionsで共有コード生成→保存）。ピッカー・限界突破・最大戦闘力はその保存を使用。',tb_sync_collections_off:'OFF',tb_sync_slot_empty:'空き',tb_sync_no_saves:'保存コレクションがありません。／collectionsで共有コードを生成してスロットに保存してください。',panel_v_cp:'戦闘力',panel_v_total_cp:'総戦闘力',tb_max_cp:'最大戦闘力',tb_max_cp_tip:'同期した保存スロットから最高戦闘力の2部隊（ユニット・パイロット・サポーター・OP）。Ultimateは所持のもののみ、改造LV50／100で計算。',tb_max_cp_need_slot:'先に保存スロットを同期してください（／collectionsで共有コード生成→保存）。',tb_max_cp_empty:'選択した保存スロットにユニットがありません。／collectionsで保存してから同期してください。',tb_max_cp_need_five:'最大戦闘力には選択スロットにユニットが5体以上必要です。',tb_max_cp_need_supp:'この保存スロットにサポーターがありません。／collectionsでサポーターを登録して保存し直してから同期してください。',tb_max_cp_working:'最大戦闘力編成中…',tb_max_cp_prep:'コレクションを準備中…',tb_max_cp_searching:'最大戦闘力編成を検索中…',tb_max_cp_loading:'編成データを読み込み中…',tb_max_cp_apply_squad:'第{n}部隊を編成中…',tb_max_cp_finishing:'結果を反映中…',tb_max_cp_still_searching:'まだ検索中… {s}秒',tb_max_cp_search_squad:'第{n}部隊を検索中…',tb_max_cp_busy:'最大戦闘力の検索が実行中です。少し待ってから再試行してください。',tb_max_cp_overloaded:'サーバーの負荷が高いため、少し待ってから再試行してください。',tb_max_cp_timeout:'検索に時間がかかりすぎました。少し待ってから再試行してください。',tb_max_cp_hide:'隠す',tb_max_cp_cancel:'キャンセル',tb_max_cp_fail:'最大戦闘力の編成に失敗しました — ボタン表示／コンソールを確認。',tb_max_cp_advice_title:'500,000 未満',tb_max_cp_boost:'500,000',tb_max_cp_boost_tip:'強い所持UR／Ultimateはそのまま。弱い枠はカタログSSR以下（限界突破3・SSP）＋所持パイロット（コレクション機体のユニットアセンブル推奨）で試す。UR／Ultimateは勝手に追加しない。',tb_max_cp_boost_working:'SSR SSP検索中…',tb_max_cp_advice_gap:'あと約 {n} の戦闘力が必要です（現在 {have}／目標 {target}）。',tb_max_cp_advice_ssp:'SSR以下ユニットのSSP改装をLv20近くまで上げる（最大戦闘力は現状SSP Lv10で計算）。',tb_max_cp_advice_mlb:'コレクションでより多くのユニットを限界突破MAXにする（LB3未満が {n}）。',tb_max_cp_advice_units:'コレクションに高戦闘力ユニットを増やす（現在 {n}）。サポーターのリーダー条件に合う機体を優先。',tb_max_cp_advice_supps:'コレクションに限界突破MAXのサポーターを増やす（現在 {n}）。多くの自軍に効くリーダーを優先。',tb_max_cp_advice_leader:'最良サポーターのリーダーが5機すべてに発動するユニットを優先して編成。',tb_max_cp_advice_combos_head:'戦闘力を伸ばす優先ユニット＋パイロット：',tb_max_cp_advice_combo_use:'{unit}＋{char}（{mode}）を使用 — 融合約 {f}（最弱枠より +{delta}）。',tb_max_cp_advice_combo_ssp:'{unit}＋{char} のSSPをLv20へ — 約 +{delta}（見込み {f}）。',tb_max_cp_advice_combo_get:'{unit}＋パイロット {char}（{mode}）を入手 — 融合約 {f}。',tb_max_cp_advice_ok:'この編成の戦闘力は 500,000 以上です。'});
 T.JP=T.JA;
 /* mls-debuff-status-i18n */
 Object.assign(T.EN,{mls_inflict:'Inflict',mls_preemptive:'Preemptive',mls_counter:'Counter',mls_debuff_dtu_beam:'Increased Beam Damage Taken (1 turn(s))',mls_debuff_dtu_physical:'Increased Physical Damage Taken (1 turn(s))',mls_debuff_dtu_special:'Increased Special Damage Taken (1 turn(s))',mls_debuff_def_dn:'Decreased DEF (1 turn(s))',mls_debuff_atk_dn:'Decreased ATK (1 turn(s))',mls_debuff_mob_dn:'Decreased MOB (1 turn(s))',mls_debuff_acc_dn:'Decreased ACC (1 turn(s))',mls_debuff_eva_dn:'Decreased EVA (1 turn(s))',mls_debuff_wp_beam:'Beam Weapon Power Down (1 turn(s))',mls_debuff_wp_phys:'Physical Weapon Power Down (1 turn(s))',mls_debuff_wp_spec:'Special Weapon Power Down (1 turn(s))',mls_debuff_weapon_power:'Beam Weapon Power Down (1 turn(s))'});
@@ -822,7 +822,7 @@ const CMP_LB_TIER_PIPS=[[LB_ICONS.None,LB_ICONS.None,LB_ICONS.None],[LB_ICONS.Ne
 function cmpLbPipsRow(a0,a1,a2){return [a0,a1,a2].map(src=>{const a=imgSrcAttr(src);return a?`<img${a} alt="" loading="lazy" decoding="async" fetchpriority="low">`:''}).join('')}
 function cmpLbPipsAtTier(tt){const i=Math.min(Math.max(0,tt|0),CMP_LB_TIER_PIPS.length-1);return CMP_LB_TIER_PIPS[i]}
 T.KR=Object.assign({},T.EN,KR_CORE_LABELS);T.HR=T.KR;
-Object.assign(T.KR,{tb_max_cp_working:'최대 CP 편성 중…',tb_max_cp_prep:'컬렉션을 준비하는 중…',tb_max_cp_searching:'최대 CP 스쿼드를 찾는 중…',tb_max_cp_loading:'스쿼드 데이터를 불러오는 중…',tb_max_cp_apply_squad:'{n}번째 스쿼드를 채우는 중…',tb_max_cp_finishing:'결과를 적용하는 중…',tb_max_cp_hide:'숨기기',tb_max_cp_cancel:'취소',tb_max_cp_fail:'최대 CP 편성에 실패했습니다 — 버튼 상태／콘솔을 확인하세요.'});
+Object.assign(T.KR,{tb_max_cp_working:'최대 CP 편성 중…',tb_max_cp_prep:'컬렉션을 준비하는 중…',tb_max_cp_searching:'최대 CP 스쿼드를 찾는 중…',tb_max_cp_loading:'스쿼드 데이터를 불러오는 중…',tb_max_cp_apply_squad:'{n}번째 스쿼드를 채우는 중…',tb_max_cp_finishing:'결과를 적용하는 중…',tb_max_cp_still_searching:'계속 검색 중… {s}초',tb_max_cp_search_squad:'{n}번째 스쿼드를 찾는 중…',tb_max_cp_busy:'최대 CP가 이미 실행 중입니다. 잠시 후 다시 시도하세요.',tb_max_cp_overloaded:'서버 메모리 부하가 높습니다. 잠시 후 다시 시도하세요.',tb_max_cp_timeout:'검색 시간이 너무 길었습니다. 잠시 후 다시 시도하세요.',tb_max_cp_hide:'숨기기',tb_max_cp_cancel:'취소',tb_max_cp_fail:'최대 CP 편성에 실패했습니다 — 버튼 상태／콘솔을 확인하세요.'});
 Object.assign(T.KR,{
 ml_calc_open_aria:'MAX SS 점수 계산기',
 ml_calc_back:'돌아가기',
@@ -18174,7 +18174,7 @@ function _tbEnsureMaxCpProgressDom(){
     box.setAttribute('aria-hidden','true');
     box.setAttribute('role','status');
     box.setAttribute('aria-live','polite');
-    box.innerHTML='<div class="tb-maxcp-progress-card"><div class="tb-maxcp-ring-wrap"><svg class="tb-maxcp-ring" viewBox="0 0 110 110" width="110" height="110" aria-hidden="true"><circle class="tb-maxcp-ring-track" cx="55" cy="55" r="37"></circle><circle class="tb-maxcp-ring-fill" cx="55" cy="55" r="37" pathLength="1"></circle></svg><div class="tb-maxcp-ring-value"><span class="tb-maxcp-ring-num">0</span><span class="tb-maxcp-ring-unit">%</span></div></div><p class="tb-maxcp-progress-caption" id="tbMaxCpProgressCaption">Max CP</p><div class="tb-maxcp-progress-actions"><button type="button" class="tb-maxcp-progress-hide" id="tbMaxCpProgressHide">Hide</button><button type="button" class="tb-maxcp-progress-cancel" id="tbMaxCpProgressCancel">Cancel</button></div></div>';
+    box.innerHTML='<div class="tb-maxcp-progress-card"><div class="tb-maxcp-ring-wrap"><svg class="tb-maxcp-ring" viewBox="0 0 110 110" width="110" height="110" aria-hidden="true"><circle class="tb-maxcp-ring-track" cx="55" cy="55" r="37"></circle><circle class="tb-maxcp-ring-fill" cx="55" cy="55" r="37" pathLength="1"></circle><circle class="tb-maxcp-ring-head" cx="55" cy="55" r="37" pathLength="1"></circle></svg><div class="tb-maxcp-ring-value"><span class="tb-maxcp-ring-num">0</span><span class="tb-maxcp-ring-unit">%</span></div></div><p class="tb-maxcp-progress-caption" id="tbMaxCpProgressCaption">Max CP</p><div class="tb-maxcp-progress-actions"><button type="button" class="tb-maxcp-progress-hide" id="tbMaxCpProgressHide">Hide</button><button type="button" class="tb-maxcp-progress-cancel" id="tbMaxCpProgressCancel">Cancel</button></div></div>';
     document.body.appendChild(box);
   }else if(!document.getElementById('tbMaxCpProgressHide')){
     const card=box.querySelector('.tb-maxcp-progress-card')||box;
@@ -18182,6 +18182,20 @@ function _tbEnsureMaxCpProgressDom(){
     actions.className='tb-maxcp-progress-actions';
     actions.innerHTML='<button type="button" class="tb-maxcp-progress-hide" id="tbMaxCpProgressHide">Hide</button><button type="button" class="tb-maxcp-progress-cancel" id="tbMaxCpProgressCancel">Cancel</button>';
     card.appendChild(actions);
+  }
+  if(box){
+    const svg=box.querySelector('.tb-maxcp-ring');
+    if(svg&&!svg.querySelector('.tb-maxcp-ring-head')){
+      const head=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      head.setAttribute('class','tb-maxcp-ring-head');
+      head.setAttribute('cx','55');
+      head.setAttribute('cy','55');
+      head.setAttribute('r','37');
+      head.setAttribute('pathLength','1');
+      const fill=svg.querySelector('.tb-maxcp-ring-fill');
+      if(fill&&fill.nextSibling)svg.insertBefore(head,fill.nextSibling);
+      else svg.appendChild(head);
+    }
   }
   if(!box._tbMaxCpProgWired){
     box._tbMaxCpProgWired=true;
@@ -18252,7 +18266,7 @@ function _tbHideMaxCpProgress(){
   if(S.tb)S.tb._maxCpProg=null;
   const box=document.getElementById('tbMaxCpProgress');
   if(!box)return;
-  box.classList.remove('is-wait');
+  box.classList.remove('is-wait','is-searching');
   box.hidden=true;
   box.setAttribute('aria-hidden','true');
 }
@@ -18296,7 +18310,7 @@ function _tbShowMaxCpProgress(caption){
   initTeamBuilder();
   _tbStopMaxCpProgressAnim();
   S.tb._maxCpProg={shown:0,target:0,raf:0,waitTimer:0,caption:caption||(t('tb_max_cp_working')||'Max CP'),t0:0,from:0,delay:0,dur:0,hold:0,done:null,dismissed:false};
-  box.classList.remove('is-wait');
+  box.classList.remove('is-wait','is-searching');
   box.hidden=false;
   box.setAttribute('aria-hidden','false');
   _tbPaintMaxCpProgress(0,S.tb._maxCpProg.caption);
@@ -18313,7 +18327,49 @@ function _tbSetMaxCpProgress(pct,caption){
     return;
   }
   const box=_tbEnsureMaxCpProgressDom();
-  box.classList.remove('is-wait');
+  box.classList.remove('is-wait','is-searching');
+  box.hidden=false;
+  box.setAttribute('aria-hidden','false');
+  void _tbAnimateMaxCpProgressTo(pct,{caption:st.caption});
+}
+function _tbMaxCpNow(){return (typeof performance!=='undefined'&&performance.now)?performance.now():Date.now()}
+function _tbMaxCpErrorTitle(err){
+  const key=err&&err._tbMaxCpKey;
+  const base=(key&&t(key))||t('tb_max_cp_fail')||'Max CP failed';
+  const msg=err&&err.message?String(err.message):'';
+  if(msg&&msg!==base&&!/^maxcp \d+$/.test(msg)&&msg!=='maxcp_no_result'&&msg!=='maxcp_aborted')return base+': '+msg;
+  return base;
+}
+function _tbMaxCpSearchCaption(ev,sec){
+  const phase=ev&&ev.phase;
+  const n=ev&&ev.squad;
+  if(phase==='search'&&n)return _tbMaxCpStatus('tb_max_cp_search_squad',{n})||t('tb_max_cp_searching')||'';
+  if(sec>=8)return _tbMaxCpStatus('tb_max_cp_still_searching',{s:Math.max(0,sec|0)})||t('tb_max_cp_searching')||'';
+  return t('tb_max_cp_searching')||t('tb_max_cp_working')||'Finding max CP squads…';
+}
+function _tbSetMaxCpSearching(on){
+  const box=document.getElementById('tbMaxCpProgress')||_tbEnsureMaxCpProgressDom();
+  if(!box)return;
+  box.classList.toggle('is-searching',!!on);
+  if(!on)box.classList.remove('is-wait');
+}
+function _tbNoteMaxCpServerProgress(ev){
+  initTeamBuilder();
+  const st=S.tb&&S.tb._maxCpProg;
+  if(!st||st._finishing)return;
+  st.serverLive=true;
+  st.serverEventAt=_tbMaxCpNow();
+  const pct=Math.max(0,Math.min(90,Number(ev&&ev.pct)||0));
+  const sec=st.searchT0?Math.max(0,Math.floor((_tbMaxCpNow()-st.searchT0)/1000)):0;
+  const cap=_tbMaxCpSearchCaption(ev,sec)||st.caption;
+  st.caption=cap;
+  if(st.dismissed){
+    st.target=Math.max(st.shown,pct);
+    st.shown=st.target;
+    return;
+  }
+  const box=_tbEnsureMaxCpProgressDom();
+  box.classList.add('is-searching');
   box.hidden=false;
   box.setAttribute('aria-hidden','false');
   void _tbAnimateMaxCpProgressTo(pct,{caption:st.caption});
@@ -18326,25 +18382,34 @@ function _tbStartMaxCpSearchWait(caption){
   st.caption=caption||st.caption||(t('tb_max_cp_searching')||t('tb_max_cp_working')||'Finding max CP squads…');
   const box=_tbEnsureMaxCpProgressDom();
   box.classList.remove('is-wait');
+  box.classList.add('is-searching');
   if(st.dismissed)return;
   box.hidden=false;
   box.setAttribute('aria-hidden','false');
-  const nowFn=()=>((typeof performance!=='undefined'&&performance.now)?performance.now():Date.now());
-  st.searchT0=nowFn();
+  st.searchT0=_tbMaxCpNow();
   st.searchFrom=Math.max(22,st.shown,st.target||0);
-  const CEIL=86;
-  const SPAN=36000;
+  st.serverLive=!!st.serverLive;
   const tick=()=>{
     if(!(S.tb&&S.tb._maxCpProg===st))return;
-    const elapsed=nowFn()-st.searchT0;
-    let goal;
-    if(elapsed<=SPAN){
-      goal=st.searchFrom+(CEIL-st.searchFrom)*(elapsed/SPAN);
-    }else{
-      const extra=Math.floor((elapsed-SPAN)/2000);
-      goal=Math.min(92,CEIL+extra);
+    const elapsed=_tbMaxCpNow()-st.searchT0;
+    const sec=Math.max(0,Math.floor(elapsed/1000));
+    if(!st.serverLive){
+      /* Asymptote toward 88 — no hard 86/92/99 cap. Ring head keeps motion if the integer slows. */
+      const tau=28000;
+      const asymp=88;
+      const goal=st.searchFrom+(asymp-st.searchFrom)*(1-Math.exp(-elapsed/tau));
+      if(goal>st.target+0.2)void _tbAnimateMaxCpProgressTo(goal,{caption:st.caption});
     }
-    if(goal>st.target+0.2)void _tbAnimateMaxCpProgressTo(goal,{caption:st.caption});
+    const stale=!st.serverLive||((_tbMaxCpNow()-(st.serverEventAt||0))>2500);
+    if(sec>=8&&stale){
+      const cap=_tbMaxCpStatus('tb_max_cp_still_searching',{s:sec})||st.caption;
+      if(cap){
+        st.caption=cap;
+        const capEl=document.getElementById('tbMaxCpProgressCaption');
+        if(capEl)capEl.textContent=cap;
+        box.setAttribute('aria-valuetext',cap+' '+Math.floor(st.shown)+'%');
+      }
+    }
   };
   tick();
   st.waitTimer=setInterval(tick,1000);
@@ -18501,7 +18566,69 @@ async function _tbApplyMaxCpSquad(si,squad,pref){
     }
   }
 }
-async function _tbPostMaxCp(units,supporters,opts){const body={units,supporters,squads:2};if(opts&&opts.catalog_ssp)body.catalog_ssp=true;initTeamBuilder();let ac=null;try{ac=new AbortController()}catch(_){}if(S.tb)S.tb._maxCpAbort=ac;const r=await fetch('/api/panel/maxcp',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify(body),signal:ac?ac.signal:undefined});if(!r.ok)throw new Error('maxcp '+r.status);return r.json()}
+async function _tbReadMaxCpNdjson(r){
+  const reader=r.body&&r.body.getReader?r.body.getReader():null;
+  if(!reader)throw new Error('maxcp_no_stream');
+  const dec=new TextDecoder();
+  let buf='';
+  let result=null;
+  let errMsg=null;
+  const takeLine=line=>{
+    line=String(line||'').trim();
+    if(!line)return;
+    let ev=null;
+    try{ev=JSON.parse(line)}catch(_){return}
+    if(!ev||typeof ev!=='object')return;
+    if(ev.type==='progress'){_tbNoteMaxCpServerProgress(ev);return}
+    if(ev.type==='result'){result=ev.data;return}
+    if(ev.type==='error'){errMsg=ev.error||'maxcp_error'}
+  };
+  while(true){
+    const step=await reader.read();
+    if(step.value)buf+=dec.decode(step.value,{stream:!step.done});
+    if(step.done)buf+=dec.decode();
+    let idx;
+    while((idx=buf.indexOf('\n'))>=0){
+      takeLine(buf.slice(0,idx));
+      buf=buf.slice(idx+1);
+    }
+    if(step.done)break;
+  }
+  if(buf.trim())takeLine(buf);
+  if(errMsg){
+    const err=new Error(String(errMsg));
+    err._tbMaxCpKey='tb_max_cp_fail';
+    throw err;
+  }
+  if(!result){
+    const err=new Error('maxcp_no_result');
+    err._tbMaxCpKey='tb_max_cp_fail';
+    throw err;
+  }
+  return result;
+}
+async function _tbPostMaxCp(units,supporters,opts){
+  const body={units,supporters,squads:2,progress:true};
+  if(opts&&opts.catalog_ssp)body.catalog_ssp=true;
+  initTeamBuilder();
+  let ac=null;
+  try{ac=new AbortController()}catch(_){}
+  if(S.tb)S.tb._maxCpAbort=ac;
+  const r=await fetch('/api/panel/maxcp',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/x-ndjson, application/json'},cache:'no-store',body:JSON.stringify(body),signal:ac?ac.signal:undefined});
+  if(!r.ok){
+    let msg='',code='';
+    try{const j=await r.json();code=(j&&j.error)||'';msg=(j&&j.message)||''}catch(_){}
+    const key=r.status===429?'tb_max_cp_busy':r.status===503?'tb_max_cp_overloaded':(r.status===502||r.status===504)?'tb_max_cp_timeout':'tb_max_cp_fail';
+    const err=new Error(msg||('maxcp '+r.status));
+    err._tbMaxCpStatus=r.status;
+    err._tbMaxCpKey=key;
+    err._tbMaxCpCode=code;
+    throw err;
+  }
+  const ct=r.headers.get('Content-Type')||'';
+  if(r.body&&/ndjson|event-stream/i.test(ct))return _tbReadMaxCpNdjson(r);
+  return r.json();
+}
 async function _tbRunMaxCpFill(opts){
   const catalog=!!(opts&&opts.catalog_ssp);
   const gate=_tbMaxCpReady();
@@ -18605,7 +18732,7 @@ async function _tbRunMaxCpFill(opts){
   await _tbFinishMaxCpProgress();
   return {data,prevTip}
 }
-async function tbFillMaxCpFromCollections(){initTeamBuilder();if(S.tb._tbMaxCpBusy)return;const gate=_tbMaxCpReady();if(!gate.ok){_tbSyncMaxCpBtnDom();return}S.tb._tbMaxCpBusy=true;try{tbHideMaxCpAdvice()}catch(_){}_tbMaxCpSetBusyUi(true,t('tb_max_cp_working')||'…');try{const out=await _tbRunMaxCpFill({catalog_ssp:false});if(!out)return;S.tb._maxCpAdvice=out.data||null;try{tbShowMaxCpAdvice(out.data)}catch(_){};try{_tbPersistWorkBoard()}catch(_){};_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');const doneBtn=document.getElementById('tbBtnMaxCp');if(doneBtn)doneBtn.title=out.prevTip}catch(err){if(_tbMaxCpWasAborted(err)){_tbHideMaxCpProgress();_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP')}else{try{console.error('tbFillMaxCpFromCollections',err)}catch(_){}_tbHideMaxCpProgress();_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');const btn=document.getElementById('tbBtnMaxCp');if(btn)btn.title=(t('tb_max_cp_fail')||'Max CP failed')+': '+(err&&err.message?err.message:String(err))}}finally{if(S.tb)S.tb._maxCpAbort=null;S.tb._tbMaxCpBusy=false;const lbl=document.getElementById('tbBtnMaxCpLbl');if(lbl)lbl.textContent=t('tb_max_cp')||'Max CP';_tbSyncMaxCpBtnDom()}}
+async function tbFillMaxCpFromCollections(){initTeamBuilder();if(S.tb._tbMaxCpBusy)return;const gate=_tbMaxCpReady();if(!gate.ok){_tbSyncMaxCpBtnDom();return}S.tb._tbMaxCpBusy=true;try{tbHideMaxCpAdvice()}catch(_){}_tbMaxCpSetBusyUi(true,t('tb_max_cp_working')||'…');try{const out=await _tbRunMaxCpFill({catalog_ssp:false});if(!out)return;S.tb._maxCpAdvice=out.data||null;try{tbShowMaxCpAdvice(out.data)}catch(_){};try{_tbPersistWorkBoard()}catch(_){};_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');const doneBtn=document.getElementById('tbBtnMaxCp');if(doneBtn)doneBtn.title=out.prevTip}catch(err){if(_tbMaxCpWasAborted(err)){_tbHideMaxCpProgress();_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP')}else{try{console.error('tbFillMaxCpFromCollections',err)}catch(_){}_tbHideMaxCpProgress();_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');const btn=document.getElementById('tbBtnMaxCp');if(btn)btn.title=_tbMaxCpErrorTitle(err)}}finally{if(S.tb)S.tb._maxCpAbort=null;S.tb._tbMaxCpBusy=false;const lbl=document.getElementById('tbBtnMaxCpLbl');if(lbl)lbl.textContent=t('tb_max_cp')||'Max CP';_tbSyncMaxCpBtnDom()}}
 async function tbBoostMaxCpToTarget(){initTeamBuilder();if(S.tb._tbMaxCpBusy)return;S.tb._tbMaxCpBusy=true;const boost=document.getElementById('tbBtnMaxCpBoost');if(boost){boost.disabled=true}try{tbHideMaxCpAdvice()}catch(_){}_tbMaxCpSetBusyUi(true,t('tb_max_cp_boost_working')||t('tb_max_cp_working')||'…');try{const out=await _tbRunMaxCpFill({catalog_ssp:true});if(!out)return;const total=Number(out.data&&out.data.total)||0;const target=Number(out.data&&out.data.target)||TB_MAXCP_TARGET;S.tb._maxCpAdvice=(total<target)?(out.data||null):null;if(total<target){try{tbShowMaxCpAdvice(out.data)}catch(_){}}try{_tbPersistWorkBoard()}catch(_){};_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP');const doneBtn=document.getElementById('tbBtnMaxCp');if(doneBtn)doneBtn.title=out.prevTip}catch(err){if(_tbMaxCpWasAborted(err)){_tbHideMaxCpProgress();_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP')}else{try{console.error('tbBoostMaxCpToTarget',err)}catch(_){}_tbHideMaxCpProgress();_tbMaxCpSetBusyUi(false,t('tb_max_cp')||'Max CP')}}finally{if(S.tb)S.tb._maxCpAbort=null;S.tb._tbMaxCpBusy=false;if(boost)boost.disabled=false;const lbl=document.getElementById('tbBtnMaxCpLbl');if(lbl)lbl.textContent=t('tb_max_cp')||'Max CP';_tbSyncMaxCpBtnDom()}}
 try{window.tbFillMaxCpFromCollections=tbFillMaxCpFromCollections;window.tbBoostMaxCpToTarget=tbBoostMaxCpToTarget;window.tbHideMaxCpAdvice=tbHideMaxCpAdvice;window.tbDismissMaxCpProgress=tbDismissMaxCpProgress;window.tbCancelMaxCpProgress=tbCancelMaxCpProgress;window.toggleTbUseCollections=toggleTbUseCollections;window.tbToggleCollectionsSyncFan=tbToggleCollectionsSyncFan;window.tbSelectCollectionsSyncSlot=tbSelectCollectionsSyncSlot}catch(_){}
 function tbApplyLangStatic(){

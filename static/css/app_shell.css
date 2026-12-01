@@ -7337,8 +7337,31 @@ display:flex;flex-direction:column;gap:12px;align-items:stretch;width:100%;min-w
 }
 .tb-maxcp-progress-hide:hover{border-color:rgba(117,228,210,.7);background:rgba(117,228,210,.2)}
 .tb-maxcp-progress-cancel:hover{border-color:rgba(227,236,245,.4);color:#fff}
+
+.tb-maxcp-ring-head{
+  fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;
+  stroke-dasharray:0.09 1;
+  stroke-dashoffset:0;
+  transform:rotate(-90deg);
+  transform-origin:55px 55px;
+  opacity:0;
+  pointer-events:none;
+}
+.tb-maxcp-progress.is-searching .tb-maxcp-ring-head{
+  opacity:.92;
+  animation:tb-maxcp-head-spin 1.4s linear infinite;
+}
+.tb-maxcp-progress.is-searching .tb-maxcp-ring-fill{
+  filter:drop-shadow(0 0 2px rgba(117,228,210,.55));
+}
+@keyframes tb-maxcp-head-spin{
+  from{transform:rotate(-90deg)}
+  to{transform:rotate(270deg)}
+}
 @media(prefers-reduced-motion:reduce){
   .tb-maxcp-ring-fill{transition:none}
+  .tb-maxcp-progress.is-searching .tb-maxcp-ring-head{animation:none;opacity:0}
+  .tb-maxcp-progress.is-searching .tb-maxcp-ring-fill{filter:none}
 }
 .tb-head-actions .tb-team-panel-v{
   display:flex;

@@ -42699,6 +42699,7 @@ def api_panel_maxcp():
                 'message': 'Max CP is already running. Try again in a moment.',
             })
             return r, 429
+        released = [False]
         try:
             body = request.get_json(silent=True) or {}
             units = body.get('units') or []
@@ -42709,10 +42710,36 @@ def api_panel_maxcp():
                 return jsonify({'error': 'units required'}), 400
             if not isinstance(supporters, list):
                 supporters = []
-            result = ms_panel.maxcp_build(units, supporters, squads=n, catalog_ssp=catalog_ssp)
+            accept = (request.headers.get('Accept') or '').lower()
+            flag = body.get('progress')
+            want_stream = (
+                'application/x-ndjson' in accept
+                or 'text/event-stream' in accept
+                or flag in (True, 1, '1', 'true', 'yes')
+            )
+            from maxcp_progress import STREAM_HEADERS, build_with_progress, iter_ndjson
+            if want_stream:
+                def _maxcp_ndjson():
+                    try:
+                        yield from iter_ndjson(
+                            ms_panel, units, supporters, squads=n, catalog_ssp=catalog_ssp
+                        )
+                    finally:
+                        _MAXCP_INFLIGHT.release()
+                # Transfer the semaphore to the generator so release
+                # happens after the last chunk, not when the view returns.
+                released[0] = True
+                return Response(
+                    stream_with_context(_maxcp_ndjson()),
+                    headers=dict(STREAM_HEADERS),
+                )
+            result = build_with_progress(
+                ms_panel, units, supporters, squads=n, catalog_ssp=catalog_ssp
+            )
             return jsonify(result)
         finally:
-            _MAXCP_INFLIGHT.release()
+            if not released[0]:
+                _MAXCP_INFLIGHT.release()
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
