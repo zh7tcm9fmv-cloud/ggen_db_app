@@ -7300,29 +7300,25 @@ display:flex;flex-direction:column;gap:12px;align-items:stretch;width:100%;min-w
   transform-origin:55px 55px;
   stroke-linecap:butt;
 }
-.tb-maxcp-progress.is-wait .tb-maxcp-ring-fill{
-  stroke-dashoffset:0.62;
-  animation:tb-maxcp-wait-spin var(--motion-dur-circular-progress,1400ms) linear infinite;
-}
-.tb-maxcp-progress.is-wait .tb-maxcp-ring-value{display:none}
-@keyframes tb-maxcp-wait-spin{
-  from{transform:rotate(-90deg)}
-  to{transform:rotate(270deg)}
-}
 .tb-maxcp-ring-value{
   position:absolute;inset:0;
   display:flex;align-items:center;justify-content:center;
   gap:1px;
   font-variant-numeric:tabular-nums;
+  font-feature-settings:"tnum" 1;
   color:#fff;
   pointer-events:none;
 }
-.tb-maxcp-ring-num{font-size:20px;font-weight:800;line-height:1}
+.tb-maxcp-ring-num{
+  font-size:20px;font-weight:800;line-height:1;
+  min-width:3ch;text-align:right;
+  font-variant-numeric:tabular-nums;
+}
 .tb-maxcp-ring-unit{font-size:12px;font-weight:700;opacity:.85}
 .tb-maxcp-progress-caption{
-  margin:0;font-size:11px;font-weight:800;letter-spacing:.06em;
-  text-transform:uppercase;color:rgba(227,236,245,.82);text-align:center;
-  max-width:16em;
+  margin:0;font-size:12px;font-weight:700;letter-spacing:.02em;
+  text-transform:none;color:rgba(227,236,245,.88);text-align:center;
+  max-width:18em;line-height:1.35;
 }
 .tb-maxcp-progress-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .tb-maxcp-progress-hide,
@@ -7343,7 +7339,6 @@ display:flex;flex-direction:column;gap:12px;align-items:stretch;width:100%;min-w
 .tb-maxcp-progress-cancel:hover{border-color:rgba(227,236,245,.4);color:#fff}
 @media(prefers-reduced-motion:reduce){
   .tb-maxcp-ring-fill{transition:none}
-  .tb-maxcp-progress.is-wait .tb-maxcp-ring-fill{animation:none}
 }
 .tb-head-actions .tb-team-panel-v{
   display:flex;
