@@ -42608,21 +42608,46 @@ def api_panel_f(unit_id):
         return jsonify({'error': str(e)}), 500
 
 
+# One in-flight Max CP per worker. The build is CPU/GIL heavy; two at once
+# starve the 4 gthread workers and make /health and browse look dead.
+_MAXCP_INFLIGHT = threading.Semaphore(1)
+_MAXCP_RSS_SHED_MB = 1400.0
+
 @app.route('/api/panel/maxcp', methods=['POST'])
 def api_panel_maxcp():
     """Build 2 Max CP squads (fused team board + supporter table CP)."""
     try:
-        body = request.get_json(silent=True) or {}
-        units = body.get('units') or []
-        supporters = body.get('supporters') or []
-        n = max(1, min(2, safe_int(body.get('squads'), 2)))
-        catalog_ssp = bool(body.get('catalog_ssp') or body.get('boost') or False)
-        if not isinstance(units, list) or not units:
-            return jsonify({'error': 'units required'}), 400
-        if not isinstance(supporters, list):
-            supporters = []
-        result = ms_panel.maxcp_build(units, supporters, squads=n, catalog_ssp=catalog_ssp)
-        return jsonify(result)
+        try:
+            import meta_synergy_rank as _msr_mc
+            rss = _msr_mc.read_process_rss_mb()
+            if rss is not None and float(rss) >= _MAXCP_RSS_SHED_MB:
+                r = jsonify({
+                    'error': 'overloaded',
+                    'message': 'Server is under memory pressure. Try Max CP again after a short wait, or after a restart.',
+                })
+                return r, 503
+        except Exception:
+            pass
+        if not _MAXCP_INFLIGHT.acquire(blocking=False):
+            r = jsonify({
+                'error': 'busy',
+                'message': 'Max CP is already running. Try again in a moment.',
+            })
+            return r, 429
+        try:
+            body = request.get_json(silent=True) or {}
+            units = body.get('units') or []
+            supporters = body.get('supporters') or []
+            n = max(1, min(2, safe_int(body.get('squads'), 2)))
+            catalog_ssp = bool(body.get('catalog_ssp') or body.get('boost') or False)
+            if not isinstance(units, list) or not units:
+                return jsonify({'error': 'units required'}), 400
+            if not isinstance(supporters, list):
+                supporters = []
+            result = ms_panel.maxcp_build(units, supporters, squads=n, catalog_ssp=catalog_ssp)
+            return jsonify(result)
+        finally:
+            _MAXCP_INFLIGHT.release()
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 

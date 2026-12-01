@@ -2427,6 +2427,12 @@ _adaptive_req_times = deque()
 # (monotonic_ts, path_bucket) — same 60s window as rpm, for /health traffic.top
 _adaptive_req_paths = deque()
 _ADAPTIVE_TICK_SEC = max(15.0, float(os.environ.get('MSY_ADAPTIVE_TICK_SEC', '30') or '30'))
+# Return already-freed glibc heap to the OS after cache shrinks. CPython otherwise
+# keeps RSS high and the 1-worker gthread process looks 'online but dead'.
+# Background adaptive tick only — never from /health.
+_MALLOC_TRIM_LAST_MONO = 0.0
+_MALLOC_TRIM_MIN_INTERVAL_SEC = max(30.0, float(os.environ.get('MSY_MALLOC_TRIM_MIN_INTERVAL_SEC', '90') or '90'))
+_MALLOC_TRIM_RSS_MB = max(1000.0, float(os.environ.get('MSY_MALLOC_TRIM_RSS_MB', '1400') or '1400'))
 
 
 def _traffic_path_bucket(path):
@@ -2644,6 +2650,22 @@ def adaptive_cache_status():
     }
 
 
+def try_release_free_heap():
+    """Return already-freed glibc arenas to the OS. Background thread only.
+
+    CPython often keeps RSS high after cache shrinks. This does not change
+    features. Never call from /health (Railway probes).
+    """
+    if not sys.platform.startswith('linux'):
+        return False
+    try:
+        import ctypes
+        libc = ctypes.CDLL('libc.so.6')
+        return bool(libc.malloc_trim(0))
+    except Exception:
+        return False
+
+
 def _adaptive_tick():
     """Apply one budget step. Shrink immediately; grow only after two calm ticks."""
     global _adaptive_band, _adaptive_pair_max, _adaptive_wpn_max, _adaptive_up_streak
@@ -2679,7 +2701,12 @@ def _adaptive_tick():
     rss_mid = rss is not None and float(rss) >= _ADAPTIVE_RSS_MID_MB
     rss_hot = rss is not None and float(rss) >= _ADAPTIVE_RSS_PRESSURE_MB
     if band == 'pressure' or rss_hot:
-        lru_keep = 24 if (rss is not None and float(rss) >= 1300.0) else 32
+        if rss is not None and float(rss) >= 1400.0:
+            lru_keep = 16
+        elif rss is not None and float(rss) >= 1300.0:
+            lru_keep = 24
+        else:
+            lru_keep = 32
         with _BSP_GROUP_LRU_LOCK:
             while len(_BSP_GROUP_LRU) > lru_keep:
                 _BSP_GROUP_LRU.popitem(last=False)
@@ -2730,6 +2757,27 @@ def _adaptive_tick():
             f'rankings_full_dropped={rankings_dropped}, rpm={rpm}, rss={rss}',
             flush=True,
         )
+    # After shrink, ask glibc to return free arenas (Linux/Railway only).
+    # No gc.collect() here — that held the GIL for seconds at ~1.5GB RSS.
+    global _MALLOC_TRIM_LAST_MONO
+    try:
+        if rss is not None and float(rss) >= _MALLOC_TRIM_RSS_MB:
+            now = time.monotonic()
+            if (now - _MALLOC_TRIM_LAST_MONO) >= _MALLOC_TRIM_MIN_INTERVAL_SEC:
+                _MALLOC_TRIM_LAST_MONO = now
+                before = float(rss)
+                if try_release_free_heap():
+                    after = read_process_rss_mb()
+                    if after is not None:
+                        aux['malloc_trim_rss'] = round(float(after), 1)
+                        freed = before - float(after)
+                        print(
+                            f'MSY malloc_trim: RSS {before:.0f}→{after:.0f} MB '
+                            f'({freed:+.0f} MB)',
+                            flush=True,
+                        )
+    except Exception:
+        pass
     return band
 
 
