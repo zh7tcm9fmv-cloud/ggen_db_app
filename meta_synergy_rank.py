@@ -2518,7 +2518,25 @@ def traffic_alert_status():
     band = adaptive_band_for(rss, rpm)
     top = traffic_top_paths(5)
     alert = None
-    if rpm >= 180:
+    # Stuck overload: pressure floor + real traffic — Dec 2026 “online but dead” class.
+    if (
+        band == 'pressure'
+        and rss is not None
+        and float(rss) >= _ADAPTIVE_RSS_PRESSURE_MB
+        and rpm >= 60
+    ):
+        alert = {
+            'level': 'overload',
+            'rpm': rpm,
+            'band': band,
+            'rss_mb': round(float(rss), 1),
+            'top': top,
+            'hint': (
+                'RSS at pressure floor under traffic — entry paths (/health, human_gate) '
+                'may time out; shed warm work / redeploy; features unchanged.'
+            ),
+        }
+    elif rpm >= 180:
         alert = {
             'level': 'high_rpm',
             'rpm': rpm,

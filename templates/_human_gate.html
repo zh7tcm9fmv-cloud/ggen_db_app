@@ -260,29 +260,55 @@
       return d;
     });
   }
-  function verify(){
-    if(st){st.hidden=false;st.textContent='…'}
+  function verifyOnce(ms){
     var ctrl=null;
     var timer=null;
     try{ctrl=new AbortController()}catch(_){ctrl=null}
     if(ctrl){
       timer=window.setTimeout(function(){
         try{ctrl.abort()}catch(_){}
-      },15000);
+      },ms||5000);
     }
-    /* One automatic retry: cold cookie jar / flaky privacy strip of Origin. */
-    postVerify(ctrl?ctrl.signal:undefined).catch(function(){
-      return new Promise(function(res){window.setTimeout(res,350)}).then(function(){
-        return postVerify(ctrl?ctrl.signal:undefined);
-      });
-    }).then(function(d){
-      if(d&&typeof d.passed!=='undefined')setVisitors(d.passed);
-      done();
-    }).catch(function(){
-      fail(copy.fail);
-    }).then(function(){
+    return postVerify(ctrl?ctrl.signal:undefined).then(function(d){
       if(timer)try{window.clearTimeout(timer)}catch(_){}
+      return d;
+    },function(err){
+      if(timer)try{window.clearTimeout(timer)}catch(_){}
+      throw err;
     });
+  }
+  function verify(){
+    if(st){st.hidden=false;st.textContent='…'}
+    /* Short attempts + limited background keep-trying after gold tap (Dec 2026:
+       origin lag left users stuck on fail). Same popup UI — no feature change. */
+    var attempt=0;
+    var maxQuick=4;
+    var maxTotal=16;
+    function again(delay){
+      return new Promise(function(res){window.setTimeout(res,delay||400)});
+    }
+    function loop(){
+      attempt+=1;
+      var budget=attempt<=2?4500:(attempt<=maxQuick?7000:10000);
+      return verifyOnce(budget).then(function(d){
+        if(d&&typeof d.passed!=='undefined')setVisitors(d.passed);
+        done();
+      }).catch(function(){
+        if(attempt<maxQuick){
+          return again(300+attempt*200).then(loop);
+        }
+        if(attempt<maxTotal){
+          /* Soft status; auto-retry so a recovering worker still unlocks. */
+          if(st){st.hidden=false;st.textContent=copy.fail}
+          return again(Math.min(8000,2000+attempt*250)).then(function(){
+            if(st){st.hidden=false;st.textContent='…'}
+            return loop();
+          });
+        }
+        fail(copy.fail);
+      });
+    }
+    loop();
   }
   function flyToWallet(btn){
     if(!wallet){

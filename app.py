@@ -710,31 +710,70 @@ def _human_gate_stats_get(*, hydrate=True):
         return _human_gate_stats_normalize(_HUMAN_GATE_STATS_CACHE or local)
 
 
-def _human_gate_stats_increment():
-    """Bump passed count by 1 (first-time verify only). Returns new total."""
+def _human_gate_stats_bump_memory():
+    """In-process +1 only — no disk I/O, no GitHub. Safe on the verify request path."""
     global _HUMAN_GATE_STATS_CACHE
-    # Ensure hydrate once so we do not clobber a higher GitHub total.
-    _human_gate_stats_get(hydrate=True)
-    path_lock = _human_gate_stats_file_path() + '.lock'
+    with _HUMAN_GATE_STATS_LOCK:
+        mem = _human_gate_stats_normalize(_HUMAN_GATE_STATS_CACHE)
+        n = int(mem.get('passed') or 0) + 1
+        _HUMAN_GATE_STATS_CACHE = {'version': 1, 'passed': n}
+        return n
+
+
+def _human_gate_stats_persist_bg(min_passed=None):
+    """Disk + optional GitHub hydrate/push — never on the verify/HTML request thread.
+
+    ``min_passed`` keeps a just-bumped total if hydrate merges a higher remote that
+    was fetched before this process's +1 landed in the shared mental model.
+    """
+    floor = 0
     try:
-        lock_cm = _SpiVotesFileLock(path_lock, timeout=6.0)
-    except NameError:
-        lock_cm = _human_gate_nullcontext()
-    with lock_cm:
-        with _HUMAN_GATE_STATS_LOCK:
-            disk = _human_gate_stats_read_disk()
-            mem = _human_gate_stats_normalize(_HUMAN_GATE_STATS_CACHE or disk)
-            n = max(int(disk.get('passed') or 0), int(mem.get('passed') or 0)) + 1
-            data = {'version': 1, 'passed': n}
-            _HUMAN_GATE_STATS_CACHE = data
+        floor = max(0, int(min_passed or 0))
+    except (TypeError, ValueError):
+        floor = 0
+
+    def _run():
+        global _HUMAN_GATE_STATS_CACHE
+        try:
+            # Merge remote once so we do not clobber a higher GitHub total forever.
+            _human_gate_stats_get(hydrate=True)
+            path_lock = _human_gate_stats_file_path() + '.lock'
             try:
-                _human_gate_stats_write_disk(data)
-            except Exception as e:
-                print(f'human_gate_stats: disk write failed: {e}')
+                lock_cm = _SpiVotesFileLock(path_lock, timeout=2.0)
+            except NameError:
+                lock_cm = _human_gate_nullcontext()
+            with lock_cm:
+                with _HUMAN_GATE_STATS_LOCK:
+                    disk = _human_gate_stats_read_disk()
+                    mem = _human_gate_stats_normalize(_HUMAN_GATE_STATS_CACHE or disk)
+                    n = max(
+                        int(disk.get('passed') or 0),
+                        int(mem.get('passed') or 0),
+                        floor,
+                    )
+                    data = {'version': 1, 'passed': n}
+                    _HUMAN_GATE_STATS_CACHE = data
+                    try:
+                        _human_gate_stats_write_disk(data)
+                    except Exception as e:
+                        print(f'human_gate_stats: disk write failed: {e}')
+            try:
+                _human_gate_stats_schedule_github_push()
+            except Exception:
+                pass
+        except Exception as e:
+            print(f'human_gate_stats: persist_bg failed: {e}')
+
     try:
-        _human_gate_stats_schedule_github_push()
-    except Exception:
-        pass
+        threading.Thread(target=_run, name='hg-stats-persist', daemon=True).start()
+    except Exception as e:
+        print(f'human_gate_stats: persist_bg schedule failed: {e}')
+
+
+def _human_gate_stats_increment():
+    """Bump passed count (first-time verify). Fast memory bump; persist off-request."""
+    n = _human_gate_stats_bump_memory()
+    _human_gate_stats_persist_bg(min_passed=n)
     return n
 
 
@@ -8938,6 +8977,20 @@ def pressure_trim_aux_caches(*, rss_mb=None):
                     info['api_evicted'] += 1
         except Exception:
             pass
+    # Drop any leftover decoded /tm+/dm boards (bytes-only serve path). Not on /health.
+    try:
+        with _api_cache_lock:
+            _mx_keys = [
+                k for k in list(_api_cache.keys())
+                if str(k).startswith(('tag_matrix_', 'debuff_matrix_'))
+            ]
+            for k in _mx_keys:
+                _api_cache.pop(k, None)
+            if _mx_keys:
+                info['matrix_api_cache_dropped'] = len(_mx_keys)
+                info['api_evicted'] = int(info.get('api_evicted') or 0) + len(_mx_keys)
+    except Exception:
+        pass
     return info
 
 
@@ -21333,6 +21386,53 @@ def _build_browse_list_performance_caches():
 _BROWSE_LIST_CACHE_SCHEDULE_LOCK = threading.Lock()
 
 
+def _boot_secondary_prewarm_wait(label, *, max_wait_s=90.0, poll_s=2.5):
+    """Pause secondary boot warm while RSS/rpm are in pressure (Dec 2026).
+
+    Browse char/unit warm stays immediate. Timeline / What's New / BSP preload wait
+    so deploy cutover + traffic does not stack a multi‑GB RSS spike on one gthread
+    worker. Features unchanged — only *when* warm runs. Always returns (caller runs).
+    """
+    try:
+        import meta_synergy_rank as _msr_pw
+    except Exception:
+        return
+    t0 = time.time()
+    deadline = t0 + max(5.0, float(max_wait_s or 90.0))
+    while time.time() < deadline:
+        try:
+            rss = _msr_pw.read_process_rss_mb()
+            rpm = int(_msr_pw._adaptive_requests_per_min() or 0)
+            press = float(getattr(_msr_pw, '_ADAPTIVE_RSS_PRESSURE_MB', 1250) or 1250)
+            mid = float(getattr(_msr_pw, '_ADAPTIVE_RSS_MID_MB', 1100) or 1100)
+            band = _msr_pw.adaptive_band_for(rss, rpm)
+        except Exception:
+            return
+        # Calm enough: below pressure RSS and not in a request storm.
+        rss_ok = rss is None or float(rss) < press
+        rpm_ok = rpm < 80
+        if band != 'pressure' and rss_ok and (rpm_ok or (rss is not None and float(rss) < mid)):
+            waited = time.time() - t0
+            if waited >= 0.5:
+                print(
+                    f'{label}: secondary prewarm slot after {waited:.0f}s '
+                    f'(rss={None if rss is None else round(float(rss), 1)} rpm={rpm} band={band})',
+                    flush=True,
+                )
+            return
+        time.sleep(max(0.5, float(poll_s or 2.5)))
+    try:
+        rss = _msr_pw.read_process_rss_mb()
+        rpm = int(_msr_pw._adaptive_requests_per_min() or 0)
+    except Exception:
+        rss, rpm = None, 0
+    print(
+        f'{label}: secondary prewarm proceeding after {time.time() - t0:.0f}s wait '
+        f'(rss={None if rss is None else round(float(rss), 1)} rpm={rpm})',
+        flush=True,
+    )
+
+
 def _schedule_browse_list_performance_caches():
     """Build browse row caches in a background thread — never block gunicorn bind / HTML."""
     global _BROWSE_LIST_CACHE_BUILDING
@@ -21355,11 +21455,14 @@ def _schedule_browse_list_performance_caches():
         finally:
             _BROWSE_LIST_CACHE_BUILDING = False
             _BROWSE_LIST_CACHE_READY.set()
+        # Secondary warm — wait out deploy RSS/rpm spikes first (same payloads, later).
+        _boot_secondary_prewarm_wait('browse-secondary')
         # Stages after browse is ready — must not delay /health or char/unit paint.
         try:
             _prewarm_default_browse_list_api_caches(stages_only=True)
         except Exception as e:
             print(f'Browse list stage prewarm skipped: {e}')
+        _boot_secondary_prewarm_wait('timeline-prewarm', max_wait_s=60.0)
         # /tl cold build is multi-second per locale — warm after stages so first open is snappy.
         try:
             _prewarm_banner_timeline_caches()
@@ -22533,19 +22636,8 @@ def health_check():
             mem['bsp_unit_count'] = int(_bsp_stub.get('unit_count') or 0)
     except Exception:
         pass
-    # Published /tm+/dm serve gzip bytes only — drop any leftover decoded boards from `_api_cache`.
-    try:
-        with _api_cache_lock:
-            _mx_keys = [
-                k for k in _api_cache
-                if str(k).startswith(('tag_matrix_', 'debuff_matrix_'))
-            ]
-            for k in _mx_keys:
-                _api_cache.pop(k, None)
-        if _mx_keys:
-            mem['matrix_api_cache_dropped'] = len(_mx_keys)
-    except Exception:
-        pass
+    # Matrix decoded-board eviction lives in pressure_trim_aux_caches (adaptive tick),
+    # not on /health — Railway probes must stay cheap under GIL pressure (Dec 2026).
     mem['api_cache_keys'] = len(_api_cache)
     try:
         with _HTTP_JSON_BODY_CACHE_LOCK:
@@ -22618,7 +22710,8 @@ def api_human_gate_verify():
         already = bool(_human_gate_cookie_ok())
     except Exception:
         already = False
-    # Never block entry on stats I/O — cookie issue is the product; counter is best-effort.
+    # Cookie first — never block entry on disk lock / GitHub hydrate (Dec 2026 outage:
+    # verify waited on stats I/O while the gthread worker was saturated → stuck Haro gate).
     passed = 0
     try:
         passed = int((_human_gate_stats_get(hydrate=False) or {}).get('passed') or 0)
@@ -22626,9 +22719,13 @@ def api_human_gate_verify():
         passed = 0
     if not already:
         try:
-            passed = int(_human_gate_stats_increment() or passed)
+            passed = int(_human_gate_stats_bump_memory() or passed)
         except Exception as e:
-            print(f'human_gate_stats: increment failed: {e}')
+            print(f'human_gate_stats: bump failed: {e}')
+        try:
+            _human_gate_stats_persist_bg(min_passed=passed)
+        except Exception:
+            pass
     r = make_response(jsonify({'ok': True, 'enabled': True, 'passed': passed}))
     r.headers['Cache-Control'] = 'no-store'
     try:
@@ -43751,8 +43848,24 @@ def serve_spa(path):
     return _serve_index()
 # Browse caches + BSP catalog in background threads — do not block import / boot ready.
 _start_browse_cache_warmup()
+
+
+def _preload_bsp_published_cache_deferred():
+    """Load Top 10 catalog after browse is ready and RSS/rpm allow a warm slot.
+
+    Parallel BSP+browse prewarm at import spiked live RSS ~3GB under traffic
+    (Dec 2026) while the gate/health path starved. Same catalog — deferred only.
+    """
+    try:
+        _BROWSE_LIST_CACHE_READY.wait(timeout=180.0)
+    except Exception:
+        pass
+    _boot_secondary_prewarm_wait('bsp-preload', max_wait_s=120.0)
+    _preload_bsp_published_cache_bg()
+
+
 threading.Thread(
-    target=_preload_bsp_published_cache_bg,
+    target=_preload_bsp_published_cache_deferred,
     name='bsp-published-preload',
     daemon=True,
 ).start()
