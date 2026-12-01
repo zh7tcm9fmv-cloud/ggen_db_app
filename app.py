@@ -42675,6 +42675,8 @@ def api_panel_f(unit_id):
 
 # One in-flight Max CP per worker. The build is CPU/GIL heavy; two at once
 # starve the 4 gthread workers and make /health and browse look dead.
+# Rank-then-deep + bag cache keep holds short so promotion traffic can share
+# the single slot without multi-minute queues.
 _MAXCP_INFLIGHT = threading.Semaphore(1)
 _MAXCP_RSS_SHED_MB = 1400.0
 
@@ -42682,6 +42684,42 @@ _MAXCP_RSS_SHED_MB = 1400.0
 def api_panel_maxcp():
     """Build 2 Max CP squads (fused team board + supporter table CP)."""
     try:
+        body = request.get_json(silent=True) or {}
+        units = body.get('units') or []
+        supporters = body.get('supporters') or []
+        n = max(1, min(2, safe_int(body.get('squads'), 2)))
+        catalog_ssp = bool(body.get('catalog_ssp') or body.get('boost') or False)
+        if not isinstance(units, list) or not units:
+            return jsonify({'error': 'units required'}), 400
+        if not isinstance(supporters, list):
+            supporters = []
+
+        from maxcp_fast import bag_fingerprint, cache_get
+        from maxcp_progress import STREAM_HEADERS, build_with_progress, iter_ndjson
+
+        fp = bag_fingerprint(units, supporters, squads=n, catalog_ssp=catalog_ssp)
+        cached = cache_get(fp)
+        accept = (request.headers.get('Accept') or '').lower()
+        flag = body.get('progress')
+        want_stream = (
+            'application/x-ndjson' in accept
+            or 'text/event-stream' in accept
+            or flag in (True, 1, '1', 'true', 'yes')
+        )
+        # Cache hits skip the semaphore — identical bags must not block the site.
+        if cached is not None:
+            out = dict(cached)
+            out['cached'] = True
+            if want_stream:
+                def _maxcp_cached():
+                    yield (json.dumps({'type': 'progress', 'phase': 'done', 'pct': 94, 'cached': True}, separators=(',', ':')) + '\n').encode('utf-8')
+                    yield (json.dumps({'type': 'result', 'data': out}, separators=(',', ':')) + '\n').encode('utf-8')
+                return Response(
+                    stream_with_context(_maxcp_cached()),
+                    headers=dict(STREAM_HEADERS),
+                )
+            return jsonify(out)
+
         try:
             import meta_synergy_rank as _msr_mc
             rss = _msr_mc.read_process_rss_mb()
@@ -42690,6 +42728,7 @@ def api_panel_maxcp():
                     'error': 'overloaded',
                     'message': 'Server is under memory pressure. Try Max CP again after a short wait, or after a restart.',
                 })
+                r.headers['Retry-After'] = '15'
                 return r, 503
         except Exception:
             pass
@@ -42698,26 +42737,10 @@ def api_panel_maxcp():
                 'error': 'busy',
                 'message': 'Max CP is already running. Try again in a moment.',
             })
+            r.headers['Retry-After'] = '5'
             return r, 429
         released = [False]
         try:
-            body = request.get_json(silent=True) or {}
-            units = body.get('units') or []
-            supporters = body.get('supporters') or []
-            n = max(1, min(2, safe_int(body.get('squads'), 2)))
-            catalog_ssp = bool(body.get('catalog_ssp') or body.get('boost') or False)
-            if not isinstance(units, list) or not units:
-                return jsonify({'error': 'units required'}), 400
-            if not isinstance(supporters, list):
-                supporters = []
-            accept = (request.headers.get('Accept') or '').lower()
-            flag = body.get('progress')
-            want_stream = (
-                'application/x-ndjson' in accept
-                or 'text/event-stream' in accept
-                or flag in (True, 1, '1', 'true', 'yes')
-            )
-            from maxcp_progress import STREAM_HEADERS, build_with_progress, iter_ndjson
             if want_stream:
                 def _maxcp_ndjson():
                     try:
@@ -42734,7 +42757,7 @@ def api_panel_maxcp():
                     headers=dict(STREAM_HEADERS),
                 )
             result = build_with_progress(
-                ms_panel, units, supporters, squads=n, catalog_ssp=catalog_ssp
+                ms_panel, units, supporters, squads=n, catalog_ssp=catalog_ssp, fingerprint=fp
             )
             return jsonify(result)
         finally:
