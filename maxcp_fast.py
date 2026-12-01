@@ -64,7 +64,7 @@ def bag_fingerprint(
         "n": int(squads or 2),
         "c": 1 if catalog_ssp else 0,
         "xd": 1 if exclude_durability else 0,
-        "v": 9,  # bump when algorithm changes
+        "v": 10,  # bump when algorithm changes (v10: SD linked pilots exclusive)
     }
     raw = json.dumps(payload, separators=(",", ":"), ensure_ascii=True)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:40]

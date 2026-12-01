@@ -17415,6 +17415,23 @@ if(String(m.name||'').toUpperCase()==='SD')return true;
 }
 return false;
 }
+/** m_linked_character_unit pilots — only their paired unit (SD exclusive bind). */
+function _tbCharLinkedUnitId(row){
+if(!row)return '';
+const lu=row.linked_unit_id||(row.linked_unit&&row.linked_unit.id)||'';
+if(lu&&String(lu)!=='0')return String(lu);
+if(row.is_sd_linked){
+const rec=row.recommend_unit_id||(row.recommend_unit&&row.recommend_unit.id)||'';
+if(rec&&String(rec)!=='0')return String(rec);
+}
+return '';
+}
+function _tbCharAllowedOnUnit(charRow,unitData){
+const lu=_tbCharLinkedUnitId(charRow);
+if(!lu)return true;
+const uid=String((unitData&&unitData.id)||'');
+return !!uid&&uid===lu;
+}
 function tbSlotClick(key){
 initTeamBuilder();
 if(S.tb.rearrange){tbRearrangeTap(key);return}
@@ -19293,6 +19310,12 @@ const pType=S.tb.picker.type;
 const q=String(document.getElementById('tbPickerSearch').value||'').trim().toLowerCase();
 let rows=S.tb.picker.rows||[];
 if(tbWantUseCollections()&&(pType==='unit'||pType==='supporter')){const owned=_tbCollectionsOwned();const bag=pType==='unit'?owned.units:owned.supporters;rows=rows.filter(r=>r&&r.id!=null&&bag[String(r.id)]!=null&&bag[String(r.id)]!=='')}
+/* SD / linked pilots only appear for their paired unit. */
+if(pType==='character'&&S.tb.picker.slotKey!=null){
+const _sl=_tbSquFromKey(S.tb.picker.slotKey).slots[_tbIdxFromKey(S.tb.picker.slotKey)];
+const _ud=_sl&&_sl.unitData;
+rows=rows.filter(r=>_tbCharAllowedOnUnit(r,_ud));
+}
 if(q&&pType!=='unit'&&pType!=='character'&&pType!=='supporter'){
 rows=rows.filter(r=>_tbPickerRowSearchHay(r).includes(q));
 }else if(q&&pType==='supporter'){
@@ -19433,7 +19456,7 @@ await tbAutoFillEmptyOptionParts({skipRender:true});
 }catch(_){}
 }else if(type==='character'){
 if(_tbUnitIsSd(sl.unitData)){renderTeamBuilder();return}
-try{const d=await fetchDetailPayload('character',sid,{});if(d&&!d.error){sl.charId=sid;sl.charData=d;_tbSyncSlotCondPassives(sl)}}catch(_){}
+try{const d=await fetchDetailPayload('character',sid,{});if(d&&!d.error){if(!_tbCharAllowedOnUnit(d,sl.unitData)){renderTeamBuilder();return}sl.charId=sid;sl.charData=d;_tbSyncSlotCondPassives(sl)}}catch(_){}
 }else if(type==='option'){
 const hit=rowsSnap.find(x=>String(x.id)===String(sid));
 if(hit){

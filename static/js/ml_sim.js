@@ -4631,6 +4631,15 @@
         var recUid = String(u.recommend_unit_id || (u.recommend_unit && u.recommend_unit.id) || '');
         if (recUid && recUid !== '0' && owned[recUid] == null) return false;
       }
+      /* SD / linked pilots may only ride their paired unit (m_linked_character_unit). */
+      if (kind === 'character') {
+        var linkedUid = String(u.linked_unit_id || (u.is_sd_linked ? (u.recommend_unit_id || (u.recommend_unit && u.recommend_unit.id) || '') : '') || '');
+        if (linkedUid && linkedUid !== '0') {
+          var slotUnit = forceOf(side).slots[idx];
+          var slotUid = slotUnit && slotUnit.unitId != null ? String(slotUnit.unitId) : '';
+          if (!slotUid || slotUid !== linkedUid) return false;
+        }
+      }
       if (kind === 'option' && isSsrOpRow(u) && usedSsr[String(u.id)]) return false;
       /* Same side: one copy of each unit / pilot (enemy↔ally may still match). */
       if (kind === 'unit' && usedUnits[String(u.id)]) return false;
@@ -4748,6 +4757,8 @@
         var pickRecUid = String(row.recommend_unit_id || (row.recommend_unit && row.recommend_unit.id) || '');
         if (pickRecUid && pickRecUid !== '0' && ownedMap()[pickRecUid] == null) return;
       }
+      var pickLinked = String(row.linked_unit_id || (row.is_sd_linked ? (row.recommend_unit_id || (row.recommend_unit && row.recommend_unit.id) || '') : '') || '');
+      if (pickLinked && pickLinked !== '0' && String(slCh.unitId) !== pickLinked) return;
       slCh.charId = String(row.id);
       slCh.charName = row.name || String(row.id);
       slCh.charThum = row.thum || row.portrait || '';
