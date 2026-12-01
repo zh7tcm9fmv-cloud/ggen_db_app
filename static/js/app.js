@@ -18769,8 +18769,13 @@ async function _tbPostMaxCp(units,supporters,opts){
         let retryAfter=0;
         try{const j=await r.json();code=(j&&j.error)||'';msg=(j&&j.message)||''}catch(_){}
         try{retryAfter=parseInt(r.headers.get('Retry-After')||'0',10)||0}catch(_){}
-        const key=r.status===429?'tb_max_cp_busy':r.status===503?'tb_max_cp_overloaded':(r.status===502||r.status===504)?'tb_max_cp_timeout':'tb_max_cp_fail';
-        const canRetry=attempt<maxAttempts&&(r.status===429||r.status===503);
+        /* Only real RSS-shed overloaded → memory-pressure copy. Other 503s (proxy/gateway) were
+           mislabeled as memory pressure while the ring kept climbing on the wait animation. */
+        let key='tb_max_cp_fail';
+        if(r.status===429||code==='busy')key='tb_max_cp_busy';
+        else if(code==='overloaded'||(r.status===503&&/memory pressure/i.test(String(msg||''))))key='tb_max_cp_overloaded';
+        else if(r.status===502||r.status===503||r.status===504)key='tb_max_cp_timeout';
+        const canRetry=attempt<maxAttempts&&(r.status===429||r.status===503||code==='busy'||code==='overloaded');
         if(canRetry){
           const waitMs=Math.max(1500,Math.min(12000,(retryAfter>0?retryAfter:5)*1000));
           const waitMsg=(t(key)||msg||t('tb_max_cp_busy')||'Busy')+'…';
