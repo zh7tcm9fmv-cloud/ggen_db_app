@@ -5,7 +5,10 @@ from __future__ import annotations
 import json
 import queue
 import threading
+import time
 from typing import Any, Callable, Dict, Iterator, Optional
+
+from maxcp_speed import install_maxcp_speedups
 
 
 def _emit(cb: Optional[Callable], payload: Dict[str, Any]) -> None:
@@ -53,6 +56,8 @@ def build_with_progress(
         frac = min(1.0, counters['i'] / float(est))
         squad_n = min(n_sq, 1 + (counters['i'] - 1) // max(1, n_sup))
         report('search', 24.0 + 58.0 * frac, squad=squad_n, step=counters['i'], steps=est)
+        # Yield the GIL so browse /health can run during a long search.
+        time.sleep(0)
         return out
 
     def repair(*args, **kwargs):
@@ -76,7 +81,9 @@ def build_with_progress(
 
     report('prep', 22)
     hooked = []
+    restore_speed = None
     try:
+        restore_speed = install_maxcp_speedups(ms_panel)
         for name in names:
             fn = getattr(ms_panel, name, None)
             if not callable(fn):
@@ -93,6 +100,11 @@ def build_with_progress(
         for name in hooked:
             try:
                 setattr(ms_panel, name, orig[name])
+            except Exception:
+                pass
+        if restore_speed is not None:
+            try:
+                restore_speed()
             except Exception:
                 pass
 
