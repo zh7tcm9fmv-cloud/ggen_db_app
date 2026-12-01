@@ -212,7 +212,6 @@ html[data-ui-lang="HK"] .collections-page.collections-15 .collections-stat-lim-b
 .collections-page.collections-15 .collections-gauge,
 .collections-page.collections-15 .collections-stat,
 .collections-page.collections-15 .collections-toolbar,
-.collections-page.collections-15 .collections-share-bar,
 .collections-page.collections-15 .collections-census-panel{
   border-radius:0;
   clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
@@ -222,6 +221,32 @@ html[data-ui-lang="HK"] .collections-page.collections-15 .collections-stat-lim-b
     rgba(9,20,39,.92); background:
     radial-gradient(in oklch, 120% 80% at 10% 0%,rgba(0,217,255,.08),transparent 55%),
     rgba(9,20,39,.92);
+}
+/* Chamfer lives on a background layer so Saved Collections frames and the Max CP
+   pop-scale card are not clipped on the sides. */
+.collections-page.collections-15 .collections-share-bar{
+  position:relative;
+  z-index:0;
+  border-radius:0;
+  border-color:transparent;
+  background:transparent;
+  overflow:visible;
+  padding:12px 14px 16px;
+  box-sizing:border-box;
+}
+.collections-page.collections-15 .collections-share-bar::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+  background:
+    radial-gradient(120% 80% at 10% 0%,rgba(0,217,255,.08),transparent 55%),
+    rgba(9,20,39,.92); background:
+    radial-gradient(in oklch, 120% 80% at 10% 0%,rgba(0,217,255,.08),transparent 55%),
+    rgba(9,20,39,.92);
+  box-shadow:inset 0 0 0 1px rgba(0,217,255,.28);
 }
 .collections-page.collections-15 .collections-gauge::before,
 .collections-page.collections-15 .collections-gauge::after{
@@ -373,4 +398,19 @@ html[data-ui-lang="HK"] .collections-page.collections-15 .collections-stat-lim-b
 .collections-page.collections-15 .col-save-fan-item:hover,
 .collections-page.collections-15 .col-save-fan-item:focus-visible{
   border-color:rgba(0,217,255,.55);color:#fff;
+}
+
+.collections-page.collections-15 .collections-save-row.is-maxcp-ask{
+  border-radius:0;
+  box-shadow:0 0 0 2px rgba(0,217,255,.8);
+  background:rgba(0,217,255,.08);
+}
+.collections-page.collections-15 .collections-maxcp-popup{
+  border-radius:0;
+  background:
+    radial-gradient(120% 80% at 10% 0%,rgba(0,217,255,.10),transparent 55%),
+    rgba(9,20,39,.98); background:
+    radial-gradient(in oklch, 120% 80% at 10% 0%,rgba(0,217,255,.10),transparent 55%),
+    rgba(9,20,39,.98);
+  border-color:rgba(0,217,255,.5);
 }

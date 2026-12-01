@@ -26,6 +26,9 @@
   /* Takayu circular-progress: 1400ms easeInOutCubic, stroke from 12 o'clock */
   --motion-ease-in-out-cubic:cubic-bezier(0.65,0,0.35,1);
   --motion-dur-circular-progress:1400ms;
+  /* Takayu pop-scale: 520ms, scale 5% → 116% at 374ms → 100%. Named easing easeOutBack. */
+  --motion-ease-pop-scale:cubic-bezier(.34,1.56,.64,1);
+  --motion-dur-pop-scale:520ms;
   --motion-dur-modal:320ms;
   /* Detail morph off for now (owner) — keep tokens for a future snappy recipe. */
   --motion-dur-modal-morph:0ms;
@@ -41,6 +44,19 @@
   --motion-interactive:border-color var(--motion-dur-quick) var(--motion-ease-standard),color var(--motion-dur-quick) var(--motion-ease-standard),background var(--motion-dur-quick) var(--motion-ease-standard),background-color var(--motion-dur-quick) var(--motion-ease-standard),box-shadow var(--motion-dur-quick) var(--motion-ease-standard),transform var(--motion-dur-quick) var(--motion-ease-standard),opacity var(--motion-dur-quick) var(--motion-ease-standard),filter var(--motion-dur-quick) var(--motion-ease-standard);
   /* Alias legacy token — never transition:all (paint-cost / surprise props) */
   --transition:var(--motion-interactive);
+}
+
+/* —— Takayu pop-scale (catalog) — 0ms scale 5 / opacity 0 · 374ms scale 116 · 520ms scale 100 —— */
+@keyframes ggen-pop-scale{
+  0%{transform:scale(0.05);opacity:0}
+  72%{transform:scale(1.16);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  @keyframes ggen-pop-scale{
+    0%{transform:none;opacity:1}
+    100%{transform:none;opacity:1}
+  }
 }
 
 /* —— Takayu glitch-in (catalog) — Special Ops mode enter —— */

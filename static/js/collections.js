@@ -197,6 +197,7 @@
       maxcp_shortcut: 'Max CP',
       maxcp_shortcut_tip: 'Find max CP squads in Team Builder from this saved collection',
       maxcp_ask: 'Would you like to find out your max CP squads?',
+      maxcp_ask_body: 'Reaching 500k CP would net you 100 gems from the missions, and you can reach higher profile achievements.',
       maxcp_ask_yes: 'Yes',
       maxcp_ask_no: 'Not now',
       special_design: 'Special Design',
@@ -353,6 +354,7 @@
       maxcp_shortcut: '最大CP',
       maxcp_shortcut_tip: 'この保存済みコレクションでチーム編成を開き、最大CP編成を確認する',
       maxcp_ask: '最大CP編成を確認しますか？',
+      maxcp_ask_body: 'CP 50万に到達すると、ミッションからダイヤ100個を獲得でき、より上位のプロフィール実績にも届きます。',
       maxcp_ask_yes: 'はい',
       maxcp_ask_no: 'いまはしない',
       special_design: '特設デザイン',
@@ -507,6 +509,7 @@
       maxcp_shortcut: '最大 CP',
       maxcp_shortcut_tip: '以這份已儲存收藏開啟隊伍編成，查看最大 CP 隊伍',
       maxcp_ask: '要查看你的最大 CP 隊伍嗎？',
+      maxcp_ask_body: '達到 50 萬 CP 可從任務獲得 100 顆鑽石，也能解鎖更高的個人檔案成就。',
       maxcp_ask_yes: '好',
       maxcp_ask_no: '暫時不要',
       special_design: '特別設計',
@@ -661,6 +664,7 @@
       maxcp_shortcut: '最大 CP',
       maxcp_shortcut_tip: '以這份已儲存收藏開啟隊伍編成，查看最大 CP 隊伍',
       maxcp_ask: '要查看你的最大 CP 隊伍嗎？',
+      maxcp_ask_body: '達到 50 萬 CP 可從任務獲得 100 顆鑽石，也能解鎖更高的個人檔案成就。',
       maxcp_ask_yes: '好',
       maxcp_ask_no: '暫時不要',
       special_design: '特別設計',
@@ -810,6 +814,7 @@
       maxcp_shortcut: '최대 CP',
       maxcp_shortcut_tip: '이 저장된 컬렉션으로 팀 빌더를 열고 최대 CP 스쿼드를 확인합니다',
       maxcp_ask: '최대 CP 스쿼드를 확인할까요?',
+      maxcp_ask_body: 'CP 50만에 도달하면 미션에서 다이아 100개를 받을 수 있고, 더 높은 프로필 업적에도 닿을 수 있습니다.',
       maxcp_ask_yes: '예',
       maxcp_ask_no: '나중에',
       special_design: '특별 디자인',
@@ -1523,6 +1528,7 @@
     setText('colShareSaveSlotLbl', t('share_save_slot'));
     setText('colShareSaveConfirm', t('share_save_confirm'));
     setText('colShareSaveSkip', t('share_save_skip'));
+    syncMaxCpAskUi();
     var shareSaveName = document.getElementById('colShareSaveName');
     if (shareSaveName) shareSaveName.placeholder = t('save_slot_ph');
     renderSaveSlots();
@@ -6032,6 +6038,10 @@
   function renderSaveSlots() {
     var host = document.getElementById('colSavesList');
     if (!host) return;
+    var overlay = document.getElementById('colMaxCpOverlay');
+    if (overlay && host.contains(overlay) && overlay.parentNode) {
+      overlay.parentNode.insertBefore(overlay, host.nextSibling);
+    }
     var slots = readSaveSlots();
     host.innerHTML = slots
       .map(function (slot, i) {
@@ -6085,6 +6095,7 @@
         );
       })
       .join('');
+    placeMaxCpAsk();
   }
 
   function refreshShareSaveSlotOptions(preferredIdx) {
@@ -6179,14 +6190,63 @@
     );
   }
 
+  function parkMaxCpAsk() {
+    var overlay = document.getElementById('colMaxCpOverlay');
+    var host = document.getElementById('colSavesList');
+    if (!overlay || !host || !host.parentNode) return;
+    if (overlay.parentNode !== host.parentNode || overlay.previousElementSibling !== host) {
+      host.parentNode.insertBefore(overlay, host.nextSibling);
+    }
+  }
+
+  function placeMaxCpAsk() {
+    var overlay = document.getElementById('colMaxCpOverlay');
+    if (!overlay) return;
+    document.querySelectorAll('.collections-save-row.is-maxcp-ask').forEach(function (row) {
+      row.classList.remove('is-maxcp-ask');
+    });
+    if (overlay.hidden || !overlay.classList.contains('is-open')) {
+      parkMaxCpAsk();
+      return;
+    }
+    var idx = overlay.getAttribute('data-maxcp-idx');
+    var row = idx != null ? document.querySelector('.collections-save-row[data-slot="' + String(idx) + '"]') : null;
+    if (row) {
+      row.classList.add('is-maxcp-ask');
+      if (overlay.previousElementSibling !== row) row.after(overlay);
+    } else {
+      parkMaxCpAsk();
+    }
+  }
+
+  function syncMaxCpAskUi() {
+    var overlay = document.getElementById('colMaxCpOverlay');
+    if (!overlay) return;
+    var title = document.getElementById('colMaxCpAskTitle');
+    if (title) title.textContent = t('maxcp_ask');
+    var body = document.getElementById('colMaxCpAskBody');
+    if (body) body.textContent = t('maxcp_ask_body');
+    var yes = document.getElementById('colMaxCpAskYes');
+    if (yes) yes.textContent = t('maxcp_ask_yes');
+    var no = document.getElementById('colMaxCpAskNo');
+    if (no) no.textContent = t('maxcp_ask_no');
+    var close = document.getElementById('colMaxCpAskClose');
+    if (close) close.setAttribute('aria-label', t('close') || t('alipay_close') || 'Close');
+    var img = overlay.querySelector('.col-maxcp-modal-ic');
+    if (img) img.src = maxCpIconUrl();
+    placeMaxCpAsk();
+  }
+
   function hideMaxCpAsk() {
     var overlay = document.getElementById('colMaxCpOverlay');
     if (!overlay) return;
     overlay.classList.remove('is-open');
+    overlay.classList.remove('is-pop');
     overlay.classList.remove('active');
     overlay.hidden = true;
     overlay.setAttribute('aria-hidden', 'true');
     overlay.removeAttribute('data-maxcp-idx');
+    parkMaxCpAsk();
     document.querySelectorAll('.collections-save-row.is-maxcp-ask').forEach(function (row) {
       row.classList.remove('is-maxcp-ask');
     });
@@ -6218,27 +6278,18 @@
     var overlay = document.getElementById('colMaxCpOverlay');
     if (!overlay) return;
     overlay.setAttribute('data-maxcp-idx', String(idx));
-    var title = document.getElementById('colMaxCpAskTitle');
-    if (title) title.textContent = t('maxcp_ask');
-    var yes = document.getElementById('colMaxCpAskYes');
-    if (yes) yes.textContent = t('maxcp_ask_yes');
-    var no = document.getElementById('colMaxCpAskNo');
-    if (no) no.textContent = t('maxcp_ask_no');
-    var close = document.getElementById('colMaxCpAskClose');
-    if (close) close.setAttribute('aria-label', t('alipay_close') || 'Close');
-    var img = overlay.querySelector('.col-maxcp-modal-ic');
-    if (img) img.src = maxCpIconUrl();
     var saves = document.getElementById('colSaves');
     if (saves) saves.open = true;
-    document.querySelectorAll('.collections-save-row.is-maxcp-ask').forEach(function (row) {
-      row.classList.remove('is-maxcp-ask');
-    });
-    var row = document.querySelector('.collections-save-row[data-slot="' + String(idx) + '"]');
-    if (row) row.classList.add('is-maxcp-ask');
     overlay.hidden = false;
+    overlay.classList.remove('is-open');
+    overlay.classList.remove('is-pop');
+    overlay.classList.remove('active');
+    void overlay.offsetWidth;
     overlay.classList.add('is-open');
+    overlay.classList.add('is-pop');
     overlay.classList.add('active');
     overlay.setAttribute('aria-hidden', 'false');
+    syncMaxCpAskUi();
     document.addEventListener('keydown', onMaxCpAskEsc, true);
     try {
       overlay.scrollIntoView({ block: 'nearest', behavior: 'smooth' });

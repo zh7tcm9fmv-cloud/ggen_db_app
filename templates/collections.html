@@ -278,14 +278,17 @@ Never share account credentials with any third-party site</p>
         <span id="colSavesTitle">Saved Collections</span>
       </summary>
       <div id="colSavesList" class="collections-saves-body"></div>
-      <div class="collections-maxcp-toast" id="colMaxCpOverlay" hidden aria-hidden="true" role="status" aria-live="polite" aria-labelledby="colMaxCpAskTitle">
+      <div class="collections-maxcp-popup" id="colMaxCpOverlay" hidden aria-hidden="true" role="dialog" aria-modal="false" aria-live="polite" aria-labelledby="colMaxCpAskTitle" aria-describedby="colMaxCpAskBody">
         <img class="col-maxcp-modal-ic" src="/static/images/UI/Profile/profile_achievements_list_icon_enhance.webp" alt="" width="20" height="14" decoding="async">
-        <p class="collections-maxcp-toast-msg" id="colMaxCpAskTitle">Would you like to find out your max CP squads?</p>
-        <div class="collections-maxcp-toast-actions">
+        <div class="collections-maxcp-popup-copy">
+          <p class="collections-maxcp-popup-title" id="colMaxCpAskTitle">Would you like to find out your max CP squads?</p>
+          <p class="collections-maxcp-popup-body" id="colMaxCpAskBody">Reaching 500k CP would net you 100 gems from the missions, and you can reach higher profile achievements.</p>
+        </div>
+        <div class="collections-maxcp-popup-actions">
           <button type="button" class="collections-btn collections-btn--save" id="colMaxCpAskYes">Yes</button>
           <button type="button" class="collections-btn" id="colMaxCpAskNo">Not now</button>
         </div>
-        <button type="button" class="collections-maxcp-toast-close" id="colMaxCpAskClose" aria-label="Close">×</button>
+        <button type="button" class="collections-maxcp-popup-close" id="colMaxCpAskClose" aria-label="Close">×</button>
       </div>
     </details>
   </div>
