@@ -18377,15 +18377,12 @@ function _tbNoteMaxCpServerProgress(ev){
   box.setAttribute('aria-hidden','false');
   void _tbAnimateMaxCpProgressTo(pct,{caption:st.caption});
 }
-/* Search deadline: long enough for live runs (local ~13s warm / ~35s cold;
-   live can be slower under load) but short of the 120s gunicorn worker
-   timeout, which still feels like "forever". Soft 75s, one brief extension
-   if NDJSON progress is still arriving, absolute ceiling 90s. A silent
-   stream after it had been live is treated as stuck. */
-const TB_MAXCP_SEARCH_SOFT_MS=75000;
-const TB_MAXCP_SEARCH_ABS_MS=90000;
-const TB_MAXCP_SEARCH_STALL_MS=20000;
-const TB_MAXCP_SEARCH_EXTEND_GRACE_MS=5000;
+/* Do not abort a still-running search because NDJSON went quiet.
+   A supporter pass can take well over 20s with no progress events; that
+   used to fire the timeout card at a mid-ring percent (e.g. 35%) while
+   the request was still in flight. Last-resort hang guard only, and only
+   far past gunicorn's 120s, when the connection is likely already dead. */
+const TB_MAXCP_SEARCH_HANG_MS=180000;
 function _tbClearMaxCpSearchDeadline(){
   const t=S.tb&&S.tb._maxCpDeadlineTimer;
   if(t)try{clearInterval(t)}catch(_){}
@@ -18455,20 +18452,7 @@ function _tbArmMaxCpSearchDeadline(){
     const now=_tbMaxCpNow();
     const t0=(st&&st.searchT0)||armedAt;
     const elapsed=now-t0;
-    if(st&&st.serverLive&&(now-(st.serverEventAt||0))>=TB_MAXCP_SEARCH_STALL_MS){
-      _tbTimeoutMaxCpSearch();
-      return;
-    }
-    if(elapsed>=TB_MAXCP_SEARCH_ABS_MS){
-      _tbTimeoutMaxCpSearch();
-      return;
-    }
-    if(elapsed>=TB_MAXCP_SEARCH_SOFT_MS){
-      const recent=st&&st.serverLive&&(now-(st.serverEventAt||0))<TB_MAXCP_SEARCH_EXTEND_GRACE_MS;
-      if(recent&&st&&!st.searchExtended){
-        st.searchExtended=true;
-        return;
-      }
+    if(elapsed>=TB_MAXCP_SEARCH_HANG_MS){
       _tbTimeoutMaxCpSearch();
     }
   };
