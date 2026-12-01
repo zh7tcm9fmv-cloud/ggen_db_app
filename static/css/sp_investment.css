@@ -727,6 +727,12 @@ html.spi-modal-open body.spi-page {
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   box-shadow: var(--shadow-surface);
 }
+/* Author display:flex beats UA [hidden] — soft search must actually hide cards. */
+.spi-card[hidden],
+.spi-role-group[hidden],
+.spi-bucket[hidden] {
+  display: none !important;
+}
 .spi-card:hover,
 .spi-card.is-db-selected {
   border-color: rgba(0, 212, 255, 0.45);
@@ -1860,10 +1866,11 @@ html.spi-modal-open body.spi-page {
   }
 
   /*
-    Mobile portrait: SPI filter panels sit in a 2-col grid. Absolute left:0 + ~92vw
-    width makes right-column menus (Source / Tag / Series / Ability / ER…) hang off
-    the viewport and get clipped. Match browse: pin open panels as safe-area sheets.
-    /ip is the main SPA tab (no body.spi-page) — also cover standalone soft-launch.
+    Mobile portrait: SPI filters sit in a 2-col grid.
+    Do NOT pin every panel to fixed top:8 — that covered the site header/nav and
+    made Rarity/Source unusable (Dec 2026). Match browse:
+      • compact dropdowns → absolute under the trigger wrap
+      • tall Tag/Series/ER/Skill sheets → centered fixed sheet + header demote
   */
   .spi-toolbar,
   .spi-toolbar .list-toolbar-left--browse,
@@ -1874,25 +1881,70 @@ html.spi-modal-open body.spi-page {
   #panel-investment_priority .spi-filter-row--secondary .rarity-filter-wrap {
     overflow: visible !important;
   }
-  .spi-toolbar .rarity-filter-panel:not([hidden]),
-  .spi-toolbar .filter-dropdown-panel:not([hidden]),
-  .spi-toolbar .spi-dd-panel--tall:not([hidden]),
-  .spi-toolbar #spiSourceFilterPanel:not([hidden]),
-  #panel-investment_priority .spi-toolbar .rarity-filter-panel:not([hidden]),
-  #panel-investment_priority .spi-toolbar .filter-dropdown-panel:not([hidden]) {
-    position: fixed !important;
-    left: max(8px, env(safe-area-inset-left, 0px)) !important;
-    right: max(8px, env(safe-area-inset-right, 0px)) !important;
-    top: max(8px, env(safe-area-inset-top, 0px)) !important;
+  .spi-toolbar .rarity-filter-wrap,
+  #panel-investment_priority .spi-toolbar .rarity-filter-wrap {
+    position: relative;
+  }
+  /* Compact under-trigger menus (Rarity / Source — not tall sheets). */
+  .spi-toolbar .filter-dropdown-panel:not(.spi-dd-panel--tall):not([hidden]),
+  .spi-toolbar .rarity-filter-panel.filter-dropdown-panel:not(.spi-dd-panel--tall):not([hidden]),
+  #panel-investment_priority .spi-toolbar .filter-dropdown-panel:not(.spi-dd-panel--tall):not([hidden]) {
+    position: absolute !important;
+    left: var(--filter-cell-inset, 6px) !important;
+    right: auto !important;
+    top: calc(100% + var(--filter-cell-inset, 6px)) !important;
     bottom: auto !important;
     transform: none !important;
-    width: auto !important;
+    width: max-content !important;
+    min-width: min(100%, 160px) !important;
+    max-width: min(92vw, calc(100vw - 24px)) !important;
+    height: auto !important;
+    max-height: min(72vh, calc(100dvh - 120px)) !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 5000 !important;
+    box-shadow: 0 10px 36px rgba(0, 0, 0, 0.52);
+    border-radius: var(--radius-md);
+  }
+  /* Right column of the 2-up grid: open toward the left so the menu stays on-screen. */
+  .spi-filter-row--secondary > .rarity-filter-wrap:nth-child(2n) > .filter-dropdown-panel:not(.spi-dd-panel--tall):not([hidden]),
+  .spi-filter-row--secondary > .rarity-filter-wrap:nth-child(2n) > .rarity-filter-panel:not(.spi-dd-panel--tall):not([hidden]) {
+    left: auto !important;
+    right: var(--filter-cell-inset, 6px) !important;
+  }
+  /* Tall Tag / Series / ER / Skill / Ability — centered fixed sheet (browse lineage class). */
+  .spi-toolbar .spi-dd-panel--tall:not([hidden]),
+  .spi-toolbar .filter-dropdown-panel.spi-dd-panel--tall:not([hidden]),
+  .spi-toolbar .lineage-filter-panel.spi-dd-panel--tall:not([hidden]),
+  #panel-investment_priority .spi-toolbar .spi-dd-panel--tall:not([hidden]) {
+    position: fixed !important;
+    left: 50% !important;
+    right: auto !important;
+    top: max(
+      calc(var(--filter-cell-inset, 6px) + env(safe-area-inset-top, 0px)),
+      calc(8px + var(--filter-cell-inset, 6px))
+    ) !important;
+    bottom: auto !important;
+    transform: translateX(-50%) !important;
+    width: calc(
+      100vw - 16px - (2 * var(--filter-cell-inset, 6px)) - env(safe-area-inset-left, 0px) -
+        env(safe-area-inset-right, 0px)
+    ) !important;
     min-width: 0 !important;
-    max-width: none !important;
+    max-width: calc(100vw - 16px - (2 * var(--filter-cell-inset, 6px))) !important;
     height: auto !important;
     max-height: min(
-      92vh,
-      calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 24px)
+      88dvh,
+      calc(
+        100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 16px -
+          (2 * var(--filter-cell-inset, 6px))
+      )
     ) !important;
     box-sizing: border-box !important;
     display: flex !important;
@@ -1902,9 +1954,22 @@ html.spi-modal-open body.spi-page {
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch;
     padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
-    z-index: 260 !important;
+    z-index: 5000 !important;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
     border-radius: var(--radius-md);
+  }
+  /* When a tall SPI sheet is open, drop header under it (same class as browse). */
+  body:has(.spi-toolbar .spi-dd-panel--tall:not([hidden])) .app-header,
+  body:has(#panel-investment_priority .spi-dd-panel--tall:not([hidden])) .app-header {
+    z-index: 0 !important;
+    pointer-events: none;
+  }
+  body:has(.spi-toolbar .spi-dd-panel--tall:not([hidden])) .app-header .header-inner,
+  body:has(.spi-toolbar .spi-dd-panel--tall:not([hidden])) .app-header .nav-tabs-shell,
+  body:has(#panel-investment_priority .spi-dd-panel--tall:not([hidden])) .app-header .header-inner,
+  body:has(#panel-investment_priority .spi-dd-panel--tall:not([hidden])) .app-header .nav-tabs-shell {
+    opacity: 0.42;
+    filter: blur(10px);
   }
   .spi-toolbar .spi-dd-panel--tall .spi-dd-scroll,
   .spi-toolbar .spi-dd-panel--tall .filter-panel-scroll-inner {

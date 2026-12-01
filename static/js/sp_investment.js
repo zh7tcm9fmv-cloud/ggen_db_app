@@ -1723,7 +1723,10 @@
     return false;
   }
   function _ggenBindImeSafeInput(el, onCommit) {
-    if (!el || el._ggenImeBound) return;
+    /* Own flag: app.js initSearchHints used to set _ggenImeBound on every
+       .filter-input (including #spiSearch) and skipped our search bind. */
+    if (!el || el._ggenSpiImeBound) return;
+    el._ggenSpiImeBound = 1;
     el._ggenImeBound = 1;
     function mark(on) {
       el._ggenImeSession = on ? 1 : 0;
@@ -2230,7 +2233,8 @@
     </label>`;
       })
       .join('');
-    panel.innerHTML = `<div class="spi-dd-scroll spi-source-scroll">${rows}</div>${spiDdFooterHtml('source')}`;
+    /* Source options are mutually exclusive categories — OR only; no combine toggle. */
+    panel.innerHTML = `<div class="spi-dd-scroll spi-source-scroll">${rows}</div>${spiDdFooterHtml()}`;
     panel.querySelectorAll('input[type="checkbox"]').forEach((inp) => {
       inp.addEventListener('change', () => {
         sourceFilters = Array.from(panel.querySelectorAll('input[type="checkbox"]:checked')).map((x) =>
@@ -2240,17 +2244,13 @@
         render();
       });
     });
-    bindSpiDdFooter(
-      panel,
-      () => {
-        sourceFilters = [];
-        updateSourceFilterLabel();
-        fillSourcePanel();
-        closeSpiFilterPanels();
-        render();
-      },
-      'source'
-    );
+    bindSpiDdFooter(panel, () => {
+      sourceFilters = [];
+      updateSourceFilterLabel();
+      fillSourcePanel();
+      closeSpiFilterPanels();
+      render();
+    });
   }
 
   function tagFilterRowHtml(tagName, en, checked) {

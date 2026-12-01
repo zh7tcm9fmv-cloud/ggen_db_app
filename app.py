@@ -22701,6 +22701,11 @@ def health_check():
             mem['bsp_unit_count'] = int(_bsp_stub.get('unit_count') or 0)
     except Exception:
         pass
+    try:
+        # Max CP load — in_flight / queued / slots (pressure→1). Read-only, cheap.
+        mem['maxcp'] = _maxcp_status()
+    except Exception:
+        pass
     # Matrix decoded-board eviction lives in pressure_trim_aux_caches (adaptive tick),
     # not on /health — Railway probes must stay cheap under GIL pressure (Dec 2026).
     mem['api_cache_keys'] = len(_api_cache)
@@ -42673,12 +42678,137 @@ def api_panel_f(unit_id):
         return jsonify({'error': str(e)}), 500
 
 
-# One in-flight Max CP per worker. The build is CPU/GIL heavy; two at once
-# starve the 4 gthread workers and make /health and browse look dead.
-# Rank-then-deep + bag cache keep holds short so promotion traffic can share
-# the single slot without multi-minute queues.
-_MAXCP_INFLIGHT = threading.Semaphore(1)
-_MAXCP_RSS_SHED_MB = 1400.0
+# Max CP is CPU/GIL-heavy on the single gthread worker. Site-first default: 2
+# concurrent builds + fair queue. Under adaptive "pressure" / high RSS → 1 slot.
+# Cache hits skip the gate entirely. Env: GGEN_MAXCP_CONCURRENCY (1–4, default 2).
+_MAXCP_CONCURRENCY_CAP = max(
+    1, min(4, int(os.environ.get('GGEN_MAXCP_CONCURRENCY', '2') or '2'))
+)
+_MAXCP_QUEUE_WAIT_SEC = max(
+    15.0, float(os.environ.get('GGEN_MAXCP_QUEUE_WAIT_SEC', '120') or '120')
+)
+_MAXCP_LOCK = threading.Lock()
+_MAXCP_CV = threading.Condition(_MAXCP_LOCK)
+_MAXCP_ACTIVE = 0
+_MAXCP_WAITERS = 0
+_MAXCP_STATS = {
+    'started': 0,
+    'finished': 0,
+    'cache_hits': 0,
+    'rejected_busy': 0,
+    'rejected_overload': 0,
+    'last_duration_ms': None,
+    'last_finished_at': None,
+    'last_error': None,
+}
+# Warm workers often sit ~1.4–1.5GB with caches; a hard 1400 503'd Max CP under
+# normal traffic. Raise base + lift further when rpm is high so users aren't
+# stuck while the site is busy.
+_MAXCP_RSS_SHED_BASE_MB = max(
+    1200.0, float(os.environ.get('GGEN_MAXCP_RSS_SHED_MB', '1650') or '1650')
+)
+_MAXCP_RSS_SHED_TRAFFIC_MB = max(
+    _MAXCP_RSS_SHED_BASE_MB,
+    float(os.environ.get('GGEN_MAXCP_RSS_SHED_TRAFFIC_MB', '1900') or '1900'),
+)
+
+
+def _maxcp_rss_shed_threshold_mb():
+    """Adaptive Max CP RSS shed — higher under traffic so Max CP stays available."""
+    base = float(_MAXCP_RSS_SHED_BASE_MB)
+    traffic = float(_MAXCP_RSS_SHED_TRAFFIC_MB)
+    try:
+        import meta_synergy_rank as _msr_mc
+        rpm = int(_msr_mc._adaptive_requests_per_min() or 0)
+    except Exception:
+        rpm = 0
+    if rpm >= 80:
+        return traffic
+    if rpm >= 40:
+        return (base + traffic) * 0.5
+    return base
+
+
+def _maxcp_effective_slots():
+    """Live slot budget: cap normally; 1 when adaptive band is pressure / RSS hot."""
+    cap = int(_MAXCP_CONCURRENCY_CAP)
+    try:
+        import meta_synergy_rank as _msr_mc
+        rss = _msr_mc.read_process_rss_mb()
+        rpm = int(_msr_mc._adaptive_requests_per_min() or 0)
+        band = _msr_mc.adaptive_band_for(rss, rpm)
+        press = float(getattr(_msr_mc, '_ADAPTIVE_RSS_PRESSURE_MB', 1250) or 1250)
+        if band == 'pressure' or (rss is not None and float(rss) >= press):
+            return 1
+    except Exception:
+        pass
+    return cap
+
+
+def _maxcp_try_acquire(timeout_s):
+    """Fair wait for a Max CP slot. Returns (acquired, waiters_ahead_estimate)."""
+    global _MAXCP_ACTIVE, _MAXCP_WAITERS
+    deadline = time.monotonic() + max(0.1, float(timeout_s))
+    with _MAXCP_CV:
+        _MAXCP_WAITERS += 1
+        ahead = max(0, _MAXCP_WAITERS - 1)
+        try:
+            while True:
+                slots = max(1, int(_maxcp_effective_slots()))
+                if _MAXCP_ACTIVE < slots:
+                    _MAXCP_ACTIVE += 1
+                    return True, ahead
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    return False, ahead
+                _MAXCP_CV.wait(timeout=min(1.0, remaining))
+        finally:
+            _MAXCP_WAITERS = max(0, _MAXCP_WAITERS - 1)
+
+
+def _maxcp_release():
+    global _MAXCP_ACTIVE
+    with _MAXCP_CV:
+        _MAXCP_ACTIVE = max(0, int(_MAXCP_ACTIVE) - 1)
+        _MAXCP_CV.notify_all()
+
+
+def _maxcp_note(stat_key=None, **extra):
+    with _MAXCP_LOCK:
+        if stat_key and isinstance(_MAXCP_STATS.get(stat_key), int):
+            _MAXCP_STATS[stat_key] = int(_MAXCP_STATS[stat_key]) + 1
+        for k, v in extra.items():
+            _MAXCP_STATS[k] = v
+
+
+def _maxcp_status():
+    """Cheap snapshot for /health — no trim, no I/O."""
+    with _MAXCP_LOCK:
+        stats = dict(_MAXCP_STATS)
+        active = int(_MAXCP_ACTIVE)
+        waiters = int(_MAXCP_WAITERS)
+    slots = int(_maxcp_effective_slots())
+    out = {
+        'cap': int(_MAXCP_CONCURRENCY_CAP),
+        'slots': slots,
+        'in_flight': active,
+        'queued': waiters,
+        'started': int(stats.get('started') or 0),
+        'finished': int(stats.get('finished') or 0),
+        'cache_hits': int(stats.get('cache_hits') or 0),
+        'rejected_busy': int(stats.get('rejected_busy') or 0),
+        'rejected_overload': int(stats.get('rejected_overload') or 0),
+        'last_duration_ms': stats.get('last_duration_ms'),
+        'last_finished_at': stats.get('last_finished_at'),
+        'last_error': stats.get('last_error'),
+    }
+    try:
+        from maxcp_fast import cache_status as _maxcp_cache_status
+        out['cache'] = _maxcp_cache_status()
+    except Exception:
+        pass
+    return out
+
 
 @app.route('/api/panel/maxcp', methods=['POST'])
 def api_panel_maxcp():
@@ -42717,8 +42847,9 @@ def api_panel_maxcp():
             or 'text/event-stream' in accept
             or flag in (True, 1, '1', 'true', 'yes')
         )
-        # Cache hits skip the semaphore — identical bags must not block the site.
+        # Cache hits skip the gate — identical bags must not block the site.
         if cached is not None:
+            _maxcp_note('cache_hits')
             out = dict(cached)
             out['cached'] = True
             if want_stream:
@@ -42734,44 +42865,104 @@ def api_panel_maxcp():
         try:
             import meta_synergy_rank as _msr_mc
             rss = _msr_mc.read_process_rss_mb()
-            if rss is not None and float(rss) >= _MAXCP_RSS_SHED_MB:
+            shed = _maxcp_rss_shed_threshold_mb()
+            if rss is not None and float(rss) >= shed:
+                _maxcp_note('rejected_overload')
                 r = jsonify({
                     'error': 'overloaded',
                     'message': 'Server is under memory pressure. Try Max CP again after a short wait, or after a restart.',
+                    'rss_mb': round(float(rss), 1),
+                    'shed_mb': round(float(shed), 1),
                 })
                 r.headers['Retry-After'] = '15'
                 return r, 503
         except Exception:
             pass
-        if not _MAXCP_INFLIGHT.acquire(blocking=False):
+
+        wait_s = float(_MAXCP_QUEUE_WAIT_SEC)
+        slots_now = int(_maxcp_effective_slots())
+        if want_stream:
+            def _maxcp_ndjson():
+                # Emit queued first so the UI keeps moving while waiting for a slot.
+                with _MAXCP_LOCK:
+                    ahead = int(_MAXCP_WAITERS)
+                yield (
+                    json.dumps(
+                        {
+                            'type': 'progress',
+                            'phase': 'queued',
+                            'pct': 2,
+                            'queue': ahead,
+                            'slots': slots_now,
+                        },
+                        separators=(',', ':'),
+                    )
+                    + '\n'
+                ).encode('utf-8')
+                ok, _ahead = _maxcp_try_acquire(wait_s)
+                if not ok:
+                    _maxcp_note('rejected_busy')
+                    yield (
+                        json.dumps(
+                            {
+                                'type': 'error',
+                                'error': 'busy',
+                                'message': 'Max CP queue is full. Try again in a moment.',
+                            },
+                            separators=(',', ':'),
+                        )
+                        + '\n'
+                    ).encode('utf-8')
+                    return
+                t0 = time.perf_counter()
+                _maxcp_note('started')
+                try:
+                    yield (
+                        json.dumps(
+                            {'type': 'progress', 'phase': 'prep', 'pct': 6},
+                            separators=(',', ':'),
+                        )
+                        + '\n'
+                    ).encode('utf-8')
+                    yield from iter_ndjson(
+                        ms_panel,
+                        units,
+                        supporters,
+                        squads=n,
+                        catalog_ssp=catalog_ssp,
+                        exclude_durability=exclude_durability,
+                    )
+                    _maxcp_note(
+                        'finished',
+                        last_duration_ms=int(round((time.perf_counter() - t0) * 1000)),
+                        last_finished_at=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                        last_error=None,
+                    )
+                except Exception as _stream_err:
+                    _maxcp_note(last_error=str(_stream_err)[:160])
+                    raise
+                finally:
+                    _maxcp_release()
+
+            return Response(
+                stream_with_context(_maxcp_ndjson()),
+                headers=dict(STREAM_HEADERS),
+            )
+
+        ok, ahead = _maxcp_try_acquire(wait_s)
+        if not ok:
+            _maxcp_note('rejected_busy')
             r = jsonify({
                 'error': 'busy',
-                'message': 'Max CP is already running. Try again in a moment.',
+                'message': 'Max CP queue is full. Try again in a moment.',
+                'queue': ahead,
+                'slots': slots_now,
             })
-            r.headers['Retry-After'] = '5'
+            r.headers['Retry-After'] = '8'
             return r, 429
-        released = [False]
+        t0 = time.perf_counter()
+        _maxcp_note('started')
         try:
-            if want_stream:
-                def _maxcp_ndjson():
-                    try:
-                        yield from iter_ndjson(
-                            ms_panel,
-                            units,
-                            supporters,
-                            squads=n,
-                            catalog_ssp=catalog_ssp,
-                            exclude_durability=exclude_durability,
-                        )
-                    finally:
-                        _MAXCP_INFLIGHT.release()
-                # Transfer the semaphore to the generator so release
-                # happens after the last chunk, not when the view returns.
-                released[0] = True
-                return Response(
-                    stream_with_context(_maxcp_ndjson()),
-                    headers=dict(STREAM_HEADERS),
-                )
             result = build_with_progress(
                 ms_panel,
                 units,
@@ -42781,10 +42972,18 @@ def api_panel_maxcp():
                 exclude_durability=exclude_durability,
                 fingerprint=fp,
             )
+            _maxcp_note(
+                'finished',
+                last_duration_ms=int(round((time.perf_counter() - t0) * 1000)),
+                last_finished_at=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                last_error=None,
+            )
             return jsonify(result)
+        except Exception as _build_err:
+            _maxcp_note(last_error=str(_build_err)[:160])
+            raise
         finally:
-            if not released[0]:
-                _MAXCP_INFLIGHT.release()
+            _maxcp_release()
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 

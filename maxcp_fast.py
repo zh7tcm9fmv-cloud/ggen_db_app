@@ -70,6 +70,16 @@ def bag_fingerprint(
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:40]
 
 
+def cache_status() -> dict:
+    """Read-only bag-cache snapshot for /health (cheap)."""
+    with _CACHE_LOCK:
+        return {
+            "entries": len(_CACHE),
+            "max": int(_CACHE_MAX),
+            "ttl_s": float(_CACHE_TTL_S),
+        }
+
+
 def cache_get(fp: str) -> Optional[dict]:
     now = time.time()
     with _CACHE_LOCK:
