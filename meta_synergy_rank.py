@@ -2646,13 +2646,19 @@ def read_process_rss_mb():
 _ADAPTIVE_RSS_PRESSURE_MB = max(900.0, float(os.environ.get('MSY_ADAPTIVE_RSS_PRESSURE', '1450') or '1450'))
 _ADAPTIVE_RSS_MID_MB = max(700.0, float(os.environ.get('MSY_ADAPTIVE_RSS_MID', '1300') or '1300'))
 # Boot watermark: never treat "just above settled boot RSS" as pressure.
+# Do not arm during a post-deploy multi‑GB spike (live Dec 2026: locked 3094 → mid/press ~3.1GB
+# while settled RSS was ~830, so band was rpm-only).
 _BOOT_RSS_BASELINE_MB = None
+_BOOT_RSS_SETTLE_STREAK = 0
 _BOOT_RSS_HEADROOM_MID_MB = max(20.0, float(os.environ.get('MSY_BOOT_RSS_HEADROOM_MID', '80') or '80'))
 _BOOT_RSS_HEADROOM_PRESSURE_MB = max(40.0, float(os.environ.get('MSY_BOOT_RSS_HEADROOM_PRESSURE', '180') or '180'))
+_BOOT_RSS_MAX_ARM_MB = max(
+    1200.0, float(os.environ.get('MSY_BOOT_RSS_MAX_ARM', '1800') or '1800')
+)
 
 
 def note_boot_rss_baseline(rss_mb=None):
-    """Record settled post-boot RSS once (adaptive / prewarm may call)."""
+    """Record settled post-boot RSS (skips deploy spikes above MAX_ARM)."""
     global _BOOT_RSS_BASELINE_MB
     if _BOOT_RSS_BASELINE_MB is not None:
         return _BOOT_RSS_BASELINE_MB
@@ -2662,11 +2668,49 @@ def note_boot_rss_baseline(rss_mb=None):
         rss = None
     if rss is None:
         return None
+    if float(rss) > float(_BOOT_RSS_MAX_ARM_MB):
+        # Still spiking — retry later from the adaptive loop.
+        return None
     _BOOT_RSS_BASELINE_MB = float(rss)
     print(
         f'MSY boot RSS baseline={_BOOT_RSS_BASELINE_MB:.1f}MB '
         f'(mid≥{effective_adaptive_rss_thresholds()[0]:.0f} '
         f'pressure≥{effective_adaptive_rss_thresholds()[1]:.0f})',
+        flush=True,
+    )
+    return _BOOT_RSS_BASELINE_MB
+
+
+def revise_boot_rss_baseline_if_settled(rss_mb=None):
+    """If baseline was a spike and RSS has settled much lower, revise down.
+
+    Keeps watermark useful after malloc_trim / secondary-prewarm finish.
+    """
+    global _BOOT_RSS_BASELINE_MB, _BOOT_RSS_SETTLE_STREAK
+    boot = _BOOT_RSS_BASELINE_MB
+    try:
+        rss = float(rss_mb) if rss_mb is not None else read_process_rss_mb()
+    except (TypeError, ValueError):
+        rss = None
+    if rss is None:
+        return boot
+    if boot is None:
+        return note_boot_rss_baseline(rss)
+    # Settled at least ~400MB under locked baseline (or under MAX_ARM while baseline was a spike).
+    drop = float(boot) - float(rss)
+    if drop >= 400.0 and float(rss) <= float(_BOOT_RSS_MAX_ARM_MB):
+        _BOOT_RSS_SETTLE_STREAK += 1
+    else:
+        _BOOT_RSS_SETTLE_STREAK = 0
+    if _BOOT_RSS_SETTLE_STREAK < 3:
+        return boot
+    old = float(boot)
+    _BOOT_RSS_BASELINE_MB = float(rss)
+    _BOOT_RSS_SETTLE_STREAK = 0
+    mid, press = effective_adaptive_rss_thresholds()
+    print(
+        f'MSY boot RSS baseline revised {old:.1f}→{_BOOT_RSS_BASELINE_MB:.1f}MB '
+        f'(mid≥{mid:.0f} pressure≥{press:.0f})',
         flush=True,
     )
     return _BOOT_RSS_BASELINE_MB
@@ -2938,8 +2982,11 @@ def _adaptive_loop():
     time.sleep(5)
     while True:
         try:
+            rss_now = read_process_rss_mb()
             if _BOOT_RSS_BASELINE_MB is None and (time.monotonic() - loop_t0) >= 40.0:
-                note_boot_rss_baseline()
+                note_boot_rss_baseline(rss_now)
+            else:
+                revise_boot_rss_baseline_if_settled(rss_now)
             _adaptive_tick()
         except Exception as exc:
             print(f'MSY adaptive cache tick failed: {exc}')
