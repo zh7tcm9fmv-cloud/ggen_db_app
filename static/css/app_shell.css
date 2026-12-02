@@ -258,7 +258,9 @@ a.nav-tab:any-link:hover:not(.active),a.nav-tab:visited:hover:not(.active){color
 .nav-tab::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--accent-cyan);border-radius:2px;transition:width 0.3s ease}
 .nav-tab:hover{color:var(--text-primary)}.nav-tab:hover::after{width:60%}.nav-tab.active{color:var(--accent-cyan)}.nav-tab.active::after{width:80%}
 .main-content{max-width:1600px;margin:0 auto;padding:20px 24px 40px;flex:1;min-width:0;width:100%}
-.tab-panel{display:none;position:relative;min-height:calc(100vh - 200px)}.tab-panel.active{display:block}
+/* isolation: keep panel ::before plates inside the panel. Without it, z-index:-1
+   escapes under opaque .bg-pattern and tab backgrounds never paint (incl. /new). */
+.tab-panel{display:none;position:relative;isolation:isolate;min-height:calc(100vh - 200px)}.tab-panel.active{display:block}
 .tab-panel::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:0.15;border-radius:var(--radius-lg)}
 /* Detail open/exit: freeze browse plate box so lock/unlock does not reframe cover under the toolbar.
    Do NOT hide the plate (opacity:0) during detail — restoring it on exit is the toolbar flash. */
@@ -530,7 +532,24 @@ a.nav-tab:any-link:hover:not(.active),a.nav-tab:visited:hover:not(.active){color
 .modal-content.char-detail{overflow-x:clip;overflow-y:auto}
 .modal-content.char-detail .detail-header{overflow:visible}
 }
-#panel-latest_release::before{background-image:url('/static/images/Background/obg_013_garage.webp')}
+/* /new earth plate on body (not .bg-pattern / panel ::before):
+   - panel ::before + cover on a tall tab zooms into a black crop
+   - .bg-pattern is z-index:-1 under opaque body{background} so it never shows in content */
+#panel-latest_release::before{background-image:none;opacity:0}
+body:has(#panel-latest_release.active){
+  background-color:var(--bg-primary);
+  background-image:
+    linear-gradient(180deg,rgba(10,14,23,.62),rgba(10,14,23,.82)),
+    url('/static/images/Background/747900e19c26.webp');
+  background-size:auto,cover;
+  background-position:center,50% 40%;
+  background-repeat:no-repeat;
+  background-attachment:scroll,fixed;
+}
+body:has(#panel-latest_release.active) .bg-pattern{
+  /* keep ambient dots off so they don’t fight the earth plate */
+  background-image:none;
+}
 #panel-banner_timeline::before,#panel-master_league::before{background-image:url('/static/images/Background/obg_013_garage.webp')}
 .bt-wrap{max-width:100%;width:100%;margin:0;padding:4px 0 28px;position:relative;z-index:1}
 .bt-toolbar{margin-bottom:16px}
