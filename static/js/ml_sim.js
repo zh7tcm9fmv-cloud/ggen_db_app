@@ -572,13 +572,38 @@
     else img.addEventListener('load', apply, { once: true });
   }
 
+  /**
+   * Live IMAGE_CDN is github.io; Simulator paths are often rewritten to jsDelivr
+   * (Pages used to lag). jsDelivr can 403 individual koma plates that Pages still
+   * serves (and the reverse after a big push). Swap host once before Trait/thum.
+   */
+  var MLS_KOMA_CDN_JSD = 'https://cdn.jsdelivr.net/gh/zh7tcm9fmv-cloud/ggen_db_images@main';
+  var MLS_KOMA_CDN_GIO = 'https://zh7tcm9fmv-cloud.github.io/ggen_db_images';
+
+  function mlsKomaAlternateCdnUrl(url) {
+    var s = String(url || '');
+    var m;
+    if (!s) return '';
+    m = s.match(/^(https?:\/\/cdn\.jsdelivr\.net\/gh\/zh7tcm9fmv-cloud\/ggen_db_images@[^/]+)\/(images\/.+)$/i);
+    if (m) return MLS_KOMA_CDN_GIO + '/' + m[2].replace(/Master%20League/gi, 'Master League').replace(/ /g, '%20');
+    m = s.match(/^(https?:\/\/zh7tcm9fmv-cloud\.github\.io\/ggen_db_images)\/(images\/.+)$/i);
+    if (m) {
+      return MLS_KOMA_CDN_JSD + '/' + m[2].replace(/Master League/gi, 'Master%20League').replace(/ /g, '%20');
+    }
+    return '';
+  }
+
   function mlsBindKomaImgFallback(img, u) {
     var fb;
+    var src;
     if (!img) return;
     mlsKomaClearFitVars(img);
+    src = String(img.getAttribute('src') || '');
     fb = mlsPortraitFaceUrl(u);
-    if (fb && String(img.getAttribute('src') || '').indexOf('Simulator/koma') >= 0 && fb !== img.getAttribute('src')) {
-      img.setAttribute('data-mls-face-fallback', fb);
+    if (src.indexOf('Simulator/koma') >= 0 || src.indexOf('/koma/') >= 0) {
+      if (fb && fb !== src) img.setAttribute('data-mls-face-fallback', fb);
+      else img.removeAttribute('data-mls-face-fallback');
+      img.removeAttribute('data-mls-cdn-retry');
       img.onerror = function () {
         try {
           if (typeof global.GgenMlSim !== 'undefined' && GgenMlSim.onKomaImgError) {
@@ -588,6 +613,7 @@
       };
     } else {
       img.removeAttribute('data-mls-face-fallback');
+      img.removeAttribute('data-mls-cdn-retry');
       img.onerror = null;
     }
     mlsKomaApplyStandingFit(img, u);
@@ -595,11 +621,32 @@
 
   function onKomaImgError(img) {
     var fb;
+    var alt;
     var tok;
+    var src;
+    var u;
     if (!img) return;
+    src = String(img.getAttribute('src') || '');
+    /* First failure: try the other CDN host (jsDelivr ↔ github.io) before bust. */
+    if (img.getAttribute('data-mls-cdn-retry') !== '1') {
+      alt = mlsKomaAlternateCdnUrl(src);
+      if (alt && alt !== src) {
+        img.setAttribute('data-mls-cdn-retry', '1');
+        img.onerror = function () {
+          try {
+            if (typeof global.GgenMlSim !== 'undefined' && GgenMlSim.onKomaImgError) {
+              GgenMlSim.onKomaImgError(img);
+            }
+          } catch (eRetry) { /* ignore */ }
+        };
+        img.src = alt;
+        return;
+      }
+    }
     fb = img.getAttribute('data-mls-face-fallback') || '';
     img.onerror = null;
     img.removeAttribute('data-mls-face-fallback');
+    img.removeAttribute('data-mls-cdn-retry');
     mlsKomaClearFitVars(img);
     if (!fb) return;
     img.src = fb;
@@ -614,9 +661,11 @@
     var fbAttr = '';
     if (!src) return '';
     fb = mlsPortraitFaceUrl(u);
-    if (fb && src.indexOf('Simulator/koma') >= 0 && fb !== src) {
-      fbAttr = ' data-mls-face-fallback="' + esc(fb) +
-        '" onerror="window.GgenMlSim&&GgenMlSim.onKomaImgError&&window.GgenMlSim.onKomaImgError(this)"';
+    if ((src.indexOf('Simulator/koma') >= 0 || src.indexOf('/koma/') >= 0)) {
+      if (fb && fb !== src) {
+        fbAttr = ' data-mls-face-fallback="' + esc(fb) + '"';
+      }
+      fbAttr += ' onerror="window.GgenMlSim&&GgenMlSim.onKomaImgError&&window.GgenMlSim.onKomaImgError(this)"';
     }
     /* crossorigin from first paint — needed for backside balance measure (no late reload). */
     return '<img class="mls-token-thum" src="' + esc(src) + '" alt="' + esc((u && u.name) || '') +
@@ -6080,6 +6129,12 @@
         map_can_use_after_move: !!w.map_can_use_after_move,
         map_auto_usage_attack_target_threshold: w.map_auto_usage_attack_target_threshold | 0,
         ml_map_auto_usage_attack_target_threshold: w.ml_map_auto_usage_attack_target_threshold | 0,
+        map_auto_usage_own_and_guest_enabled: !!w.map_auto_usage_own_and_guest_enabled,
+        map_supply: !!w.map_supply,
+        map_trait_category: String(w.map_trait_category != null ? w.map_trait_category : '0'),
+        hp_recovery_rate: w.hp_recovery_rate | 0,
+        en_recovery_rate: w.en_recovery_rate | 0,
+        mp_recovery: w.mp_recovery | 0,
         map_single_pou: !!w.map_single_pou,
         is_dash: !!(w.is_dash || String(w.map_range_type) === '4' || w.map_dash_dual_wide),
         map_dash_dual_wide: !!w.map_dash_dual_wide,
@@ -10687,6 +10742,12 @@
             map_can_use_after_move: !!w.map_can_use_after_move,
             map_auto_usage_attack_target_threshold: w.map_auto_usage_attack_target_threshold | 0,
             ml_map_auto_usage_attack_target_threshold: w.ml_map_auto_usage_attack_target_threshold | 0,
+            map_auto_usage_own_and_guest_enabled: !!w.map_auto_usage_own_and_guest_enabled,
+            map_supply: !!w.map_supply,
+            map_trait_category: String(w.map_trait_category != null ? w.map_trait_category : '0'),
+            hp_recovery_rate: w.hp_recovery_rate | 0,
+            en_recovery_rate: w.en_recovery_rate | 0,
+            mp_recovery: w.mp_recovery | 0,
             map_single_pou: !!w.map_single_pou,
             is_dash: !!(w.is_dash || String(w.map_range_type) === '4' || w.map_dash_dual_wide),
             map_dash_dual_wide: !!w.map_dash_dual_wide,
@@ -11736,6 +11797,9 @@
         /* Force Guard DTD lasts until this unit’s next action starts (1 turn). */
         u.forceGuardDtdPct = 0;
         u.forceGuard = false;
+        u.lockOnActive = false;
+        u.skillAccBonus = 0;
+        u.skillEvaBonus = 0;
         u.skillDmgPct = 0;
         u.skillDmgKind = '';
         u.skillDmgBonus = {};
@@ -11782,65 +11846,135 @@
 
         /*
          * Pilot skills before move/attack.
-         * EN help: spend SP to activate skills before acting; multiple different effects OK;
-         * same effect cannot re-fire until it expires. Repair still ends the action.
+         * ML coeff 48: MasterLeagueMaxCharacterSkillUseCountPerTurn = 1
+         * (PvE help allows multiple; ML auto uses one, highest ML Priority).
+         * Repair still ends the action.
          */
         u.usedSkillKeys = u.usedSkillKeys || {};
+        u.usedBattleSkillIds = u.usedBattleSkillIds || {};
         var repairedThisAction = false;
         (function applyPilotSkillsChain() {
           var guard = 0;
-          var healPct, healM, spct, mpGain;
-          while (guard++ < 8) {
-            skill = R.pickSkill(u, foes);
+          var healPct, healM, spct, mpGain, enGain, maxSkills;
+          maxSkills = (R.mlMaxCharacterSkillsPerTurn | 0) > 0
+            ? (R.mlMaxCharacterSkillsPerTurn | 0) : 1;
+          while (guard++ < maxSkills) {
+            skill = R.pickSkill(u, foes, friends);
             if (!skill) break;
             u.currentSp = Math.max(0, (u.currentSp | 0) - (skill.sp | 0));
             u.usedSkillThisTurn = true;
             u.skillUsed = true;
             u.usedSkillKeys[skill.key] = 1;
+            if (skill.id) u.usedBattleSkillIds[String(skill.id)] = 1;
             u.badge = 'SKILL';
             u.badgeText = String(skill.name || 'SKILL').replace(/\s+LV\s*\d+/i, '');
             u.badgeIcon = skill.icon || '';
-            if (skill.key === 'repair') {
-              healPct = 30;
-              healM = String(skill.effect || '').match(/(\d+)\s*%/);
-              if (healM) healPct = parseInt(healM[1], 10) || 30;
-              u.ghostHp = u.hp;
-              u.hp = Math.min(u.maxHp, u.hp + Math.floor((u.maxHp | 0) * healPct / 100));
-              repairedThisAction = true;
-            } else if (skill.key === 'range_boost') {
-              u.weapons.forEach(function (w) { w.max_range += 1; });
-            } else if (skill.key === 'high_speed') {
-              u.move = (u.move | 0) + 1;
-            } else if (skill.key === 'force_guard') {
-              /* Official: Reduce damage taken by N% (1 turn) — not Defend ×0.8. */
-              spct = String(skill.effect || skill.name || '').match(/(\d+)\s*%/);
-              u.forceGuardDtdPct = spct ? (parseInt(spct[1], 10) || 20) : 20;
-              u.forceGuard = false;
-              snapshotLine(
-                'T' + turn + ' Force Guard: ' + u.name + ' DTD −' + (u.forceGuardDtdPct | 0) + '% (1 turn)',
-                {
-                  x: u.x, y: u.y,
-                  text: 'FG −' + (u.forceGuardDtdPct | 0) + '%',
-                  badge: 'SKILL',
-                  icon: skill.icon || '',
-                  cls: 'mls-float--skill'
-                },
-                null,
-                'skill'
-              );
-            } else if (skill.key === 'sway') {
-              u.activeSkills = (u.activeSkills || []).concat([{ name: skill.name || 'Sway' }]);
-            } else if (skill.key === 'en_free') {
-              u.hasUsedFreeAmmoSkillInBattle = true;
-              u.freeAmmoThisAction = true;
-            } else if (skill.key === 'sd_plus') {
-              u.sdLimit = (u.sdLimit | 0) + 1;
-            } else if (skill.key === 'crit_boost') {
-              u.skillCritBonus = 20;
-            } else if (skill.key === 'mp_up') {
-              mpGain = (R.parseMpUpAmount ? R.parseMpUpAmount(skill) : 3) | 0;
-              applyMpDelta(u, mpGain);
-            } else if (skill.key === 'attack_burst' || skill.key === 'melee_boost' ||
+            /* ImpactRange skills apply to allies in EffectRange (incl. self). */
+            (function applySkillEffects() {
+              var rangeTargets = [u];
+              var ti, ally;
+              if (R.isImpactRangeSkill && R.isImpactRangeSkill(skill)) {
+                rangeTargets = R.alliesInSkillRange
+                  ? R.alliesInSkillRange(u, friends, skill)
+                  : [u];
+                if (!rangeTargets.length) rangeTargets = [u];
+              }
+              function applyTo(ally) {
+                if (!ally) return;
+                if (skill.key === 'repair') {
+                  healPct = 30;
+                  healM = String(skill.effect || '').match(/(\d+)\s*%/);
+                  if (healM) healPct = parseInt(healM[1], 10) || 30;
+                  ally.ghostHp = ally.hp;
+                  ally.hp = Math.min(ally.maxHp, ally.hp + Math.floor((ally.maxHp | 0) * healPct / 100));
+                  repairedThisAction = true;
+                } else if (skill.key === 'force_guard') {
+                  spct = String(skill.effect || skill.name || '').match(/(\d+)\s*%/);
+                  ally.forceGuardDtdPct = spct ? (parseInt(spct[1], 10) || 20) : 20;
+                  ally.forceGuard = false;
+                } else if (skill.key === 'mp_up') {
+                  mpGain = (R.parseMpUpAmount ? R.parseMpUpAmount(skill) : 3) | 0;
+                  applyMpDelta(ally, mpGain);
+                } else if (skill.key === 'en_charge') {
+                  enGain = 30;
+                  healM = String(skill.effect || '').match(/(\d+)\s*%/);
+                  if (healM) enGain = parseInt(healM[1], 10) || 30;
+                  ally.currentEn = Math.min(
+                    ally.maxEn | 0,
+                    (ally.currentEn | 0) + Math.floor((ally.maxEn | 0) * enGain / 100)
+                  );
+                } else if (skill.key === 'range_boost') {
+                  (ally.weapons || []).forEach(function (w) { w.max_range += 1; });
+                } else if (skill.key === 'attack_burst' || skill.key === 'melee_boost' ||
+                    skill.key === 'shooting_boost' || skill.key === 'awaken_boost') {
+                  if (skill.id) {
+                    ally.activeSkillsOn = ally.activeSkillsOn || {};
+                    ally.activeSkillsOn[String(skill.id)] = true;
+                  }
+                  if (skill.key === 'attack_burst') {
+                    spct = String(skill.effect || skill.name || '').match(/(\d+)\s*%/);
+                    var dmgPctA = spct ? (parseInt(spct[1], 10) || 0) : 10;
+                    ally.skillDmgBonus = ally.skillDmgBonus || {};
+                    ally.skillDmgBonus.attack_burst = Math.max(ally.skillDmgBonus.attack_burst | 0, dmgPctA);
+                    ally.skillDmgPct = ally.skillDmgBonus.attack_burst | 0;
+                    ally.skillDmgKind = 'attack_burst';
+                  }
+                }
+              }
+              if (skill.key === 'repair' || skill.key === 'force_guard' || skill.key === 'mp_up' ||
+                  skill.key === 'en_charge' || skill.key === 'range_boost' ||
+                  skill.key === 'attack_burst' || skill.key === 'melee_boost' ||
+                  skill.key === 'shooting_boost' || skill.key === 'awaken_boost') {
+                for (ti = 0; ti < rangeTargets.length; ti++) applyTo(rangeTargets[ti]);
+                if (skill.key === 'force_guard') {
+                  snapshotLine(
+                    'T' + turn + ' Force Guard: ' + u.name + ' DTD −' + (u.forceGuardDtdPct | 0) +
+                      '% (1 turn)' + (rangeTargets.length > 1 ? ' ×' + rangeTargets.length : ''),
+                    {
+                      x: u.x, y: u.y,
+                      text: 'FG −' + (u.forceGuardDtdPct | 0) + '%',
+                      badge: 'SKILL',
+                      icon: skill.icon || '',
+                      cls: 'mls-float--skill'
+                    },
+                    null,
+                    'skill'
+                  );
+                }
+                return;
+              }
+              /* Self-only keys below. */
+              if (skill.key === 'high_speed') {
+                u.move = (u.move | 0) + 1;
+              } else if (skill.key === 'sway') {
+                u.activeSkills = (u.activeSkills || []).concat([{ name: skill.name || 'Sway' }]);
+              } else if (skill.key === 'en_free') {
+                u.hasUsedFreeAmmoSkillInBattle = true;
+                u.freeAmmoThisAction = true;
+              } else if (skill.key === 'sd_plus') {
+                u.sdLimit = (u.sdLimit | 0) + 1;
+              } else if (skill.key === 'sa_plus') {
+                u.saLimit = (u.saLimit | 0) + 1;
+              } else if (skill.key === 'chance_step_plus') {
+                u.chanceStepsLeft = (u.chanceStepsLeft | 0) + 1;
+                u.chanceStepLimit = (u.chanceStepLimit | 0) + 1;
+              } else if (skill.key === 'crit_boost') {
+                u.skillCritBonus = 20;
+              } else if (skill.key === 'lock_on') {
+                u.lockOnActive = true;
+              } else if (skill.key === 'acc_eva') {
+                spct = String(skill.effect || skill.name || '').match(/(\d+)\s*%/);
+                u.skillAccBonus = Math.max(u.skillAccBonus | 0, spct ? (parseInt(spct[1], 10) || 20) : 20);
+                u.skillEvaBonus = Math.max(u.skillEvaBonus | 0, spct ? (parseInt(spct[1], 10) || 20) : 20);
+              } else if (skill.key === 'save_en') {
+                spct = String(skill.effect || skill.name || '').match(/(\d+)\s*%/);
+                u.skillEnCostDownPct = Math.max(
+                  u.skillEnCostDownPct | 0,
+                  spct ? (parseInt(spct[1], 10) || 20) : 20
+                );
+              }
+            })();
+            if (skill.key === 'attack_burst' || skill.key === 'melee_boost' ||
                 skill.key === 'shooting_boost' || skill.key === 'awaken_boost') {
               /*
                * /cal parity:
@@ -11936,7 +12070,8 @@
           applyPlannedUnitSkill(u, 'combat', friends, turn, snapshotLine);
 
           /* MLS MAP interrupt before normal engage (whitelist → our is_map + map_coords). */
-          mapPlan = R.evaluateMapWeapon(u, target, foes, allUnits, bounds, battleDamage);
+          u._battleTurn = turn | 0;
+          mapPlan = R.evaluateMapWeapon(u, target, foes, allUnits, bounds, battleDamage, turn);
           if (mapPlan && mapPlan.weapon) {
             if (mapPlan.moveTo) {
               oldX = u.x; oldY = u.y;
@@ -11952,7 +12087,8 @@
             });
             /* Beat 1 — fire unit pops the weapon once (not again per target). */
             snapshotLine(
-              'T' + turn + ' MAP: ' + u.name + ' fires 「' + mapPlan.weapon.name + '」 at ' +
+              'T' + turn + ' MAP' + (mapPlan.isSupport ? ' Supply' : '') + ': ' + u.name +
+              ' fires 「' + mapPlan.weapon.name + '」 at ' +
               mapPlan.targets.length + ' target(s) (EN ' + (u.currentEn | 0) + ')',
               weaponAnnounceFloat(u, mapPlan.weapon),
               {
@@ -11970,7 +12106,13 @@
               ' (' + mapCellsSnap.length + ' cell' + (mapCellsSnap.length === 1 ? '' : 's') + ')',
               null,
               {
-                kind: 'map-aoe',
+                kind: mapPlan.isSupport
+                  ? (mapPlan.supportKind === 'en' ? 'supp-aoe' : 'supp-aoe')
+                  : 'map-aoe',
+                aoeKind: mapPlan.isSupport
+                  ? (mapPlan.supportKind === 'en' ? 'en'
+                    : (mapPlan.supportKind === 'mp' ? 'en' : 'heal'))
+                  : 'map',
                 fromId: linkActorId(u),
                 toId: linkActorId(mapPlan.targets[0]) || linkActorId(u),
                 from: { x: u.x | 0, y: u.y | 0 },
@@ -11979,28 +12121,75 @@
                   : { x: u.x | 0, y: u.y | 0 },
                 cells: mapCellsSnap
               },
-              'map-aoe'
+              mapPlan.isSupport ? 'map-aoe' : 'map-aoe'
             );
             hitAny = false;
-            mapPlan.targets.forEach(function (mt) {
-              var res;
-              if ((mt.hp | 0) <= 0) return;
-              /*
-               * MAP: no Support Defense / counter, and no Defend/Shield/Evade pick —
-               * targets never get that menu, so damage is full (Parry/Sway still blocked
-               * inside checkHit / tryParry for MAP).
-               */
-              res = applyHit(u, mt, 'MAP', 'MAP', null, {
-                weapon: mapPlan.weapon,
-                defAction: 'none',
-                defending: false,
-                shield: false,
-                skipCost: true,
-                skipWeaponAnnounce: true,
-                mapCells: mapCellsSnap
+            if (mapPlan.isSupport) {
+              /* Recovery MAP — heal/EN/MP allies (coeff 53/55 gated in evaluate). */
+              (function applySupportMap() {
+                var rates = mapPlan.supplyRates ||
+                  (R.parseMapSupplyRates && R.parseMapSupplyRates(mapPlan.weapon)) ||
+                  { hp: 20, en: 0, mp: 0 };
+                var kind = mapPlan.supportKind || 'hp';
+                mapPlan.targets.forEach(function (mt) {
+                  var amt, before;
+                  if (!mt || (mt.hp | 0) <= 0) return;
+                  if (kind === 'mp') {
+                    amt = rates.mp > 0 ? rates.mp : 3;
+                    applyMpDelta(mt, amt);
+                    snapshotLine(
+                      'T' + turn + ' MAP Supply MP: ' + mt.name + ' +' + amt,
+                      { x: mt.x, y: mt.y, text: 'MP +' + amt, badge: 'MAP', cls: 'mls-float--en' },
+                      null, 'heal'
+                    );
+                  } else if (kind === 'en') {
+                    amt = rates.en > 0
+                      ? Math.floor((mt.maxEn | 0) * rates.en / 100)
+                      : Math.floor((mt.maxEn | 0) * 20 / 100);
+                    before = mt.currentEn | 0;
+                    mt.currentEn = Math.min(mt.maxEn | 0, before + amt);
+                    snapshotLine(
+                      'T' + turn + ' MAP Supply EN: ' + mt.name + ' +' + ((mt.currentEn | 0) - before),
+                      { x: mt.x, y: mt.y, text: 'EN +' + ((mt.currentEn | 0) - before), badge: 'MAP', cls: 'mls-float--en' },
+                      null, 'heal'
+                    );
+                  } else {
+                    amt = rates.hp > 0
+                      ? Math.floor((mt.maxHp | 0) * rates.hp / 100)
+                      : Math.floor((mt.maxHp | 0) * 20 / 100);
+                    before = mt.hp | 0;
+                    mt.ghostHp = before;
+                    mt.hp = Math.min(mt.maxHp | 0, before + amt);
+                    snapshotLine(
+                      'T' + turn + ' MAP Supply HP: ' + mt.name + ' +' + ((mt.hp | 0) - before),
+                      { x: mt.x, y: mt.y, text: 'HP +' + ((mt.hp | 0) - before), badge: 'MAP', cls: 'mls-float--heal' },
+                      null, 'heal'
+                    );
+                  }
+                  hitAny = true;
+                });
+              })();
+            } else {
+              mapPlan.targets.forEach(function (mt) {
+                var res;
+                if ((mt.hp | 0) <= 0) return;
+                /*
+                 * MAP: no Support Defense / counter, and no Defend/Shield/Evade pick —
+                 * targets never get that menu, so damage is full (Parry/Sway still blocked
+                 * inside checkHit / tryParry for MAP).
+                 */
+                res = applyHit(u, mt, 'MAP', 'MAP', null, {
+                  weapon: mapPlan.weapon,
+                  defAction: 'none',
+                  defending: false,
+                  shield: false,
+                  skipCost: true,
+                  skipWeaponAnnounce: true,
+                  mapCells: mapCellsSnap
+                });
+                if (res && !res.miss) hitAny = true;
               });
-              if (res && !res.miss) hitAny = true;
-            });
+            }
             /* MAP never waits on Counter — clear any stray linger and dissolve KOs now. */
             (function clearMapLingerKos() {
               var faded = [];

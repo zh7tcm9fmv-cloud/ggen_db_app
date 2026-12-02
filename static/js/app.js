@@ -6,24 +6,18 @@ const IMAGE_CDN = (function(){
     if (low.startsWith('file:') || low.startsWith('filesystem:') || /^[a-zA-Z]:[\\/]/.test(raw) || raw.startsWith('\\\\')) return '';
     return raw;
 })();
-/* jsDelivr tracks git; GitHub Pages often lags / omits large Master League/Simulator trees. */
+/* jsDelivr mirror kept for /mls koma onerror retry (ml_sim.js). Do not force-rewrite
+ * Simulator → jsDelivr on first paint: jsDelivr 403s individual koma plates that
+ * github.io still serves, which made live /mls fall back to Trait/thum boxes. */
 const IMAGE_CDN_JSDELIVR = 'https://cdn.jsdelivr.net/gh/zh7tcm9fmv-cloud/ggen_db_images@main';
 function _imageCdnBaseForRel(relUnderImages){
     const base = IMAGE_CDN;
     if (!base) return '';
-    const rel = String(relUnderImages || '').replace(/^\/+/, '').replace(/Master%20League/gi, 'Master League');
-    if (/github\.io\/ggen_db_images/i.test(base) && /^Master League\/Simulator\//i.test(rel)) {
-        return IMAGE_CDN_JSDELIVR;
-    }
     return base;
 }
-/** Absolute github.io Simulator URLs → jsDelivr (Pages lags big koma/FX trees). */
+/** Pass-through — Simulator host failover is handled in ml_sim onKomaImgError. */
 function _rewriteGithubIoSimulatorToJsdelivr(url){
-    const s = String(url || '');
-    if (!s) return s;
-    const m = s.match(/^https?:\/\/zh7tcm9fmv-cloud\.github\.io\/ggen_db_images\/images\/(Master(?:%20| )League\/Simulator\/.+)$/i);
-    if (!m) return s;
-    return IMAGE_CDN_JSDELIVR + '/images/' + m[1].replace(/ /g, '%20');
+    return String(url || '');
 }
 const VIDEO_CDN = (function(){
     const raw = String(window.__GGEN_VIDEO_CDN__ || '').replace(/\/+$/, '');

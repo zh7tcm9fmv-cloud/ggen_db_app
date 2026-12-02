@@ -1784,16 +1784,14 @@ def _prefer_webp_game_path(path):
 def _image_cdn_base_for_rel(rel_under_images: str) -> str:
     """Pick CDN host for a path under images/.
 
-    GitHub Pages often lags (or soft-drops) large ``Master League/Simulator`` trees
-    after big koma/FX pushes, while jsDelivr tracks git immediately. When IMAGE_CDN
-    is github.io, route Simulator assets to the jsDelivr mirror.
+    Use configured ``IMAGE_CDN`` as-is. Do not force ``Master League/Simulator`` onto
+    jsDelivr — that mirror 403s some koma plates that github.io still serves, which
+    made live ``/mls`` fall back to Trait/thum boxes. Client ``onKomaImgError`` retries
+    the alternate host when one side fails.
     """
     base = (IMAGE_CDN or '').rstrip('/')
     if not base:
         return ''
-    rel = (rel_under_images or '').lstrip('/').replace('Master%20League', 'Master League')
-    if 'github.io/ggen_db_images' in base.lower() and rel.startswith('Master League/Simulator/'):
-        return _DEFAULT_IMAGE_CDN.rstrip('/')
     return base
 
 
@@ -12494,7 +12492,28 @@ def create_char_skill_info_map(d):
     for item in extract_data_list(d):
         if isinstance(item, dict):
             s = normalize_id(item.get('Id') or item.get('id'))
-            if s != '0': lk[s] = {'name_lang_id': normalize_id(item.get('NameLanguageId') or item.get('nameLanguageId')), 'desc_lang_id': normalize_id(item.get('DescriptionLanguageId') or item.get('descriptionLanguageId')), 'resource_id': str(item.get('ResourceId') or item.get('resourceId') or ''), 'sp': safe_int(item.get('Sp') or item.get('sp'), 0)}
+            if s != '0':
+                lk[s] = {
+                    'name_lang_id': normalize_id(item.get('NameLanguageId') or item.get('nameLanguageId')),
+                    'desc_lang_id': normalize_id(item.get('DescriptionLanguageId') or item.get('descriptionLanguageId')),
+                    'resource_id': str(item.get('ResourceId') or item.get('resourceId') or ''),
+                    'sp': safe_int(item.get('Sp') or item.get('sp'), 0),
+                    # PvE auto-usage (AvailableCharacterSkillService)
+                    'is_auto_usage': bool(item.get('IsAutoUsage') if item.get('IsAutoUsage') is not None else item.get('isAutoUsage', True)),
+                    'auto_usage_threshold': safe_int(item.get('AutoUsageThreshold') or item.get('autoUsageThreshold'), 0),
+                    'auto_usage_priority': safe_int(item.get('AutoUsagePriority') or item.get('autoUsagePriority'), 0),
+                    'auto_usage_target_threshold': safe_int(item.get('AutoUsageTargetThreshold') or item.get('autoUsageTargetThreshold'), 0),
+                    # Master League auto-usage (MasterLeagueAvailableCharacterSkillService)
+                    'ml_auto_usage_threshold': safe_int(item.get('MasterLeagueAutoUsageThreshold') or item.get('masterLeagueAutoUsageThreshold'), 0),
+                    'ml_auto_usage_priority': safe_int(item.get('MasterLeagueAutoUsagePriority') or item.get('masterLeagueAutoUsagePriority'), 0),
+                    'ml_auto_usage_target_threshold': safe_int(item.get('MasterLeagueAutoUsageTargetThreshold') or item.get('masterLeagueAutoUsageTargetThreshold'), 0),
+                    'range_type_index': safe_int(item.get('RangeTypeIndex') or item.get('rangeTypeIndex'), 0),
+                    'target_type_index': safe_int(item.get('TargetTypeIndex') or item.get('targetTypeIndex'), 0),
+                    'effect_range_min': safe_int(item.get('EffectRangeMin') or item.get('effectRangeMin'), 0),
+                    'effect_range_max': safe_int(item.get('EffectRangeMax') or item.get('effectRangeMax'), 0),
+                    'duration': safe_int(item.get('Duration') or item.get('duration'), 0),
+                    'usage_limit': safe_int(item.get('UsageLimit') or item.get('usageLimit'), 0),
+                }
     return lk
 
 def create_skill_text_map(d):
@@ -12980,7 +12999,26 @@ def create_weapon_status_map(d):
                 ml_auto_thresh = int(ml_auto_thresh or 0)
             except (TypeError, ValueError):
                 ml_auto_thresh = 0
-            lookup[sid] = {'range_min': int(item.get('RangeMin') or item.get('rangeMin') or 0), 'range_max': int(item.get('RangeMax') or item.get('rangeMax') or 0), 'power': int(item.get('Power') or item.get('power') or 0), 'en': int(item.get('En') or item.get('en') or 0), 'hit_rate': int(item.get('HitRate') or item.get('hitRate') or 0), 'critical_rate': int(item.get('CriticalRate') or item.get('criticalRate') or 0), 'override_correction_id': normalize_id(item.get('OverrideWeaponStatusChangePatternSetId') or item.get('overrideWeaponStatusChangePatternSetId')), 'trait_correction_id': normalize_id(item.get('OverrideWeaponTraitChangePatternSetId') or item.get('overrideWeaponTraitChangePatternSetId')), 'growth_pattern_id': normalize_id(item.get('WeaponLevelGrowthPatternSetId') or item.get('weaponLevelGrowthPatternSetId')), 'map_coords': co, 'shooting_coords': sc, 'is_dash': id2, 'map_can_use_after_move': bool(map_after), 'map_impact_point_max_select_count': max(0, impact_max), 'map_auto_usage_attack_target_threshold': max(0, auto_thresh), 'ml_map_auto_usage_attack_target_threshold': max(0, ml_auto_thresh)}
+            own_guest = item.get('MapWeaponAutoUsageOwnAndGuestEnabled')
+            if own_guest is None:
+                own_guest = item.get('mapWeaponAutoUsageOwnAndGuestEnabled')
+            lookup[sid] = {
+                'range_min': int(item.get('RangeMin') or item.get('rangeMin') or 0),
+                'range_max': int(item.get('RangeMax') or item.get('rangeMax') or 0),
+                'power': int(item.get('Power') or item.get('power') or 0),
+                'en': int(item.get('En') or item.get('en') or 0),
+                'hit_rate': int(item.get('HitRate') or item.get('hitRate') or 0),
+                'critical_rate': int(item.get('CriticalRate') or item.get('criticalRate') or 0),
+                'override_correction_id': normalize_id(item.get('OverrideWeaponStatusChangePatternSetId') or item.get('overrideWeaponStatusChangePatternSetId')),
+                'trait_correction_id': normalize_id(item.get('OverrideWeaponTraitChangePatternSetId') or item.get('overrideWeaponTraitChangePatternSetId')),
+                'growth_pattern_id': normalize_id(item.get('WeaponLevelGrowthPatternSetId') or item.get('weaponLevelGrowthPatternSetId')),
+                'map_coords': co, 'shooting_coords': sc, 'is_dash': id2,
+                'map_can_use_after_move': bool(map_after),
+                'map_impact_point_max_select_count': max(0, impact_max),
+                'map_auto_usage_attack_target_threshold': max(0, auto_thresh),
+                'ml_map_auto_usage_attack_target_threshold': max(0, ml_auto_thresh),
+                'map_auto_usage_own_and_guest_enabled': bool(own_guest),
+            }
     return lookup
 
 # Same as get_large_unit_cells / OccupiedAreaId 2 on stages: expand +x and +y from pivot.
@@ -13493,6 +13531,11 @@ def resolve_weapon_stats(wm, wsm, wcm, wtm, wcam, gpm, wtcm, wtdm, wid='', lang_
         'map_impact_point_max_select_count': int(ws.get('map_impact_point_max_select_count', 0) or 0),
         'map_auto_usage_attack_target_threshold': int(ws.get('map_auto_usage_attack_target_threshold', 0) or 0),
         'ml_map_auto_usage_attack_target_threshold': int(ws.get('ml_map_auto_usage_attack_target_threshold', 0) or 0),
+        'map_auto_usage_own_and_guest_enabled': bool(ws.get('map_auto_usage_own_and_guest_enabled', False)),
+        'hp_recovery_rate': int(usage_corr.get('hp_recovery_rate', 0) or 0),
+        'en_recovery_rate': int(usage_corr.get('en_recovery_rate', 0) or 0),
+        'mp_recovery': int(usage_corr.get('mp_recovery', 0) or 0),
+        'map_trait_category': normalize_id(wm.get('map_trait_category') or '0', '0'),
     }
 
 def get_ability_name_for_search(ab_id, abil_name_map, abil_link_map):
@@ -20335,7 +20378,24 @@ def resolve_char_skill(sid, ld, sv, isp):
         name = fallback_name
     ri = info.get('resource_id', '') or ld.get('skill_resource_map', {}).get(sid, ''); icf = find_trait_icon(ri)
     sp = safe_int(info.get('sp'), 0)
-    return {'id': sid, 'name': name, 'sort': sv, 'details': [desc] if desc else [], 'icon': f"/static/images/Trait/{icf}" if icf else '', 'has_icon': bool(icf), 'is_ex': False, 'is_sp': isp, 'frame_overlay': '', 'resource_id': ri, 'sp': sp}
+    return {
+        'id': sid, 'name': name, 'sort': sv, 'details': [desc] if desc else [],
+        'icon': f"/static/images/Trait/{icf}" if icf else '', 'has_icon': bool(icf),
+        'is_ex': False, 'is_sp': isp, 'frame_overlay': '', 'resource_id': ri, 'sp': sp,
+        'is_auto_usage': bool(info.get('is_auto_usage', True)),
+        'auto_usage_threshold': safe_int(info.get('auto_usage_threshold'), 0),
+        'auto_usage_priority': safe_int(info.get('auto_usage_priority'), 0),
+        'auto_usage_target_threshold': safe_int(info.get('auto_usage_target_threshold'), 0),
+        'ml_auto_usage_threshold': safe_int(info.get('ml_auto_usage_threshold'), 0),
+        'ml_auto_usage_priority': safe_int(info.get('ml_auto_usage_priority'), 0),
+        'ml_auto_usage_target_threshold': safe_int(info.get('ml_auto_usage_target_threshold'), 0),
+        'range_type_index': safe_int(info.get('range_type_index'), 0),
+        'target_type_index': safe_int(info.get('target_type_index'), 0),
+        'effect_range_min': safe_int(info.get('effect_range_min'), 0),
+        'effect_range_max': safe_int(info.get('effect_range_max'), 0),
+        'duration': safe_int(info.get('duration'), 0),
+        'usage_limit': safe_int(info.get('usage_limit'), 0),
+    }
 
 def resolve_unit_skill(usid, ld, sv):
     stm = ld.get('skill_text_map', {}); info = unit_skill_info_map.get(usid, {})
@@ -20727,6 +20787,11 @@ def resolve_npc_unit_weapons(wsid, uid, ubr, lc, extra_ex_icon_candidates=None):
             'map_impact_point_max_select_count': int(ws.get('map_impact_point_max_select_count', 0) or 0),
             'map_auto_usage_attack_target_threshold': int(ws.get('map_auto_usage_attack_target_threshold', 0) or 0),
             'ml_map_auto_usage_attack_target_threshold': int(ws.get('ml_map_auto_usage_attack_target_threshold', 0) or 0),
+            'map_auto_usage_own_and_guest_enabled': bool(ws.get('map_auto_usage_own_and_guest_enabled', False)),
+            'hp_recovery_rate': int(ws.get('hp_recovery_rate', 0) or 0),
+            'en_recovery_rate': int(ws.get('en_recovery_rate', 0) or 0),
+            'mp_recovery': int(ws.get('mp_recovery', 0) or 0),
+            'map_trait_category': wm.get('map_trait_category', '0'),
             'is_ssp_weapon': False, 'ssp_icon': '', 'ssp_power_bonus': 0,
             'ssp_ammo_bonus': 0, 'ssp_range_bonus': 0, 'ssp_traits': [], 'is_preemptive': ip,
         })
@@ -43432,6 +43497,11 @@ def get_unit(unit_id):
                     'map_impact_point_max_select_count': int(ws.get('map_impact_point_max_select_count', 0) or 0),
                     'map_auto_usage_attack_target_threshold': int(ws.get('map_auto_usage_attack_target_threshold', 0) or 0),
                     'ml_map_auto_usage_attack_target_threshold': int(ws.get('ml_map_auto_usage_attack_target_threshold', 0) or 0),
+                    'map_auto_usage_own_and_guest_enabled': bool(ws.get('map_auto_usage_own_and_guest_enabled', False)),
+                    'hp_recovery_rate': int(ws.get('hp_recovery_rate', 0) or 0),
+                    'en_recovery_rate': int(ws.get('en_recovery_rate', 0) or 0),
+                    'mp_recovery': int(ws.get('mp_recovery', 0) or 0),
+                    'map_trait_category': wm.get('map_trait_category', '0'),
                     'is_ssp_weapon': isw, 'is_ult_weapon': is_ult_wpn, 'ssp_icon': siu,
                     'ssp_power_bonus': ssp_power, 'ssp_ammo_bonus': ssp_ammo,
                     'ssp_range_bonus': ssp_range, 'ssp_traits': sat, 'is_preemptive': ip,

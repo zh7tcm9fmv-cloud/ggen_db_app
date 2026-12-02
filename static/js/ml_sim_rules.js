@@ -14,6 +14,18 @@
     try { return randomFn(); } catch (e) { return Math.random(); }
   }
 
+  /*
+   * m_ingame_coefficient_config Master League floors (Dec-2026 MD).
+   * 45 CounterAndSupportAttackEnThreshold, 48 MaxCharacterSkillUseCountPerTurn,
+   * 49 MapWeaponAvailableTurnCount, 53 MapWeaponHpRecoveryAIThresholdRate,
+   * 55 MapWeaponMpRecoveryAIThresholdValue.
+   */
+  var ML_SA_EN_THRESHOLD_PCT = 90;
+  var ML_MAX_CHARACTER_SKILLS_PER_TURN = 1;
+  var ML_MAP_AVAILABLE_TURN = 1;
+  var ML_MAP_HEAL_HP_THRESHOLD_PCT = 70;
+  var ML_MAP_MP_RECOVERY_THRESHOLD = 11;
+
   function unitSize(u) {
     if (!u) return 1;
     if (u.size != null) return Math.max(1, u.size | 0);
@@ -977,6 +989,7 @@
       var key;
       if (!a || a === attacker) return;
       if ((a.side || '') !== (attacker.side || '')) return;
+      if (!supportAttackEnOk(a)) return;
       if (distance(a, defender) > r) return;
       if (!weaponsInRange(a, defender, true).length) return;
       key = (a.mobility | 0) + (a.reaction | 0);
@@ -1004,7 +1017,13 @@
     if (/Sway|スウェー/i.test(n)) return 'sway';
     if (/EN.*(?:Free|Ammo)|弾数フリー|EN・弾数/i.test(n)) return 'en_free';
     if (/Support\s*Defense.*\+|支援防御回数|支援時防御/i.test(n)) return 'sd_plus';
-    if (/Critical\s*Boost|クリティカルブースト|爆擊提升/i.test(n)) return 'crit_boost';
+    if (/Support\s*Attack.*\+|支援攻撃回数|支援攻擊次數/i.test(n)) return 'sa_plus';
+    if (/Chance\s*Step.*\+|チャンスステップ|額外行動/i.test(n)) return 'chance_step_plus';
+    if (/Critical\s*Boost|Boost\s*Critical|クリティカルブースト|爆擊提升/i.test(n)) return 'crit_boost';
+    if (/Lock\s*On|ロックオン|鎖定/i.test(n)) return 'lock_on';
+    if (/Increased\s*ACC|ACC\s*&\s*EVA|命中.*回避|命中.*閃避/i.test(n)) return 'acc_eva';
+    if (/EN\s*Charge|ENチャージ|EN回復|EN充能/i.test(n)) return 'en_charge';
+    if (/Save\s*EN|EN消費低減|節省EN|EN節約/i.test(n)) return 'save_en';
     return '';
   }
 
@@ -1017,19 +1036,38 @@
       var key = skillKeyFromName(s && s.name);
       var cost = s && s.sp != null ? (s.sp | 0) : 0;
       var effect;
+      var mlPri;
       if (!key) return;
       effect = Array.isArray(s.details)
         ? s.details.map(function (d) {
           return typeof d === 'string' ? d : ((d && d.text) || '');
         }).join(' ')
         : String(s.details || s.effect || '');
+      mlPri = s && s.ml_auto_usage_priority != null
+        ? (s.ml_auto_usage_priority | 0)
+        : 0;
       list.push({
         key: key,
         id: s && s.id != null ? String(s.id) : '',
         name: s.name || key,
         sp: cost,
         icon: (s && (s.icon || s.icon_url || s.thum)) || '',
-        effect: effect
+        effect: effect,
+        is_auto: s && s.is_auto_usage !== false,
+        ml_priority: mlPri,
+        ml_threshold: s && s.ml_auto_usage_threshold != null
+          ? (s.ml_auto_usage_threshold | 0) : 0,
+        ml_target_threshold: s && s.ml_auto_usage_target_threshold != null
+          ? (s.ml_auto_usage_target_threshold | 0) : 0,
+        range_type_index: s && s.range_type_index != null
+          ? (s.range_type_index | 0) : 0,
+        target_type_index: s && s.target_type_index != null
+          ? (s.target_type_index | 0) : 0,
+        effect_range_min: s && s.effect_range_min != null
+          ? (s.effect_range_min | 0) : 0,
+        effect_range_max: s && s.effect_range_max != null
+          ? (s.effect_range_max | 0) : 0,
+        usage_limit: s && s.usage_limit != null ? (s.usage_limit | 0) : 0
       });
       if (cost > spMax) spMax = cost;
       if (key === 'attack_burst') burstCost = Math.max(burstCost, cost);
@@ -1038,12 +1076,87 @@
       }
     });
     /*
-     * SP pool: MaxSp is not on the browse payload. Floor so one action can fire the
-     * usual damage pair (Attack Burst + Ranged/Melee/Awaken Boost) — e.g. V2AB Uso
-     * Attack Burst 5 + Ranged Boost 7. Not a “save for turn 2” reserve.
-     * (EN help: multiple different skills before you act; same effect cannot re-fire.)
+     * SP pool: MaxSp is not on the browse payload. Floor so one ML skill (coeff 48 = 1/turn)
+     * can still afford the heaviest kit cost. Keep burst+boost floor for older payloads
+     * missing ML fields.
      */
     return { list: list, sp: Math.max(spMax, burstCost + boostCost, 10) };
+  }
+
+  /** EN% remaining (0–100). Full EN when max unknown. */
+  function actorEnPct(actor) {
+    var maxEn = (actor && actor.maxEn) | 0;
+    var cur;
+    if (maxEn <= 0) return 100;
+    cur = actor.currentEn != null ? (actor.currentEn | 0) : maxEn;
+    return Math.max(0, Math.min(100, Math.round(100 * cur / maxEn)));
+  }
+
+  /** Coeff 45 — ML Support Attack / Support Counter only when EN ≥ 90%. */
+  function supportAttackEnOk(actor) {
+    return actorEnPct(actor) >= ML_SA_EN_THRESHOLD_PCT;
+  }
+
+  function actorHpPct(actor) {
+    var maxHp = (actor && actor.maxHp) | 0;
+    var hp = (actor && actor.hp) | 0;
+    if (maxHp <= 0) return 100;
+    return Math.max(0, Math.min(100, Math.round(100 * hp / maxHp)));
+  }
+
+  /** Predicted evade-path hit % vs one foe (no RNG). Used for Lock On / ACC thr gates. */
+  function predictHitRateVs(attacker, defender, weapon) {
+    var mobAtk, mobDef, plAtk, defReact, blob, charAtk, charDef, atkReact, wAcc, mobDownAtk;
+    function st(list, name) {
+      var i, row;
+      for (i = 0; i < (list || []).length; i++) {
+        row = list[i];
+        if (row && String(row.name || '').toLowerCase() === name.toLowerCase()) {
+          return row.total != null ? (row.total | 0) : (row.value | 0);
+        }
+      }
+      return 0;
+    }
+    if (!attacker || !defender || !weapon) return 100;
+    if (isGuaranteedHitWeapon(weapon) || attacker.lockOnActive) return 100;
+    mobAtk = attacker.mobility | 0;
+    mobDef = defender.mobility | 0;
+    mobDownAtk = 0;
+    if (defender.debuffs) {
+      defender.debuffs.forEach(function (d) {
+        if (d && d.type === 'mob_dn' && (d.value | 0)) {
+          mobDef = Math.max(0, Math.floor(mobDef * (100 - (d.value | 0)) / 100));
+        }
+      });
+    }
+    if (attacker.debuffs) {
+      attacker.debuffs.forEach(function (d) {
+        if (d && d.type === 'mob_dn' && (d.value | 0) > 0) {
+          mobDownAtk = Math.min(100, Math.max(mobDownAtk, d.value | 0));
+        }
+      });
+    }
+    charAtk = attacker.char && (attacker.char.stats || attacker.char.stats_with_ex) || [];
+    charDef = defender.char && (defender.char.stats || defender.char.stats_with_ex) || [];
+    blob = weaponEffectBlob(weapon) + ' ' + String((weapon.raw && weapon.raw.attribute) || weapon.attribute || '');
+    if (/覚醒|覺醒|Awaken/i.test(blob + String((weapon.raw && weapon.raw.attack_types) || ''))) {
+      plAtk = st(charAtk, 'Awaken');
+    } else if (/格闘|Melee|physical.*melee/i.test(blob + String((weapon.raw && weapon.raw.attack_types) || ''))) {
+      plAtk = st(charAtk, 'Melee');
+    } else {
+      plAtk = st(charAtk, 'Ranged');
+    }
+    atkReact = st(charAtk, 'Reaction') || (attacker.reaction | 0);
+    defReact = st(charDef, 'Reaction') || (defender.reaction | 0) || 1000;
+    wAcc = 100;
+    if (weapon.accuracy != null) wAcc = weapon.accuracy | 0;
+    else if (weapon.raw && weapon.raw.accuracy != null) wAcc = weapon.raw.accuracy | 0;
+    return calculateAccuracy(mobAtk, plAtk, atkReact, mobDef, defReact, wAcc, {
+      mobDownPct: mobDownAtk,
+      accUpDown: hitBuffPct(attacker, 'hit'),
+      evaPct: hitBuffPct(defender, 'eva'),
+      evading: true
+    }) | 0;
   }
 
   /** MP gained from an MP Up skill text (EN “Increase MP by 7.”). */
@@ -1121,51 +1234,196 @@
     });
   }
 
+  /** CharacterSkillRangeType_ImpactRange = 2 (ally-targeted AoE). */
+  function isImpactRangeSkill(skill) {
+    return !!(skill && ((skill.range_type_index | 0) === 2));
+  }
+
+  function skillEffectRangeMax(skill) {
+    var mx = skill && skill.effect_range_max != null ? (skill.effect_range_max | 0) : 0;
+    return mx > 0 ? mx : 2;
+  }
+
+  function skillEffectRangeMin(skill) {
+    return skill && skill.effect_range_min != null ? (skill.effect_range_min | 0) : 0;
+  }
+
+  /** Allies (incl. self) inside ImpactRange skill diamond. */
+  function alliesInSkillRange(unit, allies, skill) {
+    var mn = skillEffectRangeMin(skill);
+    var mx = skillEffectRangeMax(skill);
+    return alive(allies || []).filter(function (a) {
+      var d;
+      if (!a || (a.side || '') !== (unit.side || '')) return false;
+      d = distance(unit, a);
+      return d >= mn && d <= mx;
+    });
+  }
+
   /**
-   * MLS / EN help evaluatePilotSkills:
-   * Multiple different skills per action while SP lasts (same effect cannot re-fire).
-   * Priority: High Speed, Range Boost, Repair, Force Guard, MP Up, bursts,
-   * EN free, SD-count, Sway (only if a counter is possible), Crit Boost.
-   * When a Tension/MP-gated weapon is locked, MP Up is tried first (Burning Max / consume).
+   * Range-skill needy allies for ML TargetThreshold.
+   * HP Repair / EN Charge use % thr; buff skills count living allies in range.
+   * Force Guard Range thr≤10 is treated as a min-ally count (MD thr=3).
    */
-  function pickSkill(unit, enemies) {
+  function rangeSkillNeedyAllies(unit, allies, skill) {
+    var inRange = alliesInSkillRange(unit, allies, skill);
+    var k = skill && skill.key;
+    var thr = skill ? (skill.ml_threshold | 0) : 0;
+    if (k === 'repair') {
+      return inRange.filter(function (a) {
+        var pct = actorHpPct(a);
+        return thr > 0 ? pct <= thr : pct <= 75;
+      });
+    }
+    if (k === 'en_charge') {
+      return inRange.filter(function (a) {
+        var pct = actorEnPct(a);
+        return thr > 0 ? pct <= thr : pct <= 20;
+      });
+    }
+    if (k === 'mp_up') {
+      return inRange.filter(function (a) {
+        if (weaponsNeedMoreMp(a)) return true;
+        if (thr > 0) return (a.mp | 0) <= thr;
+        return (a.mp | 0) < 3;
+      });
+    }
+    /* Buff / Force Guard / Attack Burst / Boost Range (Range): living allies in range. */
+    return inRange;
+  }
+
+  function rangeSkillNeedCount(skill) {
+    var tgt = skill ? (skill.ml_target_threshold | 0) : 0;
+    var thr = skill ? (skill.ml_threshold | 0) : 0;
+    var need = tgt > 0 ? tgt : 1;
+    /* Force Guard (Range) ML thr=3 is an ally-count floor, not HP%. */
+    if (skill && skill.key === 'force_guard' && thr > 0 && thr <= 10) {
+      need = Math.max(need, thr);
+    }
+    return Math.max(1, need);
+  }
+
+  /**
+   * MLS / MasterLeagueAvailableCharacterSkillService:
+   * Pick at most one skill (coeff 48). Sort by MasterLeagueAutoUsagePriority (higher first).
+   * Threshold gates from MasterLeagueAutoUsageThreshold (HP%/EN%/hit%/enemy-count class).
+   * Fallback hardcoded order when the payload has no ML priority fields.
+   * Optional allies[] enables ImpactRange (ally AoE) TargetThreshold gates.
+   */
+  function pickSkill(unit, enemies, allies) {
     var kit, i, sk, canHit, maxHp, hp, sp, order, oi, key, used;
+    var list, eligible, best, hasMlPri, thr, enPct, hpPct, foeCount, hitPct;
+    var nearest, nearWpn, wpns, friends, needy;
     if (!unit) return null;
     kit = unit.pilotSkills || { list: [] };
+    list = kit.list || [];
     sp = unit.currentSp != null ? (unit.currentSp | 0) : (unit.sp | 0);
     used = unit.usedSkillKeys || {};
+    friends = allies && allies.length ? allies : [unit];
     canHit = alive(enemies).some(function (e) { return weaponsInRange(unit, e).length > 0; });
     maxHp = unit.maxHp | 0;
     hp = unit.hp | 0;
+    hpPct = actorHpPct(unit);
+    enPct = actorEnPct(unit);
+    foeCount = alive(enemies).length;
+    hasMlPri = list.some(function (s) { return s && (s.ml_priority | 0) > 0; });
+
+    nearest = null;
+    alive(enemies).forEach(function (e) {
+      if (!nearest || distance(unit, e) < distance(unit, nearest)) nearest = e;
+    });
+    nearWpn = null;
+    if (nearest) {
+      wpns = weaponsInRange(unit, nearest);
+      if (!wpns.length) wpns = (unit.weapons || []).filter(function (w) { return w && !isMapWeapon(w); });
+      if (wpns.length) nearWpn = wpns[0];
+    }
+    hitPct = nearWpn ? predictHitRateVs(unit, nearest, nearWpn) : 100;
 
     function find(k) {
-      for (i = 0; i < (kit.list || []).length; i++) {
-        if (kit.list[i].key === k) return kit.list[i];
+      for (i = 0; i < list.length; i++) {
+        if (list[i].key === k) return list[i];
       }
       return null;
     }
     function afford(s) { return s && sp >= (s.sp | 0); }
-    function tryKey(k) {
-      var s = find(k);
-      if (!s || used[k] || !afford(s)) return null;
-      if ((k === 'high_speed' || k === 'range_boost') && canHit) return null;
-      if (k === 'repair' && !(maxHp > 0 && hp * 2 < maxHp)) return null;
-      /* MP Up while under Supercharged — needed for Tension Max / consume gates. */
-      if (k === 'mp_up' && (unit.mp | 0) >= 12) return null;
-      if (k === 'en_free' && unit.hasUsedFreeAmmoSkillInBattle) return null;
-      if (k === 'sway' && !enemyCanCounter(unit, enemies)) return null;
-      return s;
+
+    function mlGate(s) {
+      var k;
+      if (!s || used[s.key] || !afford(s)) return false;
+      if (s.is_auto === false) return false;
+      if (s.usage_limit > 0 && unit.usedBattleSkillIds && unit.usedBattleSkillIds[s.id]) return false;
+      k = s.key;
+      thr = s.ml_threshold | 0;
+
+      /* ImpactRange ally skills — gate on needy allies in EffectRange. */
+      if (isImpactRangeSkill(s)) {
+        needy = rangeSkillNeedyAllies(unit, friends, s);
+        return needy.length >= rangeSkillNeedCount(s);
+      }
+
+      if ((k === 'high_speed' || k === 'range_boost') && canHit) return false;
+      if (k === 'repair') {
+        if (thr > 0) return hpPct <= thr;
+        return maxHp > 0 && hp * 2 < maxHp;
+      }
+      if (k === 'en_charge') {
+        if (thr > 0) return enPct <= thr;
+        return enPct <= 20;
+      }
+      if (k === 'en_free') {
+        if (unit.hasUsedFreeAmmoSkillInBattle) return false;
+        if (thr > 0 && thr <= 100) return enPct <= thr;
+        return true;
+      }
+      if (k === 'mp_up') {
+        if ((unit.mp | 0) >= 12) return false;
+        if (weaponsNeedMoreMp(unit)) return true;
+        if (thr > 0) return (unit.mp | 0) <= thr;
+        return (unit.mp | 0) < 3;
+      }
+      if (k === 'lock_on' || k === 'acc_eva') {
+        if (thr > 0) return hitPct < thr;
+        return hitPct < 80;
+      }
+      if (k === 'sway') {
+        if (!enemyCanCounter(unit, enemies)) return false;
+        return true;
+      }
+      /* Once-per-battle +N (thr often 16 in ML) — fire when any foe remains; not enemy-count≥16. */
+      if (k === 'sd_plus' || k === 'sa_plus' || k === 'chance_step_plus') {
+        return foeCount > 0;
+      }
+      /* thr 0 = priority-only / always eligible when IsAutoUsage. */
+      return true;
     }
 
+    function tryKey(k) {
+      var s = find(k);
+      return mlGate(s) ? s : null;
+    }
+
+    /* Tension/MP-gated weapon locked → force MP Up ahead of priority sort. */
     if (weaponsNeedMoreMp(unit)) {
       sk = tryKey('mp_up');
       if (sk) return sk;
     }
 
+    if (hasMlPri) {
+      eligible = list.filter(mlGate).sort(function (a, b) {
+        var dp = (b.ml_priority | 0) - (a.ml_priority | 0);
+        if (dp) return dp;
+        return (a.sp | 0) - (b.sp | 0);
+      });
+      best = eligible.length ? eligible[0] : null;
+      return best;
+    }
+
     order = [
       'high_speed', 'range_boost', 'repair', 'force_guard', 'mp_up',
       'attack_burst', 'shooting_boost', 'melee_boost', 'awaken_boost',
-      'en_free', 'sd_plus', 'sway', 'crit_boost'
+      'en_free', 'sd_plus', 'sa_plus', 'chance_step_plus', 'sway',
+      'crit_boost', 'lock_on', 'acc_eva', 'en_charge', 'save_en'
     ];
     for (oi = 0; oi < order.length; oi++) {
       key = order[oi];
@@ -1567,8 +1825,9 @@
   }
 
   /** EX and MAP ship a guaranteed-hit weapon effect (100%), same as Absolute Hit. */
-  function isGuaranteedHitWeapon(weapon) {
+  function isGuaranteedHitWeapon(weapon, attacker) {
     if (!weapon) return false;
+    if (attacker && attacker.lockOnActive) return true;
     if (isAbsoluteHitWeapon(weapon) || isMapWeapon(weapon)) return true;
     return !!(weapon.is_ex || (weapon.raw && weapon.raw.is_ex));
   }
@@ -1769,6 +2028,9 @@
         }
       });
     }
+    /* Pilot skill ACC/EVA boost (Increased ACC & EVA). */
+    if (kind === 'hit' && actor && (actor.skillAccBonus | 0)) total += actor.skillAccBonus | 0;
+    if (kind === 'eva' && actor && (actor.skillEvaBonus | 0)) total += actor.skillEvaBonus | 0;
     return total;
   }
 
@@ -1903,7 +2165,7 @@
   function tryParry(attacker, defender, weapon) {
     var kit, left, roll;
     if (!defender || !weapon) return false;
-    if (isGuaranteedHitWeapon(weapon)) return false;
+    if (isGuaranteedHitWeapon(weapon, attacker)) return false;
     if (attackerHasLockOn(attacker)) return false;
     kit = defender.parryKit || parseParryKit(defender);
     if (!kit) return false;
@@ -1932,7 +2194,7 @@
       defender._lastMissReason = '';
       defender._parryJustTriggered = false;
     }
-    if (isGuaranteedHitWeapon(weapon)) return true;
+    if (isGuaranteedHitWeapon(weapon, attacker)) return true;
     /* LANG Parry — ability evade (not Defend action). Blocked by Abs Hit / Lock On / MAP. */
     if (tryParry(attacker, defender, weapon)) return false;
     /* MLS: Sway dodges only the original target, never a Support Defense cover, never vs Absolute Hit. */
@@ -2441,7 +2703,9 @@
       ? (damageOf(actor, defender, weapon) | 0)
       : (weapon.power | 0);
     if (raw <= 0) return { dmg: 0, act: 'none' };
-    act = determineDefenseAction(defender, raw, false, false, { absoluteHit: isGuaranteedHitWeapon(weapon) });
+    act = determineDefenseAction(defender, raw, false, false, {
+      absoluteHit: isGuaranteedHitWeapon(weapon, actor)
+    });
     if (act === 'evade') return { dmg: 0, act: 'evade', raw: raw };
     if (act === 'defend' || act === 'shield') {
       if (typeof damageOf === 'function') {
@@ -2624,7 +2888,135 @@
     return isImpactMapWeapon(wpn) && mapWeaponCanUseAfterMove(wpn);
   }
 
-  function evaluateMapWeapon(actor, target, foes, allUnits, bounds, damageOf) {
+  /** MAP Recovery category / map_supply / OwnAndGuest — ally heal·MP, not attack. */
+  function isSupportMapWeapon(wpn) {
+    var raw = wpn && wpn.raw ? wpn.raw : wpn;
+    var cat;
+    if (!wpn) return false;
+    if (wpn.map_supply || (raw && raw.map_supply)) return true;
+    if (wpn.map_auto_usage_own_and_guest_enabled || (raw && raw.map_auto_usage_own_and_guest_enabled)) {
+      return true;
+    }
+    cat = String((wpn.map_trait_category != null ? wpn.map_trait_category : (raw && raw.map_trait_category)) || '0');
+    if (cat === '2') return true; /* MapWeaponTraitCategoryType_Recovery */
+    if ((wpn.power | 0) === 0 && /Supply|Recover|Restore|回復|恢复|恢復/i.test(
+      String(wpn.name || '') + ' ' + weaponEffectBlob(wpn) + ' ' +
+      ((wpn.usage_restrictions || []).join(' '))
+    )) return true;
+    return false;
+  }
+
+  function supportMapKind(wpn) {
+    var rates = parseMapSupplyRates(wpn);
+    var blob = String(wpn && wpn.name || '') + ' ' + weaponEffectBlob(wpn) + ' ' +
+      ((wpn && wpn.usage_restrictions) || []).join(' ');
+    /* Prefer explicit recovery fields / tight wording — never match “when” as EN. */
+    if ((rates.mp | 0) > 0 || /MP\s*Supply|Increase\s+MP\s+by|MPを|MP提升|MP上昇/i.test(blob)) {
+      return 'mp';
+    }
+    if ((rates.en | 0) > 0 || /Recover(?:s)?\s+\d+\s*%\s*EN|Restore\s+EN|EN回復|EN恢復/i.test(blob)) {
+      return 'en';
+    }
+    return 'hp';
+  }
+
+  function parseMapSupplyRates(wpn) {
+    var raw = wpn && wpn.raw ? wpn.raw : wpn;
+    var blob = ((wpn && wpn.usage_restrictions) || []).join(' ') + ' ' + weaponEffectBlob(wpn);
+    var hp = (wpn && wpn.hp_recovery_rate) | 0;
+    var en = (wpn && wpn.en_recovery_rate) | 0;
+    var mp = (wpn && wpn.mp_recovery) | 0;
+    var m;
+    if (raw) {
+      if (!hp) hp = raw.hp_recovery_rate | 0;
+      if (!en) en = raw.en_recovery_rate | 0;
+      if (!mp) mp = raw.mp_recovery | 0;
+    }
+    if (!hp) {
+      m = blob.match(/Recover(?:s)?\s+(\d+)\s*%\s*HP|HP\s*(?:by\s*)?(\d+)\s*%|回復.*?HP.*?(\d+)\s*%|HP.*?回復.*?(\d+)\s*%/i);
+      if (m) hp = parseInt(m[1] || m[2] || m[3] || m[4], 10) || 0;
+    }
+    if (!en) {
+      m = blob.match(/Recover(?:s)?\s+(\d+)\s*%\s*EN\b|Restore\s+EN.*?(\d+)\s*%|EN回復.*?(\d+)\s*%/i);
+      if (m) en = parseInt(m[1] || m[2] || m[3], 10) || 0;
+    }
+    if (!mp) {
+      m = blob.match(/Increase\s+MP\s+by\s+(\d+)|MPを(\d+)|MP提升(\d+)/i);
+      if (m) mp = parseInt(m[1] || m[2] || m[3], 10) || 0;
+    }
+    return { hp: hp | 0, en: en | 0, mp: mp | 0 };
+  }
+
+  /**
+   * ML Recovery MAP (coeff 53 HP≤70% / 55 MP≤11). Targets allies in map_coords.
+   * Rank by needy count → total missing resource.
+   */
+  function evaluateSupportMapWeapon(actor, friends, allUnits, bounds, turn) {
+    var candidates = getValidWeapons(actor, null, false).filter(function (w) {
+      return isMapWeapon(w) && isSupportMapWeapon(w);
+    });
+    var best = null;
+    var ci, wpn, free, cost, canFire, cells, inArea, needy, minNeed, kind, rates;
+    var battleTurn = turn != null ? (turn | 0) : ((actor && actor._battleTurn) | 0);
+    var allies = alive(friends || []).filter(function (a) {
+      return a && (a.side || '') === (actor.side || '');
+    });
+    if (battleTurn > 0 && battleTurn < ML_MAP_AVAILABLE_TURN) return null;
+    if (!allies.length) return null;
+
+    for (ci = 0; ci < candidates.length; ci++) {
+      wpn = candidates[ci];
+      free = canUseFreeAmmoSkill(actor);
+      cost = getEffectiveEnCost(actor, wpn, false);
+      canFire = ((wpn.ammo | 0) > 0 && (actor.currentEn | 0) >= cost) || free;
+      if (!canFire) continue;
+      if (isMoveBeforeOnly(wpn) && actorHasMoved(actor)) continue;
+      cells = mapWeaponWorldCells(actor, wpn);
+      if (!cells.length) continue;
+      inArea = allies.filter(function (a) { return unitAnchorInCells(a, cells); });
+      if (!inArea.length) continue;
+      kind = supportMapKind(wpn);
+      rates = parseMapSupplyRates(wpn);
+      if (kind === 'mp') {
+        needy = inArea.filter(function (a) {
+          return (a.mp | 0) <= ML_MAP_MP_RECOVERY_THRESHOLD;
+        });
+      } else if (kind === 'en') {
+        needy = inArea.filter(function (a) {
+          return actorEnPct(a) <= ML_MAP_HEAL_HP_THRESHOLD_PCT;
+        });
+      } else {
+        needy = inArea.filter(function (a) {
+          return actorHpPct(a) <= ML_MAP_HEAL_HP_THRESHOLD_PCT;
+        });
+      }
+      minNeed = mapAutoUsageMinTargets(wpn);
+      if (minNeed < 1) minNeed = 1;
+      if (needy.length < minNeed) continue;
+      if (!best || needy.length > best.needyCount ||
+          (needy.length === best.needyCount && inArea.length > (best.targets || []).length)) {
+        best = {
+          weapon: wpn,
+          targets: needy.slice(),
+          cells: cells.slice(),
+          moveTo: null,
+          dashTo: null,
+          mapKills: 0,
+          totalDmg: 0,
+          engageKilled: false,
+          enCost: cost,
+          freeAmmo: free,
+          isSupport: true,
+          supportKind: kind,
+          supplyRates: rates,
+          needyCount: needy.length
+        };
+      }
+    }
+    return best;
+  }
+
+  function evaluateMapWeapon(actor, target, foes, allUnits, bounds, damageOf, turn) {
     var candidates = getValidWeapons(actor, null, false).filter(isMapWeapon);
     var best = null;
     var ci, wpn, free, cost, canFire, rawDist, mn, mx, needMove, simPos;
@@ -2632,16 +3024,27 @@
     var better, mapDmgOnEngage, engageKilled;
     var impactMode, isDash, dashTo, dest, picked, key, seen, cellList, j, ec;
     var fireActor, afterMoveOk;
+    var battleTurn = turn != null ? (turn | 0) : ((actor && actor._battleTurn) | 0);
+    var friends = sameSideUnits(actor, allUnits || [], []);
+    var supportPlan;
     /* Live ML: MAP/EX pick ignores Cond:Area WP; applyHit still applies aura. */
     var damageOfDecision = withDamageIgnoringAreaAura(damageOf);
     /* EX-can’t-kill uses engage itself — SD cover must not zero that check. */
     var exChoiceOpts = { ignoreCover: true };
     var nonMapFinishes = nonMapKillsEngage(actor, target, allUnits, bounds, damageOfDecision, exChoiceOpts);
-    /* Gate 1: EX alone finishes engage → never open MAP. */
+    /* Coeff 49 MasterLeagueMapWeaponAvailableTurnCount — available from this turn onward. */
+    if (battleTurn > 0 && battleTurn < ML_MAP_AVAILABLE_TURN) return null;
+
+    /* Recovery MAP (Supply Function / Live Concert) — ally path, independent of EX KO. */
+    supportPlan = evaluateSupportMapWeapon(actor, friends, allUnits, bounds, battleTurn);
+    if (supportPlan) return supportPlan;
+
+    /* Gate 1: EX alone finishes engage → never open attack MAP. */
     if (nonMapFinishes) return null;
 
     for (ci = 0; ci < candidates.length; ci++) {
       wpn = candidates[ci];
+      if (isSupportMapWeapon(wpn)) continue; /* already considered above */
       free = canUseFreeAmmoSkill(actor);
       cost = getEffectiveEnCost(actor, wpn, false);
       canFire = ((wpn.ammo | 0) > 0 && (actor.currentEn | 0) >= cost) || free;
@@ -2884,7 +3287,8 @@
       tempExpected = typeof damageOf === 'function' ? (damageOf(actor, actualDefender, weapon) | 0) : (weapon.power | 0);
       /* Same Mobility sort + 3-cap as the real SA wave (defend/evade prediction). */
       saCands = alive(friends).filter(function (u) {
-        return u !== actor && u.side === actor.side && supportAttackRemaining(u) > 0;
+        return u !== actor && u.side === actor.side && supportAttackRemaining(u) > 0 &&
+          supportAttackEnOk(u);
       }).map(function (su) {
         distS = distance(su, target);
         bg = bestWpnAt(su, target, distS);
@@ -2904,7 +3308,7 @@
         tempExpected,
         counterWpns.length > 0,
         hasPreCounter,
-        { absoluteHit: isGuaranteedHitWeapon(weapon) }
+        { absoluteHit: isGuaranteedHitWeapon(weapon, actor) }
       );
     }
 
@@ -2912,7 +3316,8 @@
     predictedHp -= typeof damageOf === 'function' ? (damageOf(actor, actualDefender, weapon) | 0) : (weapon.power | 0);
 
     saCands = alive(friends).filter(function (u) {
-      return u !== actor && u.side === actor.side && supportAttackRemaining(u) > 0;
+      return u !== actor && u.side === actor.side && supportAttackRemaining(u) > 0 &&
+        supportAttackEnOk(u);
     }).map(function (su) {
       distS = distance(su, target);
       bg = bestWpnAt(su, target, distS);
@@ -2998,7 +3403,8 @@
        LANG: max 3 Support Counter participants per combat (same cap as SA). */
     {
       var eSup = alive(foes).filter(function (u) {
-        return u !== target && u.side === target.side && supportAttackRemaining(u) > 0;
+        return u !== target && u.side === target.side && supportAttackRemaining(u) > 0 &&
+          supportAttackEnOk(u);
       }).map(function (su) {
         distS = distance(su, actor);
         bg = bestWpnAt(su, actor, distS);
@@ -3473,6 +3879,22 @@
     pickSkill: pickSkill,
     parseMpUpAmount: parseMpUpAmount,
     weaponsNeedMoreMp: weaponsNeedMoreMp,
+    supportAttackEnOk: supportAttackEnOk,
+    actorEnPct: actorEnPct,
+    actorHpPct: actorHpPct,
+    predictHitRateVs: predictHitRateVs,
+    isImpactRangeSkill: isImpactRangeSkill,
+    alliesInSkillRange: alliesInSkillRange,
+    rangeSkillNeedyAllies: rangeSkillNeedyAllies,
+    isSupportMapWeapon: isSupportMapWeapon,
+    supportMapKind: supportMapKind,
+    parseMapSupplyRates: parseMapSupplyRates,
+    evaluateSupportMapWeapon: evaluateSupportMapWeapon,
+    mlSaEnThresholdPct: ML_SA_EN_THRESHOLD_PCT,
+    mlMaxCharacterSkillsPerTurn: ML_MAX_CHARACTER_SKILLS_PER_TURN,
+    mlMapAvailableTurn: ML_MAP_AVAILABLE_TURN,
+    mlMapHealHpThresholdPct: ML_MAP_HEAL_HP_THRESHOLD_PCT,
+    mlMapMpRecoveryThreshold: ML_MAP_MP_RECOVERY_THRESHOLD,
     planUnitSkill: planUnitSkill,
     enemyCanCounter: enemyCanCounter,
     chanceStepLimit: chanceStepLimit,

@@ -1035,7 +1035,9 @@ def verify_local_weapon_range_ex_canary(base: str = LOCAL_BASE) -> dict[str, Any
         f"/api/units?lang=EN&page=1&per_page=100&weapon_range_non_map=5"
         f"&series_id={LOCAL_RANGE_EX_CANARY_SERIES}"
     )
-    row = fetch(base, path, timeout=60.0)
+    # keep_body=True: default fetch() drops non-/health bodies to save RAM, which
+    # made this canary always report total=None / present=False after a good restart.
+    row = fetch(base, path, timeout=60.0, keep_body=True)
     out: dict[str, Any] = {
         "path": path,
         "ms": row.get("ms"),
@@ -1045,7 +1047,7 @@ def verify_local_weapon_range_ex_canary(base: str = LOCAL_BASE) -> dict[str, Any
         "total": None,
     }
     if not row.get("ok") or not row.get("body"):
-        out["err"] = row.get("err") or f"status {row.get('status')}"
+        out["err"] = row.get("err") or f"status {row.get('status')} empty_body"
         return out
     try:
         data = json.loads(row["body"])
@@ -1056,6 +1058,8 @@ def verify_local_weapon_range_ex_canary(base: str = LOCAL_BASE) -> dict[str, Any
     out["total"] = data.get("total")
     out["present"] = uid in ids
     out["cache_key_hint"] = "ul66"  # units list cache after EX-in-all-weapon fix
+    if not out["present"]:
+        out["err"] = f"uid {uid} not in page (total={out['total']}, page_n={len(ids)})"
     return out
 
 
