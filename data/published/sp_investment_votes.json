@@ -20070,6 +20070,13 @@
     "ip_0ac22fb43a3cc729647e61e90e0ffedb:character:1400002200:sp": "up",
     "ip_0ac22fb43a3cc729647e61e90e0ffedb:character:1210000401:sp": "up",
     "ip_0ac22fb43a3cc729647e61e90e0ffedb:character:1029000600:sp": "up",
+    "ip_0ac22fb43a3cc729647e61e90e0ffedb:character:1095003301:sp": "up",
+    "ip_0ac22fb43a3cc729647e61e90e0ffedb:character:1705003400:sp": "up",
+    "ip_0ac22fb43a3cc729647e61e90e0ffedb:character:1175000201:sp": "up",
+    "ip_0ac22fb43a3cc729647e61e90e0ffedb:character:1009001201:sp": "up",
+    "ip_0ac22fb43a3cc729647e61e90e0ffedb:character:1501002001:sp": "up",
+    "ip_0ac22fb43a3cc729647e61e90e0ffedb:character:1705003601:sp": "up",
+    "ip_0ac22fb43a3cc729647e61e90e0ffedb:character:1162000500:sp": "up",
     "ip_b7de07400d54d00e278adcbdf7672476:unit:1850001400:sp": "down"
   },
   "targets": {
@@ -20766,7 +20773,7 @@
       "down": 5
     },
     "character:1501002001:sp": {
-      "up": 7,
+      "up": 8,
       "down": 5
     },
     "unit:1219000300:sp": {
@@ -21462,7 +21469,7 @@
       "down": 0
     },
     "character:1162000500:sp": {
-      "up": 7,
+      "up": 8,
       "down": 7
     },
     "unit:1370011100:ssp": {
@@ -21622,7 +21629,7 @@
       "down": 6
     },
     "character:1095003301:sp": {
-      "up": 6,
+      "up": 7,
       "down": 3
     },
     "unit:1060000200:sp": {
@@ -22642,7 +22649,7 @@
       "down": 5
     },
     "character:1009001201:sp": {
-      "up": 12,
+      "up": 13,
       "down": 3
     },
     "unit:1211000202:ssp": {
@@ -24670,7 +24677,7 @@
       "down": 1
     },
     "character:1705003601:sp": {
-      "up": 7,
+      "up": 8,
       "down": 1
     },
     "character:1705002500:sp": {
@@ -25670,7 +25677,7 @@
       "down": 2
     },
     "character:1705003400:sp": {
-      "up": 3,
+      "up": 4,
       "down": 1
     },
     "character:1150000601:sp": {
@@ -30802,7 +30809,7 @@
       "down": 0
     },
     "character:1175000201:sp": {
-      "up": 2,
+      "up": 3,
       "down": 0
     },
     "character:1175000800:sp": {
