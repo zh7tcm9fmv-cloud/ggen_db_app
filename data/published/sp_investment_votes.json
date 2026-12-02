@@ -20084,6 +20084,7 @@
     "ip_0ac22fb43a3cc729647e61e90e0ffedb:character:1330000400:sp": "up",
     "ip_0ac22fb43a3cc729647e61e90e0ffedb:character:1007000200:sp": "up",
     "ip_0ac22fb43a3cc729647e61e90e0ffedb:character:1110000900:sp": "up",
+    "ip_e34022342a6353231fae4b41794c7db8:character:1001001901:sp": "up",
     "ip_b7de07400d54d00e278adcbdf7672476:unit:1850001400:sp": "down"
   },
   "targets": {
@@ -21532,7 +21533,7 @@
       "down": 6
     },
     "character:1001001901:sp": {
-      "up": 50,
+      "up": 51,
       "down": 1
     },
     "unit:1210003600:sp": {
