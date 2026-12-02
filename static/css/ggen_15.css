@@ -300,6 +300,16 @@ html.ggen-15 .nav-tab{
   letter-spacing:.06em;
   text-transform:uppercase;
 }
+/* Stage source brand labels (Eternal / Challenge / Score) — same HUD face as .nav-tab */
+html.ggen-15 .stage-source-toggle-wrap .stage-source-toggle-btn.stage-source-toggle-btn--brand,
+html.ggen-15 .stage-source-toggle-wrap .stage-source-toggle-btn.stage-source-toggle-btn--brand .stage-source-brand-label{
+  font-family:var(--font-teko);
+  font-weight:600;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  font-synthesis:none;
+  -webkit-font-smoothing:antialiased;
+}
 /* CJK nav: HUD face is already medium/bold — avoid extra fat weight; bump size for stroke clarity */
 html.ggen-15[data-ui-lang="JA"] #navTabs .nav-tab,
 html.ggen-15[data-ui-lang="JP"] #navTabs .nav-tab,
@@ -309,6 +319,21 @@ html.ggen-15[data-ui-lang="JA"] .nav-tab,
 html.ggen-15[data-ui-lang="JP"] .nav-tab,
 html.ggen-15[data-ui-lang="TW"] .nav-tab,
 html.ggen-15[data-ui-lang="HK"] .nav-tab{
+  font-family:var(--font-hud);
+  font-weight:500;
+  letter-spacing:.02em;
+  text-transform:none;
+  font-synthesis:none;
+  -webkit-font-smoothing:antialiased;
+}
+html.ggen-15[data-ui-lang="JA"] .stage-source-toggle-wrap .stage-source-toggle-btn.stage-source-toggle-btn--brand,
+html.ggen-15[data-ui-lang="JP"] .stage-source-toggle-wrap .stage-source-toggle-btn.stage-source-toggle-btn--brand,
+html.ggen-15[data-ui-lang="TW"] .stage-source-toggle-wrap .stage-source-toggle-btn.stage-source-toggle-btn--brand,
+html.ggen-15[data-ui-lang="HK"] .stage-source-toggle-wrap .stage-source-toggle-btn.stage-source-toggle-btn--brand,
+html.ggen-15[data-ui-lang="JA"] .stage-source-toggle-wrap .stage-source-toggle-btn.stage-source-toggle-btn--brand .stage-source-brand-label,
+html.ggen-15[data-ui-lang="JP"] .stage-source-toggle-wrap .stage-source-toggle-btn.stage-source-toggle-btn--brand .stage-source-brand-label,
+html.ggen-15[data-ui-lang="TW"] .stage-source-toggle-wrap .stage-source-toggle-btn.stage-source-toggle-btn--brand .stage-source-brand-label,
+html.ggen-15[data-ui-lang="HK"] .stage-source-toggle-wrap .stage-source-toggle-btn.stage-source-toggle-btn--brand .stage-source-brand-label{
   font-family:var(--font-hud);
   font-weight:500;
   letter-spacing:.02em;
