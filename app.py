@@ -8920,8 +8920,13 @@ def pressure_trim_aux_caches(*, rss_mb=None):
             detail_n = len(_HTTP_JSON_DETAIL_BODY_CACHE)
             over_budget = detail_bytes > _HTTP_JSON_DETAIL_BODY_BUDGET
             at_cap = detail_n >= _HTTP_JSON_DETAIL_BODY_CACHE_MAX
-            rss_mid = rss is not None and rss >= 1100.0
-            rss_hot = rss is not None and rss >= 1250.0
+            try:
+                import meta_synergy_rank as _msr_trim
+                _mid_thr, _press_thr = _msr_trim.effective_adaptive_rss_thresholds()
+            except Exception:
+                _mid_thr, _press_thr = 1300.0, 1450.0
+            rss_mid = rss is not None and rss >= float(_mid_thr)
+            rss_hot = rss is not None and rss >= float(_press_thr)
             if over_budget or at_cap or rss_mid or rss_hot:
                 for _ent in _HTTP_JSON_DETAIL_BODY_CACHE.values():
                     if not _ent:
@@ -16056,10 +16061,25 @@ if '1300004300' in _ssp_terrain_audit:
 # ═══════════════════════════════════════════════════════
 
 LANG_DATA = {}
-for lang_code, paths in LANG_PATHS.items():
-    print(f"Loading {lang_code}...")
+# Eager UI locales at boot; HR/KR pack loads on first get_lang_data (RAM).
+_LANG_EAGER_BOOT = frozenset(
+    x.strip().upper()
+    for x in (os.environ.get('GGEN_LANG_EAGER') or 'EN,JA,TW,HK').split(',')
+    if x.strip()
+)
+_LANG_LOAD_LOCK = threading.Lock()
+_LANG_DEFERRED = set()
+
+
+def _load_single_lang_pack(lang_code, *, structural_only=False):
+    """Load one locale pack into LANG_DATA (and optional master thin-merge).
+
+    structural_only=True: merge missing unit/char master rows only (no text maps).
+    """
+    paths = LANG_PATHS.get(lang_code) or {}
+    print(f"Loading {lang_code}{' (structural only)' if structural_only else ''}...")
     lang_dir = paths['lang']; lang_base_dir = paths['base']
-    if not lang_dir: continue
+    if not lang_dir: return
     
     # Structural JA-ahead kits are merged earlier via supplement_catalog_from_jp_master().
     # This pass remains a safety net for thin unit/char info rows from other locales.
@@ -16109,6 +16129,12 @@ for lang_code, paths in LANG_PATHS.items():
                     added += 1
             if added: print(f"  +{added} units from {lang_code}")
     
+    if structural_only:
+        # Boot deferral: master thin-merge only; text maps load on first get_lang_data.
+        _LANG_DEFERRED.add(lang_code)
+        print(f"  {lang_code}: LANG deferred until first use")
+        return
+
     series_text = load_json(os.path.join(lang_dir, "m_series.json")); lineage_text = load_json(os.path.join(lang_dir, "m_lineage.json"))
     trait_name_data = load_json(os.path.join(lang_dir, "m_trait_set_detail.json")); trait_desc_data = load_json(os.path.join(lang_dir, "m_trait.json"))
     char_text = load_json(os.path.join(lang_dir, "m_character.json"))
@@ -16283,6 +16309,14 @@ for lang_code, paths in LANG_PATHS.items():
     if lang_code != DEFAULT_LANG:
         apply_en_lang_data_fallback(LANG_DATA[lang_code], LANG_DATA.get(DEFAULT_LANG))
     print(f"  {lang_code}: {len(ctm)} chars, {len(utm)} units")
+
+
+# Boot: eager locales fully; deferred locales structural-only.
+for _lang_code in list(LANG_PATHS.keys()):
+    if _lang_code in _LANG_EAGER_BOOT or _lang_code == DEFAULT_LANG:
+        _load_single_lang_pack(_lang_code, structural_only=False)
+    else:
+        _load_single_lang_pack(_lang_code, structural_only=True)
 
 # Filled by _build_browse_list_performance_caches() after stat helpers are defined.
 CHAR_BROWSE_LIST_ROW_CACHE = {}
@@ -17251,8 +17285,35 @@ def resolve_character_recommend_unit_id(cid):
 # HELPER FUNCTIONS
 # ═══════════════════════════════════════════════════════
 
-def get_lang_data(lc): return LANG_DATA.get(lc, LANG_DATA.get(DEFAULT_LANG, {}))
-def get_calc_lang_data(): return LANG_DATA.get(CALC_LANG, {})
+def ensure_lang_data(lc):
+    """Load deferred locale packs on first use (HR/KR by default). Thread-safe."""
+    code = str(lc or DEFAULT_LANG).upper()
+    if code in ('JP',):
+        code = 'JA'
+    if code == 'KR':
+        code = 'HR'
+    if code in LANG_DATA:
+        return code
+    if code not in LANG_PATHS:
+        return code
+    with _LANG_LOAD_LOCK:
+        if code in LANG_DATA:
+            return code
+        # Ensure EN fallback maps exist before non-EN packs apply_en_lang_data_fallback.
+        if code != DEFAULT_LANG and DEFAULT_LANG not in LANG_DATA and DEFAULT_LANG in LANG_PATHS:
+            _load_single_lang_pack(DEFAULT_LANG, structural_only=False)
+        _load_single_lang_pack(code, structural_only=False)
+        _LANG_DEFERRED.discard(code)
+    return code
+
+
+def get_lang_data(lc):
+    code = ensure_lang_data(lc)
+    return LANG_DATA.get(code) or LANG_DATA.get(DEFAULT_LANG, {})
+
+
+def get_calc_lang_data():
+    return get_lang_data(CALC_LANG)
 
 WHATS_NEW_SNAPSHOT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'whats_new_snapshot.json')
 WHATS_NEW_HISTORY_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'whats_new_history_snapshots')
@@ -21408,8 +21469,11 @@ def _boot_secondary_prewarm_wait(label, *, max_wait_s=90.0, poll_s=2.5):
         try:
             rss = _msr_pw.read_process_rss_mb()
             rpm = int(_msr_pw._adaptive_requests_per_min() or 0)
-            press = float(getattr(_msr_pw, '_ADAPTIVE_RSS_PRESSURE_MB', 1250) or 1250)
-            mid = float(getattr(_msr_pw, '_ADAPTIVE_RSS_MID_MB', 1100) or 1100)
+            try:
+                mid, press = _msr_pw.effective_adaptive_rss_thresholds()
+            except Exception:
+                press = float(getattr(_msr_pw, '_ADAPTIVE_RSS_PRESSURE_MB', 1450) or 1450)
+                mid = float(getattr(_msr_pw, '_ADAPTIVE_RSS_MID_MB', 1300) or 1300)
             band = _msr_pw.adaptive_band_for(rss, rpm)
         except Exception:
             return False
@@ -21907,7 +21971,9 @@ def validate_lang_code(lc):
         lc = 'HR'
     if lc == 'JA' and not jp_mode_unlocked():
         return DEFAULT_LANG
-    if lc not in LANG_DATA: lc = DEFAULT_LANG
+    # Accept deferred packs (HR) that are in LANG_PATHS but not yet in LANG_DATA.
+    if lc not in LANG_DATA and lc not in LANG_PATHS:
+        lc = DEFAULT_LANG
     return lc
 
 
@@ -31955,7 +32021,8 @@ def suggest_ui_lang_for_request():
 
 @app.route('/api/languages')
 def get_languages():
-    ordered = [lc for lc in _LANG_ORDER if lc in LANG_DATA]
+    # Include deferred packs (HR) so the picker stays complete before first KR use.
+    ordered = [lc for lc in _LANG_ORDER if lc in LANG_DATA or lc in LANG_PATHS]
     display_languages = [display_lang_code(lc) for lc in ordered]
     suggested, source = suggest_ui_lang_for_request()
     resp = jsonify(convert_image_urls({
@@ -42740,7 +42807,10 @@ def _maxcp_effective_slots():
         rss = _msr_mc.read_process_rss_mb()
         rpm = int(_msr_mc._adaptive_requests_per_min() or 0)
         band = _msr_mc.adaptive_band_for(rss, rpm)
-        press = float(getattr(_msr_mc, '_ADAPTIVE_RSS_PRESSURE_MB', 1250) or 1250)
+        try:
+            _mid, press = _msr_mc.effective_adaptive_rss_thresholds()
+        except Exception:
+            press = float(getattr(_msr_mc, '_ADAPTIVE_RSS_PRESSURE_MB', 1450) or 1450)
         if band == 'pressure' or (rss is not None and float(rss) >= press):
             return 1
     except Exception:

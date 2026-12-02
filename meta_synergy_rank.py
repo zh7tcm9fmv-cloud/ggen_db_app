@@ -2011,7 +2011,9 @@ _UNIT_WEAPON_CACHE_MAX = max(256, min(8192, int(os.environ.get('MSY_UNIT_WEAPON_
 # Ceiling when the process is calm. Floor is the warm set kept under RSS/traffic pressure.
 # Default 6k: enough warm Top 10 /cal hits without sitting at ~1GB+ and inviting thrash.
 _CHAR_PAIR_CACHE_MAX = max(1024, min(200000, int(os.environ.get('MSY_CHAR_PAIR_CACHE_MAX', '6000') or '6000')))
-_CHAR_PAIR_CACHE_FLOOR = max(1024, min(_CHAR_PAIR_CACHE_MAX, int(os.environ.get('MSY_CHAR_PAIR_CACHE_FLOOR', '1500') or '1500')))
+# Under pressure keep a smaller warm pair set (misses recompute; features unchanged).
+# Default 1024 — was 1500; baseline RSS growth made "pressure" the steady state.
+_CHAR_PAIR_CACHE_FLOOR = max(512, min(_CHAR_PAIR_CACHE_MAX, int(os.environ.get('MSY_CHAR_PAIR_CACHE_FLOOR', '1024') or '1024')))
 _UNIT_WEAPON_CACHE_FLOOR = max(256, min(_UNIT_WEAPON_CACHE_MAX, int(os.environ.get('MSY_UNIT_WEAPON_CACHE_FLOOR', '512') or '512')))
 _ADAPTIVE_CACHE_ENABLED = os.environ.get('MSY_ADAPTIVE_CACHE', '1').strip().lower() not in ('0', 'false', 'no', 'off')
 _rankings_result_cache = {}
@@ -2532,13 +2534,14 @@ def traffic_alert_status():
     rpm = _adaptive_requests_per_min()
     rss = read_process_rss_mb()
     band = adaptive_band_for(rss, rpm)
+    _mid_thr, press_thr = effective_adaptive_rss_thresholds()
     top = traffic_top_paths(5)
     alert = None
     # Stuck overload: pressure floor + real traffic — Dec 2026 “online but dead” class.
     if (
         band == 'pressure'
         and rss is not None
-        and float(rss) >= _ADAPTIVE_RSS_PRESSURE_MB
+        and float(rss) >= press_thr
         and rpm >= 60
     ):
         alert = {
@@ -2561,7 +2564,7 @@ def traffic_alert_status():
             'top': top,
             'hint': 'Substantive API rpm high — check traffic_top (details/browse), not status polls.',
         }
-    elif band == 'pressure' and rss is not None and float(rss) >= _ADAPTIVE_RSS_PRESSURE_MB:
+    elif band == 'pressure' and rss is not None and float(rss) >= press_thr:
         alert = {
             'level': 'rss_pressure',
             'rpm': rpm,
@@ -2597,6 +2600,38 @@ def read_process_rss_mb():
                 for line in sf:
                     if line.startswith('VmRSS:'):
                         return int(line.split()[1]) / 1024.0
+        if sys.platform == 'win32':
+            # resource module is Unix-only; use WorkingSetSize for local Windows smoke.
+            import ctypes
+            from ctypes import wintypes
+
+            class PROCESS_MEMORY_COUNTERS(ctypes.Structure):
+                _fields_ = [
+                    ('cb', wintypes.DWORD),
+                    ('PageFaultCount', wintypes.DWORD),
+                    ('PeakWorkingSetSize', ctypes.c_size_t),
+                    ('WorkingSetSize', ctypes.c_size_t),
+                    ('QuotaPeakPagedPoolUsage', ctypes.c_size_t),
+                    ('QuotaPagedPoolUsage', ctypes.c_size_t),
+                    ('QuotaPeakNonPagedPoolUsage', ctypes.c_size_t),
+                    ('QuotaNonPagedPoolUsage', ctypes.c_size_t),
+                    ('PagefileUsage', ctypes.c_size_t),
+                    ('PeakPagefileUsage', ctypes.c_size_t),
+                ]
+
+            GetCurrentProcess = ctypes.windll.kernel32.GetCurrentProcess
+            GetProcessMemoryInfo = ctypes.windll.psapi.GetProcessMemoryInfo
+            GetProcessMemoryInfo.argtypes = [
+                wintypes.HANDLE,
+                ctypes.POINTER(PROCESS_MEMORY_COUNTERS),
+                wintypes.DWORD,
+            ]
+            GetProcessMemoryInfo.restype = wintypes.BOOL
+            counters = PROCESS_MEMORY_COUNTERS()
+            counters.cb = ctypes.sizeof(PROCESS_MEMORY_COUNTERS)
+            if GetProcessMemoryInfo(GetCurrentProcess(), ctypes.byref(counters), counters.cb):
+                return float(counters.WorkingSetSize) / (1024.0 * 1024.0)
+            return None
         import resource
         rss = int(getattr(resource.getrusage(resource.RUSAGE_SELF), 'ru_maxrss', 0) or 0)
         if sys.platform == 'darwin':
@@ -2606,18 +2641,55 @@ def read_process_rss_mb():
         return None
 
 
-# Baseline MasterData+LANG+sharded BSP already sits ~1.0–1.1GB with workers=1.
-# Old 1050/900 thresholds left the process stuck in "pressure" forever at the MSY floor.
-_ADAPTIVE_RSS_PRESSURE_MB = max(900.0, float(os.environ.get('MSY_ADAPTIVE_RSS_PRESSURE', '1250') or '1250'))
-_ADAPTIVE_RSS_MID_MB = max(700.0, float(os.environ.get('MSY_ADAPTIVE_RSS_MID', '1100') or '1100'))
+# Baseline MasterData+LANG+sharded BSP already sits ~1.2–1.35GB with workers=1 (Dec 2026).
+# Old 1250/1100 thresholds left idle workers stuck in "pressure" / rss_pressure alerts.
+_ADAPTIVE_RSS_PRESSURE_MB = max(900.0, float(os.environ.get('MSY_ADAPTIVE_RSS_PRESSURE', '1450') or '1450'))
+_ADAPTIVE_RSS_MID_MB = max(700.0, float(os.environ.get('MSY_ADAPTIVE_RSS_MID', '1300') or '1300'))
+# Boot watermark: never treat "just above settled boot RSS" as pressure.
+_BOOT_RSS_BASELINE_MB = None
+_BOOT_RSS_HEADROOM_MID_MB = max(20.0, float(os.environ.get('MSY_BOOT_RSS_HEADROOM_MID', '80') or '80'))
+_BOOT_RSS_HEADROOM_PRESSURE_MB = max(40.0, float(os.environ.get('MSY_BOOT_RSS_HEADROOM_PRESSURE', '180') or '180'))
+
+
+def note_boot_rss_baseline(rss_mb=None):
+    """Record settled post-boot RSS once (adaptive / prewarm may call)."""
+    global _BOOT_RSS_BASELINE_MB
+    if _BOOT_RSS_BASELINE_MB is not None:
+        return _BOOT_RSS_BASELINE_MB
+    try:
+        rss = float(rss_mb) if rss_mb is not None else read_process_rss_mb()
+    except (TypeError, ValueError):
+        rss = None
+    if rss is None:
+        return None
+    _BOOT_RSS_BASELINE_MB = float(rss)
+    print(
+        f'MSY boot RSS baseline={_BOOT_RSS_BASELINE_MB:.1f}MB '
+        f'(mid≥{effective_adaptive_rss_thresholds()[0]:.0f} '
+        f'pressure≥{effective_adaptive_rss_thresholds()[1]:.0f})',
+        flush=True,
+    )
+    return _BOOT_RSS_BASELINE_MB
+
+
+def effective_adaptive_rss_thresholds():
+    """Configured mid/pressure raised by boot baseline + headroom when known."""
+    press = float(_ADAPTIVE_RSS_PRESSURE_MB)
+    mid = float(_ADAPTIVE_RSS_MID_MB)
+    boot = _BOOT_RSS_BASELINE_MB
+    if boot is not None:
+        press = max(press, float(boot) + float(_BOOT_RSS_HEADROOM_PRESSURE_MB))
+        mid = max(mid, float(boot) + float(_BOOT_RSS_HEADROOM_MID_MB))
+    mid = min(mid, press - 1.0)
+    return mid, press
 
 
 def adaptive_band_for(rss_mb, rpm):
     """pressure < mid < calm. High RSS or request rate steps down."""
     rss = None if rss_mb is None else float(rss_mb)
     rpm = int(rpm or 0)
-    mid_thr = min(_ADAPTIVE_RSS_MID_MB, _ADAPTIVE_RSS_PRESSURE_MB - 1.0)
-    if (rss is not None and rss >= _ADAPTIVE_RSS_PRESSURE_MB) or rpm >= 180:
+    mid_thr, press_thr = effective_adaptive_rss_thresholds()
+    if (rss is not None and rss >= press_thr) or rpm >= 180:
         return 'pressure'
     if (rss is not None and rss >= mid_thr) or rpm >= 80:
         return 'mid'
@@ -2644,12 +2716,14 @@ def effective_unit_weapon_cache_max():
 
 
 def adaptive_cache_status():
+    mid_thr, press_thr = effective_adaptive_rss_thresholds()
     return {
         'enabled': bool(_ADAPTIVE_CACHE_ENABLED),
         'band': _adaptive_band,
         'pair_max': effective_char_pair_cache_max(),
         'pair_len': len(_char_pair_cache),
         'pair_ceiling': _CHAR_PAIR_CACHE_MAX,
+        'pair_floor': _CHAR_PAIR_CACHE_FLOOR,
         'weapon_max': effective_unit_weapon_cache_max(),
         'weapon_len': len(_unit_weapon_cache),
         # Substantive API only (excludes client_version + /api/*/status).
@@ -2657,6 +2731,11 @@ def adaptive_cache_status():
         'bsp_group_lru': len(_BSP_GROUP_LRU),
         'bsp_group_lru_max': _BSP_GROUP_LRU_MAX,
         'rankings_result_keys': len(_rankings_result_cache),
+        'rss_mid_mb': round(float(mid_thr), 1),
+        'rss_pressure_mb': round(float(press_thr), 1),
+        'boot_rss_baseline_mb': (
+            None if _BOOT_RSS_BASELINE_MB is None else round(float(_BOOT_RSS_BASELINE_MB), 1)
+        ),
     }
 
 
@@ -2782,12 +2861,14 @@ def _adaptive_tick():
     # Hard pressure also shrinks BSP group LRU. Never sync from /health.
     aux = {}
     dropped_lru = 0
-    rss_mid = rss is not None and float(rss) >= _ADAPTIVE_RSS_MID_MB
-    rss_hot = rss is not None and float(rss) >= _ADAPTIVE_RSS_PRESSURE_MB
+    mid_thr, press_thr = effective_adaptive_rss_thresholds()
+    rss_mid = rss is not None and float(rss) >= mid_thr
+    rss_hot = rss is not None and float(rss) >= press_thr
     if band == 'pressure' or rss_hot:
-        if rss is not None and float(rss) >= 1400.0:
+        # Tighter retain under true pressure (relative to effective thresholds).
+        if rss is not None and float(rss) >= press_thr + 150.0:
             lru_keep = 16
-        elif rss is not None and float(rss) >= 1300.0:
+        elif rss is not None and float(rss) >= press_thr + 50.0:
             lru_keep = 24
         else:
             lru_keep = 32
@@ -2821,7 +2902,7 @@ def _adaptive_tick():
     # Quiet by default. Oct 2026: mid↔pressure flaps from rpm (while RSS stays ~1.1–1.2GB)
     # logged every tick with huge pair→floor drops — noise, not owner action. Log only when:
     #   • aux trim actually freed retained bodies / API dicts / err, or
-    #   • band changes while RSS is in the true pressure zone (≥1250).
+    #   • band changes while RSS is in the true pressure zone.
     # Routine rpm floor trim (dropped_pair / dropped_wpn) is silent.
     band_changed = band != prev_band
     stripped = int(aux.get('stripped_raw') or 0) + int(aux.get('detail_raw_stripped') or 0)
@@ -2853,9 +2934,12 @@ def _adaptive_tick():
 def _adaptive_loop():
     # Start quickly so a post-deploy RSS spike can be trimmed in the first
     # minute, not after BSP preload's calm-slot wait (up to 2–3 minutes).
+    loop_t0 = time.monotonic()
     time.sleep(5)
     while True:
         try:
+            if _BOOT_RSS_BASELINE_MB is None and (time.monotonic() - loop_t0) >= 40.0:
+                note_boot_rss_baseline()
             _adaptive_tick()
         except Exception as exc:
             print(f'MSY adaptive cache tick failed: {exc}')
@@ -2868,6 +2952,18 @@ def start_adaptive_cache_budget():
         return
     _adaptive_started = True
     threading.Thread(target=_adaptive_loop, name='msy-adaptive-cache', daemon=True).start()
+
+    def _arm_boot_rss_baseline():
+        # After secondary prewarm typically settles (~45s), lock the floor watermark.
+        time.sleep(45)
+        try:
+            note_boot_rss_baseline()
+        except Exception as exc:
+            print(f'MSY boot RSS baseline failed: {exc}', flush=True)
+
+    threading.Thread(
+        target=_arm_boot_rss_baseline, name='msy-boot-rss-baseline', daemon=True
+    ).start()
 
 
 def _cached_best_ex_weapon(uid, stat_mode, lc):

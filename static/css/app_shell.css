@@ -535,6 +535,11 @@ a.nav-tab:any-link:hover:not(.active),a.nav-tab:visited:hover:not(.active){color
 .bt-wrap{max-width:100%;width:100%;margin:0;padding:4px 0 28px;position:relative;z-index:1}
 .bt-toolbar{margin-bottom:16px}
 .bt-root{min-height:120px}
+.bt-timeline-next-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px 0 8px;padding:4px 0 12px}
+.bt-timeline-next-btn{margin:0;padding:0;border:0;background:transparent;cursor:pointer;line-height:0;border-radius:var(--radius-sm);transition:transform var(--motion-fast, .15s) ease,opacity var(--motion-fast, .15s) ease}
+.bt-timeline-next-btn:hover{opacity:.92;transform:translateY(1px)}
+.bt-timeline-next-btn:focus-visible{outline:2px solid var(--chrome-focus-ring, rgba(0,212,255,.55));outline-offset:4px}
+.bt-timeline-next-img{display:block;height:36px;width:auto;max-width:min(220px,70vw);object-fit:contain}
 .bt-table-wrap{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:var(--radius-md);max-height:min(78vh,calc(100vh - 220px));position:relative;background:var(--bg-secondary)}
 #panel-banner_timeline .bt-table-wrap{max-height:none;overflow:visible;-webkit-overflow-scrolling:auto}
 #panel-banner_timeline .bt-table-wrap thead th{position:sticky;top:var(--list-thead-sticky-top);z-index:55;background:var(--bg-card);box-shadow:0 3px 4px -1px rgba(0,0,0,.45);background-clip:padding-box;color:var(--text-secondary);cursor:default;text-transform:none;letter-spacing:0;font-size:14px;line-height:1.25;font-weight:700;-webkit-user-select:none;user-select:none;white-space:normal;overflow:visible}

@@ -63,7 +63,8 @@ window.__GGEN_APP_VERSION__ = {{ (app_js_version if app_js_version is defined el
     if (!document.hidden) check();
   });
   window.addEventListener('focus', check);
-  setTimeout(check, 12000);
-  setInterval(check, 120000);
+  setTimeout(check, 20000);
+  // Quiet poll: 3 min when visible; visibility/focus/pageshow still check immediately.
+  setInterval(check, 180000);
 })();
 </script>
