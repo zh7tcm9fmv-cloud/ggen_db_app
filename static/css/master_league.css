@@ -1671,8 +1671,7 @@ button.ml-reward-chip {
   row-gap: 0;
   padding: 16px 18px 28px;
   border-radius: var(--radius-md);
-  background-image: none;
-  background-color: transparent;
+  background-image: url('/static/images/Master%20League/tex_bg_space01_v1_ML_300010.webp');
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -1681,12 +1680,31 @@ button.ml-reward-chip {
   width: 100%;
 }
 .ml-calc::before {
-  content: none;
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(8, 2, 4, 0.28);
+  pointer-events: none;
+  z-index: 0;
 }
 /* Left-corner ML vignette — desktop only (fills empty space beside RankFlag; stacked mobile has no gap) */
 @media (min-width: 901px) {
   .ml-calc::after {
-    content: none;
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 0;
+    width: min(920px, 94%);
+    aspect-ratio: 1024 / 306;
+    max-height: min(320px, 44%);
+    background-image: url('/static/images/Master%20League/UI_Event_ML_Bg_Vignette_300010.webp');
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-size: contain;
+    pointer-events: none;
+    border-radius: inherit;
   }
   .ml-calc__title {
     font-size: clamp(20px, 2vw, 26px);
