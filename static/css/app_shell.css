@@ -275,22 +275,13 @@ a.nav-tab:any-link:hover:not(.active),a.nav-tab:visited:hover:not(.active){color
   /* No opacity/transition changes — plate stays at rest 0.15 through open/exit. */
   transition:none!important;
 }
-#panel-characters::before,#panel-supporters::before{background-image:url('/static/images/Background/obg_022_office.webp')}
-#panel-units::before,#panel-stages::before{background-image:url('/static/images/Background/obg_011_garage.webp')}
-/* Hide the browse garage/office plate behind the filter toolbar only.
-   Leave the plate on the list/cards and on other pages.
-   /c and /u nest .list-view-area inside .list-toolbar, so cover only .list-toolbar-left
-   (plus the flex gap above the nested list). /s and /st keep the list as a sibling. */
-#panel-characters .list-toolbar>.list-toolbar-left,
-#panel-units .list-toolbar>.list-toolbar-left{
-  background-color:var(--bg-primary);
+/* /c /u /s /st: no garage/office plate on the panel (toolbar, list, and cards). */
+#panel-characters::before,
+#panel-supporters::before,
+#panel-units::before,
+#panel-stages::before{
   background-image:none;
-  box-shadow:0 16px 0 var(--bg-primary);
-}
-#panel-supporters .list-toolbar,
-#panel-stages .list-toolbar{
-  background-color:var(--bg-primary);
-  background-image:none;
+  opacity:0;
 }
 #panel-ranking::before{background-image:url('/static/images/UI/UI_Home_Campaign_Image_01.webp')}
 .nav-tab .nav-tab-icon{width:24px;height:24px;object-fit:contain;margin-right:8px;flex-shrink:0;vertical-align:middle;border-radius:4px;transform:translateY(var(--icon-optical-y))}
@@ -565,7 +556,9 @@ body:has(#panel-latest_release.active) .bg-pattern{
   /* keep ambient dots off so they don’t fight the earth plate */
   background-image:none;
 }
-#panel-banner_timeline::before,#panel-master_league::before{background-image:url('/static/images/Background/obg_013_garage.webp')}
+#panel-banner_timeline::before{background-image:url('/static/images/Background/obg_013_garage.webp')}
+/* /ml: no garage plate on the Master League page content. */
+#panel-master_league::before{background-image:none;opacity:0}
 .bt-wrap{max-width:100%;width:100%;margin:0;padding:4px 0 28px;position:relative;z-index:1}
 .bt-toolbar{margin-bottom:16px}
 .bt-root{min-height:120px}
