@@ -27640,6 +27640,20 @@ def api_team_share_get(code):
         except Exception:
             pass
     if not isinstance(row, dict) or not row.get('p'):
+        # Team codes are not written to the GitHub snapshot (collections only).
+        # On localhost, resolve a missing short code from the live team API.
+        live_payload = None
+        try:
+            live_payload = _team_share_fetch_from_live(raw)
+        except Exception as e:
+            print(f'team_share: live fallback failed ({raw}): {e}')
+            live_payload = None
+        if live_payload:
+            try:
+                _share_cache_resolved_row('team', raw, live_payload)
+            except Exception as e:
+                print(f'team_share: cache live {raw} failed: {e}')
+            return jsonify({'code': raw, 'payload': live_payload})
         return jsonify({'error': 'not_found'}), 404
     payload = _team_share_normalize_payload(row.get('p'))
     if not payload:
@@ -28540,14 +28554,148 @@ def _collections_census_hydrate_from_remote(*, force=False):
         _COLLECTIONS_CENSUS_HYDRATED = True
 
 
+
+def _collections_share_on_railway():
+    try:
+        return bool(_banner_pool_votes_on_railway())
+    except NameError:
+        return bool((os.environ.get('RAILWAY_ENVIRONMENT') or os.environ.get('RAILWAY_PROJECT_ID') or '').strip())
+
+
+def _collections_share_live_fallback_enabled():
+    """Localhost may resolve missing short codes from the public live snapshot / API.
+
+    Never runs on Railway — live already owns the store. Set GGEN_LIVE_SHARE_FALLBACK=0 to disable.
+    """
+    if _collections_share_on_railway():
+        return False
+    raw = (os.environ.get('GGEN_LIVE_SHARE_FALLBACK') or '1').strip().lower()
+    if raw in ('0', 'false', 'off', 'no'):
+        return False
+    return True
+
+
+_COLLECTIONS_SHARE_PUBLIC_REPO = 'zh7tcm9fmv-cloud/ggen_db_app'
+_COLLECTIONS_SHARE_PUBLIC_BRANCH = 'banner-votes-data'
+_COLLECTIONS_SHARE_PUBLIC_PATH = 'data/published/collections_share_v1.json'
+
+
+def _collections_share_live_origin():
+    explicit = (os.environ.get('GGEN_LIVE_SHARE_ORIGIN') or '').strip().rstrip('/')
+    if explicit:
+        return explicit
+    try:
+        return _DEFAULT_PUBLIC_ORIGIN
+    except NameError:
+        return 'https://ggendb.up.railway.app'
+
+
+def _collections_share_public_snapshot_url():
+    """Public raw URL for the votes-branch share snapshot (no token required)."""
+    explicit = (os.environ.get('GGEN_COLLECTIONS_SHARE_IMPORT_URL') or '').strip()
+    if explicit:
+        return explicit
+    repo = (
+        os.environ.get('GGEN_BANNER_VOTES_GITHUB_REPO')
+        or os.environ.get('GITHUB_REPOSITORY')
+        or _COLLECTIONS_SHARE_PUBLIC_REPO
+    ).strip()
+    if '/' not in repo:
+        repo = _COLLECTIONS_SHARE_PUBLIC_REPO
+    # Local default votes branch is main; the durable share file lives on banner-votes-data.
+    branch = (
+        os.environ.get('GGEN_COLLECTIONS_SHARE_GITHUB_BRANCH')
+        or os.environ.get('GGEN_BANNER_VOTES_GITHUB_BRANCH')
+        or _COLLECTIONS_SHARE_PUBLIC_BRANCH
+    ).strip() or _COLLECTIONS_SHARE_PUBLIC_BRANCH
+    path = (
+        os.environ.get('GGEN_COLLECTIONS_SHARE_GITHUB_PATH')
+        or _COLLECTIONS_SHARE_PUBLIC_PATH
+    ).strip().lstrip('/')
+    return f'https://raw.githubusercontent.com/{repo}/{branch}/{path}'
+
+
+def _collections_share_fetch_public_snapshot():
+    url = _collections_share_public_snapshot_url()
+    if not url:
+        return None
+    try:
+        raw = _http_get_bytes(
+            url,
+            headers={'User-Agent': 'ggen-local-share-hydrate', 'Accept': 'application/json,*/*'},
+            timeout=60,
+            retries=2,
+            log_prefix='collections_share',
+        )
+        data = json.loads(raw.decode('utf-8'))
+        return data if isinstance(data, dict) else None
+    except Exception as e:
+        print(f'collections_share: public snapshot fetch failed: {e}')
+        return None
+
+
+def _team_share_fetch_from_live(code):
+    """Pull one Team Builder short code from the live site. Localhost only."""
+    if not _collections_share_live_fallback_enabled():
+        return None
+    raw = str(code or '').strip().upper()
+    if not raw:
+        return None
+    origin = (_collections_share_live_origin() or '').rstrip('/')
+    if not origin:
+        return None
+    url = f'{origin}/api/team/share/{raw}'
+    try:
+        data = _http_get_json(
+            url,
+            headers={'User-Agent': 'ggen-local-share-hydrate', 'Accept': 'application/json'},
+            timeout=20,
+            retries=1,
+            log_prefix='team_share',
+        )
+    except HTTPError as e:
+        if getattr(e, 'code', None) == 404:
+            return None
+        print(f'team_share: live lookup failed ({raw}): {e}')
+        return None
+    except Exception as e:
+        print(f'team_share: live lookup failed ({raw}): {e}')
+        return None
+    if not isinstance(data, dict):
+        return None
+    payload = data.get('payload')
+    if not isinstance(payload, dict):
+        return None
+    return _team_share_normalize_payload(payload)
+
+
+def _share_cache_resolved_row(kind, code, payload):
+    """Persist a resolved live/public row locally without pushing to GitHub."""
+    data = _collections_share_load(hydrate=False)
+    row = {'p': payload, 'ts': int(time.time())}
+    if kind == 'team':
+        data.setdefault('teams', {})[code] = row
+    else:
+        data.setdefault('codes', {})[code] = row
+    _collections_share_save(data, sync_github=False)
+
+
 def _collections_share_hydrate_from_remote(*, force=False):
     global _COLLECTIONS_SHARE_HYDRATED, _COLLECTIONS_SHARE_LAST_REMOTE_PULL
     with _COLLECTIONS_SHARE_HYDRATE_LOCK:
         now = time.time()
-        if (
-            not force
-            and _COLLECTIONS_SHARE_HYDRATED
+        already_fresh = (
+            _COLLECTIONS_SHARE_HYDRATED
             and (now - _COLLECTIONS_SHARE_LAST_REMOTE_PULL) < 120.0
+        )
+        if already_fresh and not force:
+            return
+        # Localhost GET uses force=True on every miss. The public snapshot does
+        # not need a re-download that often; missing team codes use the live API.
+        if (
+            already_fresh
+            and _collections_share_live_fallback_enabled()
+            and _collections_github_sync_mode() == 'off'
         ):
             return
         path = _collections_share_file_path()
@@ -28565,6 +28713,11 @@ def _collections_share_hydrate_from_remote(*, force=False):
                 'data/published/collections_share_v1.json',
                 '_COLLECTIONS_SHARE_GITHUB_SHA',
             )
+        # Localhost has no votes token and sync_mode defaults to off, so the
+        # GitHub API path never runs. Read the public votes-branch snapshot so
+        # live collection codes (e.g. RSNS7W) resolve locally. Never on Railway.
+        if remote is None and _collections_share_live_fallback_enabled():
+            remote = _collections_share_fetch_public_snapshot()
         bundled = _collections_bundled_json(_PUBLISHED_COLLECTIONS_SHARE_FILE)
         merged = _collections_share_merge_snaps(local, remote, bundled)
         local_n = len((local or {}).get('codes') or {})
