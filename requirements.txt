@@ -2,3 +2,10 @@ flask==3.1.1
 gunicorn==23.0.0
 Pillow>=10.0.0
 python-dotenv>=1.0.0
+
+# Choose Opponent import (/api/ml_calc_import_ocr). RapidOCR runs in a
+# subprocess of the app Python on Railway. Do not add paddlepaddle (too heavy).
+# opencv-python (pulled by RapidOCR) needs libGL — see nixpacks.toml aptPkgs.
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.31.0
+numpy>=1.24,<2.4
