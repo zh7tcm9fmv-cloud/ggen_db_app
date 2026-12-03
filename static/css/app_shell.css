@@ -277,6 +277,21 @@ a.nav-tab:any-link:hover:not(.active),a.nav-tab:visited:hover:not(.active){color
 }
 #panel-characters::before,#panel-supporters::before{background-image:url('/static/images/Background/obg_022_office.webp')}
 #panel-units::before,#panel-stages::before{background-image:url('/static/images/Background/obg_011_garage.webp')}
+/* Hide the browse garage/office plate behind the filter toolbar only.
+   Leave the plate on the list/cards and on other pages.
+   /c and /u nest .list-view-area inside .list-toolbar, so cover only .list-toolbar-left
+   (plus the flex gap above the nested list). /s and /st keep the list as a sibling. */
+#panel-characters .list-toolbar>.list-toolbar-left,
+#panel-units .list-toolbar>.list-toolbar-left{
+  background-color:var(--bg-primary);
+  background-image:none;
+  box-shadow:0 16px 0 var(--bg-primary);
+}
+#panel-supporters .list-toolbar,
+#panel-stages .list-toolbar{
+  background-color:var(--bg-primary);
+  background-image:none;
+}
 #panel-ranking::before{background-image:url('/static/images/UI/UI_Home_Campaign_Image_01.webp')}
 .nav-tab .nav-tab-icon{width:24px;height:24px;object-fit:contain;margin-right:8px;flex-shrink:0;vertical-align:middle;border-radius:4px;transform:translateY(var(--icon-optical-y))}
 .nav-tab .nav-tab-icon--svg{width:24px;height:24px;flex-shrink:0;margin-right:8px;display:block;color:#fff;transform:translateY(var(--icon-optical-y))}
