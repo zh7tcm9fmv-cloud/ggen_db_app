@@ -82,3 +82,4 @@ data/persistent/*
 # After the msy__* allowlist — never re-commit old BSP monoliths / backups.
 data/published/msy__v19_*
 data/published/*.backup.json.gz
+temp/_venv_rapidocr/

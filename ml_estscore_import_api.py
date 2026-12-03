@@ -2,7 +2,7 @@
 """POST /api/ml_calc_import_ocr — Choose Opponent screenshot via RapidOCR.
 
 Uses, in order: GGEN_PADDLE_PYTHON, .venv-paddle, or the app interpreter
-if rapidocr_onnxruntime is installed (Railway: requirements.txt).
+if rapidocr (or rapidocr_onnxruntime) is installed (Railway: requirements.txt).
 501 only when none of those can run the worker; the client then falls back
 to Tesseract. Images are not stored; the temp file is deleted after the read.
 """
@@ -30,12 +30,14 @@ def _paddle_python(app_dir: str) -> str | None:
     cand2 = os.path.join(app_dir, ".venv-paddle", "bin", "python")
     if os.path.isfile(cand2):
         return cand2
-    # App venv (Railway installs rapidocr-onnxruntime from requirements.txt)
-    try:
-        import rapidocr_onnxruntime  # noqa: F401
-    except Exception:
-        return None
-    return sys.executable
+    # App venv (Railway installs rapidocr from requirements.txt)
+    for _mod in ("rapidocr", "rapidocr_onnxruntime"):
+        try:
+            __import__(_mod)
+            return sys.executable
+        except Exception:
+            continue
+    return None
 
 
 def register_ml_estscore_import_ocr(app):

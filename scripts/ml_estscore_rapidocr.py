@@ -2,7 +2,8 @@
 """Choose Opponent screenshot -> 5 Combat Power + 5 Battle Score (RapidOCR).
 
 CLI:  python scripts/ml_estscore_rapidocr.py <image>   # JSON on stdout
-Used by /api/ml_calc_import_ocr via .venv-paddle when Flask cannot import RapidOCR.
+Used by /api/ml_calc_import_ocr. Prefers the rapidocr 3.x package (Python 3.13),
+with a fallback to rapidocr_onnxruntime when that is what the env has.
 """
 from __future__ import annotations
 
@@ -136,20 +137,39 @@ def _pick_row(cands, pred, img_w, img_h, x_max_frac=0.75, y_min_frac=0.50):
     return [p["n"] for p in best[:5]]
 
 
+def _make_engine():
+    try:
+        from rapidocr import RapidOCR
+    except ImportError:
+        from rapidocr_onnxruntime import RapidOCR
+    return RapidOCR()
+
+
 def _ocr_image(engine, im):
     import numpy as np
-    result, _ = engine(np.array(im))
-    return result
+    out = engine(np.array(im))
+    # rapidocr 3.x returns RapidOCROutput; 1.x returns (result, elapse)
+    if hasattr(out, "boxes") and hasattr(out, "txts"):
+        rows = []
+        boxes, txts, scores = out.boxes, out.txts, out.scores
+        if boxes is None or txts is None:
+            return []
+        for i, text in enumerate(txts):
+            conf = float(scores[i]) if scores is not None else 0.0
+            rows.append([boxes[i], str(text or ""), conf])
+        return rows
+    if isinstance(out, tuple):
+        return out[0]
+    return out
 
 
 def recognize_path(path: str | Path) -> dict:
     from PIL import Image
-    from rapidocr_onnxruntime import RapidOCR
 
     path = Path(path)
     im = Image.open(path).convert("RGB")
     w, h = im.size
-    engine = RapidOCR()
+    engine = _make_engine()
     tokens = _tokens_from_result(_ocr_image(engine, im))
 
     # Second pass: left board lower half — unglues 1024px Battle Score rows
