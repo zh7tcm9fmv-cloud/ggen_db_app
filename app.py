@@ -35252,10 +35252,61 @@ def _panel_mode_from_list_stat_mode(stat_mode):
     return 'n'
 
 
-def _browse_list_panel_cp_char(cid):
-    """Baseline Combat Power for /c table + ranking (ms_panel.vc)."""
+_BROWSE_CP_CATALOG_PATH = os.path.join(app_dir, 'data', 'published', 'browse_cp_v1.json')
+_BROWSE_CP_CATALOG = None
+_BROWSE_CP_CATALOG_MTIME = None
+
+
+def _load_browse_cp_catalog(force=False):
+    """Phase 3: published LB3 baseline CP for snappy /c /u list + ranking sorts."""
+    global _BROWSE_CP_CATALOG, _BROWSE_CP_CATALOG_MTIME
+    path = _BROWSE_CP_CATALOG_PATH
     try:
-        cid_i = safe_int(cid, 0)
+        mtime = os.path.getmtime(path) if os.path.isfile(path) else None
+    except Exception:
+        mtime = None
+    if (
+        not force
+        and _BROWSE_CP_CATALOG is not None
+        and mtime is not None
+        and mtime == _BROWSE_CP_CATALOG_MTIME
+    ):
+        return _BROWSE_CP_CATALOG
+    if not mtime:
+        _BROWSE_CP_CATALOG = {'chars': {}, 'units': {}}
+        _BROWSE_CP_CATALOG_MTIME = None
+        return _BROWSE_CP_CATALOG
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            raw = json.load(f)
+        chars = raw.get('chars') if isinstance(raw, dict) else None
+        units = raw.get('units') if isinstance(raw, dict) else None
+        _BROWSE_CP_CATALOG = {
+            'chars': chars if isinstance(chars, dict) else {},
+            'units': units if isinstance(units, dict) else {},
+        }
+        _BROWSE_CP_CATALOG_MTIME = mtime
+    except Exception as e:
+        print(f'browse_cp catalog load failed: {e}', flush=True)
+        _BROWSE_CP_CATALOG = {'chars': {}, 'units': {}}
+        _BROWSE_CP_CATALOG_MTIME = None
+    return _BROWSE_CP_CATALOG
+
+
+def _browse_list_panel_cp_char(cid):
+    """Baseline Combat Power for /c table + ranking (catalog → ms_panel.vc)."""
+    try:
+        cid_s = normalize_id(cid)
+        if not cid_s or cid_s == '0':
+            return 0
+        cat = _load_browse_cp_catalog()
+        bag = cat.get('chars') or {}
+        if cid_s in bag:
+            try:
+                return int(bag[cid_s] or 0)
+            except Exception:
+                pass
+        cid_i = safe_int(cid_s, 0)
         if not cid_i or not getattr(ms_panel, '_ready', False):
             return 0
         return int(ms_panel.vc(cid_i) or 0)
@@ -35264,12 +35315,22 @@ def _browse_list_panel_cp_char(cid):
 
 
 def _browse_list_panel_cp_unit(uid, stat_mode='normal'):
-    """Unit Combat Power for /u table + ranking (LB3, list SP/SSP mode)."""
+    """Unit Combat Power for /u table + ranking (LB3, list SP/SSP mode; catalog → panel)."""
     try:
-        uid_i = safe_int(uid, 0)
-        if not uid_i or not getattr(ms_panel, '_ready', False):
+        uid_s = normalize_id(uid)
+        if not uid_s or uid_s == '0':
             return 0
         mode = _panel_mode_from_list_stat_mode(stat_mode)
+        cat = _load_browse_cp_catalog()
+        bag = (cat.get('units') or {}).get(uid_s)
+        if isinstance(bag, dict) and mode in bag:
+            try:
+                return int(bag.get(mode) or 0)
+            except Exception:
+                pass
+        uid_i = safe_int(uid_s, 0)
+        if not uid_i or not getattr(ms_panel, '_ready', False):
+            return 0
         return int(_panel_vu(uid_i, lb=3, mode=mode) or 0)
     except Exception:
         return 0
@@ -35317,7 +35378,8 @@ def list_characters():
     rb_ck = 'rb1' if ranking_bulk else 'rb0'
     # cl41: is_sd_linked + linked_unit_id (TB/MLS exclusive SD pilot filter).
     # cl42: browse/ranking CP (Combat Power) column.
-    ck = f"cl42_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_sp{1 if sp_list else 0}_c{1 if cond_list else 0}_{source_ck}_{lineage_ck}_{series_ck}_{skill_ck}_{ability_ck}_lop{_cbc['lineage_combine']}_sop{_cbc['series_combine']}_skop{_cbc['skill_combine']}_abop{_cbc['trait_combine']}_gs{1 if grid_skills else 0}_{sb_ck}_{rb_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+    # cl43: published browse_cp_v1 catalog prefer (Phase 3).
+    ck = f"cl43_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_sp{1 if sp_list else 0}_c{1 if cond_list else 0}_{source_ck}_{lineage_ck}_{series_ck}_{skill_ck}_{ability_ck}_lop{_cbc['lineage_combine']}_sop{_cbc['series_combine']}_skop{_cbc['skill_combine']}_abop{_cbc['trait_combine']}_gs{1 if grid_skills else 0}_{sb_ck}_{rb_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
     cached = get_cached_response(ck)
     if cached:
         return jsonify_preserialized(cached, ck, public=True, max_age=3600, convert_images=False)
@@ -35542,9 +35604,10 @@ def list_units():
     # ul78: ability_effect=dr_any|dr_*|en_restore|hp_restore|cond_area
     # ul79: transform_alt=1 — only in-game transform alternate forms (normally hidden on /u)
     # ul81: browse/ranking CP (Combat Power) column (LB3 · list SP/SSP mode).
+    # ul82: published browse_cp_v1 catalog prefer (Phase 3).
     uskill_ck = 'usk1' if unit_skill_only else 'usk0'
     talt_ck = 'talt1' if transform_alt_only else 'talt0'
-    ck = f"ul81_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_{map_weapon_range_ck}_{mechanism_ck}_lop{_cbu['lineage_combine']}_sop{_cbu['series_combine']}_aop{_cbu['ability_combine']}_top{_cbu['terrain_combine']}_wop{_cbu['weapon_debuff_combine']}_waop{_cbu['weapon_attr_combine']}_wrop{_cbu['weapon_range_combine']}_wrnmop{_cbu['weapon_range_non_map_combine']}_mwrop{_cbu['map_weapon_range_combine']}_mop{mechanism_combine}_gs{1 if grid_skills_u else 0}_{tb_boost_ck}_{sbu_ck}_{rb_u_ck}_{esc_alt_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+    ck = f"ul82_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_{map_weapon_range_ck}_{mechanism_ck}_lop{_cbu['lineage_combine']}_sop{_cbu['series_combine']}_aop{_cbu['ability_combine']}_top{_cbu['terrain_combine']}_wop{_cbu['weapon_debuff_combine']}_waop{_cbu['weapon_attr_combine']}_wrop{_cbu['weapon_range_combine']}_wrnmop{_cbu['weapon_range_non_map_combine']}_mwrop{_cbu['map_weapon_range_combine']}_mop{mechanism_combine}_gs{1 if grid_skills_u else 0}_{tb_boost_ck}_{sbu_ck}_{rb_u_ck}_{esc_alt_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
     cached = get_cached_response(ck)
     if cached:
         return jsonify_preserialized(cached, ck, public=True, max_age=3600, convert_images=False)

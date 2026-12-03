@@ -1,0 +1,6 @@
+fix(op): hug option-part detail height and follow viewport aspect ratio
+
+Option-part dossiers shared the unit/char 100dvh scrollport, which left a
+tall empty band under Details and Acquisition. The modal now sizes to its
+content (still capped to the viewport), lays the two sections side by side
+on wide or landscape viewports, and stays stacked on tall portrait windows.

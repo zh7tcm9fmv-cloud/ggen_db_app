@@ -1,0 +1,132 @@
+﻿ 1989|.modal-content{background:var(--bg-modal);border:1px solid var(--border-color);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);max-width:1100px;width:100%;position:relative;overflow:clip;overflow-x:clip}
+ 1990|/* Detail dossier art: paint on the scrollport itself (padding box).
+ 1991|   Absolute ::before locked to clientHeight only covered the top slice and
+ 1992|   scrolled away — stats sat on flat #0a0e17. With max-height-capped scrollport,
+ 1993|   used height stays stable across PEP/CP toggles (scrollHeight-only changes),
+ 1994|   so cover framing no longer rescales. */
+ 1995|.modal-content.char-detail,.modal-content.supporter-detail,
+ 1996|.modal-content.unit-detail,.modal-content.stage-detail,.modal-content.profile-title-detail,.modal-content.item-detail{
+ 1997|  background-color:#0a0e17;
+ 1998|  background-repeat:no-repeat;
+ 1999|  background-size:cover;
+ 2000|  background-position:center;
+ 2001|  isolation:isolate;
+ 2002|}
+ 2003|.modal-content.char-detail,.modal-content.supporter-detail{
+ 2004|  /* Keep original plate wash. No oklch duplicate — Chrome can drop alpha and flash the raw plate. */
+ 2005|  background-image:linear-gradient(135deg,rgba(20,28,46,0.97),rgba(20,28,46,0.92)),url('/static/images/Background/obg_031.webp');
+ 2006|}
+ 2007|.modal-content.unit-detail,.modal-content.stage-detail,
+ 2008|.modal-content.profile-title-detail,.modal-content.item-detail{
+ 2009|  background-image:linear-gradient(135deg,rgba(20,28,46,0.97),rgba(20,28,46,0.92)),url('/static/images/Background/obg_012_garage.webp');
+ 2010|}
+ 2011|/* Kill legacy absolute cover layer if any cached CSS still expects it */
+ 2012|.modal-content.char-detail::before,.modal-content.supporter-detail::before,
+ 2013|.modal-content.unit-detail::before,.modal-content.stage-detail::before,
+ 2014|.modal-content.profile-title-detail::before,.modal-content.item-detail::before{
+ 2015|  content:none;
+ 2016|  display:none;
+ 2017|}
+ 2018|/* Do not force position on chrome — sticky must stay sticky. */
+ 2019|.modal-content.char-detail > #detailInner,.modal-content.supporter-detail > #detailInner,
+ 2020|.modal-content.unit-detail > #detailInner,.modal-content.stage-detail > #detailInner,
+ 2021|.modal-content.profile-title-detail > #detailInner,.modal-content.item-detail > #detailInner{
+ 2022|  position:relative;
+ 2023|  z-index:1;
+ 2024|}
+ 2025|.modal-content.char-detail > .modal-detail-chrome,
+ 2026|.modal-content.supporter-detail > .modal-detail-chrome,
+ 2027|.modal-content.unit-detail > .modal-detail-chrome,
+ 2028|.modal-content.stage-detail > .modal-detail-chrome,
+ 2029|.modal-content.profile-title-detail > .modal-detail-chrome,
+ 2030|.modal-content.item-detail > .modal-detail-chrome{
+ 2031|  z-index:100;
+ 2032|}
+ 2033|.modal-content.char-detail:not(.detail-ranking-view) .detail-header,.modal-content.unit-detail:not(.detail-ranking-view) .detail-header{overflow:visible}
+ 2034|.modal-content.char-detail,.modal-content.unit-detail{overflow-x:clip;overflow-y:auto}
+ 2035|/* Detail: sole scrollport = #modalContent (keeps sticky chrome). Overlay does not
+ 2036|   scroll (no nested bars). Scrollbar hidden — wheel/touch still scroll.
+ 2037|   Tight chrome inset so the dossier uses nearly full viewport (was 60px + 30px pad). */
+ 2038|#detailModal.modal-overlay{
+ 2039|  --detail-modal-vh-chrome:16px;
+ 2040|  padding:8px 12px;
+ 2041|  overflow-x:clip;
+ 2042|  overflow-y:hidden;
+ 2043|}
+ 2044|@media(max-width:768px){
+ 2045|  #detailModal.modal-overlay{--detail-modal-vh-chrome:8px}
+ 2046|}
+ 2047|#detailModal .modal-content.char-detail,
+ 2048|#detailModal .modal-content.unit-detail,
+ 2049|#detailModal .modal-content.supporter-detail,
+ 2050|#detailModal .modal-content.stage-detail,
+ 2051|#detailModal .modal-content.option-part-detail,
+ 2052|#detailModal .modal-content.item-detail,
+ 2053|#detailModal .modal-content.profile-title-detail{
+ 2054|  overflow-x:clip;
+ 2055|  overflow-y:auto;
+ 2056|  /* Fixed to the viewport cap. max-height alone let the loading shell paint
+ 2057|     short, then cover rescaled when the dossier grew to the cap. */
+ 2058|  height:calc(100vh - var(--detail-modal-vh-chrome,16px));
+ 2059|  height:calc(100dvh - var(--detail-modal-vh-chrome,16px));
+ 2060|  max-height:calc(100vh - var(--detail-modal-vh-chrome,16px));
+ 2061|  max-height:calc(100dvh - var(--detail-modal-vh-chrome,16px));
+ 2062|  max-width:min(1200px,100%);
+ 2063|  scrollbar-width:none;
+ 2064|  -ms-overflow-style:none;
+ 2065|}
+ 2066|#detailModal .modal-content.char-detail::-webkit-scrollbar,
+ 2067|#detailModal .modal-content.unit-detail::-webkit-scrollbar,
+ 2068|#detailModal .modal-content.supporter-detail::-webkit-scrollbar,
+ 2069|#detailModal .modal-content.stage-detail::-webkit-scrollbar,
+ 2070|#detailModal .modal-content.option-part-detail::-webkit-scrollbar,
+ 2071|#detailModal .modal-content.item-detail::-webkit-scrollbar,
+ 2072|#detailModal .modal-content.profile-title-detail::-webkit-scrollbar{
+ 2073|  width:0;
+ 2074|  height:0;
+ 2075|  display:none;
+ 2076|}
+ 2077|.modal-top-label{position:absolute;top:14px;left:28px;font-size:14px;font-weight:700;color:var(--accent-cyan);letter-spacing:1px;text-transform:uppercase;background:rgba(0,212,255,0.1);padding:4px 13px 4px 15px;border-radius:20px;border:1px solid rgba(0,212,255,0.3);z-index:100}
+ 2078|.modal-entity-id{position:absolute;top:20px;right:60px;font-size:16px;font-weight:700;color:var(--text-muted);letter-spacing:1px;z-index:100}
+ 2079|.modal-entity-id-flag{margin-left:8px;font-size:12px;font-weight:600;color:var(--accent-orange);letter-spacing:.3px;white-space:nowrap}
+ 2080|.name-id-flag{margin-top:2px;font-size:11px;font-weight:600;color:var(--accent-orange);letter-spacing:.2px;line-height:1.25}
+ 2081|.ui-close-icon{display:flex;align-items:center;justify-content:center;width:100%;height:100%;pointer-events:none;line-height:0}
+ 2082|.ui-close-icon svg{display:block;width:var(--ui-close-icon-size,17px);height:var(--ui-close-icon-size,17px);flex-shrink:0;transform:translate(var(--icon-close-optical-x),var(--icon-close-optical-y))}
+ 2083|.modal-close{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));width:36px;height:36px;min-width:36px;min-height:36px;padding:0;line-height:0;font-size:0;letter-spacing:0;background:var(--bg-input);border:1px solid var(--border-color);border-radius:50%;color:var(--text-secondary);cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:inline-flex;align-items:center;justify-content:center;--ui-close-icon-size:17px;transition:var(--transition);z-index:1000;flex-shrink:0}
+ 2084|.modal-close:hover,.modal-close:active{background:var(--accent-red);color:#fff;border-color:var(--accent-red)}
+ 2085|.modal-close:focus-visible{outline:2px solid rgba(0,212,255,.45);outline-offset:2px}
+ 2086|.modal-close--inline{position:static;top:auto;right:auto;width:36px;height:36px;min-width:36px;min-height:36px;flex-shrink:0}
+ 2087|.modal-close--chrome{position:static;top:auto;right:auto;flex-shrink:0}
+ 2088|#detailModal .modal-content{--modal-detail-gutter:14px;container-type:inline-size;container-name:modal-detail}
+ 2089|#detailModal .modal-content.char-detail,#detailModal .modal-content.unit-detail{--modal-detail-gutter:14px}
+ 2090|.modal-detail-chrome{display:flex;align-items:center;justify-content:space-between;gap:10px;/* top:-1px + extra pad: sticky bar overlaps the scrollport hairline so dossier art cannot peek above it while scrolling (mobile .modal-content overflow-y). */top:-1px;padding:calc(max(10px,env(safe-area-inset-top,0px)) + 1px) max(var(--modal-detail-gutter,14px),env(safe-area-inset-right,0px)) 10px max(var(--modal-detail-gutter,14px),env(safe-area-inset-left,0px));border-bottom:1px solid rgba(42,54,84,.55);background:var(--bg-modal);position:sticky;z-index:100;min-height:44px;box-sizing:border-box;flex-shrink:0;isolation:isolate;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 -24px 0 0 var(--bg-modal)}
+ 2091|.modal-detail-chrome::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:var(--bg-modal);pointer-events:none;z-index:1;box-shadow:0 -12px 0 0 var(--bg-modal),0 -24px 0 0 var(--bg-modal)}
+ 2092|.modal-detail-chrome-start{display:flex;align-items:center;min-width:0;flex:1 1 auto}
+ 2093|.modal-detail-chrome-end{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-shrink:0;min-width:0}
+ 2094|.modal-detail-chrome-id{display:flex;align-items:center;min-width:0;max-width:min(260px,46vw);overflow:hidden;transition:opacity .15s ease,max-width .15s ease,margin .15s ease}
+ 2095|.modal-detail-chrome--scrolled .modal-detail-chrome-id{opacity:0;max-width:0;margin:0;pointer-events:none}
+ 2096|.modal-detail-chrome .modal-top-label{position:static;top:auto;left:auto;margin:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;padding:4px 11px 4px 13px}
+ 2097|.modal-detail-chrome .modal-entity-id{position:static;top:auto;right:auto;margin:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(260px,46vw);display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
+ 2098|.modal-entity-id-so{display:block;margin-top:2px;font-size:11px;font-weight:600;letter-spacing:.3px;color:var(--text-muted);white-space:nowrap}
+ 2099|.modal-content--has-chrome .detail-back-strip{padding:10px var(--modal-detail-gutter,14px) 0;background:rgba(0,0,0,0.12)}
+ 2100|.modal-content--has-chrome .detail-header{padding-top:16px;padding-left:var(--modal-detail-gutter,14px);padding-right:var(--modal-detail-gutter,14px)}
+ 2101|.modal-content--has-chrome.char-detail:not(.detail-ranking-view) .detail-header,.modal-content--has-chrome.unit-detail:not(.detail-ranking-view) .detail-header{padding-top:14px!important;padding-left:var(--modal-detail-gutter,14px)!important;padding-right:var(--modal-detail-gutter,14px)!important}
+ 2102|.modal-content--has-chrome .detail-body{padding-left:var(--modal-detail-gutter,14px);padding-right:var(--modal-detail-gutter,14px)}
+ 2103|.modal-content.profile-title-detail.modal-content--has-chrome .profile-title-detail-body{padding-top:0;margin-top:0}
+ 2104|/* Phones only. iPad Mini (744), Air 11 (820) and Pro 11 (834) keep the
+ 2105|   Pro 13" desktop recommend slot. Do NOT put unit header grid here. */
+ 2106|@container modal-detail (max-width:700px){
+ 2107|.modal-content.char-detail:not(.detail-ranking-view) .detail-rec-shortcut--desktop,.modal-content.unit-detail:not(.detail-ranking-view) .detail-rec-shortcut--desktop{display:none!important}
+ 2108|.modal-content.char-detail:not(.detail-ranking-view) .detail-rec-shortcut--mobile,.modal-content.unit-detail:not(.detail-ranking-view) .detail-rec-shortcut--mobile{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;flex-shrink:0}
+ 2109|}
+ 2110|.modal-content--has-chrome .supporter-detail-header{padding-top:24px;padding-left:var(--modal-detail-gutter,14px);padding-right:var(--modal-detail-gutter,14px)}
+ 2111|.modal-content--has-chrome.stage-detail .detail-header{padding-top:16px;padding-left:var(--modal-detail-gutter,14px);padding-right:var(--modal-detail-gutter,14px);overflow:visible}
+ 2112|.modal-content.stage-detail .detail-header{overflow:visible}
+ 2113|.modal-content--has-chrome.option-part-detail .detail-header{padding-top:16px;padding-left:var(--modal-detail-gutter,14px);padding-right:var(--modal-detail-gutter,14px)}
+ 2114|.detail-back-strip{padding:52px 28px 0;background:rgba(0,0,0,0.12)}
+ 2115|.detail-header.char-detail-header--tight-top,.detail-header.unit-detail-header--tight-top{padding-top:12px}
+ 2116|.detail-back-btn{font-size:13px;font-weight:700;padding:8px 16px;border-radius:10px;border:1px solid rgba(148,163,184,.45);background:rgba(15,23,42,.55);color:var(--text-secondary);cursor:pointer;line-height:1.2}
+ 2117|.detail-back-btn:hover{color:var(--accent-cyan);border-color:rgba(34,211,238,.55);background:rgba(15,23,42,.75)}
+ 2118|.detail-header{display:flex;gap:28px;padding:52px 28px 24px;border-bottom:1px solid var(--border-color);background:rgba(0,0,0,0.2);overflow:clip;position:relative}
+ 2119|.detail-portrait-wrap{flex-shrink:0;width:300px;max-width:100%;position:relative}.detail-portrait{width:100%;max-width:300px;height:400px;object-fit:contain;object-position:center calc(50% + var(--portrait-optical-y));border-radius:var(--radius-md);border:2px solid var(--border-color);background:rgba(13,19,33,0.8)}
+ 2120|/* Header garage/office plate — cover on locked ::before (same class as modal dossier lock). */

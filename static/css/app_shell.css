@@ -9066,12 +9066,17 @@ html.ggen-offhost .dc-panel{
 .browse-combine-recipe-row--and .browse-combine-recipe-op{color:rgba(232,220,255,.98);-webkit-text-fill-color:rgba(232,220,255,.98);background:rgba(168,120,255,.28);border:1px solid rgba(168,120,255,.5)}
 .browse-combine-recipe-row--or .browse-combine-recipe-op{color:rgba(210,245,255,.98);-webkit-text-fill-color:rgba(210,245,255,.98);background:rgba(0,212,255,.16);border:1px solid rgba(0,212,255,.42)}
 .browse-combine-recipe-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0;flex:1 1 auto;max-height:76px;overflow:auto}
-.browse-combine-recipe-chip{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:4px 8px;border-radius:6px;border:1px solid var(--border-color);background:rgba(26,34,54,.75);color:var(--text-primary);-webkit-text-fill-color:var(--text-primary);font-size:12px;font-weight:700;line-height:1.2;text-align:left;cursor:default}
+.browse-combine-recipe-chip{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:4px 6px 4px 8px;border-radius:6px;border:1px solid var(--border-color);background:rgba(26,34,54,.75);color:var(--text-primary);-webkit-text-fill-color:var(--text-primary);font-size:12px;font-weight:700;line-height:1.2;text-align:left;cursor:default}
 .browse-combine-recipe-chip-lab{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .browse-combine-recipe-chip--and{border-color:rgba(168,120,255,.7);background:linear-gradient(135deg,rgba(168,120,255,.3),rgba(168,120,255,.1));background:linear-gradient(135deg in oklch,rgba(168,120,255,.3),rgba(168,120,255,.1));box-shadow:0 0 0 1px rgba(168,120,255,.35)}
-.browse-combine-recipe-chip--or{padding-right:6px;border-color:rgba(0,212,255,.45);background:linear-gradient(135deg,rgba(0,212,255,.2),rgba(0,212,255,.06));background:linear-gradient(135deg in oklch,rgba(0,212,255,.2),rgba(0,212,255,.06));cursor:pointer;font:inherit;color:var(--text-primary);-webkit-text-fill-color:var(--text-primary)}
-.browse-combine-recipe-chip--or:hover,.browse-combine-recipe-chip--or:focus-visible{border-color:rgba(168,120,255,.7);box-shadow:0 0 0 1px rgba(168,120,255,.35)}
+.browse-combine-recipe-chip--or{border-color:rgba(0,212,255,.45);background:linear-gradient(135deg,rgba(0,212,255,.2),rgba(0,212,255,.06));background:linear-gradient(135deg in oklch,rgba(0,212,255,.2),rgba(0,212,255,.06));color:var(--text-primary);-webkit-text-fill-color:var(--text-primary)}
+.browse-combine-recipe-chip-main{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:100%;margin:0;padding:0;border:0;background:transparent;color:inherit;-webkit-text-fill-color:inherit;font:inherit;cursor:pointer;text-align:left}
+.browse-combine-recipe-chip--or:hover,.browse-combine-recipe-chip--or:focus-within{border-color:rgba(168,120,255,.7);box-shadow:0 0 0 1px rgba(168,120,255,.35)}
 .browse-combine-recipe-promote{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border-radius:4px;background:rgba(168,120,255,.22);color:rgba(232,220,255,.98);-webkit-text-fill-color:rgba(232,220,255,.98);font-size:10px;font-weight:800;letter-spacing:.02em;line-height:1}
+.browse-combine-recipe-chip-x{flex:0 0 auto;display:inline-grid;place-items:center;width:18px;height:18px;margin:0;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.28);color:var(--text-primary);-webkit-text-fill-color:var(--text-primary);font-size:13px;font-weight:700;line-height:1;cursor:pointer}
+.browse-combine-recipe-chip-x:hover,.browse-combine-recipe-chip-x:focus-visible{background:rgba(255,71,87,.45);outline:none}
+.browse-combine-recipe-chip.is-removing{opacity:0;transform:scale(.85);pointer-events:none;transition:opacity var(--motion-dur-quick,120ms) var(--motion-ease-exit,cubic-bezier(.3,0,1,1)),transform var(--motion-dur-quick,120ms) var(--motion-ease-exit,cubic-bezier(.3,0,1,1))}
+@media(prefers-reduced-motion:reduce){.browse-combine-recipe-chip.is-removing{transition:none;opacity:0}}
 .browse-combine-recipe-hint{margin:0;padding:4px 2px;color:var(--text-muted);-webkit-text-fill-color:var(--text-muted);font-size:11px;font-weight:600;line-height:1.35}
 .browse-combine-role-badge{position:absolute;top:2px;right:2px;z-index:2;display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:16px;padding:0 4px;border-radius:3px;border:0;font-family:var(--font-body);font-size:9px;font-weight:800;letter-spacing:.05em;line-height:1;cursor:default;pointer-events:none;box-sizing:border-box}
 .browse-combine-role-badge--and{background:rgba(80,48,140,.94);color:rgba(232,220,255,.98);-webkit-text-fill-color:rgba(232,220,255,.98);box-shadow:0 0 0 1px rgba(168,120,255,.55)}
@@ -9091,6 +9096,7 @@ html.ggen-offhost .dc-panel{
 .filter-panel--combine-and-or .list-filter-tag-item.browse-combine-priority-a:has(input:checked) .list-filter-tag-composite .tag-part-icon{background:linear-gradient(135deg,rgba(168,120,255,.52),rgba(100,60,180,.58));background:linear-gradient(135deg in oklch,rgba(168,120,255,.52),rgba(100,60,180,.58));border-right-color:rgba(168,120,255,.58)}
 .filter-panel--combine-and-or .browse-series-grid .list-filter-tag-item.browse-combine-role-or:has(input:checked) .list-filter-tag-composite.tag-composite,
 .filter-panel--combine-and-or .list-filter-tag-item.skill-browse-row.browse-combine-role-or:has(input:checked) .list-filter-tag-composite.tag-composite{border-color:rgba(0,212,255,.55);box-shadow:0 0 0 1px rgba(0,212,255,.28)}
+
 /* ==========================================================================
    Option-part detail (/op): hug content; follow viewport aspect ratio.
    Shared dossier rules set height:100dvh so unit/char cover art stays
