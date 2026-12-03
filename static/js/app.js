@@ -18117,6 +18117,71 @@ S.tb._leaderApplyCache={};
 if(S.tb.rearrange)tbRenderRearrangeBody();
 else renderTeamBuilder();
 }
+/** Sheet Mobility + pilot Reaction — same formula as MlsRules.unitOrderSpeed / displayOrder. */
+function _tbPilotReaction(sl){
+if(!sl||!sl.charData)return 0;
+const cd=sl.charData;
+const useSp=typeof _tbSlotCharPanelOn==='function'&&_tbSlotCharPanelOn(sl);
+const list=(useSp&&cd.sp_stats&&cd.sp_stats.length)?cd.sp_stats:((cd.stats||cd.stats_with_ex)||[]);
+const v=(typeof _dcFindStat==='function')?_dcFindStat(list,'Reaction'):0;
+return Math.round(Number(v)||0);
+}
+function _tbUnitOrderSpeed(u){
+const R=(typeof window!=='undefined')?window.MlsRules:null;
+if(R&&typeof R.unitOrderSpeed==='function')return R.unitOrderSpeed(u)|0;
+return (u.mobility|0)+(u.reaction|0);
+}
+function _tbActionOrder(units){
+const list=(units||[]).filter(Boolean);
+const R=(typeof window!=='undefined')?window.MlsRules:null;
+/* displayOrder (not actionOrder) — formation has no HP/KO filter. */
+if(R&&typeof R.displayOrder==='function')return R.displayOrder(list);
+return list.map(function(u,i){return{u:u,i:i,key:_tbUnitOrderSpeed(u)}}).sort(function(a,b){
+if(b.key!==a.key)return b.key-a.key;
+return a.i-b.i;
+}).map(function(row){return row.u});
+}
+function _tbOrderFaceUrl(sl){
+const ud=sl&&sl.unitData;
+if(!ud)return '';
+return ud.thum||ud.portrait||'';
+}
+function _tbActionOrderStripHtml(si,jobs,statByKey){
+const title=t('mls_action_order')||'ACTION ORDER';
+const hint=t('mls_action_order_hint')||'Unit Mobility + pilot Reaction · high → low';
+const empty=t('mls_order_empty')||'Pick units — order is unit Mobility + pilot Reaction (high → low).';
+const mobLab=t('col_mob')||'Mobility';
+const reaLab=t('col_reaction')||'Reaction';
+const pool=[];
+jobs.filter(j=>j.si===si).forEach((j,idx)=>{
+const sl=j.sl;
+if(!sl||!sl.unitData)return;
+const st=statByKey[j.key];
+if(!st||!st.ud)return;
+const mobility=st.mob|0;
+const reaction=_tbPilotReaction(sl);
+pool.push({mobility,reaction,name:(st.ud&&st.ud.name)||sl.unitData.name||'',thum:_tbOrderFaceUrl(sl),key:j.key,_ord:idx});
+});
+const order=_tbActionOrder(pool);
+let body='';
+if(!order.length){
+body=`<span class="tb-ao-empty">${esc(empty)}</span>`;
+}else{
+const parts=[];
+order.forEach((u,n)=>{
+const spd=_tbUnitOrderSpeed(u);
+const mob=u.mobility|0,react=u.reaction|0;
+const tip=mobLab+' '+mob+' + '+reaLab+' '+react+' = '+spd;
+const face=imgSrcAttr(u.thum);
+const img=face?`<img class="tb-ao-face"${face} alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">`:'';
+const sel=(S.tb&&S.tb.selectedKey===u.key)?' is-sel':'';
+if(n)parts.push('<span class="tb-ao-arrow" aria-hidden="true">→</span>');
+parts.push(`<button type="button" class="tb-ao-chip${sel}" data-tb-key="${u.key}" title="${escAttr(tip)}" onclick="event.stopPropagation();tbSlotClick(${u.key})"><span class="tb-ao-n">${n+1}</span><span class="tb-ao-body">${img}<span class="tb-ao-meta"><span class="tb-ao-name">${esc(u.name||'—')}</span><span class="tb-ao-spd">${spd}</span></span></span></button>`);
+});
+body=parts.join('');
+}
+return `<div class="tb-ao-bar" aria-label="${escAttr(title)}"><div class="tb-ao-head"><span class="tb-ao-lbl">${esc(title)}</span> <span class="tb-ao-hint">${esc(hint)}</span></div><div class="tb-ao-timeline">${body}</div></div>`;
+}
 async function renderTbStats(){
 initTeamBuilder();
 const pan=document.getElementById('tbStatsPanel');if(!pan)return;
@@ -18164,6 +18229,11 @@ cpByKey[j.key]={u:u||0,p:0,f:u||0,scp:0};
 }catch(_){cpByKey[j.key]={u:0,p:0,f:0,scp:0}}
 }):[])
 ]);
+const statByKey={};
+jobs.forEach(j=>{
+if(j.sl&&j.sl.unitData)statByKey[j.key]=_tbBuildSlotStatEff(j.sl,j.si,supByKey[j.key]);
+else statByKey[j.key]=null;
+});
 const mkRow=(lbl,v,d)=>{const dn=d!=null&&Math.round(Number(d)||0)<0;return`<div class="tb-stats-unit-row${dn?' tb-stats-unit-row--neg':''}"><span class="tb-sul">${lbl}</span><span class="tb-suv-wrap"><span class="tb-suv">${fmtN(v)}</span>${_tbFmtStatDelta(d)}</span></div>`};
 const mkCpHead=(j)=>{
 const cp=cpByKey[j.key];
@@ -18181,7 +18251,7 @@ const cls='tb-stats-unit-col'+(sel?' is-sel':'');
 if(!sl||!sl.unitData){
 return`<div class="${cls}" data-tb-key="${key}" role="button" tabindex="0" onclick="tbSlotClick(${key})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tbSlotClick(${key})}"><div class="tb-stats-unit-name tb-stats-unit-name--empty">—</div><div class="tb-stats-unit-rows"></div></div>`;
 }
-const st=_tbBuildSlotStatEff(sl,si,supByKey[key]);
+const st=statByKey[key];
 if(!st){
 return`<div class="${cls}" data-tb-key="${key}" role="button" tabindex="0" onclick="tbSlotClick(${key})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tbSlotClick(${key})}"><div class="tb-stats-unit-name tb-stats-unit-name--empty">—</div></div>`;
 }
@@ -18194,7 +18264,7 @@ const sections=[];
 for(let si=1;si<=2;si++){
 const lab=si===1?t('tb_squad1'):t('tb_squad2');
 const cols=jobs.filter(j=>j.si===si).map(colHtml);
-sections.push(`<div class="tb-stats-squad"><div class="tb-stats-squad-h">${esc(lab)}</div><div class="tb-stats-squad-cols">${cols.join('')}</div></div>`);
+sections.push(`<div class="tb-stats-squad"><div class="tb-stats-squad-h">${esc(lab)}</div>${_tbActionOrderStripHtml(si,jobs,statByKey)}<div class="tb-stats-squad-cols">${cols.join('')}</div></div>`);
 }
 pan.innerHTML=`<div class="tb-stats-hint" style="font-size:11px;color:var(--text-muted);margin-bottom:10px;line-height:1.45">${esc(t('tb_stats_hint'))}${esc(t('tb_stats_hint_squad'))}</div><div class="tb-stats-all tb-stats-all--squads">${sections.join('')}</div>`;
 }
