@@ -805,9 +805,29 @@
         body: fd,
         credentials: 'same-origin'
       });
-      if (!res.ok) return null;
-      var data = await res.json();
-      if (!data || !data.ok || !data.slots || data.slots.length < 5) return null;
+      /* 501 = RapidOCR env missing — fall through to Tesseract. Once RapidOCR ran, do not. */
+      if (res.status === 501) return null;
+      var data = null;
+      try { data = await res.json(); } catch (_) { data = null; }
+      if (!res.ok) {
+        if (res.status === 422 && data) {
+          var miss = [];
+          for (var j = 0; j < 5; j++) {
+            var r0 = (data.slots && data.slots[j]) || {};
+            miss.push({ cp: r0.cp | 0, pt: r0.pt | 0, rawCp: [], rawPt: [] });
+          }
+          if (typeof onProgress === 'function') onProgress(3, 3);
+          return {
+            slots: miss,
+            geometry: { w: data.width | 0, h: data.height | 0, engine: 'rapidocr' },
+            debug: { engine: 'rapidocr', error: data.error || 'not_board' },
+            looksLikeBoard: false,
+            serverSettled: true
+          };
+        }
+        return null;
+      }
+      if (!data || !data.slots || data.slots.length < 5) return null;
       var slots = [];
       for (var i = 0; i < 5; i++) {
         var row = data.slots[i] || {};
@@ -822,7 +842,8 @@
       return {
         slots: slots,
         geometry: { w: data.width | 0, h: data.height | 0, engine: 'rapidocr' },
-        debug: { engine: 'rapidocr' }
+        debug: { engine: 'rapidocr' },
+        serverSettled: true
       };
     } catch (_) {
       return null;
@@ -831,6 +852,7 @@
 
   async function recognizeFile(file, onProgress) {
     var server = await tryServerOcr(file, onProgress);
+    if (server && server.serverSettled) return server;
     if (server && server.slots) return server;
     var img = await loadImageFromFile(file);
     return recognizeBoard(img, onProgress);
