@@ -42848,6 +42848,68 @@ def api_panel_f(unit_id):
         return jsonify({'error': str(e)}), 500
 
 
+@app.route('/api/panel/assign_ops', methods=['POST'])
+def api_panel_assign_ops():
+    """Assign unique SSR/UR option parts across already-picked Team Builder slots."""
+    fn = getattr(ms_panel, 'assign_ops_for_board', None)
+    if not callable(fn):
+        return jsonify({'error': 'unavailable'}), 503
+    try:
+        body = request.get_json(silent=True) or {}
+        raw_slots = body.get('slots') or []
+        if not isinstance(raw_slots, list) or not raw_slots:
+            return jsonify({'error': 'slots required'}), 400
+        if len(raw_slots) > 10:
+            return jsonify({'error': 'too many slots'}), 400
+        board = []
+        for item in raw_slots:
+            if not isinstance(item, dict):
+                continue
+            uid = safe_int(item.get('unit_id') or item.get('unitId'), 0)
+            cid = safe_int(item.get('char_id') or item.get('charId'), 0)
+            uid_s = normalize_id(uid)
+            cid_s = normalize_id(cid)
+            if not uid or not cid or uid_s not in unit_info_map or cid_s not in char_info_map:
+                board.append({'unit_id': uid, 'char_id': cid})
+                continue
+            m_raw = str(item.get('mode') or item.get('m') or '').strip().lower()
+            if m_raw in ('ssp', 'ss'):
+                mode = 'ssp'
+            elif m_raw in ('sp', '1', 's'):
+                mode = 'sp'
+            else:
+                mode = 'n'
+            board.append({
+                'unit_id': uid,
+                'char_id': cid,
+                'lb': max(0, min(3, safe_int(item.get('lb'), 3))),
+                'mode': mode,
+                'sid': safe_int(item.get('sid') or item.get('supporter_id'), 0),
+                'slb': max(0, min(3, safe_int(item.get('slb') if item.get('slb') is not None else item.get('supporter_lb'), 3))),
+                'slv': max(1, min(100, safe_int(item.get('slv') if item.get('slv') is not None else item.get('supporter_level'), 100))),
+                'csp': 1 if str(item.get('csp') or '').strip().lower() in ('1', 'true', 'yes', 'on', 'sp') or item.get('csp') is True else 0,
+                'ml': str(item.get('ml') or '').strip().lower() in ('1', 'true', 'yes', 'on') or item.get('ml') is True,
+                'go': str(item.get('go') or '').strip().lower() in ('1', 'true', 'yes', 'on') or item.get('go') is True,
+                'lock_op': safe_int(item.get('lock_op') or item.get('lockOp'), 0),
+                'rf': max(1, min(20, safe_int(item.get('rf'), 10))),
+                'alt': item.get('alt'),
+            })
+        assigned = fn(board)
+        clean = []
+        for rec in assigned or []:
+            clean.append({
+                'unit_id': int(rec.get('unit_id') or 0),
+                'char_id': int(rec.get('char_id') or 0),
+                'op_id': int(rec.get('op_id') or 0),
+                'csp': int(rec.get('csp') or 0),
+                'f': int(rec.get('f') or 0),
+                'u': int(rec.get('u') or 0),
+                'p': int(rec.get('p') or 0),
+            })
+        return jsonify({'slots': clean})
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
 # Max CP is CPU/GIL-heavy on the single gthread worker. Site-first default: 2
 # concurrent builds + fair queue. Under adaptive "pressure" / high RSS → 1 slot.
 # Cache hits skip the gate entirely. Env: GGEN_MAXCP_CONCURRENCY (1–4, default 2).

@@ -17640,6 +17640,51 @@ if(r.includes('support')||r.includes('支援'))return'sup';
 if(r.includes('attack')||r.includes('攻撃')||r.includes('攻擊'))return'atk';
 return'atk';
 }
+async function _tbAssignOpsFromPanel(){
+initTeamBuilder();
+const slots=[],map=[];
+for(let si=1;si<=2;si++){
+const sup=S.tb.supBySide&&S.tb.supBySide[si];
+const sid=sup&&sup.id?parseInt(String(sup.id),10)||0:0;
+const slb=Math.min(3,Math.max(0,sup&&sup.lbTier!=null?sup.lbTier|0:3));
+const slv=Math.min(100,Math.max(1,sup&&sup.level!=null?sup.level|0:100));
+for(let col=0;col<5;col++){
+const sl=S.tb.squads[si].slots[col];
+if(!sl||!sl.unitId||!sl.charId||!sl.unitData||sl.unitData._manual)continue;
+const uid=parseInt(String(sl.unitId),10)||0;
+const cid=parseInt(String(sl.charId),10)||0;
+if(!uid||!cid)continue;
+const existing=(sl.optionParts&&sl.optionParts[0]&&sl.optionParts[0].id)?parseInt(String(sl.optionParts[0].id),10)||0:0;
+const rec={unit_id:uid,char_id:cid,lb:sl.lbTier|0,mode:_tbSlotUnitPanelMode(sl),sid,slb,slv,csp:_tbSlotCharPanelOn(sl)?1:0,ml:!!_tbUnitGetsMasterLeagueBuff(sl.unitData),go:!!(S.tb&&S.tb.grandOffensive)};
+if(existing)rec.lock_op=existing;
+slots.push(rec);
+map.push({si,col,empty:!existing,uid:String(sl.unitId)});
+}
+}
+if(!slots.length||!map.some(m=>m.empty))return false;
+const res=await fetch('/api/panel/assign_ops',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({slots}),cache:'no-store'});
+if(!res.ok)return false;
+const data=await res.json();
+const out=data&&Array.isArray(data.slots)?data.slots:[];
+if(!out.length)return false;
+const cache=S.tb._tbOpAllRowsByUnit||(S.tb._tbOpAllRowsByUnit={});
+let changed=false;
+for(let i=0;i<out.length&&i<map.length;i++){
+if(!map[i].empty)continue;
+const oid=parseInt(out[i]&&out[i].op_id,10)||0;
+if(oid<=0)continue;
+const sl=S.tb.squads[map[i].si].slots[map[i].col];
+let rows=cache[map[i].uid];
+if(!rows){
+rows=await _tbEnsureOpRowsForUnit(map[i].uid);
+cache[map[i].uid]=rows;
+}
+const op=(rows||[]).find(r=>String(r.id)===String(oid));
+sl.optionParts=op?[op]:[{id:oid,rarity:''}];
+changed=true;
+}
+return changed;
+}
 async function tbAutoFillEmptyOptionParts(opts){
 if(typeof S==='undefined'||!S.tb)return;
 if(S.tb._tbAutoOpBusy)return;
@@ -17655,6 +17700,9 @@ if(sl&&sl.unitData&&sl.unitId&&!sl.unitData._manual&&(!sl.optionParts||!sl.optio
 if(!tasks.length)return;
 S.tb._tbAutoOpBusy=true;
 try{
+let changed=false;
+try{changed=!!(await _tbAssignOpsFromPanel())}catch(_){changed=false}
+if(!changed){
 const cache=S.tb._tbOpAllRowsByUnit||(S.tb._tbOpAllRowsByUnit={});
 const used=_tbCollectUsedSsrOptionPartIds(null);
 const supByKey={};
@@ -17671,10 +17719,8 @@ const d=await _ggenFetchSupporterDetail(q);
 supByKey[k]=(!d||d.error)?null:d;
 }catch(_){supByKey[k]=null}
 }));
-let changed=false;
 for(const o of tasks){
 const sl=S.tb.squads[o.si].slots[o.col];
-const ud=sl.unitData;
 const uid=String(sl.unitId);
 const slotK=_tbKey(o.si,o.col);
 let rows=cache[uid];
@@ -17692,6 +17738,7 @@ const ra=_tbRankOptionForAutoFill(sl,o.si,row,supForSlot);
 if(!bestR||_tbCompareRankAuto(ra,bestR)>0){bestR=ra;best=row}
 }
 if(best!=null){sl.optionParts=[best];if(_tbOptionPartIsSsr(best))used.add(String(best.id));changed=true}
+}
 }
 if(changed&&!skipRender){renderTbSlots();renderTbStats()}
 }catch(_){}
