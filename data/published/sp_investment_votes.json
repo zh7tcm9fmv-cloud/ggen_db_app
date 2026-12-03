@@ -17131,7 +17131,6 @@
     "ip_d61ca0be561be9127be61bbd7b24e92e:unit:1007001160:ssp": "up",
     "ip_d61ca0be561be9127be61bbd7b24e92e:unit:1150000200:ssp": "up",
     "ip_d61ca0be561be9127be61bbd7b24e92e:unit:1211001210:ssp": "up",
-    "ip_d61ca0be561be9127be61bbd7b24e92e:unit:1370005700:ssp": "up",
     "ip_23075d6c036000b4d861df10f5528b5b:unit:1431001500:sp": "up",
     "ip_b5d464bf1fbb0ad94f002deaefd6b355:unit:1175001000:ssp": "up",
     "ip_e4bcf385505a6378e01b5e7e94f92ab3:unit:1330006700:sp": "up",
@@ -20122,7 +20121,8 @@
     "ip_d61ca0be561be9127be61bbd7b24e92e:unit:1370005900:ssp": "up",
     "ip_d61ca0be561be9127be61bbd7b24e92e:unit:1144000500:ssp": "up",
     "ip_d61ca0be561be9127be61bbd7b24e92e:unit:1850001400:ssp": "up",
-    "ip_d61ca0be561be9127be61bbd7b24e92e:unit:1370011100:ssp": "up"
+    "ip_d61ca0be561be9127be61bbd7b24e92e:unit:1370011100:ssp": "up",
+    "ip_d61ca0be561be9127be61bbd7b24e92e:unit:1370005700:ssp": "up"
   },
   "targets": {
     "unit:1155000700:sp": {
