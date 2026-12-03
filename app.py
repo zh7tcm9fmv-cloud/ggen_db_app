@@ -34216,6 +34216,7 @@ def _unit_browse_list_row_apply_display_form(urow, display_uid, ld, lc, stat_mod
         'HP': fs.get('HP', 0),
         'EN': fs.get('EN', 0),
         'MOV': fs.get('Move', fs.get('MOV', 0)),
+        'CP': _browse_list_panel_cp_unit(display_uid, stat_mode),
     })
     return urow
 
@@ -35086,6 +35087,38 @@ def browse_filters():
         import traceback; traceback.print_exc()
         return jsonify({'lineages': [], 'series': [], 'skills': [], 'abilities': []}), 500
 
+def _panel_mode_from_list_stat_mode(stat_mode):
+    sm = str(stat_mode or 'normal').strip().lower()
+    if sm in ('ssp', 'ss'):
+        return 'ssp'
+    if sm in ('sp', '1', 's'):
+        return 'sp'
+    return 'n'
+
+
+def _browse_list_panel_cp_char(cid):
+    """Baseline Combat Power for /c table + ranking (ms_panel.vc)."""
+    try:
+        cid_i = safe_int(cid, 0)
+        if not cid_i or not getattr(ms_panel, '_ready', False):
+            return 0
+        return int(ms_panel.vc(cid_i) or 0)
+    except Exception:
+        return 0
+
+
+def _browse_list_panel_cp_unit(uid, stat_mode='normal'):
+    """Unit Combat Power for /u table + ranking (LB3, list SP/SSP mode)."""
+    try:
+        uid_i = safe_int(uid, 0)
+        if not uid_i or not getattr(ms_panel, '_ready', False):
+            return 0
+        mode = _panel_mode_from_list_stat_mode(stat_mode)
+        return int(_panel_vu(uid_i, lb=3, mode=mode) or 0)
+    except Exception:
+        return 0
+
+
 @app.route('/api/characters')
 def list_characters():
     lc = validate_lang_code(request.args.get('lang', DEFAULT_LANG)); page = request_list_page()
@@ -35096,7 +35129,7 @@ def list_characters():
     else:
         pp = request_list_per_page(default=50, lo=10, hi=100)
     sb = request.args.get('sort', 'rarity'); sd = request.args.get('dir', 'desc')
-    _char_valid_sorts = {'name', 'role', 'rarity', 'Ranged', 'Melee', 'Awaken', 'Defense', 'Reaction'}
+    _char_valid_sorts = {'name', 'role', 'rarity', 'Ranged', 'Melee', 'Awaken', 'Defense', 'Reaction', 'CP'}
     sort_chain = _parse_list_sort_chain(request.args.get('sort_chain', ''), _char_valid_sorts)
     sort_chain_ck = ','.join(sort_chain) if sort_chain else '-'
     sq = request.args.get('q', '').strip().lower()
@@ -35127,7 +35160,8 @@ def list_characters():
     sb_ck = 'sbd1' if want_stat_bounds else 'sbd0'
     rb_ck = 'rb1' if ranking_bulk else 'rb0'
     # cl41: is_sd_linked + linked_unit_id (TB/MLS exclusive SD pilot filter).
-    ck = f"cl41_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_sp{1 if sp_list else 0}_c{1 if cond_list else 0}_{source_ck}_{lineage_ck}_{series_ck}_{skill_ck}_{ability_ck}_lop{_cbc['lineage_combine']}_sop{_cbc['series_combine']}_skop{_cbc['skill_combine']}_abop{_cbc['trait_combine']}_gs{1 if grid_skills else 0}_{sb_ck}_{rb_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+    # cl42: browse/ranking CP (Combat Power) column.
+    ck = f"cl42_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_sp{1 if sp_list else 0}_c{1 if cond_list else 0}_{source_ck}_{lineage_ck}_{series_ck}_{skill_ck}_{ability_ck}_lop{_cbc['lineage_combine']}_sop{_cbc['series_combine']}_skop{_cbc['skill_combine']}_abop{_cbc['trait_combine']}_gs{1 if grid_skills else 0}_{sb_ck}_{rb_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
     cached = get_cached_response(ck)
     if cached:
         return jsonify_preserialized(cached, ck, public=True, max_age=3600, convert_images=False)
@@ -35236,7 +35270,7 @@ def list_characters():
         # recommend_unit_id: MLS Collections sync — hide pilots whose kit unit is unowned.
         _rec_uid = resolve_character_recommend_unit_id(cid)
         _linked_uid = LINKED_CHARACTER_UNIT_MAP.get(normalize_id(cid)) or ''
-        row = {'id': cid, 'name': name, 'role': resolve_role_label(role_id, lc), 'role_id': role_id, 'role_sort': ROLE_SORT.get(role_id,3), 'role_icon': ROLE_ICON_MAP.get(role_id,''), 'rarity': RARITY_MAP.get(ri,'N'), 'rarity_id': ri, 'rarity_sort': RARITY_SORT.get(ri,4), 'thum': thum or '', 'acquisition_icon': acq_icon or '', 'is_limited_time': cid in LIMITED_TIME_CHARACTER_IDS, 'is_schedule_shell': entity_is_nonplayable_schedule_shell(info.get('schedule_id', '0'), info.get('acquisition_route', '0'), 'character'), 'tag_ids': lineage_tag_ids_for_browse_row(char_lin_map, cid), 'recommend_unit_id': _rec_uid if _rec_uid and _rec_uid != '0' else '', 'is_sd_linked': bool(_linked_uid), 'linked_unit_id': _linked_uid if _linked_uid else '', 'Ranged': totals.get('Ranged', 0), 'Melee': totals.get('Melee', 0), 'Awaken': totals.get('Awaken', 0), 'Defense': totals.get('Defense', 0), 'Reaction': totals.get('Reaction', 0), 'Ranged_base': base_src.get('Ranged', 0), 'Melee_base': base_src.get('Melee', 0), 'Awaken_base': base_src.get('Awaken', 0), 'Defense_base': base_src.get('Defense', 0), 'Reaction_base': base_src.get('Reaction', 0)}
+        row = {'id': cid, 'name': name, 'role': resolve_role_label(role_id, lc), 'role_id': role_id, 'role_sort': ROLE_SORT.get(role_id,3), 'role_icon': ROLE_ICON_MAP.get(role_id,''), 'rarity': RARITY_MAP.get(ri,'N'), 'rarity_id': ri, 'rarity_sort': RARITY_SORT.get(ri,4), 'thum': thum or '', 'acquisition_icon': acq_icon or '', 'is_limited_time': cid in LIMITED_TIME_CHARACTER_IDS, 'is_schedule_shell': entity_is_nonplayable_schedule_shell(info.get('schedule_id', '0'), info.get('acquisition_route', '0'), 'character'), 'tag_ids': lineage_tag_ids_for_browse_row(char_lin_map, cid), 'recommend_unit_id': _rec_uid if _rec_uid and _rec_uid != '0' else '', 'is_sd_linked': bool(_linked_uid), 'linked_unit_id': _linked_uid if _linked_uid else '', 'Ranged': totals.get('Ranged', 0), 'Melee': totals.get('Melee', 0), 'Awaken': totals.get('Awaken', 0), 'Defense': totals.get('Defense', 0), 'Reaction': totals.get('Reaction', 0), 'Ranged_base': base_src.get('Ranged', 0), 'Melee_base': base_src.get('Melee', 0), 'Awaken_base': base_src.get('Awaken', 0), 'Defense_base': base_src.get('Defense', 0), 'Reaction_base': base_src.get('Reaction', 0), 'CP': _browse_list_panel_cp_char(cid)}
         if ranking_bulk:
             row['ib'] = char_instant_browse_facets(cid, info, ld, lc, include_sp=bool(sp_list))
         rows.append(row)
@@ -35266,7 +35300,7 @@ def list_characters():
 def list_units():
     lc = validate_lang_code(request.args.get('lang', DEFAULT_LANG)); page = request_list_page()
     sb = request.args.get('sort', 'rarity'); sd = request.args.get('dir', 'desc')
-    _unit_valid_sorts = {'name', 'role', 'rarity', 'ATK', 'DEF', 'MOB', 'HP', 'EN', 'MOV'}
+    _unit_valid_sorts = {'name', 'role', 'rarity', 'ATK', 'DEF', 'MOB', 'HP', 'EN', 'MOV', 'CP'}
     sort_chain = _parse_list_sort_chain(request.args.get('sort_chain', ''), _unit_valid_sorts)
     sort_chain_ck = ','.join(sort_chain) if sort_chain else '-'
     sq = request.args.get('q', '').strip().lower()
@@ -35351,9 +35385,10 @@ def list_units():
     # ul74: mov=3,4,5,6 official movement search filter
     # ul78: ability_effect=dr_any|dr_*|en_restore|hp_restore|cond_area
     # ul79: transform_alt=1 — only in-game transform alternate forms (normally hidden on /u)
+    # ul81: browse/ranking CP (Combat Power) column (LB3 · list SP/SSP mode).
     uskill_ck = 'usk1' if unit_skill_only else 'usk0'
     talt_ck = 'talt1' if transform_alt_only else 'talt0'
-    ck = f"ul80_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_{map_weapon_range_ck}_{mechanism_ck}_lop{_cbu['lineage_combine']}_sop{_cbu['series_combine']}_aop{_cbu['ability_combine']}_top{_cbu['terrain_combine']}_wop{_cbu['weapon_debuff_combine']}_waop{_cbu['weapon_attr_combine']}_wrop{_cbu['weapon_range_combine']}_wrnmop{_cbu['weapon_range_non_map_combine']}_mwrop{_cbu['map_weapon_range_combine']}_mop{mechanism_combine}_gs{1 if grid_skills_u else 0}_{tb_boost_ck}_{sbu_ck}_{rb_u_ck}_{esc_alt_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+    ck = f"ul81_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_{map_weapon_range_ck}_{mechanism_ck}_lop{_cbu['lineage_combine']}_sop{_cbu['series_combine']}_aop{_cbu['ability_combine']}_top{_cbu['terrain_combine']}_wop{_cbu['weapon_debuff_combine']}_waop{_cbu['weapon_attr_combine']}_wrop{_cbu['weapon_range_combine']}_wrnmop{_cbu['weapon_range_non_map_combine']}_mwrop{_cbu['map_weapon_range_combine']}_mop{mechanism_combine}_gs{1 if grid_skills_u else 0}_{tb_boost_ck}_{sbu_ck}_{rb_u_ck}_{esc_alt_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
     cached = get_cached_response(ck)
     if cached:
         return jsonify_preserialized(cached, ck, public=True, max_age=3600, convert_images=False)
@@ -35523,7 +35558,7 @@ def list_units():
         thum = find_list_thumb(info.get('resource_ids', []), uid, 'images/unit_portraits')
         # Omit series / rarity_icon / recommend_character — unused by browse/ranking/TB list UI.
         # is_limited_time is on the row so Units can filter rarity locally (Soshage-style).
-        urow = {'id': uid, 'name': name, 'role': resolve_role_label(role_id, lc), 'role_id': role_id, 'role_sort': ROLE_SORT.get(role_id,3), 'role_icon': ROLE_ICON_MAP.get(role_id,''), 'rarity': RARITY_MAP.get(ri,'N'), 'rarity_id': ri, 'rarity_sort': RARITY_SORT.get(ri,4), 'special_icons': si, 'thum': thum or '', 'acquisition_icon': ai or '', 'is_ultimate': bool(info.get('is_ultimate', False)), 'is_limited_time': uid in LIMITED_TIME_UNIT_IDS, 'is_schedule_shell': entity_is_nonplayable_schedule_shell(info.get('schedule_id', '0'), info.get('acquisition_route', '0'), 'unit'), 'is_transform_alternate': bool(transform_alt_only or _unit_is_transform_alternate(uid)), 'tag_ids': lineage_tag_ids_for_browse_row(unit_lin_map, uid), 'ATK': fs.get('Attack', fs.get('ATK', 0)), 'DEF': fs.get('Defense', fs.get('DEF', 0)), 'MOB': fs.get('Mobility', fs.get('MOB', 0)), 'HP': fs.get('HP', 0), 'EN': fs.get('EN', 0), 'MOV': fs.get('Move', fs.get('MOV', 0))}
+        urow = {'id': uid, 'name': name, 'role': resolve_role_label(role_id, lc), 'role_id': role_id, 'role_sort': ROLE_SORT.get(role_id,3), 'role_icon': ROLE_ICON_MAP.get(role_id,''), 'rarity': RARITY_MAP.get(ri,'N'), 'rarity_id': ri, 'rarity_sort': RARITY_SORT.get(ri,4), 'special_icons': si, 'thum': thum or '', 'acquisition_icon': ai or '', 'is_ultimate': bool(info.get('is_ultimate', False)), 'is_limited_time': uid in LIMITED_TIME_UNIT_IDS, 'is_schedule_shell': entity_is_nonplayable_schedule_shell(info.get('schedule_id', '0'), info.get('acquisition_route', '0'), 'unit'), 'is_transform_alternate': bool(transform_alt_only or _unit_is_transform_alternate(uid)), 'tag_ids': lineage_tag_ids_for_browse_row(unit_lin_map, uid), 'ATK': fs.get('Attack', fs.get('ATK', 0)), 'DEF': fs.get('Defense', fs.get('DEF', 0)), 'MOB': fs.get('Mobility', fs.get('MOB', 0)), 'HP': fs.get('HP', 0), 'EN': fs.get('EN', 0), 'MOV': fs.get('Move', fs.get('MOV', 0)), 'CP': _browse_list_panel_cp_unit(uid, stat_mode)}
         display_uid = uid
         # Transform-alt filter already lists the alt row — do not remap to another form.
         if not wide_seek and not transform_alt_only:
