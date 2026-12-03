@@ -794,7 +794,44 @@
     return { slots: slots, geometry: g, debug: debug };
   }
 
+  async function tryServerOcr(file, onProgress) {
+    /* Local RapidOCR (native-resolution). 501/fail → Tesseract fallback. */
+    try {
+      if (typeof onProgress === 'function') onProgress(0, 3);
+      var fd = new FormData();
+      fd.append('image', file, file.name || 'board.png');
+      var res = await fetch('/api/ml_calc_import_ocr', {
+        method: 'POST',
+        body: fd,
+        credentials: 'same-origin'
+      });
+      if (!res.ok) return null;
+      var data = await res.json();
+      if (!data || !data.ok || !data.slots || data.slots.length < 5) return null;
+      var slots = [];
+      for (var i = 0; i < 5; i++) {
+        var row = data.slots[i] || {};
+        slots.push({
+          cp: row.cp | 0,
+          pt: row.pt | 0,
+          rawCp: row.cp ? [row.cp] : [],
+          rawPt: row.pt ? [row.pt] : []
+        });
+      }
+      if (typeof onProgress === 'function') onProgress(3, 3);
+      return {
+        slots: slots,
+        geometry: { w: data.width | 0, h: data.height | 0, engine: 'rapidocr' },
+        debug: { engine: 'rapidocr' }
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
   async function recognizeFile(file, onProgress) {
+    var server = await tryServerOcr(file, onProgress);
+    if (server && server.slots) return server;
     var img = await loadImageFromFile(file);
     return recognizeBoard(img, onProgress);
   }

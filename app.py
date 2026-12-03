@@ -24359,6 +24359,9 @@ def api_profile_insights_ocr():
     )
 
 
+from ml_estscore_import_api import register_ml_estscore_import_ocr
+register_ml_estscore_import_ocr(app)
+
 @app.route('/api/profile_insights/parse_sorties', methods=['POST'])
 def api_profile_insights_parse_sorties():
     """Re-parse a Sorties OCR blob into screen-order name/sorties rows (Grok-audit path)."""
