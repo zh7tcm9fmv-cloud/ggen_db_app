@@ -1942,14 +1942,17 @@ body.ml-calc-import-open {
 .ml-calc-import__browse {
   flex: 0 0 auto;
   min-height: 36px;
-  padding: 6px 16px;
+  padding: 6px 16px 8px;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   background: var(--bg-secondary);
   color: var(--accent-cyan);
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 700;
+  font-family: var(--font-teko, Teko, Impact, sans-serif);
+  font-size: 18px;
+  font-weight: 600;
+  font-synthesis: none;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
   cursor: pointer;
   pointer-events: auto;
 }
