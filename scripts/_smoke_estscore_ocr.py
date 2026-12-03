@@ -32,6 +32,12 @@ FIXTURES = [
         "image/webp",
     ),
     (
+        Path(r"C:\Users\Mikew0911\Desktop\ggen_db_app\scripts\_ocr_dbg\ml-choose-opponent-t62u.png"),
+        [237623, 229374, 239282, 238618, 293940],
+        "en_t62u",
+        "image/png",
+    ),
+    (
         ASSETS / "image-454497bb-3189-4c76-bbf6-790e4571e7d1.jpg",
         [281810, 288277, 288412, 286111, 280863],
         "twhk",
@@ -121,7 +127,14 @@ def main() -> int:
                 "status",
                 result.get("status") or "-",
             )
-            if tag in ("en", "en2048"):
+            expect_pt = [40078, 38795, 40338, 40230, 50242]
+            got_pt = result.get("pts") or []
+            exact_pt = sum(1 for a, b in zip(got_pt, expect_pt) if a == b)
+            if tag in ("en2048", "en_t62u"):
+                if exact < 5 or exact_pt < 5 or filled < 5 or result.get("applyDisabled"):
+                    failures += 1
+                    print("FAIL", tag, "exact_pt", exact_pt)
+            elif tag == "en":
                 if exact < 5 or filled < 5 or result.get("applyDisabled"):
                     failures += 1
                     print("FAIL", tag)

@@ -710,7 +710,59 @@
     return nCp * 20 + nUniq * 8 + nPt;
   }
 
+
+  function digitDistance(a, b) {
+    a = String(Math.floor(Number(a) || 0));
+    b = String(Math.floor(Number(b) || 0));
+    if (a.length !== b.length) return 99;
+    var d = 0;
+    for (var i = 0; i < a.length; i++) if (a.charAt(i) !== b.charAt(i)) d++;
+    return d;
+  }
+
+  /* Downscale (needed so sword-row "229,374" does not become "228,374") can
+   * turn a gold "7" into a "1" (38,795 → 38,195). Re-read the Pt strip on the
+   * original image and, when the two readings differ by exactly one digit,
+   * keep the native witness. */
+  async function ocrPtWitnessNums(img) {
+    var g = boardGeometry(img);
+    var ptScale = g.w < 900 ? 4.2 : 3.0;
+    var ptGold = canvasCrop(img, g.boardX, g.ptY, g.boardW, g.ptH, ptScale, 'gold');
+    var ptSoft = canvasCrop(img, g.boardX, g.ptY, g.boardW, g.ptH, ptScale, 'soft');
+    var oGold = await ocrWords(ptGold);
+    var oSoft = await ocrWords(ptSoft);
+    var text = (oSoft.text || '') + '\n' + (oGold.text || '');
+    var nums = extractPtSequence(text);
+    var raw = parseNums(text).map(coercePt).filter(isPt);
+    for (var i = 0; i < raw.length; i++) {
+      if (nums.indexOf(raw[i]) < 0) nums.push(raw[i]);
+    }
+    return { nums: nums, text: text };
+  }
+
+  function reconcilePtsWithWitness(base, witnessNums) {
+    var out = [];
+    for (var s = 0; s < 5; s++) out[s] = (base && base[s]) | 0;
+    var pool = [];
+    for (var i = 0; i < (witnessNums || []).length; i++) {
+      var n = coercePt(witnessNums[i]);
+      if (isPt(n) && pool.indexOf(n) < 0) pool.push(n);
+    }
+    for (var j = 0; j < 5; j++) {
+      var d = out[j] | 0;
+      if (!isPt(d)) continue;
+      if (pool.indexOf(d) >= 0) continue;
+      var hits = [];
+      for (var p = 0; p < pool.length; p++) {
+        if (digitDistance(d, pool[p]) === 1) hits.push(pool[p]);
+      }
+      if (hits.length === 1) out[j] = hits[0];
+    }
+    return out;
+  }
+
   async function recognizeBoard(img, onProgress) {
+    var source = img;
     img = normalizeForOcr(img);
     var g = boardGeometry(img);
     var pass = await recognizeBoardPass(img, g, onProgress, 0, 2);
@@ -723,6 +775,11 @@
     if (passScore(pass2) > passScore(pass)) {
       pass = pass2;
       g = g2;
+    }
+    if (source && source !== img) {
+      var wit = await ocrPtWitnessNums(source);
+      debug.ptText = (debug.ptText || '') + '\n==witness==\n' + (wit.text || '');
+      pass.pts = reconcilePtsWithWitness(pass.pts, wit.nums);
     }
     var slots = [];
     for (var s = 0; s < 5; s++) {
