@@ -8560,10 +8560,9 @@ _api_cache_lock = threading.RLock()
 # Keep modest — stage/unit detail dicts are large; uncapped growth balloons RSS.
 _CACHE_MAX_SIZE = int(os.environ.get('API_CACHE_MAX_SIZE', '200') or '200')
 # First-paint browse keys must survive DC/TB floods (per-unit option_parts / supporter detail).
+# Versioned list tags bump often (cl43, ul82, stages19) — durable regex pins below so a
+# forgotten prefix bump cannot un-pin entry paths and force GIL re-serialize storms.
 _API_CACHE_PIN_PREFIXES = (
-    'cl34_',
-    'ul57_',
-    'stages14_',
     'browse_filters_',
     # Banner timeline is huge to rebuild (~1–3s). Evicting it under browse/detail
     # traffic made /tl and site-wide votes feel randomly sluggish after every feature.
@@ -8586,11 +8585,20 @@ _API_CACHE_PIN_PREFIXES = (
     # /tm+/dm boards are multi‑MB each — do NOT pin. Pinning + boot-prewarm (removed)
     # held all locales in RSS and starved homepage (Oct 2026). On-demand + evictable.
 )
+# clNN_ / ulNN_ / stagesNN_ — entry-path list APIs (version digit may bump).
+_API_CACHE_PIN_LIST_RE = re.compile(r'^(?:cl|ul|stages)\d+_')
 
 
 def _api_cache_key_pinned(cache_key):
     k = str(cache_key or '')
-    return k.startswith(_API_CACHE_PIN_PREFIXES)
+    if k.startswith(_API_CACHE_PIN_PREFIXES):
+        return True
+    # Any banner timeline tag (vNN bumps) — rebuild is 1–3s under GIL.
+    if k.startswith('banner_tl_'):
+        return True
+    # Dec 2026: stale cl34_/ul57_/stages14_ pins left live cl43_/ul82_/stages19_
+    # unpinned → pressure trim → cold rebuild + jsonify under 1×gthread GIL → site dead.
+    return bool(_API_CACHE_PIN_LIST_RE.match(k))
 
 
 def get_cached_response(cache_key):
@@ -8694,6 +8702,55 @@ def jsonify_cacheable(data, cache_key, *, public=True, max_age=3600, private=Fal
 #
 # Large boards (/tm /dm ~7–9MB decompressed each) MUST NOT keep `raw` in this LRU —
 # Oct 2026 lesson: 8 locales × raw alone ≈ 70MB+ of retainable heap on top of baseline.
+#
+# Cold serialize: prefer orjson (releases GIL in C) over stdlib json / Flask jsonify.
+# Same JSON bytes shape for clients; feature/look unchanged.
+try:
+    import orjson as _orjson  # type: ignore
+except Exception:
+    _orjson = None
+
+
+def _json_dumps_utf8_bytes(data):
+    """Encode API JSON for wire + body cache. Prefer orjson (GIL-friendly)."""
+    if _orjson is not None:
+        # OPT_SERIALIZE_NUMPY not needed; NON_STR_KEYS keeps int-like keys stable if any.
+        return _orjson.dumps(data, option=_orjson.OPT_NON_STR_KEYS)
+    return json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode('utf-8')
+
+
+# Single-flight: N concurrent cache-misses for the same key share one builder.
+# Stops 4 gthreads all rebuilding /api/units under one GIL when pins/body miss.
+_SINGLE_FLIGHT_LOCK = threading.Lock()
+_SINGLE_FLIGHT = {}  # key -> Event
+
+
+def _single_flight_begin(cache_key):
+    """Return (is_leader, event). Waiters block on event then re-check caches."""
+    key = str(cache_key or '')
+    if not key:
+        return True, None
+    with _SINGLE_FLIGHT_LOCK:
+        ev = _SINGLE_FLIGHT.get(key)
+        if ev is None:
+            ev = threading.Event()
+            _SINGLE_FLIGHT[key] = ev
+            return True, ev
+        return False, ev
+
+
+def _single_flight_end(cache_key, ev):
+    if not ev:
+        return
+    key = str(cache_key or '')
+    try:
+        ev.set()
+    finally:
+        with _SINGLE_FLIGHT_LOCK:
+            if _SINGLE_FLIGHT.get(key) is ev:
+                _SINGLE_FLIGHT.pop(key, None)
+
+
 _HTTP_JSON_BODY_CACHE = {}
 _HTTP_JSON_BODY_CACHE_LOCK = threading.Lock()
 _HTTP_JSON_BODY_CACHE_MAX = max(8, min(64, int(os.environ.get('HTTP_JSON_BODY_CACHE_MAX', '32') or '32')))
@@ -8769,13 +8826,18 @@ def _http_json_body_cache_get(cache_key):
 
 
 def _http_json_body_cache_evict_oldest(store, *, prefer_unpinned=True):
-    """Pop one entry for LRU pressure. Prefer unpinned so /tl gzip survives traffic floods."""
+    """Pop one entry for LRU pressure. Prefer unpinned so /tl gzip survives traffic floods.
+
+    When prefer_unpinned=True and only pinned entry-path keys remain, return None —
+    never fall through to evicting browse/timeline bodies (that re-opens the GIL storm).
+    """
     if not store:
         return None
     if prefer_unpinned:
         for k in list(store.keys()):
             if not _api_cache_key_pinned(k):
                 return store.pop(k, None)
+        return None
     try:
         oldest = next(iter(store))
     except StopIteration:
@@ -8981,7 +9043,9 @@ def pressure_trim_aux_caches(*, rss_mb=None):
                     info['api_evicted'] += 1
         except Exception:
             pass
-    # Stuck overload: also strip body-cache raw twins + shrink list body cache.
+    # Stuck overload: strip duplicate raw twins only. Do NOT force body-cache
+    # down to a tiny N — that used to evict entry-path gzip and re-open the
+    # GIL serialize storm (pins now durable; prefer_unpinned never drops them).
     if rss is not None and rss >= 1450.0:
         try:
             with _HTTP_JSON_BODY_CACHE_LOCK:
@@ -8991,14 +9055,6 @@ def pressure_trim_aux_caches(*, rss_mb=None):
                     if _ent.get('raw') is not None and _ent.get('gzip') is not None:
                         _ent['raw'] = None
                         info['stripped_raw'] = int(info.get('stripped_raw') or 0) + 1
-                # Prefer pinned keys; drop oldest unpinned until ≤24 entries.
-                while len(_HTTP_JSON_BODY_CACHE) > 24:
-                    gone = _http_json_body_cache_evict_oldest(
-                        _HTTP_JSON_BODY_CACHE, prefer_unpinned=True
-                    )
-                    if gone is None:
-                        break
-                    info['api_evicted'] = int(info.get('api_evicted') or 0) + 1
         except Exception:
             pass
     # Drop any leftover decoded /tm+/dm boards (bytes-only serve path). Not on /health.
@@ -9081,7 +9137,7 @@ def try_serve_preserialized(cache_key, *, public=True, max_age=3600, private=Fal
 
 def jsonify_preserialized(data, cache_key, *, public=True, max_age=3600, private=False,
                           no_store=False, convert_images=False):
-    """jsonify_cacheable + remember raw/gzip so later hits do not re-serialize."""
+    """Remember raw/gzip so later hits do not re-serialize (orjson cold path when available)."""
     if convert_images:
         data = convert_image_urls(data)
     early = try_serve_preserialized(
@@ -9095,26 +9151,54 @@ def jsonify_preserialized(data, cache_key, *, public=True, max_age=3600, private
     )
     accept = (request.headers.get('Accept-Encoding') or '').lower()
     want_gzip = 'gzip' in accept
-    resp = jsonify(data)
-    resp.headers['Cache-Control'] = cc
-    if etag:
-        resp.headers['ETag'] = etag
-    if private or not public:
-        resp.headers['Vary'] = 'Cookie'
-    if not cache_key:
+    # Direct bytes (orjson releases GIL) — avoid Flask jsonify → stdlib json under load.
+    try:
+        raw = _json_dumps_utf8_bytes(data)
+    except Exception:
+        # Fallback keeps odd payloads working (rare non-JSON-serializable edge).
+        resp = jsonify(data)
+        resp.headers['Cache-Control'] = cc
+        if etag:
+            resp.headers['ETag'] = etag
+        if private or not public:
+            resp.headers['Vary'] = 'Cookie'
+        if not cache_key:
+            return resp
+        raw = resp.get_data()
+        compressed = None
+        if raw and len(raw) > 2048:
+            import gzip as _gzip
+            compressed = _gzip.compress(raw, compresslevel=5)
+            if len(compressed) >= len(raw):
+                compressed = None
+        _http_json_body_cache_put(cache_key, raw, compressed, etag)
+        if want_gzip and compressed is not None:
+            resp.set_data(compressed)
+            resp.headers['Content-Encoding'] = 'gzip'
+            resp.headers['Content-Length'] = str(len(compressed))
+            vary = resp.headers.get('Vary') or ''
+            if 'Accept-Encoding' not in vary:
+                resp.headers['Vary'] = (vary + ', Accept-Encoding').lstrip(', ').strip()
         return resp
-    raw = resp.get_data()
     compressed = None
     if raw and len(raw) > 2048:
         import gzip as _gzip
         compressed = _gzip.compress(raw, compresslevel=5)
         if len(compressed) >= len(raw):
             compressed = None
-    _http_json_body_cache_put(cache_key, raw, compressed, etag)
-    if want_gzip and compressed is not None:
-        resp.set_data(compressed)
+    if cache_key:
+        _http_json_body_cache_put(cache_key, raw, compressed, etag)
+    body = compressed if (want_gzip and compressed is not None) else raw
+    resp = make_response(body)
+    resp.headers['Content-Type'] = 'application/json; charset=utf-8'
+    resp.headers['Cache-Control'] = cc
+    resp.headers['Content-Length'] = str(len(body))
+    if etag:
+        resp.headers['ETag'] = etag
+    if private or not public:
+        resp.headers['Vary'] = 'Cookie'
+    if body is compressed:
         resp.headers['Content-Encoding'] = 'gzip'
-        resp.headers['Content-Length'] = str(len(compressed))
         vary = resp.headers.get('Vary') or ''
         if 'Accept-Encoding' not in vary:
             resp.headers['Vary'] = (vary + ', Accept-Encoding').lstrip(', ').strip()
@@ -35401,11 +35485,46 @@ def list_characters():
     # cl42: browse/ranking CP (Combat Power) column.
     # cl43: published browse_cp_v1 catalog prefer (Phase 3).
     ck = f"cl43_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_sp{1 if sp_list else 0}_c{1 if cond_list else 0}_{source_ck}_{lineage_ck}_{series_ck}_{skill_ck}_{ability_ck}_lop{_cbc['lineage_combine']}_sop{_cbc['series_combine']}_skop{_cbc['skill_combine']}_abop{_cbc['trait_combine']}_gs{1 if grid_skills else 0}_{sb_ck}_{rb_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+    # Warm gzip first — avoid rebuild when api_cache was trimmed but body cache lived.
+    early = try_serve_preserialized(ck, public=True, max_age=3600)
+    if early is not None:
+        return early
     cached = get_cached_response(ck)
     if cached:
         return jsonify_preserialized(cached, ck, public=True, max_age=3600, convert_images=False)
     warming = _browse_list_warming_guard('char')
     if warming: return warming
+    is_leader, flight_ev = _single_flight_begin(ck)
+    if not is_leader:
+        if flight_ev is not None:
+            flight_ev.wait(timeout=120.0)
+        early2 = try_serve_preserialized(ck, public=True, max_age=3600)
+        if early2 is not None:
+            return early2
+        cached2 = get_cached_response(ck)
+        if cached2:
+            return jsonify_preserialized(cached2, ck, public=True, max_age=3600, convert_images=False)
+    try:
+        return _list_characters_build_response(
+            ck, lc, page, pp, sb, sd, sort_chain, sq, q_scope,
+            role_filter, rarity_filter, sp_list, cond_list, source_filter,
+            lineage_filter, series_filter, skill_filter, ability_filter, _cbc,
+            grid_skills, want_stat_bounds, ranking_bulk,
+            role_arg, rav, source_arg, lineage_arg, series_arg, skill_arg,
+        )
+    finally:
+        if is_leader:
+            _single_flight_end(ck, flight_ev)
+
+
+def _list_characters_build_response(
+    ck, lc, page, pp, sb, sd, sort_chain, sq, q_scope,
+    role_filter, rarity_filter, sp_list, cond_list, source_filter,
+    lineage_filter, series_filter, skill_filter, ability_filter, _cbc,
+    grid_skills, want_stat_bounds, ranking_bulk,
+    role_arg, rav, source_arg, lineage_arg, series_arg, skill_arg,
+):
+    _char_valid_sorts = {'name', 'role', 'rarity', 'Ranged', 'Melee', 'Awaken', 'Defense', 'Reaction', 'CP'}
     ld = get_lang_data(lc); ldc = get_calc_lang_data(); rows = []
     for cid, info in char_info_map.items():
         if entity_hidden_by_lr_schedule_lock(info.get('schedule_id', '0')):
@@ -35629,11 +35748,24 @@ def list_units():
     uskill_ck = 'usk1' if unit_skill_only else 'usk0'
     talt_ck = 'talt1' if transform_alt_only else 'talt0'
     ck = f"ul82_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_{map_weapon_range_ck}_{mechanism_ck}_lop{_cbu['lineage_combine']}_sop{_cbu['series_combine']}_aop{_cbu['ability_combine']}_top{_cbu['terrain_combine']}_wop{_cbu['weapon_debuff_combine']}_waop{_cbu['weapon_attr_combine']}_wrop{_cbu['weapon_range_combine']}_wrnmop{_cbu['weapon_range_non_map_combine']}_mwrop{_cbu['map_weapon_range_combine']}_mop{mechanism_combine}_gs{1 if grid_skills_u else 0}_{tb_boost_ck}_{sbu_ck}_{rb_u_ck}_{esc_alt_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+    early = try_serve_preserialized(ck, public=True, max_age=3600)
+    if early is not None:
+        return early
     cached = get_cached_response(ck)
     if cached:
         return jsonify_preserialized(cached, ck, public=True, max_age=3600, convert_images=False)
     warming = _browse_list_warming_guard('unit')
     if warming: return warming
+    is_leader_u, flight_ev_u = _single_flight_begin(ck)
+    if not is_leader_u:
+        if flight_ev_u is not None:
+            flight_ev_u.wait(timeout=120.0)
+        early2 = try_serve_preserialized(ck, public=True, max_age=3600)
+        if early2 is not None:
+            return early2
+        cached2 = get_cached_response(ck)
+        if cached2:
+            return jsonify_preserialized(cached2, ck, public=True, max_age=3600, convert_images=False)
     ld = get_lang_data(lc); ldc = get_calc_lang_data(); rows = []
     _debuff_memo = {}
     mechanism_union = set()
@@ -35869,7 +36001,11 @@ def list_units():
         result['transform_alt_browse_rows'] = _build_transform_alt_browse_rows(ld, lc, stat_mode, cond_list)
     result = convert_image_urls(result)
     set_cached_response(ck, result)
-    return jsonify_preserialized(result, ck, public=True, max_age=3600, convert_images=False)
+    try:
+        return jsonify_preserialized(result, ck, public=True, max_age=3600, convert_images=False)
+    finally:
+        if is_leader_u:
+            _single_flight_end(ck, flight_ev_u)
 
 # Option part trait text → primary stat groups (matches front-end _dcParseOptionPartBonuses + TW phrasing).
 _OP_PART_STAT_INCREASE_RE = re.compile(
@@ -41713,9 +41849,12 @@ def list_stages():
         if cat not in ('eternal', 'collaboration_stage'):
             df = 'all'
         ck = f"stages19_{cat}_{tower_side}_{challenge_series}_{lc}_{page}_{pp}_{sq}_{df}_{sb}_{sd}_{lr_schedule_cache_key_fragment()}{eternal_stage_list_cache_time_fragment()}_{eternal_stage_session_cache_key_fragment()}"
+        early = try_serve_preserialized(ck, public=False, max_age=3600, private=True)
+        if early is not None:
+            return early
         cached = get_cached_response(ck)
         if cached:
-            return jsonify_cacheable(cached, ck, private=True, max_age=3600, convert_images=True)
+            return jsonify_preserialized(cached, ck, private=True, max_age=3600, convert_images=True)
         ld = get_lang_data(lc); rows = []
         if cat == 'fierce_enemy_assault':
             event_label = _fierce_enemy_assault_event_name(lc)
@@ -42010,7 +42149,7 @@ def list_stages():
         if cat == 'challenge_stage':
             result['challenge_series_options'] = list_challenge_series_filter_options(lc)
         set_cached_response(ck, result)
-        return jsonify_cacheable(result, ck, private=True, max_age=3600, convert_images=True)
+        return jsonify_preserialized(result, ck, private=True, max_age=3600, convert_images=True)
     except Exception as e:
         import traceback; traceback.print_exc(); return jsonify({'rows': [], 'total': 0, 'page': 1, 'per_page': 50, 'total_pages': 1}), 500
 

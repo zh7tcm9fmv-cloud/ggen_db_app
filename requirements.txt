@@ -2,6 +2,8 @@ flask==3.1.1
 gunicorn==23.0.0
 Pillow>=10.0.0
 python-dotenv>=1.0.0
+# Cold jsonify_preserialized path — releases GIL during serialize (1×gthread).
+orjson>=3.10.0
 
 # Choose Opponent import (/api/ml_calc_import_ocr). RapidOCR runs in a
 # subprocess of the app Python on Railway. Do not add paddlepaddle (too heavy).
