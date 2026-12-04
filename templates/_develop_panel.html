@@ -25,6 +25,8 @@
     <div class="dev-board-frame">
       <!-- Outside #devScroll so flex board-centering cannot swallow the plate -->
       <div class="dev-diagram-float" id="devDiagramBar" hidden></div>
+      <!-- Sibling of #devScroll (same class as diagram tabs) so overflow/park never eats it -->
+      <aside class="dev-progress-track" id="devProgressTrack" hidden aria-label="Progress rewards"></aside>
       <div class="dev-board-scroll" id="devScroll">
         <div class="dev-board" id="devBoard"></div>
       </div>

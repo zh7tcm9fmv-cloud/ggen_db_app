@@ -19092,6 +19092,53 @@ def _decorate_reward_rows(rows, lc):
             uri = normalize_id((unit_info_map.get(tid, {}) or {}).get('rarity', '1'))
             urole = normalize_id((unit_info_map.get(tid, {}) or {}).get('role', '0'))
             uacq = normalize_id((unit_info_map.get(tid, {}) or {}).get('acquisition_route', '0'))
+        elif rt == '27':
+            # RewardType 27 = Limit Break Material. Master TargetId is the *unit* Id
+            # (not m_item Id). Resolve via LimitBreakItemId → item LANG + unit thumb.
+            item_tid = ''
+            for iid, uid in (limit_break_item_unit_map or {}).items():
+                if normalize_id(uid) == tid:
+                    item_tid = normalize_id(iid)
+                    break
+            if not item_tid and tid != '0' and tid in (item_info_map or {}):
+                item_tid = tid
+            item = (item_info_map or {}).get(item_tid, {}) if item_tid else {}
+            nlid = normalize_id(item.get('name_lang_id')) if item else '0'
+            dlid = normalize_id(item.get('desc_lang_id')) if item else '0'
+            iri = normalize_id(item.get('rarity_id'), '1') if item else normalize_id(
+                (unit_info_map.get(tid, {}) or {}).get('rarity', '1')
+            )
+            if nlid != '0':
+                reward_name = str(item_text_map.get(nlid) or '').strip()
+            if dlid != '0':
+                reward_desc = str(item_text_map.get(dlid) or '').strip()
+            if not reward_name:
+                udisp = _resolve_unit_reward_display(tid, lc)
+                uname = str(udisp.get('name') or '').strip()
+                rarity_label = RARITY_MAP.get(iri, '')
+                if uname:
+                    # Match LANG shape: "SSR Gundam Griepe Limit Break Material"
+                    reward_name = (
+                        f"{rarity_label} {uname} Limit Break Material".strip()
+                        if rarity_label else f"{uname} Limit Break Material"
+                    )
+                else:
+                    reward_name = f"Limit Break Material {tid}"
+            lb_thumb = find_list_thumb(
+                (unit_info_map.get(tid, {}) or {}).get('resource_ids', []),
+                tid,
+                'images/unit_portraits',
+            ) or ''
+            if not lb_thumb and item_tid:
+                lb_thumb = _resolve_unit_thumb_for_limit_break_material_item(item_tid)
+            if lb_thumb:
+                lb_use_limit_overlay = True
+                lb_frames = {'base': '', 'bottom_frame': ''}
+                reward_icon = lb_thumb
+            elif item_tid:
+                rid_item = _resolve_item_icon_resource_id(item_tid, item)
+                if rid_item:
+                    reward_icon = _game_item_icon_url(rid_item)
         elif tid != '0':
             item = item_info_map.get(tid, {})
             nlid = normalize_id(item.get('name_lang_id'))
@@ -19161,10 +19208,19 @@ def _decorate_reward_rows(rows, lc):
             reward_name = f"Reward {rid}"
         detail_type = ('character' if rt == '2' else ('option_part' if rt == '8' else ('profile_title' if rt == '30' else ('unit' if rt == '3' else ''))))
         detail_id = (tid if rt in ('2', '8', '30', '3') else '')
-        spec = _specialize_target_row(tid) if tid != '0' else None
+        spec_tid = tid
+        if rt == '27':
+            # Prefer LB item id for specialize / detail when resolved.
+            for iid, uid in (limit_break_item_unit_map or {}).items():
+                if normalize_id(uid) == tid:
+                    spec_tid = normalize_id(iid)
+                    break
+            detail_type = 'item'
+            detail_id = spec_tid if spec_tid != '0' else tid
+        spec = _specialize_target_row(spec_tid) if spec_tid != '0' else None
         if not detail_type and spec:
             detail_type = 'item'
-            detail_id = tid
+            detail_id = spec_tid
         reward_tags = []
         if spec and normalize_id(spec.get('target_type_index')) == '5':
             default_tt = 'character' if spec.get('table') == 'character' else 'unit'
@@ -26282,6 +26338,20 @@ def _dev_tree_index():
                 'item_id': iid,
                 'count': safe_int(row.get('ConsumeCount') or row.get('consumeCount'), 0),
             })
+        # Diagram progress % rewards (25/50/75/100 CompleteRate).
+        complete_rewards_by_diagram = {}
+        for row in _dev_tree_rows('m_unit_development_complete_reward.json'):
+            if not isinstance(row, dict):
+                continue
+            did = normalize_id(row.get('UnitDevelopmentDiagramId') or row.get('unitDevelopmentDiagramId'))
+            if did == '0':
+                continue
+            complete_rewards_by_diagram.setdefault(did, []).append({
+                'rate': safe_int(row.get('CompleteRate') or row.get('completeRate'), 0),
+                'reward_set_id': normalize_id(row.get('RewardSetId') or row.get('rewardSetId') or '0'),
+            })
+        for did, rows in complete_rewards_by_diagram.items():
+            rows.sort(key=lambda r: safe_int(r.get('rate'), 0))
         # m_unit.DevelopCapital + DevelopMaterialSetId (Capital = in-game currency).
         economy_by_unit = {}
         for row in extract_data_list(unit_master_data or []):
@@ -26302,6 +26372,7 @@ def _dev_tree_index():
             'rules_by_route': rules_by_route,
             'routes_by_start': routes_by_start,
             'mats_by_set': mats_by_set,
+            'complete_rewards_by_diagram': complete_rewards_by_diagram,
             'economy_by_unit': economy_by_unit,
         }
         return _DEV_TREE_INDEX
@@ -27102,6 +27173,7 @@ def _dev_series_payload(series_id, lc):
             'ultimate': bool(drow.get('IsUltimateDevelopmentDiagram') or drow.get('isUltimateDevelopmentDiagram')),
             'pieces': pieces_out,
             'routes': routes_out,
+            'progress_rewards': _dev_diagram_progress_rewards(did, lc),
         })
     sched = safe_int(
         (series_row or {}).get('ScheduleId') or (series_row or {}).get('scheduleId'),
@@ -27214,6 +27286,122 @@ def _dev_series_banner(sid):
     }
 
 
+def _dev_msd_progress_icon_path(unit_id):
+    """Develop progress unit/LB icon: msd_{KomaResourceId}_01.webp under Development/progress.
+
+    Some UR-stage KomaResourceIds end in 50 while msd assets ship as …00 — try both.
+    """
+    uid = normalize_id(unit_id)
+    if uid == '0':
+        return ''
+    info = (unit_info_map or {}).get(uid) or {}
+    kid = str(info.get('koma_resource_id') or info.get('bromide_resource_id') or '').strip()
+    if not kid:
+        return ''
+    stems = [kid]
+    if kid.endswith('50'):
+        stems.append(kid[:-2] + '00')
+    main_uid = normalize_id(info.get('main_unit_id') or uid)
+    if main_uid != uid and main_uid != '0':
+        main = (unit_info_map or {}).get(main_uid) or {}
+        mk = str(main.get('koma_resource_id') or main.get('bromide_resource_id') or '').strip()
+        if mk and mk not in stems:
+            stems.append(mk)
+            if mk.endswith('50'):
+                stems.append(mk[:-2] + '00')
+    for stem in stems:
+        if not stem:
+            continue
+        rel = f'/static/images/Development/progress/msd_{stem}_01.webp'
+        if _image_path_servable(rel) or _static_images_path_on_disk(rel):
+            return rel
+    return ''
+
+
+def _dev_progress_reward_icon_url(decorated_row):
+    """Progress rail icon: prefer msd_*_01 for unit/LB, else item/chip art (not trait thum LB)."""
+    if not isinstance(decorated_row, dict):
+        return ''
+    rt = normalize_id(decorated_row.get('reward_type_index'))
+    tid = normalize_id(decorated_row.get('target_id'))
+    if rt in ('3', '27') and tid != '0':
+        msd = _dev_msd_progress_icon_path(tid)
+        if msd:
+            return game_image_public_url(msd)
+    for key in (
+        'sp_chip_unit',
+        'sp_chip_base',
+        'icon',
+        'reward_icon',
+        'thumb',
+        'thum',
+    ):
+        url = str(decorated_row.get(key) or '').strip()
+        if url:
+            return url
+    return ''
+
+
+def _dev_diagram_progress_rewards(diagram_id, lc):
+    """Board progress track: 25/50/75/100% complete rewards for one diagram.
+
+    Master ships 25–100 only. 0% is the bar start (not a reward waypoint).
+    Icons sit in UI_DevelopTree_KomaFrame_N_Enable; unit/LB use msd_*_01.
+    """
+    idx = _dev_tree_index()
+    did = normalize_id(diagram_id)
+    rates = (25, 50, 75, 100)
+    frame = game_image_public_url(
+        '/static/images/Development/UI_DevelopTree_KomaFrame_N_Enable.webp'
+    )
+    by_rate = {r: None for r in rates}
+    for crow in (idx.get('complete_rewards_by_diagram') or {}).get(did, []) or []:
+        rate = safe_int(crow.get('rate'), 0)
+        if rate not in by_rate or by_rate[rate] is not None:
+            continue
+        rsid = normalize_id(crow.get('reward_set_id') or '0')
+        rewards = (
+            _decorate_reward_rows(_resolve_reward_rows_from_set_id(rsid), lc)
+            if rsid != '0' else []
+        )
+        primary = rewards[0] if rewards else {}
+        by_rate[rate] = {
+            'rate': rate,
+            'reward_set_id': rsid,
+            'name': str(primary.get('name') or primary.get('label') or ''),
+            'count': safe_int(primary.get('count'), 0),
+            'icon': _dev_progress_reward_icon_url(primary),
+            'frame': frame,
+            'sp_chip_base': str(primary.get('sp_chip_base') or ''),
+            'sp_chip_unit': str(primary.get('sp_chip_unit') or ''),
+            'sp_chip_frame': str(primary.get('sp_chip_frame') or ''),
+            'rate_badge': game_image_public_url(
+                f'/static/images/Development/progress/UI_Develop_ProgressRate_{rate}.webp'
+            ),
+        }
+    out = []
+    for rate in rates:
+        row = by_rate.get(rate)
+        if row:
+            out.append(row)
+            continue
+        out.append({
+            'rate': rate,
+            'reward_set_id': '0',
+            'name': '',
+            'count': 0,
+            'icon': '',
+            'frame': frame,
+            'sp_chip_base': '',
+            'sp_chip_unit': '',
+            'sp_chip_frame': '',
+            'rate_badge': game_image_public_url(
+                f'/static/images/Development/progress/UI_Develop_ProgressRate_{rate}.webp'
+            ),
+        })
+    return out
+
+
 def _dev_series_list(lc):
     idx = _dev_tree_index()
     out = []
@@ -27271,7 +27459,7 @@ def api_develop_series():
     }
     return jsonify_cacheable(
         payload,
-        f'dev_series_{lc}_banners4_i18n',
+        f'dev_series_{lc}_banners6_i18n',
         public=True,
         max_age=3600,
         convert_images=True,
@@ -27288,7 +27476,7 @@ def api_develop_series_map(series_id):
     payload['lang'] = lc
     return jsonify_cacheable(
         payload,
-        f'dev_map_{sid}_{lc}_ui20_i18n',
+        f'dev_map_{sid}_{lc}_ui21_progress_i18n',
         public=True,
         max_age=3600,
         convert_images=True,

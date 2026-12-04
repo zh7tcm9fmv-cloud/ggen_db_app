@@ -76,7 +76,14 @@
   function $(id) { return document.getElementById(id); }
 
   /* Bump when ogk_scale / payload shape changes — also keyed into mapCache. */
-  var DEV_API_SV = 'dev27';
+  var DEV_API_SV = 'dev39';
+  /* Progress rewards rail — hidden for now (owner: revisit MSD/sprite presentation later). */
+  var DEV_PROGRESS_REWARDS_ENABLED = false;
+  /* Progress rail floats top-right — do NOT steal board width (that crushed cell size).
+     Only add top pad so row-0 units sit below the rail (~tab-height rail). */
+  var DEV_PROGRESS_TRACK_W = 0;
+  var DEV_PROGRESS_TRACK_H = 100;
+  var DEV_PROGRESS_KOMA_FRAME = '/static/images/Development/UI_DevelopTree_KomaFrame_N_Enable.webp';
 
   function api(path) {
     /* sv= busts stale public max-age=3600 develop JSON (e.g. series_name "320"). */
@@ -175,6 +182,7 @@
       state.cell = entry.cell || state.cell;
       panMetrics = { w: entry.w || 0, h: entry.h || 0 };
     }
+    syncProgressTrack();
   }
 
   function scheduleWarmSiblingBoards() {
@@ -359,6 +367,7 @@
     var cols = maxC + 1;
     var rows = maxR + 1;
     var left = Math.max(0, leftReserve | 0);
+    var right = Math.max(0, (opts && opts.rightReserve) | 0);
     var touchPan = !!(opts && opts.touchPan);
     /* Frame width — never scroll.clientWidth (overflow:visible inflates with the board). */
     var frame = null;
@@ -376,14 +385,15 @@
       var koma = Math.round(Math.min(Math.max(cell * 1.68, Math.min(108, cell * 1.7)), cell * 1.82));
       var pad = Math.round(koma * 0.72);
       var padL = left > 0 ? left : pad;
-      /* Tight right edge — reclaim width for columns */
-      var padR = Math.max(10, Math.min(pad, Math.round(pad * 0.4)));
+      /* Tight right edge + reserved progress track gutter */
+      var padR = Math.max(10, Math.min(pad, Math.round(pad * 0.4))) + right;
       return {
         cell: cell,
         koma: koma,
         pad: pad,
         padL: padL,
         padR: padR,
+        rightReserve: right,
         baseFrac: 0.52,
         boardW: padL + padR + cols * cell,
         boardH: pad * 2 + rows * cell,
@@ -395,14 +405,14 @@
       /* Readable units — board may be wider/taller than the viewport. */
       var tCell = CELL_TOUCH;
       if (cols <= 6) {
-        var roomy = Math.floor((availW - left - 12) / Math.max(cols, 1));
+        var roomy = Math.floor((availW - left - right - 12) / Math.max(cols, 1));
         if (roomy >= 52) tCell = Math.min(CELL_MAX, Math.max(CELL_TOUCH, roomy));
       }
       return packFor(tCell);
     }
 
-    /* Width-first: size cells from remaining width after the switcher. */
-    var cell = Math.floor((availW - left - 10) / Math.max(cols, 1));
+    /* Width-first: size cells from remaining width after switcher + progress track. */
+    var cell = Math.floor((availW - left - right - 10) / Math.max(cols, 1));
     if (cell > CELL_MAX) cell = CELL_MAX;
     if (cell < CELL_HARD_MIN) cell = CELL_HARD_MIN;
 
@@ -1656,7 +1666,8 @@
     }
     var frameEl = (scroll.closest && scroll.closest('.dev-board-frame')) || scroll.parentElement;
     var availWProbe = Math.max(220, (frameEl && frameEl.clientWidth ? frameEl.clientWidth : scroll.clientWidth) - 4);
-    var layoutSig = (touchPan ? 't' : 'd') + ':' + Math.round(availWProbe) + ':' + tabW;
+    var progressWProbe = diagramProgressReserve(diagram);
+    var layoutSig = (touchPan ? 't' : 'd') + ':' + Math.round(availWProbe) + ':' + tabW + ':p' + progressWProbe;
 
     if (!parkOnly && (boardParkSeries !== String(seriesId) || boardParkLayout !== layoutSig)) {
       clearBoardPark();
@@ -1733,12 +1744,15 @@
     });
 
     var isUlt = !!(diagram && diagram.ultimate);
-    var metrics = layoutMetrics(scroll, maxC, maxR, tabW, { touchPan: touchPan });
+    var progressW = diagramProgressReserve(diagram);
+    var progressTop = diagramProgressTopReserve(diagram);
+    var metrics = layoutMetrics(scroll, maxC, maxR, tabW, { touchPan: touchPan, rightReserve: progressW });
     var cell = metrics.cell;
     var pad = metrics.pad || Math.round(metrics.koma * 0.55);
-    var padR = (metrics.padR != null) ? metrics.padR : pad;
-    var padT = pad;
-    var padB = pad;
+    var padR = (metrics.padR != null) ? metrics.padR : (pad + progressW);
+    /* Push the tree below the top-right progress rail so nodes never sit under it. */
+    var padT = pad + progressTop;
+    var padB = Math.max(pad, Math.round(pad * 1.15));
     var availW = (metrics.availW != null)
       ? metrics.availW
       : Math.max(220, ((scroll.closest && scroll.closest('.dev-board-frame')) || scroll).clientWidth - 4);
@@ -1765,7 +1779,9 @@
     board.style.marginRight = '';
     if (availW > 0 && !parkOnly) lastLayoutFrameW = Math.round(availW + 4);
     var frameH = (frameEl && frameEl.clientHeight) || 0;
-    var centerY = !touchPan && frameH > 0 && h < frameH - 12;
+    /* Never vertical-center when a progress rail is pinned top-right — centering
+       lifts the tree under the overlay and looks like “overlap”. */
+    var centerY = !touchPan && !progressTop && frameH > 0 && h < frameH - 12;
     if (!parkOnly) {
       scroll.classList.remove('is-board-center');
       scroll.classList.toggle('is-board-center-y', !!centerY);
@@ -2081,12 +2097,14 @@
       centerY: !!centerY,
       isUlt: !!isUlt,
       touchPan: !!touchPan,
+      progressW: progressW,
     };
 
     if (parkOnly) {
       demoteBoardEl(board);
       return;
     }
+    syncProgressTrack(diagram);
 
     var sel = null;
     if (state.selected) sel = pieceById(diagram, state.selected);
@@ -2280,7 +2298,8 @@
         logoImg.decoding = 'async';
         logoImg.draggable = false;
         logoImg.src = logo;
-        btn.appendChild(logoImg);
+        /* Inside plate so active 2px rim inset keeps the logo optically centered */
+        plate.appendChild(logoImg);
       }
       var span = document.createElement('span');
       span.className = 'dev-diagram-tab-label';
@@ -2413,6 +2432,182 @@
     return hay.indexOf(q) >= 0;
   }
 
+  function resolveDevImg(src) {
+    if (!src) return '';
+    try {
+      if (typeof window.imgUrlPreferCdn === 'function') return window.imgUrlPreferCdn(src) || src;
+      if (typeof window.imgUrl === 'function') return window.imgUrl(src) || src;
+    } catch (_) {}
+    return src;
+  }
+
+  function diagramHasProgressWaypoints(diagram) {
+    if (!DEV_PROGRESS_REWARDS_ENABLED) return false;
+    var tiers = (diagram && diagram.progress_rewards) || [];
+    for (var i = 0; i < tiers.length; i++) {
+      if (Math.round(Number(tiers[i] && tiers[i].rate) || 0) > 0) return true;
+    }
+    return false;
+  }
+
+  function diagramProgressReserve(diagram) {
+    /* Right gutter intentionally 0 — rail overlays; do not shrink cell size. */
+    return diagramHasProgressWaypoints(diagram) ? DEV_PROGRESS_TRACK_W : 0;
+  }
+
+  function diagramProgressTopReserve(diagram) {
+    return diagramHasProgressWaypoints(diagram) ? DEV_PROGRESS_TRACK_H : 0;
+  }
+
+  function currentDiagram() {
+    var map = state.map;
+    var di = state.diagram | 0;
+    return (map && map.diagrams && map.diagrams[di]) || null;
+  }
+
+  function mapHasProgressRewards(map) {
+    var digs = (map && map.diagrams) || [];
+    for (var i = 0; i < digs.length; i++) {
+      if ((digs[i].progress_rewards || []).length) return true;
+    }
+    return false;
+  }
+
+  function ensureProgressTrackEl() {
+    var host = $('devProgressTrack');
+    if (host) {
+      var frame = document.querySelector('#panel-develop .dev-board-frame')
+        || document.querySelector('.dev-board-frame');
+      if (frame && host.parentElement !== frame) frame.appendChild(host);
+      return host;
+    }
+    var frame2 = document.querySelector('#panel-develop .dev-board-frame')
+      || document.querySelector('.dev-board-frame');
+    if (!frame2) return null;
+    host = document.createElement('aside');
+    host.id = 'devProgressTrack';
+    host.className = 'dev-progress-track';
+    host.setAttribute('aria-label', 'Progress rewards');
+    host.hidden = true;
+    frame2.appendChild(host);
+    return host;
+  }
+
+  function appendDevImg(parent, cls, src, alt) {
+    if (!src || !parent) return null;
+    var img = document.createElement('img');
+    img.className = cls;
+    img.alt = alt || '';
+    img.decoding = 'async';
+    img.draggable = false;
+    img.loading = 'eager';
+    img.src = src;
+    img.onerror = function () { this.style.display = 'none'; };
+    parent.appendChild(img);
+    return img;
+  }
+
+  function buildProgressWaypointNode(tier) {
+    var node = document.createElement('div');
+    node.className = 'dev-progress-waypoint-node';
+    /* Always use DevelopTree N Enable koma plate for progress reward icons. */
+    var frameSrc = resolveDevImg((tier && tier.frame) || DEV_PROGRESS_KOMA_FRAME);
+    var iconSrc = resolveDevImg(
+      (tier && (tier.icon || tier.sp_chip_unit || tier.sp_chip_base)) || ''
+    );
+    if (iconSrc && /msd_/i.test(String(iconSrc))) node.classList.add('is-msd');
+    if (iconSrc) {
+      var well = document.createElement('span');
+      well.className = 'dev-progress-waypoint-ico-well';
+      well.setAttribute('aria-hidden', 'true');
+      appendDevImg(well, 'dev-progress-waypoint-ico', iconSrc, '');
+      node.appendChild(well);
+    } else {
+      var mark = document.createElement('span');
+      mark.className = 'dev-progress-waypoint-dot';
+      mark.setAttribute('aria-hidden', 'true');
+      node.appendChild(mark);
+    }
+    /* Frame above the well so the ring is never clipped by icon zoom */
+    if (frameSrc) appendDevImg(node, 'dev-progress-waypoint-frame', frameSrc, '');
+    if (tier && tier.count) {
+      var qty = document.createElement('span');
+      qty.className = 'dev-progress-waypoint-qty';
+      qty.textContent = '×' + String(tier.count);
+      node.appendChild(qty);
+    }
+    return node;
+  }
+
+  function syncProgressTrack(diagram) {
+    var host = ensureProgressTrackEl();
+    var scroll = $('devScroll');
+    var frame = document.querySelector('#panel-develop .dev-board-frame')
+      || document.querySelector('.dev-board-frame');
+    if (!host) return;
+    var dig = diagram || currentDiagram();
+    /* 0% is bar origin only — never show as a reward waypoint. */
+    var tiers = DEV_PROGRESS_REWARDS_ENABLED
+      ? ((dig && dig.progress_rewards) || []).filter(function (t) {
+          return Math.round(Number(t && t.rate) || 0) > 0;
+        })
+      : [];
+    host.innerHTML = '';
+    if (!DEV_PROGRESS_REWARDS_ENABLED || !dig || !tiers.length) {
+      host.hidden = true;
+      host.setAttribute('hidden', '');
+      host.classList.remove('is-open');
+      if (scroll) {
+        scroll.style.removeProperty('--dev-progress-w');
+        scroll.style.removeProperty('--dev-progress-h');
+        scroll.classList.remove('has-progress-track');
+      }
+      if (frame) frame.classList.remove('has-progress-track');
+      return;
+    }
+    host.hidden = false;
+    host.removeAttribute('hidden');
+    host.classList.add('is-open');
+    if (scroll) {
+      scroll.style.setProperty('--dev-progress-w', DEV_PROGRESS_TRACK_W + 'px');
+      scroll.style.setProperty('--dev-progress-h', DEV_PROGRESS_TRACK_H + 'px');
+      scroll.classList.add('has-progress-track');
+    }
+    if (frame) frame.classList.add('has-progress-track');
+    var rail = document.createElement('div');
+    rail.className = 'dev-progress-waypoint-rail';
+    /* Invisible 0% origin so the connector starts at the left of the bar. */
+    var origin = document.createElement('div');
+    origin.className = 'dev-progress-waypoint is-origin';
+    origin.setAttribute('aria-hidden', 'true');
+    var originMark = document.createElement('span');
+    originMark.className = 'dev-progress-waypoint-origin-dot';
+    origin.appendChild(originMark);
+    rail.appendChild(origin);
+    tiers.forEach(function (tier, idx) {
+      var rate = Math.round(Number(tier && tier.rate) || 0);
+      var hasArt = !!(tier && (tier.icon || tier.sp_chip_unit || tier.sp_chip_base));
+      var wp = document.createElement('div');
+      wp.className = 'dev-progress-waypoint'
+        + (hasArt ? '' : ' is-empty')
+        + (idx === 0 ? ' is-start' : '')
+        + (idx === tiers.length - 1 ? ' is-end' : '');
+      var tip = (rate + '%')
+        + (tier && tier.name ? (' · ' + tier.name) : '')
+        + (tier && tier.count ? (' ×' + tier.count) : '');
+      wp.title = tip;
+      wp.appendChild(buildProgressWaypointNode(tier));
+      var label = document.createElement('div');
+      label.className = 'dev-progress-waypoint-label';
+      /* Crisp text — tiny ProgressRate_*.webp badges were unreadable at rail scale */
+      label.textContent = rate + '%';
+      label.setAttribute('aria-label', rate + '%');
+      wp.appendChild(label);
+      rail.appendChild(wp);
+    });
+    host.appendChild(rail);
+  }
+
   function renderSeriesGrid(filterText) {
     var host = $('devSeriesGrid');
     if (!host) return;
@@ -2461,11 +2656,22 @@
     if (card) card.scrollTop = 0;
   }
 
-  function openSeriesPanel() {
+  function ensureSeriesPanelOnBody() {
     var panel = $('devSeriesPanel');
+    if (!panel || !document.body) return panel;
+    /* Escape #panel-develop isolation:isolate so fixed overlay can sit above sticky header/nav. */
+    if (panel.parentElement !== document.body) {
+      document.body.appendChild(panel);
+    }
+    return panel;
+  }
+
+  function openSeriesPanel() {
+    var panel = ensureSeriesPanelOnBody();
     var btn = $('devSeriesBtn');
     var search = $('devSeriesSearch');
     if (!panel) return;
+    try { closeUnitSheet(); } catch (_) {}
     try {
       if (document.body) document.body.classList.add('dev-series-panel-open');
     } catch (_) {}
@@ -2509,12 +2715,13 @@
 
   function bindSeriesPicker() {
     var btn = $('devSeriesBtn');
-    var panel = $('devSeriesPanel');
+    var panel = ensureSeriesPanelOnBody();
     var backdrop = $('devSeriesPanelBackdrop');
     var closeBtn = $('devSeriesPanelClose');
     var search = $('devSeriesSearch');
     if (btn) {
       btn.addEventListener('click', function () {
+        panel = ensureSeriesPanelOnBody() || panel;
         if (panel && !panel.hidden && panel.classList.contains('is-open')) closeSeriesPanel();
         else openSeriesPanel();
       });
@@ -2636,6 +2843,11 @@
     seriesId = String(id || '4000');
     if (push) pushDevelopPath(seriesId);
     var cached = mapCache[mapCacheKey(seriesId)];
+    /* Drop stale maps from before progress_rewards shipped. */
+    if (cached && !mapHasProgressRewards(cached)) {
+      try { delete mapCache[mapCacheKey(seriesId)]; } catch (_) {}
+      cached = null;
+    }
     if (cached) {
       applyMap(cached);
       return Promise.resolve(cached);
