@@ -50,7 +50,10 @@ window.__GGEN_APP_VERSION__ = {{ (app_js_version if app_js_version is defined el
   function check() {
     if (checking || reloading || document.hidden) return;
     checking = true;
-    fetch('/api/client_version?_=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' })
+    // Bucket query (~30s) so private max-age=30 on /api/client_version can coalesce
+    // focus/pageshow storms across tabs without delaying deploy reload much.
+    var bucket = Math.floor(Date.now() / 30000);
+    fetch('/api/client_version?_=' + bucket, { cache: 'default', credentials: 'same-origin' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (d && d.v && d.v !== boot) hardReload();

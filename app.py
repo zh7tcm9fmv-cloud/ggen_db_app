@@ -8780,22 +8780,48 @@ _HTTP_JSON_BODY_CACHE_BUDGET = max(
 # Small dossier/detail responses get their own LRU so SPI/timeline do not thrash them out.
 _HTTP_JSON_DETAIL_BODY_CACHE = {}
 # Hold more warm unit/char dossiers so detail storms re-hit gzip bytes (no rebuild / no UX change).
-# Tighter default (Dec 2026): 192 keys / ~4MB — still warm for browse/detail storms,
-# less retainable heap fighting 1×gthread under high rpm.
-_HTTP_JSON_DETAIL_BODY_CACHE_MAX = max(64, min(512, int(os.environ.get('HTTP_JSON_DETAIL_BODY_CACHE_MAX', '192') or '192')))
+# Live Dec 2026: traffic_top is dominated by /api/unit/<id>. Shrinking this cache
+# forces cold rebuild under the exact storm that starves /health + client_version.
+# Keep ~384 / 6MB when RSS is calm; pressure_trim still halves under mid/hot RSS.
+_HTTP_JSON_DETAIL_BODY_CACHE_MAX = max(64, min(512, int(os.environ.get('HTTP_JSON_DETAIL_BODY_CACHE_MAX', '384') or '384')))
 _HTTP_JSON_DETAIL_BODY_MAX_RAW = max(8192, min(262144, int(os.environ.get('HTTP_JSON_DETAIL_BODY_MAX_RAW', '131072') or '131072')))
 _HTTP_JSON_DETAIL_BODY_BUDGET = max(
     2 * 1024 * 1024,
-    min(32 * 1024 * 1024, int(os.environ.get('HTTP_JSON_DETAIL_BODY_BUDGET', '4194304') or '4194304')),
+    min(32 * 1024 * 1024, int(os.environ.get('HTTP_JSON_DETAIL_BODY_BUDGET', '6291456') or '6291456')),
 )
 _HTTP_JSON_DETAIL_KEY_PREFIXES = (
     'c_', 'u_', 's8_', 's_', 'op_', 'opd3_', 'item_', 'pt_', 'ubp_',
 )
+# Serve-path instrumentation — optimize from hit rate, not RSS guesswork.
+_HTTP_JSON_DETAIL_BODY_HITS = 0
+_HTTP_JSON_DETAIL_BODY_MISSES = 0
 
 
 def _http_json_is_detail_body_key(cache_key):
     k = str(cache_key or '')
     return any(k.startswith(p) for p in _HTTP_JSON_DETAIL_KEY_PREFIXES)
+
+
+def _http_json_detail_body_hit_record(is_hit):
+    """Count detail gzip/304 hits vs cold misses (unit/char dossier storm metric)."""
+    global _HTTP_JSON_DETAIL_BODY_HITS, _HTTP_JSON_DETAIL_BODY_MISSES
+    with _HTTP_JSON_BODY_CACHE_LOCK:
+        if is_hit:
+            _HTTP_JSON_DETAIL_BODY_HITS += 1
+        else:
+            _HTTP_JSON_DETAIL_BODY_MISSES += 1
+
+
+def _http_json_detail_body_hit_stats():
+    with _HTTP_JSON_BODY_CACHE_LOCK:
+        hits = int(_HTTP_JSON_DETAIL_BODY_HITS)
+        misses = int(_HTTP_JSON_DETAIL_BODY_MISSES)
+    total = hits + misses
+    return {
+        'hits': hits,
+        'misses': misses,
+        'hit_rate': (round(hits / total, 4) if total else None),
+    }
 
 
 def _http_json_entry_bytes(entry):
@@ -9145,11 +9171,16 @@ def try_serve_preserialized(cache_key, *, public=True, max_age=3600, private=Fal
     """
     if not cache_key:
         return None
+    is_detail = _http_json_is_detail_body_key(cache_key)
     etag = _api_etag_from_cache_key(cache_key) if _API_ETAG_ENABLED else None
     cc = _api_cache_control_header(
         public=public, max_age=max_age, private=private, no_store=no_store,
     )
     if etag and _api_if_none_match_matches(request.headers.get('If-None-Match'), etag):
+        # 304 / warm body = hit. Misses are recorded once in jsonify_preserialized
+        # (handlers often call try_serve then jsonify_preserialized — avoid double-count).
+        if is_detail:
+            _http_json_detail_body_hit_record(True)
         resp = make_response('', 304)
         resp.headers['ETag'] = etag
         resp.headers['Cache-Control'] = cc
@@ -9164,6 +9195,8 @@ def try_serve_preserialized(cache_key, *, public=True, max_age=3600, private=Fal
     body, as_gzip = _http_json_resolve_body(hit, want_gzip)
     if body is None:
         return None
+    if is_detail:
+        _http_json_detail_body_hit_record(True)
     resp = make_response(body)
     resp.headers['Content-Type'] = 'application/json; charset=utf-8'
     resp.headers['Cache-Control'] = cc
@@ -9190,6 +9223,8 @@ def jsonify_preserialized(data, cache_key, *, public=True, max_age=3600, private
     )
     if early is not None:
         return early
+    if cache_key and _http_json_is_detail_body_key(cache_key):
+        _http_json_detail_body_hit_record(False)
     etag = _api_etag_from_cache_key(cache_key) if (_API_ETAG_ENABLED and cache_key) else None
     cc = _api_cache_control_header(
         public=public, max_age=max_age, private=private, no_store=no_store,
@@ -21810,6 +21845,19 @@ def _schedule_browse_list_performance_caches():
                 _prewarm_latest_release_caches()
                 _prewarm_whats_new_caches()
             _schedule_secondary_prewarm_retry('timeline-prewarm-retry', _tl_new_warm)
+        # Hot unit/char dossiers — after /tl+/new so first browse→detail hits gzip.
+        # Cap N; pressure_trim still shrinks detail LRU under mid/hot RSS.
+        if _boot_secondary_prewarm_wait('detail-dossier-prewarm', max_wait_s=60.0):
+            try:
+                _prewarm_hot_detail_bodies(unit_n=24, char_n=16)
+            except Exception as e:
+                print(f'Detail dossier prewarm skipped: {e}', flush=True)
+            _release_free_heap_bg(force=True)
+        else:
+            _schedule_secondary_prewarm_retry(
+                'detail-dossier-prewarm-retry',
+                lambda: _prewarm_hot_detail_bodies(unit_n=24, char_n=16),
+            )
         # Do NOT prewarm /tm+/dm here. Boards are multi‑MB; boot-prewarm bloated Railway RSS
         # (~1.3GB+) and starved homepage (Oct 2026). Published gzip is served on-demand as
         # bytes (no decoded dict in `_api_cache`).
@@ -21914,6 +21962,87 @@ def _prewarm_whats_new_caches():
             print(f'Whats New prewarm skipped ({lc}): {e}')
     if warmed:
         print(f'Whats New prewarm: {warmed} locale(s) cached', flush=True)
+
+
+def _prewarm_hot_detail_candidate_ids(*, unit_n=24, char_n=16):
+    """First-page style rarity-sorted playable ids (what browse storms open first)."""
+    units = []
+    playable_u = unit_list_playable_ids or frozenset()
+    for uid, info in (unit_info_map or {}).items():
+        if uid not in playable_u:
+            continue
+        if entity_hidden_by_lr_schedule_lock((info or {}).get('schedule_id', '0')):
+            continue
+        ri = str((info or {}).get('rarity', '1') or '1')
+        units.append((RARITY_SORT.get(ri, 4), str(uid)))
+    units.sort(key=lambda t: (t[0], t[1]))
+    unit_ids = [u for _, u in units[: max(0, int(unit_n))]]
+
+    chars = []
+    playable_c = char_list_playable_ids or frozenset((char_info_map or {}).keys())
+    for cid, info in (char_info_map or {}).items():
+        if cid not in playable_c:
+            continue
+        if entity_hidden_by_lr_schedule_lock((info or {}).get('schedule_id', '0')):
+            continue
+        ri = str((info or {}).get('rarity', '1') or '1')
+        chars.append((RARITY_SORT.get(ri, 4), str(cid)))
+    chars.sort(key=lambda t: (t[0], t[1]))
+    char_ids = [c for _, c in chars[: max(0, int(char_n))]]
+    return unit_ids, char_ids
+
+
+def _prewarm_hot_detail_bodies(*, unit_n=24, char_n=16):
+    """Seed gzip for top rarity unit/char dossiers — secondary calm slot only.
+
+    Live traffic_top is dominated by /api/unit/<id>. Warm first-page kits so
+    browse→detail is serve-bytes instead of cold assemble under the GIL.
+    Never call from /health or the critical browse-list path.
+    """
+    if not CHAR_BROWSE_LIST_ROW_CACHE or not UNIT_BROWSE_LIST_ROW_CACHE:
+        return
+    langs = _prewarm_lang_list()[:1] or ['EN']
+    lc = langs[0]
+    unit_ids, char_ids = _prewarm_hot_detail_candidate_ids(unit_n=unit_n, char_n=char_n)
+    warmed = 0
+    skipped = 0
+    for uid in unit_ids:
+        # Match get_unit default cache key (anonymous / locked NPC / LR fragment via context).
+        try:
+            with app.test_request_context(f'/api/unit/{uid}?lang={lc}'):
+                ck = (
+                    f"u_{uid}_{lc}_ssp20_ult8_cpwr1_usk5_normal_0_0_bp4_"
+                    f"{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+                )
+                if _http_json_body_cache_get(ck) is not None or get_cached_response(ck):
+                    skipped += 1
+                    continue
+                get_unit(uid)
+                warmed += 1
+            time.sleep(0.02)
+        except Exception as e:
+            print(f'Detail prewarm unit skipped ({uid}): {e}', flush=True)
+    for cid in char_ids:
+        try:
+            with app.test_request_context(f'/api/character/{cid}?lang={lc}'):
+                ck = (
+                    f"c_{cid}_{lc}_r28_0_"
+                    f"{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+                )
+                if _http_json_body_cache_get(ck) is not None or get_cached_response(ck):
+                    skipped += 1
+                    continue
+                get_character(cid)
+                warmed += 1
+            time.sleep(0.02)
+        except Exception as e:
+            print(f'Detail prewarm char skipped ({cid}): {e}', flush=True)
+    if warmed or skipped:
+        print(
+            f'Detail dossier prewarm: {warmed} built, {skipped} already warm '
+            f'(units={len(unit_ids)} chars={len(char_ids)} lang={lc})',
+            flush=True,
+        )
 
 
 def _prewarm_default_browse_list_api_caches(include_stages=False, stages_only=False):
@@ -22999,6 +23128,13 @@ def health_check():
         mem['http_json_body_cache_mb'] = round((_bc.get('body_bytes') or 0) / (1024 * 1024), 2)
         mem['http_json_detail_body_cache_mb'] = round((_bc.get('detail_bytes') or 0) / (1024 * 1024), 2)
         mem['http_json_body_cache_budget_mb'] = round((_bc.get('body_budget') or 0) / (1024 * 1024), 2)
+        mem['http_json_detail_body_budget_mb'] = round(
+            (_HTTP_JSON_DETAIL_BODY_BUDGET or 0) / (1024 * 1024), 2
+        )
+        _dh = _http_json_detail_body_hit_stats()
+        mem['http_json_detail_body_hits'] = _dh.get('hits')
+        mem['http_json_detail_body_misses'] = _dh.get('misses')
+        mem['http_json_detail_body_hit_rate'] = _dh.get('hit_rate')
     except Exception:
         pass
     payload = {
@@ -23024,8 +23160,10 @@ def api_client_version():
         'git': _app_git_revision() or '',
     }
     r = make_response(jsonify(payload))
-    r.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate'
-    r.headers['Pragma'] = 'no-cache'
+    # Short private cache: focus/pageshow storms across tabs should not all hit origin.
+    # 30s still picks up deploys quickly; poll interval remains 3 min.
+    r.headers['Cache-Control'] = 'private, max-age=30'
+    r.headers['Vary'] = 'Cookie'
     return r
 
 

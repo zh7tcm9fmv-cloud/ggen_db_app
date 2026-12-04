@@ -1,74 +1,38 @@
 {
-  "at": "2026-12-04T11:30:00+08:00",
-  "verdict": {
-    "status": "overload",
-    "summary": "Live RSS ~1470MB at pressure floor, traffic_alert=overload, /health 4s+, browse APIs 8–36s. Snappy bar broken. Cause class: 1×gthread worker saturated under ~130 substantive rpm while RSS thrashing; RapidOCR-in-worker import risk from recent OCR ship."
+  "at": "2026-12-04T13:10:00+08:00",
+  "label": "queue_detail_storm_rethink",
+  "live_probe_note": "Asia edge bot UA; human_gate 403 on list APIs expected",
+  "findings": {
+    "root_cause": "1x gthread queue starved by /api/unit/<id> cold rebuilds; cheap endpoints wait",
+    "wrong_levers_reverted": ["threads 2->4", "detail_cache 192/4MB -> 384/6MB"],
+    "kept": ["ocr_upload_offline"],
+    "shipped": [
+      "detail_body_hit_rate on /health",
+      "secondary_slot dossier prewarm 24u+16c",
+      "hover_prefetch_max_1",
+      "client_version private max-age=30 + 30s bucket"
+    ]
   },
-  "bar": {
-    "health_ms": "0.28–0.33",
-    "browse_ms": "0.28–0.31",
-    "rss_idle_gb": 0.95,
-    "band_idle": "calm"
-  },
-  "live": {
-    "health_ms": 4340,
-    "rss_mb": 1470.2,
-    "band": "pressure",
-    "rpm": 130,
-    "pair": "1024/1024",
-    "boot_rss_baseline_mb": 532.1,
-    "traffic_alert": "overload",
+  "probe_before_ship": {
+    "rss_mb": 916.4,
+    "band": "mid",
+    "rpm": 207,
+    "detail_keys": 192,
+    "detail_mb": 3.89,
+    "body_mb": 0.55,
     "traffic_top": [
-      {"path": "/api/client_version", "n": 33},
-      {"path": "/api/unit/<id>", "n": 26},
-      {"path": "/api/units", "n": 14},
-      {"path": "/api/game_news/status", "n": 10},
-      {"path": "/api/kofi/status", "n": 10}
+      {"path": "/api/unit/<id>", "n": 57},
+      {"path": "/api/client_version", "n": 35},
+      {"path": "/api/units", "n": 12}
     ],
-    "warm": {
-      "/api/characters": {"ms": 36469, "ok": true},
-      "/api/units": {"ms": 45000, "ok": false, "note": "timeout"},
-      "/api/banner_timeline": {"ms": 39901, "ok": true},
-      "/api/client_version": {"ms": 8670, "ok": true},
-      "/": {"ms": 12126, "ok": true}
-    }
+    "health_p50_s": 2.658,
+    "client_version_max_s": 22.371,
+    "languages_p50_s": 0.323
   },
-  "insights": [
-    {
-      "priority": "P0",
-      "title": "Redeploy / restart Railway worker",
-      "why": "Clears 1.47GB RSS balloon immediately. Code alone cannot reclaim fragmented heap fast enough while GIL is saturated.",
-      "action": "Redeploy current service (or restart). Optional env GGEN_ML_ESTSCORE_RAPIDOCR=0 until OCR path is proven safe."
-    },
-    {
-      "priority": "P0",
-      "title": "Stop RapidOCR from loading into gunicorn",
-      "why": "ml_estscore_import_api used __import__('rapidocr') in the web worker to probe availability — permanent RSS poison after first OCR. Recent commits shipped rapidocr+onnxruntime to Railway.",
-      "action": "Shipped locally: find_spec only; shed OCR with 501 under pressure; kill switch env."
-    },
-    {
-      "priority": "P1",
-      "title": "Emergency overload cache floors",
-      "why": "Normal pressure floor (1024 pairs) was already reached; site still dead. Need tighter retain while overload alert holds.",
-      "action": "Shipped locally: pair 512 / weapon 256 under overload; BSP LRU 8; trim unpinned API + body cache harder at RSS≥1450."
-    },
-    {
-      "priority": "P2",
-      "title": "Alternate: scale workers / memory",
-      "why": "1 worker × 4 gthreads cannot absorb 130+ rpm JSON work once RSS thrash starts. Second worker or more RAM is the durable ops lever.",
-      "action": "Railway: raise memory and/or workers=2 only if budget allows; measure RSS×workers carefully."
-    },
-    {
-      "priority": "P2",
-      "title": "Alternate: keep RapidOCR off production until separate process/host",
-      "why": "OCR accuracy needs RapidOCR, but same-box subprocess still steals RAM/CPU from browse. Client Tesseract is wrong for accuracy; server OCR needs isolation.",
-      "action": "Option A: GGEN_ML_ESTSCORE_RAPIDOCR=0 on Railway. Option B: dedicated OCR microservice. Option C: OCR only when band=calm."
-    }
-  ],
-  "levers_shipped_local": [
-    "ml_estscore_import_api: find_spec (no web-worker import), pressure 501 shed, GGEN_ML_ESTSCORE_RAPIDOCR kill switch",
-    "meta_synergy_rank: overload pair/weapon floors 512/256, BSP LRU→8",
-    "app.pressure_trim_aux_caches: keep 12 unpinned API at RSS≥1450; shrink body cache; detail keep 32 at hard pressure"
-  ],
-  "status": "fixed locally; not live until deploy + prefer Railway restart now"
+  "success_bar": {
+    "health_s": "0.28-0.33",
+    "detail_warm_s": "~0.3",
+    "rss_idle_mb": "~1000",
+    "detail_hit_rate": "rising under same rpm"
+  }
 }

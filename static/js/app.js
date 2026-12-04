@@ -7454,12 +7454,36 @@ _detailJsonPrefetchInflight.delete(ck);
 _detailJsonPrefetchInflight.set(ck,p);
 return await p;
 }
+let _detailHoverPrefetchSlots=0;
+const DETAIL_HOVER_PREFETCH_MAX=1;
 function scheduleDetailPrefetchFromIntent(type,id,immediate){
 if(type!=='character'&&type!=='unit'&&type!=='supporter'&&type!=='stage'&&type!=='option_part'&&type!=='profile_title'&&type!=='item')return;
 clearTimeout(_detailPrefetchHoverTimer);
-/* Prefetch detail JSON (warms full portrait URL) — no fake thumb substitute. */
-const run=()=>{if(type==='unit')scheduleIdleWarmUnitStagePeds();fetchDetailPayload(type,id,{}).then(d=>{if(type==='unit'&&d)return warmUnitModelStageAssets(d)}).catch(()=>{})};
+/* Prefetch detail JSON (warms full portrait URL) — no fake thumb substitute.
+   Demand shape (Dec 2026): hover/focus must not stampede /api/unit|/character —
+   those bypass the global fetch gate. Cap concurrent hover prefetches; skip while
+   a dossier is already open. pointerdown/touch (immediate) always runs. */
+const run=()=>{
+if(!immediate){
+try{
+if(_detailHoverPrefetchSlots>=DETAIL_HOVER_PREFETCH_MAX)return;
+if(_detailJsonPrefetchInflight.size>=2)return;
+const dm=document.getElementById('detailModal');
+if(dm&&dm.classList.contains('active'))return;
+_detailHoverPrefetchSlots++;
+}catch(_){}
+}
+const done=()=>{if(!immediate){try{_detailHoverPrefetchSlots=Math.max(0,_detailHoverPrefetchSlots-1)}catch(_){}}};
+try{if(type==='unit')scheduleIdleWarmUnitStagePeds()}catch(_){}
+fetchDetailPayload(type,id,{}).then(d=>{if(type==='unit'&&d)return warmUnitModelStageAssets(d)}).catch(()=>{}).finally(done);
+};
 if(immediate){run();return}
+try{
+if(_detailHoverPrefetchSlots>=DETAIL_HOVER_PREFETCH_MAX)return;
+if(_detailJsonPrefetchInflight.size>=2)return;
+const dm=document.getElementById('detailModal');
+if(dm&&dm.classList.contains('active'))return;
+}catch(_){}
 _detailPrefetchHoverTimer=setTimeout(run,40);
 }
 function onDetailPrefetchIntentEvent(ev){
