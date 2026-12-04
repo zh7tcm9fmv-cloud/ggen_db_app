@@ -24513,6 +24513,11 @@ def api_profile_insights_ocr():
 from ml_estscore_import_api import register_ml_estscore_import_ocr
 if _ml_calc_import_enabled():
     register_ml_estscore_import_ocr(app)
+else:
+    @app.route('/api/ml_calc_import_ocr', methods=['POST', 'GET', 'OPTIONS'])
+    def api_ml_calc_import_ocr_disabled():
+        # Explicit 404 so old clients never spawn OCR / hit Method Not Allowed.
+        return jsonify({'ok': False, 'error': 'not_available'}), 404
 
 @app.route('/api/profile_insights/parse_sorties', methods=['POST'])
 def api_profile_insights_parse_sorties():
