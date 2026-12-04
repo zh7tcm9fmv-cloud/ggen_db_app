@@ -8,4 +8,4 @@ healthcheckTimeout = 300
 # threads=4: A/B Oct 2026 (4 vs 6 vs 8 live) — 6/8 did not beat 4 on burst/tail; keep 4.
 # Max CP: GGEN_MAXCP_CONCURRENCY default 2 (pressure→1). Do not raise threads for Max CP.
 # Do NOT use --max-requests here — recycling workers forces a full DB reload per worker.
-startCommand = "gunicorn wsgi:application --bind 0.0.0.0:$PORT --timeout 120 --graceful-timeout 20 --workers 2 --worker-class gthread --threads 4"
+startCommand = "GGEN_GUNICORN_WORKERS=2 gunicorn wsgi:application --bind 0.0.0.0:$PORT --timeout 120 --graceful-timeout 20 --workers 2 --worker-class gthread --threads 4"

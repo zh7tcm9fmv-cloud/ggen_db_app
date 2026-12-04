@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
-"""GGen Load Performance — desktop audit UI matching the Cursor canvas layout.
+"""GGen Load Performance — desktop audit + live track UI.
 
-No browser. Press Update to probe local Flask by default. Live is opt-in
-(a full live audit can slow production if the site is already sick).
-Sections mirror
-canvases/ggen-load-performance.canvas.tsx: pills, verdict, 8 stats, bar chart,
-steady / critical / matrix / RSS / adaptive / deploy-gate tables.
+No browser. Press Update for a full local/live audit. Enable Live Track for
+light continuous pulses (workers=2 cost/help, snappy-bar alerts, Windows toast).
+Critical alerts also write scripts/load_perf_agent_wakeup.json for away handoff.
 
 Usage:
-  py -3.14 scripts/load_perf_dashboard_app.py
+  py -3 scripts/load_perf_dashboard_app.py
+  py -3 scripts/load_perf_dashboard_app.py --live-track
   scripts\\Load_Perf.bat
 """
 from __future__ import annotations
 
 import argparse
+import atexit
+import os
+import subprocess
 import sys
 import threading
 from pathlib import Path
@@ -28,23 +30,26 @@ try:
 except ModuleNotFoundError:
     print(
         "customtkinter is required (same as GGen App Update).\n"
-        "  py -3.14 -m pip install customtkinter\n"
-        "  py -3.14 scripts/load_perf_dashboard_app.py",
+        "  py -3 -m pip install customtkinter\n"
+        "  py -3 scripts/load_perf_dashboard_app.py",
         file=sys.stderr,
     )
     sys.exit(1)
 
 from load_perf_lib import (  # noqa: E402
+    AGENT_WAKEUP_STORE,
     LIVE_BASE,
     LOCAL_BASE,
     LOCAL_RANGE_EX_CANARY_UID,
     build_dashboard,
     build_verdict,
     chart_bars,
+    clear_agent_wakeup,
     load_history,
     load_report,
     restart_local_flask,
     run_audit,
+    run_pulse_cycle,
     save_report,
 )
 
@@ -60,6 +65,67 @@ DANGER = "#f07178"
 CHART = "#5eead4"
 PILL_BG = "#2a2a2a"
 ACCENT = "#5eead4"
+_DASHBOARD_LOCK = Path(__file__).with_name("load_perf_dashboard.lock")
+
+
+def _pid_alive(pid: int) -> bool:
+    try:
+        pid = int(pid)
+    except (TypeError, ValueError):
+        return False
+    if pid <= 0:
+        return False
+    if sys.platform.startswith("win"):
+        try:
+            r = subprocess.run(
+                ["tasklist", "/FI", f"PID eq {pid}", "/NH"],
+                capture_output=True,
+                text=True,
+                timeout=8,
+                check=False,
+            )
+            return str(pid) in (r.stdout or "")
+        except Exception:
+            return False
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
+def _release_dashboard_lock() -> None:
+    try:
+        if _DASHBOARD_LOCK.is_file():
+            cur = os.getpid()
+            try:
+                if int(_DASHBOARD_LOCK.read_text(encoding="utf-8").strip()) == cur:
+                    _DASHBOARD_LOCK.unlink(missing_ok=True)
+            except (TypeError, ValueError):
+                pass
+    except Exception:
+        pass
+
+
+def _ensure_single_dashboard_instance() -> bool:
+    """One Tk app — duplicate windows break Live Track pacing and alert files."""
+    if _DASHBOARD_LOCK.is_file():
+        try:
+            old = int(_DASHBOARD_LOCK.read_text(encoding="utf-8").strip())
+        except (TypeError, ValueError):
+            old = 0
+        if old and _pid_alive(old):
+            return False
+        try:
+            _DASHBOARD_LOCK.unlink(missing_ok=True)
+        except Exception:
+            pass
+    try:
+        _DASHBOARD_LOCK.write_text(str(os.getpid()), encoding="utf-8")
+        atexit.register(_release_dashboard_lock)
+        return True
+    except Exception:
+        return True
 
 
 def _enrich_report(report: dict | None) -> dict | None:
@@ -90,14 +156,22 @@ def _tone(t: str | None) -> str:
 
 
 class LoadPerfApp(ctk.CTk):
-    def __init__(self, live_base: str, local_base: str, *, probe_live: bool = False) -> None:
+    def __init__(
+        self,
+        live_base: str,
+        local_base: str,
+        *,
+        probe_live: bool = False,
+        live_track: bool = False,
+        track_interval: int = 60,
+    ) -> None:
         super().__init__()
         ctk.set_appearance_mode("dark")
         ctk.set_default_color_theme("blue")
 
         self.title("GGen load performance")
-        self.geometry("960x920")
-        self.minsize(820, 700)
+        self.geometry("980x980")
+        self.minsize(820, 720)
         self.configure(fg_color=BG)
 
         self._live_base = live_base.rstrip("/")
@@ -106,7 +180,11 @@ class LoadPerfApp(ctk.CTk):
         self._include_local = ctk.BooleanVar(value=True)
         self._include_live = ctk.BooleanVar(value=False)
         self._include_matrix = ctk.BooleanVar(value=False)
-        if probe_live:
+        self._live_track = ctk.BooleanVar(value=bool(live_track))
+        self._track_interval = max(20, int(track_interval or 60))
+        self._track_after: str | None = None
+        self._last_alert_sig: str | None = None
+        if probe_live or live_track:
             self._include_live.set(True)
         self._stat_labels: dict[str, ctk.CTkLabel] = {}
         self._pill_frame: ctk.CTkFrame | None = None
@@ -116,6 +194,9 @@ class LoadPerfApp(ctk.CTk):
         last = _enrich_report(load_report())
         if last:
             self._apply_report(last, error=None)
+        if live_track:
+            # First pulse right away so Live Track owns monitoring immediately.
+            self.after(800, lambda: self._schedule_live_track(immediate=True))
 
     def _build(self) -> None:
         # Top action strip — Restart first so local code changes are easy to pick up
@@ -160,7 +241,7 @@ class LoadPerfApp(ctk.CTk):
         ).pack(fill="x")
         self.sub = ctk.CTkLabel(
             left,
-            text="Defaults to local :5000 · live probe is opt-in and stops early if overloaded",
+            text="Local audit by default · Live Track = light continuous pulse · full live probe still opt-in",
             font=("Segoe UI", 12),
             text_color=MUTED,
             anchor="w",
@@ -181,7 +262,7 @@ class LoadPerfApp(ctk.CTk):
         ).pack(anchor="e", pady=2)
         ctk.CTkCheckBox(
             right,
-            text="Probe live site (can slow production)",
+            text="Probe live site (full audit)",
             variable=self._include_live,
             font=("Segoe UI", 12),
             text_color=WARN,
@@ -199,6 +280,17 @@ class LoadPerfApp(ctk.CTk):
             hover_color=OK,
             border_color=BORDER,
         ).pack(anchor="e", pady=2)
+        ctk.CTkCheckBox(
+            right,
+            text=f"Live Track (~{self._track_interval}s pulse + alerts)",
+            variable=self._live_track,
+            font=("Segoe UI", 12),
+            text_color=ACCENT,
+            fg_color=ACCENT,
+            hover_color=OK,
+            border_color=BORDER,
+            command=self._on_live_track_toggle,
+        ).pack(anchor="e", pady=2)
         self.update_btn = ctk.CTkButton(
             right,
             text="Update",
@@ -211,6 +303,18 @@ class LoadPerfApp(ctk.CTk):
             command=self.run_update,
         )
         self.update_btn.pack(anchor="e", pady=(8, 0))
+        self.pulse_btn = ctk.CTkButton(
+            right,
+            text="Pulse now",
+            height=32,
+            width=130,
+            fg_color="#2a4a5a",
+            hover_color="#1e3844",
+            text_color=TEXT,
+            font=("Segoe UI", 12, "bold"),
+            command=self.run_pulse_once,
+        )
+        self.pulse_btn.pack(anchor="e", pady=(6, 0))
 
         self._pill_frame = ctk.CTkFrame(self, fg_color="transparent")
         self._pill_frame.pack(fill="x", padx=20, pady=(10, 8))
@@ -226,7 +330,7 @@ class LoadPerfApp(ctk.CTk):
         self.verdict_frame.pack(fill="x", padx=8, pady=(0, 12))
         self.verdict_title = ctk.CTkLabel(
             self.verdict_frame,
-            text="Press Update to audit local (live is opt-in)",
+            text="Press Update to audit local · enable Live Track for continuous live watch",
             font=("Segoe UI", 15, "bold"),
             text_color=OK,
             anchor="w",
@@ -236,7 +340,7 @@ class LoadPerfApp(ctk.CTk):
         self.verdict_title.pack(fill="x", padx=14, pady=(12, 4))
         self.verdict_body = ctk.CTkLabel(
             self.verdict_frame,
-            text="Same sections as the Cursor canvas: stats, warm TTFB chart, steady, critical path, matrix, RSS history, adaptive fingerprint, deploy gate.",
+            text="Tracks workers=2 RAM cost vs snappy latency. Alerts toast + write agent wakeup on critical.",
             font=("Segoe UI", 12),
             text_color=TEXT,
             anchor="w",
@@ -244,6 +348,75 @@ class LoadPerfApp(ctk.CTk):
             wraplength=880,
         )
         self.verdict_body.pack(fill="x", padx=14, pady=(0, 12))
+
+        # Alerts + workers cost
+        self.alerts_frame = ctk.CTkFrame(
+            scroll, fg_color=PANEL, corner_radius=10, border_width=1, border_color=BORDER
+        )
+        self.alerts_frame.pack(fill="x", padx=8, pady=(0, 12))
+        ctk.CTkLabel(
+            self.alerts_frame,
+            text="Live alerts",
+            font=("Segoe UI", 14, "bold"),
+            text_color=TEXT,
+            anchor="w",
+        ).pack(fill="x", padx=14, pady=(12, 4))
+        self.alerts_body = ctk.CTkLabel(
+            self.alerts_frame,
+            text="No pulse yet — enable Live Track or press Pulse now.",
+            font=("Segoe UI", 12),
+            text_color=MUTED,
+            anchor="w",
+            justify="left",
+            wraplength=880,
+        )
+        self.alerts_body.pack(fill="x", padx=14, pady=(0, 8))
+        self.wakeup_row = ctk.CTkFrame(self.alerts_frame, fg_color="transparent")
+        self.wakeup_row.pack(fill="x", padx=14, pady=(0, 12))
+        self.wakeup_note = ctk.CTkLabel(
+            self.wakeup_row,
+            text="",
+            font=("Segoe UI", 11),
+            text_color=WARN,
+            anchor="w",
+            justify="left",
+            wraplength=640,
+        )
+        self.wakeup_note.pack(side="left", fill="x", expand=True)
+        self.clear_wakeup_btn = ctk.CTkButton(
+            self.wakeup_row,
+            text="Clear agent wakeup",
+            width=150,
+            height=28,
+            fg_color="#5a3a2a",
+            hover_color="#6b4530",
+            text_color=TEXT,
+            font=("Segoe UI", 11),
+            command=self._clear_agent_wakeup,
+        )
+        self._refresh_wakeup_row()
+
+        self.workers_frame = ctk.CTkFrame(
+            scroll, fg_color=PANEL, corner_radius=10, border_width=1, border_color=BORDER
+        )
+        self.workers_frame.pack(fill="x", padx=8, pady=(0, 12))
+        ctk.CTkLabel(
+            self.workers_frame,
+            text="workers=2 — cost vs help",
+            font=("Segoe UI", 14, "bold"),
+            text_color=TEXT,
+            anchor="w",
+        ).pack(fill="x", padx=14, pady=(12, 4))
+        self.workers_body = ctk.CTkLabel(
+            self.workers_frame,
+            text="Pulse live to compare container RAM cost against snappy /health + detail latency.",
+            font=("Segoe UI", 12),
+            text_color=MUTED,
+            anchor="w",
+            justify="left",
+            wraplength=880,
+        )
+        self.workers_body.pack(fill="x", padx=14, pady=(0, 12))
 
         # Stats rows
         self._stats_row1 = ctk.CTkFrame(scroll, fg_color="transparent")
@@ -255,12 +428,12 @@ class LoadPerfApp(ctk.CTk):
             (self._stats_row2, ("prior_rss", "prior_body", "char", "health")),
         ):
             labels = {
-                "rss": "Live RSS",
+                "rss": "Worker RSS",
                 "body": "Body cache",
                 "unit": "Unit warm p50",
                 "bsp": "BSP warm p50",
-                "prior_rss": "Prior Update RSS",
-                "prior_body": "Prior body cache",
+                "prior_rss": "Container RSS est",
+                "prior_body": "Prior worker RSS",
                 "char": "Char warm p50",
                 "health": "/health after",
             }
@@ -381,9 +554,250 @@ class LoadPerfApp(ctk.CTk):
         self._busy = busy
         self.update_btn.configure(state="disabled" if busy else "normal")
         self.update_btn.configure(text="Running…" if busy else "Update")
+        if hasattr(self, "pulse_btn"):
+            # Allow Pulse during track idle; block only during full audit/restart
+            self.pulse_btn.configure(state="disabled" if busy else "normal")
         if hasattr(self, "restart_btn"):
             self.restart_btn.configure(state="disabled" if busy else "normal")
             self.restart_btn.configure(text="Restarting…" if busy else "Restart local flask")
+
+    def _refresh_wakeup_row(self) -> None:
+        if AGENT_WAKEUP_STORE.is_file():
+            self.wakeup_note.configure(
+                text=(
+                    f"Critical → {AGENT_WAKEUP_STORE.name} written for away-agent handoff. "
+                    "Clear only after you confirm recovery."
+                ),
+                text_color=DANGER,
+            )
+            self.clear_wakeup_btn.pack(side="right", padx=(8, 0))
+            self.alerts_frame.configure(border_color=DANGER)
+        else:
+            self.wakeup_note.configure(text="")
+            self.clear_wakeup_btn.pack_forget()
+
+    def _clear_agent_wakeup(self) -> None:
+        ok = clear_agent_wakeup()
+        if ok:
+            messagebox.showinfo(
+                "Agent wakeup cleared",
+                "Removed load_perf_agent_wakeup.json.\nRe-pulse if you want to confirm live is still healthy.",
+            )
+        else:
+            messagebox.showinfo("Agent wakeup", "No wakeup file to clear.")
+        self._refresh_wakeup_row()
+
+    def _on_live_track_toggle(self) -> None:
+        if self._live_track.get():
+            self.sub.configure(text=f"Live Track ON · pulse every {self._track_interval}s · toast on warn/critical")
+            self._schedule_live_track(immediate=True)
+        else:
+            self._cancel_live_track()
+            self.sub.configure(text="Live Track OFF · press Pulse now or Update")
+
+    def _cancel_live_track(self) -> None:
+        if self._track_after is not None:
+            try:
+                self.after_cancel(self._track_after)
+            except Exception:
+                pass
+            self._track_after = None
+
+    def _schedule_live_track(self, *, immediate: bool = False) -> None:
+        self._cancel_live_track()
+        if not self._live_track.get():
+            return
+        delay = 50 if immediate else int(self._track_interval * 1000)
+        self._track_after = self.after(delay, self._live_track_tick)
+
+    def _live_track_tick(self) -> None:
+        self._track_after = None
+        if not self._live_track.get():
+            return
+        if self._busy:
+            # Retry shortly — don't skip the watch window entirely
+            self._track_after = self.after(5000, self._live_track_tick)
+            return
+        self._run_pulse(background_track=True)
+
+    def run_pulse_once(self) -> None:
+        if self._busy:
+            return
+        self._run_pulse(background_track=False)
+
+    def _run_pulse(self, *, background_track: bool) -> None:
+        if self._busy:
+            return
+        self._busy = True
+        if hasattr(self, "pulse_btn"):
+            self.pulse_btn.configure(state="disabled", text="Pulsing…")
+        if not background_track:
+            self.verdict_title.configure(text="Live pulse…", text_color=ACCENT)
+            self.verdict_body.configure(text="Light /health + warm samples (not a full audit).")
+
+        def work() -> None:
+            err = None
+            pulse = None
+            try:
+                pulse = run_pulse_cycle(
+                    live_base=self._live_base,
+                    notify=True,
+                    wake_agent=True,
+                )
+            except Exception as e:
+                err = str(e)[:400]
+
+            def done() -> None:
+                self._busy = False
+                if hasattr(self, "pulse_btn"):
+                    self.pulse_btn.configure(state="normal", text="Pulse now")
+                if pulse is not None:
+                    self._apply_pulse(pulse)
+                elif err:
+                    self.alerts_body.configure(text=f"Pulse failed: {err}", text_color=DANGER)
+                if self._live_track.get():
+                    self._schedule_live_track(immediate=False)
+
+            self.after(0, done)
+
+        threading.Thread(target=work, name="load-perf-pulse", daemon=True).start()
+
+    def _apply_pulse(self, pulse: dict) -> None:
+        alerts = list(pulse.get("alerts") or [])
+        wc = pulse.get("workers_cost") or {}
+        at = pulse.get("at") or ""
+        host = self._live_base.replace("https://", "").replace("http://", "")
+        if at:
+            self.sub.configure(
+                text=f"Live Track pulse · {at} · {host} · next in {self._track_interval}s"
+                if self._live_track.get()
+                else f"Live pulse · {at} · {host}"
+            )
+
+        # Alerts panel
+        if not alerts:
+            self.alerts_body.configure(
+                text="All clear vs snappy bar (health/detail/RSS thresholds).",
+                text_color=OK,
+            )
+            self.alerts_frame.configure(border_color=OK)
+        else:
+            lines = []
+            worst = "ok"
+            for a in alerts:
+                lvl = a.get("level") or "info"
+                if lvl == "critical":
+                    worst = "bad"
+                elif lvl == "warn" and worst != "bad":
+                    worst = "warn"
+                lines.append(f"[{lvl}] {a.get('title')}")
+                if a.get("action"):
+                    lines.append(f"  → {a.get('action')}")
+            self.alerts_body.configure(text="\n".join(lines), text_color=_tone(worst))
+            self.alerts_frame.configure(
+                border_color={"bad": DANGER, "warn": WARN}.get(worst, BORDER)
+            )
+
+        # Workers cost panel
+        wlines = [
+            str(wc.get("verdict") or "—"),
+            str(wc.get("cost_note") or ""),
+            "",
+            "Cost: " + str(wc.get("cost") or ""),
+            "",
+            "Help: " + str(wc.get("benefit") or ""),
+        ]
+        bits = wc.get("help_bits") or []
+        if bits:
+            wlines.append("")
+            wlines.append("Recent pulses: " + " · ".join(str(b) for b in bits))
+        self.workers_body.configure(text="\n".join(wlines), text_color=TEXT)
+
+        # Lightweight stats from pulse (don't wipe full-audit tables)
+        def _set(key: str, value: str, tone: str = "ok") -> None:
+            lab = self._stat_labels.get(key)
+            if lab is not None:
+                lab.configure(text=value, text_color=_tone(tone))
+
+        rss = pulse.get("rss_mb")
+        c_rss = pulse.get("rss_container_est_mb")
+        from load_perf_lib import _rss_tone, _warm_ms_tone  # local import ok
+
+        _set("rss", f"{rss} MB" if rss is not None else "—", _rss_tone(rss, container=False))
+        _set("prior_rss", f"{c_rss} MB" if c_rss is not None else "—", _rss_tone(c_rss, container=True))
+        if pulse.get("body_mb") is not None:
+            _set("body", f"{pulse.get('body_mb')} MB")
+        ums = pulse.get("unit_warm_ms")
+        cms = pulse.get("char_warm_ms")
+        hms = pulse.get("health_ms")
+        _set("unit", f"{ums}ms" if ums is not None else "—", _warm_ms_tone(ums))
+        _set("char", f"{cms}ms" if cms is not None else "—", _warm_ms_tone(cms))
+        _set("health", f"{hms}ms" if hms is not None else "—", _warm_ms_tone(hms, health=True))
+
+        # Verdict strip mirrors worst alert
+        if any(a.get("level") == "critical" for a in alerts):
+            top = next(a for a in alerts if a.get("level") == "critical")
+            self.verdict_title.configure(text=f"Alert: {top.get('title')}", text_color=DANGER)
+            self.verdict_body.configure(text=str(top.get("action") or top.get("detail") or ""))
+            self.verdict_frame.configure(border_color=DANGER, fg_color="#241818")
+        elif any(a.get("level") == "warn" for a in alerts):
+            top = next(a for a in alerts if a.get("level") == "warn")
+            self.verdict_title.configure(text=f"Watch: {top.get('title')}", text_color=WARN)
+            self.verdict_body.configure(text=str(top.get("action") or top.get("detail") or ""))
+            self.verdict_frame.configure(border_color=WARN, fg_color="#242018")
+        else:
+            workers = pulse.get("gunicorn_workers") or "?"
+            self.verdict_title.configure(
+                text=(
+                    f"Live OK — workers={workers} · worker RSS {rss} MB · "
+                    f"container ~{c_rss} MB · /health {hms} ms"
+                ),
+                text_color=OK,
+            )
+            self.verdict_body.configure(
+                text=str(wc.get("verdict") or "Snappy thresholds clear on this pulse.")
+            )
+            self.verdict_frame.configure(border_color=OK, fg_color="#1a2420")
+
+        # Chart from pulse samples when available
+        bars = []
+        for label, key in (
+            ("unit warm", "unit_warm_ms"),
+            ("char warm", "char_warm_ms"),
+            ("/api/characters", "chars_list_ms"),
+            ("/api/banner_timeline", "timeline_ms"),
+            ("/health", "health_ms"),
+        ):
+            ms = pulse.get(key)
+            if ms is not None:
+                bars.append({"label": label, "ms": int(ms)})
+        if bars:
+            self._redraw_chart(bars)
+            self.chart_cap.configure(text="Source: live pulse · light sample (not full steady rounds)")
+
+        pills = []
+        if pulse.get("gunicorn_workers") is not None:
+            pills.append({"text": f"Workers: {pulse.get('gunicorn_workers')}", "active": True})
+        if pulse.get("band"):
+            pills.append({"text": f"Band: {pulse.get('band')}", "active": False})
+        if pulse.get("rpm") is not None:
+            pills.append({"text": f"rpm ~{pulse.get('rpm')}", "active": False})
+        hit = pulse.get("detail_hit_rate")
+        if hit is not None:
+            try:
+                pills.append({"text": f"Detail hit {float(hit):.0%}", "active": float(hit) >= 0.5})
+            except (TypeError, ValueError):
+                pass
+        if alerts:
+            pills.append(
+                {
+                    "text": f"{sum(1 for a in alerts if a.get('level')=='critical')} critical / "
+                    f"{sum(1 for a in alerts if a.get('level')=='warn')} warn",
+                    "active": False,
+                }
+            )
+        self._set_pills(pills)
+        self._refresh_wakeup_row()
 
     def run_restart_local(self) -> None:
         if self._busy:
@@ -601,6 +1015,23 @@ class LoadPerfApp(ctk.CTk):
                 host, text=f"• {tip}", font=("Segoe UI", 12), text_color=MUTED, anchor="w", justify="left", wraplength=880
             ).pack(fill="x", padx=4, pady=1)
 
+        wc = dash.get("workers_cost") or {}
+        if wc:
+            wlines = [
+                str(wc.get("verdict") or "—"),
+                str(wc.get("cost_note") or ""),
+                "",
+                "Cost: " + str(wc.get("cost") or ""),
+                "",
+                "Help: " + str(wc.get("benefit") or ""),
+            ]
+            bits = wc.get("help_bits") or []
+            if bits:
+                wlines.append("")
+                wlines.append("Recent pulses: " + " · ".join(str(b) for b in bits))
+            self.workers_body.configure(text="\n".join(wlines), text_color=TEXT)
+        self._refresh_wakeup_row()
+
     def run_update(self) -> None:
         if self._busy:
             return
@@ -670,16 +1101,45 @@ class LoadPerfApp(ctk.CTk):
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="GGen Load Performance (desktop, canvas-parity)")
+    ap = argparse.ArgumentParser(description="GGen Load Performance (desktop + live track)")
     ap.add_argument("--live", default=LIVE_BASE, help="Live site base URL")
     ap.add_argument("--local", default=LOCAL_BASE, help="Local Flask base URL")
     ap.add_argument(
         "--probe-live",
         action="store_true",
-        help="Pre-check the live-site box (still confirms before a run)",
+        help="Pre-check the live-site box (still confirms before a full audit)",
+    )
+    ap.add_argument(
+        "--live-track",
+        action="store_true",
+        help="Start Live Track immediately (light pulse + alerts)",
+    )
+    ap.add_argument(
+        "--interval",
+        type=int,
+        default=60,
+        help="Live Track interval seconds (default 60)",
     )
     args = ap.parse_args()
-    app = LoadPerfApp(live_base=args.live, local_base=args.local, probe_live=bool(args.probe_live))
+    if not _ensure_single_dashboard_instance():
+        try:
+            messagebox.showinfo(
+                "GGen load performance",
+                "Load Perf is already running.\nClose the other window (keep Live Track on there).",
+            )
+        except Exception:
+            print(
+                "Load Perf already running — close the other window.",
+                file=sys.stderr,
+            )
+        sys.exit(0)
+    app = LoadPerfApp(
+        live_base=args.live,
+        local_base=args.local,
+        probe_live=bool(args.probe_live),
+        live_track=bool(args.live_track),
+        track_interval=int(args.interval or 60),
+    )
     app.mainloop()
 
 

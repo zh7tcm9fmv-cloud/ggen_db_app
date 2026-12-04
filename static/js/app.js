@@ -21253,7 +21253,12 @@ let unitStatModeHtml='';
 const uModeRow=S.dc.unitStatMode||'normal';
 const ultOn=!!S.dc.ultAltActive;
 const ultLab=escAttr(t('ult_alteration')||'ULT Alteration');
-const spModeBtns=hasSp?`<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center"><button type="button" class="dc-lb-btn${uModeRow==='normal'?' active':''}" onclick="setDcUnitStatMode('normal')">Normal</button><button type="button" class="dc-lb-btn${uModeRow==='sp'?' active':''}" onclick="setDcUnitStatMode('sp')">SP</button><button type="button" class="dc-lb-btn${uModeRow==='ssp'?' active':''}" onclick="setDcUnitStatMode('ssp')">SSP</button></div>`:'';
+const labSp=escAttr(t('tb_stat_sp')||'SP');
+const labSsp=escAttr(t('tb_stat_ssp')||'SSP');
+const labNormal=esc(t('tb_stat_normal')||'Normal');
+const spIconSrc=imgUrl('/static/images/UI/UI_Common_Icon_Sp.webp');
+const sspIconSrc=imgUrl('/static/images/UI/UI_Common_Icon_Ssp.webp');
+const spModeBtns=hasSp?`<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center"><button type="button" class="dc-lb-btn${uModeRow==='normal'?' active':''}" onclick="setDcUnitStatMode('normal')">${labNormal}</button><button type="button" class="dc-lb-btn dc-lb-btn--icon${uModeRow==='sp'?' active':''}" title="${labSp}" aria-label="${labSp}" aria-pressed="${uModeRow==='sp'?'true':'false'}" onclick="setDcUnitStatMode('sp')"><img src="${spIconSrc}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"></button><button type="button" class="dc-lb-btn dc-lb-btn--icon${uModeRow==='ssp'?' active':''}" title="${labSsp}" aria-label="${labSsp}" aria-pressed="${uModeRow==='ssp'?'true':'false'}" onclick="setDcUnitStatMode('ssp')"><img src="${sspIconSrc}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"></button></div>`:'';
 const ultAltBtn=hasUltAlt?`<button type="button" id="dcUltAltToggleBtn" class="sp-toggle-btn${ultOn?' active':''}" title="${ultLab}" aria-label="${ultLab}" aria-pressed="${ultOn?'true':'false'}" onclick="setDcUltAltActive(!S.dc.ultAltActive)"><img src="${imgUrl('/static/images/Rarity/UI_Common_Icon_ULT_Mask.webp')}" alt="ULT" loading="lazy" onerror="this.style.display='none'"></button>`:'';
 const tfBtn=ud.transform_partner_id?`<button type="button" class="sp-toggle-btn${ud.is_transform_alternate?' active':''}" title="${escAttr(t('unit_transform_title'))}" aria-label="${escAttr(t('unit_transform_title'))}" onclick="dcSwapAtkTransformUnit()"><img src="${imgUrl('/static/images/UI/UI_Common_BattleIcon_Transform.webp')}" alt="" loading="lazy" onerror="this.style.display='none'"></button>`:'';
 if(spModeBtns||ultAltBtn||tfBtn){
@@ -21633,7 +21638,10 @@ const hasSpChar=cd.has_sp!==undefined?cd.has_sp:(parseInt(cd.rarity_id||'5')<=4)
 let charStatModeHtml='';
 if(hasSpChar){
 const cModeRow=S.dc.charStatMode||'normal';
-charStatModeHtml=`<div class="dc-lb-row dc-char-stat-mode-row"><button type="button" class="dc-lb-btn${cModeRow==='normal'?' active':''}" onclick="setDcCharStatMode('normal')">Normal</button><button type="button" class="dc-lb-btn${cModeRow==='sp'?' active':''}" onclick="setDcCharStatMode('sp')">SP</button></div>`;
+const labSpC=escAttr(t('tb_stat_sp')||'SP');
+const labNormalC=esc(t('tb_stat_normal')||'Normal');
+const spIconSrcC=imgUrl('/static/images/UI/UI_Common_Icon_Sp.webp');
+charStatModeHtml=`<div class="dc-lb-row dc-char-stat-mode-row"><button type="button" class="dc-lb-btn${cModeRow==='normal'?' active':''}" onclick="setDcCharStatMode('normal')">${labNormalC}</button><button type="button" class="dc-lb-btn dc-lb-btn--icon${cModeRow==='sp'?' active':''}" title="${labSpC}" aria-label="${labSpC}" aria-pressed="${cModeRow==='sp'?'true':'false'}" onclick="setDcCharStatMode('sp')"><img src="${spIconSrcC}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"></button></div>`;
 }
 const charBelowPortrait=charStatModeHtml?`<div class="dc-atk-char-below-portrait">${charStatModeHtml}</div>`:'';
 area.innerHTML=`<div class="dc-atk-char-wrap"><div class="dc-picked">${_dcPickedEntityThumbHtml(cd,'char',52)}<div class="dc-picked-info"><div class="dc-picked-name">${esc(cd.name)}</div><div class="dc-picked-badges">${cd.rarity_icon?`<img src="${imgUrl(cd.rarity_icon)}">`:''}${cd.role_icon?`<img src="${imgUrl(cd.role_icon)}">`:''}${charCpBeside}</div></div>${charBelowPortrait}${changeBtn}</div>${charExTierRow}</div>`;
@@ -22891,6 +22899,7 @@ return`${fmtN(sheet)} <span class="dc-wpn-pow-boost" style="color:#4ade80;font-w
 }
 function _dcPickedEntityThumbHtml(row,kind,sz){
 if(!row)return'';
+/* Match #dcPickerBody / TB picker thumbs (52px + picker crop CSS). */
 const size=sz||52;
 const type=kind==='unit'?'unit':'char';
 return renderListThumb({thum:row.thum||row.portrait,rarity:row.rarity||'N',role_icon:row.role_icon||'',acquisition_icon:row.acquisition_icon||'',is_ultimate:row.is_ultimate},type,size,{pickerThumb:true});

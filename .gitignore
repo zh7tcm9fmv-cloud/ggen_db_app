@@ -83,3 +83,9 @@ data/persistent/*
 data/published/msy__v19_*
 data/published/*.backup.json.gz
 temp/_venv_rapidocr/
+
+# Load perf app — Live Track / alerts runtime (machine-local)
+scripts/load_perf_alerts.json
+scripts/load_perf_pulse_history.json
+scripts/load_perf_agent_wakeup.json
+scripts/load_perf_dashboard.lock

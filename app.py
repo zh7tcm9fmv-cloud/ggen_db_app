@@ -23166,24 +23166,40 @@ def health_check():
         pass
     # Matrix decoded-board eviction lives in pressure_trim_aux_caches (adaptive tick),
     # not on /health — Railway probes must stay cheap under GIL pressure (Dec 2026).
-    mem['api_cache_keys'] = len(_api_cache)
-    try:
-        with _HTTP_JSON_BODY_CACHE_LOCK:
-            mem['http_json_body_cache_keys'] = len(_HTTP_JSON_BODY_CACHE)
-            mem['http_json_detail_body_cache_keys'] = len(_HTTP_JSON_DETAIL_BODY_CACHE)
-        _bc = _http_json_body_cache_stats()
-        mem['http_json_body_cache_mb'] = round((_bc.get('body_bytes') or 0) / (1024 * 1024), 2)
-        mem['http_json_detail_body_cache_mb'] = round((_bc.get('detail_bytes') or 0) / (1024 * 1024), 2)
-        mem['http_json_body_cache_budget_mb'] = round((_bc.get('body_budget') or 0) / (1024 * 1024), 2)
-        mem['http_json_detail_body_budget_mb'] = round(
-            (_HTTP_JSON_DETAIL_BODY_BUDGET or 0) / (1024 * 1024), 2
-        )
-        _dh = _http_json_detail_body_hit_stats()
-        mem['http_json_detail_body_hits'] = _dh.get('hits')
-        mem['http_json_detail_body_misses'] = _dh.get('misses')
-        mem['http_json_detail_body_hit_rate'] = _dh.get('hit_rate')
-    except Exception:
-        pass
+        mem['api_cache_keys'] = len(_api_cache)
+        try:
+            with _HTTP_JSON_BODY_CACHE_LOCK:
+                mem['http_json_body_cache_keys'] = len(_HTTP_JSON_BODY_CACHE)
+                mem['http_json_detail_body_cache_keys'] = len(_HTTP_JSON_DETAIL_BODY_CACHE)
+            _bc = _http_json_body_cache_stats()
+            mem['http_json_body_cache_mb'] = round((_bc.get('body_bytes') or 0) / (1024 * 1024), 2)
+            mem['http_json_detail_body_cache_mb'] = round((_bc.get('detail_bytes') or 0) / (1024 * 1024), 2)
+            mem['http_json_body_cache_budget_mb'] = round((_bc.get('body_budget') or 0) / (1024 * 1024), 2)
+            mem['http_json_detail_body_budget_mb'] = round(
+                (_HTTP_JSON_DETAIL_BODY_BUDGET or 0) / (1024 * 1024), 2
+            )
+            _dh = _http_json_detail_body_hit_stats()
+            mem['http_json_detail_body_hits'] = _dh.get('hits')
+            mem['http_json_detail_body_misses'] = _dh.get('misses')
+            mem['http_json_detail_body_hit_rate'] = _dh.get('hit_rate')
+        except Exception:
+            pass
+        # Perf bar / watchdog: configured gunicorn workers (Procfile sets GGEN_GUNICORN_WORKERS).
+        # /health RSS is per-worker; estimated container RSS ≈ workers × rss_mb.
+        try:
+            _gw = int(os.environ.get('GGEN_GUNICORN_WORKERS') or '0')
+        except (TypeError, ValueError):
+            _gw = 0
+        if _gw <= 0:
+            # Match Procfile/railway.toml default (workers 2) on Railway when env not yet set.
+            _gw = 2 if os.environ.get('RAILWAY_ENVIRONMENT') else 1
+        mem['gunicorn_workers'] = _gw
+        try:
+            _rss = float(mem.get('rss_mb') or 0)
+        except (TypeError, ValueError):
+            _rss = 0.0
+        if _rss > 0 and _gw > 0:
+            mem['rss_container_est_mb'] = round(_rss * _gw, 1)
     payload = {
         'ok': True,
         'booting': False,

@@ -16,16 +16,31 @@ from typing import Any
 
 LIVE_BASE = "https://ggendb.up.railway.app"
 LOCAL_BASE = "http://127.0.0.1:5000"
-UA = "ggen-load-perf-dashboard/1.1"
+UA = "ggen-load-perf-dashboard/1.2"
 DEFAULT_FETCH_TIMEOUT = 12.0
 HEALTH_FETCH_TIMEOUT = 20.0
 MATRIX_FETCH_TIMEOUT = 15.0
 LIVE_HEALTH_ABORT_MS = 5000
-LIVE_RSS_ABORT_MB = 1400.0
+# Per-worker RSS abort (workers=2 era on ~24GB). Old 1400 aborted healthy dual-worker boxes.
+LIVE_RSS_ABORT_MB = 2200.0
+LIVE_RSS_CONTAINER_ABORT_MB = 4500.0
 APP_ROOT = Path(__file__).resolve().parent.parent
 # Canary: EX type-2 Range 5 must match without list SSP (Build Strike Full Package EX + SEED).
 LOCAL_RANGE_EX_CANARY_UID = "1604000150"
 LOCAL_RANGE_EX_CANARY_SERIES = "3000"
+
+# Snappy bar (2026-11 live baseline) — warn / critical thresholds for live track + watchdog.
+SNAPPY_HEALTH_WARN_MS = 500
+SNAPPY_HEALTH_BAD_MS = 1000
+SNAPPY_WARM_WARN_MS = 500
+SNAPPY_WARM_BAD_MS = 800
+SNAPPY_RSS_WORKER_WARN_MB = 1400.0
+SNAPPY_RSS_WORKER_BAD_MB = 2000.0
+SNAPPY_RSS_CONTAINER_WARN_MB = 2800.0
+SNAPPY_RSS_CONTAINER_BAD_MB = 4000.0
+# workers=1 historical quiet floor ~0.95GB; workers=2 expected ~1.5–2.5GB container when warm.
+WORKERS1_BASELINE_RSS_MB = 950.0
+WORKERS2_EXPECTED_CONTAINER_MB = 1900.0
 
 CRITICAL_PATHS = (
     "/",
@@ -46,6 +61,10 @@ MATRIX_PATHS = (
 
 DEFAULT_STORE = Path(__file__).with_name("load_perf_dashboard_last.json")
 HISTORY_STORE = Path(__file__).with_name("load_perf_dashboard_history.json")
+PULSE_HISTORY_STORE = Path(__file__).with_name("load_perf_pulse_history.json")
+ALERTS_STORE = Path(__file__).with_name("load_perf_alerts.json")
+AGENT_WAKEUP_STORE = Path(__file__).with_name("load_perf_agent_wakeup.json")
+PULSE_HISTORY_MAX = 240  # ~4h at 60s; ~20h at 5min
 
 
 def _is_health_path(path: str) -> bool:
@@ -153,6 +172,11 @@ def parse_health(row: dict[str, Any]) -> dict[str, Any]:
         "bsp_lru_max": m.get("bsp_group_lru_max"),
         "bsp_sharded": m.get("bsp_sharded"),
         "traffic_alert": m.get("traffic_alert"),
+        "detail_hits": m.get("http_json_detail_body_hits"),
+        "detail_misses": m.get("http_json_detail_body_misses"),
+        "detail_hit_rate": m.get("http_json_detail_body_hit_rate"),
+        "gunicorn_workers": m.get("gunicorn_workers"),
+        "rss_container_est_mb": m.get("rss_container_est_mb"),
     }
 
 
@@ -184,7 +208,17 @@ def _live_abort_reasons(health: dict[str, Any]) -> list[str]:
     try:
         rss = health.get("rss_mb")
         if rss is not None and float(rss) >= LIVE_RSS_ABORT_MB:
-            reasons.append(f"live RSS {rss} MB is in the overload zone (≥{int(LIVE_RSS_ABORT_MB)})")
+            reasons.append(
+                f"live per-worker RSS {rss} MB is in the overload zone (≥{int(LIVE_RSS_ABORT_MB)})"
+            )
+    except (TypeError, ValueError):
+        pass
+    try:
+        c_rss = health.get("rss_container_est_mb")
+        if c_rss is not None and float(c_rss) >= LIVE_RSS_CONTAINER_ABORT_MB:
+            reasons.append(
+                f"live container RSS est {c_rss} MB (≥{int(LIVE_RSS_CONTAINER_ABORT_MB)})"
+            )
     except (TypeError, ValueError):
         pass
     alert = health.get("traffic_alert") or {}
@@ -425,20 +459,32 @@ def build_verdict(live: dict[str, Any], insights: list[str]) -> dict[str, str]:
     rpm = lh.get("rpm")
 
     body = " ".join(insights[:3]) if insights else ""
-    warm_ok = (unit is None or unit <= 600) and (bsp is None or bsp <= 600)
+    warm_ok = (unit is None or unit <= SNAPPY_WARM_WARN_MS) and (bsp is None or bsp <= SNAPPY_WARM_WARN_MS)
 
-    if rss is not None and float(rss) >= 1400:
+    workers = lh.get("gunicorn_workers") or 1
+    c_rss = lh.get("rss_container_est_mb")
+    try:
+        c_rss_f = float(c_rss) if c_rss is not None else (float(rss) * int(workers) if rss is not None else None)
+    except (TypeError, ValueError):
+        c_rss_f = None
+    if rss is not None and float(rss) >= SNAPPY_RSS_WORKER_BAD_MB:
         return {
             "tone": "bad",
-            "title": "Verdict: live RSS very high — check for stuck heap / lag",
+            "title": f"Verdict: per-worker RSS {rss} MB very high (workers={workers})",
             "body": body,
         }
-    if rss is not None and float(rss) >= 1250:
+    if c_rss_f is not None and c_rss_f >= SNAPPY_RSS_CONTAINER_BAD_MB:
+        return {
+            "tone": "bad",
+            "title": f"Verdict: container RSS est {c_rss_f} MB — dual-worker OOM risk",
+            "body": body,
+        }
+    if rss is not None and float(rss) >= SNAPPY_RSS_WORKER_WARN_MB:
         # Pressure band with healthy warm paths = adaptive doing its job, not an emergency.
         if warm_ok:
             return {
                 "tone": "warn",
-                "title": "Verdict: RSS pressure band — adaptive holding; no action needed",
+                "title": "Verdict: per-worker RSS pressure — adaptive holding; no action needed",
                 "body": body,
             }
         return {
@@ -461,11 +507,13 @@ def build_verdict(live: dict[str, Any], insights: list[str]) -> dict[str, str]:
 
     title = "Verdict: live warm paths look under control"
     if rss is not None and body_mb is not None and unit is not None and bsp is not None:
+        wnote = f"workers={workers}"
+        cnote = f" · container ~{c_rss_f} MB" if c_rss_f is not None else ""
         title = (
-            f"Verdict: warm paths OK — RSS {rss} MB · body {body_mb} MB · "
+            f"Verdict: warm OK — {wnote} · worker RSS {rss} MB{cnote} · body {body_mb} MB · "
             f"unit p50 {unit} ms · BSP p50 {bsp} ms"
         )
-        if band == "pressure" and (rpm or 0) >= 80 and float(rss) < 1250:
+        if band == "pressure" and (rpm or 0) >= 80 and float(rss) < SNAPPY_RSS_WORKER_WARN_MB:
             title = "Verdict: snappy warm paths — band=pressure is traffic, not a stuck heap"
     return {"tone": "ok", "title": title, "body": body}
 
@@ -528,8 +576,11 @@ def append_history(live: dict[str, Any], at: str, path: Path | None = None) -> l
     entry = {
         "at": at,
         "rss_mb": lh.get("rss_mb"),
+        "rss_container_est_mb": lh.get("rss_container_est_mb"),
+        "gunicorn_workers": lh.get("gunicorn_workers"),
         "body_mb": lh.get("body_mb"),
         "detail_mb": lh.get("detail_mb"),
+        "detail_hit_rate": lh.get("detail_hit_rate"),
         "band": lh.get("band"),
         "rpm": lh.get("rpm"),
         "pair_len": lh.get("pair_len"),
@@ -541,12 +592,543 @@ def append_history(live: dict[str, Any], at: str, path: Path | None = None) -> l
         "bsp_sharded": lh.get("bsp_sharded"),
         "weapon_len": lh.get("weapon_len"),
         "weapon_max": lh.get("weapon_max"),
+        "health_ms": lh.get("ms"),
     }
     hist = load_history(path)
     hist.append(entry)
     hist = hist[-12:]
     path.write_text(json.dumps(hist, indent=2, default=str), encoding="utf-8")
     return hist
+
+
+def load_pulse_history(path: Path | None = None) -> list[dict[str, Any]]:
+    path = path or PULSE_HISTORY_STORE
+    if not path.is_file():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return list(data) if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def append_pulse_history(pulse: dict[str, Any], path: Path | None = None) -> list[dict[str, Any]]:
+    path = path or PULSE_HISTORY_STORE
+    hist = load_pulse_history(path)
+    snap = {
+        "at": pulse.get("at"),
+        "kind": pulse.get("kind") or "pulse",
+        "health_ms": pulse.get("health_ms"),
+        "rss_mb": pulse.get("rss_mb"),
+        "rss_container_est_mb": pulse.get("rss_container_est_mb"),
+        "gunicorn_workers": pulse.get("gunicorn_workers"),
+        "band": pulse.get("band"),
+        "rpm": pulse.get("rpm"),
+        "detail_hit_rate": pulse.get("detail_hit_rate"),
+        "unit_warm_ms": pulse.get("unit_warm_ms"),
+        "char_warm_ms": pulse.get("char_warm_ms"),
+        "chars_list_ms": pulse.get("chars_list_ms"),
+        "timeline_ms": pulse.get("timeline_ms"),
+        "reachable": pulse.get("reachable"),
+    }
+    hist.append(snap)
+    hist = hist[-PULSE_HISTORY_MAX:]
+    path.write_text(json.dumps(hist, indent=2, default=str), encoding="utf-8")
+    return hist
+
+
+def probe_live_pulse(
+    base: str = LIVE_BASE,
+    *,
+    on_progress=None,
+    include_warm_sample: bool = True,
+) -> dict[str, Any]:
+    """Light live sample: /health + a few warm paths. Safe for continuous track."""
+
+    def prog(msg: str) -> None:
+        if on_progress:
+            try:
+                on_progress(msg)
+            except Exception:
+                pass
+
+    t0 = time.perf_counter()
+    at = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+    prog("pulse: /health…")
+    hrow = fetch(base, "/health")
+    health = parse_health(hrow)
+    unit_ms = char_ms = chars_ms = tl_ms = None
+    if include_warm_sample and health.get("reachable") and health.get("ok") and not health.get("booting"):
+        prog("pulse: warm samples…")
+        # One warm hit each — cheap vs full audit; still needs Referer (fetch sets it).
+        for path, key in (
+            ("/api/characters?lang=EN", "chars"),
+            ("/api/banner_timeline?lang=EN&sv=23", "tl"),
+            ("/api/unit/1001000150?lang=EN", "unit"),
+            ("/api/character/1001000100?lang=EN", "char"),
+        ):
+            row = fetch(base, path)
+            if row.get("ok"):
+                try:
+                    ms = int(row["ms"])
+                except (TypeError, ValueError, KeyError):
+                    ms = None
+                if key == "chars":
+                    chars_ms = ms
+                elif key == "tl":
+                    tl_ms = ms
+                elif key == "unit":
+                    unit_ms = ms
+                elif key == "char":
+                    char_ms = ms
+            time.sleep(0.02)
+
+    workers = health.get("gunicorn_workers")
+    try:
+        workers = int(workers) if workers is not None else 0
+    except (TypeError, ValueError):
+        workers = 0
+    if workers <= 0:
+        # Interim: live Procfile is workers=2; /health field ships on next deploy.
+        host = (base or "").lower()
+        workers = 2 if ("railway.app" in host or "ggendb" in host) else 1
+    workers = max(1, workers)
+    rss = health.get("rss_mb")
+    c_rss = health.get("rss_container_est_mb")
+    if c_rss is None and rss is not None:
+        try:
+            c_rss = round(float(rss) * workers, 1)
+        except (TypeError, ValueError):
+            c_rss = None
+
+    pulse = {
+        "kind": "pulse",
+        "at": at,
+        "base": base.rstrip("/"),
+        "wall_ms": int((time.perf_counter() - t0) * 1000),
+        "reachable": bool(health.get("reachable")),
+        "ok": health.get("ok"),
+        "booting": health.get("booting"),
+        "browse_ready": health.get("browse_ready"),
+        "health_ms": health.get("ms"),
+        "rss_mb": rss,
+        "rss_container_est_mb": c_rss,
+        "gunicorn_workers": workers,
+        "band": health.get("band"),
+        "rpm": health.get("rpm"),
+        "pair_len": health.get("pair_len"),
+        "pair_max": health.get("pair_max"),
+        "body_mb": health.get("body_mb"),
+        "detail_mb": health.get("detail_mb"),
+        "detail_hit_rate": health.get("detail_hit_rate"),
+        "detail_hits": health.get("detail_hits"),
+        "detail_misses": health.get("detail_misses"),
+        "traffic_alert": health.get("traffic_alert"),
+        "unit_warm_ms": unit_ms,
+        "char_warm_ms": char_ms,
+        "chars_list_ms": chars_ms,
+        "timeline_ms": tl_ms,
+        "health": health,
+        "err": health.get("err"),
+    }
+    pulse["alerts"] = evaluate_alerts(pulse)
+    pulse["workers_cost"] = workers2_cost_benefit(pulse, load_pulse_history())
+    return pulse
+
+
+def evaluate_alerts(pulse: dict[str, Any]) -> list[dict[str, Any]]:
+    """Severity: info | warn | critical. Ordered worst-first."""
+    alerts: list[dict[str, Any]] = []
+
+    def add(level: str, code: str, title: str, detail: str, action: str) -> None:
+        alerts.append(
+            {
+                "level": level,
+                "code": code,
+                "title": title,
+                "detail": detail,
+                "action": action,
+            }
+        )
+
+    if not pulse.get("reachable"):
+        add(
+            "critical",
+            "unreachable",
+            "Live site unreachable",
+            str(pulse.get("err") or "no /health response"),
+            "Check Railway status / redeploy. Do not run a full live audit until /health returns.",
+        )
+        return alerts
+
+    if pulse.get("booting"):
+        add(
+            "warn",
+            "booting",
+            "Site still booting",
+            "browse_ready may be false; lists can 503 warming_up briefly.",
+            "Wait for /health booting:false. Avoid heavy probes during boot.",
+        )
+
+    hms = pulse.get("health_ms")
+    try:
+        if hms is not None and int(hms) >= SNAPPY_HEALTH_BAD_MS:
+            add(
+                "critical",
+                "health_slow",
+                f"/health {hms} ms (snappy bar ~300 ms)",
+                "Worker likely GIL-stuck or thrashing under RSS/traffic.",
+                "Restart Railway web service. Skip full audits. Check adaptive band + pair cache.",
+            )
+        elif hms is not None and int(hms) >= SNAPPY_HEALTH_WARN_MS:
+            add(
+                "warn",
+                "health_elevated",
+                f"/health {hms} ms — above snappy floor",
+                "Incoming pressure; warm paths may climb next.",
+                "Watch next pulses. If it stays >500 ms, prepare a restart.",
+            )
+    except (TypeError, ValueError):
+        pass
+
+    rss = pulse.get("rss_mb")
+    c_rss = pulse.get("rss_container_est_mb")
+    workers = pulse.get("gunicorn_workers") or 1
+    try:
+        if rss is not None and float(rss) >= SNAPPY_RSS_WORKER_BAD_MB:
+            add(
+                "critical",
+                "rss_worker",
+                f"Per-worker RSS {rss} MB (×{workers} ≈ {c_rss} MB container)",
+                "Single worker heap past safe zone even on 24GB plan.",
+                "Restart Railway. Then check for leak (OCR/matrix decode/boot prewarm).",
+            )
+        elif c_rss is not None and float(c_rss) >= SNAPPY_RSS_CONTAINER_BAD_MB:
+            add(
+                "critical",
+                "rss_container",
+                f"Container RSS est {c_rss} MB (workers={workers})",
+                "Dual-worker RAM bill + OOM risk.",
+                "Restart Railway. Consider temporary workers=1 only if container keeps climbing after restart.",
+            )
+        elif rss is not None and float(rss) >= SNAPPY_RSS_WORKER_WARN_MB:
+            add(
+                "warn",
+                "rss_worker_elevated",
+                f"Per-worker RSS {rss} MB — pressure zone",
+                f"Container est ~{c_rss} MB. Adaptive should shrink caches.",
+                "Confirm band shrinks pair cache. No action if warm paths stay <500 ms.",
+            )
+        elif c_rss is not None and float(c_rss) >= SNAPPY_RSS_CONTAINER_WARN_MB:
+            add(
+                "warn",
+                "rss_container_elevated",
+                f"Container RSS est {c_rss} MB (workers={workers})",
+                "Expected dual-worker cost is ~1.5–2.5 GB warm; this is high.",
+                "Track for 15–30 min. Restart if climbing with slow /health.",
+            )
+    except (TypeError, ValueError):
+        pass
+
+    for key, label in (
+        ("unit_warm_ms", "Unit detail warm"),
+        ("char_warm_ms", "Char detail warm"),
+        ("chars_list_ms", "Characters list"),
+        ("timeline_ms", "Banner timeline"),
+    ):
+        ms = pulse.get(key)
+        try:
+            if ms is None:
+                continue
+            ms_i = int(ms)
+            if ms_i >= SNAPPY_WARM_BAD_MS:
+                add(
+                    "critical",
+                    f"slow_{key}",
+                    f"{label} {ms_i} ms",
+                    "Below snappy bar — users feel lag on browse/detail/tl.",
+                    "Check Railway restart + detail shards hit rate. Do not slim /tl.",
+                )
+            elif ms_i >= SNAPPY_WARM_WARN_MS:
+                add(
+                    "warn",
+                    f"elevated_{key}",
+                    f"{label} {ms_i} ms — climbing vs ~300 ms bar",
+                    "Early warning before a visible outage.",
+                    "Keep Live Track on. If two more pulses stay elevated, restart.",
+                )
+        except (TypeError, ValueError):
+            pass
+
+    ta = pulse.get("traffic_alert") or {}
+    if isinstance(ta, dict) and ta.get("level") == "overload":
+        add(
+            "critical",
+            "traffic_overload",
+            "Server traffic_alert=overload",
+            f"rss={ta.get('rss_mb')} rpm={ta.get('rpm')}",
+            "Restart Railway. Pause live audits and matrix probes.",
+        )
+
+    band = pulse.get("band")
+    rpm = pulse.get("rpm") or 0
+    try:
+        if band == "pressure" and float(rss or 0) < 1100 and float(rpm) < 80:
+            add(
+                "warn",
+                "pressure_at_idle",
+                "Band stuck on pressure while idle",
+                f"rss={rss} rpm={rpm} — snappy-bar says this is a bug class.",
+                "Inspect adaptive thresholds / stuck trim. Prefer restart if /health also elevated.",
+            )
+    except (TypeError, ValueError):
+        pass
+
+    hit = pulse.get("detail_hit_rate")
+    try:
+        total = (pulse.get("detail_hits") or 0) + (pulse.get("detail_misses") or 0)
+        hit_f = float(hit) if hit is not None else None
+        ums = pulse.get("unit_warm_ms")
+        cms = pulse.get("char_warm_ms")
+        warm_slow = False
+        for ms in (ums, cms):
+            if ms is not None and int(ms) >= SNAPPY_WARM_WARN_MS:
+                warm_slow = True
+                break
+        # Low hit rate alone is normal on quiet probes; warn when latency is bad or hit is very low.
+        if (
+            hit_f is not None
+            and hit_f < 0.35
+            and total >= 40
+            and (warm_slow or hit_f < 0.08)
+        ):
+            add(
+                "warn",
+                "detail_hit_low",
+                f"Detail body hit rate {hit_f:.0%}",
+                "Cold rebuilds may be queueing cheap endpoints again.",
+                "Confirm detail shards serving; check hover/prefetch caps; restart if warm detail stays slow.",
+            )
+    except (TypeError, ValueError):
+        pass
+
+    level_rank = {"critical": 0, "warn": 1, "info": 2}
+    alerts.sort(key=lambda a: level_rank.get(a.get("level") or "info", 9))
+    return alerts
+
+
+def workers2_cost_benefit(pulse: dict[str, Any], pulse_hist: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    """Explain workers=2 RAM cost vs latency/queue help using current pulse + history."""
+    workers = pulse.get("gunicorn_workers") or 1
+    try:
+        workers = max(1, int(workers))
+    except (TypeError, ValueError):
+        workers = 1
+    rss = pulse.get("rss_mb")
+    c_rss = pulse.get("rss_container_est_mb")
+    try:
+        rss_f = float(rss) if rss is not None else None
+    except (TypeError, ValueError):
+        rss_f = None
+    try:
+        c_rss_f = float(c_rss) if c_rss is not None else (rss_f * workers if rss_f is not None else None)
+    except (TypeError, ValueError):
+        c_rss_f = None
+
+    # Cost vs 1-worker quiet baseline (~0.95GB).
+    extra_mb = None
+    if c_rss_f is not None:
+        extra_mb = round(c_rss_f - WORKERS1_BASELINE_RSS_MB, 1)
+    cost_note = (
+        f"workers={workers} · per-worker RSS {rss if rss is not None else '—'} MB · "
+        f"container est {c_rss_f if c_rss_f is not None else '—'} MB"
+    )
+    if extra_mb is not None:
+        cost_note += f" · ~{extra_mb:+.0f} MB vs 1-worker quiet floor (~{int(WORKERS1_BASELINE_RSS_MB)} MB)"
+
+    hist = list(pulse_hist or [])
+    recent = hist[-30:] if hist else []
+    health_samples = [int(x["health_ms"]) for x in recent if x.get("health_ms") is not None]
+    unit_samples = [int(x["unit_warm_ms"]) for x in recent if x.get("unit_warm_ms") is not None]
+    rpm_samples = [float(x["rpm"]) for x in recent if x.get("rpm") is not None]
+
+    help_bits: list[str] = []
+    if health_samples:
+        help_bits.append(f"recent /health p50 {int(statistics.median(health_samples))} ms (n={len(health_samples)})")
+    if unit_samples:
+        help_bits.append(f"unit warm p50 {int(statistics.median(unit_samples))} ms")
+    if rpm_samples:
+        help_bits.append(f"rpm p50 {int(statistics.median(rpm_samples))}")
+
+    # Help thesis: 2 workers absorb parallel detail storms; cost is ~2× worker RSS.
+    benefit = (
+        "Second gthread worker absorbs parallel detail/browse so /health and lists stay near the "
+        "~300 ms snappy floor while one worker rebuilds a cold dossier."
+    )
+    cost = (
+        "RAM cost is roughly 2× per-worker RSS (each process holds its own caches). "
+        f"Expected warm container ~{int(WORKERS2_EXPECTED_CONTAINER_MB)} MB on this plan; "
+        "abort/alert if container est climbs past ~4 GB or per-worker past ~2 GB."
+    )
+
+    verdict = "tracking"
+    try:
+        hms = int(pulse.get("health_ms") or 0)
+        ums = pulse.get("unit_warm_ms")
+        ums_i = int(ums) if ums is not None else None
+        if workers >= 2 and hms and hms <= SNAPPY_HEALTH_WARN_MS and (ums_i is None or ums_i <= SNAPPY_WARM_WARN_MS):
+            if c_rss_f is not None and c_rss_f <= SNAPPY_RSS_CONTAINER_WARN_MB:
+                verdict = "helping — latency OK; RAM within dual-worker budget"
+            else:
+                verdict = "helping latency, but RAM cost is high — watch container RSS"
+        elif workers >= 2 and (hms >= SNAPPY_HEALTH_BAD_MS or (ums_i is not None and ums_i >= SNAPPY_WARM_BAD_MS)):
+            verdict = "paying RAM but not getting snappy latency — investigate / restart"
+        elif workers < 2:
+            verdict = "workers=1 — lower RAM, higher queue risk under parallel detail"
+    except (TypeError, ValueError):
+        pass
+
+    return {
+        "workers": workers,
+        "rss_worker_mb": rss_f,
+        "rss_container_est_mb": c_rss_f,
+        "extra_vs_1worker_mb": extra_mb,
+        "cost_note": cost_note,
+        "cost": cost,
+        "benefit": benefit,
+        "help_bits": help_bits,
+        "verdict": verdict,
+        "samples": len(recent),
+    }
+
+
+def save_alerts(alerts: list[dict[str, Any]], pulse: dict[str, Any] | None = None) -> Path:
+    payload = {
+        "at": (pulse or {}).get("at") or datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
+        "base": (pulse or {}).get("base") or LIVE_BASE,
+        "alerts": alerts,
+        "pulse_summary": {
+            "health_ms": (pulse or {}).get("health_ms"),
+            "rss_mb": (pulse or {}).get("rss_mb"),
+            "rss_container_est_mb": (pulse or {}).get("rss_container_est_mb"),
+            "gunicorn_workers": (pulse or {}).get("gunicorn_workers"),
+            "band": (pulse or {}).get("band"),
+            "rpm": (pulse or {}).get("rpm"),
+            "unit_warm_ms": (pulse or {}).get("unit_warm_ms"),
+            "detail_hit_rate": (pulse or {}).get("detail_hit_rate"),
+        },
+    }
+    ALERTS_STORE.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
+    return ALERTS_STORE
+
+
+def write_agent_wakeup(alerts: list[dict[str, Any]], pulse: dict[str, Any]) -> Path | None:
+    """Leave a work order for Cursor/agent when owner is away and severity is critical."""
+    critical = [a for a in alerts if a.get("level") == "critical"]
+    if not critical:
+        if AGENT_WAKEUP_STORE.is_file():
+            try:
+                # Keep last critical until cleared; do not wipe on calm pulse
+                # unless explicitly resolved — leave file; watchdog can --clear-wakeup.
+                pass
+            except Exception:
+                pass
+        return None
+    payload = {
+        "priority": "critical",
+        "created_at": pulse.get("at"),
+        "base": pulse.get("base") or LIVE_BASE,
+        "status": "needs_agent",
+        "summary": critical[0].get("title"),
+        "alerts": critical,
+        "pulse": {
+            "health_ms": pulse.get("health_ms"),
+            "rss_mb": pulse.get("rss_mb"),
+            "rss_container_est_mb": pulse.get("rss_container_est_mb"),
+            "gunicorn_workers": pulse.get("gunicorn_workers"),
+            "band": pulse.get("band"),
+            "rpm": pulse.get("rpm"),
+            "unit_warm_ms": pulse.get("unit_warm_ms"),
+            "chars_list_ms": pulse.get("chars_list_ms"),
+            "timeline_ms": pulse.get("timeline_ms"),
+            "detail_hit_rate": pulse.get("detail_hit_rate"),
+        },
+        "instructions_for_agent": [
+            "Read scripts/load_perf_agent_wakeup.json and scripts/load_perf_alerts.json.",
+            "Fetch live https://ggendb.up.railway.app/health and confirm severity.",
+            "If /health is slow or RSS critical: tell owner to restart Railway web (agent cannot restart Railway without credentials).",
+            "Do not slim /tl, do not idle-prefetch megabyte boards, do not re-enable OCR.",
+            "Re-pulse after owner restart; clear wakeup with: py -3 scripts/load_perf_watchdog.py --clear-wakeup",
+            "Honor verify-live-before-fixed and snappy bar rules.",
+        ],
+    }
+    AGENT_WAKEUP_STORE.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
+    return AGENT_WAKEUP_STORE
+
+
+def clear_agent_wakeup() -> bool:
+    if AGENT_WAKEUP_STORE.is_file():
+        AGENT_WAKEUP_STORE.unlink()
+        return True
+    return False
+
+
+def notify_windows(title: str, body: str) -> None:
+    """Best-effort Windows toast (no extra deps)."""
+    if not sys.platform.startswith("win"):
+        return
+    # Escape for PowerShell single-quoted string
+    t = (title or "GGen perf").replace("'", "''")[:80]
+    b = (body or "").replace("'", "''")[:220]
+    ps = (
+        "[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] > $null; "
+        "$template = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent("
+        "[Windows.UI.Notifications.ToastTemplateType]::ToastText02); "
+        "$text = $template.GetElementsByTagName('text'); "
+        f"$text.Item(0).AppendChild($template.CreateTextNode('{t}')) | Out-Null; "
+        f"$text.Item(1).AppendChild($template.CreateTextNode('{b}')) | Out-Null; "
+        "$toast = [Windows.UI.Notifications.ToastNotification]::new($template); "
+        "[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('GGen Load Perf').Show($toast);"
+    )
+    try:
+        subprocess.run(
+            ["powershell", "-NoProfile", "-Command", ps],
+            capture_output=True,
+            text=True,
+            timeout=8,
+            check=False,
+        )
+    except Exception:
+        pass
+
+
+def run_pulse_cycle(
+    *,
+    live_base: str = LIVE_BASE,
+    notify: bool = True,
+    wake_agent: bool = True,
+    on_progress=None,
+) -> dict[str, Any]:
+    """One live pulse → history → alerts → optional toast + agent wakeup."""
+    pulse = probe_live_pulse(live_base, on_progress=on_progress, include_warm_sample=True)
+    append_pulse_history(pulse)
+    alerts = pulse.get("alerts") or []
+    save_alerts(alerts, pulse)
+    if wake_agent:
+        write_agent_wakeup(alerts, pulse)
+    worst = None
+    for a in alerts:
+        if a.get("level") == "critical":
+            worst = a
+            break
+        if a.get("level") == "warn" and worst is None:
+            worst = a
+    if notify and worst is not None:
+        notify_windows(
+            f"GGen perf · {worst.get('level')}",
+            str(worst.get("title") or "")[:200],
+        )
+    return pulse
 
 
 def build_dashboard(live: dict[str, Any], local: dict[str, Any] | None, history: list[dict[str, Any]]) -> dict[str, Any]:
@@ -584,9 +1166,26 @@ def build_dashboard(live: dict[str, Any], local: dict[str, Any] | None, history:
             pass
     if lh.get("band"):
         pills.append({"text": f"Band: {lh.get('band')}", "active": False})
+    workers = lh.get("gunicorn_workers")
+    if workers is not None:
+        pills.append({"text": f"Workers: {workers}", "active": int(workers or 0) >= 2})
+    c_rss = lh.get("rss_container_est_mb")
+    if c_rss is not None:
+        pills.append({"text": f"Container est ~{c_rss} MB", "active": False})
+    hit = lh.get("detail_hit_rate")
+    if hit is not None:
+        try:
+            pills.append({"text": f"Detail hit {float(hit):.0%}", "active": float(hit) >= 0.5})
+        except (TypeError, ValueError):
+            pass
 
     stats_primary = [
-        {"key": "rss", "label": "Live RSS", "value": f"{rss} MB" if rss is not None else "—", "tone": _rss_tone(rss)},
+        {
+            "key": "rss",
+            "label": "Worker RSS",
+            "value": f"{rss} MB" if rss is not None else "—",
+            "tone": _rss_tone(rss, container=False),
+        },
         {
             "key": "body",
             "label": "Body cache",
@@ -597,13 +1196,13 @@ def build_dashboard(live: dict[str, Any], local: dict[str, Any] | None, history:
             "key": "unit",
             "label": "Unit warm p50",
             "value": f"{(steady.get('unit') or {}).get('p50')}ms" if (steady.get("unit") or {}).get("p50") is not None else "—",
-            "tone": "ok",
+            "tone": _warm_ms_tone((steady.get("unit") or {}).get("p50")),
         },
         {
             "key": "bsp",
             "label": "BSP warm p50",
             "value": f"{(steady.get('bsp') or {}).get('p50')}ms" if (steady.get("bsp") or {}).get("p50") is not None else "—",
-            "tone": "ok",
+            "tone": _warm_ms_tone((steady.get("bsp") or {}).get("p50")),
         },
     ]
     prior_rss = prior.get("rss_mb") if prior else None
@@ -611,27 +1210,27 @@ def build_dashboard(live: dict[str, Any], local: dict[str, Any] | None, history:
     stats_secondary = [
         {
             "key": "prior_rss",
-            "label": "Prior Update RSS",
-            "value": f"{prior_rss} MB" if prior_rss is not None else "—",
-            "tone": _rss_tone(prior_rss),
+            "label": "Container RSS est",
+            "value": f"{c_rss} MB" if c_rss is not None else "—",
+            "tone": _rss_tone(c_rss, container=True),
         },
         {
             "key": "prior_body",
-            "label": "Prior body cache",
-            "value": f"{prior_body} MB" if prior_body is not None else "—",
-            "tone": "ok",
+            "label": "Prior worker RSS",
+            "value": f"{prior_rss} MB" if prior_rss is not None else "—",
+            "tone": _rss_tone(prior_rss, container=False),
         },
         {
             "key": "char",
             "label": "Char warm p50",
             "value": f"{(steady.get('char') or {}).get('p50')}ms" if (steady.get("char") or {}).get("p50") is not None else "—",
-            "tone": "ok",
+            "tone": _warm_ms_tone((steady.get("char") or {}).get("p50")),
         },
         {
             "key": "health",
             "label": "/health after",
             "value": f"{lh.get('ms')}ms" if lh.get("ms") is not None else "—",
-            "tone": "ok",
+            "tone": _warm_ms_tone(lh.get("ms"), health=True),
         },
     ]
 
@@ -707,14 +1306,19 @@ def build_dashboard(live: dict[str, Any], local: dict[str, Any] | None, history:
         elif e is prior:
             note = "previous Update"
         try:
-            if e.get("rss_mb") is not None and float(e["rss_mb"]) >= 1250:
-                note = (note + " · pressure zone").strip(" ·")
+            if e.get("rss_mb") is not None and float(e["rss_mb"]) >= SNAPPY_RSS_WORKER_WARN_MB:
+                note = (note + " · worker pressure").strip(" ·")
         except (TypeError, ValueError):
             pass
+        w = e.get("gunicorn_workers")
+        c_est = e.get("rss_container_est_mb")
+        rss_label = f"{e.get('rss_mb')} MB" if e.get("rss_mb") is not None else "—"
+        if w is not None or c_est is not None:
+            rss_label += f" · ×{w or '?'}≈{c_est if c_est is not None else '—'} MB"
         rss_rows.append(
             {
                 "when": str(e.get("at") or "—"),
-                "rss": f"{e.get('rss_mb')} MB" if e.get("rss_mb") is not None else "—",
+                "rss": rss_label,
                 "body": (
                     f"{e.get('body_mb')} MB"
                     + (f" · detail {e.get('detail_mb')}" if e.get("detail_mb") is not None else "")
@@ -806,16 +1410,41 @@ def build_dashboard(live: dict[str, Any], local: dict[str, Any] | None, history:
     )
     unit_p50 = (steady.get("unit") or {}).get("p50")
     _gate(
-        "Unit warm p50 under 600 ms",
+        "Unit warm p50 under 500 ms (snappy bar)",
         f"{unit_p50} ms" if unit_p50 is not None else "n/a",
-        unit_p50 is not None and unit_p50 <= 600,
+        unit_p50 is not None and unit_p50 <= SNAPPY_WARM_WARN_MS,
+    )
+    _gate(
+        "gunicorn_workers on /health",
+        str(lh.get("gunicorn_workers") if lh.get("gunicorn_workers") is not None else "missing"),
+        lh.get("gunicorn_workers") is not None,
+    )
+    if lh.get("rss_container_est_mb") is not None:
+        _gate(
+            "Container RSS est under 4 GB",
+            f"{lh.get('rss_container_est_mb')} MB",
+            float(lh["rss_container_est_mb"]) < SNAPPY_RSS_CONTAINER_BAD_MB,
+        )
+
+    wc = workers2_cost_benefit(
+        {
+            "gunicorn_workers": lh.get("gunicorn_workers") or 1,
+            "rss_mb": lh.get("rss_mb"),
+            "rss_container_est_mb": lh.get("rss_container_est_mb"),
+            "health_ms": lh.get("ms"),
+            "unit_warm_ms": unit_p50,
+            "band": lh.get("band"),
+            "rpm": lh.get("rpm"),
+        },
+        load_pulse_history(),
     )
 
     caveats = [
         "Homepage warm still includes TW→Railway RTT under high rpm.",
         "First BSP hit after recycle can cold-load a shard (~seconds); warm p50 is the steady path.",
-        "Prior Update RSS row uses local history from earlier Updates on this machine.",
-        "Press Update again anytime — nothing auto-refreshes.",
+        "Worker RSS is per gunicorn process; container est ≈ workers × worker RSS.",
+        "Use Live Track (pulse) for continuous monitoring — full Update still hits more paths.",
+        "Critical alerts write scripts/load_perf_agent_wakeup.json for an away-agent handoff.",
     ]
 
     return {
@@ -829,6 +1458,7 @@ def build_dashboard(live: dict[str, Any], local: dict[str, Any] | None, history:
         "adaptive_rows": adaptive_rows,
         "gate_rows": gate_rows,
         "caveats": caveats,
+        "workers_cost": wc,
         "chart_caption": (
             "Source: this Update run · Y-axis = response time (ms). "
             "First BSP after recycle can cold-shard once; warm p50 is the settled path."
@@ -836,19 +1466,40 @@ def build_dashboard(live: dict[str, Any], local: dict[str, Any] | None, history:
     }
 
 
-def _rss_tone(rss: Any) -> str:
+def _rss_tone(rss: Any, *, container: bool = False) -> str:
     if rss is None:
         return "muted"
     try:
         v = float(rss)
     except (TypeError, ValueError):
         return "muted"
-    # 1250 = pressure band (adaptive floors caches) → warn; 1400+ = escalate.
-    if v >= 1400:
+    if container:
+        if v >= SNAPPY_RSS_CONTAINER_BAD_MB:
+            return "bad"
+        if v >= SNAPPY_RSS_CONTAINER_WARN_MB:
+            return "warn"
+        return "ok"
+    if v >= SNAPPY_RSS_WORKER_BAD_MB:
         return "bad"
-    if v >= 1250:
+    if v >= SNAPPY_RSS_WORKER_WARN_MB:
         return "warn"
     if v >= 1100:
+        return "warn"
+    return "ok"
+
+
+def _warm_ms_tone(ms: Any, *, health: bool = False) -> str:
+    if ms is None:
+        return "muted"
+    try:
+        v = int(ms)
+    except (TypeError, ValueError):
+        return "muted"
+    warn = SNAPPY_HEALTH_WARN_MS if health else SNAPPY_WARM_WARN_MS
+    bad = SNAPPY_HEALTH_BAD_MS if health else SNAPPY_WARM_BAD_MS
+    if v >= bad:
+        return "bad"
+    if v >= warn:
         return "warn"
     return "ok"
 
