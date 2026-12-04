@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>GGen load performance — 2026-12-04</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1220; --card:#121a2b; --text:#e8eefc; --muted:#9aabcb; --bad:#ff5c7a; --ok:#3dd68c; --warn:#ffc857; --accent:#00d4ff; }
+    body { margin:0; font:14px/1.45 system-ui,Segoe UI,sans-serif; background:var(--bg); color:var(--text); padding:24px; }
+    h1 { font-size:22px; margin:0 0 8px; }
+    .sub { color:var(--muted); margin-bottom:20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-bottom:20px; }
+    .card { background:var(--card); border:1px solid #24304a; border-radius:10px; padding:14px; }
+    .k { color:var(--muted); font-size:12px; }
+    .v { font-size:22px; font-weight:700; margin-top:4px; }
+    .bad { color:var(--bad); } .ok { color:var(--ok); } .warn { color:var(--warn); }
+    table { width:100%; border-collapse:collapse; margin:12px 0 20px; }
+    th,td { text-align:left; padding:8px 10px; border-bottom:1px solid #24304a; }
+    th { color:var(--muted); font-weight:600; }
+    ol { margin:0; padding-left:18px; }
+    li { margin:8px 0; }
+    code { background:#1a2438; padding:1px 6px; border-radius:4px; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <h1>GGen load performance</h1>
+  <p class="sub">Live audit 2026-12-04 · vs snappy bar (Nov 2026 · ~0.95GB calm)</p>
+
+  <div class="grid">
+    <div class="card"><div class="k">/health</div><div class="v bad">4.3s</div><div class="k">bar 0.28–0.33s</div></div>
+    <div class="card"><div class="k">RSS</div><div class="v bad">1470 MB</div><div class="k">boot baseline 532 MB</div></div>
+    <div class="card"><div class="k">Band</div><div class="v bad">pressure</div><div class="k">alert: overload @ 130 rpm</div></div>
+    <div class="card"><div class="k">/api/characters</div><div class="v bad">36.5s</div><div class="k">bar ~0.3s</div></div>
+    <div class="card"><div class="k">/api/units</div><div class="v bad">timeout</div><div class="k">45s</div></div>
+    <div class="card"><div class="k">Pair cache</div><div class="v warn">1024/1024</div><div class="k">already at old floor</div></div>
+  </div>
+
+  <div class="card">
+    <strong>Verdict</strong>
+    <p>Not a CDN/font issue. The single gthread worker is RSS-thrashing under real traffic. Entry paths wait seconds for the GIL. Recent RapidOCR ship made this worse if the web worker ever imported onnxruntime.</p>
+  </div>
+
+  <h2>Warm timings (live)</h2>
+  <table>
+    <thead><tr><th>Path</th><th>ms</th><th>Bar</th></tr></thead>
+    <tbody>
+      <tr><td>/health</td><td class="bad">4340</td><td>280–330</td></tr>
+      <tr><td>/api/characters</td><td class="bad">36469</td><td>~300</td></tr>
+      <tr><td>/api/units</td><td class="bad">timeout</td><td>~300</td></tr>
+      <tr><td>/api/banner_timeline</td><td class="bad">39901</td><td>~280</td></tr>
+      <tr><td>/</td><td class="bad">12126</td><td>instant shell</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Priority levers</h2>
+  <ol>
+    <li><strong>P0 now:</strong> Redeploy / restart Railway (clears 1.47GB balloon). Optional env <code>GGEN_ML_ESTSCORE_RAPIDOCR=0</code>.</li>
+    <li><strong>P0 code (local, needs deploy):</strong> RapidOCR never imports into gunicorn; 501 under pressure; kill switch.</li>
+    <li><strong>P1 code:</strong> Overload floors pair 512 / weapon 256; harder API/body cache trim at RSS≥1450.</li>
+    <li><strong>P2 alternate:</strong> More Railway RAM or 2nd worker.</li>
+    <li><strong>P2 alternate:</strong> OCR on a separate host / only when band=calm — Tesseract stays client fallback only.</li>
+  </ol>
+
+  <p class="sub">Source: <code>scripts/load_perf_dashboard_last.json</code> · status: fixed locally; not live until deploy</p>
+</body>
+</html>

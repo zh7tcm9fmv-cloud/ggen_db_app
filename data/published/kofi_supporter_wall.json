@@ -2,22 +2,26 @@
   "version": 1,
   "title": "Thank you to {n} Newtypes keeping this database alive.",
   "join_label": "Join the wall",
-  "count": 34,
+  "count": 35,
   "supporters": [
+    {
+      "name": "休閒享樂",
+      "thumb": "/static/images/KofiSupporters/xiuxian_xiangle.webp",
+      "rank": 1
+    },
     {
       "name": "Fire Red",
       "thumb": "/static/images/KofiSupporters/fire_red.webp",
-      "rank": 1
+      "rank": 2
     },
     {
       "name": "Phil",
       "thumb": "/static/images/KofiSupporters/phil.webp",
-      "rank": 2
+      "rank": 3
     },
     {
       "name": "manafusion",
-      "thumb": "/static/images/KofiSupporters/manafusion.webp",
-      "rank": 3
+      "thumb": "/static/images/KofiSupporters/manafusion.webp"
     },
     {
       "name": "Kamen Rider Decade",
@@ -28,55 +32,11 @@
       "thumb": "/static/images/KofiSupporters/fortexfiend.webp"
     },
     {
-      "name": "休閒享樂",
-      "thumb": "/static/images/KofiSupporters/xiuxian_xiangle.webp"
-    },
-    {
-      "name": "岳尚賢",
-      "thumb": "/static/images/KofiSupporters/yue_shangxian.webp"
-    },
-    {
       "name": "Rain",
       "thumb": "/static/images/UI/UI_Home_Menu_Icon_Shop.webp"
     },
     {
-      "name": "A俊",
-      "thumb": "/static/images/KofiSupporters/ajun.webp"
-    },
-    {
       "name": "char",
-      "thumb": "/static/images/UI/UI_Home_Menu_Icon_Shop.webp"
-    },
-    {
-      "name": "Ko-fi User",
-      "thumb": "/static/images/UI/UI_Home_Menu_Icon_Shop.webp"
-    },
-    {
-      "name": "大漢Erection",
-      "thumb": "/static/images/KofiSupporters/dahan_erection.webp"
-    },
-    {
-      "name": "老狗司機",
-      "thumb": "/static/images/KofiSupporters/laogou_siji.webp"
-    },
-    {
-      "name": "dundun456",
-      "thumb": "/static/images/UI/UI_Home_Menu_Icon_Shop.webp"
-    },
-    {
-      "name": "2PMgaming",
-      "thumb": "/static/images/KofiSupporters/2pmgaming.webp"
-    },
-    {
-      "name": "Blasphemy",
-      "thumb": "/static/images/UI/UI_Home_Menu_Icon_Shop.webp"
-    },
-    {
-      "name": "Gdge Sdssfsf",
-      "thumb": "/static/images/UI/UI_Home_Menu_Icon_Shop.webp"
-    },
-    {
-      "name": "Herman",
       "thumb": "/static/images/UI/UI_Home_Menu_Icon_Shop.webp"
     },
     {
@@ -84,11 +44,59 @@
       "thumb": "/static/images/UI/UI_Home_Menu_Icon_Shop.webp"
     },
     {
-      "name": "Kisei",
+      "name": "大漢Erection",
+      "thumb": "/static/images/KofiSupporters/dahan_erection.webp"
+    },
+    {
+      "name": "岳尚賢",
+      "thumb": "/static/images/KofiSupporters/yue_shangxian.webp"
+    },
+    {
+      "name": "A俊",
+      "thumb": "/static/images/KofiSupporters/ajun.webp"
+    },
+    {
+      "name": "Ko-fi User",
+      "thumb": "/static/images/UI/UI_Home_Menu_Icon_Shop.webp"
+    },
+    {
+      "name": "老狗司機",
+      "thumb": "/static/images/KofiSupporters/laogou_siji.webp"
+    },
+    {
+      "name": "Blasphemy",
+      "thumb": "/static/images/UI/UI_Home_Menu_Icon_Shop.webp"
+    },
+    {
+      "name": "dundun456",
+      "thumb": "/static/images/UI/UI_Home_Menu_Icon_Shop.webp"
+    },
+    {
+      "name": "Herman",
       "thumb": "/static/images/UI/UI_Home_Menu_Icon_Shop.webp"
     },
     {
       "name": "Lurker",
+      "thumb": "/static/images/UI/UI_Home_Menu_Icon_Shop.webp"
+    },
+    {
+      "name": "夏亞",
+      "thumb": "/static/images/UI/UI_Home_Menu_Icon_Shop.webp"
+    },
+    {
+      "name": "Gdge Sdssfsf",
+      "thumb": "/static/images/UI/UI_Home_Menu_Icon_Shop.webp"
+    },
+    {
+      "name": "2PMgaming",
+      "thumb": "/static/images/KofiSupporters/2pmgaming.webp"
+    },
+    {
+      "name": "Kisei",
+      "thumb": "/static/images/UI/UI_Home_Menu_Icon_Shop.webp"
+    },
+    {
+      "name": "NEZ",
       "thumb": "/static/images/UI/UI_Home_Menu_Icon_Shop.webp"
     },
     {
@@ -97,10 +105,6 @@
     },
     {
       "name": "Unknown B",
-      "thumb": "/static/images/UI/UI_Home_Menu_Icon_Shop.webp"
-    },
-    {
-      "name": "夏亞",
       "thumb": "/static/images/UI/UI_Home_Menu_Icon_Shop.webp"
     },
     {

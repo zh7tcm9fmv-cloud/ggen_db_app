@@ -8932,9 +8932,9 @@ def pressure_trim_aux_caches(*, rss_mb=None):
                     if _ent.get('raw') is not None and _ent.get('gzip') is not None:
                         _ent['raw'] = None
                         info['detail_raw_stripped'] += 1
-                # Soft keep 256 under budget pressure; 192 at mid RSS; 64 at hard pressure.
+                # Soft keep 256 under budget; 192 mid; 32 hard pressure (≥press thr).
                 if rss_hot:
-                    keep = 64
+                    keep = 32
                 elif rss_mid:
                     keep = 192
                 elif over_budget or at_cap:
@@ -8973,11 +8973,32 @@ def pressure_trim_aux_caches(*, rss_mb=None):
             with _api_cache_lock:
                 keys = list(_api_cache.keys())
                 victims = [k for k in keys if not _api_cache_key_pinned(k)]
-                # Keep a small warm set of unpinned detail/option blobs.
-                drop_n = max(0, len(victims) - 40)
+                # Overload (≈pressure floor): keep ~12 warm unpinned; else ~40.
+                keep = 12 if rss >= 1450.0 else 40
+                drop_n = max(0, len(victims) - keep)
                 for k in victims[:drop_n]:
                     _api_cache.pop(k, None)
                     info['api_evicted'] += 1
+        except Exception:
+            pass
+    # Stuck overload: also strip body-cache raw twins + shrink list body cache.
+    if rss is not None and rss >= 1450.0:
+        try:
+            with _HTTP_JSON_BODY_CACHE_LOCK:
+                for _ent in list(_HTTP_JSON_BODY_CACHE.values()):
+                    if not _ent:
+                        continue
+                    if _ent.get('raw') is not None and _ent.get('gzip') is not None:
+                        _ent['raw'] = None
+                        info['stripped_raw'] = int(info.get('stripped_raw') or 0) + 1
+                # Prefer pinned keys; drop oldest unpinned until ≤24 entries.
+                while len(_HTTP_JSON_BODY_CACHE) > 24:
+                    gone = _http_json_body_cache_evict_oldest(
+                        _HTTP_JSON_BODY_CACHE, prefer_unpinned=True
+                    )
+                    if gone is None:
+                        break
+                    info['api_evicted'] = int(info.get('api_evicted') or 0) + 1
         except Exception:
             pass
     # Drop any leftover decoded /tm+/dm boards (bytes-only serve path). Not on /health.

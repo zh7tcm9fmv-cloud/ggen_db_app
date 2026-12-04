@@ -2015,6 +2015,22 @@ _CHAR_PAIR_CACHE_MAX = max(1024, min(200000, int(os.environ.get('MSY_CHAR_PAIR_C
 # Default 1024 — was 1500; baseline RSS growth made "pressure" the steady state.
 _CHAR_PAIR_CACHE_FLOOR = max(512, min(_CHAR_PAIR_CACHE_MAX, int(os.environ.get('MSY_CHAR_PAIR_CACHE_FLOOR', '1024') or '1024')))
 _UNIT_WEAPON_CACHE_FLOOR = max(256, min(_UNIT_WEAPON_CACHE_MAX, int(os.environ.get('MSY_UNIT_WEAPON_CACHE_FLOOR', '512') or '512')))
+# Stuck overload (pressure + hot RSS + real traffic): tighter than normal floor.
+# Misses recompute — features unchanged. Dec 2026 live: 1470MB / 130rpm /health 4s+.
+_CHAR_PAIR_CACHE_OVERLOAD_FLOOR = max(
+    256,
+    min(
+        _CHAR_PAIR_CACHE_FLOOR,
+        int(os.environ.get('MSY_CHAR_PAIR_CACHE_OVERLOAD_FLOOR', '512') or '512'),
+    ),
+)
+_UNIT_WEAPON_CACHE_OVERLOAD_FLOOR = max(
+    128,
+    min(
+        _UNIT_WEAPON_CACHE_FLOOR,
+        int(os.environ.get('MSY_UNIT_WEAPON_CACHE_OVERLOAD_FLOOR', '256') or '256'),
+    ),
+)
 _ADAPTIVE_CACHE_ENABLED = os.environ.get('MSY_ADAPTIVE_CACHE', '1').strip().lower() not in ('0', 'false', 'no', 'off')
 _rankings_result_cache = {}
 _rankings_browse_payload_cache = {}
@@ -2740,8 +2756,18 @@ def adaptive_band_for(rss_mb, rpm):
     return 'calm'
 
 
-def _adaptive_limits(band):
+def _adaptive_limits(band, *, rss_mb=None, rpm=None):
     if band == 'pressure':
+        # Overload: pressure floor alone still left live at ~1.47GB / 130rpm with
+        # multi-second /health. Drop further while the alert condition holds.
+        try:
+            rss = None if rss_mb is None else float(rss_mb)
+            rpm_i = int(rpm or 0)
+            _mid, press = effective_adaptive_rss_thresholds()
+            if rss is not None and rss >= float(press) and rpm_i >= 60:
+                return _CHAR_PAIR_CACHE_OVERLOAD_FLOOR, _UNIT_WEAPON_CACHE_OVERLOAD_FLOOR
+        except Exception:
+            pass
         return _CHAR_PAIR_CACHE_FLOOR, _UNIT_WEAPON_CACHE_FLOOR
     if band == 'mid':
         return (
@@ -2768,8 +2794,10 @@ def adaptive_cache_status():
         'pair_len': len(_char_pair_cache),
         'pair_ceiling': _CHAR_PAIR_CACHE_MAX,
         'pair_floor': _CHAR_PAIR_CACHE_FLOOR,
+        'pair_overload_floor': _CHAR_PAIR_CACHE_OVERLOAD_FLOOR,
         'weapon_max': effective_unit_weapon_cache_max(),
         'weapon_len': len(_unit_weapon_cache),
+        'weapon_overload_floor': _UNIT_WEAPON_CACHE_OVERLOAD_FLOOR,
         # Substantive API only (excludes client_version + /api/*/status).
         'requests_per_min': _adaptive_requests_per_min(),
         'bsp_group_lru': len(_BSP_GROUP_LRU),
@@ -2895,7 +2923,7 @@ def _adaptive_tick():
     else:
         band = _adaptive_band
         _adaptive_up_streak = 0
-    pair_max, wpn_max = _adaptive_limits(band)
+    pair_max, wpn_max = _adaptive_limits(band, rss_mb=rss, rpm=rpm)
     _adaptive_band = band
     _adaptive_pair_max = pair_max
     _adaptive_wpn_max = wpn_max
@@ -2908,14 +2936,20 @@ def _adaptive_tick():
     mid_thr, press_thr = effective_adaptive_rss_thresholds()
     rss_mid = rss is not None and float(rss) >= mid_thr
     rss_hot = rss is not None and float(rss) >= press_thr
+    overload = (
+        band == 'pressure'
+        and rss is not None
+        and float(rss) >= float(press_thr)
+        and int(rpm or 0) >= 60
+    )
     if band == 'pressure' or rss_hot:
         # Tighter retain under true pressure (relative to effective thresholds).
-        if rss is not None and float(rss) >= press_thr + 150.0:
-            lru_keep = 16
+        if overload or (rss is not None and float(rss) >= press_thr + 150.0):
+            lru_keep = 8
         elif rss is not None and float(rss) >= press_thr + 50.0:
-            lru_keep = 24
+            lru_keep = 16
         else:
-            lru_keep = 32
+            lru_keep = 24
         with _BSP_GROUP_LRU_LOCK:
             while len(_BSP_GROUP_LRU) > lru_keep:
                 _BSP_GROUP_LRU.popitem(last=False)
