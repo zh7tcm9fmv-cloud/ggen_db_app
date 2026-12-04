@@ -8559,46 +8559,42 @@ _api_cache = {}
 _api_cache_lock = threading.RLock()
 # Keep modest — stage/unit detail dicts are large; uncapped growth balloons RSS.
 _CACHE_MAX_SIZE = int(os.environ.get('API_CACHE_MAX_SIZE', '200') or '200')
-# First-paint browse keys must survive DC/TB floods (per-unit option_parts / supporter detail).
-# Versioned list tags bump often (cl43, ul82, stages19) — durable regex pins below so a
-# forgotten prefix bump cannot un-pin entry paths and force GIL re-serialize storms.
-_API_CACHE_PIN_PREFIXES = (
+# Hard-pin: survive eviction even when body cache is over the 8MB budget.
+# Soft-pin (default first-page lists only): prefer keep, but drop under budget pressure.
+# Dec 2026 lesson: pinning ALL cl*/ul*/stages* variants blocked eviction → 300+ keys /
+# ~22MB body cache (red vs 8MB budget) while /health queued — felt unsappy.
+_API_CACHE_HARD_PIN_PREFIXES = (
     'browse_filters_',
-    # Banner timeline is huge to rebuild (~1–3s). Evicting it under browse/detail
-    # traffic made /tl and site-wide votes feel randomly sluggish after every feature.
-    # Keep pin prefixes in lockstep with api_banner_timeline cache tags (currently v23).
-    'banner_tl_v23_',
-    'banner_tl_full_v23_',
-    'banner_tl_v22_',
-    'banner_tl_full_v22_',
-    'banner_tl_v21_',
-    'banner_tl_full_v21_',
-    'banner_tl_v20_',
-    'banner_tl_full_v20_',
-    'banner_tl_feat_v20_',
-    'banner_tl_v19_',
-    'banner_tl_full_v19_',
-    'banner_tl_feat_v19_',
-    # /new + What's New are small but cold rebuilds hurt under GIL; pin warm bodies.
     'lr_v10_',
     'whats_new_v1_',
-    # /tm+/dm boards are multi‑MB each — do NOT pin. Pinning + boot-prewarm (removed)
-    # held all locales in RSS and starved homepage (Oct 2026). On-demand + evictable.
 )
-# clNN_ / ulNN_ / stagesNN_ — entry-path list APIs (version digit may bump).
-_API_CACHE_PIN_LIST_RE = re.compile(r'^(?:cl|ul|stages)\d+_')
+# Default first-page only (prewarm shape). `rarity_desc_-__` = empty sort_chain + empty q.
+# Search/filter/ranking_bulk variants must stay evictable or body cache blows past 8MB.
+_API_CACHE_SOFT_PIN_LIST_RE = re.compile(
+    r'^(?:'
+    r'cl\d+_[A-Z]{2}_1_50_rarity_desc_-__'
+    r'|ul\d+_[A-Z]{2}_1_50_rarity_desc_-__'
+    r'|stages\d+_eternal_ALL_ALL_[A-Z]{2}_1_50__all_stage_number_asc_'
+    r'|stages\d+_challenge_stage_ALL_ALL_[A-Z]{2}_1_50__all_stage_number_asc_'
+    r'|stages\d+_fierce_enemy_assault_ALL_ALL_[A-Z]{2}_1_50__all_stage_number_asc_'
+    r')'
+)
+
+
+def _api_cache_key_hard_pinned(cache_key):
+    k = str(cache_key or '')
+    if k.startswith(_API_CACHE_HARD_PIN_PREFIXES):
+        return True
+    # Timeline rebuild is 1–3s under GIL — hard pin any banner_tl_ tag.
+    return k.startswith('banner_tl_')
 
 
 def _api_cache_key_pinned(cache_key):
+    """Soft+hard pin for prefer_unpinned eviction (soft list defaults included)."""
     k = str(cache_key or '')
-    if k.startswith(_API_CACHE_PIN_PREFIXES):
+    if _api_cache_key_hard_pinned(k):
         return True
-    # Any banner timeline tag (vNN bumps) — rebuild is 1–3s under GIL.
-    if k.startswith('banner_tl_'):
-        return True
-    # Dec 2026: stale cl34_/ul57_/stages14_ pins left live cl43_/ul82_/stages19_
-    # unpinned → pressure trim → cold rebuild + jsonify under 1×gthread GIL → site dead.
-    return bool(_API_CACHE_PIN_LIST_RE.match(k))
+    return bool(_API_CACHE_SOFT_PIN_LIST_RE.match(k))
 
 
 def get_cached_response(cache_key):
@@ -8825,11 +8821,12 @@ def _http_json_body_cache_get(cache_key):
         return _HTTP_JSON_BODY_CACHE.get(cache_key)
 
 
-def _http_json_body_cache_evict_oldest(store, *, prefer_unpinned=True):
-    """Pop one entry for LRU pressure. Prefer unpinned so /tl gzip survives traffic floods.
+def _http_json_body_cache_evict_oldest(store, *, prefer_unpinned=True, allow_soft_pin=False):
+    """Pop one entry for LRU / byte-budget pressure.
 
-    When prefer_unpinned=True and only pinned entry-path keys remain, return None —
-    never fall through to evicting browse/timeline bodies (that re-opens the GIL storm).
+    Order: unpinned → soft-pinned default lists (if allow_soft_pin) → never hard-pinned
+    (/tl, /new, filters) while prefer_unpinned. Budget enforcement must pass
+    allow_soft_pin=True or filtered browse variants + defaults can jam past 8MB.
     """
     if not store:
         return None
@@ -8837,6 +8834,10 @@ def _http_json_body_cache_evict_oldest(store, *, prefer_unpinned=True):
         for k in list(store.keys()):
             if not _api_cache_key_pinned(k):
                 return store.pop(k, None)
+        if allow_soft_pin:
+            for k in list(store.keys()):
+                if not _api_cache_key_hard_pinned(k):
+                    return store.pop(k, None)
         return None
     try:
         oldest = next(iter(store))
@@ -8877,13 +8878,22 @@ def _http_json_body_cache_put(cache_key, raw, compressed, etag):
             return
         _HTTP_JSON_BODY_CACHE[cache_key] = entry
         while len(_HTTP_JSON_BODY_CACHE) > _HTTP_JSON_BODY_CACHE_MAX:
-            if _http_json_body_cache_evict_oldest(_HTTP_JSON_BODY_CACHE) is None:
+            gone = _http_json_body_cache_evict_oldest(_HTTP_JSON_BODY_CACHE)
+            if gone is None:
+                gone = _http_json_body_cache_evict_oldest(
+                    _HTTP_JSON_BODY_CACHE, allow_soft_pin=True
+                )
+            if gone is None:
                 break
-        # Byte budget: drop oldest until under cap (gzip-only matrix stays cheap).
-        # Prefer unpinned victims so pinned /tl bodies are not the first casualty under rpm.
+        # Byte budget: drop oldest until under cap. Soft-pinned default lists yield
+        # before hard-pinned /tl — keeps audit body_mb ≤ ~8MB under filter storms.
         total = sum(_http_json_entry_bytes(v) for v in _HTTP_JSON_BODY_CACHE.values())
         while total > _HTTP_JSON_BODY_CACHE_BUDGET and _HTTP_JSON_BODY_CACHE:
             gone = _http_json_body_cache_evict_oldest(_HTTP_JSON_BODY_CACHE)
+            if gone is None:
+                gone = _http_json_body_cache_evict_oldest(
+                    _HTTP_JSON_BODY_CACHE, allow_soft_pin=True
+                )
             if gone is None:
                 break
             total -= _http_json_entry_bytes(gone)
@@ -9043,20 +9053,38 @@ def pressure_trim_aux_caches(*, rss_mb=None):
                     info['api_evicted'] += 1
         except Exception:
             pass
-    # Stuck overload: strip duplicate raw twins only. Do NOT force body-cache
-    # down to a tiny N — that used to evict entry-path gzip and re-open the
-    # GIL serialize storm (pins now durable; prefer_unpinned never drops them).
-    if rss is not None and rss >= 1450.0:
-        try:
-            with _HTTP_JSON_BODY_CACHE_LOCK:
-                for _ent in list(_HTTP_JSON_BODY_CACHE.values()):
-                    if not _ent:
-                        continue
-                    if _ent.get('raw') is not None and _ent.get('gzip') is not None:
-                        _ent['raw'] = None
-                        info['stripped_raw'] = int(info.get('stripped_raw') or 0) + 1
-        except Exception:
-            pass
+    # Enforce large-body byte/key budget every tick (soft pins yield). Stops the
+    # 22MB-vs-8MB audit red that made warm paths feel dead while /tl stayed pinned.
+    try:
+        with _HTTP_JSON_BODY_CACHE_LOCK:
+            for _ent in list(_HTTP_JSON_BODY_CACHE.values()):
+                if not _ent:
+                    continue
+                if _ent.get('raw') is not None and _ent.get('gzip') is not None:
+                    _ent['raw'] = None
+                    info['stripped_raw'] = int(info.get('stripped_raw') or 0) + 1
+            while len(_HTTP_JSON_BODY_CACHE) > _HTTP_JSON_BODY_CACHE_MAX:
+                gone = _http_json_body_cache_evict_oldest(_HTTP_JSON_BODY_CACHE)
+                if gone is None:
+                    gone = _http_json_body_cache_evict_oldest(
+                        _HTTP_JSON_BODY_CACHE, allow_soft_pin=True
+                    )
+                if gone is None:
+                    break
+                info['api_evicted'] = int(info.get('api_evicted') or 0) + 1
+            total = sum(_http_json_entry_bytes(v) for v in _HTTP_JSON_BODY_CACHE.values())
+            while total > _HTTP_JSON_BODY_CACHE_BUDGET and _HTTP_JSON_BODY_CACHE:
+                gone = _http_json_body_cache_evict_oldest(_HTTP_JSON_BODY_CACHE)
+                if gone is None:
+                    gone = _http_json_body_cache_evict_oldest(
+                        _HTTP_JSON_BODY_CACHE, allow_soft_pin=True
+                    )
+                if gone is None:
+                    break
+                total -= _http_json_entry_bytes(gone)
+                info['api_evicted'] = int(info.get('api_evicted') or 0) + 1
+    except Exception:
+        pass
     # Drop any leftover decoded /tm+/dm boards (bytes-only serve path). Not on /health.
     try:
         with _api_cache_lock:

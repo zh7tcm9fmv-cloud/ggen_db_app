@@ -5,13 +5,8 @@ python-dotenv>=1.0.0
 # Cold jsonify_preserialized path — releases GIL during serialize (1×gthread).
 orjson>=3.10.0
 
-# Choose Opponent import (/api/ml_calc_import_ocr). RapidOCR runs in a
-# subprocess of the app Python on Railway. Do not add paddlepaddle (too heavy).
-# rapidocr-onnxruntime==1.4.4 requires Python <3.13 and cannot install on Railway
-# (3.13). Use the newer rapidocr package (<=3.13+, 3.10.0 requires <4,>=3.8) and
-# onnxruntime. opencv-python-headless comes in via rapidocr.
-# Kill switch if live RSS/GIL dies: Railway env GGEN_ML_ESTSCORE_RAPIDOCR=0
-# (API returns 501 → client Tesseract). Never import RapidOCR into the web worker.
-rapidocr==3.10.0
-onnxruntime==1.31.0
-numpy>=1.24,<2.4
+# Choose Opponent RapidOCR is NOT installed on Railway by default (Dec 2026).
+# onnxruntime + models caused multi‑GB boot spikes and GIL fights on 1×gthread.
+# API returns 501 → client Tesseract. To re-enable later: install in a separate
+# venv / set GGEN_ML_ESTSCORE_RAPIDOCR=1 + GGEN_PADDLE_PYTHON, do not put
+# rapidocr/onnxruntime back on the web worker requirements without isolation.

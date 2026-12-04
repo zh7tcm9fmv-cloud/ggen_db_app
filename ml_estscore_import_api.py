@@ -30,8 +30,17 @@ _TIMEOUT = 120
 
 
 def _rapidocr_enabled() -> bool:
-    v = (os.environ.get("GGEN_ML_ESTSCORE_RAPIDOCR") or "1").strip().lower()
-    return v not in ("0", "false", "no", "off")
+    """Server RapidOCR is opt-in. Default OFF on Railway — ONNX subprocess fights
+    the single gthread worker (RSS spikes / queueing). Local/.venv-paddle still
+    works when GGEN_ML_ESTSCORE_RAPIDOCR=1. Client falls back to Tesseract on 501.
+    """
+    explicit = (os.environ.get("GGEN_ML_ESTSCORE_RAPIDOCR") or "").strip()
+    if explicit:
+        return explicit.lower() not in ("0", "false", "no", "off")
+    # Railway / production: off unless explicitly enabled.
+    if (os.environ.get("RAILWAY_ENVIRONMENT") or "").strip():
+        return False
+    return False
 
 
 def _rapidocr_mod_present() -> bool:
