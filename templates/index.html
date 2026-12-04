@@ -824,6 +824,7 @@ window.__GGEN_MSY_DC_ENGINE_JS__ = {{ (msy_dc_engine_js_bundle or 'msy_dc_engine
 window.__GGEN_MSY_DC_WORKER_JS__ = {{ (msy_dc_worker_js_bundle or 'msy_dc_worker.js') | tojson }};
 window.__GGEN_KOFI_PAGE_URL__ = {{ (kofi_page_url if kofi_page_url is defined else 'https://ko-fi.com/E1E21WL8RV') | tojson }};
 window.__GGEN_DC_ALLOWED_HOSTS__ = {{ (dc_allowed_hosts if dc_allowed_hosts is defined else []) | tojson }};
+window.__GGEN_ML_CALC_IMPORT__ = {{ (ml_calc_import_enabled if ml_calc_import_enabled is defined else false) | tojson }};
 window.__SPI_DECISION_UI__ = true;
 /* Shared host gate — honest /cal /mls /gacha only on allowlisted hosts; off-host brand degrade. */
 (function(){

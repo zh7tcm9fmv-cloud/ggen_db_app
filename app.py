@@ -983,6 +983,21 @@ def _dc_allowed_hosts():
     return sorted(hosts)
 
 
+def _ml_calc_import_enabled():
+    """Screenshot CP import (RapidOCR/Tesseract). Default OFF everywhere.
+
+    Online: never ship upload UI or OCR API (Railway RSS/GIL). Opt-in local only:
+    GGEN_ML_CALC_IMPORT=1 (and optional RapidOCR via GGEN_ML_ESTSCORE_RAPIDOCR=1).
+    """
+    v = (os.environ.get('GGEN_ML_CALC_IMPORT') or '').strip().lower()
+    if v in ('1', 'true', 'yes', 'on'):
+        return True
+    if v in ('0', 'false', 'no', 'off'):
+        return False
+    # Default off (including Railway) — feature parked until OCR is isolated.
+    return False
+
+
 @app.context_processor
 def _inject_public_origin():
     origin = _public_site_origin()
@@ -1050,6 +1065,8 @@ def _inject_public_origin():
         'human_gate_wallet_url': gate_wallet or '/static/images/UI/IMG_Common_Logo_ETERNALBASE.webp',
         'human_gate_haro': gate_haro,
         'human_gate_passed_count': passed_n,
+        # Choose Opponent screenshot import — off on Railway (no RapidOCR / no upload UI).
+        'ml_calc_import_enabled': _ml_calc_import_enabled(),
     }
 
 # Bust cache when static assets change OR when a new git commit is deployed.
@@ -8763,13 +8780,13 @@ _HTTP_JSON_BODY_CACHE_BUDGET = max(
 # Small dossier/detail responses get their own LRU so SPI/timeline do not thrash them out.
 _HTTP_JSON_DETAIL_BODY_CACHE = {}
 # Hold more warm unit/char dossiers so detail storms re-hit gzip bytes (no rebuild / no UX change).
-_HTTP_JSON_DETAIL_BODY_CACHE_MAX = max(64, min(512, int(os.environ.get('HTTP_JSON_DETAIL_BODY_CACHE_MAX', '384') or '384')))
+# Tighter default (Dec 2026): 192 keys / ~4MB — still warm for browse/detail storms,
+# less retainable heap fighting 1×gthread under high rpm.
+_HTTP_JSON_DETAIL_BODY_CACHE_MAX = max(64, min(512, int(os.environ.get('HTTP_JSON_DETAIL_BODY_CACHE_MAX', '192') or '192')))
 _HTTP_JSON_DETAIL_BODY_MAX_RAW = max(8192, min(262144, int(os.environ.get('HTTP_JSON_DETAIL_BODY_MAX_RAW', '131072') or '131072')))
-# Soft byte budget for detail gzip(+raw). Live audit 2026-11: detail sat at ~9.4MB / 384 keys
-# while RSS stayed ~1030 (below the old RSS≥1100 trim gate) → GIL pressure, nothing felt instant.
 _HTTP_JSON_DETAIL_BODY_BUDGET = max(
     2 * 1024 * 1024,
-    min(32 * 1024 * 1024, int(os.environ.get('HTTP_JSON_DETAIL_BODY_BUDGET', '6291456') or '6291456')),
+    min(32 * 1024 * 1024, int(os.environ.get('HTTP_JSON_DETAIL_BODY_BUDGET', '4194304') or '4194304')),
 )
 _HTTP_JSON_DETAIL_KEY_PREFIXES = (
     'c_', 'u_', 's8_', 's_', 'op_', 'opd3_', 'item_', 'pt_', 'ubp_',
@@ -9004,13 +9021,13 @@ def pressure_trim_aux_caches(*, rss_mb=None):
                     if _ent.get('raw') is not None and _ent.get('gzip') is not None:
                         _ent['raw'] = None
                         info['detail_raw_stripped'] += 1
-                # Soft keep 256 under budget; 192 mid; 32 hard pressure (≥press thr).
+                # Soft keep ≤ cache max; mid RSS halves; hard pressure → 32.
                 if rss_hot:
                     keep = 32
                 elif rss_mid:
-                    keep = 192
+                    keep = max(64, _HTTP_JSON_DETAIL_BODY_CACHE_MAX // 2)
                 elif over_budget or at_cap:
-                    keep = 256
+                    keep = max(64, (_HTTP_JSON_DETAIL_BODY_CACHE_MAX * 3) // 4)
                 else:
                     keep = _HTTP_JSON_DETAIL_BODY_CACHE_MAX
                 while len(_HTTP_JSON_DETAIL_BODY_CACHE) > keep:
@@ -22932,7 +22949,8 @@ def health_check():
         mem['msy_adaptive'] = _msr_h.adaptive_cache_status()
         try:
             # Last-60s API path mix (excludes /health+/static). Diagnose rpm floods.
-            mem['traffic_top'] = _msr_h.traffic_top_paths(20)
+            # Keep /health cheap under GIL pressure — top 8 is enough to diagnose floods.
+            mem['traffic_top'] = _msr_h.traffic_top_paths(8)
         except Exception:
             pass
         try:
@@ -24493,7 +24511,8 @@ def api_profile_insights_ocr():
 
 
 from ml_estscore_import_api import register_ml_estscore_import_ocr
-register_ml_estscore_import_ocr(app)
+if _ml_calc_import_enabled():
+    register_ml_estscore_import_ocr(app)
 
 @app.route('/api/profile_insights/parse_sorties', methods=['POST'])
 def api_profile_insights_parse_sorties():
