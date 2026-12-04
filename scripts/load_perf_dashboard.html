@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>GGen load performance — queue / detail-storm rethink</title>
+  <title>GGen load performance — 8 optimizers (OCR skipped)</title>
   <style>
     :root { color-scheme: dark; --bg:#0b1220; --card:#121a2b; --text:#e8eefc; --muted:#9aabcb; --bad:#ff5c7a; --ok:#3dd68c; --warn:#ffc857; --accent:#00d4ff; }
     body { margin:0; font:14px/1.45 system-ui,Segoe UI,sans-serif; background:var(--bg); color:var(--text); padding:24px; max-width:960px; }
@@ -14,56 +14,32 @@
     code { background:#1a2438; padding:1px 6px; border-radius:4px; }
     ol, ul { margin:8px 0 0; padding-left:18px; }
     li { margin:8px 0; }
-    table { width:100%; border-collapse:collapse; font-size:13px; }
-    th, td { text-align:left; padding:6px 8px; border-bottom:1px solid #24304a; }
-    th { color:var(--muted); font-weight:600; }
   </style>
 </head>
 <body>
-  <h1>Queue starvation — optimize from traffic_top</h1>
-  <p class="sub">2026-12-04 · 1×gthread kept · first-principles rethink (not RSS micro-trims)</p>
+  <h1>8 optimizers shipped (OCR + SW skipped)</h1>
+  <p class="sub">2026-12-04 · same look / same features · slim /tl still banned (Oct outage)</p>
 
   <div class="card">
-    <h2>Root cause</h2>
-    <p>One gunicorn worker shares a GIL. Under ~200 rpm, <code>/api/unit/&lt;id&gt;</code> cold rebuilds fill the queue. Cheap endpoints (<code>/health</code>, <code>/api/client_version</code>) then wait seconds even though their handlers are tiny.</p>
-    <p>Live evidence (Asia edge → Railway): RSS ~900MB OK; detail body cache at cap; traffic #1 = unit detail; <code>/health</code> p50 multi-second while <code>/api/languages</code> ~0.3s when the worker is free.</p>
-  </div>
-
-  <div class="card">
-    <h2>Wrong levers (reverted)</h2>
-    <table>
-      <thead><tr><th>Lever</th><th>Why it hurt</th></tr></thead>
-      <tbody>
-        <tr><td><code>threads 4→2</code></td><td class="bad">Fewer waiters → longer queues for /health + polls under detail storms</td></tr>
-        <tr><td>Detail cache <code>384/6MB→192/4MB</code></td><td class="bad">More cold dossier rebuilds on the #1 path; RSS was not the bottleneck</td></tr>
-      </tbody>
-    </table>
-    <p class="ok" style="margin-top:10px">Restored: threads=4 · detail LRU 384 / ~6MB (pressure_trim still halves under mid/hot RSS).</p>
-  </div>
-
-  <div class="card">
-    <h2>Correct levers (this pass)</h2>
+    <h2>Implemented</h2>
     <ol>
-      <li><span class="ok">Detail hit/miss metrics</span> on <code>/health</code> (<code>http_json_detail_body_hit_rate</code>) — optimize from numbers.</li>
-      <li><span class="ok">Secondary-slot dossier prewarm</span> — top rarity 24 units + 16 chars gzip after /tl+/new calm wait.</li>
-      <li><span class="ok">Hover prefetch demand shape</span> — max 1 concurrent hover detail prefetch; skip while modal open (open/click still immediate).</li>
-      <li><span class="ok">client_version</span> — <code>private, max-age=30</code> + 30s query bucket so focus storms coalesce.</li>
-      <li><span class="ok">OCR upload offline</span> — kept (real RSS/CPU hygiene, not the queue story).</li>
+      <li><span class="ok">workers=2</span> + raised adaptive RSS mid/pressure for ~24GB headroom</li>
+      <li><span class="ok">Published detail shards</span> — <code>detail_shards/d1</code> serve-bytes for default unit/char dossiers</li>
+      <li><span class="ok">Edge-friendly Cache-Control</span> — <code>s-maxage</code> on public JSON</li>
+      <li><span class="ok">Cheap health path</span> — boot <code>/api/client_version</code> (v=null) during DB import</li>
+      <li><span class="ok">Detail shell</span> — keep instant spinner on switch (already); soft content opacity land</li>
+      <li><span class="ok">Smarter prefetch</span> — viewport IO + hover cap 1</li>
+      <li><span class="ok">Locale-fast prewarm</span> — EN/TW/JA lists + hot dossiers (no font changes)</li>
+      <li><span class="ok">Perceived motion</span> — detail content crossfade only</li>
     </ol>
   </div>
 
   <div class="card">
-    <h2>Working rule</h2>
-    <p>Optimize from <strong>live traffic_top + queue latency</strong>, not “make cache numbers smaller.” If #1 is unit detail, spend engineering on <strong>hit rate / published bytes</strong>.</p>
-    <p class="muted">Success bar: <code>/health</code> ~0.28–0.33s · browse/detail warm ~0.3s · idle RSS ~1GB · rising detail hit rate under the same rpm.</p>
-  </div>
-
-  <div class="card">
-    <h2>Explicitly not the plan</h2>
+    <h2>Skipped on purpose</h2>
     <ul>
-      <li>Extra gunicorn workers (doubles MasterData RSS)</li>
-      <li>Slim/hydrate <code>/tl</code>, idle SPI / ranking_bulk, font “speed” edits</li>
-      <li>Treating OCR-off as the main perf fix</li>
+      <li>OCR / Choose Opponent upload — owner: not worth it</li>
+      <li>Service worker offline shell — prior ban / new surface risk</li>
+      <li class="bad">Slim/hydrate <code>/tl</code> — made the site worse (Oct 2026); do not revisit</li>
     </ul>
   </div>
 </body>

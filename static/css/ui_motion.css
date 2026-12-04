@@ -210,6 +210,19 @@
   animation:none!important;
   pointer-events:none;
 }
+/* Soft land when spinner → dossier (opacity only; layout unchanged). */
+@keyframes ggen-detail-content-in{
+  from{opacity:0}
+  to{opacity:1}
+}
+#detailInner > *:not(.loading-overlay){
+  animation:ggen-detail-content-in var(--motion-dur-crossfade,180ms) var(--motion-ease-enter,cubic-bezier(0.05,0.7,0.1,1)) both;
+}
+@media (prefers-reduced-motion:reduce){
+  #detailInner > *:not(.loading-overlay){
+    animation:none!important;
+  }
+}
 
 /* —— Spring knobs (pill switches + ranking/DC compare switches) —— */
 .toggle-switch{

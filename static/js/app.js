@@ -1021,7 +1021,7 @@ function scheduleDeferredContentBootstraps(force){
   if(window.requestIdleCallback)requestIdleCallback(go,{timeout:60000});
   else setTimeout(go,45000);
 }
-function markBrowseFirstPaintForNotices(){scheduleDeferredContentBootstraps(false);scheduleBannerTimelineIdlePrefetch();scheduleBrowseFiltersMetaWarmup()}
+function markBrowseFirstPaintForNotices(){try{scheduleBrowseVisibleDetailPrefetchFromBrowse()}catch(_){}scheduleDeferredContentBootstraps(false);scheduleBannerTimelineIdlePrefetch();scheduleBrowseFiltersMetaWarmup()}
 const RANK_SORT_KEYS_CHAR=['Ranged','Melee','Awaken','Defense','Reaction','CP'];
 const RANK_SORT_KEYS_UNIT=['HP','EN','ATK','DEF','MOB','CP'];
 /* Explicit multi-key sort: right-click / double-tap stat headers to lock priority 1 2 3… */
@@ -3560,6 +3560,7 @@ function _btConsumeBootFetch(cacheKey){const boot=window.__GGEN_BT_BOOT__;if(!bo
 async function loadBannerTimeline(){const root=document.getElementById('bannerTimelineRoot');const load=document.getElementById('bannerTimelineLoading');if(!root)return;if(S.currentTab==='banner_timeline')armScrollTopFabBaseline();const cacheKey=S.lang+'|drl23';const hideLoad=()=>{if(load)load.style.display='none'};const softKeep=!!(S._softListReload&&root.childNodes&&root.childNodes.length);if(S._softListReload)S._softListReload=0;if(S.btCacheKey!==cacheKey)S._btShowAll=false;if(S.btCacheKey===cacheKey&&S.btCacheData){renderBannerTimeline(S.btCacheData);updateBtVoteNotices();void fetchBtVoteTotals().then(()=>{if(S.currentTab==='banner_timeline'){renderBannerTimeline(S.btCacheData);updateBtVoteNotices()}});return}const sessionHit=_btReadSessionCache(S.lang);if(sessionHit){S.btCacheKey=cacheKey;S.btCacheData=sessionHit;renderBannerTimeline(sessionHit);updateBtVoteNotices();/* Background refresh — same UI; no spinner. */void(async()=>{try{const boot=_btConsumeBootFetch(cacheKey);const[data,vd]=boot?[await boot.timeline,await boot.votes]:await Promise.all([fetch('/api/banner_timeline?lang='+encodeURIComponent(S.lang)+'&sv=23',{credentials:'same-origin'}).then(r=>r.ok?r.json():null),fetch('/api/banner_timeline/votes?lang='+encodeURIComponent(S.lang),{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]);if(data&&Array.isArray(data.banners)){S.btCacheKey=cacheKey;S.btCacheData=data;_btWriteSessionCache(S.lang,data);if(S.currentTab==='banner_timeline')renderBannerTimeline(data)}_btApplyVotePayload(vd);if(S.currentTab==='banner_timeline')updateBtVoteNotices()}catch(_){}})();return}let showTimer=null;const armSpinner=()=>{if(softKeep)return;if(load)showTimer=setTimeout(()=>{if(load)load.style.display='flex'},100)};try{armSpinner();const boot=_btConsumeBootFetch(cacheKey);let data=null,vd=null;if(boot){[data,vd]=await Promise.all([boot.timeline,boot.votes])}else{const[r1,r2]=await Promise.all([fetch('/api/banner_timeline?lang='+encodeURIComponent(S.lang)+'&sv=23',{credentials:'same-origin'}),fetch('/api/banner_timeline/votes?lang='+encodeURIComponent(S.lang),{credentials:'same-origin',cache:'no-store'})]);if(!r1.ok)throw new Error('HTTP '+r1.status);data=await r1.json();if(r2.ok)vd=await r2.json()}if(showTimer)clearTimeout(showTimer);if(!data||!Array.isArray(data.banners))throw new Error('empty timeline');S.btCacheKey=cacheKey;S.btCacheData=data;_btWriteSessionCache(S.lang,data);_btApplyVotePayload(vd);renderBannerTimeline(data);updateBtVoteNotices()}catch(e){if(showTimer)clearTimeout(showTimer);S.btCacheKey=null;S.btCacheData=null;root.innerHTML='<div class="empty-state"><div class="empty-state-text">'+esc(String(e))+'</div></div>';requestAnimationFrame(()=>{armScrollTopFabBaseline();updateScrollTopFabVisibility()})}finally{hideLoad()}}
 function prefetchBannerTimeline(){const cacheKey=S.lang+'|drl23';if(S.btCacheKey===cacheKey&&S.btCacheData)return;if(S._btPrefetchInflight===cacheKey)return;S._btPrefetchInflight=cacheKey;fetch('/api/banner_timeline?lang='+encodeURIComponent(S.lang)+'&sv=23',{credentials:'same-origin',priority:'low'}).then(r=>r.ok?r.json():null).then(data=>{if(!data||!Array.isArray(data.banners))return;if(S.btCacheKey===cacheKey&&S.btCacheData)return;S.btCacheKey=cacheKey;S.btCacheData=data;/* Do NOT JSON.stringify into sessionStorage here — that freezes /u detail opens right after browse paint. Session write only from loadBannerTimeline. */}).catch(()=>{}).finally(()=>{if(S._btPrefetchInflight===cacheKey)S._btPrefetchInflight=null})}
 function bindBannerTimelineNavPrefetch(){const tab=document.getElementById('navBannerTimelineTab');if(!tab||tab.dataset.btPrefetchBound==='1')return;tab.dataset.btPrefetchBound='1';tab.addEventListener('pointerenter',prefetchBannerTimeline,{passive:true});tab.addEventListener('pointerdown',prefetchBannerTimeline,{passive:true});tab.addEventListener('focus',prefetchBannerTimeline)}
+function scheduleBrowseVisibleDetailPrefetchFromBrowse(){try{const tab=S.currentTab;let root=null;if(tab==='units')root=document.getElementById('unitList')||document.getElementById('panel-units');else if(tab==='characters')root=document.getElementById('charList')||document.getElementById('panel-characters');else if(tab==='supporters')root=document.getElementById('suppList')||document.getElementById('panel-supporters');if(root)scheduleBrowseVisibleDetailPrefetch(root);}catch(_){}}
 function scheduleBannerTimelineIdlePrefetch(){if(S._btIdlePrefetchArmed)return;S._btIdlePrefetchArmed=1;const go=()=>{try{if(S.currentTab==='banner_timeline')return;if(S.btCacheKey===(S.lang+'|drl23')&&S.btCacheData)return;const dm=document.getElementById('detailModal');if(dm&&dm.classList.contains('active')){S._btIdlePrefetchArmed=0;setTimeout(()=>scheduleBannerTimelineIdlePrefetch(),8000);return}prefetchBannerTimeline()}catch(_){}};/* After portrait/detail bandwidth window — never race /u /c opens (Oct 2026). */if(window.requestIdleCallback)requestIdleCallback(go,{timeout:12000});else setTimeout(go,8000)}
 function mlTerrainLabel(name){const m={Space:'terrain_space',Atmospheric:'terrain_atmo',Ground:'terrain_ground',Land:'terrain_ground',Sea:'terrain_sea',Underwater:'terrain_underwater'};return t(m[name]||'terrain')}
 function mlFmtTerrainPrimary(terrain){return t('ml_stage_label').replace('{terrain}',esc(mlTerrainLabel(terrain)||terrain))}
@@ -7456,6 +7457,39 @@ return await p;
 }
 let _detailHoverPrefetchSlots=0;
 const DETAIL_HOVER_PREFETCH_MAX=1;
+let _browseDetailPrefetchIO=null;
+function scheduleBrowseVisibleDetailPrefetch(root){
+/* Predictive prefetch: warm dossiers for rows entering the viewport (budget 1).
+   Same look/features — only warms JSON the user is about to open. */
+try{
+if(!root||typeof IntersectionObserver!=='function')return;
+if(_browseDetailPrefetchIO){try{_browseDetailPrefetchIO.disconnect()}catch(_){}}
+const dm=document.getElementById('detailModal');
+_browseDetailPrefetchIO=new IntersectionObserver(function(entries){
+try{
+if(dm&&dm.classList.contains('active'))return;
+if(_detailHoverPrefetchSlots>=DETAIL_HOVER_PREFETCH_MAX)return;
+if(_detailJsonPrefetchInflight.size>=2)return;
+for(let i=0;i<entries.length;i++){
+const en=entries[i];
+if(!en.isIntersecting)continue;
+const el=en.target;
+const typ=el.getAttribute('data-detail-type');
+const iid=el.getAttribute('data-detail-id');
+if(!typ||!iid)continue;
+if(typ!=='unit'&&typ!=='character'&&typ!=='supporter')continue;
+_browseDetailPrefetchIO.unobserve(el);
+scheduleDetailPrefetchFromIntent(typ,iid,false);
+break;
+}
+}catch(_){}
+},{root:null,rootMargin:'120px 0px',threshold:0.01});
+root.querySelectorAll('[data-detail-type][data-detail-id]').forEach(function(el){
+try{_browseDetailPrefetchIO.observe(el)}catch(_){}
+});
+}catch(_){}
+}
+
 function scheduleDetailPrefetchFromIntent(type,id,immediate){
 if(type!=='character'&&type!=='unit'&&type!=='supporter'&&type!=='stage'&&type!=='option_part'&&type!=='profile_title'&&type!=='item')return;
 clearTimeout(_detailPrefetchHoverTimer);

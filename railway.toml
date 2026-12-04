@@ -3,9 +3,9 @@ healthcheckPath = "/health"
 healthcheckTimeout = 300
 # One stalled /api/meta_synergy_dc/assemble must not stop worker heartbeats.
 # Sync workers (gunicorn default) do that — keep the threaded worker explicit.
-# workers=1: a 2nd worker roughly doubles MasterData+LANG+browse RSS (~1.4GB idle →
-# ~2.5–3GB). Only raise workers after a larger Railway RAM plan — see owner notes.
+# workers=2: owner has ~24GB headroom (Dec 2026). Second worker halves GIL queue waits
+# for browse/detail storms; expect idle RSS ~2.5–3GB (2× MasterData). Revert to 1 if bill/RSS hurts.
 # threads=4: A/B Oct 2026 (4 vs 6 vs 8 live) — 6/8 did not beat 4 on burst/tail; keep 4.
 # Max CP: GGEN_MAXCP_CONCURRENCY default 2 (pressure→1). Do not raise threads for Max CP.
-# Do NOT use --max-requests here — recycling the only worker forces a full DB reload.
-startCommand = "gunicorn wsgi:application --bind 0.0.0.0:$PORT --timeout 120 --graceful-timeout 20 --workers 1 --worker-class gthread --threads 4"
+# Do NOT use --max-requests here — recycling workers forces a full DB reload per worker.
+startCommand = "gunicorn wsgi:application --bind 0.0.0.0:$PORT --timeout 120 --graceful-timeout 20 --workers 2 --worker-class gthread --threads 4"

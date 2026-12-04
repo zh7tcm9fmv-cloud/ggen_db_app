@@ -117,6 +117,13 @@ def _make_boot_app() -> Flask:
             payload['error'] = _STATE['error']
         return jsonify(payload), 200
 
+    @boot.route('/api/client_version')
+    def client_version_boot():
+        # Ultra-cheap during DB import. v=null → open tabs keep polling without hardReload.
+        r = make_response(jsonify({'v': None, 'git': '', 'booting': True}))
+        r.headers['Cache-Control'] = 'private, max-age=5'
+        return r
+
     @boot.route('/robots.txt')
     def robots():
         body = (

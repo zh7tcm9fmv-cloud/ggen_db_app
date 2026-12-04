@@ -8676,7 +8676,8 @@ def _api_cache_control_header(*, public=True, max_age=3600, private=False, no_st
     # max-age=0: always revalidate (needed so Railway deploys invalidate iOS Safari).
     if age <= 0:
         return 'public, max-age=0, must-revalidate'
-    return f'public, max-age={age}, stale-while-revalidate=86400'
+    # s-maxage: shared caches / CDN may reuse; browsers still revalidate via ETag.
+    return f'public, max-age={age}, s-maxage={age}, stale-while-revalidate=86400'
 
 
 def jsonify_cacheable(data, cache_key, *, public=True, max_age=3600, private=False,
@@ -9283,6 +9284,28 @@ def jsonify_preserialized(data, cache_key, *, public=True, max_age=3600, private
         if 'Accept-Encoding' not in vary:
             resp.headers['Vary'] = (vary + ', Accept-Encoding').lstrip(', ').strip()
     return resp
+
+
+_DETAIL_SHARD_DIR = os.path.join(app_dir, 'data', 'published', 'detail_shards')
+_DETAIL_SHARD_TAG = 'd1'  # bump when default dossier cache-key shape changes
+
+
+def _detail_shard_path(kind, entity_id, lang):
+    """Path for published unit/char dossier gzip (anonymous default view only)."""
+    kind = 'unit' if kind == 'unit' else 'character'
+    eid = normalize_id(entity_id)
+    lc = validate_lang_code(lang or DEFAULT_LANG)
+    if not eid or eid == '0':
+        return None
+    return os.path.join(_DETAIL_SHARD_DIR, _DETAIL_SHARD_TAG, kind, lc, f'{eid}.json.gz')
+
+
+def _try_serve_detail_shard(kind, entity_id, lang, cache_key, *, max_age=3600):
+    """Serve-bytes path for default dossiers — no MasterData assemble under GIL."""
+    path = _detail_shard_path(kind, entity_id, lang)
+    if not path:
+        return None
+    return _serve_published_gzip_json(path, cache_key, max_age=max_age, public=True)
 
 
 def _serve_published_gzip_json(path, cache_key, *, max_age=3600, public=True):
@@ -21911,8 +21934,12 @@ def _prewarm_banner_timeline_caches():
 
 
 def _prewarm_lang_list():
+    """Locales to warm for snappy first paint (IP soft-default users: EN/TW/JA…).
+
+    Does not change fonts — only which API gzip bodies are built after browse ready.
+    """
     langs = []
-    for lc in (DEFAULT_LANG, 'EN', 'TW', 'HK', 'JA', 'JP'):
+    for lc in (DEFAULT_LANG, 'EN', 'TW', 'JA', 'JP', 'HK'):
         if lc and lc not in langs:
             langs.append(lc)
     have = set((LANG_DATA or {}).keys()) if LANG_DATA else set()
@@ -22001,46 +22028,56 @@ def _prewarm_hot_detail_bodies(*, unit_n=24, char_n=16):
     """
     if not CHAR_BROWSE_LIST_ROW_CACHE or not UNIT_BROWSE_LIST_ROW_CACHE:
         return
-    langs = _prewarm_lang_list()[:1] or ['EN']
-    lc = langs[0]
+    # Locale-fast: warm EN + TW + JA (common IP soft-defaults), not EN-only.
+    langs = [lc for lc in _prewarm_lang_list() if lc in ('EN', 'TW', 'JA', 'JP', DEFAULT_LANG)]
+    seen = set()
+    langs_ord = []
+    for lc in langs:
+        if lc == 'JP':
+            lc = 'JA'
+        if lc not in seen:
+            seen.add(lc)
+            langs_ord.append(lc)
+    if not langs_ord:
+        langs_ord = ['EN']
     unit_ids, char_ids = _prewarm_hot_detail_candidate_ids(unit_n=unit_n, char_n=char_n)
     warmed = 0
     skipped = 0
-    for uid in unit_ids:
-        # Match get_unit default cache key (anonymous / locked NPC / LR fragment via context).
-        try:
-            with app.test_request_context(f'/api/unit/{uid}?lang={lc}'):
-                ck = (
-                    f"u_{uid}_{lc}_ssp20_ult8_cpwr1_usk5_normal_0_0_bp4_"
-                    f"{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
-                )
-                if _http_json_body_cache_get(ck) is not None or get_cached_response(ck):
-                    skipped += 1
-                    continue
-                get_unit(uid)
-                warmed += 1
-            time.sleep(0.02)
-        except Exception as e:
-            print(f'Detail prewarm unit skipped ({uid}): {e}', flush=True)
-    for cid in char_ids:
-        try:
-            with app.test_request_context(f'/api/character/{cid}?lang={lc}'):
-                ck = (
-                    f"c_{cid}_{lc}_r28_0_"
-                    f"{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
-                )
-                if _http_json_body_cache_get(ck) is not None or get_cached_response(ck):
-                    skipped += 1
-                    continue
-                get_character(cid)
-                warmed += 1
-            time.sleep(0.02)
-        except Exception as e:
-            print(f'Detail prewarm char skipped ({cid}): {e}', flush=True)
+    for lc in langs_ord[:3]:
+        for uid in unit_ids:
+            try:
+                with app.test_request_context(f'/api/unit/{uid}?lang={lc}'):
+                    ck = (
+                        f"u_{uid}_{lc}_ssp20_ult8_cpwr1_usk5_normal_0_0_bp4_"
+                        f"{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+                    )
+                    if _http_json_body_cache_get(ck) is not None or get_cached_response(ck):
+                        skipped += 1
+                        continue
+                    get_unit(uid)
+                    warmed += 1
+                time.sleep(0.015)
+            except Exception as e:
+                print(f'Detail prewarm unit skipped ({uid}/{lc}): {e}', flush=True)
+        for cid in char_ids:
+            try:
+                with app.test_request_context(f'/api/character/{cid}?lang={lc}'):
+                    ck = (
+                        f"c_{cid}_{lc}_r28_0_"
+                        f"{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+                    )
+                    if _http_json_body_cache_get(ck) is not None or get_cached_response(ck):
+                        skipped += 1
+                        continue
+                    get_character(cid)
+                    warmed += 1
+                time.sleep(0.015)
+            except Exception as e:
+                print(f'Detail prewarm char skipped ({cid}/{lc}): {e}', flush=True)
     if warmed or skipped:
         print(
             f'Detail dossier prewarm: {warmed} built, {skipped} already warm '
-            f'(units={len(unit_ids)} chars={len(char_ids)} lang={lc})',
+            f'(units={len(unit_ids)} chars={len(char_ids)} langs={langs_ord[:3]})',
             flush=True,
         )
 
@@ -22049,9 +22086,19 @@ def _prewarm_default_browse_list_api_caches(include_stages=False, stages_only=Fa
     """Seed in-memory API cache for default first-page lists (common first paint after deploy)."""
     if not CHAR_BROWSE_LIST_ROW_CACHE or not UNIT_BROWSE_LIST_ROW_CACHE:
         return
-    langs = [DEFAULT_LANG]
-    if DEFAULT_LANG not in (LANG_DATA or {}):
-        langs = list((LANG_DATA or {}).keys())[:1] or ['EN']
+    # Locale-fast: first-page lists for EN/TW/JA (IP soft-defaults), not DEFAULT only.
+    langs = []
+    for lc in _prewarm_lang_list():
+        if lc == 'JP':
+            lc = 'JA'
+        if lc in langs:
+            continue
+        if lc in ('EN', 'TW', 'JA', 'HK') or lc == DEFAULT_LANG:
+            langs.append(lc)
+        if len(langs) >= 3:
+            break
+    if not langs:
+        langs = [DEFAULT_LANG if DEFAULT_LANG in (LANG_DATA or {}) else 'EN']
     warmed = 0
     for lc in langs:
         jobs = []
@@ -43072,6 +43119,17 @@ def get_character(char_id):
         # r28: is_sd_linked + linked_unit_id for exclusive SD pilot gating (TB/MLS/Max CP).
         ck = f"c_{char_id}_{lc}_r28_{1 if view_ranking else 0}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
         _cc = _detail_http_cache_kwargs()
+        # Published gzip shards (anonymous default) — serve-bytes, no dossier assemble.
+        if (
+            not view_ranking
+            and _cc.get('public', True)
+            and not _cc.get('private')
+        ):
+            shard = _try_serve_detail_shard(
+                'character', char_id, lc, ck, max_age=int(_cc.get('max_age') or 3600)
+            )
+            if shard is not None:
+                return shard
         # Warm body/304 before dict lookup — keeps detail storms off the rebuild path.
         early = try_serve_preserialized(ck, **_cc)
         if early is not None:
@@ -43803,6 +43861,19 @@ def get_unit(unit_id):
         cond_for_ranking = request.args.get('cond', '').strip().lower() in ('1', 'true', 'yes')
         ck = f"u_{unit_id}_{lc}_ssp20_ult8_cpwr1_usk5_{stat_mode_arg}_{1 if cond_for_ranking else 0}_{1 if view_ranking else 0}_bp4_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
         _cc = _detail_http_cache_kwargs()
+        # Published gzip shards for default anonymous dossiers (normal / not ranking).
+        if (
+            not view_ranking
+            and stat_mode_arg == 'normal'
+            and not cond_for_ranking
+            and _cc.get('public', True)
+            and not _cc.get('private')
+        ):
+            shard = _try_serve_detail_shard(
+                'unit', unit_id, lc, ck, max_age=int(_cc.get('max_age') or 3600)
+            )
+            if shard is not None:
+                return shard
         early = try_serve_preserialized(ck, **_cc)
         if early is not None:
             return early

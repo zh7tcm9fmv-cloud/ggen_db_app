@@ -2657,19 +2657,19 @@ def read_process_rss_mb():
         return None
 
 
-# Baseline MasterData+LANG+sharded BSP already sits ~1.2–1.35GB with workers=1 (Dec 2026).
-# Old 1250/1100 thresholds left idle workers stuck in "pressure" / rss_pressure alerts.
-_ADAPTIVE_RSS_PRESSURE_MB = max(900.0, float(os.environ.get('MSY_ADAPTIVE_RSS_PRESSURE', '1450') or '1450'))
-_ADAPTIVE_RSS_MID_MB = max(700.0, float(os.environ.get('MSY_ADAPTIVE_RSS_MID', '1300') or '1300'))
+# workers=2 ≈ ~2.5–3GB idle (2× MasterData). Thresholds raised for ~24GB Railway headroom
+# so adaptive cache does not panic-trim while the process is still healthy (Dec 2026).
+_ADAPTIVE_RSS_PRESSURE_MB = max(900.0, float(os.environ.get('MSY_ADAPTIVE_RSS_PRESSURE', '3200') or '3200'))
+_ADAPTIVE_RSS_MID_MB = max(700.0, float(os.environ.get('MSY_ADAPTIVE_RSS_MID', '2600') or '2600'))
 # Boot watermark: never treat "just above settled boot RSS" as pressure.
 # Do not arm during a post-deploy multi‑GB spike (live Dec 2026: locked 3094 → mid/press ~3.1GB
 # while settled RSS was ~830, so band was rpm-only).
 _BOOT_RSS_BASELINE_MB = None
 _BOOT_RSS_SETTLE_STREAK = 0
-_BOOT_RSS_HEADROOM_MID_MB = max(20.0, float(os.environ.get('MSY_BOOT_RSS_HEADROOM_MID', '80') or '80'))
-_BOOT_RSS_HEADROOM_PRESSURE_MB = max(40.0, float(os.environ.get('MSY_BOOT_RSS_HEADROOM_PRESSURE', '180') or '180'))
+_BOOT_RSS_HEADROOM_MID_MB = max(20.0, float(os.environ.get('MSY_BOOT_RSS_HEADROOM_MID', '120') or '120'))
+_BOOT_RSS_HEADROOM_PRESSURE_MB = max(40.0, float(os.environ.get('MSY_BOOT_RSS_HEADROOM_PRESSURE', '280') or '280'))
 _BOOT_RSS_MAX_ARM_MB = max(
-    1200.0, float(os.environ.get('MSY_BOOT_RSS_MAX_ARM', '1800') or '1800')
+    1200.0, float(os.environ.get('MSY_BOOT_RSS_MAX_ARM', '4500') or '4500')
 )
 
 
