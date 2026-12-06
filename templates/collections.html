@@ -225,12 +225,34 @@ Never share account credentials with any third-party site</p>
     </nav>
     <div class="collections-toolbar-actions">
       <input type="search" id="colSearch" placeholder="Search name or ID…" aria-label="Search">
+      <button type="button" class="collections-btn" id="colPasteIds" title="Paste unit/supporter IDs">Paste IDs</button>
       <button type="button" class="collections-btn" id="colOwnVisible">Select All (LB0)</button>
       <button type="button" class="collections-btn" id="colMaxVisible">Select All (Max LB)</button>
       <button type="button" class="collections-btn" id="colSelectLimited">Select All Limited (LB0)</button>
       <button type="button" class="collections-btn collections-btn--danger" id="colClearAll">Reset All</button>
     </div>
+    <p class="collections-mark-hint" id="colMarkHint">Tap cycle LB · long-press / Shift+click = Max LB · Alt+click = clear · Paste IDs for bulk</p>
   </section>
+
+  <dialog class="collections-paste-dialog" id="colPasteDialog" aria-labelledby="colPasteTitle">
+    <form method="dialog" class="collections-paste-form" id="colPasteForm">
+      <h2 id="colPasteTitle">Paste IDs</h2>
+      <p class="collections-paste-blurb" id="colPasteBlurb">Paste unit or supporter IDs (comma, space, or newline). Marks matching cards on this tab.</p>
+      <textarea id="colPasteArea" rows="6" spellcheck="false" autocomplete="off" placeholder="1114000800&#10;1095002550"></textarea>
+      <div class="collections-paste-actions">
+        <label class="collections-paste-lb">
+          <span id="colPasteLbLabel">Mark as</span>
+          <select id="colPasteLb">
+            <option value="0">LB0</option>
+            <option value="3">Max LB</option>
+          </select>
+        </label>
+        <button type="submit" class="collections-btn" id="colPasteApply" value="apply">Apply</button>
+        <button type="submit" class="collections-btn collections-btn--ghost" id="colPasteCancel" value="cancel">Cancel</button>
+      </div>
+      <p class="collections-paste-status" id="colPasteStatus" hidden></p>
+    </form>
+  </dialog>
 
   <div class="collections-share-bar" aria-label="Export">
     <label class="collections-username">

@@ -11,12 +11,18 @@ Published board: `data/published/sp_investment_v1.json` (static; snappy serve pa
 
 After importing new MasterData (new playable units/characters), **rebuild SPI before shipping** so `/ip` includes every investment-eligible kit.
 
-**Default post-import (What's New + gacha drop % + Ko-fi Popup avatars + /ip + BSP for new units):**
+**Default post-import (What's New + gacha drop % + Ko-fi Popup avatars + /ip + BSP for new units + quality gates):**
+
+```text
+python scripts/post_import.py
+```
+
+Equivalent pieces (Flask up for BSP + gates):
 
 ```text
 python scripts/refresh_whats_new_snapshot.py
-python scripts/build_msy_rankings_dc.py --incremental --checkpoint 25 --loop
-python scripts/build_bsp_shards.py
+python scripts/rebuild_bsp_latest_units.py
+python scripts/post_import.py --gates-only
 ```
 
 (Keep Flask running during the BSP step. See `.cursor/rules/bsp-incremental-rebuild.mdc`.)

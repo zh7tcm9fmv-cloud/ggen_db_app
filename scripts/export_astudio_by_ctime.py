@@ -27,8 +27,11 @@ DEFAULT_AB = Path(
 )
 DEFAULT_CLI = Path(r"C:\Users\Mikew0911\Desktop\AStudio_CLI_v0.20.0\AssetStudioModCLI.exe")
 WORK_ROOT = Path(r"C:\Users\Mikew0911\Desktop\AStudio_CLI_v0.20.0")
+DEFAULT_SPRITE_ROOT = Path(r"C:\Users\Mikew0911\Desktop\Sprite")
 UNITY = "2022.3.61f1"
 DEFAULT_TYPES = "tex2d,tex2dArray,sprite"
+# Ignore tiny mtime noise (1–2 leftover files) when picking --latest.
+_LATEST_MIN_FILES = 5
 
 
 def files_for_dates(ab: Path, dates: set[str]) -> list[Path]:
@@ -121,13 +124,23 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Export assetbundle files by creation date to WebP")
     ap.add_argument("--ab", type=Path, default=DEFAULT_AB)
     ap.add_argument("--cli", type=Path, default=DEFAULT_CLI)
-    ap.add_argument("--out", type=Path, default=None, help="Destination folder (required unless --list-dates)")
+    ap.add_argument(
+        "--out",
+        type=Path,
+        default=None,
+        help="Destination folder (default with --latest: Desktop/Sprite/<date>)",
+    )
     ap.add_argument(
         "--date",
         action="append",
         default=[],
         dest="dates",
-        help="Creation date YYYY-MM-DD (repeatable). Required unless --list-dates.",
+        help="Last-write date YYYY-MM-DD (repeatable). Required unless --list-dates / --latest.",
+    )
+    ap.add_argument(
+        "--latest",
+        action="store_true",
+        help="Use the newest mtime day under assetbundle (min file count filter).",
     )
     ap.add_argument("--list-dates", action="store_true", help="Print date -> file count and exit")
     ap.add_argument("--types", default=DEFAULT_TYPES, help=f"AssetStudio -t (default {DEFAULT_TYPES})")
@@ -141,17 +154,31 @@ def main() -> int:
         for day, n in list_date_counts(args.ab):
             print(f"{day}\t{n}")
         return 0
+    if args.latest:
+        counts = list_date_counts(args.ab)
+        pick = next((d for d, n in counts if n >= _LATEST_MIN_FILES), None)
+        if not pick and counts:
+            pick = counts[0][0]
+        if not pick:
+            print(f"No dated bundles under {args.ab}", file=sys.stderr)
+            return 1
+        args.dates = [pick]
+        print(f"--latest -> {pick}", flush=True)
     if not args.dates:
-        print("Pass --date YYYY-MM-DD (or --list-dates)", file=sys.stderr)
+        print("Pass --date YYYY-MM-DD, --latest, or --list-dates", file=sys.stderr)
         return 2
+    dates = {str(d).strip() for d in args.dates if str(d).strip()}
     if args.out is None:
-        print("--out is required unless --list-dates", file=sys.stderr)
-        return 2
+        if args.latest or len(dates) == 1:
+            day = sorted(dates)[-1]
+            args.out = DEFAULT_SPRITE_ROOT / day
+        else:
+            print("--out is required when exporting multiple dates", file=sys.stderr)
+            return 2
     if not args.cli.is_file():
         print("CLI missing:", args.cli, file=sys.stderr)
         return 2
 
-    dates = {str(d).strip() for d in args.dates if str(d).strip()}
     files = files_for_dates(args.ab, dates)
     if not files:
         print(f"No files for dates {sorted(dates)} under {args.ab}")

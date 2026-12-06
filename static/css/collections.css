@@ -589,6 +589,33 @@ body.collections-page .bg-pattern::after{
   display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px;
   flex:1 1 100%;width:100%;min-width:0;margin:0;padding:0;
 }
+.collections-mark-hint{
+  flex:1 1 100%;margin:2px 0 0;padding:0;
+  font-size:11px;line-height:1.35;color:var(--text-muted);
+}
+.collections-paste-dialog{
+  border:1px solid var(--border-color);border-radius:var(--radius-md);
+  padding:0;background:var(--bg-modal);color:var(--text-primary);
+  max-width:min(440px,92vw);width:100%;
+  box-shadow:var(--shadow-lg);
+}
+.collections-paste-dialog::backdrop{background:rgba(0,0,0,.72)}
+.collections-paste-form{display:flex;flex-direction:column;gap:10px;padding:16px 16px 14px}
+.collections-paste-form h2{margin:0;font-size:16px;color:var(--accent-cyan)}
+.collections-paste-blurb{margin:0;font-size:12px;line-height:1.4;color:var(--text-secondary)}
+.collections-paste-form textarea{
+  width:100%;box-sizing:border-box;min-height:120px;resize:vertical;
+  padding:8px 10px;border-radius:var(--radius-sm);border:1px solid var(--border-color);
+  background:var(--bg-input);color:var(--text-primary);font:inherit;font-size:13px;
+}
+.collections-paste-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.collections-paste-lb{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary)}
+.collections-paste-lb select{
+  padding:5px 8px;border-radius:var(--radius-sm);border:1px solid var(--border-color);
+  background:var(--bg-input);color:var(--text-primary);font:inherit;font-size:12px;
+}
+.collections-btn--ghost{background:transparent}
+.collections-paste-status{margin:0;font-size:12px;color:var(--accent-gold)}
 .collections-toolbar-actions input[type=search]{
   width:min(200px,70vw);min-width:0;flex:0 1 200px;padding:7px 10px;border-radius:var(--radius-sm);
   border:1px solid var(--border-color);background:var(--bg-input);color:var(--text-primary);font:inherit;font-size:12px;
@@ -999,6 +1026,11 @@ body.collections-page .bg-pattern::after{
   background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);
   box-shadow:var(--shadow-surface);cursor:pointer;transition:var(--transition);
   color:inherit;font:inherit;overflow:visible;
+  /* Faster tap on iOS; suppress callout so long-press can set Max LB */
+  touch-action:manipulation;
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  user-select:none;
 }
 .col-card:hover{border-color:rgba(0,212,255,.45);background:var(--bg-card-hover)}
 .col-card:focus-visible{outline:2px solid rgba(0,212,255,.55);outline-offset:2px}

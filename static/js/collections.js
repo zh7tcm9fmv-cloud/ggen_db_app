@@ -82,6 +82,15 @@
       role_support: 'Support Type',
       role_durability: 'Durability Type',
       search_ph: 'Search name or ID…',
+      paste_ids: 'Paste IDs',
+      paste_title: 'Paste IDs',
+      paste_blurb: 'Paste unit or supporter IDs (comma, space, or newline). Marks matching cards on this tab.',
+      paste_lb_label: 'Mark as',
+      paste_apply: 'Apply',
+      paste_cancel: 'Cancel',
+      paste_ok: 'Marked {n} · missing {miss}',
+      paste_none: 'No matching IDs on this tab.',
+      mark_hint: 'Tap: cycle LB · long-press / Shift+click: Max LB · Alt+click: clear · Paste IDs for bulk',
       select_lb0: 'Select All (LB0)',
       select_max: 'Select All (Max LB)',
       select_limited: 'Select All Limited (LB0)',
@@ -239,6 +248,15 @@
       role_support: '支援型',
       role_durability: '耐久型',
       search_ph: '名前またはIDで検索…',
+      paste_ids: 'IDを貼付',
+      paste_title: 'IDを貼り付け',
+      paste_blurb: 'ユニット／支援のIDを貼り付け（カンマ・空白・改行）。このタブの一致カードを所持にします。',
+      paste_lb_label: '設定',
+      paste_apply: '適用',
+      paste_cancel: 'キャンセル',
+      paste_ok: '{n}件を設定 · 不明 {miss}',
+      paste_none: 'このタブに一致するIDがありません。',
+      mark_hint: 'タップ：LB切替 · 長押し／Shift+クリック：最大LB · Alt+クリック：解除 · ID貼付で一括',
       select_lb0: 'すべて選択（LB0）',
       select_max: 'すべて選択（限界突破MAX）',
       select_limited: '期間限定をすべて選択（LB0）',
@@ -396,6 +414,15 @@
       role_support: '支援型',
       role_durability: '耐久型',
       search_ph: '搜尋：名稱或 ID…',
+      paste_ids: '貼上 ID',
+      paste_title: '貼上 ID',
+      paste_blurb: '貼上單位或支援人員 ID（逗號、空白或換行）。會標記本分頁相符的卡片。',
+      paste_lb_label: '標記為',
+      paste_apply: '套用',
+      paste_cancel: '取消',
+      paste_ok: '已標記 {n} · 找不到 {miss}',
+      paste_none: '本分頁沒有相符的 ID。',
+      mark_hint: '點擊：循環突破界限 · 長按／Shift+點擊：最大突破界限 · Alt+點擊：清除 · 可貼上 ID 批次標記',
       select_lb0: '全選（LB0）',
       select_max: '全選（突破界限 MAX）',
       select_limited: '全選期間限定（LB0）',
@@ -551,6 +578,15 @@
       role_support: '支援型',
       role_durability: '耐久型',
       search_ph: '搜尋：名稱或 ID…',
+      paste_ids: '貼上 ID',
+      paste_title: '貼上 ID',
+      paste_blurb: '貼上單位或支援人員 ID（逗號、空白或換行）。會標記本分頁相符的卡片。',
+      paste_lb_label: '標記為',
+      paste_apply: '套用',
+      paste_cancel: '取消',
+      paste_ok: '已標記 {n} · 找不到 {miss}',
+      paste_none: '本分頁沒有相符的 ID。',
+      mark_hint: '點擊：循環突破界限 · 長按／Shift+點擊：最大突破界限 · Alt+點擊：清除 · 可貼上 ID 批次標記',
       select_lb0: '全選（LB0）',
       select_max: '全選（突破界限 MAX）',
       select_limited: '全選期間限定（LB0）',
@@ -705,6 +741,15 @@
       role_support: '지원형',
       role_durability: '내구형',
       search_ph: '이름 또는 ID로 검색…',
+      paste_ids: 'ID 붙여넣기',
+      paste_title: 'ID 붙여넣기',
+      paste_blurb: '유닛/서포터 ID를 붙여넣으세요（쉼표·공백·줄바꿈）. 이 탭의 일치 카드를 보유로 표시합니다.',
+      paste_lb_label: '설정',
+      paste_apply: '적용',
+      paste_cancel: '취소',
+      paste_ok: '{n}건 설정 · 없음 {miss}',
+      paste_none: '이 탭에 일치하는 ID가 없습니다.',
+      mark_hint: '탭: LB 전환 · 길게 누르기/Shift+클릭: 최대 LB · Alt+클릭: 해제 · ID 붙여넣기로 일괄',
       select_lb0: '전체 선택（LB0）',
       select_max: '전체 선택（최대 LB）',
       select_limited: '기간 한정 전체 선택（LB0）',
@@ -1488,9 +1533,16 @@
 
     var search = document.getElementById('colSearch');
     if (search) search.placeholder = t('search_ph');
+    setText('colPasteIds', t('paste_ids'));
     setText('colOwnVisible', t('select_lb0'));
     setText('colMaxVisible', t('select_max'));
     setText('colSelectLimited', t('select_limited'));
+    setText('colMarkHint', t('mark_hint'));
+    setText('colPasteTitle', t('paste_title'));
+    setText('colPasteBlurb', t('paste_blurb'));
+    setText('colPasteLbLabel', t('paste_lb_label'));
+    setText('colPasteApply', t('paste_apply'));
+    setText('colPasteCancel', t('paste_cancel'));
     setText('colClearAll', t('reset_all'));
     setText('colSaveImage', t('save_image'));
     setText('colSaveRegularLbl', t('save_image_regular'));
@@ -3401,7 +3453,14 @@
 
     var grid = document.getElementById('colGrid');
     if (grid) {
+      var suppressClickFromLongPress = false;
       grid.addEventListener('click', function (ev) {
+        if (suppressClickFromLongPress) {
+          suppressClickFromLongPress = false;
+          ev.preventDefault();
+          ev.stopPropagation();
+          return;
+        }
         var card = ev.target.closest('.col-card');
         if (!card) return;
         var id = card.getAttribute('data-id');
@@ -3416,12 +3475,198 @@
             refresh();
             return;
           }
+          /* Shift = force first form owned; Alt = clear all forms */
+          if (ev.shiftKey) {
+            var idsMax = ultVariantIds(row);
+            setUltOwnedId(row, idsMax[0] || null);
+            refresh();
+            return;
+          }
+          if (ev.altKey) {
+            setUltOwnedId(row, null);
+            refresh();
+            return;
+          }
           cycleUlt(row);
           refresh(); /* portrait may switch …01 ↔ …02 */
           return;
         }
+        if (ev.shiftKey) {
+          setLb(id, MAX_LB);
+          refresh({ patchId: id });
+          return;
+        }
+        if (ev.altKey) {
+          setLb(id, -1);
+          refresh({ patchId: id });
+          return;
+        }
         cycleLb(id);
         refresh({ patchId: id });
+      });
+
+      /* iOS / touch: long-press → Max LB (or own first Ult form) */
+      var longPressTimer = null;
+      var longPressCard = null;
+      var longPressMoved = false;
+      var longPressX = 0;
+      var longPressY = 0;
+      function clearLongPress() {
+        if (longPressTimer) {
+          clearTimeout(longPressTimer);
+          longPressTimer = null;
+        }
+        longPressCard = null;
+      }
+      grid.addEventListener(
+        'pointerdown',
+        function (ev) {
+          if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+          var card = ev.target.closest('.col-card');
+          if (!card) return;
+          if (ev.target.closest('[data-ult-alt]')) return;
+          longPressCard = card;
+          longPressMoved = false;
+          longPressX = ev.clientX || 0;
+          longPressY = ev.clientY || 0;
+          clearTimeout(longPressTimer);
+          longPressTimer = setTimeout(function () {
+            if (!longPressCard || longPressMoved) return;
+            var id = longPressCard.getAttribute('data-id');
+            var row = findRowByCardId(id);
+            suppressClickFromLongPress = true;
+            if (row && isUltRow(row)) {
+              var ids = ultVariantIds(row);
+              setUltOwnedId(row, ids[0] || null);
+              refresh();
+            } else {
+              setLb(id, MAX_LB);
+              refresh({ patchId: id });
+            }
+            try {
+              if (navigator.vibrate) navigator.vibrate(12);
+            } catch (_) {}
+            longPressCard = null;
+          }, 480);
+        },
+        { passive: true }
+      );
+      grid.addEventListener(
+        'pointermove',
+        function (ev) {
+          if (!longPressCard) return;
+          var dx = Math.abs((ev.clientX || 0) - longPressX);
+          var dy = Math.abs((ev.clientY || 0) - longPressY);
+          if (dx + dy > 12) {
+            longPressMoved = true;
+            clearLongPress();
+          }
+        },
+        { passive: true }
+      );
+      grid.addEventListener('pointerup', clearLongPress, { passive: true });
+      grid.addEventListener('pointercancel', clearLongPress, { passive: true });
+      grid.addEventListener(
+        'contextmenu',
+        function (ev) {
+          if (ev.target.closest('.col-card')) ev.preventDefault();
+        },
+        { passive: false }
+      );
+    }
+
+    function parsePasteIds(raw) {
+      var out = [];
+      var seen = Object.create(null);
+      String(raw || '')
+        .split(/[^0-9]+/)
+        .forEach(function (tok) {
+          if (!tok || tok.length < 7) return;
+          if (seen[tok]) return;
+          seen[tok] = 1;
+          out.push(tok);
+        });
+      return out;
+    }
+
+    function applyPasteIds(ids, lb) {
+      var catalog = activeList();
+      var byId = Object.create(null);
+      catalog.forEach(function (row) {
+        if (isUltRow(row)) {
+          ultVariantIds(row).forEach(function (vid) {
+            byId[vid] = row;
+          });
+          byId[String(row.id)] = row;
+        } else {
+          byId[String(row.id)] = row;
+        }
+      });
+      var n = 0;
+      var miss = 0;
+      ids.forEach(function (id) {
+        var row = byId[id];
+        if (!row) {
+          miss += 1;
+          return;
+        }
+        if (isUltRow(row)) {
+          var vids = ultVariantIds(row);
+          var pick = vids.indexOf(id) >= 0 ? id : vids[0] || null;
+          setUltOwnedId(row, pick);
+        } else {
+          setLb(row.id, lb);
+        }
+        n += 1;
+      });
+      if (n) saveOwned();
+      return { n: n, miss: miss };
+    }
+
+    var pasteBtn = document.getElementById('colPasteIds');
+    var pasteDlg = document.getElementById('colPasteDialog');
+    var pasteForm = document.getElementById('colPasteForm');
+    var pasteArea = document.getElementById('colPasteArea');
+    var pasteLb = document.getElementById('colPasteLb');
+    var pasteStatus = document.getElementById('colPasteStatus');
+    if (pasteBtn && pasteDlg) {
+      pasteBtn.addEventListener('click', function () {
+        if (pasteStatus) {
+          pasteStatus.hidden = true;
+          pasteStatus.textContent = '';
+        }
+        if (pasteArea) pasteArea.value = '';
+        if (typeof pasteDlg.showModal === 'function') pasteDlg.showModal();
+        else pasteDlg.setAttribute('open', '');
+        if (pasteArea) pasteArea.focus();
+      });
+    }
+    if (pasteForm && pasteDlg) {
+      pasteForm.addEventListener('submit', function (ev) {
+        var submitter = ev.submitter || document.activeElement;
+        var val = submitter && submitter.value ? submitter.value : 'cancel';
+        if (val === 'cancel') {
+          if (typeof pasteDlg.close === 'function') pasteDlg.close();
+          else pasteDlg.removeAttribute('open');
+          return;
+        }
+        ev.preventDefault();
+        var ids = parsePasteIds(pasteArea && pasteArea.value);
+        var lb = pasteLb ? parseInt(pasteLb.value, 10) : 0;
+        if (Number.isNaN(lb)) lb = 0;
+        var res = applyPasteIds(ids, lb);
+        if (pasteStatus) {
+          pasteStatus.hidden = false;
+          pasteStatus.textContent =
+            res.n > 0
+              ? t('paste_ok').replace('{n}', String(res.n)).replace('{miss}', String(res.miss))
+              : t('paste_none');
+        }
+        if (res.n) {
+          refresh();
+          if (typeof pasteDlg.close === 'function') pasteDlg.close();
+          else pasteDlg.removeAttribute('open');
+        }
       });
     }
 

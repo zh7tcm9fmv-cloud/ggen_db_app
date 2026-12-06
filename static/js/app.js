@@ -19951,8 +19951,7 @@ if(changed||soft)_dcSyncUnitCondSliderLabels();
 if(soft){S._dcUnitCondStackDirty=true;return}
 if(!changed&&!S._dcUnitCondStackDirty)return;
 S._dcUnitCondStackDirty=false;
-renderDcAtkUnit();
-renderDcAtkChar();
+_dcRenderAtkPanels();
 onDcParamChange();
 }
 function setDcUnitHpAtkTierIndex(i,opts){
@@ -20224,7 +20223,7 @@ try{
 const si=Math.min(Math.max(S.dc.atkSlotIndex|0,0),DC_ATK_SLOT_COUNT-1);
 if(S.dc.atkSlots&&S.dc.atkSlots[si])S.dc.atkSlots[si].unitCondPassive=true;
 }catch(_){}
-try{renderDcAtkUnit()}catch(_){}
+try{_dcRenderAtkPanels()}catch(_){}
 return true;
 }
 function _dcApplyUnitCondStatAdjustments(stats,statsNoCond,ud,cpOn){
@@ -20515,10 +20514,13 @@ return true;
 function _dcSyncCharCondPassiveFromPair(){
 const cd=S.dc.atkCharData,ud=S.dc.atkUnitData;
 if(!cd||!ud||cd._manual||ud._manual)return;
+/* Manual CP chip overrides auto until unit/char pick changes (_dcClearCharCondPassiveManual). */
+if(S.dc._dcCharCondPassiveManual)return;
 S.dc.charCondPassive=_dcShouldAutoCharCondPassive(cd,ud);
 if(!S.dc.charCondPassive){S.dc.dcSuperchargedExTier=0;S.dc._dcSuperchargedExManual=false;}
 else _dcSyncSuperchargedExTierForVigor(true);
 }
+function _dcClearCharCondPassiveManual(){S.dc._dcCharCondPassiveManual=false}
 function _dcCharGuaranteedCritActive(){
 const cd=S.dc.atkCharData;
 if(!cd||!S.dc.charCondPassive)return false;
@@ -21210,6 +21212,10 @@ onDcParamChange();
 _dcScheduleAutoFitOptionPartAndSupporter();
 }catch(_){}
 }
+function _dcRenderAtkPanels(){
+renderDcAtkUnit();
+if(S.dc&&S.dc.atkCharData)renderDcAtkChar();
+}
 function renderDcAtkUnit(){
 const area=document.getElementById('dcAtkUnitArea');
 const ud=S.dc.atkUnitData;
@@ -21519,7 +21525,7 @@ else S.dc._unitWhenAttackingCombatCpUserOff=false;
 if(!on){S.dc.unitCondStackCount=0;S.dc.unitHpAtkTierIndex=0;S.dc.unitDamageTakenDefStacks=0}
 else if(S.dc.atkUnitData)_dcInitUnitCondControls(S.dc.atkUnitData);
 _dcSyncLinkedUnitCpAndSupportCounter('cp');
-renderDcAtkUnit();renderDcAtkChar();onDcParamChange();
+_dcRenderAtkPanels();onDcParamChange();
 }
 /** Unit skill (1 turn) ATK/MOB/dealt and DEF are one skill — keep both DC flags in sync. */
 function _dcLinkUnitTurnBuffFlags(on){
@@ -21603,7 +21609,7 @@ function setDcMasterLeagueBuff(on){S.dc.masterLeagueBuff=!!on;_dcPropagateSheetB
 function setDcGrandOffensiveBuff(on){S.dc.grandOffensiveBuff=!!on;_dcPropagateSheetBuffFlagsToAllAtkSlots();renderDcAtkUnit();renderDcAtkChar();onDcParamChange()}
 function toggleDcMasterLeagueBuff(){setDcMasterLeagueBuff(!S.dc.masterLeagueBuff)}
 function toggleDcGrandOffensiveBuff(){setDcGrandOffensiveBuff(!S.dc.grandOffensiveBuff)}
-function setDcCharCondPassive(on){S.dc.charCondPassive=!!on;if(!on){S.dc.dcSuperchargedExTier=0;S.dc._dcSuperchargedExManual=false}else{S.dc._dcSuperchargedExManual=false;_dcSyncSuperchargedExTierForVigor(true)}renderDcAtkUnit();renderDcAtkChar();if(S.dc.atkCharData&&!S.dc.atkCharData._manual){_dcAutoEnableMaxDamageSkills();_dcRecalcPilotBonuses(true)}const autoV=S.dc.atkCharData&&_dcShouldAutoSuperchargedVigorOnCharCp(S.dc.atkCharData);if(on&&autoV)setDcMp('super');else if(!on&&autoV)_dcAutoSetVigor();else onDcParamChange()}
+function setDcCharCondPassive(on){S.dc.charCondPassive=!!on;S.dc._dcCharCondPassiveManual=true;if(!on){S.dc.dcSuperchargedExTier=0;S.dc._dcSuperchargedExManual=false}else{S.dc._dcSuperchargedExManual=false;_dcSyncSuperchargedExTierForVigor(true)}_dcRenderAtkPanels();if(S.dc.atkCharData&&!S.dc.atkCharData._manual){_dcAutoEnableMaxDamageSkills();_dcRecalcPilotBonuses(true)}const autoV=S.dc.atkCharData&&_dcShouldAutoSuperchargedVigorOnCharCp(S.dc.atkCharData);if(on&&autoV)setDcMp('super');else if(!on&&autoV)_dcAutoSetVigor();else onDcParamChange()}
 function setDcSuperchargedExTier(i){const cd=S.dc.atkCharData,arr=cd&&cd.ex_supercharged_tiers;if(!arr||arr.length<2)return;const n=arr.length;S.dc.dcSuperchargedExTier=Math.max(0,Math.min(Number(i)||0,n-1));S.dc._dcSuperchargedExManual=true;renderDcAtkUnit();renderDcAtkChar();if(S.dc.atkCharData&&!S.dc.atkCharData._manual){_dcAutoEnableMaxDamageSkills();_dcRecalcPilotBonuses(true)}else onDcParamChange()}
 function toggleDcUnitCondPassive(){setDcUnitCondPassive(!S.dc.unitCondPassive)}
 function toggleDcCharCondPassive(){setDcCharCondPassive(!S.dc.charCondPassive)}
@@ -23711,8 +23717,8 @@ const nk=S.dc.mpLevel;
 document.querySelectorAll('#dcMpBtns .dc-ctrl-btn').forEach(b=>b.classList.toggle('active',b.dataset.mp===nk));
 const newKey=_dcGetUnitStatKey();
 const ccpChanged=!!S.dc.charCondPassive!==prevCcp;
-if(S.dc.atkUnitData&&(newKey!==prevKey||!!S.dc.unitCondPassive!==prevUcp))renderDcAtkUnit();
-if(ccpChanged)renderDcAtkChar();
+if(S.dc.atkUnitData&&(newKey!==prevKey||!!S.dc.unitCondPassive!==prevUcp||ccpChanged))_dcRenderAtkPanels();
+else if(ccpChanged)_dcRenderAtkPanels();
 if(S.dc.atkUnitData)renderDcWeaponArea();
 if(_dcNormMpLevel(S.dc.mpLevel)==='super'){
 _dcSyncSuperchargedExTierForVigor(false);
@@ -24386,6 +24392,7 @@ S.dc.atkChar=sid;S.dc.atkCharData=d;S.dc.charStatMode='normal';S.dc.dcSupercharg
 S.dc.optionParts=[];S.dc.supporters=[];
 if(S.dc.atkUnit){void _tbEnsureOpRowsForUnit(String(S.dc.atkUnit));void _dcFetchAutofitSupporterDetails()}
 }
+_dcClearCharCondPassiveManual();
 _dcSyncCharCondPassiveFromPair();
 const autoV=S.dc.atkCharData&&_dcShouldAutoSuperchargedVigorOnCharCp(S.dc.atkCharData);
 if(autoV)setDcMp('super');
