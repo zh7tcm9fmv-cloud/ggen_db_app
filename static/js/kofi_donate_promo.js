@@ -18,7 +18,7 @@
     'ggen_kofi_promo_snooze_until',
   ];
   var MARIA_IMG = '/static/images/UI/UI_TacticalTraining_Logo_maria.webp';
-    /**
+      /**
    * Weighted featured set (60%): latest Popup batch (win_g0290) + pinned win_g8500n00100_02.webp.
    * Must also exist in PROMO_POPUP_FILES. Sync script rewrites pool + featured.
    */
@@ -27,6 +27,9 @@
     'win_g0290c00100_01.webp',
     'win_g0290c00100_02.webp',
     'win_g0290c00100_03.webp',
+    'win_g0290c00101_01.webp',
+    'win_g0290c00101_02.webp',
+    'win_g0290c00101_03.webp',
     'win_g0290c00200_01.webp',
     'win_g0290c00200_02.webp',
     'win_g0290c00200_03.webp',
@@ -52,6 +55,9 @@
     'win_g0290c00700_01.webp',
     'win_g0290c00700_02.webp',
     'win_g0290c00700_03.webp',
+    'win_g0290c00701_01.webp',
+    'win_g0290c00701_02.webp',
+    'win_g0290c00701_03.webp',
     'win_g0290c00800_01.webp',
     'win_g0290c00800_02.webp',
     'win_g0290c00800_03.webp',
@@ -101,6 +107,9 @@
     'win_g0290c00100_01.webp',
     'win_g0290c00100_02.webp',
     'win_g0290c00100_03.webp',
+    'win_g0290c00101_01.webp',
+    'win_g0290c00101_02.webp',
+    'win_g0290c00101_03.webp',
     'win_g0290c00200_01.webp',
     'win_g0290c00200_02.webp',
     'win_g0290c00200_03.webp',
@@ -126,6 +135,9 @@
     'win_g0290c00700_01.webp',
     'win_g0290c00700_02.webp',
     'win_g0290c00700_03.webp',
+    'win_g0290c00701_01.webp',
+    'win_g0290c00701_02.webp',
+    'win_g0290c00701_03.webp',
     'win_g0290c00800_01.webp',
     'win_g0290c00800_02.webp',
     'win_g0290c00800_03.webp',
