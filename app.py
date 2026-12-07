@@ -9759,6 +9759,7 @@ _LANG_DISPLAY_FALLBACK_KEYS = (
     'supporter_leader_text_map', 'supporter_active_text_map',
     'stage_text_map', 'scenario_stage_text_map', 'scenario_stage_series_text_map', 'tower_event_text_map', 'tower_stage_group_text_map', 'tower_stage_text_map', 'special_event_stage_text_map', 'item_text_map', 'profile_title_text_map',
     'stage_master_text_map', 'stage_condition_text_map', 'map_stage_condition_text_map',
+    'story_event_challenge_stage_text_map', 'event_text_map',
     'weapon_text_map', 'op_text_map', 'mission_text_map', 'ult_custom_mission_text_map', 'binder_text_map',
 )
 
@@ -11415,6 +11416,64 @@ def create_lite_scenario_event_stage_map(d):
             'event_id': normalize_id(item.get('EventId') or item.get('eventId')),
             'release_reward_set_id': normalize_id(item.get('ReleaseRewardSetId') or item.get('releaseRewardSetId')),
         }
+    return lookup
+
+
+def create_story_event_challenge_stage_map(d):
+    """m_story_event_challenge_stage → keyed by StageId (Challenge Battle stages)."""
+    lookup = {}
+    for item in extract_data_list(d):
+        if not isinstance(item, dict):
+            continue
+        sid = normalize_id(item.get('StageId') or item.get('stageId'))
+        if sid == '0':
+            continue
+        lookup[sid] = {
+            'stage_id': sid,
+            'row_id': normalize_id(item.get('Id') or item.get('id')),
+            'story_event_id': normalize_id(item.get('StoryEventId') or item.get('storyEventId')),
+            'difficulty_type_index': safe_int(
+                item.get('StoryEventChallengeDifficultyTypeIndex')
+                or item.get('storyEventChallengeDifficultyTypeIndex'),
+                0,
+            ),
+            'stage_name_lang_id': normalize_id(
+                item.get('StageNameLanguageId') or item.get('stageNameLanguageId')
+            ),
+        }
+    return lookup
+
+
+def create_story_event_map(d):
+    """m_story_event → keyed by Id."""
+    lookup = {}
+    for item in extract_data_list(d):
+        if not isinstance(item, dict):
+            continue
+        eid = normalize_id(item.get('Id') or item.get('id'))
+        if eid == '0':
+            continue
+        lookup[eid] = {
+            'event_id': normalize_id(item.get('EventId') or item.get('eventId') or eid),
+            'scenario_stage_series_id': normalize_id(
+                item.get('ScenarioStageSeriesId') or item.get('scenarioStageSeriesId')
+            ),
+        }
+    return lookup
+
+
+def create_event_title_lang_id_map(d):
+    """m_event Id → TitleLanguageId (story / FEA / etc. banner titles)."""
+    lookup = {}
+    for item in extract_data_list(d):
+        if not isinstance(item, dict):
+            continue
+        eid = normalize_id(item.get('Id') or item.get('id'))
+        if eid == '0':
+            continue
+        lid = normalize_id(item.get('TitleLanguageId') or item.get('titleLanguageId'))
+        if lid != '0':
+            lookup[eid] = lid
     return lookup
 
 
@@ -14549,6 +14608,8 @@ main_stage_series_challenge_data = load_json(os.path.join(BASE_DIR, "m_main_stag
 main_scenario_stage_challenge_data = load_json(os.path.join(BASE_DIR, "m_main_scenario_stage_challenge.json"))
 main_stage_challenge_data = load_json(os.path.join(BASE_DIR, "m_main_stage_challenge.json"))
 scenario_stage_data = load_json(os.path.join(BASE_DIR, "m_scenario_stage.json"))
+story_event_challenge_stage_data = load_json(os.path.join(BASE_DIR, "m_story_event_challenge_stage.json"))
+story_event_data = load_json(os.path.join(BASE_DIR, "m_story_event.json"))
 capturable_unit_data = load_json(os.path.join(BASE_DIR, "m_capturable_unit.json"))
 main_stage_series_challenge_layout_data = load_json(os.path.join(BASE_DIR, "m_main_stage_series_challenge_layout_adjustment.json"))
 main_stage_challenge_npc_unit_override_data = load_json(os.path.join(BASE_DIR, "m_map_npc_unit_main_stage_challenge_override.json"))
@@ -14752,6 +14813,14 @@ lite_scenario_event_stage_map = (
     create_lite_scenario_event_stage_map(lite_scenario_event_stage_data) if lite_scenario_event_stage_data else {}
 )
 scenario_stage_map = create_scenario_stage_map(scenario_stage_data) if scenario_stage_data else {}
+story_event_challenge_stage_map = (
+    create_story_event_challenge_stage_map(story_event_challenge_stage_data)
+    if story_event_challenge_stage_data else {}
+)
+story_event_map = create_story_event_map(story_event_data) if story_event_data else {}
+event_title_lang_id_by_event = (
+    create_event_title_lang_id_map(event_master_data) if event_master_data else {}
+)
 main_stage_series_challenge_map = create_main_stage_series_challenge_map(main_stage_series_challenge_data) if main_stage_series_challenge_data else {}
 main_stage_challenge_map = create_main_stage_challenge_map(main_stage_challenge_data) if main_stage_challenge_data else {}
 main_scenario_stage_challenge_map = create_main_scenario_stage_challenge_map(main_scenario_stage_challenge_data) if main_scenario_stage_challenge_data else {}
@@ -14842,6 +14911,12 @@ for _ssid, _ssrow in (scenario_stage_map or {}).items():
     _fc = normalize_id((_ssrow or {}).get('scenario_only_first_clear_reward_set_id'))
     if _fc != '0':
         scenario_stage_id_by_first_clear_set[_fc] = _ssid
+# m_stage.FirstClearRewardSetId → stage id (Story Event Challenge Battle, etc.)
+stage_id_by_first_clear_set = {}
+for _stid, _strow in (stage_map or {}).items():
+    _sfc = normalize_id((_strow or {}).get('first_clear_reward_set_id'))
+    if _sfc != '0':
+        stage_id_by_first_clear_set[_sfc] = _stid
 option_part_reward_info_map = {}
 for _op in extract_data_list(option_parts_data):
     if not isinstance(_op, dict):
@@ -16411,6 +16486,10 @@ def _load_single_lang_pack(lang_code, *, structural_only=False):
     special_event_stage_lang_text = load_json(os.path.join(lang_dir, "m_special_event_stage.json"))
     scenario_stage_lang_text = load_json(os.path.join(lang_dir, "m_scenario_stage.json"))
     scenario_stage_series_lang_text = load_json(os.path.join(lang_dir, "m_scenario_stage_series.json"))
+    story_event_challenge_stage_lang_text = load_json(
+        os.path.join(lang_dir, "m_story_event_challenge_stage.json")
+    )
+    event_lang_text = load_json(os.path.join(lang_dir, "m_event.json"))
     item_lang_text = load_json(os.path.join(lang_dir, "m_item.json"))
     profile_title_lang_text = load_json(os.path.join(lang_dir, "m_profile_title.json"))
     mission_lang_text = load_json(os.path.join(lang_dir, "m_mission.json"))
@@ -16435,6 +16514,11 @@ def _load_single_lang_pack(lang_code, *, structural_only=False):
     special_event_stage_text_map = create_lang_text_map(special_event_stage_lang_text) if special_event_stage_lang_text else {}
     scenario_stage_text_map = create_lang_text_map(scenario_stage_lang_text) if scenario_stage_lang_text else {}
     scenario_stage_series_text_map = create_lang_text_map(scenario_stage_series_lang_text) if scenario_stage_series_lang_text else {}
+    story_event_challenge_stage_text_map = (
+        create_lang_text_map(story_event_challenge_stage_lang_text)
+        if story_event_challenge_stage_lang_text else {}
+    )
+    event_text_map = create_lang_text_map(event_lang_text) if event_lang_text else {}
     item_text_map = create_lang_text_map(item_lang_text) if item_lang_text else {}
     profile_title_text_map = create_lang_text_map(profile_title_lang_text) if profile_title_lang_text else {}
     mission_text_map = create_lang_text_map(mission_lang_text) if mission_lang_text else {}
@@ -16556,7 +16640,7 @@ def _load_single_lang_pack(lang_code, *, structural_only=False):
                 si = normalize_id(item.get('Id') or item.get('id')); ri = normalize_id(item.get('ResourceId') or item.get('resourceId'))
                 if si != '0' and ri != '0': srm[si] = ri
     
-    LANG_DATA[lang_code] = {'abil_name_map': anm, 'abil_desc_map': adm, 'lineage_list': ll, 'lineage_lookup': llk, 'series_name_map': snm, 'lang_text_map': ltm, 'char_id_map': cim, 'char_text_map': ctm, 'char_ser_map': csm, 'ser_set_map': ssm, 'series_list': sl, 'skill_text_map': stm, 'skill_trait_name_fallback': skill_trait_name_fallback, 'skill_trait_desc_fallback': skill_trait_desc_fallback, 'unit_skill_name_fallback': unit_skill_name_fallback, 'unit_skill_desc_fallback': unit_skill_desc_fallback, 'unit_skill_trait_name_fallback': unit_skill_trait_name_fallback, 'unit_skill_trait_desc_fallback': unit_skill_trait_desc_fallback, 'skill_resource_map': srm, 'unit_id_map': uim, 'unit_text_map': utm, 'supporter_id_map': supp_im, 'supporter_text_map': supp_tm, 'supporter_leader_text_map': supp_leader_tm, 'supporter_active_text_map': supp_active_tm, 'stage_text_map': stage_text_map, 'scenario_stage_text_map': scenario_stage_text_map, 'scenario_stage_series_text_map': scenario_stage_series_text_map, 'tower_event_text_map': tower_event_text_map, 'tower_stage_group_text_map': tower_stage_group_text_map, 'tower_stage_text_map': tower_stage_text_map, 'special_event_stage_text_map': special_event_stage_text_map, 'item_text_map': item_text_map, 'profile_title_text_map': profile_title_text_map, 'mission_text_map': mission_text_map, 'ult_custom_mission_text_map': ult_custom_mission_text_map, 'stage_master_text_map': stage_master_text_map, 'stage_condition_text_map': stage_condition_text_map, 'map_stage_condition_text_map': map_stage_condition_text_map, 'stage_event_area_skill_name_map': stage_event_area_skill_name_map, 'stage_event_area_skill_desc_map': stage_event_area_skill_desc_map, 'weapon_text_map': wtm2, 'weapon_attr_type_labels': weapon_attr_type_labels, 'weapon_attack_type_labels': weapon_attack_type_labels, 'weapon_trait_map': wtrm, 'weapon_capability_map': wcam, 'weapon_trait_detail_map': wtdm, 'mechanism_map': mech_map, 'op_text_map': op_text_map, 'binder_text_map': binder_text_map}
+    LANG_DATA[lang_code] = {'abil_name_map': anm, 'abil_desc_map': adm, 'lineage_list': ll, 'lineage_lookup': llk, 'series_name_map': snm, 'lang_text_map': ltm, 'char_id_map': cim, 'char_text_map': ctm, 'char_ser_map': csm, 'ser_set_map': ssm, 'series_list': sl, 'skill_text_map': stm, 'skill_trait_name_fallback': skill_trait_name_fallback, 'skill_trait_desc_fallback': skill_trait_desc_fallback, 'unit_skill_name_fallback': unit_skill_name_fallback, 'unit_skill_desc_fallback': unit_skill_desc_fallback, 'unit_skill_trait_name_fallback': unit_skill_trait_name_fallback, 'unit_skill_trait_desc_fallback': unit_skill_trait_desc_fallback, 'skill_resource_map': srm, 'unit_id_map': uim, 'unit_text_map': utm, 'supporter_id_map': supp_im, 'supporter_text_map': supp_tm, 'supporter_leader_text_map': supp_leader_tm, 'supporter_active_text_map': supp_active_tm, 'stage_text_map': stage_text_map, 'scenario_stage_text_map': scenario_stage_text_map, 'scenario_stage_series_text_map': scenario_stage_series_text_map, 'tower_event_text_map': tower_event_text_map, 'tower_stage_group_text_map': tower_stage_group_text_map, 'tower_stage_text_map': tower_stage_text_map, 'special_event_stage_text_map': special_event_stage_text_map, 'story_event_challenge_stage_text_map': story_event_challenge_stage_text_map, 'event_text_map': event_text_map, 'item_text_map': item_text_map, 'profile_title_text_map': profile_title_text_map, 'mission_text_map': mission_text_map, 'ult_custom_mission_text_map': ult_custom_mission_text_map, 'stage_master_text_map': stage_master_text_map, 'stage_condition_text_map': stage_condition_text_map, 'map_stage_condition_text_map': map_stage_condition_text_map, 'stage_event_area_skill_name_map': stage_event_area_skill_name_map, 'stage_event_area_skill_desc_map': stage_event_area_skill_desc_map, 'weapon_text_map': wtm2, 'weapon_attr_type_labels': weapon_attr_type_labels, 'weapon_attack_type_labels': weapon_attack_type_labels, 'weapon_trait_map': wtrm, 'weapon_capability_map': wcam, 'weapon_trait_detail_map': wtdm, 'mechanism_map': mech_map, 'op_text_map': op_text_map, 'binder_text_map': binder_text_map}
     if lang_code != DEFAULT_LANG:
         apply_en_lang_data_fallback(LANG_DATA[lang_code], LANG_DATA.get(DEFAULT_LANG))
     print(f"  {lang_code}: {len(ctm)} chars, {len(utm)} units")
@@ -36956,6 +37040,28 @@ def _scenario_stage_acq_names(stage_id, ld):
     return st, series
 
 
+def _story_event_challenge_acq_names(stage_id, ld):
+    """Story Event Challenge Battle stage + event title (LANG m_event / challenge stage)."""
+    sid = normalize_id(stage_id)
+    chal = (story_event_challenge_stage_map or {}).get(sid) or {}
+    if not chal:
+        return '', ''
+    st_lid = normalize_id(chal.get('stage_name_lang_id'))
+    st = ''
+    if st_lid != '0':
+        st = str(((ld or {}).get('story_event_challenge_stage_text_map') or {}).get(st_lid) or '').strip()
+    se_id = normalize_id(chal.get('story_event_id'))
+    se = (story_event_map or {}).get(se_id) or {}
+    event_id = normalize_id(se.get('event_id') or se_id)
+    event_name = ''
+    title_lid = normalize_id((event_title_lang_id_by_event or {}).get(event_id) or '0')
+    if title_lid != '0':
+        event_name = str(((ld or {}).get('event_text_map') or {}).get(title_lid) or '').strip()
+    if not event_name:
+        event_name = _resolve_scenario_series_name(se.get('scenario_stage_series_id'), ld)
+    return st, event_name
+
+
 def _format_story_event_named_line(label, series, stage):
     if series and stage:
         return f'{label}: {series} — {stage}'
@@ -38342,7 +38448,8 @@ def _haro_option_part_acq_label(lc):
 def _infer_option_part_acquisition_from_rewards(opid, lc, ld):
     """When m_option_parts_acquisition_method has no row, recover sources from reward sets.
 
-    Covers Story Event first-clear, CARDDASS binder missions, and other event/missions
+    Covers Story Event first-clear, Story Event Challenge Battle first-clear,
+    CARDDASS binder missions, and other event/missions
     (e.g. Rise from the Ashes «Clear Premium Disc Battle.» → High-Performance Sensor SSR).
     """
     oid = normalize_id(opid)
@@ -38352,6 +38459,12 @@ def _infer_option_part_acquisition_from_rewards(opid, lc, ld):
         stage_id = (scenario_stage_id_by_first_clear_set or {}).get(rsid)
         if stage_id:
             st, series = _scenario_stage_acq_names(stage_id, ld)
+            methods.append(_format_story_event_named_line(_acq_type_label('16', lc), series, st))
+            continue
+        # Challenge Battle / other m_stage FirstClearRewardSetId (no acquisition_method row).
+        mstage_id = (stage_id_by_first_clear_set or {}).get(rsid)
+        if mstage_id and (story_event_challenge_stage_map or {}).get(mstage_id):
+            st, series = _story_event_challenge_acq_names(mstage_id, ld)
             methods.append(_format_story_event_named_line(_acq_type_label('16', lc), series, st))
             continue
         for m in mission_rows_by_reward_set.get(rsid) or []:
