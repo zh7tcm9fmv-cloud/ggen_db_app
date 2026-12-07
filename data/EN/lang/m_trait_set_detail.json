@@ -5548,6 +5548,10 @@
     "value": "EX Character Ability"
   },
   {
+    "id": 140100000203220101,
+    "value": "(Cond: Series) Chance Step Increase LV 1"
+  },
+  {
     "id": 140100000203230200,
     "value": "Affinity: Mobile Suit Gundam Side Story: Missing Link LV 2"
   },
@@ -11416,6 +11420,10 @@
     "value": "Composite Equipment AD SSR (Alternative Series)"
   },
   {
+    "id": 140100000407220100,
+    "value": "[Special] Weapon Container SSR (Mobile Suit Gundam Side Story: Missing Link)"
+  },
+  {
     "id": 140100000407230100,
     "value": "Limiter OFF SSR (U.C. Series)"
   },
@@ -14716,6 +14724,10 @@
     "value": "Restore MAP Weapon Ammo"
   },
   {
+    "id": 140100000611660201,
+    "value": "Restore MAP Weapon Ammo"
+  },
+  {
     "id": 140100000611670101,
     "value": "We Are Gundams!"
   },
@@ -15360,6 +15372,14 @@
     "value": "Increased DEF"
   },
   {
+    "id": 140100000613120101,
+    "value": "(Defeat Conditions) Increased DEF"
+  },
+  {
+    "id": 140100000613130101,
+    "value": "(Defeat Conditions) Increased ATK"
+  },
+  {
     "id": 140100000613140101,
     "value": "(Cond: Defeat) Increased ATK & DEF"
   },
@@ -15410,6 +15430,54 @@
   {
     "id": 140100000613220501,
     "value": "Support Defense (Counter)"
+  },
+  {
+    "id": 140100000613230101,
+    "value": "(Cond: Defeat) Increased ATK & DEF"
+  },
+  {
+    "id": 140100000613230103,
+    "value": "(Cond: Defeat) Increased ATK"
+  },
+  {
+    "id": 140100000613230104,
+    "value": "(Cond: Defeat) Increased DEF"
+  },
+  {
+    "id": 140100000613240101,
+    "value": "(Cond: Defeat) HP Restoration, Increased ATK & DEF"
+  },
+  {
+    "id": 140100000613240103,
+    "value": "(Cond: Defeat) Increased ATK"
+  },
+  {
+    "id": 140100000613240104,
+    "value": "(Cond: Defeat) Increased DEF"
+  },
+  {
+    "id": 140100000613250101,
+    "value": "(Cond: Defeat) Increased DEF"
+  },
+  {
+    "id": 140100000613250102,
+    "value": "(Cond: Defeat) Increased DEF"
+  },
+  {
+    "id": 140100000613260101,
+    "value": "HP Restoration(Single Unit) "
+  },
+  {
+    "id": 140100000613270101,
+    "value": "(Cond: Defeat) HP Restoration."
+  },
+  {
+    "id": 140100000613280101,
+    "value": "(Cond: HP) Reduced Weapon HP Consumption "
+  },
+  {
+    "id": 140100000613280201,
+    "value": "(Cond: HP) Reduced Weapon HP Consumption "
   },
   {
     "id": 140100000613290501,

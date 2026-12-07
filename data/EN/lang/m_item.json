@@ -856,6 +856,10 @@
     "value": "SSR Pale Rider Cavalry Limit Break Material"
   },
   {
+    "id": 150100171029000700,
+    "value": "SSR Todesritter Limit Break Material"
+  },
+  {
     "id": 150100171029000750,
     "value": "UR Todesritter (EX) Limit Break Material"
   },
@@ -870,6 +874,10 @@
   {
     "id": 150100171029001100,
     "value": "SR Vincent Gleissner's High Mobility Gelgoog Limit Break Material"
+  },
+  {
+    "id": 150100171029001200,
+    "value": "SR Vincent Gleissner's Geara Doga Limit Break Material"
   },
   {
     "id": 150100171029001310,
@@ -888,6 +896,10 @@
     "value": "SR Marvin Herriot's Guncannon Heavy Arms Type D Limit Break Material"
   },
   {
+    "id": 150100171029001800,
+    "value": "SSR Travis Kirkland's ZII Limit Break Material"
+  },
+  {
     "id": 150100171029002000,
     "value": "SR Liberio Lincke's Zaku II FZ (Fritz Helmet) Limit Break Material"
   },
@@ -902,6 +914,10 @@
   {
     "id": 150100171029002200,
     "value": "SR Guy Helmuth's Rick Dom II Limit Break Material"
+  },
+  {
+    "id": 150100171029002300,
+    "value": "SSR Annerose Rosenheim's Quin Mantha Limit Break Material"
   },
   {
     "id": 150100171029002350,
@@ -5816,6 +5832,18 @@
     "value": "Pale Rider (Space Type)'s Technical Journal"
   },
   {
+    "id": 150100181029000700,
+    "value": "Todesritter's Technical Journal"
+  },
+  {
+    "id": 150100181029001800,
+    "value": "Travis Kirkland's ZII's Technical Journal"
+  },
+  {
+    "id": 150100181029002300,
+    "value": "Annerose Rosenheim's Quin Mantha's Technical Journal"
+  },
+  {
     "id": 150100181031000100,
     "value": "Gundam Full Armor (Thunderbolt) Technical Journal"
   },
@@ -6802,6 +6830,14 @@
   {
     "id": 150100222000200002,
     "value": "Part 1 Unit Assembly Medal(Mobile Suit Gundam Side Story: Missing Link)"
+  },
+  {
+    "id": 150100222000210001,
+    "value": "Part 2 Boss Challenge Ticket(Mobile Suit Gundam Side Story: Missing Link)"
+  },
+  {
+    "id": 150100222000210002,
+    "value": "Part 2 Unit Assembly Medal(Mobile Suit Gundam Side Story: Missing Link)"
   },
   {
     "id": 150100222100010001,
@@ -8068,6 +8104,10 @@
     "value": "An item used to perform Limit Break on SSR Pale Rider Cavalry"
   },
   {
+    "id": 150200171029000700,
+    "value": "An item used to perform Limit Break on SSR Todesritter"
+  },
+  {
     "id": 150200171029000750,
     "value": "An item used to perform Limit Break on UR Todesritter (EX)"
   },
@@ -8082,6 +8122,10 @@
   {
     "id": 150200171029001100,
     "value": "An item used to perform Limit Break on SR Vincent Gleissner's High Mobility Gelgoog"
+  },
+  {
+    "id": 150200171029001200,
+    "value": "An item used to perform Limit Break on SR Vincent Gleissner's Geara Doga"
   },
   {
     "id": 150200171029001310,
@@ -8100,6 +8144,10 @@
     "value": "An item used to perform Limit Break on SR Marvin Herriot's Guncannon Heavy Arms Type D"
   },
   {
+    "id": 150200171029001800,
+    "value": "An item used to perform Limit Break on SSR Travis Kirkland's ZII"
+  },
+  {
     "id": 150200171029002000,
     "value": "An item used to perform Limit Break on SR Liberio Lincke's Zaku II FZ (Fritz Helmet)"
   },
@@ -8114,6 +8162,10 @@
   {
     "id": 150200171029002200,
     "value": "An item used to perform Limit Break on SR Guy Helmuth's Rick Dom II"
+  },
+  {
+    "id": 150200171029002300,
+    "value": "An item used to perform Limit Break on SSR Annerose Rosenheim's Quin Mantha"
   },
   {
     "id": 150200171029002350,
@@ -13028,6 +13080,18 @@
     "value": "Material required to develop Pale Rider (Space Type) appearing in the Development Diagram."
   },
   {
+    "id": 150200181029000700,
+    "value": "Material required to develop Todesritter appearing in the Development Diagram."
+  },
+  {
+    "id": 150200181029001800,
+    "value": "Material required to develop Travis Kirkland's ZII appearing in the Development Diagram."
+  },
+  {
+    "id": 150200181029002300,
+    "value": "Material required to develop Annerose Rosenheim's Quin Mantha appearing in the Development Diagram."
+  },
+  {
     "id": 150200181031000100,
     "value": "Material required to develop Gundam Full Armor (Thunderbolt) appearing in the Development Diagram."
   },
@@ -14014,6 +14078,14 @@
   {
     "id": 150200222000200002,
     "value": "A medal that can be obtained in the story event \"Mobile Suit Gundam Side Story: Missing Link Part 1\".\nCan be used in the Medal Unit Assembly."
+  },
+  {
+    "id": 150200222000210001,
+    "value": "A ticket needed to challenge the boss in story event \"Mobile Suit Gundam Side Story: Missing Link Part 2\"."
+  },
+  {
+    "id": 150200222000210002,
+    "value": "A medal that can be obtained in the story event \"Mobile Suit Gundam Side Story: Missing Link Part 2\".\nCan be used in the Medal Unit Assembly."
   },
   {
     "id": 150200222100010001,

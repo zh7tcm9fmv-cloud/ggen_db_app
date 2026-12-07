@@ -360,6 +360,12 @@
     "PositionNumber": 1
   },
   {
+    "Id": 733093542,
+    "GroupFormationIdxId": 1170988680,
+    "ForceNumber": 2,
+    "PositionNumber": 1
+  },
+  {
     "Id": 742284778,
     "GroupFormationIdxId": 105343357,
     "ForceNumber": 1,
@@ -2091,6 +2097,12 @@
     "Id": 4264590478,
     "GroupFormationIdxId": 1806370265,
     "ForceNumber": 2,
+    "PositionNumber": 1
+  },
+  {
+    "Id": 4270386539,
+    "GroupFormationIdxId": 1170988680,
+    "ForceNumber": 1,
     "PositionNumber": 1
   },
   {

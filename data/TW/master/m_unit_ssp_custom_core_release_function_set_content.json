@@ -4596,6 +4596,36 @@
     "TargetId": 102900051003
   },
   {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900070001,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 5,
+    "TargetId": 102900070001
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900070001,
+    "SortOrder": 2,
+    "ReleaseFunctionTypeIndex": 7,
+    "TargetId": 102900070001
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900070002,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 3,
+    "TargetId": 102900070002
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900070003,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 7,
+    "TargetId": 102900070003
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900070003,
+    "SortOrder": 2,
+    "ReleaseFunctionTypeIndex": 1,
+    "TargetId": 102900070003
+  },
+  {
     "UnitSspCustomCoreReleaseFunctionSetId": 102900090001,
     "SortOrder": 1,
     "ReleaseFunctionTypeIndex": 5,
@@ -4696,6 +4726,36 @@
     "SortOrder": 2,
     "ReleaseFunctionTypeIndex": 1,
     "TargetId": 102900110003
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900120001,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 5,
+    "TargetId": 102900120001
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900120001,
+    "SortOrder": 2,
+    "ReleaseFunctionTypeIndex": 1,
+    "TargetId": 102900120001
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900120002,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 3,
+    "TargetId": 102900120002
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900120003,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 7,
+    "TargetId": 102900120003
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900120003,
+    "SortOrder": 2,
+    "ReleaseFunctionTypeIndex": 1,
+    "TargetId": 102900120003
   },
   {
     "UnitSspCustomCoreReleaseFunctionSetId": 102900131001,
@@ -4836,6 +4896,54 @@
     "TargetId": 102900170003
   },
   {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900180001,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 5,
+    "TargetId": 102900180001
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900180001,
+    "SortOrder": 2,
+    "ReleaseFunctionTypeIndex": 1,
+    "TargetId": 102900180001
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900180002,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 1,
+    "TargetId": 102900180002
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900180003,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 7,
+    "TargetId": 102900180003
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900180003,
+    "SortOrder": 2,
+    "ReleaseFunctionTypeIndex": 1,
+    "TargetId": 102900180003
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900190001,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 5,
+    "TargetId": 102900190001
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900190002,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 3,
+    "TargetId": 102900190002
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900190003,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 7,
+    "TargetId": 102900190003
+  },
+  {
     "UnitSspCustomCoreReleaseFunctionSetId": 102900200001,
     "SortOrder": 1,
     "ReleaseFunctionTypeIndex": 5,
@@ -4966,6 +5074,36 @@
     "SortOrder": 2,
     "ReleaseFunctionTypeIndex": 1,
     "TargetId": 102900220003
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900230001,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 5,
+    "TargetId": 102900230001
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900230001,
+    "SortOrder": 2,
+    "ReleaseFunctionTypeIndex": 7,
+    "TargetId": 102900230001
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900230002,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 1,
+    "TargetId": 102900230002
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900230003,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 7,
+    "TargetId": 102900230003
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 102900230003,
+    "SortOrder": 2,
+    "ReleaseFunctionTypeIndex": 1,
+    "TargetId": 102900230003
   },
   {
     "UnitSspCustomCoreReleaseFunctionSetId": 102900240001,

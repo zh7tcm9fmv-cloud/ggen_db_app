@@ -2584,6 +2584,26 @@
     "value": "HADES SSP"
   },
   {
+    "id": 120100102900070001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100102900070002,
+    "value": "Hyper Knuckle Buster"
+  },
+  {
+    "id": 120100102900070003,
+    "value": "Incom"
+  },
+  {
+    "id": 120100102900070004,
+    "value": "HADES"
+  },
+  {
+    "id": 120100102900070090,
+    "value": "HADES SSP"
+  },
+  {
     "id": 120100102900075001,
     "value": "Beam Saber"
   },
@@ -2650,6 +2670,22 @@
   {
     "id": 120100102900110090,
     "value": "Beam Naginata SSP"
+  },
+  {
+    "id": 120100102900120001,
+    "value": "Beam Sword-Axe"
+  },
+  {
+    "id": 120100102900120002,
+    "value": "Beam Machine Gun"
+  },
+  {
+    "id": 120100102900120003,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100102900120090,
+    "value": "Beam Rifle SSP"
   },
   {
     "id": 120100102900131001,
@@ -2732,6 +2768,34 @@
     "value": "Balzac 380mm Rocket Bazooka SSP"
   },
   {
+    "id": 120100102900180001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100102900180002,
+    "value": "Mega Beam Rifle"
+  },
+  {
+    "id": 120100102900180003,
+    "value": "Clay Bazooka"
+  },
+  {
+    "id": 120100102900180004,
+    "value": "Barrage"
+  },
+  {
+    "id": 120100102900180090,
+    "value": "Mega Beam Rifle SSP"
+  },
+  {
+    "id": 120100102900190001,
+    "value": "Mega Beam Rifle"
+  },
+  {
+    "id": 120100102900190090,
+    "value": "Mega Beam Rifle SSP"
+  },
+  {
     "id": 120100102900200001,
     "value": "Heat Hawk"
   },
@@ -2782,6 +2846,26 @@
   {
     "id": 120100102900220090,
     "value": "Super-Large Heat Saber SSP"
+  },
+  {
+    "id": 120100102900230001,
+    "value": "Giant Beam Saber"
+  },
+  {
+    "id": 120100102900230002,
+    "value": "Diffuse Mega Particle Cannon"
+  },
+  {
+    "id": 120100102900230003,
+    "value": "Funnels"
+  },
+  {
+    "id": 120100102900230004,
+    "value": "Funnels"
+  },
+  {
+    "id": 120100102900230090,
+    "value": "Diffuse Mega Particle Cannon SSP"
   },
   {
     "id": 120100102900235001,

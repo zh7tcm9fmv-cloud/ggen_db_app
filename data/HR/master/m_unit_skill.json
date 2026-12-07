@@ -11,7 +11,8 @@
     "MultiTargetTypeIndex": 0,
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
-    "MultiTargetCount": 0
+    "MultiTargetCount": 0,
+    "Unknown_Col_12": ""
   },
   {
     "Id": 109900055000,
@@ -25,7 +26,8 @@
     "MultiTargetTypeIndex": 0,
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
-    "MultiTargetCount": 0
+    "MultiTargetCount": 0,
+    "Unknown_Col_12": ""
   },
   {
     "Id": 111400045000,
@@ -39,7 +41,8 @@
     "MultiTargetTypeIndex": 1,
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 3,
-    "MultiTargetCount": 1
+    "MultiTargetCount": 1,
+    "Unknown_Col_12": ""
   },
   {
     "Id": 112500155000,
@@ -53,7 +56,8 @@
     "MultiTargetTypeIndex": 0,
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
-    "MultiTargetCount": 0
+    "MultiTargetCount": 0,
+    "Unknown_Col_12": ""
   },
   {
     "Id": 114400055000,
@@ -67,7 +71,8 @@
     "MultiTargetTypeIndex": 0,
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
-    "MultiTargetCount": 0
+    "MultiTargetCount": 0,
+    "Unknown_Col_12": ""
   },
   {
     "Id": 116300015000,
@@ -81,7 +86,8 @@
     "MultiTargetTypeIndex": 0,
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
-    "MultiTargetCount": 0
+    "MultiTargetCount": 0,
+    "Unknown_Col_12": ""
   },
   {
     "Id": 117500105000,
@@ -95,7 +101,8 @@
     "MultiTargetTypeIndex": 0,
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
-    "MultiTargetCount": 0
+    "MultiTargetCount": 0,
+    "Unknown_Col_12": ""
   },
   {
     "Id": 137000595000,
@@ -109,7 +116,8 @@
     "MultiTargetTypeIndex": 0,
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
-    "MultiTargetCount": 0
+    "MultiTargetCount": 0,
+    "Unknown_Col_12": ""
   },
   {
     "Id": 137001115000,
@@ -123,7 +131,8 @@
     "MultiTargetTypeIndex": 0,
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
-    "MultiTargetCount": 0
+    "MultiTargetCount": 0,
+    "Unknown_Col_12": ""
   },
   {
     "Id": 200020100001,
@@ -137,7 +146,8 @@
     "MultiTargetTypeIndex": 0,
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
-    "MultiTargetCount": 0
+    "MultiTargetCount": 0,
+    "Unknown_Col_12": ""
   },
   {
     "Id": 200030100001,
@@ -151,7 +161,8 @@
     "MultiTargetTypeIndex": 0,
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
-    "MultiTargetCount": 0
+    "MultiTargetCount": 0,
+    "Unknown_Col_12": ""
   },
   {
     "Id": 200040100001,
@@ -165,7 +176,8 @@
     "MultiTargetTypeIndex": 0,
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
-    "MultiTargetCount": 0
+    "MultiTargetCount": 0,
+    "Unknown_Col_12": ""
   },
   {
     "Id": 200060100001,
@@ -179,7 +191,8 @@
     "MultiTargetTypeIndex": 0,
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
-    "MultiTargetCount": 0
+    "MultiTargetCount": 0,
+    "Unknown_Col_12": ""
   },
   {
     "Id": 200070100001,
@@ -193,7 +206,8 @@
     "MultiTargetTypeIndex": 0,
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
-    "MultiTargetCount": 0
+    "MultiTargetCount": 0,
+    "Unknown_Col_12": ""
   },
   {
     "Id": 200080100001,
@@ -207,7 +221,8 @@
     "MultiTargetTypeIndex": 0,
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
-    "MultiTargetCount": 0
+    "MultiTargetCount": 0,
+    "Unknown_Col_12": ""
   },
   {
     "Id": 200100100001,
@@ -221,7 +236,8 @@
     "MultiTargetTypeIndex": 0,
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
-    "MultiTargetCount": 0
+    "MultiTargetCount": 0,
+    "Unknown_Col_12": ""
   },
   {
     "Id": 200110100001,
@@ -235,7 +251,8 @@
     "MultiTargetTypeIndex": 0,
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
-    "MultiTargetCount": 0
+    "MultiTargetCount": 0,
+    "Unknown_Col_12": ""
   },
   {
     "Id": 200120100001,
@@ -249,7 +266,8 @@
     "MultiTargetTypeIndex": 0,
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
-    "MultiTargetCount": 0
+    "MultiTargetCount": 0,
+    "Unknown_Col_12": ""
   },
   {
     "Id": 200130100001,
@@ -263,6 +281,7 @@
     "MultiTargetTypeIndex": 0,
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
-    "MultiTargetCount": 0
+    "MultiTargetCount": 0,
+    "Unknown_Col_12": ""
   }
 ]

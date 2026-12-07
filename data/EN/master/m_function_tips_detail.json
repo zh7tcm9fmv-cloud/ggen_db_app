@@ -660,6 +660,11 @@
     "ImageResourceId": "tips_900019"
   },
   {
+    "Id": 900020,
+    "ContentLanguageId": 170800000000900019,
+    "ImageResourceId": "tips_900019"
+  },
+  {
     "Id": 900601,
     "ContentLanguageId": 170800000000900601,
     "ImageResourceId": "tips_900601"
@@ -1073,5 +1078,20 @@
     "Id": 970003,
     "ContentLanguageId": 170800000000970003,
     "ImageResourceId": "tips_970003"
+  },
+  {
+    "Id": 970004,
+    "ContentLanguageId": 170800000000970004,
+    "ImageResourceId": "tips_970004"
+  },
+  {
+    "Id": 970005,
+    "ContentLanguageId": 170800000000970005,
+    "ImageResourceId": "tips_970005"
+  },
+  {
+    "Id": 970006,
+    "ContentLanguageId": 170800000000970006,
+    "ImageResourceId": "tips_970006"
   }
 ]

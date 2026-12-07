@@ -11675,6 +11675,11 @@
     "TargetId": 2611400501
   },
   {
+    "UnitId": 1009000200,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 900901
+  },
+  {
     "UnitId": 1009000210,
     "AcquisitionMethodTypeIndex": 7,
     "TargetId": 2504100101
@@ -12155,6 +12160,11 @@
     "TargetId": 2611400501
   },
   {
+    "UnitId": 1009000300,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 900801
+  },
+  {
     "UnitId": 1009000310,
     "AcquisitionMethodTypeIndex": 7,
     "TargetId": 2504100101
@@ -12610,6 +12620,11 @@
     "TargetId": 2611400501
   },
   {
+    "UnitId": 1009000400,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 901001
+  },
+  {
     "UnitId": 1009000410,
     "AcquisitionMethodTypeIndex": 7,
     "TargetId": 2504100101
@@ -13063,6 +13078,11 @@
     "UnitId": 1009000410,
     "AcquisitionMethodTypeIndex": 7,
     "TargetId": 2611400501
+  },
+  {
+    "UnitId": 1009000500,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 901301
   },
   {
     "UnitId": 1009000510,
@@ -13815,6 +13835,11 @@
     "TargetId": 2611400501
   },
   {
+    "UnitId": 1009000600,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 901201
+  },
+  {
     "UnitId": 1009000610,
     "AcquisitionMethodTypeIndex": 7,
     "TargetId": 2504100101
@@ -14263,6 +14288,11 @@
     "UnitId": 1009000610,
     "AcquisitionMethodTypeIndex": 7,
     "TargetId": 2611400501
+  },
+  {
+    "UnitId": 1009000700,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 901101
   },
   {
     "UnitId": 1009000710,
@@ -14718,6 +14748,11 @@
     "UnitId": 1009000710,
     "AcquisitionMethodTypeIndex": 7,
     "TargetId": 2611400501
+  },
+  {
+    "UnitId": 1009000800,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 901501
   },
   {
     "UnitId": 1009000810,
@@ -26745,6 +26780,16 @@
     "TargetId": 2611400501
   },
   {
+    "UnitId": 1029000700,
+    "AcquisitionMethodTypeIndex": 6,
+    "TargetId": 202901
+  },
+  {
+    "UnitId": 1029000700,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
     "UnitId": 1029000750,
     "AcquisitionMethodTypeIndex": 7,
     "TargetId": 2611400301
@@ -26765,12 +26810,22 @@
     "TargetId": 2901501
   },
   {
+    "UnitId": 1029000900,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 2901701
+  },
+  {
     "UnitId": 1029001000,
     "AcquisitionMethodTypeIndex": 6,
     "TargetId": 202901
   },
   {
     "UnitId": 1029001100,
+    "AcquisitionMethodTypeIndex": 6,
+    "TargetId": 202901
+  },
+  {
+    "UnitId": 1029001200,
     "AcquisitionMethodTypeIndex": 6,
     "TargetId": 202901
   },
@@ -26798,6 +26853,16 @@
     "UnitId": 1029001700,
     "AcquisitionMethodTypeIndex": 6,
     "TargetId": 202901
+  },
+  {
+    "UnitId": 1029001800,
+    "AcquisitionMethodTypeIndex": 6,
+    "TargetId": 202901
+  },
+  {
+    "UnitId": 1029001800,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "UnitId": 1029002000,
@@ -27270,6 +27335,16 @@
     "TargetId": 202901
   },
   {
+    "UnitId": 1029002300,
+    "AcquisitionMethodTypeIndex": 6,
+    "TargetId": 202901
+  },
+  {
+    "UnitId": 1029002300,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
     "UnitId": 1029002350,
     "AcquisitionMethodTypeIndex": 7,
     "TargetId": 2611400301
@@ -27315,6 +27390,11 @@
     "TargetId": 2901103
   },
   {
+    "UnitId": 1029002400,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 2901203
+  },
+  {
     "UnitId": 1029002500,
     "AcquisitionMethodTypeIndex": 6,
     "TargetId": 202901
@@ -27323,6 +27403,16 @@
     "UnitId": 1029002500,
     "AcquisitionMethodTypeIndex": 16,
     "TargetId": 2901401
+  },
+  {
+    "UnitId": 1029002500,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 2901601
+  },
+  {
+    "UnitId": 1029002500,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 2901801
   },
   {
     "UnitId": 1029002600,
@@ -27353,6 +27443,11 @@
     "UnitId": 1029002600,
     "AcquisitionMethodTypeIndex": 16,
     "TargetId": 2901003
+  },
+  {
+    "UnitId": 1029002600,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 2901303
   },
   {
     "UnitId": 1029002700,

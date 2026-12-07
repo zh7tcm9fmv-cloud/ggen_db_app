@@ -1780,6 +1780,11 @@
     "AbilityId": 1000301
   },
   {
+    "MapNpcUnitAbilitySetId": 20000001029002301,
+    "SortOrder": 1,
+    "AbilityId": 1002102
+  },
+  {
     "MapNpcUnitAbilitySetId": 20000001031000101,
     "SortOrder": 1,
     "AbilityId": 1000403
@@ -5468,6 +5473,31 @@
     "MapNpcUnitAbilitySetId": 20290181029000101,
     "SortOrder": 2,
     "AbilityId": 5107802
+  },
+  {
+    "MapNpcUnitAbilitySetId": 20290501029002301,
+    "SortOrder": 1,
+    "AbilityId": 1002105
+  },
+  {
+    "MapNpcUnitAbilitySetId": 20290501095003201,
+    "SortOrder": 1,
+    "AbilityId": 1000401
+  },
+  {
+    "MapNpcUnitAbilitySetId": 20290501095003201,
+    "SortOrder": 2,
+    "AbilityId": 1002103
+  },
+  {
+    "MapNpcUnitAbilitySetId": 20290501095003401,
+    "SortOrder": 1,
+    "AbilityId": 1002103
+  },
+  {
+    "MapNpcUnitAbilitySetId": 20290601029000701,
+    "SortOrder": 1,
+    "AbilityId": 5106209
   },
   {
     "MapNpcUnitAbilitySetId": 20330062022000101,

@@ -6480,6 +6480,11 @@
     "TargetId": 2611400501
   },
   {
+    "CharacterId": 1029000701,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
     "CharacterId": 1029000800,
     "AcquisitionMethodTypeIndex": 18,
     "TargetId": 1029000800

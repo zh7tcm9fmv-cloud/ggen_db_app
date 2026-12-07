@@ -16,7 +16,8 @@
     "MotifId": 0,
     "MotifTypeIndex": 0,
     "RankingTopPercentileDisplayScoreThreshold": 0,
-    "IsSkipShopReset": false
+    "IsSkipShopReset": false,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300002,
@@ -35,7 +36,8 @@
     "MotifId": 0,
     "MotifTypeIndex": 0,
     "RankingTopPercentileDisplayScoreThreshold": 0,
-    "IsSkipShopReset": false
+    "IsSkipShopReset": false,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300003,
@@ -54,7 +56,8 @@
     "MotifId": 0,
     "MotifTypeIndex": 0,
     "RankingTopPercentileDisplayScoreThreshold": 0,
-    "IsSkipShopReset": false
+    "IsSkipShopReset": false,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300004,
@@ -73,7 +76,8 @@
     "MotifId": 0,
     "MotifTypeIndex": 0,
     "RankingTopPercentileDisplayScoreThreshold": 0,
-    "IsSkipShopReset": false
+    "IsSkipShopReset": false,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300005,
@@ -92,7 +96,8 @@
     "MotifId": 0,
     "MotifTypeIndex": 0,
     "RankingTopPercentileDisplayScoreThreshold": 0,
-    "IsSkipShopReset": false
+    "IsSkipShopReset": false,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300006,
@@ -111,7 +116,8 @@
     "MotifId": 0,
     "MotifTypeIndex": 0,
     "RankingTopPercentileDisplayScoreThreshold": 0,
-    "IsSkipShopReset": false
+    "IsSkipShopReset": false,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300007,
@@ -130,7 +136,8 @@
     "MotifId": 0,
     "MotifTypeIndex": 0,
     "RankingTopPercentileDisplayScoreThreshold": 0,
-    "IsSkipShopReset": false
+    "IsSkipShopReset": false,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300008,
@@ -149,7 +156,8 @@
     "MotifId": 0,
     "MotifTypeIndex": 0,
     "RankingTopPercentileDisplayScoreThreshold": 0,
-    "IsSkipShopReset": false
+    "IsSkipShopReset": false,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300009,
@@ -168,7 +176,8 @@
     "MotifId": 0,
     "MotifTypeIndex": 0,
     "RankingTopPercentileDisplayScoreThreshold": 0,
-    "IsSkipShopReset": false
+    "IsSkipShopReset": false,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300010,
@@ -187,7 +196,8 @@
     "MotifId": 300010,
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
-    "IsSkipShopReset": false
+    "IsSkipShopReset": false,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300011,
@@ -206,7 +216,8 @@
     "MotifId": 300011,
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
-    "IsSkipShopReset": false
+    "IsSkipShopReset": false,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300012,
@@ -225,7 +236,8 @@
     "MotifId": 300012,
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
-    "IsSkipShopReset": false
+    "IsSkipShopReset": false,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300013,
@@ -244,7 +256,8 @@
     "MotifId": 300013,
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
-    "IsSkipShopReset": true
+    "IsSkipShopReset": true,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300014,
@@ -263,7 +276,8 @@
     "MotifId": 300014,
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
-    "IsSkipShopReset": false
+    "IsSkipShopReset": false,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300015,
@@ -282,7 +296,8 @@
     "MotifId": 300015,
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
-    "IsSkipShopReset": false
+    "IsSkipShopReset": false,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300016,
@@ -301,7 +316,8 @@
     "MotifId": 300016,
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
-    "IsSkipShopReset": false
+    "IsSkipShopReset": false,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300017,
@@ -320,7 +336,8 @@
     "MotifId": 300017,
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
-    "IsSkipShopReset": false
+    "IsSkipShopReset": false,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300018,
@@ -339,7 +356,8 @@
     "MotifId": 300018,
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
-    "IsSkipShopReset": true
+    "IsSkipShopReset": true,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300019,
@@ -358,7 +376,8 @@
     "MotifId": 300019,
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
-    "IsSkipShopReset": false
+    "IsSkipShopReset": false,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300020,
@@ -377,7 +396,8 @@
     "MotifId": 300020,
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
-    "IsSkipShopReset": false
+    "IsSkipShopReset": false,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300021,
@@ -396,7 +416,8 @@
     "MotifId": 300021,
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
-    "IsSkipShopReset": false
+    "IsSkipShopReset": false,
+    "Unknown_Col_17": 0
   },
   {
     "EventId": 300022,
@@ -415,6 +436,7 @@
     "MotifId": 300022,
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
-    "IsSkipShopReset": false
+    "IsSkipShopReset": false,
+    "Unknown_Col_17": 0
   }
 ]

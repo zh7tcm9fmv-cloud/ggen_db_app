@@ -714,6 +714,12 @@
     "TitleLanguageId": 170700000000900006
   },
   {
+    "FunctionTipsDetailSetId": 9001,
+    "FunctionTipsDetailId": 900020,
+    "SortOrder": 7,
+    "TitleLanguageId": 170700000000900019
+  },
+  {
     "FunctionTipsDetailSetId": 9002,
     "FunctionTipsDetailId": 900007,
     "SortOrder": 1,
@@ -1366,5 +1372,23 @@
     "FunctionTipsDetailId": 970003,
     "SortOrder": 3,
     "TitleLanguageId": 170700000000970003
+  },
+  {
+    "FunctionTipsDetailSetId": 9702,
+    "FunctionTipsDetailId": 970004,
+    "SortOrder": 2,
+    "TitleLanguageId": 170700000000970004
+  },
+  {
+    "FunctionTipsDetailSetId": 9702,
+    "FunctionTipsDetailId": 970005,
+    "SortOrder": 3,
+    "TitleLanguageId": 170700000000970005
+  },
+  {
+    "FunctionTipsDetailSetId": 9702,
+    "FunctionTipsDetailId": 970006,
+    "SortOrder": 1,
+    "TitleLanguageId": 170700000000970006
   }
 ]

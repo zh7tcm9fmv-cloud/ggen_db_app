@@ -437,7 +437,7 @@
   },
   {
     "id": 110200001029000750,
-    "value": "The final form of the Pale Rider, which served as a test model for the EXAM-derived HADES system.\nAfter being captured by Zeon remnants, the machine underwent ten years' worth of upgrades before being handed over to Neo Zeon.\nThe head and main block were preserved in order to fully capitalize on the impossible to analyze HADES system.\nThe rest of the machine was modified to the point of being a completely different MS.\nWhile the original machine used a semi-monocoque construction, this made it difficult to enhance its strength and mobility, so it has been replaced by a movable frame plus external structures.\nTo better utilize the Hades system, it was equipped with special equipment such as incoms, tri-blades, and hidden arms which could be independently controlled to increase its fighting strength.\nThe machine's name and model number were changed when it was renovated by the Neo Zeon forces and Anaheim Electronics.\nIts new name means \"Knight of Death,\" another name for the \"Pale Rider\" described in the Book of Revelation."
+    "value": "The final form of the Pale Rider, which served as a test model for the EXAM-derived HADES system.\nAfter being captured by Zeon remnants, the machine underwent ten years' worth of upgrades before being handed over to Neo Zeon.\nThe head and main block were preserved in order to fully capitalize on the impossible to analyze HADES system.\nThe rest of the machine was modified to the point of being a completely different MS.\nWhile the original machine used a semi-monocoque construction, this made it difficult to enhance its strength and mobility, so it has been replaced by a movable frame plus external structures.\nTo better utilize the HADES system, it was equipped with special equipment such as incoms, tri-blades, and hidden arms which could be independently controlled to increase its fighting strength.\nThe machine's name and model number were changed when it was renovated by the Neo Zeon forces and Anaheim Electronics.\nIts new name means \"Knight of Death,\" another name for the \"Pale Rider\" described in the Book of Revelation."
   },
   {
     "id": 110200001029000900,
@@ -450,6 +450,10 @@
   {
     "id": 110200001029001100,
     "value": "A variation of the Gelgoog, a Principality of Zeon general-purpose mass-produced mobile suit.\nIt is equipped with a high-mobility backpack, which lets it execute hit-and-run tactics with lethal efficiency.\nThis machine was used primarily by ace and veteran pilots.\nSome units of the High Mobility Gelgoog were assigned to the ace team known as the Chimera Corps prior to the Battle of A Baoa Qu.\nThese machines received a variety of modifications at the request of the Chimera Corps.\nThis one was an extra unit remodeled as per Johnny Ridden's directions, and then donated to the Marchosias Team, where it became Vincent Gleissner's personal machine."
+  },
+  {
+    "id": 110200001029001200,
+    "value": "Among the first mobile suits deployed from the primary mobile suit series of Char's Newborn Neo Zeon Forces.\nAlthough the Geara Doga was already considered outdated by the time of its completion, its basic performance remained on par with the Jegan, the Federation Forces' primary mobile suit of the same era.\nA blade antenna is mounted atop ace pilot Vincent Gleissner's personal machine."
   },
   {
     "id": 110200001029001300,
@@ -466,6 +470,10 @@
   {
     "id": 110200001029001700,
     "value": "A prototype developed during the mass production of the Federation Forces medium-range mobile suit Guncannon.\nIt has enhanced weapons and armor for increased efficiency when serving as the core of a team formation.\nIts 240mm cannons have improved firepower and ammunition supply to produce less recoil when firing in order to make it a more reliable support machine.\nWhile the Guncannon Heavy Arms Type on which it is based suffered from reduced mobility due to its increased weight, the extra thrusters on this machine's legs and backpack make it as mobile as a general-purpose MS.\nVery few of these machines were produced, but one was assigned to the Slave Wraith special forces team."
+  },
+  {
+    "id": 110200001029001800,
+    "value": "A successor to the Zeta Gundam developed under Project Zeta.\nThe deformation mechanism was simplified, improving production efficiency and handling.\nWith its production and performance-related issues resolved, the ZII was finally ready for practical use.\nHowever, development on the more versatile ZZ Gundam was prioritized instead, and the project was shelved, producing only a high-performance prototype.\nAfter it was deployed in the First Neo Zeon War, Anaheim kept the ZII in storage, but Travis Kirkland leveraged his connections with the company behind the scenes, having it diverted into his private possession at great expense.\nWhile it was painted in new colors, its basic performance remains unchanged."
   },
   {
     "id": 110200001029002000,

@@ -9097,7 +9097,7 @@
   },
   {
     "id": 141200000203050101,
-    "value": "When piloting units with the specified tags and series,\napply ATK and DEF Up 3%\nto all units in the same squad with the specified tags and series. (Permanent)"
+    "value": "When piloting units with the specified tags and series,\napply ATK and DEF Up 3%\nto all units in the same squad with the specified tags and series (Permanent)."
   },
   {
     "id": 141200000203050201,
@@ -9346,6 +9346,10 @@
   {
     "id": 141200000203210104,
     "value": ""
+  },
+  {
+    "id": 141200000203220101,
+    "value": "When piloting units from specified series,\nChance Step +1 time(s)"
   },
   {
     "id": 141200000203230201,
@@ -15884,6 +15888,18 @@
     "value": "Increase DEF by 5%."
   },
   {
+    "id": 141200000407220101,
+    "value": "Increase special weapon Power by 10%."
+  },
+  {
+    "id": 141200000407220102,
+    "value": "When the equipped unit is Pale Rider (Ground Type), Pale Rider (Space Type), or Todesritter (Durability Type),\nincrease own special weapon Power by an additional 2%\nand decrease own DEF by 2%."
+  },
+  {
+    "id": 141200000407220103,
+    "value": ""
+  },
+  {
     "id": 141200000407230101,
     "value": "Increase ATK by 10%."
   },
@@ -19756,6 +19772,10 @@
     "value": "At the beginning of the turn, restore MAP Weapon ammo by 1."
   },
   {
+    "id": 141200000611660201,
+    "value": "At the beginning of the turn, restore MAP Weapon ammo by 2."
+  },
+  {
     "id": 141200000611670101,
     "value": "Increase squad ATK and DEF by 50%."
   },
@@ -20688,6 +20708,14 @@
     "value": "Increase DEF by 300%."
   },
   {
+    "id": 141200000613120101,
+    "value": "When Vincent Gleissner in your squad is destroyed:\nIncrease own DEF by 200%."
+  },
+  {
+    "id": 141200000613130101,
+    "value": "When Travis Kirkland in your squad is destroyed:\nIncrease own ATK by 100%."
+  },
+  {
     "id": 141200000613140101,
     "value": "When Yurin L'Ciel in your squad is defeated,\nincrease own ATK and DEF by 100%."
   },
@@ -20746,6 +20774,66 @@
   {
     "id": 141200000613220503,
     "value": "When executing Support Defense.\nReduce damage taken by 80%."
+  },
+  {
+    "id": 141200000613230101,
+    "value": "When Vincent Gleissner in your squad is defeated,\nincrease own ATK and DEF by 100%."
+  },
+  {
+    "id": 141200000613230102,
+    "value": ""
+  },
+  {
+    "id": 141200000613230103,
+    "value": "Increase ATK by 100%."
+  },
+  {
+    "id": 141200000613230104,
+    "value": "Increase DEF by 100%."
+  },
+  {
+    "id": 141200000613240101,
+    "value": "When your squad's Travis Kirkland is defeated,\nincrease own ATK and DEF by 100%.\nAt the start of every turn, restore Chloe Croce and Vincent Gleissner's HP by 30%."
+  },
+  {
+    "id": 141200000613240102,
+    "value": ""
+  },
+  {
+    "id": 141200000613240103,
+    "value": "Increase ATK by 100%."
+  },
+  {
+    "id": 141200000613240104,
+    "value": "Increase DEF by 100%."
+  },
+  {
+    "id": 141200000613240105,
+    "value": ""
+  },
+  {
+    "id": 141200000613250101,
+    "value": "When Vincent Gleissner in your squad is defeated,\nincrease own DEF by 200%."
+  },
+  {
+    "id": 141200000613250102,
+    "value": "Increase DEF by 200%."
+  },
+  {
+    "id": 141200000613260101,
+    "value": "At the start of every turn, restores Chloe Croce HP by 20%"
+  },
+  {
+    "id": 141200000613270101,
+    "value": "At the start of every turn, restores Chloe Croce and Vincent Gleissner's HP by 30%"
+  },
+  {
+    "id": 141200000613280101,
+    "value": "When HP is 25% or below,\nreduce own weapon HP consumption by 5%."
+  },
+  {
+    "id": 141200000613280201,
+    "value": "When HP is 25% or below,\nreduce own weapon HP consumption by 10%."
   },
   {
     "id": 141200000613290501,

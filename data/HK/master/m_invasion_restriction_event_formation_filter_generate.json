@@ -2928,6 +2928,12 @@
     "Value": 1210002600
   },
   {
+    "Id": 970725039,
+    "InvasionRestrictionEventRestrictionLevelId": 902000010402,
+    "FormationFilterTypeIndex": 1,
+    "Value": 1029002300
+  },
+  {
     "Id": 971349381,
     "InvasionRestrictionEventRestrictionLevelId": 902000010503,
     "FormationFilterTypeIndex": 1,
@@ -3328,6 +3334,12 @@
     "InvasionRestrictionEventRestrictionLevelId": 902000010502,
     "FormationFilterTypeIndex": 1,
     "Value": 1370010700
+  },
+  {
+    "Id": 1068558473,
+    "InvasionRestrictionEventRestrictionLevelId": 902000010503,
+    "FormationFilterTypeIndex": 1,
+    "Value": 1029001800
   },
   {
     "Id": 1068825149,
@@ -4000,6 +4012,12 @@
     "InvasionRestrictionEventRestrictionLevelId": 902000010702,
     "FormationFilterTypeIndex": 1,
     "Value": 1705005500
+  },
+  {
+    "Id": 1275237168,
+    "InvasionRestrictionEventRestrictionLevelId": 902000010401,
+    "FormationFilterTypeIndex": 1,
+    "Value": 1029002300
   },
   {
     "Id": 1276607715,
@@ -4810,6 +4828,12 @@
     "InvasionRestrictionEventRestrictionLevelId": 902000010403,
     "FormationFilterTypeIndex": 1,
     "Value": 1200003300
+  },
+  {
+    "Id": 1522069389,
+    "InvasionRestrictionEventRestrictionLevelId": 902000010503,
+    "FormationFilterTypeIndex": 1,
+    "Value": 1029000700
   },
   {
     "Id": 1522288726,
@@ -6202,6 +6226,12 @@
     "InvasionRestrictionEventRestrictionLevelId": 902000010601,
     "FormationFilterTypeIndex": 1,
     "Value": 1007000510
+  },
+  {
+    "Id": 1943128623,
+    "InvasionRestrictionEventRestrictionLevelId": 902000010501,
+    "FormationFilterTypeIndex": 1,
+    "Value": 1029001800
   },
   {
     "Id": 1943686412,
@@ -8520,6 +8550,12 @@
     "Value": 1305000350
   },
   {
+    "Id": 2685824364,
+    "InvasionRestrictionEventRestrictionLevelId": 902000010502,
+    "FormationFilterTypeIndex": 1,
+    "Value": 1029001800
+  },
+  {
     "Id": 2686401995,
     "InvasionRestrictionEventRestrictionLevelId": 902000010602,
     "FormationFilterTypeIndex": 1,
@@ -9448,6 +9484,12 @@
     "InvasionRestrictionEventRestrictionLevelId": 902000010602,
     "FormationFilterTypeIndex": 1,
     "Value": 1007000600
+  },
+  {
+    "Id": 3002162760,
+    "InvasionRestrictionEventRestrictionLevelId": 902000010502,
+    "FormationFilterTypeIndex": 1,
+    "Value": 1029000700
   },
   {
     "Id": 3011328303,
@@ -10386,6 +10428,12 @@
     "Value": 1055000400
   },
   {
+    "Id": 3299160442,
+    "InvasionRestrictionEventRestrictionLevelId": 902000010403,
+    "FormationFilterTypeIndex": 1,
+    "Value": 1029002300
+  },
+  {
     "Id": 3301093567,
     "InvasionRestrictionEventRestrictionLevelId": 902000010603,
     "FormationFilterTypeIndex": 1,
@@ -10522,6 +10570,12 @@
     "InvasionRestrictionEventRestrictionLevelId": 902000010403,
     "FormationFilterTypeIndex": 1,
     "Value": 1125001500
+  },
+  {
+    "Id": 3337090727,
+    "InvasionRestrictionEventRestrictionLevelId": 902000010501,
+    "FormationFilterTypeIndex": 1,
+    "Value": 1029000700
   },
   {
     "Id": 3337661574,

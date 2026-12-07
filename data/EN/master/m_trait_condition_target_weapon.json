@@ -2,121 +2,145 @@
   {
     "Id": 1,
     "WeaponAttributeTypes": "1",
-    "AttackAttributeTypes": ""
+    "AttackAttributeTypes": "",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 2,
     "WeaponAttributeTypes": "1",
-    "AttackAttributeTypes": ""
+    "AttackAttributeTypes": "",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 3,
     "WeaponAttributeTypes": "1",
-    "AttackAttributeTypes": ""
+    "AttackAttributeTypes": "",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 4,
     "WeaponAttributeTypes": "1",
-    "AttackAttributeTypes": ""
+    "AttackAttributeTypes": "",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 5,
     "WeaponAttributeTypes": "2",
-    "AttackAttributeTypes": ""
+    "AttackAttributeTypes": "",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 6,
     "WeaponAttributeTypes": "2",
-    "AttackAttributeTypes": ""
+    "AttackAttributeTypes": "",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 7,
     "WeaponAttributeTypes": "2",
-    "AttackAttributeTypes": ""
+    "AttackAttributeTypes": "",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 8,
     "WeaponAttributeTypes": "2",
-    "AttackAttributeTypes": ""
+    "AttackAttributeTypes": "",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 9,
     "WeaponAttributeTypes": "3",
-    "AttackAttributeTypes": ""
+    "AttackAttributeTypes": "",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 10,
     "WeaponAttributeTypes": "3",
-    "AttackAttributeTypes": ""
+    "AttackAttributeTypes": "",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 11,
     "WeaponAttributeTypes": "3",
-    "AttackAttributeTypes": ""
+    "AttackAttributeTypes": "",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 12,
     "WeaponAttributeTypes": "3",
-    "AttackAttributeTypes": ""
+    "AttackAttributeTypes": "",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 13,
     "WeaponAttributeTypes": "4",
-    "AttackAttributeTypes": ""
+    "AttackAttributeTypes": "",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 14,
     "WeaponAttributeTypes": "4",
-    "AttackAttributeTypes": ""
+    "AttackAttributeTypes": "",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 15,
     "WeaponAttributeTypes": "4",
-    "AttackAttributeTypes": ""
+    "AttackAttributeTypes": "",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 16,
     "WeaponAttributeTypes": "4",
-    "AttackAttributeTypes": ""
+    "AttackAttributeTypes": "",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 17,
     "WeaponAttributeTypes": "0",
-    "AttackAttributeTypes": "1"
+    "AttackAttributeTypes": "1",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 18,
     "WeaponAttributeTypes": "0",
-    "AttackAttributeTypes": "2"
+    "AttackAttributeTypes": "2",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 19,
     "WeaponAttributeTypes": "0",
-    "AttackAttributeTypes": ""
+    "AttackAttributeTypes": "",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 20,
     "WeaponAttributeTypes": "2,3",
-    "AttackAttributeTypes": ""
+    "AttackAttributeTypes": "",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 21,
     "WeaponAttributeTypes": "1,2",
-    "AttackAttributeTypes": ""
+    "AttackAttributeTypes": "",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 22,
     "WeaponAttributeTypes": "1",
-    "AttackAttributeTypes": "1"
+    "AttackAttributeTypes": "1",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 23,
     "WeaponAttributeTypes": "",
-    "AttackAttributeTypes": "3"
+    "AttackAttributeTypes": "3",
+    "Unknown_Col_3": ""
   },
   {
     "Id": 24,
     "WeaponAttributeTypes": "1,2",
-    "AttackAttributeTypes": "1"
+    "AttackAttributeTypes": "1",
+    "Unknown_Col_3": ""
   }
 ]

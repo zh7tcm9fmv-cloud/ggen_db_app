@@ -11,7 +11,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 102900075012,
@@ -25,7 +27,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 3,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 109900055081,
@@ -39,7 +43,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 18
+    "TargetWeaponConditionId": 18,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 109900055082,
@@ -53,7 +59,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 3,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 111400045011,
@@ -67,7 +75,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 112500155071,
@@ -81,7 +91,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 112500155072,
@@ -95,7 +107,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 114400055011,
@@ -109,7 +123,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 114400055012,
@@ -123,7 +139,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 116300015011,
@@ -137,7 +155,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 116300015012,
@@ -151,7 +171,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 11,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 117500105011,
@@ -165,7 +187,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 117500105012,
@@ -179,7 +203,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 3,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 117500105013,
@@ -193,7 +219,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 1000005,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 117500105014,
@@ -207,7 +235,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 137000595011,
@@ -221,7 +251,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 137000595012,
@@ -235,7 +267,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 137001115011,
@@ -249,7 +283,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 137001115012,
@@ -263,7 +299,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 3,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 200020100011,
@@ -277,7 +315,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 200030100011,
@@ -291,7 +331,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 200040100011,
@@ -305,7 +347,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 200060100011,
@@ -319,7 +363,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 200070100011,
@@ -333,7 +379,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 200080100011,
@@ -347,7 +395,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 200100100011,
@@ -361,7 +411,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 7,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 200110100011,
@@ -375,7 +427,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 3,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 200120100011,
@@ -389,7 +443,9 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   },
   {
     "Id": 200130100011,
@@ -403,6 +459,8 @@
     "IsDisplayUpDown": false,
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
-    "TargetWeaponConditionId": 0
+    "TargetWeaponConditionId": 0,
+    "Unknown_Col_12": 0,
+    "Unknown_Col_13": 0
   }
 ]

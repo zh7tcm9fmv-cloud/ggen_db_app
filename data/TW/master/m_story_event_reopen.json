@@ -42,6 +42,13 @@
     "OverrideFunctionTipsId": 0
   },
   {
+    "StoryEventId": 200009,
+    "ScheduleId": 2612059902,
+    "DailyBossSkipCountLimit": 0,
+    "SortOrder": 261205,
+    "OverrideFunctionTipsId": 9702
+  },
+  {
     "StoryEventId": 200010,
     "ScheduleId": 2607109903,
     "DailyBossSkipCountLimit": 0,

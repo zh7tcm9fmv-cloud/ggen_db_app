@@ -360,6 +360,11 @@
     "CharacterId": 1029000100
   },
   {
+    "CharacterCollectionBookId": 2900002,
+    "DisplayPriority": 1029000101,
+    "CharacterId": 1029000101
+  },
+  {
     "CharacterCollectionBookId": 2900003,
     "DisplayPriority": 1029000200,
     "CharacterId": 1029000200
@@ -383,6 +388,11 @@
     "CharacterCollectionBookId": 2900007,
     "DisplayPriority": 1029000700,
     "CharacterId": 1029000700
+  },
+  {
+    "CharacterCollectionBookId": 2900008,
+    "DisplayPriority": 1029000701,
+    "CharacterId": 1029000701
   },
   {
     "CharacterCollectionBookId": 2900009,

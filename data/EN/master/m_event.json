@@ -611,6 +611,19 @@
     "EventTopDisplayPriority": 26114002
   },
   {
+    "Id": 200021,
+    "EventTypeIndex": 2,
+    "ResourceId": "se_banner_200021",
+    "ScheduleId": 2612051302,
+    "ChallengeScheduleId": 2612051301,
+    "EventBonusSetId": 200021,
+    "PickupRewardSetId": 36200021000000,
+    "TitleLanguageId": 250100000000200021,
+    "PointItemId": 222000210001,
+    "ShopId": 0,
+    "EventTopDisplayPriority": 26120501
+  },
+  {
     "Id": 210001,
     "EventTypeIndex": 4,
     "ResourceId": "me_banner_210001",

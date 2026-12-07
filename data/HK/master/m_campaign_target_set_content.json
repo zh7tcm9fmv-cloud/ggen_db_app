@@ -168,6 +168,27 @@
     "TransitionId": 50000021701101
   },
   {
+    "Id": 126120501,
+    "CampaignTargetSetId": 126120501,
+    "CampaignTargetTypeIndex": 13,
+    "TargetId": 2901801,
+    "TransitionId": 50000002901101
+  },
+  {
+    "Id": 126120502,
+    "CampaignTargetSetId": 126120502,
+    "CampaignTargetTypeIndex": 13,
+    "TargetId": 2901801,
+    "TransitionId": 50000002901101
+  },
+  {
+    "Id": 126120503,
+    "CampaignTargetSetId": 126120503,
+    "CampaignTargetTypeIndex": 13,
+    "TargetId": 2901801,
+    "TransitionId": 50000002901101
+  },
+  {
     "Id": 12504300101,
     "CampaignTargetSetId": 125043001,
     "CampaignTargetTypeIndex": 4,

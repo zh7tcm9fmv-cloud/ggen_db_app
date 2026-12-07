@@ -1278,6 +1278,33 @@
     "TargetRewardSetId": 0
   },
   {
+    "Id": 126120501,
+    "CampaignEffectTypeIndex": 2,
+    "Value": 1000,
+    "CampaignEffectCalcTypeIndex": 1,
+    "CampaignEffectTargetTypeIndex": 3,
+    "CampaignEffectTargetSetId": 126120501,
+    "TargetRewardSetId": 0
+  },
+  {
+    "Id": 126120502,
+    "CampaignEffectTypeIndex": 7,
+    "Value": 1000,
+    "CampaignEffectCalcTypeIndex": 1,
+    "CampaignEffectTargetTypeIndex": 3,
+    "CampaignEffectTargetSetId": 126120502,
+    "TargetRewardSetId": 0
+  },
+  {
+    "Id": 126120503,
+    "CampaignEffectTypeIndex": 2,
+    "Value": 1000,
+    "CampaignEffectCalcTypeIndex": 1,
+    "CampaignEffectTargetTypeIndex": 4,
+    "CampaignEffectTargetSetId": 126120503,
+    "TargetRewardSetId": 0
+  },
+  {
     "Id": 425105001,
     "CampaignEffectTypeIndex": 5,
     "Value": 1,

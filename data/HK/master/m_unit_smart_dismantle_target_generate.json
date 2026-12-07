@@ -366,6 +366,12 @@
     "WeaponEnhancementStep": 0
   },
   {
+    "MainUnitId": 1029000700,
+    "Exp": 50000,
+    "LimitBreakStep": 0,
+    "WeaponEnhancementStep": 0
+  },
+  {
     "MainUnitId": 1029000900,
     "Exp": 1100,
     "LimitBreakStep": 0,
@@ -379,6 +385,12 @@
   },
   {
     "MainUnitId": 1029001100,
+    "Exp": 15000,
+    "LimitBreakStep": 0,
+    "WeaponEnhancementStep": 0
+  },
+  {
+    "MainUnitId": 1029001200,
     "Exp": 15000,
     "LimitBreakStep": 0,
     "WeaponEnhancementStep": 0
@@ -402,6 +414,12 @@
     "WeaponEnhancementStep": 0
   },
   {
+    "MainUnitId": 1029001800,
+    "Exp": 50000,
+    "LimitBreakStep": 0,
+    "WeaponEnhancementStep": 0
+  },
+  {
     "MainUnitId": 1029002000,
     "Exp": 7500,
     "LimitBreakStep": 0,
@@ -416,6 +434,12 @@
   {
     "MainUnitId": 1029002200,
     "Exp": 7500,
+    "LimitBreakStep": 0,
+    "WeaponEnhancementStep": 0
+  },
+  {
+    "MainUnitId": 1029002300,
+    "Exp": 50000,
     "LimitBreakStep": 0,
     "WeaponEnhancementStep": 0
   },

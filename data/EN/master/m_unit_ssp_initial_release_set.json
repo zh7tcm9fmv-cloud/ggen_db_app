@@ -684,6 +684,12 @@
     "TargetId": 102900110001
   },
   {
+    "Id": 1029001200,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 6,
+    "TargetId": 102900120001
+  },
+  {
     "Id": 1029001500,
     "SortOrder": 1,
     "ReleaseFunctionTypeIndex": 6,

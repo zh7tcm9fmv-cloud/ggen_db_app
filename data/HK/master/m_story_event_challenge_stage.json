@@ -1,5 +1,19 @@
 [
   {
+    "Id": 2905005,
+    "StoryEventId": 200021,
+    "StageId": 2905005,
+    "StoryEventChallengeDifficultyTypeIndex": 3,
+    "StageNameLanguageId": 130100000002905005
+  },
+  {
+    "Id": 2906005,
+    "StoryEventId": 200021,
+    "StageId": 2906005,
+    "StoryEventChallengeDifficultyTypeIndex": 3,
+    "StageNameLanguageId": 130100000002906005
+  },
+  {
     "Id": 21706004,
     "StoryEventId": 200019,
     "StageId": 21706004,

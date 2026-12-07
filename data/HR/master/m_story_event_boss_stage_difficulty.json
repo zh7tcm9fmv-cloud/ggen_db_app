@@ -397,5 +397,12 @@
     "ScheduleId": 2611401301,
     "RareBossAppearRate": 100,
     "RareBossDailyAppearCountLimit": 0
+  },
+  {
+    "StoryEventId": 200021,
+    "StoryEventBossDifficultyTypeIndex": 3,
+    "ScheduleId": 2612051301,
+    "RareBossAppearRate": 100,
+    "RareBossDailyAppearCountLimit": 0
   }
 ]

@@ -1,5 +1,145 @@
 [
   {
+    "StageId": 900101,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900102,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900103,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900104,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900201,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900202,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900203,
+    "ReleaseConditionReopenStageId": 900103
+  },
+  {
+    "StageId": 900204,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900301,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900302,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900303,
+    "ReleaseConditionReopenStageId": 900203
+  },
+  {
+    "StageId": 900304,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900401,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900402,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900403,
+    "ReleaseConditionReopenStageId": 900303
+  },
+  {
+    "StageId": 900404,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900501,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900502,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900503,
+    "ReleaseConditionReopenStageId": 900403
+  },
+  {
+    "StageId": 900504,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900601,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900602,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900603,
+    "ReleaseConditionReopenStageId": 900503
+  },
+  {
+    "StageId": 900604,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900701,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900702,
+    "ReleaseConditionReopenStageId": 900603
+  },
+  {
+    "StageId": 900703,
+    "ReleaseConditionReopenStageId": 0
+  },
+  {
+    "StageId": 900801,
+    "ReleaseConditionReopenStageId": 900702
+  },
+  {
+    "StageId": 900901,
+    "ReleaseConditionReopenStageId": 900801
+  },
+  {
+    "StageId": 901001,
+    "ReleaseConditionReopenStageId": 900901
+  },
+  {
+    "StageId": 901101,
+    "ReleaseConditionReopenStageId": 901001
+  },
+  {
+    "StageId": 901201,
+    "ReleaseConditionReopenStageId": 901101
+  },
+  {
+    "StageId": 901301,
+    "ReleaseConditionReopenStageId": 901201
+  },
+  {
+    "StageId": 901401,
+    "ReleaseConditionReopenStageId": 901301
+  },
+  {
+    "StageId": 901501,
+    "ReleaseConditionReopenStageId": 901401
+  },
+  {
     "StageId": 1300101,
     "ReleaseConditionReopenStageId": 0
   },

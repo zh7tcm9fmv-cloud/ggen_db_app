@@ -1848,6 +1848,13 @@
     "EffectValue": 200
   },
   {
+    "Id": 102900070003,
+    "TargetWeaponId": 102900070003,
+    "SortOrder": 1,
+    "WeaponEnhanceTypeIndex": 1,
+    "EffectValue": 350
+  },
+  {
     "Id": 102900090002,
     "TargetWeaponId": 102900090003,
     "SortOrder": 1,
@@ -1895,6 +1902,20 @@
     "SortOrder": 1,
     "WeaponEnhanceTypeIndex": 1,
     "EffectValue": 200
+  },
+  {
+    "Id": 102900120001,
+    "TargetWeaponId": 102900120003,
+    "SortOrder": 1,
+    "WeaponEnhanceTypeIndex": 1,
+    "EffectValue": 175
+  },
+  {
+    "Id": 102900120003,
+    "TargetWeaponId": 102900120003,
+    "SortOrder": 1,
+    "WeaponEnhanceTypeIndex": 1,
+    "EffectValue": 175
   },
   {
     "Id": 102900131001,
@@ -1962,6 +1983,27 @@
   {
     "Id": 102900170003,
     "TargetWeaponId": 102900170002,
+    "SortOrder": 1,
+    "WeaponEnhanceTypeIndex": 1,
+    "EffectValue": 175
+  },
+  {
+    "Id": 102900180001,
+    "TargetWeaponId": 102900180003,
+    "SortOrder": 1,
+    "WeaponEnhanceTypeIndex": 1,
+    "EffectValue": 175
+  },
+  {
+    "Id": 102900180002,
+    "TargetWeaponId": 102900180004,
+    "SortOrder": 1,
+    "WeaponEnhanceTypeIndex": 3,
+    "EffectValue": 1
+  },
+  {
+    "Id": 102900180003,
+    "TargetWeaponId": 102900180003,
     "SortOrder": 1,
     "WeaponEnhanceTypeIndex": 1,
     "EffectValue": 175
@@ -2035,6 +2077,20 @@
     "SortOrder": 1,
     "WeaponEnhanceTypeIndex": 1,
     "EffectValue": 200
+  },
+  {
+    "Id": 102900230002,
+    "TargetWeaponId": 102900230003,
+    "SortOrder": 1,
+    "WeaponEnhanceTypeIndex": 4,
+    "EffectValue": 1
+  },
+  {
+    "Id": 102900230003,
+    "TargetWeaponId": 102900230004,
+    "SortOrder": 1,
+    "WeaponEnhanceTypeIndex": 1,
+    "EffectValue": 350
   },
   {
     "Id": 102900240002,

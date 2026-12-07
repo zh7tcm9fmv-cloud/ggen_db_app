@@ -7117,6 +7117,39 @@
     "CampaignTargetUserTypeTargetId": 0
   },
   {
+    "Id": 126120501,
+    "TargetUserTypeIndex": 1,
+    "CampaignTargetSetId": 126120501,
+    "CampaignEffectId": 126120501,
+    "ScheduleId": 2612051301,
+    "SortOrder": 1,
+    "DescriptionLanguageId": 250200000126120501,
+    "CampaignTargetUserTypeIndex": 1,
+    "CampaignTargetUserTypeTargetId": 0
+  },
+  {
+    "Id": 126120502,
+    "TargetUserTypeIndex": 1,
+    "CampaignTargetSetId": 126120502,
+    "CampaignEffectId": 126120502,
+    "ScheduleId": 2612051301,
+    "SortOrder": 2,
+    "DescriptionLanguageId": 250200000126120502,
+    "CampaignTargetUserTypeIndex": 1,
+    "CampaignTargetUserTypeTargetId": 0
+  },
+  {
+    "Id": 126120503,
+    "TargetUserTypeIndex": 1,
+    "CampaignTargetSetId": 126120503,
+    "CampaignEffectId": 126120503,
+    "ScheduleId": 2612051301,
+    "SortOrder": 1,
+    "DescriptionLanguageId": 250200000126120503,
+    "CampaignTargetUserTypeIndex": 1,
+    "CampaignTargetUserTypeTargetId": 0
+  },
+  {
     "Id": 260140001,
     "TargetUserTypeIndex": 1,
     "CampaignTargetSetId": 260140001,

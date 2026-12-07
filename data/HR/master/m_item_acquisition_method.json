@@ -151,6 +151,11 @@
   },
   {
     "ItemId": 110000000001,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
+    "ItemId": 110000000001,
     "AcquisitionMethodTypeIndex": 23,
     "TargetId": 250110011
   },
@@ -273,6 +278,11 @@
     "ItemId": 110000000002,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 110000000002,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 110000000002,
@@ -966,6 +976,11 @@
   },
   {
     "ItemId": 110000000003,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
+    "ItemId": 110000000003,
     "AcquisitionMethodTypeIndex": 21,
     "TargetId": 11000101
   },
@@ -1220,6 +1235,11 @@
     "TargetId": 200020
   },
   {
+    "ItemId": 110126114001,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
     "ItemId": 120000000001,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200001
@@ -1298,6 +1318,11 @@
     "ItemId": 120000000001,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 120000000001,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 120000000001,
@@ -1388,6 +1413,11 @@
     "ItemId": 120000000002,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 120000000002,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 120000000002,
@@ -1488,6 +1518,11 @@
     "ItemId": 120000000003,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 120000000003,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 120000000003,
@@ -1726,6 +1761,11 @@
   },
   {
     "ItemId": 130000000001,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
+    "ItemId": 130000000001,
     "AcquisitionMethodTypeIndex": 23,
     "TargetId": 250110011
   },
@@ -1813,6 +1853,11 @@
     "ItemId": 130000000002,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 130000000002,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 130000000002,
@@ -1913,6 +1958,11 @@
     "ItemId": 130000000003,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 130000000003,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 130000000003,
@@ -2357,6 +2407,11 @@
   {
     "ItemId": 161000000001,
     "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 900103
+  },
+  {
+    "ItemId": 161000000001,
+    "AcquisitionMethodTypeIndex": 16,
     "TargetId": 900801
   },
   {
@@ -2528,6 +2583,11 @@
     "ItemId": 161000000001,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 161000000001,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 161000000002,
@@ -2767,6 +2827,11 @@
   {
     "ItemId": 161000000002,
     "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 900103
+  },
+  {
+    "ItemId": 161000000002,
+    "AcquisitionMethodTypeIndex": 16,
     "TargetId": 900801
   },
   {
@@ -2938,6 +3003,11 @@
     "ItemId": 161000000002,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 161000000002,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 161000000003,
@@ -3215,6 +3285,11 @@
     "TargetId": 200020
   },
   {
+    "ItemId": 161000000003,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
     "ItemId": 161000000004,
     "AcquisitionMethodTypeIndex": 13,
     "TargetId": 101501
@@ -3350,6 +3425,11 @@
     "TargetId": 200020
   },
   {
+    "ItemId": 161000000004,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
     "ItemId": 161100000001,
     "AcquisitionMethodTypeIndex": 13,
     "TargetId": 8100402
@@ -3647,6 +3727,11 @@
   {
     "ItemId": 161100000001,
     "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 900203
+  },
+  {
+    "ItemId": 161100000001,
+    "AcquisitionMethodTypeIndex": 16,
     "TargetId": 900901
   },
   {
@@ -3803,6 +3888,11 @@
     "ItemId": 161100000001,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 161100000001,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 161100000001,
@@ -4272,6 +4362,11 @@
   {
     "ItemId": 161100000002,
     "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 900203
+  },
+  {
+    "ItemId": 161100000002,
+    "AcquisitionMethodTypeIndex": 16,
     "TargetId": 900901
   },
   {
@@ -4428,6 +4523,11 @@
     "ItemId": 161100000002,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 161100000002,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 161100000002,
@@ -4931,6 +5031,11 @@
   },
   {
     "ItemId": 161100000003,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
+    "ItemId": 161100000003,
     "AcquisitionMethodTypeIndex": 25,
     "TargetId": 2400010102
   },
@@ -5241,6 +5346,11 @@
   },
   {
     "ItemId": 161100000004,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
+    "ItemId": 161100000004,
     "AcquisitionMethodTypeIndex": 33,
     "TargetId": 26095001
   },
@@ -5408,6 +5518,11 @@
     "ItemId": 161200000001,
     "AcquisitionMethodTypeIndex": 13,
     "TargetId": 50100705
+  },
+  {
+    "ItemId": 161200000001,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 900303
   },
   {
     "ItemId": 161200000001,
@@ -5590,6 +5705,11 @@
     "TargetId": 200020
   },
   {
+    "ItemId": 161200000001,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
     "ItemId": 161200000002,
     "AcquisitionMethodTypeIndex": 13,
     "TargetId": 8100802
@@ -5753,6 +5873,11 @@
     "ItemId": 161200000002,
     "AcquisitionMethodTypeIndex": 13,
     "TargetId": 50100705
+  },
+  {
+    "ItemId": 161200000002,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 900303
   },
   {
     "ItemId": 161200000002,
@@ -5935,6 +6060,11 @@
     "TargetId": 200020
   },
   {
+    "ItemId": 161200000002,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
     "ItemId": 161200000003,
     "AcquisitionMethodTypeIndex": 13,
     "TargetId": 11000701
@@ -6186,6 +6316,11 @@
   },
   {
     "ItemId": 161200000003,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
+    "ItemId": 161200000003,
     "AcquisitionMethodTypeIndex": 33,
     "TargetId": 26095001
   },
@@ -6323,6 +6458,11 @@
     "ItemId": 161200000004,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 161200000004,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 161200000004,
@@ -6622,6 +6762,11 @@
   {
     "ItemId": 161300000001,
     "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 900503
+  },
+  {
+    "ItemId": 161300000001,
+    "AcquisitionMethodTypeIndex": 16,
     "TargetId": 901101
   },
   {
@@ -6753,6 +6898,11 @@
     "ItemId": 161300000001,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 161300000001,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 161300000002,
@@ -7042,6 +7192,11 @@
   {
     "ItemId": 161300000002,
     "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 900503
+  },
+  {
+    "ItemId": 161300000002,
+    "AcquisitionMethodTypeIndex": 16,
     "TargetId": 901101
   },
   {
@@ -7173,6 +7328,11 @@
     "ItemId": 161300000002,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 161300000002,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 161300000003,
@@ -7495,6 +7655,11 @@
     "TargetId": 200020
   },
   {
+    "ItemId": 161300000003,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
     "ItemId": 161300000004,
     "AcquisitionMethodTypeIndex": 13,
     "TargetId": 101601
@@ -7645,6 +7810,11 @@
     "TargetId": 200020
   },
   {
+    "ItemId": 161300000004,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
     "ItemId": 161400000001,
     "AcquisitionMethodTypeIndex": 13,
     "TargetId": 101701
@@ -7952,6 +8122,11 @@
   {
     "ItemId": 161400000001,
     "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 900403
+  },
+  {
+    "ItemId": 161400000001,
+    "AcquisitionMethodTypeIndex": 16,
     "TargetId": 901201
   },
   {
@@ -8093,6 +8268,11 @@
     "ItemId": 161400000001,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 161400000001,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 161400000001,
@@ -8742,6 +8922,11 @@
   {
     "ItemId": 161400000002,
     "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 900403
+  },
+  {
+    "ItemId": 161400000002,
+    "AcquisitionMethodTypeIndex": 16,
     "TargetId": 901201
   },
   {
@@ -8883,6 +9068,11 @@
     "ItemId": 161400000002,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 161400000002,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 161400000002,
@@ -9558,6 +9748,11 @@
     "ItemId": 161400000003,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 161400000003,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 161400000003,
@@ -10066,6 +10261,11 @@
   },
   {
     "ItemId": 161400000004,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
+    "ItemId": 161400000004,
     "AcquisitionMethodTypeIndex": 33,
     "TargetId": 26095001
   },
@@ -10237,6 +10437,11 @@
   {
     "ItemId": 161500000001,
     "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 900603
+  },
+  {
+    "ItemId": 161500000001,
+    "AcquisitionMethodTypeIndex": 16,
     "TargetId": 901301
   },
   {
@@ -10373,6 +10578,11 @@
     "ItemId": 161500000001,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 161500000001,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 161500000001,
@@ -10717,6 +10927,11 @@
   {
     "ItemId": 161500000002,
     "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 900603
+  },
+  {
+    "ItemId": 161500000002,
+    "AcquisitionMethodTypeIndex": 16,
     "TargetId": 901301
   },
   {
@@ -10853,6 +11068,11 @@
     "ItemId": 161500000002,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 161500000002,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 161500000002,
@@ -11278,6 +11498,11 @@
     "ItemId": 161500000003,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 161500000003,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 161500000003,
@@ -11605,6 +11830,11 @@
     "TargetId": 200020
   },
   {
+    "ItemId": 161500000004,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
     "ItemId": 161600000001,
     "AcquisitionMethodTypeIndex": 13,
     "TargetId": 8101002
@@ -11718,6 +11948,11 @@
     "ItemId": 161600000001,
     "AcquisitionMethodTypeIndex": 13,
     "TargetId": 43001103
+  },
+  {
+    "ItemId": 161600000001,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 900702
   },
   {
     "ItemId": 161600000001,
@@ -11856,6 +12091,11 @@
   },
   {
     "ItemId": 161600000001,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
+    "ItemId": 161600000001,
     "AcquisitionMethodTypeIndex": 25,
     "TargetId": 2100020102
   },
@@ -12317,6 +12557,11 @@
   {
     "ItemId": 161600000002,
     "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 900702
+  },
+  {
+    "ItemId": 161600000002,
+    "AcquisitionMethodTypeIndex": 16,
     "TargetId": 901401
   },
   {
@@ -12448,6 +12693,11 @@
     "ItemId": 161600000002,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 161600000002,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 161600000002,
@@ -12976,6 +13226,11 @@
   },
   {
     "ItemId": 161600000003,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
+    "ItemId": 161600000003,
     "AcquisitionMethodTypeIndex": 25,
     "TargetId": 2100020102
   },
@@ -13443,6 +13698,11 @@
     "ItemId": 161600000004,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 161600000004,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 161700000005,
@@ -13528,6 +13788,11 @@
     "ItemId": 161700000005,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 161700000005,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 161700000005,
@@ -16262,6 +16527,16 @@
   {
     "ItemId": 180000000290,
     "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 2901203
+  },
+  {
+    "ItemId": 180000000290,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 2901303
+  },
+  {
+    "ItemId": 180000000290,
+    "AcquisitionMethodTypeIndex": 16,
     "TargetId": 2901401
   },
   {
@@ -16271,8 +16546,28 @@
   },
   {
     "ItemId": 180000000290,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 2901601
+  },
+  {
+    "ItemId": 180000000290,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 2901701
+  },
+  {
+    "ItemId": 180000000290,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 2901801
+  },
+  {
+    "ItemId": 180000000290,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 180000000290,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 180000000320,
@@ -18523,6 +18818,21 @@
     "ItemId": 181029000300,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 181029000700,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
+    "ItemId": 181029001800,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
+  },
+  {
+    "ItemId": 181029002300,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 181031000100,
@@ -20950,6 +21260,31 @@
     "TargetId": 2901501
   },
   {
+    "ItemId": 222000210001,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 2901203
+  },
+  {
+    "ItemId": 222000210001,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 2901303
+  },
+  {
+    "ItemId": 222000210001,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 2901601
+  },
+  {
+    "ItemId": 222000210001,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 2901701
+  },
+  {
+    "ItemId": 222000210001,
+    "AcquisitionMethodTypeIndex": 16,
+    "TargetId": 2901801
+  },
+  {
     "ItemId": 222100010001,
     "AcquisitionMethodTypeIndex": 25,
     "TargetId": 2100010102
@@ -21773,6 +22108,11 @@
     "ItemId": 250000010290,
     "AcquisitionMethodTypeIndex": 19,
     "TargetId": 200020
+  },
+  {
+    "ItemId": 250000010290,
+    "AcquisitionMethodTypeIndex": 19,
+    "TargetId": 200021
   },
   {
     "ItemId": 270001001008,

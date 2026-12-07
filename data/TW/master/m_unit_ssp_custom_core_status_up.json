@@ -435,6 +435,11 @@
     "EffectValue": 1
   },
   {
+    "Id": 102900070002,
+    "UnitStatusTypeIndex": 6,
+    "EffectValue": 1
+  },
+  {
     "Id": 102900090002,
     "UnitStatusTypeIndex": 6,
     "EffectValue": 1
@@ -450,12 +455,22 @@
     "EffectValue": 1
   },
   {
+    "Id": 102900120002,
+    "UnitStatusTypeIndex": 6,
+    "EffectValue": 1
+  },
+  {
     "Id": 102900150002,
     "UnitStatusTypeIndex": 6,
     "EffectValue": 1
   },
   {
     "Id": 102900160002,
+    "UnitStatusTypeIndex": 6,
+    "EffectValue": 1
+  },
+  {
+    "Id": 102900190002,
     "UnitStatusTypeIndex": 6,
     "EffectValue": 1
   },

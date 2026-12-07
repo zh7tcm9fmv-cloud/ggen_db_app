@@ -1381,6 +1381,11 @@
   },
   {
     "UnitBattleMovieId": "g0290u00700",
+    "WeaponBattleMovieId": "1",
+    "BattleMovieReadIdx": 3239
+  },
+  {
+    "UnitBattleMovieId": "g0290u00700",
     "WeaponBattleMovieId": "2",
     "BattleMovieReadIdx": 3175
   },
@@ -1443,6 +1448,21 @@
     "UnitBattleMovieId": "g0290u01100",
     "WeaponBattleMovieId": "3",
     "BattleMovieReadIdx": 3187
+  },
+  {
+    "UnitBattleMovieId": "g0290u01200",
+    "WeaponBattleMovieId": "1",
+    "BattleMovieReadIdx": 3222
+  },
+  {
+    "UnitBattleMovieId": "g0290u01200",
+    "WeaponBattleMovieId": "2",
+    "BattleMovieReadIdx": 3223
+  },
+  {
+    "UnitBattleMovieId": "g0290u01200",
+    "WeaponBattleMovieId": "3",
+    "BattleMovieReadIdx": 3224
   },
   {
     "UnitBattleMovieId": "g0290u01300",
@@ -1508,6 +1528,26 @@
     "UnitBattleMovieId": "g0290u01700",
     "WeaponBattleMovieId": "3",
     "BattleMovieReadIdx": 3200
+  },
+  {
+    "UnitBattleMovieId": "g0290u01800",
+    "WeaponBattleMovieId": "1",
+    "BattleMovieReadIdx": 3225
+  },
+  {
+    "UnitBattleMovieId": "g0290u01800",
+    "WeaponBattleMovieId": "2",
+    "BattleMovieReadIdx": 3226
+  },
+  {
+    "UnitBattleMovieId": "g0290u01800",
+    "WeaponBattleMovieId": "3",
+    "BattleMovieReadIdx": 3227
+  },
+  {
+    "UnitBattleMovieId": "g0290u01900",
+    "WeaponBattleMovieId": "1",
+    "BattleMovieReadIdx": 3228
   },
   {
     "UnitBattleMovieId": "g0290u02000",

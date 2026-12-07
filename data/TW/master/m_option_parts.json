@@ -8700,6 +8700,18 @@
     "UnitId": 0
   },
   {
+    "Id": 400101,
+    "ResourceId": "op_000000006",
+    "RarityTypeIndex": 4,
+    "TraitSetId": 407220100,
+    "ScheduleId": 0,
+    "SortNameLanguageId": 270100000000400101,
+    "SearchWordGroupId": 0,
+    "SeriesId": 290,
+    "SortOrder": 0,
+    "UnitId": 0
+  },
+  {
     "Id": 400102,
     "ResourceId": "op_000000004",
     "RarityTypeIndex": 4,

@@ -8,7 +8,8 @@
     "CoordinateY": 400,
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_01",
-    "FlavorImageName2": "field_story_event_stage_flavor_200018_17"
+    "FlavorImageName2": "field_story_event_stage_flavor_200018_17",
+    "Unknown_Col_9": 0
   },
   {
     "Id": 2000181002,
@@ -19,7 +20,8 @@
     "CoordinateY": 510,
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_02",
-    "FlavorImageName2": "field_story_event_stage_flavor_200018_18"
+    "FlavorImageName2": "field_story_event_stage_flavor_200018_18",
+    "Unknown_Col_9": 0
   },
   {
     "Id": 2000181003,
@@ -30,7 +32,8 @@
     "CoordinateY": -490,
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_03",
-    "FlavorImageName2": "field_story_event_stage_flavor_200018_19"
+    "FlavorImageName2": "field_story_event_stage_flavor_200018_19",
+    "Unknown_Col_9": 0
   },
   {
     "Id": 2000181004,
@@ -41,7 +44,8 @@
     "CoordinateY": -410,
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_04",
-    "FlavorImageName2": "field_story_event_stage_flavor_200018_20"
+    "FlavorImageName2": "field_story_event_stage_flavor_200018_20",
+    "Unknown_Col_9": 0
   },
   {
     "Id": 2000181005,
@@ -52,7 +56,8 @@
     "CoordinateY": 125,
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_05",
-    "FlavorImageName2": "field_story_event_stage_flavor_200018_21"
+    "FlavorImageName2": "field_story_event_stage_flavor_200018_21",
+    "Unknown_Col_9": 0
   },
   {
     "Id": 2000181006,
@@ -63,7 +68,8 @@
     "CoordinateY": 670,
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_06",
-    "FlavorImageName2": "field_story_event_stage_flavor_200018_22"
+    "FlavorImageName2": "field_story_event_stage_flavor_200018_22",
+    "Unknown_Col_9": 0
   },
   {
     "Id": 2000182001,
@@ -74,7 +80,8 @@
     "CoordinateY": 1140,
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_07",
-    "FlavorImageName2": "field_story_event_stage_flavor_200018_23"
+    "FlavorImageName2": "field_story_event_stage_flavor_200018_23",
+    "Unknown_Col_9": 0
   },
   {
     "Id": 2000182002,
@@ -85,7 +92,8 @@
     "CoordinateY": 650,
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_08",
-    "FlavorImageName2": "field_story_event_stage_flavor_200018_24"
+    "FlavorImageName2": "field_story_event_stage_flavor_200018_24",
+    "Unknown_Col_9": 0
   },
   {
     "Id": 2000182003,
@@ -96,7 +104,8 @@
     "CoordinateY": 275,
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_09",
-    "FlavorImageName2": "field_story_event_stage_flavor_200018_25"
+    "FlavorImageName2": "field_story_event_stage_flavor_200018_25",
+    "Unknown_Col_9": 0
   },
   {
     "Id": 2000184001,
@@ -107,7 +116,8 @@
     "CoordinateY": 550,
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_13",
-    "FlavorImageName2": "field_story_event_stage_flavor_200018_29"
+    "FlavorImageName2": "field_story_event_stage_flavor_200018_29",
+    "Unknown_Col_9": 0
   },
   {
     "Id": 2000184002,
@@ -118,7 +128,8 @@
     "CoordinateY": -400,
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_14",
-    "FlavorImageName2": "field_story_event_stage_flavor_200018_30"
+    "FlavorImageName2": "field_story_event_stage_flavor_200018_30",
+    "Unknown_Col_9": 0
   },
   {
     "Id": 2000184003,
@@ -129,7 +140,8 @@
     "CoordinateY": 670,
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_15",
-    "FlavorImageName2": "field_story_event_stage_flavor_200018_31"
+    "FlavorImageName2": "field_story_event_stage_flavor_200018_31",
+    "Unknown_Col_9": 0
   },
   {
     "Id": 2000185001,
@@ -140,7 +152,8 @@
     "CoordinateY": -410,
     "PremiumUnitImageName": "field_story_event_premium_stage_s_200018",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_16",
-    "FlavorImageName2": "field_story_event_stage_flavor_200018_32"
+    "FlavorImageName2": "field_story_event_stage_flavor_200018_32",
+    "Unknown_Col_9": 0
   },
   {
     "Id": 2000186001,
@@ -151,7 +164,8 @@
     "CoordinateY": 0,
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_10",
-    "FlavorImageName2": "field_story_event_stage_flavor_200018_26"
+    "FlavorImageName2": "field_story_event_stage_flavor_200018_26",
+    "Unknown_Col_9": 0
   },
   {
     "Id": 2000186002,
@@ -162,7 +176,8 @@
     "CoordinateY": 0,
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_11",
-    "FlavorImageName2": "field_story_event_stage_flavor_200018_27"
+    "FlavorImageName2": "field_story_event_stage_flavor_200018_27",
+    "Unknown_Col_9": 0
   },
   {
     "Id": 2000186003,
@@ -173,6 +188,7 @@
     "CoordinateY": 0,
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_12",
-    "FlavorImageName2": "field_story_event_stage_flavor_200018_28"
+    "FlavorImageName2": "field_story_event_stage_flavor_200018_28",
+    "Unknown_Col_9": 0
   }
 ]

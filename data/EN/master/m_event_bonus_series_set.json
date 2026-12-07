@@ -192,6 +192,18 @@
     "LimitBreakBonusDamageUpRatePercent": 0
   },
   {
+    "Id": 20002112,
+    "EventBonusRaritySetId": 20002112,
+    "LimitBreakBonusItemDropUpRatePercent": 0,
+    "LimitBreakBonusDamageUpRatePercent": 0
+  },
+  {
+    "Id": 20002113,
+    "EventBonusRaritySetId": 20002113,
+    "LimitBreakBonusItemDropUpRatePercent": 0,
+    "LimitBreakBonusDamageUpRatePercent": 0
+  },
+  {
     "Id": 25000101,
     "EventBonusRaritySetId": 25000101,
     "LimitBreakBonusItemDropUpRatePercent": 0,

@@ -5,5 +5,12 @@
     "ReleaseOrder": 1,
     "NextReleaseScheduleId": 2611401303,
     "EventSelectLogoOverrideImageId": "story_event_logo_200020_01"
+  },
+  {
+    "StoryEventId": 200021,
+    "StoryEventGroupId": 200020,
+    "ReleaseOrder": 2,
+    "NextReleaseScheduleId": 0,
+    "EventSelectLogoOverrideImageId": "story_event_logo_200020_01"
   }
 ]

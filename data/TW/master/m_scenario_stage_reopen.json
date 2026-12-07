@@ -1,5 +1,95 @@
 [
   {
+    "ScenarioStageId": 900103,
+    "ScenarioOnlyStageFirstClearRewardSetId": 0,
+    "ScenarioOnlyStageFirstClearPickupRewardId": 0,
+    "ReleaseConditionReopenScenarioStageId": 0
+  },
+  {
+    "ScenarioStageId": 900203,
+    "ScenarioOnlyStageFirstClearRewardSetId": 0,
+    "ScenarioOnlyStageFirstClearPickupRewardId": 0,
+    "ReleaseConditionReopenScenarioStageId": 900103
+  },
+  {
+    "ScenarioStageId": 900303,
+    "ScenarioOnlyStageFirstClearRewardSetId": 0,
+    "ScenarioOnlyStageFirstClearPickupRewardId": 0,
+    "ReleaseConditionReopenScenarioStageId": 900203
+  },
+  {
+    "ScenarioStageId": 900403,
+    "ScenarioOnlyStageFirstClearRewardSetId": 0,
+    "ScenarioOnlyStageFirstClearPickupRewardId": 0,
+    "ReleaseConditionReopenScenarioStageId": 900303
+  },
+  {
+    "ScenarioStageId": 900503,
+    "ScenarioOnlyStageFirstClearRewardSetId": 0,
+    "ScenarioOnlyStageFirstClearPickupRewardId": 0,
+    "ReleaseConditionReopenScenarioStageId": 900403
+  },
+  {
+    "ScenarioStageId": 900603,
+    "ScenarioOnlyStageFirstClearRewardSetId": 0,
+    "ScenarioOnlyStageFirstClearPickupRewardId": 0,
+    "ReleaseConditionReopenScenarioStageId": 900503
+  },
+  {
+    "ScenarioStageId": 900702,
+    "ScenarioOnlyStageFirstClearRewardSetId": 0,
+    "ScenarioOnlyStageFirstClearPickupRewardId": 0,
+    "ReleaseConditionReopenScenarioStageId": 900603
+  },
+  {
+    "ScenarioStageId": 900801,
+    "ScenarioOnlyStageFirstClearRewardSetId": 0,
+    "ScenarioOnlyStageFirstClearPickupRewardId": 0,
+    "ReleaseConditionReopenScenarioStageId": 900702
+  },
+  {
+    "ScenarioStageId": 900901,
+    "ScenarioOnlyStageFirstClearRewardSetId": 0,
+    "ScenarioOnlyStageFirstClearPickupRewardId": 0,
+    "ReleaseConditionReopenScenarioStageId": 900801
+  },
+  {
+    "ScenarioStageId": 901001,
+    "ScenarioOnlyStageFirstClearRewardSetId": 0,
+    "ScenarioOnlyStageFirstClearPickupRewardId": 0,
+    "ReleaseConditionReopenScenarioStageId": 900901
+  },
+  {
+    "ScenarioStageId": 901101,
+    "ScenarioOnlyStageFirstClearRewardSetId": 0,
+    "ScenarioOnlyStageFirstClearPickupRewardId": 0,
+    "ReleaseConditionReopenScenarioStageId": 901001
+  },
+  {
+    "ScenarioStageId": 901201,
+    "ScenarioOnlyStageFirstClearRewardSetId": 0,
+    "ScenarioOnlyStageFirstClearPickupRewardId": 0,
+    "ReleaseConditionReopenScenarioStageId": 901101
+  },
+  {
+    "ScenarioStageId": 901301,
+    "ScenarioOnlyStageFirstClearRewardSetId": 0,
+    "ScenarioOnlyStageFirstClearPickupRewardId": 0,
+    "ReleaseConditionReopenScenarioStageId": 901201
+  },
+  {
+    "ScenarioStageId": 901401,
+    "ScenarioOnlyStageFirstClearRewardSetId": 0,
+    "ScenarioOnlyStageFirstClearPickupRewardId": 0,
+    "ReleaseConditionReopenScenarioStageId": 901301
+  },
+  {
+    "ScenarioStageId": 901501,
+    "ScenarioOnlyStageFirstClearRewardSetId": 0,
+    "ScenarioOnlyStageFirstClearPickupRewardId": 0,
+    "ReleaseConditionReopenScenarioStageId": 901401
+  },
+  {
     "ScenarioStageId": 1300103,
     "ScenarioOnlyStageFirstClearRewardSetId": 0,
     "ScenarioOnlyStageFirstClearPickupRewardId": 0,

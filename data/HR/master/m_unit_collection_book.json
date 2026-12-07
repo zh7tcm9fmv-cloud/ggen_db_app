@@ -1243,6 +1243,17 @@
     "KomaMovePositionY": 0
   },
   {
+    "Id": 2900008,
+    "DefaultUnitId": 1029001800,
+    "SortOrder": 2900008,
+    "SeriesId": 290,
+    "DescriptionLanguageId": 110200001029001800,
+    "ScheduleId": 2612059901,
+    "OverrideKomaSize": 0,
+    "KomaMovePositionX": 0,
+    "KomaMovePositionY": 0
+  },
+  {
     "Id": 2900009,
     "DefaultUnitId": 1029000900,
     "SortOrder": 2900009,
@@ -1315,6 +1326,17 @@
     "SeriesId": 290,
     "DescriptionLanguageId": 110200001029002600,
     "ScheduleId": 2611409901,
+    "OverrideKomaSize": 0,
+    "KomaMovePositionX": 0,
+    "KomaMovePositionY": 0
+  },
+  {
+    "Id": 2900016,
+    "DefaultUnitId": 1029001200,
+    "SortOrder": 2900016,
+    "SeriesId": 290,
+    "DescriptionLanguageId": 110200001029001200,
+    "ScheduleId": 2612059901,
     "OverrideKomaSize": 0,
     "KomaMovePositionX": 0,
     "KomaMovePositionY": 0

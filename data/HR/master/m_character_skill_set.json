@@ -1224,6 +1224,22 @@
     "ScheduleId": 0
   },
   {
+    "CharacterId": 1029000101,
+    "SortOrder": 1,
+    "CharacterSkillId": 180160301,
+    "RequiredLevel": 1,
+    "SpCharacterSkillId": 180160301,
+    "ScheduleId": 0
+  },
+  {
+    "CharacterId": 1029000101,
+    "SortOrder": 2,
+    "CharacterSkillId": 130080301,
+    "RequiredLevel": 30,
+    "SpCharacterSkillId": 130080301,
+    "ScheduleId": 0
+  },
+  {
     "CharacterId": 1029000200,
     "SortOrder": 1,
     "CharacterSkillId": 120090101,
@@ -1341,6 +1357,22 @@
     "CharacterSkillId": 230030101,
     "RequiredLevel": 30,
     "SpCharacterSkillId": 230030101,
+    "ScheduleId": 0
+  },
+  {
+    "CharacterId": 1029000701,
+    "SortOrder": 1,
+    "CharacterSkillId": 130080301,
+    "RequiredLevel": 1,
+    "SpCharacterSkillId": 130080301,
+    "ScheduleId": 0
+  },
+  {
+    "CharacterId": 1029000701,
+    "SortOrder": 2,
+    "CharacterSkillId": 160050101,
+    "RequiredLevel": 30,
+    "SpCharacterSkillId": 160050101,
     "ScheduleId": 0
   },
   {

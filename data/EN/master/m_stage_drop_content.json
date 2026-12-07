@@ -2178,6 +2178,54 @@
     "Weight": 1
   },
   {
+    "Id": 30029012030100,
+    "StageDropContentSetId": 300290120301,
+    "RewardSetId": 30029012030100,
+    "Weight": 1
+  },
+  {
+    "Id": 30029012030200,
+    "StageDropContentSetId": 300290120302,
+    "RewardSetId": 30029012030200,
+    "Weight": 1
+  },
+  {
+    "Id": 30029012030300,
+    "StageDropContentSetId": 300290120303,
+    "RewardSetId": 30029012030300,
+    "Weight": 1
+  },
+  {
+    "Id": 30029012030400,
+    "StageDropContentSetId": 300290120304,
+    "RewardSetId": 30029012030400,
+    "Weight": 1
+  },
+  {
+    "Id": 30029013030100,
+    "StageDropContentSetId": 300290130301,
+    "RewardSetId": 30029013030100,
+    "Weight": 1
+  },
+  {
+    "Id": 30029013030200,
+    "StageDropContentSetId": 300290130302,
+    "RewardSetId": 30029013030200,
+    "Weight": 1
+  },
+  {
+    "Id": 30029013030300,
+    "StageDropContentSetId": 300290130303,
+    "RewardSetId": 30029013030300,
+    "Weight": 1
+  },
+  {
+    "Id": 30029013030400,
+    "StageDropContentSetId": 300290130304,
+    "RewardSetId": 30029013030400,
+    "Weight": 1
+  },
+  {
     "Id": 30029014010100,
     "StageDropContentSetId": 300290140101,
     "RewardSetId": 30029014010100,
@@ -2226,6 +2274,78 @@
     "Weight": 1
   },
   {
+    "Id": 30029016010100,
+    "StageDropContentSetId": 300290160101,
+    "RewardSetId": 30029016010100,
+    "Weight": 1
+  },
+  {
+    "Id": 30029016010200,
+    "StageDropContentSetId": 300290160102,
+    "RewardSetId": 30029016010200,
+    "Weight": 1
+  },
+  {
+    "Id": 30029016010300,
+    "StageDropContentSetId": 300290160103,
+    "RewardSetId": 30029016010300,
+    "Weight": 1
+  },
+  {
+    "Id": 30029016010400,
+    "StageDropContentSetId": 300290160104,
+    "RewardSetId": 30029016010400,
+    "Weight": 1
+  },
+  {
+    "Id": 30029017010100,
+    "StageDropContentSetId": 300290170101,
+    "RewardSetId": 30029017010100,
+    "Weight": 1
+  },
+  {
+    "Id": 30029017010200,
+    "StageDropContentSetId": 300290170102,
+    "RewardSetId": 30029017010200,
+    "Weight": 1
+  },
+  {
+    "Id": 30029017010300,
+    "StageDropContentSetId": 300290170103,
+    "RewardSetId": 30029017010300,
+    "Weight": 1
+  },
+  {
+    "Id": 30029017010400,
+    "StageDropContentSetId": 300290170104,
+    "RewardSetId": 30029017010400,
+    "Weight": 1
+  },
+  {
+    "Id": 30029018010100,
+    "StageDropContentSetId": 300290180101,
+    "RewardSetId": 30029018010100,
+    "Weight": 1
+  },
+  {
+    "Id": 30029018010200,
+    "StageDropContentSetId": 300290180102,
+    "RewardSetId": 30029018010200,
+    "Weight": 1
+  },
+  {
+    "Id": 30029018010300,
+    "StageDropContentSetId": 300290180103,
+    "RewardSetId": 30029018010300,
+    "Weight": 1
+  },
+  {
+    "Id": 30029018010400,
+    "StageDropContentSetId": 300290180104,
+    "RewardSetId": 30029018010400,
+    "Weight": 1
+  },
+  {
     "Id": 30029050010100,
     "StageDropContentSetId": 300290500101,
     "RewardSetId": 30029050010100,
@@ -2244,6 +2364,12 @@
     "Weight": 1
   },
   {
+    "Id": 30029050040100,
+    "StageDropContentSetId": 300290500401,
+    "RewardSetId": 30029050040100,
+    "Weight": 1
+  },
+  {
     "Id": 30029060010100,
     "StageDropContentSetId": 300290600101,
     "RewardSetId": 30029060010100,
@@ -2259,6 +2385,12 @@
     "Id": 30029060030100,
     "StageDropContentSetId": 300290600301,
     "RewardSetId": 30029060030100,
+    "Weight": 1
+  },
+  {
+    "Id": 30029060040100,
+    "StageDropContentSetId": 300290600401,
+    "RewardSetId": 30029060040100,
     "Weight": 1
   },
   {
@@ -26350,6 +26482,414 @@
     "StageDropContentSetId": 319102021102,
     "RewardSetId": 31910202110900,
     "Weight": 50
+  },
+  {
+    "Id": 38009001030100,
+    "StageDropContentSetId": 380090010301,
+    "RewardSetId": 38009001030100,
+    "Weight": 1
+  },
+  {
+    "Id": 38009001030200,
+    "StageDropContentSetId": 380090010302,
+    "RewardSetId": 38009001030200,
+    "Weight": 500
+  },
+  {
+    "Id": 38009001030300,
+    "StageDropContentSetId": 380090010302,
+    "RewardSetId": 38009001030300,
+    "Weight": 500
+  },
+  {
+    "Id": 38009002030100,
+    "StageDropContentSetId": 380090020301,
+    "RewardSetId": 38009002030100,
+    "Weight": 1
+  },
+  {
+    "Id": 38009002030200,
+    "StageDropContentSetId": 380090020302,
+    "RewardSetId": 38009002030200,
+    "Weight": 500
+  },
+  {
+    "Id": 38009002030300,
+    "StageDropContentSetId": 380090020302,
+    "RewardSetId": 38009002030300,
+    "Weight": 500
+  },
+  {
+    "Id": 38009003030100,
+    "StageDropContentSetId": 380090030301,
+    "RewardSetId": 38009003030100,
+    "Weight": 1
+  },
+  {
+    "Id": 38009003030200,
+    "StageDropContentSetId": 380090030302,
+    "RewardSetId": 38009003030200,
+    "Weight": 500
+  },
+  {
+    "Id": 38009003030300,
+    "StageDropContentSetId": 380090030302,
+    "RewardSetId": 38009003030300,
+    "Weight": 500
+  },
+  {
+    "Id": 38009004030100,
+    "StageDropContentSetId": 380090040301,
+    "RewardSetId": 38009004030100,
+    "Weight": 1
+  },
+  {
+    "Id": 38009004030200,
+    "StageDropContentSetId": 380090040302,
+    "RewardSetId": 38009004030200,
+    "Weight": 500
+  },
+  {
+    "Id": 38009004030300,
+    "StageDropContentSetId": 380090040302,
+    "RewardSetId": 38009004030300,
+    "Weight": 500
+  },
+  {
+    "Id": 38009005030100,
+    "StageDropContentSetId": 380090050301,
+    "RewardSetId": 38009005030100,
+    "Weight": 1
+  },
+  {
+    "Id": 38009005030200,
+    "StageDropContentSetId": 380090050302,
+    "RewardSetId": 38009005030200,
+    "Weight": 500
+  },
+  {
+    "Id": 38009005030300,
+    "StageDropContentSetId": 380090050302,
+    "RewardSetId": 38009005030300,
+    "Weight": 500
+  },
+  {
+    "Id": 38009006030100,
+    "StageDropContentSetId": 380090060301,
+    "RewardSetId": 38009006030100,
+    "Weight": 1
+  },
+  {
+    "Id": 38009006030200,
+    "StageDropContentSetId": 380090060302,
+    "RewardSetId": 38009006030200,
+    "Weight": 500
+  },
+  {
+    "Id": 38009006030300,
+    "StageDropContentSetId": 380090060302,
+    "RewardSetId": 38009006030300,
+    "Weight": 500
+  },
+  {
+    "Id": 38009007020100,
+    "StageDropContentSetId": 380090070201,
+    "RewardSetId": 38009007020100,
+    "Weight": 1
+  },
+  {
+    "Id": 38009007020200,
+    "StageDropContentSetId": 380090070202,
+    "RewardSetId": 38009007020200,
+    "Weight": 500
+  },
+  {
+    "Id": 38009007020300,
+    "StageDropContentSetId": 380090070202,
+    "RewardSetId": 38009007020300,
+    "Weight": 500
+  },
+  {
+    "Id": 38009008010100,
+    "StageDropContentSetId": 380090080101,
+    "RewardSetId": 38009008010100,
+    "Weight": 1
+  },
+  {
+    "Id": 38009008010200,
+    "StageDropContentSetId": 380090080102,
+    "RewardSetId": 38009008010200,
+    "Weight": 500
+  },
+  {
+    "Id": 38009008010300,
+    "StageDropContentSetId": 380090080102,
+    "RewardSetId": 38009008010300,
+    "Weight": 300
+  },
+  {
+    "Id": 38009008010400,
+    "StageDropContentSetId": 380090080102,
+    "RewardSetId": 38009008010400,
+    "Weight": 200
+  },
+  {
+    "Id": 38009008010500,
+    "StageDropContentSetId": 380090080105,
+    "RewardSetId": 38009008010500,
+    "Weight": 1
+  },
+  {
+    "Id": 38009008010600,
+    "StageDropContentSetId": 380090080106,
+    "RewardSetId": 38009008010600,
+    "Weight": 1
+  },
+  {
+    "Id": 38009009010100,
+    "StageDropContentSetId": 380090090101,
+    "RewardSetId": 38009009010100,
+    "Weight": 1
+  },
+  {
+    "Id": 38009009010200,
+    "StageDropContentSetId": 380090090102,
+    "RewardSetId": 38009009010200,
+    "Weight": 500
+  },
+  {
+    "Id": 38009009010300,
+    "StageDropContentSetId": 380090090102,
+    "RewardSetId": 38009009010300,
+    "Weight": 300
+  },
+  {
+    "Id": 38009009010400,
+    "StageDropContentSetId": 380090090102,
+    "RewardSetId": 38009009010400,
+    "Weight": 200
+  },
+  {
+    "Id": 38009009010500,
+    "StageDropContentSetId": 380090090105,
+    "RewardSetId": 38009009010500,
+    "Weight": 1
+  },
+  {
+    "Id": 38009009010600,
+    "StageDropContentSetId": 380090090106,
+    "RewardSetId": 38009009010600,
+    "Weight": 1
+  },
+  {
+    "Id": 38009010010100,
+    "StageDropContentSetId": 380090100101,
+    "RewardSetId": 38009010010100,
+    "Weight": 1
+  },
+  {
+    "Id": 38009010010200,
+    "StageDropContentSetId": 380090100102,
+    "RewardSetId": 38009010010200,
+    "Weight": 500
+  },
+  {
+    "Id": 38009010010300,
+    "StageDropContentSetId": 380090100102,
+    "RewardSetId": 38009010010300,
+    "Weight": 300
+  },
+  {
+    "Id": 38009010010400,
+    "StageDropContentSetId": 380090100102,
+    "RewardSetId": 38009010010400,
+    "Weight": 200
+  },
+  {
+    "Id": 38009010010500,
+    "StageDropContentSetId": 380090100105,
+    "RewardSetId": 38009010010500,
+    "Weight": 1
+  },
+  {
+    "Id": 38009010010600,
+    "StageDropContentSetId": 380090100106,
+    "RewardSetId": 38009010010600,
+    "Weight": 1
+  },
+  {
+    "Id": 38009011010100,
+    "StageDropContentSetId": 380090110101,
+    "RewardSetId": 38009011010100,
+    "Weight": 1
+  },
+  {
+    "Id": 38009011010200,
+    "StageDropContentSetId": 380090110102,
+    "RewardSetId": 38009011010200,
+    "Weight": 500
+  },
+  {
+    "Id": 38009011010300,
+    "StageDropContentSetId": 380090110102,
+    "RewardSetId": 38009011010300,
+    "Weight": 300
+  },
+  {
+    "Id": 38009011010400,
+    "StageDropContentSetId": 380090110102,
+    "RewardSetId": 38009011010400,
+    "Weight": 200
+  },
+  {
+    "Id": 38009011010500,
+    "StageDropContentSetId": 380090110105,
+    "RewardSetId": 38009011010500,
+    "Weight": 1
+  },
+  {
+    "Id": 38009011010600,
+    "StageDropContentSetId": 380090110106,
+    "RewardSetId": 38009011010600,
+    "Weight": 1
+  },
+  {
+    "Id": 38009012010100,
+    "StageDropContentSetId": 380090120101,
+    "RewardSetId": 38009012010100,
+    "Weight": 1
+  },
+  {
+    "Id": 38009012010200,
+    "StageDropContentSetId": 380090120102,
+    "RewardSetId": 38009012010200,
+    "Weight": 500
+  },
+  {
+    "Id": 38009012010300,
+    "StageDropContentSetId": 380090120102,
+    "RewardSetId": 38009012010300,
+    "Weight": 300
+  },
+  {
+    "Id": 38009012010400,
+    "StageDropContentSetId": 380090120102,
+    "RewardSetId": 38009012010400,
+    "Weight": 200
+  },
+  {
+    "Id": 38009012010500,
+    "StageDropContentSetId": 380090120105,
+    "RewardSetId": 38009012010500,
+    "Weight": 1
+  },
+  {
+    "Id": 38009012010600,
+    "StageDropContentSetId": 380090120106,
+    "RewardSetId": 38009012010600,
+    "Weight": 1
+  },
+  {
+    "Id": 38009013010100,
+    "StageDropContentSetId": 380090130101,
+    "RewardSetId": 38009013010100,
+    "Weight": 1
+  },
+  {
+    "Id": 38009013010200,
+    "StageDropContentSetId": 380090130102,
+    "RewardSetId": 38009013010200,
+    "Weight": 500
+  },
+  {
+    "Id": 38009013010300,
+    "StageDropContentSetId": 380090130102,
+    "RewardSetId": 38009013010300,
+    "Weight": 300
+  },
+  {
+    "Id": 38009013010400,
+    "StageDropContentSetId": 380090130102,
+    "RewardSetId": 38009013010400,
+    "Weight": 200
+  },
+  {
+    "Id": 38009013010500,
+    "StageDropContentSetId": 380090130105,
+    "RewardSetId": 38009013010500,
+    "Weight": 1
+  },
+  {
+    "Id": 38009013010600,
+    "StageDropContentSetId": 380090130106,
+    "RewardSetId": 38009013010600,
+    "Weight": 1
+  },
+  {
+    "Id": 38009014010100,
+    "StageDropContentSetId": 380090140101,
+    "RewardSetId": 38009014010100,
+    "Weight": 1
+  },
+  {
+    "Id": 38009014010200,
+    "StageDropContentSetId": 380090140102,
+    "RewardSetId": 38009014010200,
+    "Weight": 500
+  },
+  {
+    "Id": 38009014010300,
+    "StageDropContentSetId": 380090140102,
+    "RewardSetId": 38009014010300,
+    "Weight": 300
+  },
+  {
+    "Id": 38009014010400,
+    "StageDropContentSetId": 380090140102,
+    "RewardSetId": 38009014010400,
+    "Weight": 200
+  },
+  {
+    "Id": 38009014010500,
+    "StageDropContentSetId": 380090140105,
+    "RewardSetId": 38009014010500,
+    "Weight": 1
+  },
+  {
+    "Id": 38009015010100,
+    "StageDropContentSetId": 380090150101,
+    "RewardSetId": 38009015010100,
+    "Weight": 1
+  },
+  {
+    "Id": 38009015010200,
+    "StageDropContentSetId": 380090150102,
+    "RewardSetId": 38009015010200,
+    "Weight": 1
+  },
+  {
+    "Id": 38009015010300,
+    "StageDropContentSetId": 380090150103,
+    "RewardSetId": 38009015010300,
+    "Weight": 500
+  },
+  {
+    "Id": 38009015010400,
+    "StageDropContentSetId": 380090150103,
+    "RewardSetId": 38009015010400,
+    "Weight": 300
+  },
+  {
+    "Id": 38009015010500,
+    "StageDropContentSetId": 380090150103,
+    "RewardSetId": 38009015010500,
+    "Weight": 200
+  },
+  {
+    "Id": 38009015010600,
+    "StageDropContentSetId": 380090150106,
+    "RewardSetId": 38009015010600,
+    "Weight": 1
   },
   {
     "Id": 38021001040100,

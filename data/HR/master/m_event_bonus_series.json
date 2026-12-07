@@ -165,6 +165,16 @@
     "SortOrder": 2
   },
   {
+    "EventBonusSeriesSetId": 20002112,
+    "SeriesId": 290,
+    "SortOrder": 1
+  },
+  {
+    "EventBonusSeriesSetId": 20002113,
+    "SeriesId": 1100,
+    "SortOrder": 2
+  },
+  {
     "EventBonusSeriesSetId": 25000101,
     "SeriesId": 10,
     "SortOrder": 1

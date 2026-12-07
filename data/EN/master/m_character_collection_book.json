@@ -540,6 +540,15 @@
     "IsHideVoiceButton": false
   },
   {
+    "Id": 2900002,
+    "DefaultCharacterId": 1029000101,
+    "SortOrder": 2900002,
+    "SeriesId": 290,
+    "DescriptionLanguageId": 100200001029000101,
+    "ScheduleId": 2612059901,
+    "IsHideVoiceButton": false
+  },
+  {
     "Id": 2900003,
     "DefaultCharacterId": 1029000200,
     "SortOrder": 2900003,
@@ -582,6 +591,15 @@
     "SeriesId": 290,
     "DescriptionLanguageId": 100200001029000700,
     "ScheduleId": 2611409901,
+    "IsHideVoiceButton": false
+  },
+  {
+    "Id": 2900008,
+    "DefaultCharacterId": 1029000701,
+    "SortOrder": 2900008,
+    "SeriesId": 290,
+    "DescriptionLanguageId": 100200001029000701,
+    "ScheduleId": 2612059901,
     "IsHideVoiceButton": false
   },
   {

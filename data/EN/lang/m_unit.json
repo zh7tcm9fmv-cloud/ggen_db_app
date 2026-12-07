@@ -680,8 +680,16 @@
     "value": "Pale Rider Cavalry"
   },
   {
+    "id": 110100001029000700,
+    "value": "Todesritter"
+  },
+  {
     "id": 110100001029000750,
     "value": "Todesritter (EX)"
+  },
+  {
+    "id": 110100001029000800,
+    "value": "Todesritter [HADES]"
   },
   {
     "id": 110100001029000900,
@@ -694,6 +702,10 @@
   {
     "id": 110100001029001100,
     "value": "Vincent Gleissner's High Mobility Gelgoog"
+  },
+  {
+    "id": 110100001029001200,
+    "value": "Vincent Gleissner's Geara Doga"
   },
   {
     "id": 110100001029001310,
@@ -712,6 +724,14 @@
     "value": "Marvin Herriot's Guncannon Heavy Arms Type D"
   },
   {
+    "id": 110100001029001800,
+    "value": "Travis Kirkland's ZII"
+  },
+  {
+    "id": 110100001029001900,
+    "value": "Travis Kirkland's ZII  [Waverider]"
+  },
+  {
     "id": 110100001029002000,
     "value": "Liberio Lincke's Zaku II FZ (Fritz Helmet)"
   },
@@ -726,6 +746,10 @@
   {
     "id": 110100001029002200,
     "value": "Guy Helmuth's Rick Dom II"
+  },
+  {
+    "id": 110100001029002300,
+    "value": "Annerose Rosenheim's Quin Mantha"
   },
   {
     "id": 110100001029002350,
@@ -8016,8 +8040,16 @@
     "value": "A prototype mobile suit based on the Pale Rider that was redesigned for mass production as the culmination of the Pale Rider Plan.\nThe Pale Rider achieved its high performance by sparing no expense incorporating state-of-the-art technologies, but this particular model replaced parts and eliminated excess equipment in exchange for reliability and cost reduction.\nNevertheless, it remains a high-performance machine.\nAlthough its capabilities are limited when compared to its predecessor, it is still equipped with the HADES system, which temporarily increases its performance.\nIn order to improve combat mobility and avoid unnecessary weight, the mobile suit has implemented Shekinah—a composite special weapon system verified on the first prototype of this project—in order to eliminate armaments that would anchor down the suit.\nAlthough there have been sightings of units with different configurations, all records related to the Pale Rider Project have been erased, and there is no definitive proof that this unit ever existed."
   },
   {
+    "id": 110200001029000700,
+    "value": "The final form of the Pale Rider, which served as a test model for the EXAM-derived HADES system.\nAfter being captured by Zeon remnants, the machine underwent ten years' worth of upgrades before being handed over to Neo Zeon.\nThe head and main block were preserved in order to fully capitalize on the impossible to analyze HADES system.\nThe rest of the machine was modified to the point of being a completely different MS.\nWhile the original machine used a semi-monocoque construction, this made it difficult to enhance its strength and mobility, so it has been replaced by a movable frame plus external structures.\nTo better utilize the HADES system, it was equipped with special equipment such as incoms, tri-blades, and hidden arms which could be independently controlled to increase its fighting strength.\nThe machine's name and model number were changed when it was renovated by the Neo Zeon forces and Anaheim Electronics.\nIts new name means \"Knight of Death,\" another name for the \"Pale Rider\" described in the Book of Revelation."
+  },
+  {
     "id": 110200001029000750,
-    "value": "The final form of the Pale Rider, which served as a test model for the EXAM-derived HADES system.\nAfter being captured by Zeon remnants, the machine underwent ten years' worth of upgrades before being handed over to Neo Zeon.\nThe head and main block were preserved in order to fully capitalize on the impossible to analyze HADES system.\nThe rest of the machine was modified to the point of being a completely different MS.\nWhile the original machine used a semi-monocoque construction, this made it difficult to enhance its strength and mobility, so it has been replaced by a movable frame plus external structures.\nTo better utilize the Hades system, it was equipped with special equipment such as incoms, tri-blades, and hidden arms which could be independently controlled to increase its fighting strength.\nThe machine's name and model number were changed when it was renovated by the Neo Zeon forces and Anaheim Electronics.\nIts new name means \"Knight of Death,\" another name for the \"Pale Rider\" described in the Book of Revelation."
+    "value": "The final form of the Pale Rider, which served as a test model for the EXAM-derived HADES system.\nAfter being captured by Zeon remnants, the machine underwent ten years' worth of upgrades before being handed over to Neo Zeon.\nThe head and main block were preserved in order to fully capitalize on the impossible to analyze HADES system.\nThe rest of the machine was modified to the point of being a completely different MS.\nWhile the original machine used a semi-monocoque construction, this made it difficult to enhance its strength and mobility, so it has been replaced by a movable frame plus external structures.\nTo better utilize the HADES system, it was equipped with special equipment such as incoms, tri-blades, and hidden arms which could be independently controlled to increase its fighting strength.\nThe machine's name and model number were changed when it was renovated by the Neo Zeon forces and Anaheim Electronics.\nIts new name means \"Knight of Death,\" another name for the \"Pale Rider\" described in the Book of Revelation."
+  },
+  {
+    "id": 110200001029000800,
+    "value": "-"
   },
   {
     "id": 110200001029000900,
@@ -8030,6 +8062,10 @@
   {
     "id": 110200001029001100,
     "value": "A variation of the Gelgoog, a Principality of Zeon general-purpose mass-produced mobile suit.\nIt is equipped with a high-mobility backpack, which lets it execute hit-and-run tactics with lethal efficiency.\nThis machine was used primarily by ace and veteran pilots.\nSome units of the High Mobility Gelgoog were assigned to the ace team known as the Chimera Corps prior to the Battle of A Baoa Qu.\nThese machines received a variety of modifications at the request of the Chimera Corps.\nThis one was an extra unit remodeled as per Johnny Ridden's directions, and then donated to the Marchosias Team, where it became Vincent Gleissner's personal machine."
+  },
+  {
+    "id": 110200001029001200,
+    "value": "Among the first mobile suits deployed from the primary mobile suit series of Char's Newborn Neo Zeon Forces.\nAlthough the Geara Doga was already considered outdated by the time of its completion, its basic performance remained on par with the Jegan, the Federation Forces' primary mobile suit of the same era.\nA blade antenna is mounted atop ace pilot Vincent Gleissner's personal machine."
   },
   {
     "id": 110200001029001300,
@@ -8048,6 +8084,14 @@
     "value": "A prototype developed during the mass production of the Federation Forces medium-range mobile suit Guncannon.\nIt has enhanced weapons and armor for increased efficiency when serving as the core of a team formation.\nIts 240mm cannons have improved firepower and ammunition supply to produce less recoil when firing in order to make it a more reliable support machine.\nWhile the Guncannon Heavy Arms Type on which it is based suffered from reduced mobility due to its increased weight, the extra thrusters on this machine's legs and backpack make it as mobile as a general-purpose MS.\nVery few of these machines were produced, but one was assigned to the Slave Wraith special forces team."
   },
   {
+    "id": 110200001029001800,
+    "value": "A successor to the Zeta Gundam developed under Project Zeta.\nThe deformation mechanism was simplified, improving production efficiency and handling.\nWith its production and performance-related issues resolved, the ZII was finally ready for practical use.\nHowever, development on the more versatile ZZ Gundam was prioritized instead, and the project was shelved, producing only a high-performance prototype.\nAfter it was deployed in the First Neo Zeon War, Anaheim kept the ZII in storage, but Travis Kirkland leveraged his connections with the company behind the scenes, having it diverted into his private possession at great expense.\nWhile it was painted in new colors, its basic performance remains unchanged."
+  },
+  {
+    "id": 110200001029001900,
+    "value": "-"
+  },
+  {
     "id": 110200001029002000,
     "value": "The final variation of the mass-produced mobile suit Zaku II, developed by the Principality of Zeon at the end of the One Year War as part of the United Maintenance Plan.\nWhile it boasts thruster output rivaling that of the S type used by ace pilots, its handling is similar to that of the F type, making this an underrated masterpiece.\nBecause its propellant capacity is unchanged, however, its operating time at maximum thrust is halved.\nThis machine retains the Zaku II's famed versatility and ease of maintenance, and it is even compatible with the components used in Federation machines.\nThis makes it possible to take requests from pilots into account, leading to unique customizations at deployment sites, such as machines with extra armor added to their heads.\nOnly a handful of these special B types were deployed.\nThe unique customized head shape earned it the nickname \"Fritz Helmet.\"\nThis particular machine was assigned to Liberio Lincke of the Marchosias Team, a special competitive unit established by Rear Admiral Kycilia Zabi, when it relocated from Earth to space.\nThe Marchosias emblem is painted on its chest."
   },
@@ -8058,6 +8102,10 @@
   {
     "id": 110200001029002200,
     "value": "A redesigned version of the space-combat mobile suit Rick Dom, developed by the Principality of Zeon at the end of the One Year War as part of the United Maintenance Plan.\nA number of improvements have been made with space operations in mind, including structural changes to remove superfluous aerodynamic elements.\nAs well as a simpler production process, increased durability, enhanced thruster output, and various other basic improvements, the machine has also become much easier to control, placing less strain on its pilot.\nThis particular machine was assigned to Guy Helmuth of the Marchosias Team—a special competitive unit established by Rear Admiral Kycilia Zabi—when it relocated from Earth to space.\nThe Marchosias emblem is painted on its chest.\nThe machine was delivered along with a prototype super-large heat saber that became one of its most distinctive features.\nDesigned to cleave warships in twain during space combat, it boasts immense size and power and can produce jaw-dropping battlefield results when wielded by a skilled pilot."
+  },
+  {
+    "id": 110200001029002300,
+    "value": "Once the heart of Glemy Toto's rebel forces, this unit was believed to have been lost in the collapse of Axis. However, the Quin Mantha was recovered by remnants of the rebel forces, who subsequently restored it, focusing on the cockpit.\nAnnerose Rosenheim was assigned as its pilot, but her Newtype abilities proved insufficient to draw out its full performance."
   },
   {
     "id": 110200001029002350,
@@ -14860,8 +14908,16 @@
     "value": "Pale Rider Cavalry"
   },
   {
+    "id": 110300001029000700,
+    "value": "Todesritter"
+  },
+  {
     "id": 110300001029000750,
     "value": "Todesritter (EX)"
+  },
+  {
+    "id": 110300001029000800,
+    "value": "Todesritter [HADES]"
   },
   {
     "id": 110300001029000900,
@@ -14874,6 +14930,10 @@
   {
     "id": 110300001029001100,
     "value": "Vincent Gleissner's High Mobility Gelgoog"
+  },
+  {
+    "id": 110300001029001200,
+    "value": "Vincent Gleissner's Geara Doga"
   },
   {
     "id": 110300001029001310,
@@ -14892,6 +14952,14 @@
     "value": "Marvin Herriot's Guncannon Heavy Arms Type D"
   },
   {
+    "id": 110300001029001800,
+    "value": "Travis Kirkland's ZII"
+  },
+  {
+    "id": 110300001029001900,
+    "value": "Travis Kirkland's ZII  [Waverider]"
+  },
+  {
     "id": 110300001029002000,
     "value": "Liberio Lincke's Zaku II FZ (Fritz Helmet)"
   },
@@ -14906,6 +14974,10 @@
   {
     "id": 110300001029002200,
     "value": "Guy Helmuth's Rick Dom II"
+  },
+  {
+    "id": 110300001029002300,
+    "value": "Annerose Rosenheim's Quin Mantha"
   },
   {
     "id": 110300001029002350,
@@ -22360,8 +22432,16 @@
     "value": "Pale Rider Cavalry"
   },
   {
+    "id": 110400001029000700,
+    "value": "Todesritter"
+  },
+  {
     "id": 110400001029000750,
     "value": "Todesritter (EX)"
+  },
+  {
+    "id": 110400001029000800,
+    "value": "Todesritter [HADES]"
   },
   {
     "id": 110400001029000900,
@@ -22374,6 +22454,10 @@
   {
     "id": 110400001029001100,
     "value": "Vincent Gleissner's High Mobility Gelgoog"
+  },
+  {
+    "id": 110400001029001200,
+    "value": "Vincent Gleissner's Geara Doga"
   },
   {
     "id": 110400001029001310,
@@ -22392,6 +22476,14 @@
     "value": "Marvin Herriot's Guncannon Heavy Arms Type D"
   },
   {
+    "id": 110400001029001800,
+    "value": "Travis Kirkland's ZII"
+  },
+  {
+    "id": 110400001029001900,
+    "value": "Travis Kirkland's ZII  [Waverider]"
+  },
+  {
     "id": 110400001029002000,
     "value": "Liberio Lincke's Zaku II FZ (Fritz Helmet)"
   },
@@ -22406,6 +22498,10 @@
   {
     "id": 110400001029002200,
     "value": "Guy Helmuth's Rick Dom II"
+  },
+  {
+    "id": 110400001029002300,
+    "value": "Annerose Rosenheim's Quin Mantha"
   },
   {
     "id": 110400001029002350,

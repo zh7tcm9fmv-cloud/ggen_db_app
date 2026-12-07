@@ -6280,6 +6280,166 @@
     "WeaponQuoteCategory": "J：ガンビット"
   },
   {
+    "Id": 1029000101001,
+    "CharacterCutInSetId": 1029000101,
+    "PlayTimingTypeIndex": 1,
+    "PlayPriority": 0,
+    "ResourceId": "vc_btl_g0290c00101_0001",
+    "QuoteLanguageId": 100701029000101001,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": ""
+  },
+  {
+    "Id": 1029000101002,
+    "CharacterCutInSetId": 1029000101,
+    "PlayTimingTypeIndex": 6,
+    "PlayPriority": 0,
+    "ResourceId": "vc_btl_g0290c00101_0001",
+    "QuoteLanguageId": 100701029000101002,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": ""
+  },
+  {
+    "Id": 1029000101003,
+    "CharacterCutInSetId": 1029000101,
+    "PlayTimingTypeIndex": 1,
+    "PlayPriority": 0,
+    "ResourceId": "vc_btl_g0290c00101_0002",
+    "QuoteLanguageId": 100701029000101003,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": ""
+  },
+  {
+    "Id": 1029000101004,
+    "CharacterCutInSetId": 1029000101,
+    "PlayTimingTypeIndex": 6,
+    "PlayPriority": 0,
+    "ResourceId": "vc_btl_g0290c00101_0002",
+    "QuoteLanguageId": 100701029000101004,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": ""
+  },
+  {
+    "Id": 1029000101005,
+    "CharacterCutInSetId": 1029000101,
+    "PlayTimingTypeIndex": 1,
+    "PlayPriority": 0,
+    "ResourceId": "vc_btl_g0290c00101_0003",
+    "QuoteLanguageId": 100701029000101005,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": ""
+  },
+  {
+    "Id": 1029000101006,
+    "CharacterCutInSetId": 1029000101,
+    "PlayTimingTypeIndex": 6,
+    "PlayPriority": 0,
+    "ResourceId": "vc_btl_g0290c00101_0003",
+    "QuoteLanguageId": 100701029000101006,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": ""
+  },
+  {
+    "Id": 1029000101007,
+    "CharacterCutInSetId": 1029000101,
+    "PlayTimingTypeIndex": 1,
+    "PlayPriority": 0,
+    "ResourceId": "vc_btl_g0290c00101_0004",
+    "QuoteLanguageId": 100701029000101007,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": ""
+  },
+  {
+    "Id": 1029000101008,
+    "CharacterCutInSetId": 1029000101,
+    "PlayTimingTypeIndex": 6,
+    "PlayPriority": 0,
+    "ResourceId": "vc_btl_g0290c00101_0004",
+    "QuoteLanguageId": 100701029000101008,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": ""
+  },
+  {
+    "Id": 1029000101009,
+    "CharacterCutInSetId": 1029000101,
+    "PlayTimingTypeIndex": 1,
+    "PlayPriority": 0,
+    "ResourceId": "H0101",
+    "QuoteLanguageId": 100701029000101009,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": "D：汎用サイコミュ"
+  },
+  {
+    "Id": 1029000101010,
+    "CharacterCutInSetId": 1029000101,
+    "PlayTimingTypeIndex": 6,
+    "PlayPriority": 0,
+    "ResourceId": "H0101",
+    "QuoteLanguageId": 100701029000101010,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": "D：汎用サイコミュ"
+  },
+  {
+    "Id": 1029000101011,
+    "CharacterCutInSetId": 1029000101,
+    "PlayTimingTypeIndex": 1,
+    "PlayPriority": 0,
+    "ResourceId": "I0101",
+    "QuoteLanguageId": 100701029000101011,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": "E：ファンネル"
+  },
+  {
+    "Id": 1029000101012,
+    "CharacterCutInSetId": 1029000101,
+    "PlayTimingTypeIndex": 6,
+    "PlayPriority": 0,
+    "ResourceId": "I0101",
+    "QuoteLanguageId": 100701029000101012,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": "E：ファンネル"
+  },
+  {
+    "Id": 1029000101013,
+    "CharacterCutInSetId": 1029000101,
+    "PlayTimingTypeIndex": 1,
+    "PlayPriority": 0,
+    "ResourceId": "L0101",
+    "QuoteLanguageId": 100701029000101013,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": "G：ファング"
+  },
+  {
+    "Id": 1029000101014,
+    "CharacterCutInSetId": 1029000101,
+    "PlayTimingTypeIndex": 6,
+    "PlayPriority": 0,
+    "ResourceId": "L0101",
+    "QuoteLanguageId": 100701029000101014,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": "G：ファング"
+  },
+  {
+    "Id": 1029000101015,
+    "CharacterCutInSetId": 1029000101,
+    "PlayTimingTypeIndex": 1,
+    "PlayPriority": 0,
+    "ResourceId": "R0101",
+    "QuoteLanguageId": 100701029000101015,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": "J：ガンビット"
+  },
+  {
+    "Id": 1029000101016,
+    "CharacterCutInSetId": 1029000101,
+    "PlayTimingTypeIndex": 6,
+    "PlayPriority": 0,
+    "ResourceId": "R0101",
+    "QuoteLanguageId": 100701029000101016,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": "J：ガンビット"
+  },
+  {
     "Id": 1029000200001,
     "CharacterCutInSetId": 1029000200,
     "PlayTimingTypeIndex": 1,
@@ -7196,6 +7356,106 @@
     "PlayPriority": 0,
     "ResourceId": "H0101",
     "QuoteLanguageId": 100701029000700010,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": "D：汎用サイコミュ"
+  },
+  {
+    "Id": 1029000701001,
+    "CharacterCutInSetId": 1029000701,
+    "PlayTimingTypeIndex": 1,
+    "PlayPriority": 0,
+    "ResourceId": "vc_btl_g0290c00701_0001",
+    "QuoteLanguageId": 100701029000701001,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": ""
+  },
+  {
+    "Id": 1029000701002,
+    "CharacterCutInSetId": 1029000701,
+    "PlayTimingTypeIndex": 6,
+    "PlayPriority": 0,
+    "ResourceId": "vc_btl_g0290c00701_0001",
+    "QuoteLanguageId": 100701029000701002,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": ""
+  },
+  {
+    "Id": 1029000701003,
+    "CharacterCutInSetId": 1029000701,
+    "PlayTimingTypeIndex": 1,
+    "PlayPriority": 0,
+    "ResourceId": "vc_btl_g0290c00701_0002",
+    "QuoteLanguageId": 100701029000701003,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": ""
+  },
+  {
+    "Id": 1029000701004,
+    "CharacterCutInSetId": 1029000701,
+    "PlayTimingTypeIndex": 6,
+    "PlayPriority": 0,
+    "ResourceId": "vc_btl_g0290c00701_0002",
+    "QuoteLanguageId": 100701029000701004,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": ""
+  },
+  {
+    "Id": 1029000701005,
+    "CharacterCutInSetId": 1029000701,
+    "PlayTimingTypeIndex": 1,
+    "PlayPriority": 0,
+    "ResourceId": "vc_btl_g0290c00701_0003",
+    "QuoteLanguageId": 100701029000701005,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": ""
+  },
+  {
+    "Id": 1029000701006,
+    "CharacterCutInSetId": 1029000701,
+    "PlayTimingTypeIndex": 6,
+    "PlayPriority": 0,
+    "ResourceId": "vc_btl_g0290c00701_0003",
+    "QuoteLanguageId": 100701029000701006,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": ""
+  },
+  {
+    "Id": 1029000701007,
+    "CharacterCutInSetId": 1029000701,
+    "PlayTimingTypeIndex": 1,
+    "PlayPriority": 0,
+    "ResourceId": "vc_btl_g0290c00701_0004",
+    "QuoteLanguageId": 100701029000701007,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": ""
+  },
+  {
+    "Id": 1029000701008,
+    "CharacterCutInSetId": 1029000701,
+    "PlayTimingTypeIndex": 6,
+    "PlayPriority": 0,
+    "ResourceId": "vc_btl_g0290c00701_0004",
+    "QuoteLanguageId": 100701029000701008,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": ""
+  },
+  {
+    "Id": 1029000701009,
+    "CharacterCutInSetId": 1029000701,
+    "PlayTimingTypeIndex": 1,
+    "PlayPriority": 0,
+    "ResourceId": "H0101",
+    "QuoteLanguageId": 100701029000701009,
+    "OverrideCutInMilliseconds": 0,
+    "WeaponQuoteCategory": "D：汎用サイコミュ"
+  },
+  {
+    "Id": 1029000701010,
+    "CharacterCutInSetId": 1029000701,
+    "PlayTimingTypeIndex": 6,
+    "PlayPriority": 0,
+    "ResourceId": "H0101",
+    "QuoteLanguageId": 100701029000701010,
     "OverrideCutInMilliseconds": 0,
     "WeaponQuoteCategory": "D：汎用サイコミュ"
   },

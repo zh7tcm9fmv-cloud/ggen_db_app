@@ -4962,6 +4962,12 @@
     "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
   },
   {
+    "Id": 900249,
+    "WeaponEffectPrefabPairSetId": 900249,
+    "WeaponEffectId": "ef_mpw_018_00_multipleburst_z2",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
     "Id": 900251,
     "WeaponEffectPrefabPairSetId": 900251,
     "WeaponEffectId": "ef_mpw_114_00_bomb_deathscythehell_ew",

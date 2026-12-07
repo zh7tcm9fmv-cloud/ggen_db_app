@@ -1398,6 +1398,18 @@
     "BattlePowerRatingPointRatePercent": 5
   },
   {
+    "Id": 102900070001,
+    "TargetWeaponId": 102900070003,
+    "WeaponTraitId": 320350501,
+    "BattlePowerRatingPointRatePercent": 5
+  },
+  {
+    "Id": 102900070003,
+    "TargetWeaponId": 102900070090,
+    "WeaponTraitId": 320030501,
+    "BattlePowerRatingPointRatePercent": 5
+  },
+  {
     "Id": 102900090001,
     "TargetWeaponId": 102900090003,
     "WeaponTraitId": 310220101,
@@ -1419,6 +1431,12 @@
     "Id": 102900110003,
     "TargetWeaponId": 102900110090,
     "WeaponTraitId": 320190301,
+    "BattlePowerRatingPointRatePercent": 5
+  },
+  {
+    "Id": 102900120003,
+    "TargetWeaponId": 102900120090,
+    "WeaponTraitId": 320090501,
     "BattlePowerRatingPointRatePercent": 5
   },
   {
@@ -1446,6 +1464,18 @@
     "BattlePowerRatingPointRatePercent": 5
   },
   {
+    "Id": 102900180003,
+    "TargetWeaponId": 102900180090,
+    "WeaponTraitId": 320230301,
+    "BattlePowerRatingPointRatePercent": 5
+  },
+  {
+    "Id": 102900190003,
+    "TargetWeaponId": 102900190090,
+    "WeaponTraitId": 320230301,
+    "BattlePowerRatingPointRatePercent": 5
+  },
+  {
     "Id": 102900200003,
     "TargetWeaponId": 102900200090,
     "WeaponTraitId": 320060501,
@@ -1467,6 +1497,18 @@
     "Id": 102900220003,
     "TargetWeaponId": 102900220090,
     "WeaponTraitId": 320390301,
+    "BattlePowerRatingPointRatePercent": 5
+  },
+  {
+    "Id": 102900230001,
+    "TargetWeaponId": 102900230004,
+    "WeaponTraitId": 320270501,
+    "BattlePowerRatingPointRatePercent": 5
+  },
+  {
+    "Id": 102900230003,
+    "TargetWeaponId": 102900230090,
+    "WeaponTraitId": 320270501,
     "BattlePowerRatingPointRatePercent": 5
   },
   {
