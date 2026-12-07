@@ -1,9 +1,9 @@
 {
   "v": 1,
-  "saved_ms": 1796614355158,
+  "saved_ms": 1796614355642,
   "meta": {
-    "last_ok_ms": 1796614294038,
-    "last_err": "gamei:<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>",
+    "last_ok_ms": 1796614291904,
+    "last_err": "",
     "started_ms": 1793557196594
   },
   "samples": [
@@ -19958,12 +19958,12 @@
       }
     },
     {
-      "t": 1796614294038,
+      "t": 1796614291904,
       "countries": {
         "hk": {
           "overall": 19,
           "games": 10,
-          "gamei_today": null
+          "gamei_today": 19
         },
         "mo": {
           "overall": 16,
@@ -19973,22 +19973,22 @@
         "tw": {
           "overall": null,
           "games": null,
-          "gamei_today": null
+          "gamei_today": 171
         },
         "jp": {
           "overall": 84,
           "games": 46,
-          "gamei_today": null
+          "gamei_today": 84
         },
         "sg": {
           "overall": null,
           "games": null,
-          "gamei_today": null
+          "gamei_today": 522
         },
         "kr": {
           "overall": null,
           "games": null,
-          "gamei_today": null
+          "gamei_today": 312
         }
       }
     }
