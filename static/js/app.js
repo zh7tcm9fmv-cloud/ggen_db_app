@@ -14878,20 +14878,25 @@ el.addEventListener('animationend',fin,{once:true});
 function _dcRefreshAtkSlotUi(){
 const idx=Math.min(Math.max(S.dc.atkSlotIndex|0,0),DC_ATK_SLOT_COUNT-1);
 S.dc.atkSlotIndex=idx;
+const slots=S.dc.atkSlots||[];
 for(let i=0;i<DC_ATK_SLOT_COUNT;i++){
 const p=document.getElementById('dcAtkSlotPill'+i);if(!p)continue;
+const sl=slots[i];
+const filled=!!(sl&&sl.atkUnitData&&sl.atkCharData);
 p.classList.toggle('is-active',i===idx);
+p.classList.toggle('is-filled',filled);
 p.setAttribute('aria-selected',i===idx?'true':'false');
+p.setAttribute('aria-label',filled?('Attacker '+(i+1)+' (loaded)'):('Attacker '+(i+1)));
 }
 }
 function _dcEnsureAttackerSlots(){
-if(!S.dc.atkSlots||!Array.isArray(S.dc.atkSlots)||S.dc.atkSlots.length<DC_ATK_SLOT_COUNT){
-S.dc.atkSlotIndex=Math.min(S.dc.atkSlotIndex|0,DC_ATK_SLOT_COUNT-1);
-const cur=_dcReadAttackerFromDc();
-const slots=[];
-for(let i=0;i<DC_ATK_SLOT_COUNT;i++)slots.push(i===S.dc.atkSlotIndex?cur:_dcCreateEmptyAttackerSlot());
-S.dc.atkSlots=slots;
+/* Pad only — never rebuild from the active DOM alone (that wiped pills 2–5). */
+if(!S.dc.atkSlots||!Array.isArray(S.dc.atkSlots)){
+S.dc.atkSlots=Array.from({length:DC_ATK_SLOT_COUNT},()=>_dcCreateEmptyAttackerSlot());
 }
+while(S.dc.atkSlots.length<DC_ATK_SLOT_COUNT)S.dc.atkSlots.push(_dcCreateEmptyAttackerSlot());
+if(S.dc.atkSlots.length>DC_ATK_SLOT_COUNT)S.dc.atkSlots.length=DC_ATK_SLOT_COUNT;
+S.dc.atkSlotIndex=Math.min(Math.max(S.dc.atkSlotIndex|0,0),DC_ATK_SLOT_COUNT-1);
 _dcRefreshAtkSlotUi();
 }
 function _dcCalculateDamageWithSlot(slotIdx){
@@ -26055,7 +26060,7 @@ let inner='';
 if(multi.length===1){
 inner=_dcHtmlDcResultDamageBlock(multi[0].result);
 }else{
-inner='<div class="dc-result-multi-compare-canvas"><div class="dc-result-multi-grid'+(compareEnabled?' dc-result-multi-grid--pct-compare':'')+'">'+multi.map(m=>{
+const _dcMultiColHtml=(m,gridCol)=>{
 const ud=m.slot.atkUnitData,cd=m.slot.atkCharData;
 const isBase=m.idx===primary.idx;
 let dmgDeltas=null;
@@ -26067,8 +26072,19 @@ const headTitle=`#${m.idx+1} · ${esc(ud.name||'Unit')} + ${esc(cd.name||'Pilot'
 const headBadge=compareEnabled?`<span class="dc-result-slot-badge${isBase?' is-base':' is-spacer'}"${isBase?'':' aria-hidden="true"'}">${isBase?'Base':'&nbsp;'}</span>`:'';
 const head=`<div class="dc-result-multi-head"><span class="dc-result-multi-head-title">${headTitle}</span>${headBadge}</div>`;
 const cls=`dc-result-multi-col${compareEnabled&&isBase?' is-compare-base':''}`;
-return`<div class="${cls}" data-dc-slot="${m.idx}">${head}${_dcHtmlDcResultDamageBlock(m.result,dmgDeltas)}</div>`;
-}).join('')+'</div></div>';
+const colStyle=gridCol!=null?` style="grid-column:${gridCol}"`:'';
+return`<div class="${cls}" data-dc-slot="${m.idx}"${colStyle}>${head}${_dcHtmlDcResultDamageBlock(m.result,dmgDeltas)}</div>`;
+};
+/* By attacker pill index — not fill-order: 1–3 on row 1 (positional), 4–5 on row 2 centered. */
+const topRow=multi.filter(m=>(m.idx|0)<3).sort((a,b)=>(a.idx|0)-(b.idx|0));
+const botRow=multi.filter(m=>(m.idx|0)>=3).sort((a,b)=>(a.idx|0)-(b.idx|0));
+let gridInner='';
+if(topRow.length){
+/* Always 3 tracks so a filled #1+#2 leave the #3 column open; #5 never steals a top cell. */
+gridInner+=`<div class="dc-result-multi-row dc-result-multi-row--top dc-result-multi-row--n3">${topRow.map(m=>_dcMultiColHtml(m,(m.idx|0)+1)).join('')}</div>`;
+}
+if(botRow.length)gridInner+=`<div class="dc-result-multi-row dc-result-multi-row--bottom">${botRow.map(m=>_dcMultiColHtml(m)).join('')}</div>`;
+inner='<div class="dc-result-multi-compare-canvas"><div class="dc-result-multi-grid'+(compareEnabled?' dc-result-multi-grid--pct-compare':'')+'">'+gridInner+'</div></div>';
 }
 _dcDetachDcMultiCompareObserver();
 area.innerHTML=`<div class="dc-result-box">${inner}
@@ -26079,6 +26095,11 @@ area.innerHTML=`<div class="dc-result-box">${inner}
 <div id="dcShareMsg" style="text-align:center;font-size:11px;color:#22c55e;margin-top:6px"></div>
 </div>`;
 _dcKickHpGhostBars(area);
+_dcRefreshAtkSlotUi();
+/* Multi rows grow tall — keep the result board in view when a 2nd row appears. */
+if(multi.length>2){
+try{area.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(_){}
+}
 }
 function toggleDcBattleStats(show){
 const ov=document.getElementById('dcBattleStatsOverlay');
