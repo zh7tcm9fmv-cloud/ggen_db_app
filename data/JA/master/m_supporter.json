@@ -12,7 +12,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001001000150,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1001000250,
@@ -27,7 +29,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001001000250,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1001000450,
@@ -42,7 +46,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1001000550,
@@ -57,7 +63,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1001000650,
@@ -72,7 +80,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2505409901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1001000750,
@@ -87,7 +97,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001001000750,
     "ScheduleId": 2509309901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1013000150,
@@ -102,7 +114,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001013000150,
     "ScheduleId": 2603209901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1022000150,
@@ -117,7 +131,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2511109901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1024000150,
@@ -132,7 +148,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2610309901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1029000150,
@@ -147,7 +165,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001029000150,
     "ScheduleId": 2611409901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1031000150,
@@ -162,7 +182,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001031000150,
     "ScheduleId": 2507109901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1031000250,
@@ -177,7 +199,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001031000250,
     "ScheduleId": 2605209901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1055000360,
@@ -192,7 +216,9 @@
     "SupporterAcquisitionRouteTypeIndex": 2,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2505489901,
-    "AssetDownloadTimingTypeIndex": 1
+    "AssetDownloadTimingTypeIndex": 1,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1060000150,
@@ -207,7 +233,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001060000150,
     "ScheduleId": 2505409901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1060000250,
@@ -222,7 +250,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001060000250,
     "ScheduleId": 2510309901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1080000150,
@@ -237,7 +267,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001080000150,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1080000250,
@@ -252,7 +284,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001080000250,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1080000450,
@@ -267,7 +301,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1080000550,
@@ -282,7 +318,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001080000550,
     "ScheduleId": 2505109901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1080000650,
@@ -297,7 +335,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001080000650,
     "ScheduleId": 2608509901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1095000150,
@@ -312,7 +352,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001095000150,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1095000250,
@@ -327,7 +369,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1095000350,
@@ -342,7 +386,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001095000350,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1095000450,
@@ -357,7 +403,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1095000560,
@@ -372,7 +420,9 @@
     "SupporterAcquisitionRouteTypeIndex": 2,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 1
+    "AssetDownloadTimingTypeIndex": 1,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1110000150,
@@ -387,7 +437,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001110000150,
     "ScheduleId": 2506309901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1110000250,
@@ -402,7 +454,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2506309901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1110000350,
@@ -417,7 +471,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001110000350,
     "ScheduleId": 2605509901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1110000450,
@@ -432,7 +488,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2611409901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1125000150,
@@ -447,7 +505,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1125000250,
@@ -462,7 +522,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001125000250,
     "ScheduleId": 2509609901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1125000350,
@@ -477,7 +539,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2509609901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1125000450,
@@ -492,7 +556,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001125000450,
     "ScheduleId": 2511109901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1125000550,
@@ -507,7 +573,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001125000550,
     "ScheduleId": 2610509901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1144000150,
@@ -522,7 +590,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001144000150,
     "ScheduleId": 2604509901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1144000260,
@@ -537,7 +607,9 @@
     "SupporterAcquisitionRouteTypeIndex": 2,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2604509901,
-    "AssetDownloadTimingTypeIndex": 1
+    "AssetDownloadTimingTypeIndex": 1,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1150000150,
@@ -552,7 +624,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001150000150,
     "ScheduleId": 2511409901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1150000260,
@@ -567,7 +641,9 @@
     "SupporterAcquisitionRouteTypeIndex": 2,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2511409901,
-    "AssetDownloadTimingTypeIndex": 1
+    "AssetDownloadTimingTypeIndex": 1,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1150000360,
@@ -582,7 +658,9 @@
     "SupporterAcquisitionRouteTypeIndex": 2,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2603559901,
-    "AssetDownloadTimingTypeIndex": 1
+    "AssetDownloadTimingTypeIndex": 1,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1162000150,
@@ -597,7 +675,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001162000150,
     "ScheduleId": 2606509901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1162000250,
@@ -612,7 +692,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2606509901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1175000150,
@@ -627,7 +709,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001175000150,
     "ScheduleId": 2609509901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1175000250,
@@ -642,7 +726,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2609509901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1200000150,
@@ -657,7 +743,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001200000150,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1200000250,
@@ -672,7 +760,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1200000350,
@@ -687,7 +777,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001200000350,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1210000150,
@@ -702,7 +794,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001210000150,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1210000250,
@@ -717,7 +811,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1210000350,
@@ -732,7 +828,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001210000350,
     "ScheduleId": 2506109901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1210000460,
@@ -747,7 +845,9 @@
     "SupporterAcquisitionRouteTypeIndex": 2,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2506109901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1210000550,
@@ -762,7 +862,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001210000550,
     "ScheduleId": 2607509901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1217000150,
@@ -777,7 +879,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001217000150,
     "ScheduleId": 2611209902,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1230000150,
@@ -792,7 +896,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001230000150,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1230000250,
@@ -807,7 +913,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1230000350,
@@ -822,7 +930,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001230000350,
     "ScheduleId": 2601509901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1230000460,
@@ -837,7 +947,9 @@
     "SupporterAcquisitionRouteTypeIndex": 2,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2610309901,
-    "AssetDownloadTimingTypeIndex": 1
+    "AssetDownloadTimingTypeIndex": 1,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1300000150,
@@ -852,7 +964,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001300000150,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1300000250,
@@ -867,7 +981,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1300000350,
@@ -882,7 +998,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1300000450,
@@ -897,7 +1015,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001300000450,
     "ScheduleId": 2504301801,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1300000550,
@@ -912,7 +1032,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001300000550,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1300000650,
@@ -927,7 +1049,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001300000650,
     "ScheduleId": 2512109901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1300000760,
@@ -942,7 +1066,9 @@
     "SupporterAcquisitionRouteTypeIndex": 2,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2512109901,
-    "AssetDownloadTimingTypeIndex": 1
+    "AssetDownloadTimingTypeIndex": 1,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1305000150,
@@ -957,7 +1083,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2504301801,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1305000250,
@@ -972,7 +1100,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001305000250,
     "ScheduleId": 2602209901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1305000350,
@@ -987,7 +1117,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001305000350,
     "ScheduleId": 2602209901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1330000150,
@@ -1002,7 +1134,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2506309901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1330000250,
@@ -1017,7 +1151,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001330000250,
     "ScheduleId": 2512409901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1330000450,
@@ -1032,7 +1168,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001330000450,
     "ScheduleId": 2606209901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1336000150,
@@ -1047,7 +1185,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2606209901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1370000150,
@@ -1062,7 +1202,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001370000150,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1370000250,
@@ -1077,7 +1219,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1370000450,
@@ -1092,7 +1236,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001370000450,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1370000550,
@@ -1107,7 +1253,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001370000550,
     "ScheduleId": 2603609901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1370000660,
@@ -1122,7 +1270,9 @@
     "SupporterAcquisitionRouteTypeIndex": 2,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2604309901,
-    "AssetDownloadTimingTypeIndex": 1
+    "AssetDownloadTimingTypeIndex": 1,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1370000750,
@@ -1137,7 +1287,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001370000750,
     "ScheduleId": 2610309901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1376000150,
@@ -1152,7 +1304,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001376000150,
     "ScheduleId": 2609309901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1400000150,
@@ -1167,7 +1321,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001400000150,
     "ScheduleId": 2602409901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1400000250,
@@ -1182,7 +1338,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2602409901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1430000150,
@@ -1197,7 +1355,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001430000150,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1430000250,
@@ -1212,7 +1372,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1430000350,
@@ -1227,7 +1389,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001430000350,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1430000450,
@@ -1242,7 +1406,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001430000450,
     "ScheduleId": 2601209901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1430000550,
@@ -1257,7 +1423,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001430000550,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1431000150,
@@ -1272,7 +1440,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2509309901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1501000150,
@@ -1287,7 +1457,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001501000150,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1501000250,
@@ -1302,7 +1474,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1501000450,
@@ -1317,7 +1491,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001501000450,
     "ScheduleId": 2604309901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1501000550,
@@ -1332,7 +1508,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001501000550,
     "ScheduleId": 2607309901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1705000150,
@@ -1347,7 +1525,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001705000150,
     "ScheduleId": 2508109901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1705000260,
@@ -1362,7 +1542,9 @@
     "SupporterAcquisitionRouteTypeIndex": 2,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2508109901,
-    "AssetDownloadTimingTypeIndex": 1
+    "AssetDownloadTimingTypeIndex": 1,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1705000350,
@@ -1377,7 +1559,9 @@
     "SupporterAcquisitionRouteTypeIndex": 1,
     "GashaObtainedWordLanguageId": 160800001705000350,
     "ScheduleId": 2608209901,
-    "AssetDownloadTimingTypeIndex": 3
+    "AssetDownloadTimingTypeIndex": 3,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1705000460,
@@ -1392,7 +1576,9 @@
     "SupporterAcquisitionRouteTypeIndex": 2,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 2608209901,
-    "AssetDownloadTimingTypeIndex": 1
+    "AssetDownloadTimingTypeIndex": 1,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1850000160,
@@ -1407,7 +1593,9 @@
     "SupporterAcquisitionRouteTypeIndex": 2,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 1
+    "AssetDownloadTimingTypeIndex": 1,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1850000260,
@@ -1422,7 +1610,9 @@
     "SupporterAcquisitionRouteTypeIndex": 2,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 1
+    "AssetDownloadTimingTypeIndex": 1,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1850000360,
@@ -1437,7 +1627,9 @@
     "SupporterAcquisitionRouteTypeIndex": 2,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 1
+    "AssetDownloadTimingTypeIndex": 1,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   },
   {
     "Id": 1850000460,
@@ -1452,6 +1644,8 @@
     "SupporterAcquisitionRouteTypeIndex": 2,
     "GashaObtainedWordLanguageId": 0,
     "ScheduleId": 0,
-    "AssetDownloadTimingTypeIndex": 1
+    "AssetDownloadTimingTypeIndex": 1,
+    "Unknown_Col_13": 2612309902,
+    "Unknown_Col_14": true
   }
 ]

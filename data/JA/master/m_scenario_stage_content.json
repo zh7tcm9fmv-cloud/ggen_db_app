@@ -1295,6 +1295,46 @@
     "StageId": 2901104
   },
   {
+    "ScenarioStageId": 2901203,
+    "SortOrder": 1,
+    "StageId": 2901201
+  },
+  {
+    "ScenarioStageId": 2901203,
+    "SortOrder": 2,
+    "StageId": 2901202
+  },
+  {
+    "ScenarioStageId": 2901203,
+    "SortOrder": 3,
+    "StageId": 2901203
+  },
+  {
+    "ScenarioStageId": 2901303,
+    "SortOrder": 1,
+    "StageId": 2901301
+  },
+  {
+    "ScenarioStageId": 2901303,
+    "SortOrder": 2,
+    "StageId": 2901302
+  },
+  {
+    "ScenarioStageId": 2901303,
+    "SortOrder": 3,
+    "StageId": 2901303
+  },
+  {
+    "ScenarioStageId": 2901303,
+    "SortOrder": 4,
+    "StageId": 2901304
+  },
+  {
+    "ScenarioStageId": 2901303,
+    "SortOrder": 5,
+    "StageId": 2901305
+  },
+  {
     "ScenarioStageId": 2901401,
     "SortOrder": 1,
     "StageId": 2901401
@@ -1303,6 +1343,21 @@
     "ScenarioStageId": 2901501,
     "SortOrder": 1,
     "StageId": 2901501
+  },
+  {
+    "ScenarioStageId": 2901601,
+    "SortOrder": 1,
+    "StageId": 2901601
+  },
+  {
+    "ScenarioStageId": 2901701,
+    "SortOrder": 1,
+    "StageId": 2901701
+  },
+  {
+    "ScenarioStageId": 2901801,
+    "SortOrder": 1,
+    "StageId": 2901801
   },
   {
     "ScenarioStageId": 3200103,

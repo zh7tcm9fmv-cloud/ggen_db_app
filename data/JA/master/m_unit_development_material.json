@@ -155,6 +155,36 @@
     "ConsumeCount": 3
   },
   {
+    "DevelopMaterialSetId": 1015000300,
+    "ItemId": 180000000290,
+    "ConsumeCount": 7
+  },
+  {
+    "DevelopMaterialSetId": 1015000300,
+    "ItemId": 181029000700,
+    "ConsumeCount": 3
+  },
+  {
+    "DevelopMaterialSetId": 1015000400,
+    "ItemId": 180000000290,
+    "ConsumeCount": 7
+  },
+  {
+    "DevelopMaterialSetId": 1015000400,
+    "ItemId": 181029001800,
+    "ConsumeCount": 3
+  },
+  {
+    "DevelopMaterialSetId": 1015000500,
+    "ItemId": 180000000290,
+    "ConsumeCount": 7
+  },
+  {
+    "DevelopMaterialSetId": 1015000500,
+    "ItemId": 181029002300,
+    "ConsumeCount": 3
+  },
+  {
     "DevelopMaterialSetId": 1017000100,
     "ItemId": 180000000170,
     "ConsumeCount": 5

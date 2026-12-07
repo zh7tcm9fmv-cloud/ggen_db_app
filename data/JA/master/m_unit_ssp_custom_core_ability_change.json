@@ -575,6 +575,11 @@
     "AfterAbilityId": 1000302
   },
   {
+    "Id": 102900120001,
+    "BeforeAbilityId": 1000101,
+    "AfterAbilityId": 1000102
+  },
+  {
     "Id": 102900150001,
     "BeforeAbilityId": 1000301,
     "AfterAbilityId": 1000302

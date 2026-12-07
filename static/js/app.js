@@ -24568,12 +24568,23 @@ if(h.length>=4&&id.length>=4&&(h.endsWith(id)||id.endsWith(h)))return true;
 return false;
 });
 }
+/** Master unit/character Ids (e.g. 1029000700), not short lineage/series pads (1001 / 290). */
+function _dcOpCondIdsAreEntityScoped(ids){
+if(!ids||!ids.length)return false;
+return ids.every(raw=>{
+const id=String(raw||'').trim();
+return /^\d{8,}$/.test(id);
+});
+}
 function _dcEntityTagIdSet(entity){return _dcEntityCondIdSet(entity)}
 function _dcOpCondTagsMatchEntity(eff,entity){
 const ids=eff&&eff.cond_unit_tag_ids||[];
 if(!ids.length)return true;
 const have=_dcEntityCondIdSet(entity);
 if(_dcCondIdsMatchHave(ids,have))return true;
+// UnitIds / CharacterIds (and UnitTags that store full unit Ids): exact id only.
+// Do not fuzzy-name-match — Todesritter (EX) must not inherit Todesritter's gate.
+if(_dcOpCondIdsAreEntityScoped(ids))return false;
 const names=(eff.cond_unit_tag_names||[]).map(_dcNormalizeTagToken).filter(Boolean);
 if(!names.length)return false;
 const tokens=new Set();
@@ -24591,6 +24602,7 @@ const u=npc&&npc.unit;const c=npc&&npc.character;
 _dcEntityCondIdSet(u).forEach(id=>have.add(id));
 _dcEntityCondIdSet(c).forEach(id=>have.add(id));
 if(_dcCondIdsMatchHave(ids,have))return true;
+if(_dcOpCondIdsAreEntityScoped(ids))return false;
 const names=(eff.cond_unit_tag_names||[]).map(_dcNormalizeTagToken).filter(Boolean);
 if(!names.length)return false;
 const tokens=_dcNpcTagTokenSet(npc);

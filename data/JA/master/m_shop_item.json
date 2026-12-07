@@ -20,7 +20,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000101
+    "ShopLotteryTargetSetId": 1000000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010002,
@@ -43,7 +45,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000101
+    "ShopLotteryTargetSetId": 1000000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010003,
@@ -66,7 +70,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000101
+    "ShopLotteryTargetSetId": 1000000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010004,
@@ -89,7 +95,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000102
+    "ShopLotteryTargetSetId": 1000000102,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010005,
@@ -112,7 +120,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000102
+    "ShopLotteryTargetSetId": 1000000102,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010006,
@@ -135,7 +145,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000102
+    "ShopLotteryTargetSetId": 1000000102,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010007,
@@ -158,7 +170,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000103
+    "ShopLotteryTargetSetId": 1000000103,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010008,
@@ -181,7 +195,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000103
+    "ShopLotteryTargetSetId": 1000000103,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010009,
@@ -204,7 +220,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000103
+    "ShopLotteryTargetSetId": 1000000103,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010010,
@@ -227,7 +245,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010011,
@@ -250,7 +270,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010012,
@@ -273,7 +295,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010013,
@@ -296,7 +320,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010014,
@@ -319,7 +345,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010015,
@@ -342,7 +370,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010016,
@@ -365,7 +395,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010017,
@@ -388,7 +420,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010018,
@@ -411,7 +445,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010019,
@@ -434,7 +470,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010020,
@@ -457,7 +495,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010021,
@@ -480,7 +520,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010022,
@@ -503,7 +545,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010023,
@@ -526,7 +570,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010024,
@@ -549,7 +595,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010025,
@@ -572,7 +620,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010026,
@@ -595,7 +645,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010027,
@@ -618,7 +670,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010028,
@@ -641,7 +695,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010029,
@@ -664,7 +720,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010030,
@@ -687,7 +745,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010031,
@@ -710,7 +770,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010032,
@@ -733,7 +795,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010033,
@@ -756,7 +820,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010034,
@@ -779,7 +845,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010035,
@@ -802,7 +870,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010036,
@@ -825,7 +895,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010037,
@@ -848,7 +920,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": true,
-    "ShopLotteryTargetSetId": 1000000104
+    "ShopLotteryTargetSetId": 1000000104,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010038,
@@ -871,7 +945,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010039,
@@ -894,7 +970,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010040,
@@ -917,7 +995,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010041,
@@ -940,7 +1020,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010042,
@@ -963,7 +1045,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010043,
@@ -986,7 +1070,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010044,
@@ -1009,7 +1095,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010045,
@@ -1032,7 +1120,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010046,
@@ -1055,7 +1145,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010047,
@@ -1078,7 +1170,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010048,
@@ -1101,7 +1195,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010049,
@@ -1124,7 +1220,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010050,
@@ -1147,7 +1245,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010051,
@@ -1170,7 +1270,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010052,
@@ -1193,7 +1295,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010053,
@@ -1216,7 +1320,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010054,
@@ -1239,7 +1345,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 100000010055,
@@ -1262,7 +1370,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010001,
@@ -1285,7 +1395,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010002,
@@ -1308,7 +1420,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010003,
@@ -1331,7 +1445,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010004,
@@ -1354,7 +1470,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010005,
@@ -1377,7 +1495,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010006,
@@ -1400,7 +1520,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010007,
@@ -1423,7 +1545,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010008,
@@ -1446,7 +1570,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010009,
@@ -1469,7 +1595,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010010,
@@ -1492,7 +1620,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010011,
@@ -1515,7 +1645,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010012,
@@ -1538,7 +1670,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010013,
@@ -1561,7 +1695,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010014,
@@ -1584,7 +1720,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010015,
@@ -1607,7 +1745,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010016,
@@ -1630,7 +1770,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010017,
@@ -1653,7 +1795,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010018,
@@ -1676,7 +1820,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010019,
@@ -1699,7 +1845,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010020,
@@ -1722,7 +1870,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010021,
@@ -1745,7 +1895,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010022,
@@ -1768,7 +1920,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010023,
@@ -1791,7 +1945,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010024,
@@ -1814,7 +1970,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010025,
@@ -1837,7 +1995,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010026,
@@ -1860,7 +2020,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010027,
@@ -1883,7 +2045,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010028,
@@ -1906,7 +2070,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010029,
@@ -1929,7 +2095,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010030,
@@ -1952,7 +2120,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010031,
@@ -1975,7 +2145,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010032,
@@ -1998,7 +2170,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010033,
@@ -2021,7 +2195,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010034,
@@ -2044,7 +2220,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010035,
@@ -2067,7 +2245,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010036,
@@ -2090,7 +2270,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010037,
@@ -2113,7 +2295,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010038,
@@ -2136,7 +2320,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010039,
@@ -2159,7 +2345,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010040,
@@ -2182,7 +2370,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010041,
@@ -2205,7 +2395,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010042,
@@ -2228,7 +2420,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010043,
@@ -2251,7 +2445,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010044,
@@ -2274,7 +2470,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010045,
@@ -2297,7 +2495,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010046,
@@ -2320,7 +2520,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010047,
@@ -2343,7 +2545,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010048,
@@ -2366,7 +2570,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010049,
@@ -2389,7 +2595,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010050,
@@ -2412,7 +2620,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010051,
@@ -2435,7 +2645,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010052,
@@ -2458,7 +2670,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010053,
@@ -2481,7 +2695,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010054,
@@ -2504,7 +2720,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010055,
@@ -2527,7 +2745,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010056,
@@ -2550,7 +2770,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010057,
@@ -2573,7 +2795,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010058,
@@ -2596,7 +2820,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010059,
@@ -2619,7 +2845,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010060,
@@ -2642,7 +2870,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010061,
@@ -2665,7 +2895,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010062,
@@ -2688,7 +2920,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010063,
@@ -2711,7 +2945,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010064,
@@ -2734,7 +2970,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010065,
@@ -2757,7 +2995,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010066,
@@ -2780,7 +3020,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010067,
@@ -2803,7 +3045,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010068,
@@ -2826,7 +3070,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010069,
@@ -2849,7 +3095,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010070,
@@ -2872,7 +3120,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010071,
@@ -2895,7 +3145,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010072,
@@ -2918,7 +3170,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010073,
@@ -2941,7 +3195,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010074,
@@ -2964,7 +3220,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010075,
@@ -2987,7 +3245,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010076,
@@ -3010,7 +3270,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010077,
@@ -3033,7 +3295,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010078,
@@ -3056,7 +3320,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010079,
@@ -3079,7 +3345,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010080,
@@ -3102,7 +3370,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010081,
@@ -3125,7 +3395,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010082,
@@ -3148,7 +3420,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010083,
@@ -3171,7 +3445,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000101
+    "ShopLotteryTargetSetId": 1100000101,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010084,
@@ -3194,7 +3470,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000102
+    "ShopLotteryTargetSetId": 1100000102,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010085,
@@ -3217,7 +3495,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000102
+    "ShopLotteryTargetSetId": 1100000102,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010086,
@@ -3240,7 +3520,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000102
+    "ShopLotteryTargetSetId": 1100000102,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010087,
@@ -3263,7 +3545,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 1100000102
+    "ShopLotteryTargetSetId": 1100000102,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010088,
@@ -3286,7 +3570,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010089,
@@ -3309,7 +3595,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010090,
@@ -3332,7 +3620,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010091,
@@ -3355,7 +3645,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010092,
@@ -3378,7 +3670,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010093,
@@ -3401,7 +3695,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010094,
@@ -3424,7 +3720,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010095,
@@ -3447,7 +3745,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010096,
@@ -3470,7 +3770,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010097,
@@ -3493,7 +3795,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010098,
@@ -3516,7 +3820,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010099,
@@ -3539,7 +3845,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 110000010100,
@@ -3562,7 +3870,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 120000010001,
@@ -3585,7 +3895,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 120000010002,
@@ -3608,7 +3920,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 120000010003,
@@ -3631,7 +3945,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 122500010001,
@@ -3654,7 +3970,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 130000010001,
@@ -3677,7 +3995,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 130000010002,
@@ -3700,7 +4020,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 130000010003,
@@ -3723,7 +4045,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 130000010004,
@@ -3746,7 +4070,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 130000010005,
@@ -3769,7 +4095,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 130000010006,
@@ -3792,7 +4120,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 130000010008,
@@ -3815,7 +4145,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 130000010009,
@@ -3838,7 +4170,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 130000010010,
@@ -3861,7 +4195,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 130000010011,
@@ -3884,7 +4220,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 130000010012,
@@ -3907,7 +4245,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 130000010013,
@@ -3930,7 +4270,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 130000010014,
@@ -3953,7 +4295,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 130000010018,
@@ -3976,7 +4320,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 130000010022,
@@ -3999,7 +4345,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 130000010026,
@@ -4022,7 +4370,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 130000010030,
@@ -4045,7 +4395,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 130000010034,
@@ -4068,7 +4420,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 130000010038,
@@ -4091,7 +4445,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 130000010042,
@@ -4114,7 +4470,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100010001,
@@ -4137,7 +4495,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100010002,
@@ -4160,7 +4520,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100010003,
@@ -4183,7 +4545,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100010004,
@@ -4206,7 +4570,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100010005,
@@ -4229,7 +4595,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100010006,
@@ -4252,7 +4620,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100010007,
@@ -4275,7 +4645,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100010008,
@@ -4298,7 +4670,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100010009,
@@ -4321,7 +4695,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100010010,
@@ -4344,7 +4720,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100010011,
@@ -4367,7 +4745,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100010012,
@@ -4390,7 +4770,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020001,
@@ -4413,7 +4795,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020002,
@@ -4436,7 +4820,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020003,
@@ -4459,7 +4845,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020004,
@@ -4482,7 +4870,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020005,
@@ -4505,7 +4895,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020006,
@@ -4528,7 +4920,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020007,
@@ -4551,7 +4945,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020008,
@@ -4574,7 +4970,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020009,
@@ -4597,7 +4995,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020010,
@@ -4620,7 +5020,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020011,
@@ -4643,7 +5045,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020012,
@@ -4666,7 +5070,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020013,
@@ -4689,7 +5095,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020014,
@@ -4712,7 +5120,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020015,
@@ -4735,7 +5145,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020016,
@@ -4758,7 +5170,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020017,
@@ -4781,7 +5195,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020018,
@@ -4804,7 +5220,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020019,
@@ -4827,7 +5245,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020020,
@@ -4850,7 +5270,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142100020021,
@@ -4873,7 +5295,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010001,
@@ -4896,7 +5320,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010002,
@@ -4919,7 +5345,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010003,
@@ -4942,7 +5370,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010004,
@@ -4965,7 +5395,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010005,
@@ -4988,7 +5420,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010006,
@@ -5011,7 +5445,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010007,
@@ -5034,7 +5470,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010008,
@@ -5057,7 +5495,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010009,
@@ -5080,7 +5520,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010010,
@@ -5103,7 +5545,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010011,
@@ -5126,7 +5570,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010012,
@@ -5149,7 +5595,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010013,
@@ -5172,7 +5620,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010014,
@@ -5195,7 +5645,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010015,
@@ -5218,7 +5670,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010016,
@@ -5241,7 +5695,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010017,
@@ -5264,7 +5720,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010018,
@@ -5287,7 +5745,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010019,
@@ -5310,7 +5770,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010020,
@@ -5333,7 +5795,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400010021,
@@ -5356,7 +5820,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020001,
@@ -5379,7 +5845,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020002,
@@ -5402,7 +5870,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020003,
@@ -5425,7 +5895,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020004,
@@ -5448,7 +5920,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020005,
@@ -5471,7 +5945,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020006,
@@ -5494,7 +5970,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020007,
@@ -5517,7 +5995,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020008,
@@ -5540,7 +6020,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020009,
@@ -5563,7 +6045,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020010,
@@ -5586,7 +6070,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020011,
@@ -5609,7 +6095,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020012,
@@ -5632,7 +6120,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020013,
@@ -5655,7 +6145,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020014,
@@ -5678,7 +6170,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020015,
@@ -5701,7 +6195,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020016,
@@ -5724,7 +6220,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020017,
@@ -5747,7 +6245,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020018,
@@ -5770,7 +6270,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020019,
@@ -5793,7 +6295,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020020,
@@ -5816,7 +6320,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 142400020021,
@@ -5839,7 +6345,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 150000010001,
@@ -5862,7 +6370,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 150000010002,
@@ -5885,7 +6395,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 150000010003,
@@ -5908,7 +6420,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 150000010004,
@@ -5931,7 +6445,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 150000010005,
@@ -5954,7 +6470,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 150000010006,
@@ -5977,7 +6495,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 150000010007,
@@ -6000,7 +6520,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 150000010008,
@@ -6023,7 +6545,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 150000010009,
@@ -6046,7 +6570,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 150000010010,
@@ -6069,7 +6595,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 150000010011,
@@ -6092,7 +6620,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 150000010012,
@@ -6115,7 +6645,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 150000010013,
@@ -6138,7 +6670,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 150000010014,
@@ -6161,7 +6695,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010001,
@@ -6184,7 +6720,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010002,
@@ -6207,7 +6745,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010003,
@@ -6230,7 +6770,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010004,
@@ -6253,7 +6795,9 @@
     "IsDisplayWhenUnavailable": true,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010006,
@@ -6276,7 +6820,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010007,
@@ -6299,7 +6845,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010008,
@@ -6322,7 +6870,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010009,
@@ -6345,7 +6895,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010010,
@@ -6368,7 +6920,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010011,
@@ -6391,7 +6945,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010012,
@@ -6414,7 +6970,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010013,
@@ -6437,7 +6995,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010014,
@@ -6460,7 +7020,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010015,
@@ -6483,7 +7045,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010016,
@@ -6506,7 +7070,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010017,
@@ -6529,7 +7095,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010018,
@@ -6552,7 +7120,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010019,
@@ -6575,7 +7145,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010020,
@@ -6598,7 +7170,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010021,
@@ -6621,7 +7195,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010022,
@@ -6644,7 +7220,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010023,
@@ -6667,7 +7245,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 172500010024,
@@ -6690,7 +7270,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000040001,
@@ -6713,7 +7295,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000040002,
@@ -6736,7 +7320,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000040003,
@@ -6759,7 +7345,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000040004,
@@ -6782,7 +7370,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000040005,
@@ -6805,7 +7395,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000040006,
@@ -6828,7 +7420,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000040007,
@@ -6851,7 +7445,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000040008,
@@ -6874,7 +7470,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150001,
@@ -6897,7 +7495,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150002,
@@ -6920,7 +7520,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150003,
@@ -6943,7 +7545,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150004,
@@ -6966,7 +7570,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150005,
@@ -6989,7 +7595,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150006,
@@ -7012,7 +7620,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150007,
@@ -7035,7 +7645,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150008,
@@ -7058,7 +7670,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150009,
@@ -7081,7 +7695,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150010,
@@ -7104,7 +7720,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150011,
@@ -7127,7 +7745,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150012,
@@ -7150,7 +7770,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150013,
@@ -7173,7 +7795,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150014,
@@ -7196,7 +7820,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150015,
@@ -7219,7 +7845,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150016,
@@ -7242,7 +7870,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150017,
@@ -7265,7 +7895,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150018,
@@ -7288,7 +7920,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150019,
@@ -7311,7 +7945,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150020,
@@ -7334,7 +7970,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150021,
@@ -7357,7 +7995,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150022,
@@ -7380,7 +8020,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150023,
@@ -7403,7 +8045,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150024,
@@ -7426,7 +8070,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150025,
@@ -7449,7 +8095,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150026,
@@ -7472,7 +8120,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150027,
@@ -7495,7 +8145,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150028,
@@ -7518,7 +8170,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150029,
@@ -7541,7 +8195,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150030,
@@ -7564,7 +8220,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150031,
@@ -7587,7 +8245,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150032,
@@ -7610,7 +8270,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 182000150033,
@@ -7633,7 +8295,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 900000010001,
@@ -7656,7 +8320,9 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   },
   {
     "Id": 900000010002,
@@ -7679,6 +8345,8 @@
     "IsDisplayWhenUnavailable": false,
     "IsSale": false,
     "IsBargain": false,
-    "ShopLotteryTargetSetId": 0
+    "ShopLotteryTargetSetId": 0,
+    "Unknown_Col_21": 0,
+    "Unknown_Col_22": ""
   }
 ]

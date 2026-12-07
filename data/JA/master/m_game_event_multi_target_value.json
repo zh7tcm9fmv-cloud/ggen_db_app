@@ -98,5 +98,25 @@
     "Id": 26112003120103,
     "GameEventMultiTargetValueGroupId": 261120031001,
     "TargetValue": 126112003
+  },
+  {
+    "Id": 26120503120101,
+    "GameEventMultiTargetValueGroupId": 261205031201,
+    "TargetValue": 126120501
+  },
+  {
+    "Id": 26120503120103,
+    "GameEventMultiTargetValueGroupId": 261205031201,
+    "TargetValue": 126120503
+  },
+  {
+    "Id": 26120503130101,
+    "GameEventMultiTargetValueGroupId": 261205031301,
+    "TargetValue": 126120501
+  },
+  {
+    "Id": 26120503130103,
+    "GameEventMultiTargetValueGroupId": 261205031301,
+    "TargetValue": 126120503
   }
 ]

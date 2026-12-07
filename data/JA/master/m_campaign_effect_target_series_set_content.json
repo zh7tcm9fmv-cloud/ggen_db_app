@@ -78,5 +78,15 @@
     "Id": 126112002,
     "CampaignEffectTargetSeriesSetId": 126112002,
     "SeriesId": 2100
+  },
+  {
+    "Id": 126120501,
+    "CampaignEffectTargetSeriesSetId": 126120501,
+    "SeriesId": 290
+  },
+  {
+    "Id": 126120502,
+    "CampaignEffectTargetSeriesSetId": 126120502,
+    "SeriesId": 290
   }
 ]

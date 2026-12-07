@@ -4606,5 +4606,21 @@
     "AllTerrainTypeEffectAsset": "",
     "BattleAnimeBackgroundId": 404,
     "MinimapBgImageName": ""
+  },
+  {
+    "Id": 1999914,
+    "Width": 40,
+    "Height": 40,
+    "BackgroundAsset": "map_bg_0129_02",
+    "SubmergedEffectAsset": "",
+    "SplashEffectAsset": "",
+    "GroundTerrainTypeEffectAsset": "",
+    "AtmosphericTerrainTypeEffectAsset": "",
+    "SurfaceTerrainTypeEffectAsset": "",
+    "UnderwaterTerrainTypeEffectAsset": "",
+    "SpaceTerrainTypeEffectAsset": "",
+    "AllTerrainTypeEffectAsset": "",
+    "BattleAnimeBackgroundId": 406,
+    "MinimapBgImageName": ""
   }
 ]

@@ -203,6 +203,27 @@
     "MapGroupTypeIndex": 2
   },
   {
+    "Id": 29001600102000025,
+    "MapStageId": 29001600102000000,
+    "GroupNumber": 0,
+    "TeamNumber": 1,
+    "MapGroupTypeIndex": 2
+  },
+  {
+    "Id": 29001600102000026,
+    "MapStageId": 29001600102000000,
+    "GroupNumber": 1,
+    "TeamNumber": 1,
+    "MapGroupTypeIndex": 2
+  },
+  {
+    "Id": 29001800102000033,
+    "MapStageId": 29001800102000000,
+    "GroupNumber": 0,
+    "TeamNumber": 1,
+    "MapGroupTypeIndex": 2
+  },
+  {
     "Id": 33000900102000001,
     "MapStageId": 33000900102000000,
     "GroupNumber": 1,

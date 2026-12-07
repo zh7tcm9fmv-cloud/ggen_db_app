@@ -1813,6 +1813,181 @@
     "NpcGroupName": "E.F.F"
   },
   {
+    "MapGroupId": 29001600102000025,
+    "MapNpcId": 29001600102000001,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "start"
+  },
+  {
+    "MapGroupId": 29001600102000025,
+    "MapNpcId": 29001600102000002,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "start"
+  },
+  {
+    "MapGroupId": 29001600102000025,
+    "MapNpcId": 29001600102000003,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "start"
+  },
+  {
+    "MapGroupId": 29001600102000025,
+    "MapNpcId": 29001600102000004,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "start"
+  },
+  {
+    "MapGroupId": 29001600102000025,
+    "MapNpcId": 29001600102000005,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "start"
+  },
+  {
+    "MapGroupId": 29001600102000025,
+    "MapNpcId": 29001600102000006,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "start"
+  },
+  {
+    "MapGroupId": 29001600102000025,
+    "MapNpcId": 29001600102000007,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "start"
+  },
+  {
+    "MapGroupId": 29001600102000025,
+    "MapNpcId": 29001600102000008,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "start"
+  },
+  {
+    "MapGroupId": 29001600102000025,
+    "MapNpcId": 29001600102000009,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "start"
+  },
+  {
+    "MapGroupId": 29001600102000025,
+    "MapNpcId": 29001600102000010,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "start"
+  },
+  {
+    "MapGroupId": 29001600102000025,
+    "MapNpcId": 29001600102000011,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "start"
+  },
+  {
+    "MapGroupId": 29001600102000026,
+    "MapNpcId": 29001600102000012,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "add"
+  },
+  {
+    "MapGroupId": 29001600102000026,
+    "MapNpcId": 29001600102000013,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "add"
+  },
+  {
+    "MapGroupId": 29001600102000026,
+    "MapNpcId": 29001600102000014,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "add"
+  },
+  {
+    "MapGroupId": 29001600102000026,
+    "MapNpcId": 29001600102000015,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "add"
+  },
+  {
+    "MapGroupId": 29001600102000026,
+    "MapNpcId": 29001600102000016,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "add"
+  },
+  {
+    "MapGroupId": 29001600102000026,
+    "MapNpcId": 29001600102000017,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "add"
+  },
+  {
+    "MapGroupId": 29001600102000026,
+    "MapNpcId": 29001600102000018,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "add"
+  },
+  {
+    "MapGroupId": 29001600102000026,
+    "MapNpcId": 29001600102000019,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "add"
+  },
+  {
+    "MapGroupId": 29001600102000026,
+    "MapNpcId": 29001600102000020,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "add"
+  },
+  {
+    "MapGroupId": 29001600102000026,
+    "MapNpcId": 29001600102000021,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "add"
+  },
+  {
+    "MapGroupId": 29001600102000026,
+    "MapNpcId": 29001600102000022,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "add"
+  },
+  {
+    "MapGroupId": 29001600102000026,
+    "MapNpcId": 29001600102000023,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "add"
+  },
+  {
+    "MapGroupId": 29001600102000026,
+    "MapNpcId": 29001600102000024,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "add"
+  },
+  {
+    "MapGroupId": 29001800102000033,
+    "MapNpcId": 29001800102000029,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "18"
+  },
+  {
     "MapGroupId": 33000900102000001,
     "MapNpcId": 33000900102000009,
     "GroupUnitTypeIndex": 3,

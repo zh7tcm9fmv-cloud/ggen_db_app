@@ -2,51 +2,61 @@
   {
     "UnitId": 1029000750,
     "SortOrder": 1,
-    "UnitSkillId": 102900075000
+    "UnitSkillId": 102900075000,
+    "Unknown_Col_3": 0
   },
   {
     "UnitId": 1099000550,
     "SortOrder": 1,
-    "UnitSkillId": 109900055000
+    "UnitSkillId": 109900055000,
+    "Unknown_Col_3": 0
   },
   {
     "UnitId": 1114000450,
     "SortOrder": 1,
-    "UnitSkillId": 111400045000
+    "UnitSkillId": 111400045000,
+    "Unknown_Col_3": 0
   },
   {
     "UnitId": 1125001550,
     "SortOrder": 1,
-    "UnitSkillId": 112500155000
+    "UnitSkillId": 112500155000,
+    "Unknown_Col_3": 0
   },
   {
     "UnitId": 1144000550,
     "SortOrder": 1,
-    "UnitSkillId": 114400055000
+    "UnitSkillId": 114400055000,
+    "Unknown_Col_3": 0
   },
   {
     "UnitId": 1163000150,
     "SortOrder": 1,
-    "UnitSkillId": 116300015000
+    "UnitSkillId": 116300015000,
+    "Unknown_Col_3": 0
   },
   {
     "UnitId": 1175001050,
     "SortOrder": 1,
-    "UnitSkillId": 117500105000
+    "UnitSkillId": 117500105000,
+    "Unknown_Col_3": 0
   },
   {
     "UnitId": 1370005950,
     "SortOrder": 1,
-    "UnitSkillId": 137000595000
+    "UnitSkillId": 137000595000,
+    "Unknown_Col_3": 0
   },
   {
     "UnitId": 1370005951,
     "SortOrder": 1,
-    "UnitSkillId": 137000595000
+    "UnitSkillId": 137000595000,
+    "Unknown_Col_3": 0
   },
   {
     "UnitId": 1370011150,
     "SortOrder": 1,
-    "UnitSkillId": 137001115000
+    "UnitSkillId": 137001115000,
+    "Unknown_Col_3": 0
   }
 ]

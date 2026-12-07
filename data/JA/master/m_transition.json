@@ -156,6 +156,12 @@
     "TargetId2": 0
   },
   {
+    "Id": 10000000200021,
+    "TransitionTypeIndex": 1,
+    "TargetId1": 200021,
+    "TargetId2": 0
+  },
+  {
     "Id": 11000000200001,
     "TransitionTypeIndex": 2,
     "TargetId1": 200001,
@@ -267,6 +273,12 @@
     "Id": 11000000200020,
     "TransitionTypeIndex": 2,
     "TargetId1": 200020,
+    "TargetId2": 0
+  },
+  {
+    "Id": 11000000200021,
+    "TransitionTypeIndex": 2,
+    "TargetId1": 200021,
     "TargetId2": 0
   },
   {
@@ -1602,6 +1614,12 @@
     "TargetId2": 0
   },
   {
+    "Id": 32000000200021,
+    "TransitionTypeIndex": 23,
+    "TargetId1": 200021,
+    "TargetId2": 0
+  },
+  {
     "Id": 33000000000000,
     "TransitionTypeIndex": 24,
     "TargetId1": 0,
@@ -2518,6 +2536,24 @@
     "TransitionTypeIndex": 60,
     "TargetId1": 200018,
     "TargetId2": 0
+  },
+  {
+    "Id": 50000002900103,
+    "TransitionTypeIndex": 48,
+    "TargetId1": 200020,
+    "TargetId2": 2900103
+  },
+  {
+    "Id": 50000002901101,
+    "TransitionTypeIndex": 48,
+    "TargetId1": 200021,
+    "TargetId2": 2901801
+  },
+  {
+    "Id": 50000002901203,
+    "TransitionTypeIndex": 48,
+    "TargetId1": 200021,
+    "TargetId2": 2901203
   },
   {
     "Id": 50000021701101,
