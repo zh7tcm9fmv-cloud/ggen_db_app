@@ -1479,6 +1479,30 @@ html.cmp-bar-open.search-recall-open .scroll-top-fab,html.cmp-bar-open.search-re
 }
 .tm-browse-shortcut-ic{display:block;width:18px;height:18px;object-fit:contain;flex:0 0 auto}
 .tm-browse-shortcut-label{text-transform:uppercase}
+
+/* Browse filter share — icon button + toast (same chrome family as .tm-browse-shortcut) */
+.browse-share-btn{
+  width:42px;min-width:42px;padding:0;gap:0;
+  cursor:pointer;appearance:none;-webkit-appearance:none;
+  font:inherit;color:inherit;
+}
+.browse-share-btn .browse-share-ic{width:18px;height:18px}
+.list-toolbar-right--stages{display:inline-flex;align-items:center;margin-left:auto;flex-shrink:0}
+.browse-share-toast{
+  position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%) translateY(8px);
+  z-index:500;padding:10px 16px;border-radius:var(--radius-sm);
+  border:1px solid var(--border-color);background:var(--bg-card);color:var(--text-primary);
+  font-size:13px;font-weight:600;letter-spacing:.02em;
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .18s ease,transform .18s ease,visibility .18s ease;
+}
+.browse-share-toast.is-visible{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+@media(max-width:768px){
+  .browse-share-btn{width:36px;min-width:36px;height:36px;min-height:36px}
+}
+
 .dm-browse-shortcut-ic{
   display:block;width:18px;height:18px;object-fit:contain;flex:0 0 auto;
 }
