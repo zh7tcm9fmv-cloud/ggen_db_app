@@ -76,7 +76,15 @@
   function $(id) { return document.getElementById(id); }
 
   /* Bump when ogk_scale / payload shape changes — also keyed into mapCache. */
-  var DEV_API_SV = 'dev39';
+  var DEV_API_SV = 'dev41';
+  /* Match app._ogk_compute_board_scale_from_disk — client remeasure so live
+     never depends on stale/missing data/published/ogk_board_scales.json. */
+  var OGK_ALPHA_THR = 24;
+  var OGK_TARGET_AREA = 0.18;
+  var OGK_BBOX_MIN_EFF = 0.52;
+  var OGK_BBOX_MAX_EFF = 0.85;
+  var OGK_SCALE_MIN = 0.52;
+  var OGK_SCALE_MAX = 2.05;
   /* Progress rewards rail — hidden for now (owner: revisit MSD/sprite presentation later). */
   var DEV_PROGRESS_REWARDS_ENABLED = false;
   /* Progress rail floats top-right — do NOT steal board width (that crushed cell size).
@@ -832,14 +840,101 @@
     return bucket[key] || bucket.N || '';
   }
 
-  function mkImg(cls, src) {
+  function mkImg(cls, src, opts) {
+    opts = opts || {};
     var img = document.createElement('img');
     img.className = cls;
     img.alt = '';
     img.decoding = 'async';
     img.draggable = false;
+    /* CORS so canvas can measure CDN ogk ink (jsDelivr / github.io). */
+    if (opts.crossOrigin) {
+      try { img.crossOrigin = 'anonymous'; } catch (_) {}
+    }
     img.src = src;
     return img;
+  }
+
+  /** Ink-area + bbox clamp — same math as app._ogk_compute_board_scale_from_disk. */
+  function computeOgkNormFromImage(img) {
+    try {
+      var w = img && img.naturalWidth;
+      var h = img && img.naturalHeight;
+      if (!w || !h) return 0;
+      var maxDim = 256;
+      var shrink = Math.min(1, maxDim / Math.max(w, h));
+      var cw = Math.max(1, Math.round(w * shrink));
+      var ch = Math.max(1, Math.round(h * shrink));
+      var canvas = document.createElement('canvas');
+      canvas.width = cw;
+      canvas.height = ch;
+      var ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return 0;
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.drawImage(img, 0, 0, cw, ch);
+      var data = ctx.getImageData(0, 0, cw, ch).data;
+      var inkN = 0;
+      var minX = cw;
+      var minY = ch;
+      var maxX = -1;
+      var maxY = -1;
+      for (var i = 0; i < data.length; i += 4) {
+        var a = data[i + 3];
+        if (a < OGK_ALPHA_THR) continue;
+        inkN += 1;
+        var px = (i / 4) % cw;
+        var py = ((i / 4) / cw) | 0;
+        if (px < minX) minX = px;
+        if (py < minY) minY = py;
+        if (px > maxX) maxX = px;
+        if (py > maxY) maxY = py;
+      }
+      if (maxX < 0 || inkN <= 0) return 1;
+      var canvasN = cw * ch;
+      var areaFill = inkN / canvasN;
+      var bw = Math.max(1, maxX - minX + 1);
+      var bh = Math.max(1, maxY - minY + 1);
+      var bboxFill = Math.max(bw, bh) / Math.max(cw, ch);
+      if (areaFill <= 0.008 || bboxFill <= 0.05) return 1;
+      var scale = Math.sqrt(OGK_TARGET_AREA / areaFill);
+      var effBbox = bboxFill * scale;
+      if (effBbox < OGK_BBOX_MIN_EFF) scale = OGK_BBOX_MIN_EFF / bboxFill;
+      else if (effBbox > OGK_BBOX_MAX_EFF) scale = OGK_BBOX_MAX_EFF / bboxFill;
+      scale = Math.max(OGK_SCALE_MIN, Math.min(OGK_SCALE_MAX, scale));
+      return Math.round(scale * 1000) / 1000;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  /**
+   * Apply server ogk_scale as a first paint hint, then remeasure from pixels.
+   * Self-heals missing/stale published scales on Railway (no ogk on disk).
+   */
+  function bindOgkNorm(komaImg, serverScale) {
+    if (!komaImg) return;
+    var provisional = Number(serverScale);
+    if (provisional > 0 && isFinite(provisional)) {
+      komaImg.style.setProperty('--ogk-norm', String(provisional));
+    }
+    function finish(scale) {
+      if (scale > 0 && isFinite(scale)) {
+        komaImg.style.setProperty('--ogk-norm', String(scale));
+      }
+      komaImg.classList.add('is-ogk-ready');
+    }
+    function measure() {
+      var m = computeOgkNormFromImage(komaImg);
+      finish(m > 0 ? m : provisional);
+    }
+    if (komaImg.complete && komaImg.naturalWidth) {
+      measure();
+      return;
+    }
+    komaImg.addEventListener('load', measure, { once: true });
+    komaImg.addEventListener('error', function () {
+      komaImg.classList.add('is-ogk-ready');
+    }, { once: true });
   }
 
   /** Capturable marker — EventExchangeItem shape, green-tinted (no official capture-unit icon). */
@@ -1950,20 +2045,28 @@
         btn.classList.add('is-unknown');
       }
       if (komaSrc) {
-        var komaImg = mkImg('dev-koma' + (unknown || !unit.image ? ' is-secret' : ''), komaSrc);
+        var needMeasure = !unknown && !!unit.image;
+        var komaImg = mkImg(
+          'dev-koma' + (unknown || !unit.image ? ' is-secret' : ''),
+          komaSrc,
+          { crossOrigin: needMeasure }
+        );
         if (touchPan) {
           try { komaImg.loading = 'lazy'; } catch (_) {}
         }
-        var ogkScale = Number(unit.ogk_scale);
-        if (!unknown && unit.image && ogkScale > 0 && Math.abs(ogkScale - 1) > 0.02) {
-          komaImg.style.setProperty('--ogk-norm', String(ogkScale));
+        if (needMeasure) {
+          bindOgkNorm(komaImg, unit.ogk_scale);
+        } else {
+          komaImg.classList.add('is-ogk-ready');
         }
         if (!unknown && unit.image) {
           komaImg.onerror = function () {
             var secret = pack.secret_icon || '';
             if (!secret) return;
             komaImg.classList.add('is-secret');
+            komaImg.classList.add('is-ogk-ready');
             komaImg.style.removeProperty('--ogk-norm');
+            try { komaImg.removeAttribute('crossorigin'); } catch (_) {}
             komaImg.src = secret;
             btn.classList.add('is-unknown');
           };

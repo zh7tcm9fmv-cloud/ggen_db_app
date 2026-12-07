@@ -1516,7 +1516,8 @@ body.dev-series-panel-open{
 .dev-base-disk.is-fallback{
   box-shadow:0 0 0 2px rgba(90,160,255,.55), inset 0 0 12px rgba(0,40,80,.8);
 }
-/* OGK in a fixed box; --ogk-norm equalizes tight-crop vs padded 512 canvases */
+/* OGK in a fixed box; --ogk-norm equalizes tight-crop vs padded 512 canvases.
+   Client remeasures ink on load (.is-ogk-ready) so stale published scales cannot ship wrong sizes. */
 .dev-koma{
   position:absolute;
   left:50%;
@@ -1530,6 +1531,12 @@ body.dev-series-panel-open{
   z-index:3;
   filter:drop-shadow(-7px 9px 5px rgba(0,0,0,.55));
   pointer-events:none;
+}
+.dev-koma:not(.is-secret):not(.is-ogk-ready){
+  opacity:0;
+}
+.dev-koma.is-ogk-ready{
+  opacity:1;
 }
 /* SSR / UR Enable_ring — outside the rarity frame, gentle outward pulse */
 .dev-base-rarity-ring{

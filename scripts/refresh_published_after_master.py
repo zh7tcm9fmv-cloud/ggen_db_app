@@ -7,6 +7,8 @@ Runs (in order):
   3. Investment Priority (/ip) board → data/published/sp_investment_v1.json
   4. Coverage gate (eligible catalog vs published /ip)
   5. Character CP dossier parse gate (DEF/ATK abbreviations etc.)
+  6. Develop ogk board scales → data/published/ogk_board_scales.json
+     (first-paint hint; /develop also remeasures in the browser so misses self-heal)
 
 Usage (from ggen_db_app):
   python scripts/refresh_published_after_master.py
@@ -14,6 +16,7 @@ Usage (from ggen_db_app):
   python scripts/refresh_published_after_master.py --skip-popup
   python scripts/refresh_published_after_master.py --skip-spi
   python scripts/refresh_published_after_master.py --skip-cp-parse
+  python scripts/refresh_published_after_master.py --skip-ogk-scales
 
 Typical full post-import workflow (What's New baseline + published caches):
   python scripts/refresh_whats_new_snapshot.py --publish
@@ -56,6 +59,11 @@ def main() -> int:
         '--skip-cp-parse',
         action='store_true',
         help='Skip character CP dossier parse coverage (DEF abbreviations etc.).',
+    )
+    ap.add_argument(
+        '--skip-ogk-scales',
+        action='store_true',
+        help='Skip develop ogk board scale rebuild (ogk_board_scales.json).',
     )
     ap.add_argument(
         '--with-matrix',
@@ -110,6 +118,19 @@ def main() -> int:
             print(
                 'CP parse coverage failed — discrepancy: dossier wording may not match '
                 'extract_stat_percent_char (silent missing DEF/ATK etc.). Fix parser before ship.',
+                file=sys.stderr,
+            )
+            return rc
+
+    if not args.skip_ogk_scales:
+        rc = _run_step(
+            'Rebuild /develop ogk board scales',
+            'build_ogk_board_scales.py',
+        )
+        if rc != 0:
+            print(
+                'ogk board scale rebuild failed — /develop client still remeasures, '
+                'but commit published scales when local ogk checkout is available.',
                 file=sys.stderr,
             )
             return rc

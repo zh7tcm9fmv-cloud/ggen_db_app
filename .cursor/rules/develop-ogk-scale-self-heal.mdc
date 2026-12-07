@@ -1,0 +1,21 @@
+# `/develop` ogk scale — self-heal (do not regress)
+
+## Hard rule
+
+Develop-board koma sizes must **not** depend on a manual “rebuild scales after every catalog drop” ritual.
+
+1. **Client is source of truth at paint** — `static/js/develop.js` `computeOgkNormFromImage` / `bindOgkNorm` remeasures ink+bbox on load (same constants as `app._ogk_compute_board_scale_from_disk`). New/missing/stale published entries self-correct on Railway.
+2. **Published JSON is a first-paint hint only** — `data/published/ogk_board_scales.json` via `scripts/build_ogk_board_scales.py`, wired into `refresh_published_after_master.py` (skip with `--skip-ogk-scales`).
+3. **Never** ship a develop change that only sets `--ogk-norm` from `unit.ogk_scale` without the client remeasure path.
+4. Prefer tight-crop ogk WebPs in `ggen_db_images` when exporting (padded 512 + huge CSS scale was the recurring visual bug); client measure still equalizes leftovers.
+
+## After MasterData / new ogk art
+
+- `python scripts/refresh_published_after_master.py` (or `post_import` → whats_new publish path) rebuilds scales when the local ogk checkout exists.
+- Push `ggen_db_images` for new WebPs; deploy app so `develop.js` self-heal ships.
+
+## Checklist
+
+- [ ] `bindOgkNorm` still runs for non-secret unit ogks
+- [ ] `crossOrigin=anonymous` set before `src` when measuring CDN art
+- [ ] Bump `DEV_API_SV` if develop payload/cache shape changes
