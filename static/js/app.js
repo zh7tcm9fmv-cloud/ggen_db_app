@@ -15093,10 +15093,10 @@ S.dc.terrainMode=slot.terrainMode||'normal';S.dc.terrain=slot.terrain||0;
 S.dc.finalWpnPow=slot.finalWpnPow||0;S.dc.dmgIncrease=slot.dmgIncrease||0;S.dc.critDmgUp=slot.critDmgUp||0;S.dc.exSquadAtkPct=slot.exSquadAtkPct||0;S.dc.exSquadAtkPctExplicitZero=!!slot.exSquadAtkPctExplicitZero;S.dc.squadCondPct=slot.squadCondPct|0;S.dc.atkCounterOwnAtk=!!slot.atkCounterOwnAtk;S.dc.supportCounterAtk=!!slot.supportCounterAtk;{const _cdw=slot.atkCharData,_udw=slot.atkUnitData;let _scp=0;if(_cdw&&!_cdw._manual){const _fr=_dcParseMaxSupportCounterAtkPctFromChar(_cdw,_udw)|0;_scp=_fr>0?_fr:(slot._supportCounterAtkPct|0)}S.dc._supportCounterAtkPct=_scp}{const wi=supportSnapSlotIdx!==undefined&&supportSnapSlotIdx!==null?Math.min(Math.max(supportSnapSlotIdx|0,0),DC_ATK_SLOT_COUNT-1):Math.min(Math.max(S.dc.atkSlotIndex|0,0),DC_ATK_SLOT_COUNT-1);if(!S.dc._supportCntAtkPairSnapBySlot)S.dc._supportCntAtkPairSnapBySlot={};const skProvided=slot&&Object.prototype.hasOwnProperty.call(slot,'supportCntPairSnap')&&slot.supportCntPairSnap!=null&&String(slot.supportCntPairSnap).trim()!=='';S.dc._supportCntAtkPairSnapBySlot[wi]=skProvided?String(slot.supportCntPairSnap):(_dcSupportCntEligiblePairSnap(slot.atkCharData,slot.atkUnitData)||null)}S.dc.applyAdvantageEnemyTag=slot.applyAdvantageEnemyTag!==false;
 S.dc.applyZeonEnemyTag=slot.applyZeonEnemyTag!==false;
 {const _ut=!!(slot.unitTurnBuffAtk||slot.unitTurnBuffDef);S.dc.unitTurnBuffAtk=_ut;S.dc.unitTurnBuffDef=_ut}
-/* Master League / Grand Offensive are team-wide for multi-attacker /cal (same toggle for every pill).
-   Do not load per-slot mlb/ogb into S.dc — stamp the live panel flags onto the slot instead. */
-slot.masterLeagueBuff=!!S.dc.masterLeagueBuff;
-slot.grandOffensiveBuff=!!S.dc.grandOffensiveBuff;
+/* ML/GO are per-slot, linked while combos match. Load filled slot → panel; empty slots inherit panel (stay linked). */
+{const _filled=!!(slot.atkUnitData&&slot.atkCharData);
+if(_filled){S.dc.masterLeagueBuff=!!slot.masterLeagueBuff;S.dc.grandOffensiveBuff=!!slot.grandOffensiveBuff}
+else{slot.masterLeagueBuff=!!S.dc.masterLeagueBuff;slot.grandOffensiveBuff=!!S.dc.grandOffensiveBuff}}
 S.dc.bigRangZeonSquadBuff=!!slot.bigRangZeonSquadBuff;
 S.dc._pilotDmgCritExplicit=!!slot._pilotDmgCritExplicit;
 _dcSyncSquadCondEffectiveFromState();
@@ -15248,6 +15248,8 @@ const t=parseInt(idx,10);if(Number.isNaN(t)||t<0||t>=DC_ATK_SLOT_COUNT)return;
 if(t===(S.dc.atkSlotIndex|0))return;
 _dcSnapActiveAttackerToSlot();
 S.dc.atkSlotIndex=t;
+/* Next ML/GO toggle on this pill is solo so this entry can diverge from linked peers. */
+S.dc._dcSheetBuffSoloArmed=true;
 _dcWriteAttackerToDc(S.dc.atkSlots[S.dc.atkSlotIndex]);
 _dcSyncAttackerDomFromDc();
 _dcRefreshAtkSlotUi();
@@ -15263,6 +15265,7 @@ if(_dcSlotNeedsAutoFit(S.dc.atkSlots[S.dc.atkSlotIndex|0]))_dcScheduleAutoFitOpt
 function toggleDcAttackerSlot(){
 _dcSnapActiveAttackerToSlot();
 S.dc.atkSlotIndex=((S.dc.atkSlotIndex|0)+1)%DC_ATK_SLOT_COUNT;
+S.dc._dcSheetBuffSoloArmed=true;
 _dcWriteAttackerToDc(S.dc.atkSlots[S.dc.atkSlotIndex]);
 _dcSyncAttackerDomFromDc();
 _dcRefreshAtkSlotUi();
@@ -15279,7 +15282,7 @@ if(_dcSlotNeedsAutoFit(S.dc.atkSlots[S.dc.atkSlotIndex|0]))_dcScheduleAutoFitOpt
 function initDmgCalc(){
 S._dcAtkPresetBackup=null;S._dcAtkManualPackBackup=null;S._dcDefPresetNpcBackup=null;S._dcDefDbBackup=null;S._dcDefCustomPackBackup=null;
 S.dc.atkUnit=null;S.dc.atkChar=null;S.dc.atkUnitData=null;S.dc.atkCharData=null;S.dc.lbTier=3;
-S.dc.defNpc=null;S.dc.defTargetMode='preset';S.dc.defUnitData=null;S.dc.defCharData=null;S.dc.defLbTier=3;S.dc.defUnitCondPassive=false;S.dc.defCharCondPassive=false;S.dc.defUnitSkillActive=false;S.dc.defUltAltActive=false;S.dc.npcList=[];S.dc.wpnIdx=0;S.dc.wpnLv=0;S.dc.wpnTraitPowPct=null;S.dc.terrain=0;S.dc.mpLevel='medium';S.dc.defending=false;S.dc.shield=false;S.dc.finalWpnPow=0;S.dc.dmgIncrease=0;S.dc.critDmgUp=0;S.dc.exSquadAtkPct=0;S.dc.exSquadAtkPctExplicitZero=false;S.dc.squadCondPct=0;S.dc.squadCondAtkPct=0;S.dc.squadCondDefPct=0;S.dc.bigRangZeonSquadBuff=false;S.dc.defNpcMapBonusesOn=true;S.dc.atkCounterOwnAtk=false;S.dc.supportCounterAtk=false;S.dc._supportCounterAtkPct=0;S.dc.applyAdvantageEnemyTag=true;S.dc.applyZeonEnemyTag=true;S.dc.dmgTakenDownPilot=0;S.dc.dmgTakenDownUnit=0;S.dc.unitStatMode='normal';S.dc.charStatMode='normal';S.dc.ultAltActive=false;S.dc.unitCondPassive=false;S.dc.charCondPassive=false;S.dc.unitCondStackCount=0;S.dc.unitHpAtkTierIndex=0;S.dc.unitDamageTakenDefStacks=0;S.dc.dcSuperchargedExTier=0;S.dc._dcSuperchargedExManual=false;S.dc._unitWhenAttackingCombatCpUserOff=false;S.dc.optionParts=[];S.dc.supporters=[];S.dc.defOptionParts=[];S.dc.defSupporters=[];S.dc._wpnTraitDistPow=0;S.dc._wpnTraitHpPow=0;S.dc._wpnTraits={};S.dc._wpnCritDmgUp=0;S.dc._integratedWpnCritDmgUp=0;S.dc._vigorCondThreshold=null;S.dc._activeSkills={};S.dc.unitTurnBuffAtk=false;S.dc.unitTurnBuffDef=false;S.dc.masterLeagueBuff=false;S.dc.grandOffensiveBuff=false;S.dc.multiPctCompare=false;S.dc._dcAutoFitGen=0;S.dc._supportCntAtkPairSnapBySlot={};
+S.dc.defNpc=null;S.dc.defTargetMode='preset';S.dc.defUnitData=null;S.dc.defCharData=null;S.dc.defLbTier=3;S.dc.defUnitCondPassive=false;S.dc.defCharCondPassive=false;S.dc.defUnitSkillActive=false;S.dc.defUltAltActive=false;S.dc.npcList=[];S.dc.wpnIdx=0;S.dc.wpnLv=0;S.dc.wpnTraitPowPct=null;S.dc.terrain=0;S.dc.mpLevel='medium';S.dc.defending=false;S.dc.shield=false;S.dc.finalWpnPow=0;S.dc.dmgIncrease=0;S.dc.critDmgUp=0;S.dc.exSquadAtkPct=0;S.dc.exSquadAtkPctExplicitZero=false;S.dc.squadCondPct=0;S.dc.squadCondAtkPct=0;S.dc.squadCondDefPct=0;S.dc.bigRangZeonSquadBuff=false;S.dc.defNpcMapBonusesOn=true;S.dc.atkCounterOwnAtk=false;S.dc.supportCounterAtk=false;S.dc._supportCounterAtkPct=0;S.dc.applyAdvantageEnemyTag=true;S.dc.applyZeonEnemyTag=true;S.dc.dmgTakenDownPilot=0;S.dc.dmgTakenDownUnit=0;S.dc.unitStatMode='normal';S.dc.charStatMode='normal';S.dc.ultAltActive=false;S.dc.unitCondPassive=false;S.dc.charCondPassive=false;S.dc.unitCondStackCount=0;S.dc.unitHpAtkTierIndex=0;S.dc.unitDamageTakenDefStacks=0;S.dc.dcSuperchargedExTier=0;S.dc._dcSuperchargedExManual=false;S.dc._unitWhenAttackingCombatCpUserOff=false;S.dc.optionParts=[];S.dc.supporters=[];S.dc.defOptionParts=[];S.dc.defSupporters=[];S.dc._wpnTraitDistPow=0;S.dc._wpnTraitHpPow=0;S.dc._wpnTraits={};S.dc._wpnCritDmgUp=0;S.dc._integratedWpnCritDmgUp=0;S.dc._vigorCondThreshold=null;S.dc._activeSkills={};S.dc.unitTurnBuffAtk=false;S.dc.unitTurnBuffDef=false;S.dc.masterLeagueBuff=false;S.dc.grandOffensiveBuff=false;S.dc._dcSheetBuffSoloArmed=false;S.dc.multiPctCompare=false;S.dc._dcAutoFitGen=0;S.dc._supportCntAtkPairSnapBySlot={};
 renderDcDefDbPicks();
 const _drp=document.getElementById('dcDefModePreset'),_drc=document.getElementById('dcDefModeCustom'),_ddb=document.getElementById('dcDefModeDatabase'),_dpw=document.getElementById('dcDefPresetWrap'),_dcw=document.getElementById('dcDefCustomWrap'),_ddbw=document.getElementById('dcDefDatabaseWrap');
 if(_drp)_drp.checked=true;if(_drc)_drc.checked=false;if(_ddb)_ddb.checked=false;if(_dpw)_dpw.style.display='';if(_dcw)_dcw.style.display='none';if(_ddbw)_ddbw.style.display='none';
@@ -16214,12 +16217,8 @@ return o?_dcLoadSlotFromPackedObj(o):Promise.resolve(null);
 const slots=[];
 for(let i=0;i<DC_ATK_SLOT_COUNT;i++)slots.push(loaded[i]||_dcCreateEmptyAttackerSlot());
 S.dc.atkSlots=slots;
-/* Sheet buffs are team-wide: if any packed slot had ML/GO, arm all pills (avoids mixed ogb/mlb shares). */
-{let _ml=false,_go=false;
-for(let i=0;i<slots.length;i++){const sl=slots[i];if(!sl)continue;if(sl.masterLeagueBuff)_ml=true;if(sl.grandOffensiveBuff)_go=true}
-S.dc.masterLeagueBuff=_ml;S.dc.grandOffensiveBuff=_go;
-_dcPropagateSheetBuffFlagsToAllAtkSlots();
-}
+/* Per-slot ML/GO from share pack — keep mixed combos; panel follows the active pill. */
+S.dc._dcSheetBuffSoloArmed=false;
 _dcDedupeSsrOptionPartsAcrossDcSlots();
 {const _prevIdx=Math.min(Math.max(S.dc.atkSlotIndex|0,0),DC_ATK_SLOT_COUNT-1);
 for(let si=0;si<DC_ATK_SLOT_COUNT;si++){
@@ -21906,20 +21905,48 @@ if(!el)return;
 if((S.dc.defTargetMode||'preset')!=='database'){el.innerHTML='';return}
 el.innerHTML=_dcHtmlDefMasterLeagueToggle()+_dcHtmlDefUnitSkillToggle();
 }
-/** Stamp Master League / Grand Offensive onto every attacker pill (team-wide sheet buffs). */
-function _dcPropagateSheetBuffFlagsToAllAtkSlots(){
-const ml=!!S.dc.masterLeagueBuff,go=!!S.dc.grandOffensiveBuff;
+/**
+ * ML/GO stay linked while attacker pills share the same combo.
+ * Toggle updates current + peers that still match the previous combo.
+ * After switching attacker pills, the next toggle is solo (this entry unlinks).
+ */
+function _dcApplySheetBuffFlagsToLinkedAtkSlots(prevMl,prevGo,nextMl,nextGo,solo){
 const slots=S.dc.atkSlots;
 if(!slots||!slots.length)return;
+const cur=Math.min(Math.max(S.dc.atkSlotIndex|0,0),DC_ATK_SLOT_COUNT-1);
+const nMl=!!nextMl,nGo=!!nextGo,pMl=!!prevMl,pGo=!!prevGo;
 for(let i=0;i<slots.length;i++){
 const sl=slots[i];
 if(!sl)continue;
-sl.masterLeagueBuff=ml;
-sl.grandOffensiveBuff=go;
+if(i===cur){sl.masterLeagueBuff=nMl;sl.grandOffensiveBuff=nGo;continue}
+if(solo)continue;
+if(!!sl.masterLeagueBuff===pMl&&!!sl.grandOffensiveBuff===pGo){sl.masterLeagueBuff=nMl;sl.grandOffensiveBuff=nGo}
 }
 }
-function setDcMasterLeagueBuff(on){S.dc.masterLeagueBuff=!!on;_dcPropagateSheetBuffFlagsToAllAtkSlots();renderDcAtkUnit();renderDcAtkChar();if((S.dc.defTargetMode||'preset')==='database'){renderDcDefSheetBuffToggles();renderDcDefStats()}onDcParamChange()}
-function setDcGrandOffensiveBuff(on){S.dc.grandOffensiveBuff=!!on;_dcPropagateSheetBuffFlagsToAllAtkSlots();renderDcAtkUnit();renderDcAtkChar();onDcParamChange()}
+function _dcPropagateSheetBuffFlagsToAllAtkSlots(){
+_dcApplySheetBuffFlagsToLinkedAtkSlots(S.dc.masterLeagueBuff,S.dc.grandOffensiveBuff,S.dc.masterLeagueBuff,S.dc.grandOffensiveBuff,false);
+}
+function setDcMasterLeagueBuff(on){
+const prevMl=!!S.dc.masterLeagueBuff,prevGo=!!S.dc.grandOffensiveBuff;
+const nextMl=!!on,nextGo=prevGo;
+const solo=!!S.dc._dcSheetBuffSoloArmed;
+S.dc._dcSheetBuffSoloArmed=false;
+S.dc.masterLeagueBuff=nextMl;
+_dcApplySheetBuffFlagsToLinkedAtkSlots(prevMl,prevGo,nextMl,nextGo,solo);
+renderDcAtkUnit();renderDcAtkChar();
+if((S.dc.defTargetMode||'preset')==='database'){renderDcDefSheetBuffToggles();renderDcDefStats()}
+onDcParamChange();
+}
+function setDcGrandOffensiveBuff(on){
+const prevMl=!!S.dc.masterLeagueBuff,prevGo=!!S.dc.grandOffensiveBuff;
+const nextMl=prevMl,nextGo=!!on;
+const solo=!!S.dc._dcSheetBuffSoloArmed;
+S.dc._dcSheetBuffSoloArmed=false;
+S.dc.grandOffensiveBuff=nextGo;
+_dcApplySheetBuffFlagsToLinkedAtkSlots(prevMl,prevGo,nextMl,nextGo,solo);
+renderDcAtkUnit();renderDcAtkChar();
+onDcParamChange();
+}
 function toggleDcMasterLeagueBuff(){setDcMasterLeagueBuff(!S.dc.masterLeagueBuff)}
 function toggleDcGrandOffensiveBuff(){setDcGrandOffensiveBuff(!S.dc.grandOffensiveBuff)}
 function setDcCharCondPassive(on){S.dc.charCondPassive=!!on;S.dc._dcCharCondPassiveManual=true;if(!on){S.dc.dcSuperchargedExTier=0;S.dc._dcSuperchargedExManual=false}else{S.dc._dcSuperchargedExManual=false;_dcSyncSuperchargedExTierForVigor(true)}_dcRenderAtkPanels();if(S.dc.atkCharData&&!S.dc.atkCharData._manual){_dcAutoEnableMaxDamageSkills();_dcRecalcPilotBonuses(true)}const autoV=S.dc.atkCharData&&_dcShouldAutoSuperchargedVigorOnCharCp(S.dc.atkCharData);if(on&&autoV)setDcMp('super');else if(!on&&autoV)_dcAutoSetVigor();else onDcParamChange()}
@@ -24702,8 +24729,8 @@ void _tbEnsureOpRowsForUnit(sid);
 const d=await fetchDetailPayload('character',sid,{});
 if(!d||d.error)return;
 S.dc.atkChar=sid;S.dc.atkCharData=d;S.dc.charStatMode='normal';S.dc.dcSuperchargedExTier=0;S.dc._dcSuperchargedExManual=false;
-S.dc.optionParts=[];S.dc.supporters=[];
-if(S.dc.atkUnit){void _tbEnsureOpRowsForUnit(String(S.dc.atkUnit));void _dcFetchAutofitSupporterDetails()}
+/* Pilot swap keeps OP + supporter; only unit change clears/refits them. */
+if(S.dc.atkUnit){void _tbEnsureOpRowsForUnit(String(S.dc.atkUnit))}
 }
 _dcClearCharCondPassiveManual();
 _dcSyncCharCondPassiveFromPair();
@@ -24716,8 +24743,8 @@ renderDcOptionParts();renderDcSupporters();
 _dcSyncAtkModeUiFromState();
 if(S.dc.atkCharData&&!S.dc.atkCharData._manual)_dcRecalcPilotBonuses(true);
 else onDcParamChange();
-/* Snappy unit/char paint first; autofit applies best OP + supporter as soon as warm fetches finish. */
-_dcScheduleAutoFitOptionPartAndSupporter();
+/* Autofit only when OP or supporter is still empty (unit pick / first fill) — not on pilot-only swap. */
+if(_dcSlotNeedsAutoFit({atkUnit:S.dc.atkUnit,atkChar:S.dc.atkChar,atkUnitData:S.dc.atkUnitData,atkCharData:S.dc.atkCharData,optionParts:S.dc.optionParts,supporters:S.dc.supporters}))_dcScheduleAutoFitOptionPartAndSupporter();
 }catch(e){}
 }
 
@@ -26383,15 +26410,18 @@ const cls=`dc-result-multi-col${compareEnabled&&isBase?' is-compare-base':''}`;
 const colStyle=gridCol!=null?` style="grid-column:${gridCol}"`:'';
 return`<div class="${cls}" data-dc-slot="${m.idx}"${colStyle}>${head}${_dcHtmlDcResultDamageBlock(m.result,dmgDeltas)}</div>`;
 };
-/* By attacker pill index — not fill-order: 1–3 on row 1 (positional), 4–5 on row 2 centered. */
+/* Row 1 = pills 1–3, row 2 = pills 4–5. Column count follows filled cards (no empty track gap). */
 const topRow=multi.filter(m=>(m.idx|0)<3).sort((a,b)=>(a.idx|0)-(b.idx|0));
 const botRow=multi.filter(m=>(m.idx|0)>=3).sort((a,b)=>(a.idx|0)-(b.idx|0));
 let gridInner='';
 if(topRow.length){
-/* Always 3 tracks so a filled #1+#2 leave the #3 column open; #5 never steals a top cell. */
-gridInner+=`<div class="dc-result-multi-row dc-result-multi-row--top dc-result-multi-row--n3">${topRow.map(m=>_dcMultiColHtml(m,(m.idx|0)+1)).join('')}</div>`;
+const tn=Math.min(3,Math.max(1,topRow.length));
+gridInner+=`<div class="dc-result-multi-row dc-result-multi-row--top dc-result-multi-row--n${tn}">${topRow.map(m=>_dcMultiColHtml(m)).join('')}</div>`;
 }
-if(botRow.length)gridInner+=`<div class="dc-result-multi-row dc-result-multi-row--bottom">${botRow.map(m=>_dcMultiColHtml(m)).join('')}</div>`;
+if(botRow.length){
+const bn=Math.min(3,Math.max(1,botRow.length));
+gridInner+=`<div class="dc-result-multi-row dc-result-multi-row--bottom dc-result-multi-row--n${bn}">${botRow.map(m=>_dcMultiColHtml(m)).join('')}</div>`;
+}
 inner='<div class="dc-result-multi-compare-canvas"><div class="dc-result-multi-grid'+(compareEnabled?' dc-result-multi-grid--pct-compare':'')+'">'+gridInner+'</div></div>';
 }
 _dcDetachDcMultiCompareObserver();
