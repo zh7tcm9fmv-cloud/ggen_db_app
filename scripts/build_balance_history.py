@@ -21,18 +21,20 @@ from typing import Any
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_MD_ROOT = os.path.join(os.path.dirname(ROOT), 'GGen_Database')
 
-# Official “About Adjustments to Certain Units/Characters” notice days
-# (community + Altema / f2pggene). The live adjustment page serves **only**
-# these dates (see app.py `_bh_enrich_entry`); dump-only MD diffs stay in the
-# JSON for audits but must not appear to players.
+# Official “About Adjustments to Certain Units/Characters” notice days.
+# Sources / exclusions: data/published/official_balance_notice_dates.md
+# (f2pggene + Altema + AppMedia + Dengeki). Live BH serves **only** these
+# (app.py `_bh_enrich_entry`). Dump-only days (e.g. 2026-09-11 Chara Soon)
+# stay in the JSON for audits but must not appear to players.
+# Series started 2026-06-30 — no earlier official notice found in archives.
 OFFICIAL_BALANCE_DATES = {
-    '2026-06-30': 'official',
-    '2026-07-08': 'official',
-    '2026-07-31': 'official',
-    '2026-08-31': 'official',
-    '2026-09-30': 'official',
-    '2026-10-31': 'official',
-    '2026-11-30': 'official',
+    '2026-06-30': 'official',  # Durability first (F91 / Seabook)
+    '2026-07-08': 'official',  # Durability follow-up
+    '2026-07-31': 'official',  # W + SD Gaiden
+    '2026-08-31': 'official',  # Z / ZZ
+    '2026-09-30': 'official',  # MAP after-move + broad ATK
+    '2026-10-31': 'official',  # Alternative series (Argi / Gaelio / Suletta)
+    '2026-11-30': 'official',  # UC + low-HP WP threshold
 }
 
 UNIT_STAT_FIELDS = (
