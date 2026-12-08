@@ -1634,7 +1634,12 @@ html.cmp-bar-open.search-recall-open .scroll-top-fab,html.cmp-bar-open.search-re
   border:0;background:rgba(0,212,255,.1);color:#fff;outline:none;box-shadow:none;
 }
 .browse-share-btn .browse-share-ic{display:block;width:18px;height:18px;object-fit:contain;flex:0 0 auto}
-.list-toolbar-left--browse>.browse-share-btn{margin-left:auto}
+/* Sit at the end of the SP/CP / view-toggle cluster — never a solo mobile grid row. */
+.list-toolbar-left--browse>.browse-share-btn,
+.list-stat-toggle-wrap>.browse-share-btn,
+.list-view-toggle>.browse-share-btn{margin-left:auto}
+.list-stat-toggle-wrap:has(>.browse-share-btn),
+.list-view-toggle:has(>.browse-share-btn){flex-wrap:wrap;max-width:100%}
 .list-toolbar-right--stages{display:inline-flex;align-items:center;margin-left:auto;flex-shrink:0}
 .browse-share-toast{
   position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));
@@ -6337,17 +6342,37 @@ display:flex;flex-direction:column;gap:12px;align-items:stretch;width:100%;min-w
   max-width:min(100%,calc(100vw - 24px));
   box-sizing:border-box
 }
-/* Phone/tablet sheets only — desktop uses absolute clamp under the trigger (scrolls with toolbar) */
+/* Phone/tablet tall sheets (Tags / Weapon Effect / MAP / …). Must beat under-trigger
+ * .filter-dropdown-panel top:calc(100%+inset) or fixed sheets land below the fold /
+ * under the sticky nav. True compact menus never get this class. */
 @media (max-width:768px){
-  .filter-panel--viewport-fit{
+  .filter-panel--viewport-fit:not(.skill-filter-panel--compact){
     position:fixed!important;
     left:50%!important;
     right:auto!important;
+    top:max(
+      calc(var(--filter-cell-inset,6px) + env(safe-area-inset-top, 0px)),
+      calc(8px + var(--filter-cell-inset,6px))
+    )!important;
+    bottom:auto!important;
     transform:translateX(-50%)!important;
     box-sizing:border-box;
     z-index:5000!important;
     overflow-x:hidden;
-    max-width:calc(100vw - 24px)!important
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    width:calc(100vw - 16px - (2 * var(--filter-cell-inset,6px)) - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));
+    max-width:calc(100vw - 16px - (2 * var(--filter-cell-inset,6px)))!important;
+    max-height:min(
+      88dvh,
+      calc(
+        100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 16px -
+          (2 * var(--filter-cell-inset,6px))
+      )
+    )!important;
+    padding-bottom:max(12px, calc(var(--filter-cell-inset,6px) + env(safe-area-inset-bottom, 0px)));
+    box-shadow:0 12px 40px rgba(0,0,0,.65);
+    border-radius:var(--radius-md)
   }
 }
 .skill-filter-panel{min-width:min(92vw,420px);max-width:min(480px,calc(100vw - 24px))}
@@ -6753,12 +6778,14 @@ display:flex;flex-direction:column;gap:12px;align-items:stretch;width:100%;min-w
     max-width:min(220px,calc(100vw - 24px))!important;
     align-items:flex-start;
   }
-  .list-toolbar .filter-dropdown-panel:not([hidden]){
-    position:absolute;
+  /* Compact under-trigger only — skip when JS promoted to tall viewport sheet. */
+  .list-toolbar .filter-dropdown-panel:not(.filter-panel--viewport-fit):not([hidden]){
+    position:absolute!important;
     left:var(--filter-cell-inset,6px);
     right:auto;
-    top:calc(100% + var(--filter-cell-inset,6px));
-    transform:none;
+    top:calc(100% + var(--filter-cell-inset,6px))!important;
+    bottom:auto!important;
+    transform:none!important;
     width:max-content;
     min-width:100%;
     max-width:min(92vw,calc(100vw - max(16px, env(safe-area-inset-left, 0px) + env(safe-area-inset-right, 0px))))!important;
@@ -6775,9 +6802,14 @@ display:flex;flex-direction:column;gap:12px;align-items:stretch;width:100%;min-w
     box-shadow:0 10px 36px rgba(0,0,0,.52);
     border-radius:var(--radius-md)
   }
-  .list-toolbar .filter-dropdown-panel.filter-panel--align-end:not([hidden]){
+  .list-toolbar .filter-dropdown-panel:not(.filter-panel--viewport-fit).filter-panel--align-end:not([hidden]){
     left:auto!important;
     right:var(--filter-cell-inset,6px)
+  }
+  /* Flip above trigger when JS adds .filter-panel--drop-up (low toolbar row). */
+  .list-toolbar .filter-dropdown-panel:not(.filter-panel--viewport-fit).filter-panel--drop-up:not([hidden]){
+    top:auto!important;
+    bottom:calc(100% + var(--filter-cell-inset,6px))!important
   }
   /* Fixed Tags/Series sheets stay centered — ignore any leftover align-end class */
   .list-toolbar .lineage-filter-panel.filter-panel--align-end,
@@ -6818,7 +6850,10 @@ display:flex;flex-direction:column;gap:12px;align-items:stretch;width:100%;min-w
   body:has(.list-toolbar .rarity-filter-panel:not(.filter-dropdown-panel):not([hidden])) .app-header,
   body:has(.list-toolbar .role-filter-panel:not(.filter-dropdown-panel):not([hidden])) .app-header,
   body:has(.list-toolbar .source-filter-panel:not(.filter-dropdown-panel):not([hidden])) .app-header,
-  body:has(.list-toolbar .mod-effect-filter-panel:not(.filter-dropdown-panel):not([hidden])) .app-header{
+  body:has(.list-toolbar .mod-effect-filter-panel:not(.filter-dropdown-panel):not([hidden])) .app-header,
+  body:has(.list-toolbar .filter-panel--viewport-fit:not([hidden])) .app-header,
+  body:has(.list-toolbar [id$="WeaponDebuffFilterPanel"]:not([hidden])) .app-header,
+  body:has(.list-toolbar [id$="MapWeaponRangeFilterPanel"]:not([hidden])) .app-header{
     z-index:0!important;
     pointer-events:none
   }
@@ -6837,7 +6872,13 @@ display:flex;flex-direction:column;gap:12px;align-items:stretch;width:100%;min-w
   body:has(.list-toolbar .source-filter-panel:not(.filter-dropdown-panel):not([hidden])) .app-header .header-inner,
   body:has(.list-toolbar .source-filter-panel:not(.filter-dropdown-panel):not([hidden])) .app-header .nav-tabs-shell,
   body:has(.list-toolbar .mod-effect-filter-panel:not(.filter-dropdown-panel):not([hidden])) .app-header .header-inner,
-  body:has(.list-toolbar .mod-effect-filter-panel:not(.filter-dropdown-panel):not([hidden])) .app-header .nav-tabs-shell{
+  body:has(.list-toolbar .mod-effect-filter-panel:not(.filter-dropdown-panel):not([hidden])) .app-header .nav-tabs-shell,
+  body:has(.list-toolbar .filter-panel--viewport-fit:not([hidden])) .app-header .header-inner,
+  body:has(.list-toolbar .filter-panel--viewport-fit:not([hidden])) .app-header .nav-tabs-shell,
+  body:has(.list-toolbar [id$="WeaponDebuffFilterPanel"]:not([hidden])) .app-header .header-inner,
+  body:has(.list-toolbar [id$="WeaponDebuffFilterPanel"]:not([hidden])) .app-header .nav-tabs-shell,
+  body:has(.list-toolbar [id$="MapWeaponRangeFilterPanel"]:not([hidden])) .app-header .header-inner,
+  body:has(.list-toolbar [id$="MapWeaponRangeFilterPanel"]:not([hidden])) .app-header .nav-tabs-shell{
     opacity:.42;
     filter:blur(10px)
   }

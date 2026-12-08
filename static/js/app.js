@@ -1577,6 +1577,14 @@ return!!document.querySelector(
 '.list-toolbar .series-filter-panel:not([hidden]),'+
 '.list-toolbar .skill-filter-panel:not(.filter-dropdown-panel):not([hidden]),'+
 '.list-toolbar .mod-effect-filter-panel:not(.filter-dropdown-panel):not([hidden]),'+
+'.list-toolbar .filter-panel--viewport-fit:not([hidden]),'+
+'.list-toolbar [id$="WeaponDebuffFilterPanel"]:not([hidden]),'+
+'.list-toolbar [id$="MapWeaponRangeFilterPanel"]:not([hidden]),'+
+'.list-toolbar [id$="WeaponAttrSetFilterPanel"]:not([hidden]),'+
+'.list-toolbar [id$="AbilityEffectFilterPanel"]:not([hidden]),'+
+'.list-toolbar [id$="WeaponRangeNonMapFilterPanel"]:not([hidden]),'+
+'.list-toolbar [id$="TerrainFilterPanel"]:not([hidden]),'+
+'.list-toolbar [id$="MechanismFilterPanel"]:not([hidden]),'+
 '#panel-meta_synergy .rarity-filter-panel:not(.filter-dropdown-panel):not([hidden]),'+
 '#panel-meta_synergy .lineage-filter-panel:not([hidden]),'+
 '#panel-meta_synergy .series-filter-panel:not([hidden])'
@@ -1632,27 +1640,39 @@ function syncWeaponRangeNonMapSspExFooterBtn(pfx){const panel=document.getElemen
 function _clearFilterPanelFitStyles(panel){
 if(!panel||!panel.style)return;
 try{
-panel.classList.remove('filter-panel--align-end','filter-panel--viewport-fit');
+panel.classList.remove('filter-panel--align-end','filter-panel--viewport-fit','filter-panel--drop-up');
 panel.style.removeProperty('top');
 panel.style.removeProperty('left');
 panel.style.removeProperty('right');
+panel.style.removeProperty('bottom');
 panel.style.removeProperty('transform');
 panel.style.removeProperty('position');
 panel.style.removeProperty('max-width');
+panel.style.removeProperty('max-height');
 panel.style.removeProperty('width');
 }catch(_){}
 }
+function _filterPanelIsTallUnitBrowseSheet(panel){
+if(!panel)return false;
+const id=panel.id||'';
+/* Weapon Effect / MAP / Ranges / Terrain / Mechanism — tall grids even when they
+ * also carry .filter-dropdown-panel (cloned from Source-style markup). */
+return /WeaponDebuffFilterPanel|MapWeaponRangeFilterPanel|WeaponRangeNonMapFilterPanel|WeaponAttrSetFilterPanel|AbilityEffectFilterPanel|TerrainFilterPanel|MechanismFilterPanel/i.test(id);
+}
 function _filterPanelIsNamedLargeSheet(panel){
 if(!panel||!panel.classList)return false;
-if(panel.classList.contains('filter-dropdown-panel'))return false;
 if(panel.classList.contains('skill-filter-panel--compact'))return false;
+/* Tall unit sheets win over .filter-dropdown-panel — otherwise they hug the
+ * trigger, flip under the sticky nav, and get covered (Weapon Effect / MAP). */
+if(_filterPanelIsTallUnitBrowseSheet(panel))return true;
+if(panel.classList.contains('filter-dropdown-panel'))return false;
 if((panel.classList.contains('lineage-filter-panel')||panel.classList.contains('series-filter-panel')))return true;
 if(panel.classList.contains('ability-filter-panel'))return true;
 if(panel.classList.contains('skill-filter-panel'))return true;
 if(panel.classList.contains('mod-effect-filter-panel'))return true;
-const id=panel.id||'';return /TerrainFilterPanel|WeaponDebuffFilterPanel|MechanismFilterPanel|MapWeaponRangeFilterPanel|WeaponRangeNonMapFilterPanel|WeaponAttrSetFilterPanel|AbilityEffectFilterPanel|MovFilterPanel/i.test(id);
+return false;
 }
-/** Desktop: keep absolute under the trigger (scrolls with toolbar like Rarity); shift left so it stays on-screen. */
+/** Keep absolute under the trigger; clamp left so the menu stays in the viewport. */
 function _applyFilterPanelDesktopAnchorClamp(panel,vw,maxW){
 const pad=12;
 panel.classList.remove('filter-panel--viewport-fit','filter-panel--align-end');
@@ -1675,14 +1695,93 @@ if(left<minLeft)left=minLeft;
 if(left>maxLeft)left=maxLeft;
 panel.style.left=Math.round(left)+'px';
 }
-/** Mobile: fixed centered sheet. Desktop: absolute clamp under trigger. */
-function _applyFilterPanelViewportFit(panel,vw,vh,maxW){
+/**
+ * Compact under-trigger menus (Rarity / Role / Source / Move / Terrain / …).
+ * Never escalate to fixed viewport-fit — that keeps top:calc(100%+inset) with
+ * position:fixed and drops the box below the fold on narrow mobile.
+ * Flip above the trigger when there is not enough room below.
+ */
+function _applyFilterPanelCompactAnchor(panel,vw,maxW){
+const pad=12;
+const vh=window.innerHeight||document.documentElement.clientHeight||0;
+panel.classList.remove('filter-panel--viewport-fit');
+panel.style.position='absolute';
+panel.style.transform='none';
+panel.style.maxWidth=maxW+'px';
+panel.style.removeProperty('width');
+const wrap=panel.parentElement;
+const wr=wrap&&wrap.getBoundingClientRect?wrap.getBoundingClientRect():null;
+if(!wr){
+panel.classList.remove('filter-panel--align-end','filter-panel--drop-up');
+panel.style.left='0';
+panel.style.right='auto';
+panel.style.top='';
+panel.style.bottom='auto';
+panel.style.removeProperty('max-height');
+return;
+}
+let rect;
+try{rect=panel.getBoundingClientRect()}catch(_){
+panel.classList.remove('filter-panel--align-end','filter-panel--drop-up');
+panel.style.left='0';
+panel.style.right='auto';
+panel.style.top='';
+panel.style.bottom='auto';
+panel.style.removeProperty('max-height');
+return;
+}
+const width=Math.min(Math.max(rect.width||0,1),maxW);
+const spaceRight=vw-pad-wr.left;
+const spaceLeft=wr.right-pad;
+const preferEnd=(rect.right>vw-pad+0.5&&spaceLeft>=Math.min(width,spaceRight))||(wr.left+width>vw-pad&&wr.right>vw*0.55);
+if(preferEnd){
+panel.classList.add('filter-panel--align-end');
+panel.style.left='auto';
+panel.style.right='';
+try{
+const r2=panel.getBoundingClientRect();
+if(r2.left<pad-0.5){
 panel.classList.remove('filter-panel--align-end');
+_applyFilterPanelDesktopAnchorClamp(panel,vw,maxW);
+}
+}catch(_){_applyFilterPanelDesktopAnchorClamp(panel,vw,maxW)}
+}else{
+panel.classList.remove('filter-panel--align-end');
+_applyFilterPanelDesktopAnchorClamp(panel,vw,maxW);
+}
+const spaceBelow=Math.max(0,vh-pad-wr.bottom-6);
+const spaceAbove=Math.max(0,wr.top-pad-6);
+const need=Math.min(Math.max(rect.height||0,120),Math.min(0.72*vh,vh-120));
+const dropUp=spaceBelow<Math.min(need,220)&&spaceAbove>spaceBelow+24;
+if(dropUp){
+panel.classList.add('filter-panel--drop-up');
+panel.style.top='auto';
+panel.style.bottom='calc(100% + var(--filter-cell-inset, 6px))';
+panel.style.maxHeight=Math.max(120,Math.floor(spaceAbove))+'px';
+}else{
+panel.classList.remove('filter-panel--drop-up');
+panel.style.top='';
+panel.style.bottom='auto';
+panel.style.maxHeight=Math.max(120,Math.floor(spaceBelow||Math.min(0.72*vh,vh-120)))+'px';
+}
+}
+/** Mobile tall sheets: fixed centered. Compact menus must use under-trigger clamp. */
+function _applyFilterPanelViewportFit(panel,vw,vh,maxW){
+panel.classList.remove('filter-panel--align-end','filter-panel--drop-up');
 const mobile=window.matchMedia&&window.matchMedia('(max-width:768px)').matches;
+const namedSheet=_filterPanelIsNamedLargeSheet(panel);
+const isCompact=!namedSheet&&(panel.classList.contains('filter-dropdown-panel')||panel.classList.contains('skill-filter-panel--compact'));
+if(isCompact){_applyFilterPanelCompactAnchor(panel,vw,maxW);return}
 if(mobile){
 panel.classList.add('filter-panel--viewport-fit');
 panel.style.maxWidth=maxW+'px';
-panel.style.top='';
+panel.style.removeProperty('top');
+panel.style.removeProperty('bottom');
+panel.style.removeProperty('left');
+panel.style.removeProperty('right');
+panel.style.removeProperty('transform');
+panel.style.removeProperty('position');
+panel.style.removeProperty('max-height');
 panel.style.removeProperty('width');
 return;
 }
@@ -1691,9 +1790,9 @@ _applyFilterPanelDesktopAnchorClamp(panel,vw,maxW);
 /**
  * Native viewport clamp for every browse filter panel:
  * — always cap max-width to the viewport
- * — desktop: stay absolute under the trigger (page scroll keeps panel with the button)
- * — mobile: large sheets → fixed + centered
- * — compact dropdowns that clip right → align-end; still clip → escalate
+ * — compact .filter-dropdown-panel: stay absolute under the trigger (align-end / left clamp)
+ * — tall named sheets on mobile → fixed + centered
+ * — desktop tall sheets: absolute under trigger with left clamp when they would clip
  */
 function fitFilterDropdownToViewport(panel){
 if(!panel||panel.hidden)return;
@@ -1709,12 +1808,16 @@ try{rect=panel.getBoundingClientRect()}catch(_){return}
 const overflowsRight=rect.right>vw-pad+0.5;
 const overflowsLeft=rect.left<pad-0.5;
 const tooWide=rect.width>=maxW-1;
-const isCompact=panel.classList.contains('filter-dropdown-panel')||panel.classList.contains('skill-filter-panel--compact');
 const namedSheet=_filterPanelIsNamedLargeSheet(panel);
+const isCompact=!namedSheet&&(panel.classList.contains('filter-dropdown-panel')||panel.classList.contains('skill-filter-panel--compact'));
 const mobile=window.matchMedia&&window.matchMedia('(max-width:768px)').matches;
-const needsFit=tooWide||(overflowsLeft&&overflowsRight)||(overflowsRight&&!isCompact&&rect.width>Math.min(420,vw*0.55))||(overflowsRight&&namedSheet)||(overflowsLeft&&namedSheet);
-/* Mobile named sheets always fixed-center; desktop only when they would clip. */
+/* Mobile named/tall sheets always fixed-center (Weapon Effect / MAP / Tags…). */
 if(namedSheet&&mobile){_applyFilterPanelViewportFit(panel,vw,vh,maxW);return}
+/* Compact menus: always hug the trigger — never fixed-center escalate.
+ * Always run compact anchor so low toolbar rows flip up / max-height clamp. */
+if(isCompact){_applyFilterPanelCompactAnchor(panel,vw,maxW);return}
+const needsFit=tooWide||(overflowsLeft&&overflowsRight)||(overflowsRight&&rect.width>Math.min(420,vw*0.55))||(overflowsRight&&namedSheet)||(overflowsLeft&&namedSheet);
+/* Desktop named sheets only when they would clip. */
 if(needsFit){_applyFilterPanelViewportFit(panel,vw,vh,maxW);return}
 if(namedSheet)return;
 if(overflowsRight){
@@ -1728,7 +1831,7 @@ _applyFilterPanelViewportFit(panel,vw,vh,maxW);
 }
 }
 function scheduleFitFilterDropdown(panel){if(!panel)return;if(!window.__ggenFilterPanelFitBound){window.__ggenFilterPanelFitBound=1;window.addEventListener('resize',function(){try{document.querySelectorAll('.rarity-filter-panel:not([hidden]),.role-filter-panel:not([hidden]),.source-filter-panel:not([hidden]),.lineage-filter-panel:not([hidden]),.series-filter-panel:not([hidden]),.skill-filter-panel:not([hidden]),.mod-effect-filter-panel:not([hidden]),.filter-dropdown-panel:not([hidden])').forEach(fitFilterDropdownToViewport);syncBrowseFilterSheetChrome()}catch(_){}},{passive:true});window.addEventListener('orientationchange',function(){try{document.querySelectorAll('.rarity-filter-panel:not([hidden]),.skill-filter-panel:not([hidden]),.lineage-filter-panel:not([hidden]),.series-filter-panel:not([hidden])').forEach(fitFilterDropdownToViewport)}catch(_){}},{passive:true})}requestAnimationFrame(function(){fitFilterDropdownToViewport(panel);syncBrowseFilterSheetChrome();requestAnimationFrame(function(){fitFilterDropdownToViewport(panel);syncBrowseFilterSheetChrome()})})}
-function clearFilterDropdownAlign(){try{document.querySelectorAll('.filter-panel--align-end,.filter-panel--viewport-fit').forEach(_clearFilterPanelFitStyles)}catch(_){}}
+function clearFilterDropdownAlign(){try{document.querySelectorAll('.filter-panel--align-end,.filter-panel--viewport-fit,.filter-panel--drop-up').forEach(_clearFilterPanelFitStyles)}catch(_){}}
 function ensureFilterPanelFooter(panelId,opts){const o=opts||{};const combKey=o.combineKey||null;const panel=document.getElementById(panelId);if(!panel)return;let wrap=panel.querySelector('.filter-panel-clear-wrap');if(!wrap){wrap=document.createElement('div');wrap.className='filter-panel-clear-wrap';panel.appendChild(wrap)}if(!wrap.dataset.footerReady){wrap.dataset.footerReady='1';wrap.innerHTML='';const left=document.createElement('div');left.className='filter-panel-footer-left';const right=document.createElement('div');right.className='filter-panel-footer-right';const eb=document.createElement('button');eb.type='button';eb.className='filter-panel-esc-btn';eb.setAttribute('data-filter-esc','1');const cb=document.createElement('button');cb.type='button';cb.className='filter-panel-clear-btn';cb.setAttribute('data-filter-clear','1');right.appendChild(eb);right.appendChild(cb);wrap.appendChild(left);wrap.appendChild(right)}wrap.dataset.browseCombKey=combKey||'';wrap.classList.toggle('filter-panel-clear-wrap--actions-only',!combKey);const leftSlot=wrap.querySelector('.filter-panel-footer-left');if(combKey){const tb=leftSlot&&leftSlot.querySelector('.browse-filter-combine-toggle');const compactCls=o.compactCombine?' browse-filter-combine-toggle--compact':'';if(!tb||tb.querySelector('.browse-combine-bar')||tb.querySelector('.browse-combine-sq')||!tb.querySelector('.browse-combine-seg-toggle')||!tb.querySelector('.browse-combine-seg--and')||!tb.querySelector('.browse-combine-seg--and-or')||!tb.querySelector('.browse-combine-seg--not')){if(leftSlot)leftSlot.innerHTML='<button type="button" class="browse-filter-combine-toggle'+compactCls+'" role="button"><span class="browse-combine-seg-toggle" aria-hidden="true">'+browseCombineSegToggleMarkup()+'</span></button>'}else if(o.compactCombine){tb.classList.add('browse-filter-combine-toggle--compact')}else{tb.classList.remove('browse-filter-combine-toggle--compact')}}else if(leftSlot){leftSlot.innerHTML=''}attachFilterPanelFooterHandlers(wrap,o);if(combKey)refreshBrowseCombinePriorityMarks(combKey);scheduleFitFilterDropdown(panel)}
 function refreshFilterFooterI18n(){document.querySelectorAll('.filter-panel-clear-wrap[data-footer-ready="1"]').forEach(wrap=>{const escBtn=wrap.querySelector('[data-filter-esc]');const clrBtn=wrap.querySelector('[data-filter-clear]');if(escBtn)escBtn.textContent=t('browse_filter_esc');if(clrBtn)clrBtn.textContent=t('browse_filters_clear');const ck=wrap.dataset.browseCombKey||'';if(ck){syncBrowseCombineToggleUi(wrap,ck);refreshBrowseCombinePriorityMarks(ck)}});['unit','rankUnit'].forEach(syncWeaponRangeNonMapSspExFooterBtn)}
 function ensurePanelClearButton(panelId,onClear){ensureFilterPanelFooter(panelId,{onClear})}

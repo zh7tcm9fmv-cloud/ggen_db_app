@@ -239,6 +239,30 @@
     grid-column: 1 / -1;
   }
 
+  /* Share lives inside the toggle cluster — never a lonely full-width empty row. */
+  .list-toolbar-left--browse > .browse-share-btn {
+    grid-column: auto;
+    width: auto;
+    margin-left: auto;
+    justify-self: end;
+  }
+  .list-toolbar-left--browse > .list-stat-toggle-wrap:has(> .browse-share-btn),
+  #panel-supporters .list-view-toggle:has(> .browse-share-btn),
+  #panel-modifications .list-view-toggle:has(> .browse-share-btn) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .list-toolbar-left--browse > .list-stat-toggle-wrap > .browse-share-btn,
+  .list-view-toggle > .browse-share-btn {
+    margin-left: auto;
+    flex: 0 0 auto;
+  }
+
   .list-toolbar-left--browse > .rarity-filter-wrap,
   .list-toolbar-left--browse > .role-filter-wrap,
   .list-toolbar-left--browse > .source-filter-wrap,
@@ -253,6 +277,8 @@
     width: auto;
     min-width: 0;
     max-width: none;
+    overflow: visible;
+    position: relative;
   }
 
   /*
@@ -323,14 +349,15 @@
     grid-column: 1 / -1;
   }
 
-  /* Tags then Effect — stacked full-width rows; long multi-tag labels stay one line + ellipsis */
+  /* Tags then Effect — stacked full-width rows; long multi-tag labels stay one line + ellipsis.
+   * Wrap must stay overflow:visible so under-trigger Effect dropdown is not clipped. */
   #panel-modifications .list-toolbar > .list-toolbar-left > .lineage-filter-wrap,
   #panel-modifications .list-toolbar > .list-toolbar-left > .mod-effect-wrap {
     grid-column: 1 / -1;
     width: 100%;
     min-width: 0;
     max-width: 100%;
-    overflow: hidden;
+    overflow: visible;
     box-sizing: border-box;
   }
 
