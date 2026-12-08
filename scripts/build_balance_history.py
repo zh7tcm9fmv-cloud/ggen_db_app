@@ -26,11 +26,9 @@ DEFAULT_MD_ROOT = os.path.join(os.path.dirname(ROOT), 'GGen_Database')
 # Live BH serves rows with official=True only (app.py `_bh_enrich_entry`).
 # Dump-only days (e.g. 2026-09-11 Chara Soon) stay in JSON for audits but never ship.
 
-# Monthly in-game “About Adjustments to Certain Units/Characters” series.
-# Units/supporters on these days: MD diffs are treated as official.
-# Characters: only ability/content signals (see `_char_entry_has_official_signal`) —
-# SpMax/tag fingerprint reshuffles on the same dump are NOT Bandai pilot sheets
-# (e.g. 2026-07-31 Trowa/Wufei noise; Dengeki only lists Duo EW + Black Dragon).
+# Monthly "About Adjustments to Certain Units/Characters" series.
+# Starts 2026-06-30 with F91 EX + Seabook (same day as F91 stage) — gget-db style
+# allowlists only; never "whole dump day" or fingerprint heuristics.
 OFFICIAL_NOTICE_DATES = frozenset({
     '2026-06-30',  # Durability first (F91 / Seabook)
     '2026-07-08',  # Durability follow-up
@@ -41,16 +39,91 @@ OFFICIAL_NOTICE_DATES = frozenset({
     '2026-11-30',  # UC + low-HP WP threshold
 })
 
-# Pre-series / mixed dump days: only listed entities are official.
-# kind -> frozenset of ids, or '*' for all entities of that kind on the date.
+# Source of truth: date -> kind -> frozenset of ids (or '*' for that kind).
+# Names from Dengeki / f2pggene / notices -> JA LANG ids. See official_balance_notice_dates.md.
 OFFICIAL_SCOPED = {
-    # 1st Anniv ability buffs (GN Field / Positron Reflector / Deathscythe evade).
-    # MD also has mass character ability-fingerprint noise — chars stay out.
     '2026-03-25': {'units': '*', 'characters': frozenset(), 'supporters': frozenset()},
-    # Narrative A-Packs (EX) ability add/change only (not unrelated MAP cell noise).
     '2026-04-30': {
         'units': frozenset({'1144000150'}),
         'characters': frozenset(),
+        'supporters': frozenset(),
+    },
+    '2026-06-30': {
+        'units': frozenset({'1162000150'}),
+        'characters': frozenset({'1162000100'}),
+        'supporters': frozenset(),
+    },
+    '2026-07-08': {
+        'units': frozenset({
+            '1001000150', '1003000310', '1031000150', '1055000610',
+            '1060000450', '1060000550',
+        }),
+        'characters': frozenset({'1001000100'}),
+        'supporters': frozenset(),
+    },
+    '2026-07-31': {
+        'units': frozenset({
+            '1210000500', '1210000800', '1210001200', '1210002600', '1210002900',
+            '1210003000', '1210003500', '1210003600', '1211000100', '1211000101',
+            '1211000102', '1211000200', '1211000201', '1211000202', '1211000300',
+            '1211000400', '1211001000', '1217000310', '1219000250', '1219000300',
+            '1705000100', '1705000800', '1705001510', '1709000100',
+        }),
+        'characters': frozenset({'1219000201', '1705000200'}),
+        'supporters': frozenset(),
+    },
+    '2026-08-31': {
+        'units': frozenset({
+            '1080000150', '1080000600', '1080000700', '1080001200', '1080002100',
+            '1080003200', '1080003700', '1080003800', '1080003900', '1080004300',
+            '1095000350', '1095001100', '1095001800', '1095003110', '1095003300',
+            '1095003400', '1095003700', '1115000300', '1728000100', '1750000110',
+            '1750000210', '1761000100', '1761000101', '1761000102', '1850002200',
+            '1850002360', '1850005310',
+        }),
+        'characters': frozenset({'1080000101', '1095000100'}),
+        'supporters': frozenset(),
+    },
+    '2026-09-30': {
+        'units': frozenset({
+            '1001000200', '1001001110', '1001001200', '1001001700', '1001002900',
+            '1005000110', '1008000300', '1009000510', '1013000200', '1013000850',
+            '1017000100', '1017000200', '1017000410', '1017000610', '1017000700',
+            '1017001100', '1022000600', '1022000700', '1031000900', '1031002200',
+            '1031002500', '1060000300', '1060001700', '1060001800', '1060002300',
+            '1098000310', '1098000700', '1175000110', '1219000150', '1308000500',
+            '1308000501', '1308000502', '1370000100', '1370000900', '1370001400',
+            '1370001900', '1370004700', '1370006200', '1370008500', '1370008800',
+            '1370009200', '1370009810', '1370010700', '1375000310', '1378000110',
+            '1379000300', '1379000610', '1760000100', '1760000110', '1850001210',
+            '1850002510',
+        }),
+        'characters': frozenset(),
+        'supporters': frozenset(),
+    },
+    '2026-10-31': {
+        'units': frozenset({
+            '1200000410', '1200000610', '1200000900', '1200001200', '1200002210',
+            '1200002300', '1200002400', '1200002500', '1200002600', '1200002700',
+            '1200002800', '1200002900', '1200003000', '1200003500', '1200003510',
+            '1200003600', '1200003900', '1200005000', '1230000200', '1230002800',
+            '1230003200', '1230003800', '1230004300', '1230004400', '1230004510',
+            '1430000100', '1430000350', '1430000400', '1430000800', '1430002310',
+            '1430002800', '1430004850', '1430005500', '1430007800', '1431000100',
+            '1431001310', '1431001400', '1434000160', '1500000200', '1501001200',
+            '1501001400', '1501001650', '1501003010', '1501003400',
+        }),
+        'characters': frozenset({'1430002602', '1431000100', '1501000103'}),
+        'supporters': frozenset(),
+    },
+    '2026-11-30': {
+        'units': frozenset({
+            '1099000110', '1101000110', '1110000600', '1114000100', '1114000300',
+            '1114000450', '1125000200', '1125001150', '1125003500', '1125004800',
+            '1125004900', '1125005300', '1144000150', '1144000300', '1144000400',
+            '1144001000', '1150000100', '1150000250',
+        }),
+        'characters': frozenset({'1125000200', '1150000201'}),
         'supporters': frozenset(),
     },
 }
@@ -119,20 +192,20 @@ def _char_entry_has_official_signal(body: dict | None) -> bool:
 
 
 def _entity_is_official(date: str, kind: str, eid: str, body: dict | None = None) -> bool:
-    """True when this entity/date is a player-facing Bandai adjustment."""
+    """True only for explicitly allowlisted entities (gget-db / notice name lists).
+
+    `body` kept for call-site compat; allowlists are the source of truth — never
+    infer official from dump-day fingerprints alone.
+    """
+    del body  # allowlist-only; heuristics removed on purpose
     scoped = OFFICIAL_SCOPED.get(date)
-    if scoped is not None:
-        allow = scoped.get(kind)
-        if allow == '*':
-            return True
-        if isinstance(allow, (set, frozenset)):
-            return str(eid) in allow
+    if scoped is None:
         return False
-    if date in OFFICIAL_NOTICE_DATES:
-        # Notice day ≠ every MD char row. Drop SpMax/tag-only dump noise.
-        if kind == 'characters' and not _char_entry_has_official_signal(body):
-            return False
+    allow = scoped.get(kind)
+    if allow == '*':
         return True
+    if isinstance(allow, (set, frozenset)):
+        return str(eid) in allow
     return False
 
 
