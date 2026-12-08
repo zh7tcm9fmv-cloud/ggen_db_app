@@ -1995,7 +1995,9 @@
       btn.setAttribute('aria-label', unknown ? '???' : (unit.name || unit.id || 'unit'));
       btn.style.left = cellX(p.col) + 'px';
       btn.style.top = cellY(p.row) + 'px';
-      btn.title = unknown ? '???' : (unit.name || '');
+      /* No native title tooltip — Unit Info hover/pin card already shows the name,
+         and the browser tip appears later and overlaps that card. */
+      btn.removeAttribute('title');
 
       var art = document.createElement('span');
       art.className = 'dev-node-art';
