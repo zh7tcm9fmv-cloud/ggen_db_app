@@ -129,11 +129,13 @@ HUD labels on the map: **S. Attack** / **S. Defense** (not SD/SA abbreviations).
 - **MAP kill does not grant Chance Step** (matches help).  
 - **Guaranteed Chance Step +N** (無条件…+N回): real count increase — bump `chanceStepsLeft` on acquire, then no-KO fire spends that raised budget (Uso UR EX: base 2 + Guaranteed +1 → 4 actions). Auto-CS still only forces an existing slot.
 
-MAP AI (EX-first — MAP is rare in live ML):
-1. Prefer EX / highest non-MAP first — **never** open with MAP when that shot (from the current tile **or after a normal move into range**) kills the engage target under AI Defend/Shield (even if MAP would multi-kill; V2AB Wings of Light / 光之翼). Support Defense cover on the engage also blocks “EX finishes.”
-2. Only then use MAP when the engage foe survives EX **and** the MAP shape has living enemies ≥ Master League auto-usage threshold (**2** typical; some EX MAP = **1**) **including** that engage target **and** raw MAP damage **kills** that engage target.
-3. **No chip-MAP** — full-HP tanks (e.g. WZC Twin Buster on high CP) must not open with MAP just to nick. Killing only a side foe is not enough.
-4. **MAP bypasses Defend / Shield / Evade picks** — targets never get that menu (same class as no SD / no counter). Resolve and plan use full damage; Parry help already blocks MAP.
+MAP AI (Bahamut ML community priority — 馬殺 rules 1–4 + situation 0):
+1. **Among finishing weapons, max realized damage** — per-target damage capped at current HP. Multi-MAP that also KOs the engage can beat EX (Nöel / All-Range class). Cond:Area ignored for the pick.
+2. **Situation 0** — if EX finishes and overkill is ≥ **4×** engage HP, force single (steel-ball anti-MAP). Exact live ratio unknown; this is the working gate.
+3. Else if EX finishes and rule 1 does not fire MAP → **EX** (no MAP).
+4. Else prefer **sniper / selectable MAP** (MD `MasterLeagueMapWeaponAutoUsageAttackTargetThreshold` **1**, or impact type 2) even with **1** target (Altron claw class).
+5. Else prefer **max-damage MAP** — typical thr **2**; **chip OK** (Nightingale class). Engage must still sit in the shape.
+6. **MAP bypasses Defend / Shield / Evade picks** — targets never get that menu (same class as no SD / no counter). Resolve and plan use full damage; Parry help already blocks MAP.
 
 Dash / Moving-Attack MAP (`MapWeaponRangeTypeIndex` 4): fire from the start tile (no pre-move into range); after hits resolve, land at the far `shooting_coords` cell (`dashTo`).
 

@@ -25,6 +25,12 @@
   var ML_MAP_AVAILABLE_TURN = 1;
   var ML_MAP_HEAL_HP_THRESHOLD_PCT = 70;
   var ML_MAP_MP_RECOVERY_THRESHOLD = 11;
+  /*
+   * Bahamut ML MAP “situation 0” (community): when engage HP is tiny vs EX power,
+   * force single even if multi-MAP would beat overkill-capped EX damage (steel-ball).
+   * Exact live ratio unknown — overkill ≥4× engage HP is the working gate.
+   */
+  var ML_MAP_SITUATION0_OVERKILL = 4;
 
   function unitSize(u) {
     if (!u) return 1;
@@ -2846,16 +2852,17 @@
   }
 
   /**
-   * MLS MAP interrupt — owner / community rule (worldwide, Line + Standard):
-   *  1) EX (best non-MAP) cannot finish the engage target alone.
-   *  2) More than one living enemy in the MAP shape (≥ 2 distinct; MD thr if higher).
-   * MAP does NOT need to KO the engage (chip MAP OK). Cond:Area ignored for the
-   * pick (live ML); applyHit still applies aura.
+   * MLS MAP interrupt — Bahamut ML community priority (馬殺 + situation 0):
+   *  1) Among weapons that finish engage, prefer max *realized* damage
+   *     (per-target capped at HP). Multi-MAP that also KOs engage can beat EX.
+   *  0) Situation 0: EX finishes and overkill ≥ ML_MAP_SITUATION0_OVERKILL → force EX.
+   *  2) Else if EX finishes (and rule 1 / 0 do not fire MAP) → EX / no MAP.
+   *  3) Else prefer sniper MAP (MD thr=1 / selectable impact) even with 1 target.
+   *  4) Else prefer max-damage MAP (typical thr≥2; chip OK — Nightingale class).
    *
-   * After-move impact (type 2) may still walk to maximize foes in minR..maxR.
+   * Cond:Area ignored for the pick (live ML); applyHit still applies aura.
+   * After-move impact (type 2) may walk to maximize foes in minR..maxR.
    * Dash MAP (type 4): fire from current tile; land at `dashTo` after hits.
-   *
-   * Ranking among legal plans: more kills → more total damage → more units in shape.
    */
   function mapAutoUsageMinTargets(wpn) {
     var raw = wpn && wpn.raw ? wpn.raw : wpn;
@@ -2869,10 +2876,24 @@
     return 2;
   }
 
-  /** At least 2 in shape (“more than one enemy”); honor higher MD thresholds. */
+  /** Honor MD thr (1 = sniper/selectable); default 2 when unset. */
   function mapOpenMinTargets(wpn) {
     var need = mapAutoUsageMinTargets(wpn) | 0;
-    return need < 2 ? 2 : need;
+    return need > 0 ? need : 2;
+  }
+
+  /** Sniper-class MAP (rule 3): ML auto-usage thr 1, or impact designate (type 2). */
+  function isSniperMapWeapon(wpn) {
+    if (!wpn) return false;
+    if ((mapAutoUsageMinTargets(wpn) | 0) === 1) return true;
+    return isImpactMapWeapon(wpn);
+  }
+
+  function realizedHitDamage(dmg, hp) {
+    var d = dmg | 0;
+    var h = hp | 0;
+    if (d <= 0 || h <= 0) return 0;
+    return d < h ? d : h;
   }
 
   function mapWeaponCanUseAfterMove(wpn) {
@@ -3020,10 +3041,10 @@
     var candidates = getValidWeapons(actor, null, false).filter(isMapWeapon);
     var best = null;
     var ci, wpn, free, cost, canFire, rawDist, mn, mx, needMove, simPos;
-    var cells, inArea, maxSel, minNeed, mapKills, totalDmg, i, mt, mDmg;
-    var better, mapDmgOnEngage, engageKilled;
+    var cells, inArea, maxSel, minNeed, mapKills, totalDmg, realizedTotal, i, mt, mDmg;
+    var better, mapDmgOnEngage, engageKilled, uniqCount, sniper;
     var impactMode, isDash, dashTo, dest, picked, key, seen, cellList, j, ec;
-    var fireActor, afterMoveOk;
+    var fireActor, afterMoveOk, stayCount;
     var battleTurn = turn != null ? (turn | 0) : ((actor && actor._battleTurn) | 0);
     var friends = sameSideUnits(actor, allUnits || [], []);
     var supportPlan;
@@ -3031,7 +3052,14 @@
     var damageOfDecision = withDamageIgnoringAreaAura(damageOf);
     /* EX-can’t-kill uses engage itself — SD cover must not zero that check. */
     var exChoiceOpts = { ignoreCover: true };
-    var nonMapFinishes = nonMapKillsEngage(actor, target, allUnits, bounds, damageOfDecision, exChoiceOpts);
+    var exBestDmg = bestNonMapDamageOnEngage(
+      actor, target, allUnits, bounds, damageOfDecision, exChoiceOpts
+    ) | 0;
+    var nonMapFinishes = exBestDmg > 0 && exBestDmg >= (target.hp | 0);
+    var exRealized = realizedHitDamage(exBestDmg, target.hp | 0);
+    /* Situation 0: huge EX overkill vs engage HP → force single (steel-ball class). */
+    var situation0 = nonMapFinishes &&
+      exBestDmg >= ((target.hp | 0) * ML_MAP_SITUATION0_OVERKILL);
     /* Coeff 49 MasterLeagueMapWeaponAvailableTurnCount — available from this turn onward. */
     if (battleTurn > 0 && battleTurn < ML_MAP_AVAILABLE_TURN) return null;
 
@@ -3039,8 +3067,8 @@
     supportPlan = evaluateSupportMapWeapon(actor, friends, allUnits, bounds, battleTurn);
     if (supportPlan) return supportPlan;
 
-    /* Gate 1: EX alone finishes engage → never open attack MAP. */
-    if (nonMapFinishes) return null;
+    /* Situation 0 overrides rule 1 multi-MAP. */
+    if (situation0) return null;
 
     for (ci = 0; ci < candidates.length; ci++) {
       wpn = candidates[ci];
@@ -3078,7 +3106,7 @@
         dest = getBestImpactMapDestination(actor, target, foes, actor.move | 0, mn, mx, allUnits, bounds);
         if (dest && distance(withFootprintAt(actor, dest.x, dest.y), target) >= mn &&
             distance(withFootprintAt(actor, dest.x, dest.y), target) <= mx) {
-          var stayCount = 0;
+          stayCount = 0;
           alive(foes).forEach(function (e) {
             var ed = distance(simPos, e);
             if (ed >= mn && ed <= mx) stayCount += 1;
@@ -3142,24 +3170,32 @@
         }
       }
 
-      /* Gate 2: ≥2 distinct living units in shape (MD thr if higher); engage must be among them. */
-      minNeed = mapOpenMinTargets(wpn);
+      /* Distinct living units in shape; engage must be among them. */
+      uniqCount = 0;
       (function () {
         var uniq = [];
         var ui;
         for (ui = 0; ui < inArea.length; ui++) {
           if (uniq.indexOf(inArea[ui]) < 0) uniq.push(inArea[ui]);
         }
-        if (uniq.length < minNeed) {
+        uniqCount = uniq.length;
+        if (uniq.indexOf(target) < 0) {
           inArea = null;
           return;
         }
-        if (uniq.indexOf(target) < 0) inArea = null;
+        minNeed = mapOpenMinTargets(wpn);
+        if (nonMapFinishes) {
+          /* Rule 1: multi-target MAP that also finishes engage (複數目標). */
+          if (uniqCount < 2) inArea = null;
+        } else if (uniqCount < minNeed) {
+          inArea = null;
+        }
       })();
       if (!inArea) continue;
 
       mapKills = 0;
       totalDmg = 0;
+      realizedTotal = 0;
       mapDmgOnEngage = 0;
       /* Stack multi-designate damage per unit (dual shot on one 2×2). */
       (function () {
@@ -3184,11 +3220,18 @@
           if (!found) dmgAcc.push({ u: mt, d: mDmg });
         }
         for (ai = 0; ai < dmgAcc.length; ai++) {
+          realizedTotal += realizedHitDamage(dmgAcc[ai].d, dmgAcc[ai].u.hp | 0);
           if (((dmgAcc[ai].u.hp | 0) - (dmgAcc[ai].d | 0)) <= 0) mapKills++;
         }
       })();
-      /* Chip MAP allowed — no engage-KO / EX-damage gate. */
       engageKilled = (target.hp | 0) - mapDmgOnEngage <= 0;
+
+      if (nonMapFinishes) {
+        /* Rule 1 only: MAP must KO engage and beat EX realized damage. */
+        if (!engageKilled) continue;
+        if (realizedTotal <= exRealized) continue;
+      }
+      /* Rule 3/4: chip MAP OK when EX cannot finish. */
 
       if (isDash) {
         fireActor = {
@@ -3200,11 +3243,21 @@
         if (!dashTo) continue;
       }
 
-      better = !best ||
-        mapKills > best.mapKills ||
-        (mapKills === best.mapKills && totalDmg > best.totalDmg) ||
-        (mapKills === best.mapKills && totalDmg === best.totalDmg &&
-          inArea.length > (best.targets || []).length);
+      sniper = isSniperMapWeapon(wpn) ? 1 : 0;
+      if (!best) {
+        better = true;
+      } else if (!nonMapFinishes && sniper !== best.sniper) {
+        /* Rule 3: sniper MAP before general AoE when EX cannot finish. */
+        better = sniper > best.sniper;
+      } else {
+        better = mapKills > best.mapKills ||
+          (mapKills === best.mapKills && realizedTotal > best.realizedTotal) ||
+          (mapKills === best.mapKills && realizedTotal === best.realizedTotal &&
+            totalDmg > best.totalDmg) ||
+          (mapKills === best.mapKills && realizedTotal === best.realizedTotal &&
+            totalDmg === best.totalDmg &&
+            inArea.length > (best.targets || []).length);
+      }
       if (better) {
         best = {
           weapon: wpn,
@@ -3214,7 +3267,9 @@
           dashTo: dashTo,
           mapKills: mapKills,
           totalDmg: totalDmg,
+          realizedTotal: realizedTotal,
           engageKilled: !!engageKilled,
+          sniper: sniper,
           enCost: cost,
           freeAmmo: free
         };
@@ -3895,6 +3950,9 @@
     mlMapAvailableTurn: ML_MAP_AVAILABLE_TURN,
     mlMapHealHpThresholdPct: ML_MAP_HEAL_HP_THRESHOLD_PCT,
     mlMapMpRecoveryThreshold: ML_MAP_MP_RECOVERY_THRESHOLD,
+    mlMapSituation0Overkill: ML_MAP_SITUATION0_OVERKILL,
+    isSniperMapWeapon: isSniperMapWeapon,
+    mapOpenMinTargets: mapOpenMinTargets,
     planUnitSkill: planUnitSkill,
     enemyCanCounter: enemyCanCounter,
     chanceStepLimit: chanceStepLimit,

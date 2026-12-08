@@ -403,7 +403,7 @@ assert(rules.checkHit(parryAtk, Object.assign({}, parryDef, { usedParryCount: 0,
   assert(saWave[0].attacker.mobility >= saWave[2].attacker.mobility, 'SA cap keeps highest mobility');
 }
 
-/* F90 A.D.S. Barrage — owner rule: EX cannot finish engage + ≥2 in MAP shape (chip OK).
+/* F90 A.D.S. Barrage — Bahamut ML MAP priority (rules 1–4 + situation 0).
  * LINE ally slot 4 (12,7) facing left; cone covers (8,7)+(8,9). */
 {
   const barrageMap = {
@@ -444,7 +444,7 @@ assert(rules.checkHit(parryAtk, Object.assign({}, parryDef, { usedParryCount: 0,
     'F90 Barrage MAP used on chip when EX cannot kill + 2+ in cone, got ' +
     (mapPlanChip && mapPlanChip.weapon && mapPlanChip.weapon.name));
 
-  /* Soft foes: EX kills engage → never open with MAP even if MAP would multi-kill. */
+  /* Soft foes: EX kills engage; Barrage 4560 cannot KO 5500 → rule 1 fails → no MAP. */
   const softFoes = [
     { id: 's2', hp: 5500, x: 8, y: 9, size: 1, side: 'enemy' },
     { id: 's4', hp: 5500, x: 8, y: 7, size: 1, side: 'enemy' }
@@ -452,8 +452,39 @@ assert(rules.checkHit(parryAtk, Object.assign({}, parryDef, { usedParryCount: 0,
   const mapPlanSoft = rules.evaluateMapWeapon(
     f90, softFoes[1], softFoes, [f90].concat(softFoes), lineBounds, (a, d, w) => w.power | 0
   );
-  assert(!mapPlanSoft, 'F90 Barrage MAP skipped when Barrage EX kills engage, got ' +
+  assert(!mapPlanSoft, 'F90 Barrage MAP skipped when EX kills and MAP cannot KO engage, got ' +
     (mapPlanSoft && mapPlanSoft.weapon && mapPlanSoft.weapon.name));
+
+  /* Rule 1: EX finishes, but multi-MAP also KOs engage with higher realized dmg → MAP. */
+  const NoelMap = Object.assign({}, barrageMap, { name: 'All-Range Attack', power: 8000 });
+  NoelMap.raw = Object.assign({}, barrageMap.raw, { map_coords: barrageMap.map_coords });
+  const noelEx = Object.assign({}, barrageEx, { power: 12000 });
+  const noelUnit = Object.assign({}, f90, { weapons: [NoelMap, noelEx] });
+  const noelFoes = [
+    { id: 'n2', hp: 7000, x: 8, y: 9, size: 1, side: 'enemy' },
+    { id: 'n4', hp: 7000, x: 8, y: 7, size: 1, side: 'enemy' }
+  ];
+  const mapPlanRule1 = rules.evaluateMapWeapon(
+    noelUnit, noelFoes[1], noelFoes, [noelUnit].concat(noelFoes), lineBounds, (a, d, w) => w.power | 0
+  );
+  assert(mapPlanRule1 && mapPlanRule1.weapon && mapPlanRule1.weapon.name === 'All-Range Attack',
+    'Rule 1: multi-MAP beats EX when both finish engage (realized), got ' +
+    (mapPlanRule1 && mapPlanRule1.weapon && mapPlanRule1.weapon.name));
+
+  /* Situation 0: EX overkill ≥4× engage HP → force EX even if multi-MAP would win rule 1. */
+  const steelMap = Object.assign({}, barrageMap, { name: 'Steel MAP', power: 50000 });
+  steelMap.raw = Object.assign({}, barrageMap.raw, { map_coords: barrageMap.map_coords });
+  const steelEx = Object.assign({}, barrageEx, { power: 50000 });
+  const steelUnit = Object.assign({}, f90, { weapons: [steelMap, steelEx] });
+  const steelFoes = [
+    { id: 'ball2', hp: 1000, x: 8, y: 9, size: 1, side: 'enemy' },
+    { id: 'ball4', hp: 1000, x: 8, y: 7, size: 1, side: 'enemy' }
+  ];
+  const mapPlanSit0 = rules.evaluateMapWeapon(
+    steelUnit, steelFoes[1], steelFoes, [steelUnit].concat(steelFoes), lineBounds, (a, d, w) => w.power | 0
+  );
+  assert(!mapPlanSit0, 'Situation 0: MAP skipped on steel-ball overkill, got ' +
+    (mapPlanSit0 && mapPlanSit0.weapon && mapPlanSit0.weapon.name));
 
   /* EX cannot kill + 2+ in cone → MAP (whether or not MAP KOs). */
   const midEx = {
@@ -481,13 +512,51 @@ assert(rules.checkHit(parryAtk, Object.assign({}, parryDef, { usedParryCount: 0,
     'Line: same as Standard — MAP with 2 in cone when EX cannot kill, got ' +
     (mapPlanLine && mapPlanLine.weapon && mapPlanLine.weapon.name));
 
-  /* Only one foe in cone → no MAP (need more than one). */
+  /* Only one foe in cone + thr default 2 → no MAP. */
   const soloFoe = [{ id: 'solo', hp: 4000, x: 8, y: 7, size: 1, side: 'enemy' }];
   const mapPlanSolo = rules.evaluateMapWeapon(
     f90Mid, soloFoe[0], soloFoe, [f90Mid].concat(soloFoe), lineBounds, (a, d, w) => w.power | 0
   );
-  assert(!mapPlanSolo, 'MAP skipped with only 1 foe in shape, got ' +
+  assert(!mapPlanSolo, 'AoE MAP skipped with only 1 foe in shape, got ' +
     (mapPlanSolo && mapPlanSolo.weapon && mapPlanSolo.weapon.name));
+
+  /* Rule 3: sniper / thr=1 MAP may open on a single engage when EX cannot finish. */
+  const clawMap = {
+    name: 'Dragon Fang', power: 3800, min_range: 1, max_range: 5, en: 30, en_cost: 30, ammo: 1,
+    is_map: true, is_map_weapon: true, map_range_type: '2',
+    map_impact_point_max_select_count: 1,
+    ml_map_auto_usage_attack_target_threshold: 1,
+    map_auto_usage_attack_target_threshold: 1,
+    map_can_use_after_move: true,
+    usage_restrictions: [],
+    map_coords: [{ x: 0, y: 0 }],
+    raw: {
+      is_map: true, map_range_type: '2',
+      ml_map_auto_usage_attack_target_threshold: 1,
+      map_auto_usage_attack_target_threshold: 1,
+      map_can_use_after_move: true,
+      map_coords: [{ x: 0, y: 0 }]
+    }
+  };
+  const clawEx = {
+    name: 'Altron EX', power: 2000, min_range: 1, max_range: 5, en: 40, en_cost: 40, ammo: 0,
+    is_map: false, is_ex: true, usage_restrictions: []
+  };
+  const altron = {
+    id: 'altron', name: 'Altron Gundam (EW)', side: 'ally',
+    x: 12, y: 7, startX: 12, startY: 7, size: 1, direction: 3, move: 6,
+    hp: 50000, maxHp: 50000, currentEn: 200, maxEn: 200, mp: 0,
+    weapons: [clawMap, clawEx]
+  };
+  const clawSolo = [{ id: 'clawT', hp: 5000, x: 10, y: 7, size: 1, side: 'enemy' }];
+  assert(rules.isSniperMapWeapon(clawMap), 'Dragon Fang is sniper-class MAP');
+  assert(rules.mapOpenMinTargets(clawMap) === 1, 'sniper thr honors MD 1');
+  const mapPlanSniper = rules.evaluateMapWeapon(
+    altron, clawSolo[0], clawSolo, [altron].concat(clawSolo), lineBounds, (a, d, w) => w.power | 0
+  );
+  assert(mapPlanSniper && mapPlanSniper.weapon && mapPlanSniper.weapon.name === 'Dragon Fang',
+    'Rule 3: sniper MAP opens on 1 target when EX cannot finish, got ' +
+    (mapPlanSniper && mapPlanSniper.weapon && mapPlanSniper.weapon.name));
 
   /* Engage survives MAP but 2+ in cone + EX cannot kill → MAP still opens. */
   const tankEngage = [
@@ -525,7 +594,7 @@ assert(rules.checkHit(parryAtk, Object.assign({}, parryDef, { usedParryCount: 0,
     'MAP opens on raw KO (Shield ignored on MAP), got ' +
     (mapPlanShield && mapPlanShield.weapon && mapPlanShield.weapon.name));
 
-  /* Strong EX finishes engage → no MAP. */
+  /* Strong EX finishes; MAP also multi-KOs with higher realized → rule 1 MAP (Nöel class). */
   const strongEx = Object.assign({}, barrageEx, { power: 150000 });
   const wingEx = Object.assign({}, f90, { weapons: [rollingMap, strongEx] });
   const shieldEngageExFirst = [
@@ -542,8 +611,8 @@ assert(rules.checkHit(parryAtk, Object.assign({}, parryDef, { usedParryCount: 0,
     wingEx, shieldEngageExFirst[1], shieldEngageExFirst, [wingEx].concat(shieldEngageExFirst), lineBounds,
     (a, d, w) => w.power | 0
   );
-  assert(!mapPlanExFirst,
-    'MAP skipped when EX finishes engage, got ' +
+  assert(mapPlanExFirst && mapPlanExFirst.weapon && mapPlanExFirst.weapon.name === 'Rolling Buster Rifle',
+    'Rule 1: MAP preferred when EX finishes but multi-MAP realized is higher, got ' +
     (mapPlanExFirst && mapPlanExFirst.weapon && mapPlanExFirst.weapon.name));
 
   /* WZC chip: EX cannot finish + 2+ in cone → MAP opens (no engage-KO gate). */
