@@ -210,13 +210,13 @@ def _entity_is_official(date: str, kind: str, eid: str, body: dict | None = None
 
 
 # Pre-MasterData curated rows (no local dump before 2026-02). LANG-sourced text.
-# First known released-UR kit adjustment: Support Anavel Gato for GP02A (EX) range.
+# First known released-UR kit adjustment: UR Support Anavel Gato (1060001500) for GP02A (EX) range.
 CURATED_OFFICIAL = [
     {
         'date': '2025-10-09',
         'prev': None,
         'kind': 'character',
-        'id': '1060001503',  # UR Support Anavel Gato (GP02A limited)
+        'id': '1060001500',  # UR Anavel Gato (GP02A limited EX range buff)
         'source': 'official_x',  # @ggene_eternal 2025-10-09
         'manual_abilities': [{
             'from': {'EN': 'EX Ability', 'JA': 'EXキャラアビリティ', 'TW': 'EX角色能力', 'HK': 'EX角色能力'},
