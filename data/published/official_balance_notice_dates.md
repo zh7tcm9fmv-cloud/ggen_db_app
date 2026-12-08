@@ -21,13 +21,15 @@ Raw MasterData dump diffs (taxonomy, Chara Soon reshapes, no-ops) stay in
 | **2026-03-25** | GN Field / Positron Reflector / Deathscythe evade ability family | Dengeki / Altema 1st Anniv | MD-backed; **units only** (char fingerprint noise out) |
 | **2026-04-30** | **Narrative A-Packs (EX)** NT-D + DEF/ACC ability | Official notice / Dengeki | MD-backed; unit `1144000150` only |
 
-## Monthly notice series (serve all entities on these days)
+## Monthly notice series
+
+Units (and supporters) on these dump days ship as official. **Characters** only ship when the MD row has an ability/content signal — SpMax/tag fingerprint reshuffles on the same day stay `official: false` (archive only). Cross-check pilot lists against Dengeki / f2pggene, not “every char id that moved in the dump.”
 
 | Date (JST data update) | Theme | Archive sources |
 |---|---|---|
 | **2026-06-30** | Durability first pass (F91 EX / Seabook) | Altema update log |
 | **2026-07-08** | Durability follow-up | [f2pggene](https://f2pggene.cloudfree.jp/2026/07/08/) |
-| **2026-07-31** | Gundam W + SD Gaiden | [f2pggene](https://f2pggene.cloudfree.jp/2026/07/31/), Dengeki |
+| **2026-07-31** | Gundam W + SD Gaiden | [Dengeki](https://dengekionline.com/article/202608/83091), [f2pggene](https://f2pggene.cloudfree.jp/2026/07/31/) — pilots: Duo EW + Monster Black Dragon only (not Trowa/Wufei SpMax noise) |
 | **2026-08-31** | Z / ZZ | Dengeki 202608/86136 |
 | **2026-09-30** | MAP after-move + broad ATK | [f2pggene](https://f2pggene.cloudfree.jp/2026/10/03/13113/), AppMedia, Dengeki |
 | **2026-10-31** | Alternative series (Gaelio / Argi / Suletta + kits) | [f2pggene](https://f2pggene.cloudfree.jp/2026/10/31/14586/), AppMedia |

@@ -26,12 +26,15 @@ DEFAULT_MD_ROOT = os.path.join(os.path.dirname(ROOT), 'GGen_Database')
 # Live BH serves rows with official=True only (app.py `_bh_enrich_entry`).
 # Dump-only days (e.g. 2026-09-11 Chara Soon) stay in JSON for audits but never ship.
 
-# Monthly in-game “About Adjustments to Certain Units/Characters” series —
-# every entity changed that day is treated as official.
+# Monthly in-game “About Adjustments to Certain Units/Characters” series.
+# Units/supporters on these days: MD diffs are treated as official.
+# Characters: only ability/content signals (see `_char_entry_has_official_signal`) —
+# SpMax/tag fingerprint reshuffles on the same dump are NOT Bandai pilot sheets
+# (e.g. 2026-07-31 Trowa/Wufei noise; Dengeki only lists Duo EW + Black Dragon).
 OFFICIAL_NOTICE_DATES = frozenset({
     '2026-06-30',  # Durability first (F91 / Seabook)
     '2026-07-08',  # Durability follow-up
-    '2026-07-31',  # W + SD Gaiden
+    '2026-07-31',  # W + SD Gaiden (Dengeki 202608/83091)
     '2026-08-31',  # Z / ZZ
     '2026-09-30',  # MAP after-move + broad ATK
     '2026-10-31',  # Alternative series
@@ -60,18 +63,37 @@ OFFICIAL_BALANCE_DATES = {d: 'official' for d in sorted(
 )}
 
 
-def _entity_is_official(date: str, kind: str, eid: str) -> bool:
-    """True when this entity/date is a player-facing Bandai adjustment."""
-    if date in OFFICIAL_NOTICE_DATES:
-        return True
-    scoped = OFFICIAL_SCOPED.get(date)
-    if not scoped:
+def _char_entry_has_official_signal(body: dict | None) -> bool:
+    """Bandai pilot sheets change EX/ability text — not SpMax fingerprint reshuffles."""
+    if not isinstance(body, dict):
         return False
-    allow = scoped.get(kind)
-    if allow == '*':
+    ab = body.get('abilities')
+    if not isinstance(ab, dict):
+        return False
+    if ab.get('content'):
         return True
-    if isinstance(allow, (set, frozenset)):
-        return str(eid) in allow
+    for k in ('added', 'removed', 'from', 'to'):
+        v = ab.get(k)
+        if v:
+            return True
+    return False
+
+
+def _entity_is_official(date: str, kind: str, eid: str, body: dict | None = None) -> bool:
+    """True when this entity/date is a player-facing Bandai adjustment."""
+    scoped = OFFICIAL_SCOPED.get(date)
+    if scoped is not None:
+        allow = scoped.get(kind)
+        if allow == '*':
+            return True
+        if isinstance(allow, (set, frozenset)):
+            return str(eid) in allow
+        return False
+    if date in OFFICIAL_NOTICE_DATES:
+        # Notice day ≠ every MD char row. Drop SpMax/tag-only dump noise.
+        if kind == 'characters' and not _char_entry_has_official_signal(body):
+            return False
+        return True
     return False
 
 
@@ -758,11 +780,11 @@ def diff_pair(old_side: dict, new_side: dict, patch_date: str, prev_date: str) -
     if not units and not chars and not supporters:
         return {}
     for uid, body in units.items():
-        body['official'] = _entity_is_official(patch_date, 'units', uid)
+        body['official'] = _entity_is_official(patch_date, 'units', uid, body)
     for cid, body in chars.items():
-        body['official'] = _entity_is_official(patch_date, 'characters', cid)
+        body['official'] = _entity_is_official(patch_date, 'characters', cid, body)
     for sid, body in supporters.items():
-        body['official'] = _entity_is_official(patch_date, 'supporters', sid)
+        body['official'] = _entity_is_official(patch_date, 'supporters', sid, body)
     any_official = any(
         b.get('official')
         for bucket in (units, chars, supporters)
