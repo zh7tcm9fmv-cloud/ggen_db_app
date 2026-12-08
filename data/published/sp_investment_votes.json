@@ -20324,7 +20324,15 @@
     "ip_a8b10e2aec03ca18ae356a3d53a37bde:unit:1175002100:ssp": "up",
     "ip_7d5e83d7c13de7889abb215da3216183:unit:1029000100:ssp": "up",
     "ip_6e461a0b9a6e297974cafab2503f9e8f:unit:1007001160:sp": "up",
-    "ip_2973a107d7505d3c4430e7bf900392c1:unit:1217001900:ssp": "up"
+    "ip_2973a107d7505d3c4430e7bf900392c1:unit:1217001900:ssp": "up",
+    "ip_d799fc1f582eb6a64088032ecfbabc53:unit:1370005900:sp": "up",
+    "ip_d799fc1f582eb6a64088032ecfbabc53:unit:1007001160:sp": "up",
+    "ip_d799fc1f582eb6a64088032ecfbabc53:unit:1144000500:sp": "up",
+    "ip_d799fc1f582eb6a64088032ecfbabc53:unit:1230003900:sp": "up",
+    "ip_d799fc1f582eb6a64088032ecfbabc53:unit:1200005300:sp": "down",
+    "ip_d799fc1f582eb6a64088032ecfbabc53:unit:1330006700:sp": "up",
+    "ip_d799fc1f582eb6a64088032ecfbabc53:unit:1175001900:sp": "up",
+    "ip_d799fc1f582eb6a64088032ecfbabc53:unit:1430003400:sp": "up"
   },
   "targets": {
     "unit:1155000700:sp": {
@@ -20425,7 +20433,7 @@
     },
     "unit:1200005300:sp": {
       "up": 59,
-      "down": 10
+      "down": 11
     },
     "unit:1430002310:ssp": {
       "up": 2,
@@ -21504,7 +21512,7 @@
       "down": 5
     },
     "unit:1330006700:sp": {
-      "up": 72,
+      "up": 73,
       "down": 18
     },
     "unit:1230003000:sp": {
@@ -22456,7 +22464,7 @@
       "down": 3
     },
     "unit:1430003400:sp": {
-      "up": 59,
+      "up": 60,
       "down": 12
     },
     "unit:1085000210:ssp": {
@@ -23008,7 +23016,7 @@
       "down": 2
     },
     "unit:1230003900:sp": {
-      "up": 20,
+      "up": 21,
       "down": 9
     },
     "unit:1430008260:ssp": {
@@ -23472,7 +23480,7 @@
       "down": 3
     },
     "unit:1370005900:sp": {
-      "up": 361,
+      "up": 362,
       "down": 24
     },
     "unit:1370005900:ssp": {
@@ -23488,11 +23496,11 @@
       "down": 11
     },
     "unit:1007001160:sp": {
-      "up": 135,
+      "up": 136,
       "down": 15
     },
     "unit:1144000500:sp": {
-      "up": 146,
+      "up": 147,
       "down": 14
     },
     "unit:1144000400:sp": {
@@ -31032,7 +31040,7 @@
       "down": 4
     },
     "unit:1175001900:sp": {
-      "up": 52,
+      "up": 53,
       "down": 9
     },
     "unit:1175001202:sp": {
