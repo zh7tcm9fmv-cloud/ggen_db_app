@@ -302,6 +302,16 @@ WEAPON_STATUS_KEYS = (
     'Power', 'En', 'RangeMin', 'RangeMax', 'HitRate', 'CriticalRate',
     'MapWeaponCanUseAfterMove', 'MapWeaponShootingRange', 'MapWeaponEffectRange',
 )
+# Player-facing weapon sheet fields from m_weapon (not status numerics).
+# Attribute = Beam/Physical/Special (WeaponAttributeSetId).
+# AttackType = Ranged/Melee/Awaken (AttackAttributeSetId) — notice 武装タイプ.
+WEAPON_META_KEYS = (
+    ('Attribute', 'WeaponAttributeSetId'),
+    ('AttackType', 'AttackAttributeSetId'),
+)
+# Official shared combat rule: low-HP weapon POWER curve max threshold (f2pggene 2026-11-30).
+# m_ingame_coefficient_config IngameCoefficientConfigTypeIndex 56: Value 0 -> 25.
+BH_COEFF_LOW_HP_WEAPON_POWER = 56
 
 
 def load_json(path: str):
@@ -389,6 +399,18 @@ def load_side(master_dir: str) -> dict[str, Any]:
         extract_data_list(load_json(os.path.join(master_dir, 'm_weapon_status.json'))),
         'Id', 'id',
     )
+    weapons = map_by_id(
+        extract_data_list(load_json(os.path.join(master_dir, 'm_weapon.json'))),
+        'Id', 'id',
+    )
+    coeff_cfg = {}
+    for item in extract_data_list(load_json(os.path.join(master_dir, 'm_ingame_coefficient_config.json'))):
+        if not isinstance(item, dict):
+            continue
+        ti = item.get('IngameCoefficientConfigTypeIndex')
+        if ti is None:
+            continue
+        coeff_cfg[int(ti)] = item.get('Value')
 
     unit_abil: dict[str, list[str]] = {}
     for item in extract_data_list(load_json(os.path.join(master_dir, 'm_unit_ability_set.json'))):
@@ -537,6 +559,8 @@ def load_side(master_dir: str) -> dict[str, Any]:
         'unit_status': unit_status,
         'char_status': char_status,
         'weapon_status': weapon_status,
+        'weapons': weapons,
+        'coeff_cfg': coeff_cfg,
         'unit_abil': unit_abil,
         'char_abil': char_abil,
         'char_abil_refs': char_abil_refs,
@@ -730,10 +754,14 @@ def _weapon_payload_diffs(
     new_wids: list[str],
     old_ws: dict,
     new_ws: dict,
+    old_weapons: dict | None = None,
+    new_weapons: dict | None = None,
 ) -> list[dict]:
-    """Per-weapon status diffs for weapons that exist on both sides (by id)."""
+    """Per-weapon status + attribute/type diffs for weapons that exist on both sides."""
     out = []
     common = set(old_wids or []) & set(new_wids or [])
+    old_weapons = old_weapons or {}
+    new_weapons = new_weapons or {}
     for wid in sorted(common):
         o = old_ws.get(wid) or {}
         n = new_ws.get(wid) or {}
@@ -759,8 +787,43 @@ def _weapon_payload_diffs(
                 os_, ns_ = '' if ov is None else str(ov), '' if nv is None else str(nv)
                 if os_ != ns_:
                     changes.append({'key': k, 'from': os_, 'to': ns_})
+        ow = old_weapons.get(wid) or {}
+        nw = new_weapons.get(wid) or {}
+        for label, field in WEAPON_META_KEYS:
+            ov, nv = ow.get(field), nw.get(field)
+            if ov is None and nv is None:
+                continue
+            os_, ns_ = nid(ov, ''), nid(nv, '')
+            if os_ != ns_:
+                changes.append({'key': label, 'from': os_, 'to': ns_, 'field': field})
         if changes:
             out.append({'id': wid, 'changes': changes})
+    return out
+
+
+def _coeff_global_diffs(old_side: dict, new_side: dict) -> list[dict]:
+    """Shared combat-rule changes (not per-unit) — official notice effect sections."""
+    out = []
+    o = (old_side.get('coeff_cfg') or {}).get(BH_COEFF_LOW_HP_WEAPON_POWER)
+    n = (new_side.get('coeff_cfg') or {}).get(BH_COEFF_LOW_HP_WEAPON_POWER)
+    if o is None and n is None:
+        return out
+    try:
+        oi = int(o) if o is not None else None
+        ni = int(n) if n is not None else None
+    except (TypeError, ValueError):
+        return out
+    # Skip first-seen / missing rows — only real before→after rule edits (e.g. 0→25).
+    if oi is None or ni is None or oi == ni:
+        return out
+    out.append({
+        'id': f'coeff_{BH_COEFF_LOW_HP_WEAPON_POWER}',
+        'kind': 'weapon_effect_rule',
+        'key': 'low_hp_weapon_power_max_at_hp_pct',
+        'from': oi,
+        'to': ni,
+        'official': True,
+    })
     return out
 
 
@@ -823,7 +886,11 @@ def diff_pair(old_side: dict, new_side: dict, patch_date: str, prev_date: str) -
         ow = old_side['unit_wpn'].get(uid) or []
         nw = new_side['unit_wpn'].get(uid) or []
         wlist = _id_list_change(ow, nw)
-        wpay = _weapon_payload_diffs(ow, nw, old_side['weapon_status'], new_side['weapon_status'])
+        wpay = _weapon_payload_diffs(
+            ow, nw,
+            old_side['weapon_status'], new_side['weapon_status'],
+            old_side.get('weapons') or {}, new_side.get('weapons') or {},
+        )
         if wlist or wpay:
             weapons: dict[str, Any] = {}
             if wlist:
@@ -892,8 +959,6 @@ def diff_pair(old_side: dict, new_side: dict, patch_date: str, prev_date: str) -
         if entry:
             supporters[sid] = entry
 
-    if not units and not chars and not supporters:
-        return {}
     for uid, body in units.items():
         body['official'] = _entity_is_official(patch_date, 'units', uid, body)
     for cid, body in chars.items():
@@ -905,6 +970,12 @@ def diff_pair(old_side: dict, new_side: dict, patch_date: str, prev_date: str) -
         for bucket in (units, chars, supporters)
         for b in bucket.values()
     )
+    globals_ = _coeff_global_diffs(old_side, new_side)
+    # Global official rules count even with no entity rows that day.
+    if globals_ and any(g.get('official') for g in globals_):
+        any_official = True
+    if not units and not chars and not supporters and not globals_:
+        return {}
     patch = {
         'date': patch_date,
         'prev': prev_date,
@@ -912,10 +983,12 @@ def diff_pair(old_side: dict, new_side: dict, patch_date: str, prev_date: str) -
         'units': units,
         'characters': chars,
         'supporters': supporters,
+        'globals': globals_,
         'counts': {
             'units': len(units),
             'characters': len(chars),
             'supporters': len(supporters),
+            'globals': len(globals_),
         },
     }
     return patch
@@ -1149,6 +1222,11 @@ def main() -> int:
                 'counts': {'units': 0, 'characters': 0, 'supporters': 0, 'curated': 1},
             })
     patch_summaries.sort(key=lambda s: s['date'] or '')
+    globals_by_date = {}
+    for p in patches:
+        g = [x for x in (p.get('globals') or []) if x.get('official')]
+        if g:
+            globals_by_date[p['date']] = g
     payload = {
         'version': 1,
         'built_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
@@ -1162,6 +1240,7 @@ def main() -> int:
         },
         'official_dates': official_dates,
         'patches': patch_summaries,
+        'globals': globals_by_date,
         'units': by_id['units'],
         'characters': by_id['characters'],
         'supporters': by_id['supporters'],

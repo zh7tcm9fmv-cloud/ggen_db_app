@@ -33653,10 +33653,22 @@ def _bh_enrich_entry(entry, lc, ld):
             if not isinstance(wr, dict):
                 continue
             wid = normalize_id(wr.get('id'))
-            ch = [
-                c for c in (wr.get('changes') or [])
-                if isinstance(c, dict) and c.get('from') != c.get('to')
-            ]
+            ch = []
+            for c in wr.get('changes') or []:
+                if not isinstance(c, dict) or c.get('from') == c.get('to'):
+                    continue
+                key = str(c.get('key') or '')
+                fr, to = c.get('from'), c.get('to')
+                # Localize attribute / attack-type set ids for player BH.
+                if key == 'Attribute':
+                    fr = _bh_weapon_attr_set_label(fr, lc)
+                    to = _bh_weapon_attr_set_label(to, lc)
+                elif key == 'AttackType':
+                    fr = _bh_weapon_attack_type_set_label(fr, lc)
+                    to = _bh_weapon_attack_type_set_label(to, lc)
+                if fr == to:
+                    continue
+                ch.append({'key': key, 'from': fr, 'to': to})
             if not ch:
                 continue
             status_rows.append({
@@ -33776,6 +33788,80 @@ def _bh_change_kinds(entry):
     return kinds
 
 
+def _bh_weapon_attr_set_label(set_id, lc):
+    """WeaponAttributeSetId → Beam/Physical/Special (LANG shorts)."""
+    sid = normalize_id(set_id)
+    keys = WEAPON_ATTR_SET_TYPE_KEYS.get(sid) or []
+    loc = (lc or 'EN').upper()
+    short = _WEAPON_ATTR_TRAIT_SHORT.get(loc) or _WEAPON_ATTR_TRAIT_SHORT['EN']
+    if not keys:
+        return sid or '—'
+    joiner = '/' if loc in ('EN', 'JA', 'JP', 'HR', 'KR') else '／'
+    return joiner.join(short.get(k, k) for k in keys)
+
+
+def _bh_weapon_attack_type_set_label(set_id, lc):
+    """AttackAttributeSetId → Ranged/Melee/Awaken (LANG shorts)."""
+    sid = normalize_id(set_id)
+    keys = ATTACK_ATTR_SET_TYPE_KEYS.get(sid) or []
+    loc = (lc or 'EN').upper()
+    short = _ATTACK_ATTR_TYPE_SHORT.get(loc) or _ATTACK_ATTR_TYPE_SHORT['EN']
+    if not keys:
+        return sid or '—'
+    joiner = '/' if loc in ('EN', 'JA', 'JP', 'HR', 'KR') else '／'
+    return joiner.join(short.get(k, k) for k in keys)
+
+
+def _bh_enrich_global(g, lc):
+    """Localize a patch-level official combat-rule change (not tied to one kit)."""
+    if not isinstance(g, dict) or not g.get('official'):
+        return None
+    key = str(g.get('key') or '')
+    out = {
+        'id': g.get('id'),
+        'kind': g.get('kind') or 'rule',
+        'key': key,
+        'official': True,
+    }
+    if key == 'low_hp_weapon_power_max_at_hp_pct':
+        # f2pggene / Dengeki: max bonus at HP=1 → at HP ≤25%.
+        fr, to = g.get('from'), g.get('to')
+        loc = (lc or 'EN').upper()
+        titles = {
+            'EN': 'Weapon effect — Weapon Power rises as remaining HP falls',
+            'JA': '武装効果「自身の残りHPが少ないほど武装威力上昇」',
+            'TW': '武裝效果「自身剩餘HP越少，武裝威力提升越多」',
+            'HK': '武裝效果「自身剩餘HP越少，武裝威力提升越多」',
+            'KR': '무장 효과 — 남은 HP가 적을수록 무장 위력 상승',
+        }
+        from_lbl = {
+            'EN': 'Max bonus at remaining HP 1',
+            'JA': '残りHPが1のときに上昇値が最大',
+            'TW': '剩餘HP為1時，提升值達最大',
+            'HK': '剩餘HP為1時，提升值達最大',
+            'KR': '남은 HP가 1일 때 상승값 최대',
+        }
+        to_lbl = {
+            'EN': 'Max bonus at remaining HP 25% or below',
+            'JA': '残りHPが25％以下のときに上昇値が最大',
+            'TW': '剩餘HP為25%以下時，提升值達最大',
+            'HK': '剩餘HP為25%以下時，提升值達最大',
+            'KR': '남은 HP 25% 이하일 때 상승값 최대',
+        }
+        if loc not in titles:
+            loc = 'EN'
+        out['title'] = titles[loc]
+        out['from'] = from_lbl[loc]
+        out['to'] = to_lbl[loc]
+        out['from_raw'] = fr
+        out['to_raw'] = to
+        return out
+    out['title'] = key or (g.get('id') or 'rule')
+    out['from'] = g.get('from')
+    out['to'] = g.get('to')
+    return out
+
+
 def build_balance_history_catalog(lang_code=None):
     """All archive rows grouped by date (newest first) for the Balance History popup."""
     lc = validate_lang_code(lang_code)
@@ -33809,6 +33895,7 @@ def build_balance_history_catalog(lang_code=None):
                     'prev': enriched.get('prev'),
                     'official': bool(enriched.get('official')),
                     'items': [],
+                    'globals': [],
                 })
                 if enriched.get('official'):
                     slot['official'] = True
@@ -33816,17 +33903,41 @@ def build_balance_history_catalog(lang_code=None):
                     slot['prev'] = enriched.get('prev')
                 slot['items'].append(item)
 
+    # Patch-level official rules (e.g. 11/30 low-HP weapon POWER threshold).
+    for date, rows in (raw.get('globals') or {}).items():
+        date = str(date or '')
+        if not date:
+            continue
+        enriched_globals = []
+        for g in rows or []:
+            eg = _bh_enrich_global(g, lc)
+            if eg:
+                enriched_globals.append(eg)
+        if not enriched_globals:
+            continue
+        slot = by_date.setdefault(date, {
+            'date': date,
+            'prev': None,
+            'official': True,
+            'items': [],
+            'globals': [],
+        })
+        slot['official'] = True
+        slot['globals'] = enriched_globals
+
     dates = []
     for date in sorted(by_date.keys(), reverse=True):
         slot = by_date[date]
         # Units → characters → supporters, then name
         order = {'unit': 0, 'character': 1, 'supporter': 2}
         slot['items'].sort(key=lambda it: (order.get(it.get('kind'), 9), str(it.get('name') or '').lower(), str(it.get('id') or '')))
+        gcount = len(slot.get('globals') or [])
         slot['counts'] = {
             'units': sum(1 for it in slot['items'] if it.get('kind') == 'unit'),
             'characters': sum(1 for it in slot['items'] if it.get('kind') == 'character'),
             'supporters': sum(1 for it in slot['items'] if it.get('kind') == 'supporter'),
-            'total': len(slot['items']),
+            'globals': gcount,
+            'total': len(slot['items']) + gcount,
         }
         dates.append(slot)
 
@@ -33870,7 +33981,7 @@ def api_balance_history_catalog():
     lc = validate_lang_code(request.args.get('lang', DEFAULT_LANG))
     payload = build_balance_history_catalog(lc)
     payload = convert_image_urls(payload)
-    ck = f"bh_cat_off2_{lc}_{int((_BALANCE_HISTORY_CACHE.get('mtime') or 0))}"
+    ck = f"bh_cat_off3_{lc}_{int((_BALANCE_HISTORY_CACHE.get('mtime') or 0))}"
     return jsonify_cacheable(payload, ck, public=True, max_age=3600, convert_images=False)
 
 

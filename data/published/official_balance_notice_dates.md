@@ -12,7 +12,9 @@ Raw MasterData dump diffs stay in `balance_history.json` for audits but are **no
 |---|---|
 | Copy names from Dengeki / f2pggene / in-game notice → resolve to LANG ids | Treat a whole dump day as official |
 | Keep curated pre-series one-offs | Infer pilots from “any ability fingerprint” |
-| Leave taxonomy / SpMax / sibling-form noise `official: false` | Ship Gaplant body / Asemu TraitType remaps / F90 on 7/08 |
+| Archive official **weapon attribute / type** (`m_weapon`) + status Power/EN | Ship Gaplant body / Asemu TraitType remaps / F90 on 7/08 |
+| Archive official **shared combat rules** (e.g. 11/30 low-HP weapon POWER threshold) | Leave taxonomy / SpMax / sibling-form noise as player BH |
+| Leave taxonomy / SpMax / sibling-form noise `official: false` |  |
 
 This matches how [gget-db](https://gget-db.com/) keeps **性能調整履歴**: notice-listed kits only, not every MD row that moved that day.
 
