@@ -21,21 +21,122 @@ from typing import Any
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_MD_ROOT = os.path.join(os.path.dirname(ROOT), 'GGen_Database')
 
-# Official “About Adjustments to Certain Units/Characters” notice days.
-# Sources / exclusions: data/published/official_balance_notice_dates.md
-# (f2pggene + Altema + AppMedia + Dengeki). Live BH serves **only** these
-# (app.py `_bh_enrich_entry`). Dump-only days (e.g. 2026-09-11 Chara Soon)
-# stay in the JSON for audits but must not appear to players.
-# Series started 2026-06-30 — no earlier official notice found in archives.
-OFFICIAL_BALANCE_DATES = {
-    '2026-06-30': 'official',  # Durability first (F91 / Seabook)
-    '2026-07-08': 'official',  # Durability follow-up
-    '2026-07-31': 'official',  # W + SD Gaiden
-    '2026-08-31': 'official',  # Z / ZZ
-    '2026-09-30': 'official',  # MAP after-move + broad ATK
-    '2026-10-31': 'official',  # Alternative series (Argi / Gaelio / Suletta)
-    '2026-11-30': 'official',  # UC + low-HP WP threshold
+# Player-facing official adjustments (Bandai notice / official X), NOT raw MD diffs.
+# Sources: data/published/official_balance_notice_dates.md
+# Live BH serves rows with official=True only (app.py `_bh_enrich_entry`).
+# Dump-only days (e.g. 2026-09-11 Chara Soon) stay in JSON for audits but never ship.
+
+# Monthly in-game “About Adjustments to Certain Units/Characters” series —
+# every entity changed that day is treated as official.
+OFFICIAL_NOTICE_DATES = frozenset({
+    '2026-06-30',  # Durability first (F91 / Seabook)
+    '2026-07-08',  # Durability follow-up
+    '2026-07-31',  # W + SD Gaiden
+    '2026-08-31',  # Z / ZZ
+    '2026-09-30',  # MAP after-move + broad ATK
+    '2026-10-31',  # Alternative series
+    '2026-11-30',  # UC + low-HP WP threshold
+})
+
+# Pre-series / mixed dump days: only listed entities are official.
+# kind -> frozenset of ids, or '*' for all entities of that kind on the date.
+OFFICIAL_SCOPED = {
+    # 1st Anniv ability buffs (GN Field / Positron Reflector / Deathscythe evade).
+    # MD also has mass character ability-fingerprint noise — chars stay out.
+    '2026-03-25': {'units': '*', 'characters': frozenset(), 'supporters': frozenset()},
+    # Narrative A-Packs (EX) ability add/change only (not unrelated MAP cell noise).
+    '2026-04-30': {
+        'units': frozenset({'1144000150'}),
+        'characters': frozenset(),
+        'supporters': frozenset(),
+    },
 }
+
+# Compat alias used by older callers / published summary.
+OFFICIAL_BALANCE_DATES = {d: 'official' for d in sorted(
+    set(OFFICIAL_NOTICE_DATES)
+    | set(OFFICIAL_SCOPED)
+    | {'2025-10-09', '2025-11-11'}  # curated pre-MD (see CURATED_OFFICIAL)
+)}
+
+
+def _entity_is_official(date: str, kind: str, eid: str) -> bool:
+    """True when this entity/date is a player-facing Bandai adjustment."""
+    if date in OFFICIAL_NOTICE_DATES:
+        return True
+    scoped = OFFICIAL_SCOPED.get(date)
+    if not scoped:
+        return False
+    allow = scoped.get(kind)
+    if allow == '*':
+        return True
+    if isinstance(allow, (set, frozenset)):
+        return str(eid) in allow
+    return False
+
+
+# Pre-MasterData curated rows (no local dump before 2026-02). LANG-sourced text.
+# First known released-UR kit adjustment: Support Anavel Gato for GP02A (EX) range.
+CURATED_OFFICIAL = [
+    {
+        'date': '2025-10-09',
+        'prev': None,
+        'kind': 'character',
+        'id': '1060001503',  # UR Support Anavel Gato (GP02A limited)
+        'source': 'official_x',  # @ggene_eternal 2025-10-09
+        'manual_abilities': [{
+            'from': {'EN': 'EX Ability', 'JA': 'EXキャラアビリティ', 'TW': 'EX角色能力', 'HK': 'EX角色能力'},
+            'to': {'EN': 'EX Ability', 'JA': 'EXキャラアビリティ', 'TW': 'EX角色能力', 'HK': 'EX角色能力'},
+            'from_text': {
+                'EN': '(prior — no GP02A physical-range clause)',
+                'JA': '（調整前 — 試作2号機(EX)射程上昇なし）',
+                'TW': '（調整前 — 無試作2號機(EX)射程提升）',
+                'HK': '（調整前 — 無試作2號機(EX)射程提升）',
+            },
+            'to_text': {
+                # data/*/lang/m_trait.json
+                'EN': 'When piloting Gundam GP02A (EX),\nincrease max range of Physical Weapon by 1.',
+                'JA': '「ガンダム試作2号機(EX)」搭乗時、\n物理武装の最大射程が1上昇',
+                'TW': '搭乘「鋼彈試作2號機 (EX)」時，\n物理武裝的最大射程提升1',
+                'HK': '搭乘「高達試作2號機 (EX)」時，\n物理武裝的最大射程提升1',
+            },
+        }],
+    },
+    {
+        'date': '2025-11-11',
+        'prev': None,
+        'kind': 'unit',
+        'id': '1125001250',  # Sinanju (EX) — official bugfix → intended ability
+        'source': 'official_x',
+        'manual_abilities': [{
+            # data/*/lang/m_trait_set_detail.json
+            'from': {
+                'EN': '(Cond: Vigor) Beam Weapons Max Range Up LV 1',
+                'JA': '(テンション条件)ビーム武装最大射程アップ LV1',
+                'TW': '(戰意條件) 光束武裝最大射程提升 LV1',
+                'HK': '(戰意條件) 鐳射武裝最大射程提升 LV1',
+            },
+            'to': {
+                'EN': '(Cond: Vigor) Physical & Beam Weapons Max Range Up LV 1',
+                'JA': '(テンション条件)物理・ビーム武装最大射程アップ LV1',
+                'TW': '(戰意條件) 物理、光束武裝最大射程提升 LV1',
+                'HK': '(戰意條件) 物理、鐳射武裝最大射程提升 LV1',
+            },
+            'from_text': {
+                'EN': '(Cond: Vigor) Beam Weapons Max Range Up LV 1',
+                'JA': '(テンション条件)ビーム武装最大射程アップ LV1',
+                'TW': '(戰意條件) 光束武裝最大射程提升 LV1',
+                'HK': '(戰意條件) 鐳射武裝最大射程提升 LV1',
+            },
+            'to_text': {
+                'EN': '(Cond: Vigor) Physical & Beam Weapons Max Range Up LV 1',
+                'JA': '(テンション条件)物理・ビーム武装最大射程アップ LV1',
+                'TW': '(戰意條件) 物理、光束武裝最大射程提升 LV1',
+                'HK': '(戰意條件) 物理、鐳射武裝最大射程提升 LV1',
+            },
+        }],
+    },
+]
 
 UNIT_STAT_FIELDS = (
     ('Attack', 'SpMaxAttack', 'MaxAttack'),
@@ -656,10 +757,21 @@ def diff_pair(old_side: dict, new_side: dict, patch_date: str, prev_date: str) -
 
     if not units and not chars and not supporters:
         return {}
+    for uid, body in units.items():
+        body['official'] = _entity_is_official(patch_date, 'units', uid)
+    for cid, body in chars.items():
+        body['official'] = _entity_is_official(patch_date, 'characters', cid)
+    for sid, body in supporters.items():
+        body['official'] = _entity_is_official(patch_date, 'supporters', sid)
+    any_official = any(
+        b.get('official')
+        for bucket in (units, chars, supporters)
+        for b in bucket.values()
+    )
     patch = {
         'date': patch_date,
         'prev': prev_date,
-        'official': patch_date in OFFICIAL_BALANCE_DATES,
+        'official': bool(any_official),
         'units': units,
         'characters': chars,
         'supporters': supporters,
@@ -760,27 +872,59 @@ def _filter_bulk_taxonomy_noise(patches: list[dict]) -> list[dict]:
     return out
 
 
+def _merge_curated(by_id: dict) -> None:
+    """Inject pre-MD official one-offs (Gato/GP02A, Sinanju, …) into the index."""
+    kind_key = {'unit': 'units', 'character': 'characters', 'supporter': 'supporters'}
+    for c in CURATED_OFFICIAL:
+        bucket = kind_key.get(c.get('kind') or '')
+        eid = str(c.get('id') or '')
+        if not bucket or not eid:
+            continue
+        row = {
+            'date': c['date'],
+            'prev': c.get('prev'),
+            'official': True,
+            'source': c.get('source') or 'curated',
+            'manual_abilities': c.get('manual_abilities') or [],
+        }
+        rows = by_id[bucket].setdefault(eid, [])
+        # Replace same-date curated if rebuilding; else append.
+        rows = [r for r in rows if r.get('date') != c['date'] or not r.get('manual_abilities')]
+        rows.append(row)
+        by_id[bucket][eid] = rows
+
+
 def index_by_entity(patches: list[dict]) -> dict:
     units: dict[str, list] = {}
     chars: dict[str, list] = {}
     supporters: dict[str, list] = {}
     for p in patches:
-        meta = {
-            'date': p['date'],
-            'prev': p.get('prev'),
-            'official': bool(p.get('official')),
-        }
         for uid, body in (p.get('units') or {}).items():
-            row = dict(meta)
-            row.update(body)
+            row = {
+                'date': p['date'],
+                'prev': p.get('prev'),
+                'official': bool(body.get('official', p.get('official'))),
+            }
+            row.update({k: v for k, v in body.items() if k != 'official'})
+            row['official'] = bool(body.get('official', p.get('official')))
             units.setdefault(uid, []).append(row)
         for cid, body in (p.get('characters') or {}).items():
-            row = dict(meta)
-            row.update(body)
+            row = {
+                'date': p['date'],
+                'prev': p.get('prev'),
+                'official': bool(body.get('official', p.get('official'))),
+            }
+            row.update({k: v for k, v in body.items() if k != 'official'})
+            row['official'] = bool(body.get('official', p.get('official')))
             chars.setdefault(cid, []).append(row)
         for sid, body in (p.get('supporters') or {}).items():
-            row = dict(meta)
-            row.update(body)
+            row = {
+                'date': p['date'],
+                'prev': p.get('prev'),
+                'official': bool(body.get('official', p.get('official'))),
+            }
+            row.update({k: v for k, v in body.items() if k != 'official'})
+            row['official'] = bool(body.get('official', p.get('official')))
             supporters.setdefault(sid, []).append(row)
     # Newest first within each entity
     for bucket in (units, chars, supporters):
@@ -843,6 +987,31 @@ def main() -> int:
 
     patches = _filter_bulk_taxonomy_noise(patches)
     by_id = index_by_entity(patches)
+    _merge_curated(by_id)
+    # Re-sort after curated inject.
+    for bucket in (by_id['units'], by_id['characters'], by_id['supporters']):
+        for eid in bucket:
+            bucket[eid].sort(key=lambda r: r.get('date') or '', reverse=True)
+    official_dates = sorted(OFFICIAL_BALANCE_DATES.keys())
+    # Patch summary: mark curated-only dates too.
+    patch_summaries = [
+        {
+            'date': p['date'],
+            'prev': p['prev'],
+            'official': p['official'],
+            'counts': p['counts'],
+        }
+        for p in patches
+    ]
+    for c in CURATED_OFFICIAL:
+        if not any(s['date'] == c['date'] for s in patch_summaries):
+            patch_summaries.append({
+                'date': c['date'],
+                'prev': c.get('prev'),
+                'official': True,
+                'counts': {'units': 0, 'characters': 0, 'supporters': 0, 'curated': 1},
+            })
+    patch_summaries.sort(key=lambda s: s['date'] or '')
     payload = {
         'version': 1,
         'built_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
@@ -854,16 +1023,8 @@ def main() -> int:
             'characters': len(by_id['characters']),
             'supporters': len(by_id['supporters']),
         },
-        'official_dates': sorted(OFFICIAL_BALANCE_DATES.keys()),
-        'patches': [
-            {
-                'date': p['date'],
-                'prev': p['prev'],
-                'official': p['official'],
-                'counts': p['counts'],
-            }
-            for p in patches
-        ],
+        'official_dates': official_dates,
+        'patches': patch_summaries,
         'units': by_id['units'],
         'characters': by_id['characters'],
         'supporters': by_id['supporters'],

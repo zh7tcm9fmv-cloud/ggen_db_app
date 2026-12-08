@@ -1,8 +1,27 @@
-# Official Unit/Character Adjustment notice dates
+# Official Unit/Character Adjustment history
 
-In-game “About Adjustments to Certain Units/Characters” (一部ユニット/キャラクターの調整) **replaces** the previous list each time. Public archives below are the durable history.
+Player-facing Balance History (`/bh` + detail panels) shows **Bandai-announced adjustments only**.
+Raw MasterData dump diffs (taxonomy, Chara Soon reshapes, no-ops) stay in
+`balance_history.json` for audits but are **not** shipped (`official: false`).
 
-## Confirmed notice days (serve these only)
+## Rule of thumb
+
+| Include | Exclude |
+|---|---|
+| In-game “About Adjustments to Certain Units/Characters” | Dump-only days (e.g. **2026-09-11 Chara Soon**) |
+| Official X / notice ability buffs or hotfixes | LANG-identical trait remaps |
+| Scoped pre-series buffs (entity allowlist) | Mass character fingerprint noise on mixed days |
+
+## Pre-series (before the monthly notice title)
+
+| Date | What | Source | Notes |
+|---|---|---|---|
+| **2025-10-09** | UR Support **Anavel Gato** EX — add phys max range +1 when piloting **GP02A (EX)** | Official X `@ggene_eternal` | First known released-UR kit adjustment; **curated** (no local 2025 MD) |
+| **2025-11-11** | **Sinanju (EX)** — Vigor beam-range ability → phys+beam (intended fix) | Official X / in-game notice | Curated; framed as bugfix but player-facing |
+| **2026-03-25** | GN Field / Positron Reflector / Deathscythe evade ability family | Dengeki / Altema 1st Anniv | MD-backed; **units only** (char fingerprint noise out) |
+| **2026-04-30** | **Narrative A-Packs (EX)** NT-D + DEF/ACC ability | Official notice / Dengeki | MD-backed; unit `1144000150` only |
+
+## Monthly notice series (serve all entities on these days)
 
 | Date (JST data update) | Theme | Archive sources |
 |---|---|---|
@@ -22,9 +41,9 @@ Cross-check hubs: [Altema update](https://altema.jp/ggeneeternal/update), [AppMe
 |---|---|
 | **2026-09-11** (Chara Soon) | MD-only rebalance; never in an official adjustment notice |
 | **2026-09-17** | Single-char dump stat reshape; no notice |
-| **2026-03-25** (and earlier dump diffs) | Mass ability fingerprint noise / taxonomy — not notice patches |
+| Other early dump diffs without Bandai notice | Taxonomy / packaging noise |
 
 ## Wiring
 
-- Allowlist: `scripts/build_balance_history.py` → `OFFICIAL_BALANCE_DATES`
+- Allowlist: `scripts/build_balance_history.py` → `OFFICIAL_NOTICE_DATES` + `OFFICIAL_SCOPED` + `CURATED_OFFICIAL`
 - Player API: `app.py` `_bh_enrich_entry` requires `official` + drops LANG-identical no-op rows

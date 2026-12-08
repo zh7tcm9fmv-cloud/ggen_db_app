@@ -33464,13 +33464,24 @@ def _bh_text_same(a, b):
     return _norm(a) == _norm(b)
 
 
+def _bh_pick_locale_str(val, lc):
+    """Pick EN/JA/TW/HK from a locale map or return plain string."""
+    if isinstance(val, dict):
+        for key in (lc, 'EN', 'JA', 'TW', 'HK'):
+            s = val.get(key)
+            if s:
+                return str(s)
+        return ''
+    return '' if val is None else str(val)
+
+
 def _bh_enrich_entry(entry, lc, ld):
     """Localize one archive entry for the detail panel.
 
-    Player-facing Balance History is **official notice dates only**. Dump-only
+    Player-facing Balance History is **official Bandai adjustments only**
+    (monthly notice series + scoped pre-series + curated pre-MD). Dump-only
     MD diffs (e.g. 2026-09-11 Chara Soon) and LANG-identical trait reshuffles
-    (type 51→86 with the same text) are omitted so users do not see unofficial
-    or no-op “adjustments.”
+    are omitted so users do not see unofficial or no-op “adjustments.”
     """
     if not isinstance(entry, dict):
         return None
@@ -33506,9 +33517,27 @@ def _bh_enrich_entry(entry, lc, ld):
         if out_stats:
             out['stats'] = out_stats
 
+    rows = []
+    # Curated pre-MD official one-offs (Gato/GP02A, Sinanju, …) — LANG maps.
+    for m in entry.get('manual_abilities') or []:
+        if not isinstance(m, dict):
+            continue
+        fr = _bh_pick_locale_str(m.get('from'), lc)
+        to = _bh_pick_locale_str(m.get('to'), lc)
+        fr_t = _bh_pick_locale_str(m.get('from_text'), lc)
+        to_t = _bh_pick_locale_str(m.get('to_text'), lc)
+        if _bh_text_same(fr, to) and _bh_text_same(fr_t, to_t):
+            continue
+        rows.append({
+            'slot': len(rows) + 1,
+            'from': fr or '—',
+            'to': to or '—',
+            'from_text': fr_t,
+            'to_text': to_t,
+        })
+
     ab = entry.get('abilities')
     if isinstance(ab, dict) and (ab.get('from') or ab.get('to') or ab.get('content')):
-        rows = []
         # Slot list appends (— → new ability) are releases, not adjustments.
         if (ab.get('from') or ab.get('to')) and not _bh_list_change_is_addition_only(ab):
             for r in (
@@ -33541,11 +33570,10 @@ def _bh_enrich_entry(entry, lc, ld):
                 'from_text': from_text,
                 'to_text': to_text,
             })
-        if rows:
-            # Re-number slots after no-op drops.
-            for i, r in enumerate(rows, 1):
-                r['slot'] = i
-            out['abilities'] = rows
+    if rows:
+        for i, r in enumerate(rows, 1):
+            r['slot'] = i
+        out['abilities'] = rows
 
     tags = entry.get('tags')
     if isinstance(tags, dict):
@@ -33794,7 +33822,7 @@ def api_balance_history_ids():
         'characters': _ids('character', 'characters'),
         'supporters': _ids('supporter', 'supporters'),
     }
-    ck = f"bh_ids_off1_{int((_BALANCE_HISTORY_CACHE.get('mtime') or 0))}"
+    ck = f"bh_ids_off2_{int((_BALANCE_HISTORY_CACHE.get('mtime') or 0))}"
     return jsonify_cacheable(payload, ck, public=True, max_age=3600, convert_images=False)
 
 
@@ -33804,7 +33832,7 @@ def api_balance_history_catalog():
     lc = validate_lang_code(request.args.get('lang', DEFAULT_LANG))
     payload = build_balance_history_catalog(lc)
     payload = convert_image_urls(payload)
-    ck = f"bh_cat_off1_{lc}_{int((_BALANCE_HISTORY_CACHE.get('mtime') or 0))}"
+    ck = f"bh_cat_off2_{lc}_{int((_BALANCE_HISTORY_CACHE.get('mtime') or 0))}"
     return jsonify_cacheable(payload, ck, public=True, max_age=3600, convert_images=False)
 
 
@@ -33813,7 +33841,7 @@ def api_unit_balance_history(unit_id):
     lc = validate_lang_code(request.args.get('lang', DEFAULT_LANG))
     uid = normalize_id(unit_id)
     payload = convert_image_urls(build_balance_history_payload('unit', uid, lc))
-    ck = f"bh_u_off1_{uid}_{lc}_{int((_BALANCE_HISTORY_CACHE.get('mtime') or 0))}"
+    ck = f"bh_u_off2_{uid}_{lc}_{int((_BALANCE_HISTORY_CACHE.get('mtime') or 0))}"
     return jsonify_cacheable(payload, ck, public=True, max_age=3600, convert_images=False)
 
 
@@ -33822,7 +33850,7 @@ def api_character_balance_history(char_id):
     lc = validate_lang_code(request.args.get('lang', DEFAULT_LANG))
     cid = normalize_id(char_id)
     payload = convert_image_urls(build_balance_history_payload('character', cid, lc))
-    ck = f"bh_c_off1_{cid}_{lc}_{int((_BALANCE_HISTORY_CACHE.get('mtime') or 0))}"
+    ck = f"bh_c_off2_{cid}_{lc}_{int((_BALANCE_HISTORY_CACHE.get('mtime') or 0))}"
     return jsonify_cacheable(payload, ck, public=True, max_age=3600, convert_images=False)
 
 
@@ -33831,7 +33859,7 @@ def api_supporter_balance_history(supporter_id):
     lc = validate_lang_code(request.args.get('lang', DEFAULT_LANG))
     sid = normalize_id(supporter_id)
     payload = convert_image_urls(build_balance_history_payload('supporter', sid, lc))
-    ck = f"bh_s_off1_{sid}_{lc}_{int((_BALANCE_HISTORY_CACHE.get('mtime') or 0))}"
+    ck = f"bh_s_off2_{sid}_{lc}_{int((_BALANCE_HISTORY_CACHE.get('mtime') or 0))}"
     return jsonify_cacheable(payload, ck, public=True, max_age=3600, convert_images=False)
 
 
