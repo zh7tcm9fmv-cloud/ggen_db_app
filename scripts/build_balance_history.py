@@ -21,9 +21,10 @@ from typing import Any
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_MD_ROOT = os.path.join(os.path.dirname(ROOT), 'GGen_Database')
 
-# Official “About Adjustments to Certain Units/Characters” style patch days
-# (community + Altema / f2pggene). Used only as a label hint — diffs still come
-# from MasterData consecutive compares so we do not miss nearby dump dates.
+# Official “About Adjustments to Certain Units/Characters” notice days
+# (community + Altema / f2pggene). The live adjustment page serves **only**
+# these dates (see app.py `_bh_enrich_entry`); dump-only MD diffs stay in the
+# JSON for audits but must not appear to players.
 OFFICIAL_BALANCE_DATES = {
     '2026-06-30': 'official',
     '2026-07-08': 'official',
