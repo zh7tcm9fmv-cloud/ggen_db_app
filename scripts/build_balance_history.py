@@ -63,14 +63,53 @@ OFFICIAL_BALANCE_DATES = {d: 'official' for d in sorted(
 )}
 
 
+def _trait_core_sig(tr: dict | None) -> tuple:
+    """Player-facing trait identity — ignores TraitType taxonomy renumbers."""
+    if not isinstance(tr, dict):
+        return ('', '', '', '', '', '')
+    return (
+        str(tr.get('id') or ''),
+        '' if tr.get('value') is None else str(tr.get('value')),
+        '' if tr.get('value2') is None else str(tr.get('value2')),
+        str(tr.get('cond') or ''),
+        str(tr.get('target_cond') or ''),
+        str(tr.get('desc_lid') or ''),
+    )
+
+
+def _traits_only_type_remap(from_traits, to_traits) -> bool:
+    """True when MD only renumbered TraitType (e.g. 51→86 Support Attack/Counter)."""
+    ft = [t for t in (from_traits or []) if isinstance(t, dict)]
+    tt = [t for t in (to_traits or []) if isinstance(t, dict)]
+    if not ft or not tt or len(ft) != len(tt):
+        return False
+    fm = {str(t.get('id') or ''): t for t in ft}
+    tm = {str(t.get('id') or ''): t for t in tt}
+    if set(fm) != set(tm) or not fm:
+        return False
+    saw_type_change = False
+    for tid, a in fm.items():
+        b = tm[tid]
+        if _trait_core_sig(a) != _trait_core_sig(b):
+            return False
+        if str(a.get('type')) != str(b.get('type')):
+            saw_type_change = True
+    return saw_type_change
+
+
 def _char_entry_has_official_signal(body: dict | None) -> bool:
-    """Bandai pilot sheets change EX/ability text — not SpMax fingerprint reshuffles."""
+    """Bandai pilot sheets change EX/ability text — not SpMax / TraitType taxonomy noise."""
     if not isinstance(body, dict):
         return False
     ab = body.get('abilities')
     if not isinstance(ab, dict):
         return False
-    if ab.get('content'):
+    for c in ab.get('content') or []:
+        if not isinstance(c, dict):
+            continue
+        if _traits_only_type_remap(c.get('from_traits'), c.get('to_traits')):
+            continue
+        # Real content edit (values / conds / trait rows added).
         return True
     for k in ('added', 'removed', 'from', 'to'):
         v = ab.get(k)
@@ -579,6 +618,9 @@ def _char_ability_content_diffs(old_side: dict, new_side: dict, cid: str) -> lis
         if ofp is None or nfp is None:
             continue
         if ofp == nfp:
+            continue
+        # TraitType-only renumbers (51→86 etc.) are taxonomy, not Bandai pilot sheets.
+        if _traits_only_type_remap(ofp, nfp):
             continue
         out.append({'id': aid, 'from_traits': ofp, 'to_traits': nfp})
     return out

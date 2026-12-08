@@ -33464,6 +33464,40 @@ def _bh_text_same(a, b):
     return _norm(a) == _norm(b)
 
 
+def _bh_trait_core_sig(tr):
+    """Player-facing trait identity — ignores TraitType taxonomy renumbers."""
+    if not isinstance(tr, dict):
+        return ('', '', '', '', '', '')
+    return (
+        str(tr.get('id') or ''),
+        '' if tr.get('value') is None else str(tr.get('value')),
+        '' if tr.get('value2') is None else str(tr.get('value2')),
+        str(tr.get('cond') or ''),
+        str(tr.get('target_cond') or ''),
+        str(tr.get('desc_lid') or ''),
+    )
+
+
+def _bh_traits_only_type_remap(from_traits, to_traits):
+    """True when MD only renumbered TraitType (e.g. 51→86 Support Attack/Counter)."""
+    ft = [t for t in (from_traits or []) if isinstance(t, dict)]
+    tt = [t for t in (to_traits or []) if isinstance(t, dict)]
+    if not ft or not tt or len(ft) != len(tt):
+        return False
+    fm = {str(t.get('id') or ''): t for t in ft}
+    tm = {str(t.get('id') or ''): t for t in tt}
+    if set(fm) != set(tm) or not fm:
+        return False
+    saw_type_change = False
+    for tid, a in fm.items():
+        b = tm[tid]
+        if _bh_trait_core_sig(a) != _bh_trait_core_sig(b):
+            return False
+        if str(a.get('type')) != str(b.get('type')):
+            saw_type_change = True
+    return saw_type_change
+
+
 def _bh_pick_locale_str(val, lc):
     """Pick EN/JA/TW/HK from a locale map or return plain string."""
     if isinstance(val, dict):
@@ -33555,6 +33589,10 @@ def _bh_enrich_entry(entry, lc, ld):
                 continue
             aid = normalize_id(c.get('id'))
             if not aid or aid == '0':
+                continue
+            # TraitType-only renumbers (e.g. 51→86 Support Attack/Counter) — taxonomy, not a buff.
+            # Same desc_lid/value/cond can still reconstruct different BH text (template vs LANG).
+            if _bh_traits_only_type_remap(c.get('from_traits'), c.get('to_traits')):
                 continue
             name = get_ability_name_for_search(str(aid), ld.get('abil_name_map') or {}, abil_link_map) or aid
             # Both sides from archived fingerprints so condition / trait add diffs stay visible in LANG.
