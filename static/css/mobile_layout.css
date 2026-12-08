@@ -412,7 +412,8 @@
 
   .list-grid-card-thumb .list-thumb-composite {
     width: 64px !important;
-    height: 64px !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
     flex-shrink: 0;
   }
 
@@ -483,7 +484,9 @@
   #unitTable tbody td.col-thum .list-thumb-composite,
   #suppTable tbody td.col-thum .list-thumb-composite {
     width: 48px !important;
-    height: 48px !important;
+    height: auto !important;
+    max-height: 48px;
+    aspect-ratio: 1 / 1;
     flex-shrink: 0;
     display: block !important;
   }
@@ -696,7 +699,8 @@
   #unitGrid .list-grid-card-thumb .list-thumb-composite,
   #suppGrid .list-grid-card-thumb .list-thumb-composite {
     width: 56px !important;
-    height: 56px !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
   }
 }
 
@@ -730,7 +734,8 @@
 
   .list-grid-card-thumb .list-thumb-composite {
     width: 56px !important;
-    height: 56px !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
   }
 }
 

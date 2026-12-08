@@ -4374,6 +4374,17 @@ def _ability_text_implies_pilot_tag_affinity_weapon_stat(txt):
         txt, re.I))
 
 
+def _ability_text_implies_pilot_tag_affinity_pilot_stat(txt):
+    """Tag affinity that boosts dossier pilot stats (Defense/Melee/Ranged/…).
+
+    Same detail-visible class as named-unit PEP pilot stats — e.g. Riddhe EX
+    ``When piloting units with specified tags, increase Defense by 15%`` (NT-D).
+    """
+    if not _ability_text_has_pilot_tag_affinity_prefix(txt):
+        return False
+    return _ability_text_implies_pilot_gated_pilot_stat(txt)
+
+
 def _ability_text_has_pilot_series_affinity_prefix(txt):
     """Shared prefix: ability applies when piloting units with the specified series."""
     if not txt or not isinstance(txt, str):
@@ -4427,6 +4438,8 @@ def _ability_text_implies_pilot_tag_affinity_damage_only(txt):
     if _ability_text_implies_pilot_tag_affinity_en_consumption(txt):
         return False
     if _ability_text_implies_pilot_tag_affinity_weapon_stat(txt):
+        return False
+    if _ability_text_implies_pilot_tag_affinity_pilot_stat(txt):
         return False
     return bool(re.search(
         r'damage dealt|damage taken|与ダメージ|被ダメージ|造成的損傷|造成的损伤|'
@@ -4679,6 +4692,8 @@ def _unit_has_pilot_cond_passive(uid, ld, lc, stat_mode='normal', include_flat_m
       Guaranteed Chance Step.
     - Tag / series affinity that changes detail-visible weapon ACC or Crit (e.g.
       Alaya-Vijnana Crit Rate) — PEP points at that affinity ability.
+    - Tag affinity that boosts dossier pilot stats (Defense/Melee/Ranged/…) when
+      the unit carries the tag (e.g. Riddhe EX Defense +15% on NT-D).
 
     Not PEP: damage dealt/taken-only affinity (not on the unit card), and
     in-combat Support Defense/Attack action buffs (role-gated DEF mid-fight).
@@ -4738,6 +4753,7 @@ def _unit_has_pilot_cond_passive(uid, ld, lc, stat_mode='normal', include_flat_m
             if (
                 _ability_text_implies_pilot_tag_affinity_weapon_stat(txt)
                 or _ability_text_implies_pilot_tag_affinity_en_consumption(txt)
+                or _ability_text_implies_pilot_tag_affinity_pilot_stat(txt)
             ):
                 req_tags = _collect_detail_lineage_tag_names(d2) if isinstance(d2, dict) else []
                 if req_tags and _unit_has_any_lineage_tag(uid, lc, req_tags):
@@ -17979,7 +17995,7 @@ def _wn_ability_whatsnew_block(aid, ld):
     return '\n'.join(lines)
 
 
-def _build_ability_slot_rows(old_ids, new_ids, ld):
+def _build_ability_slot_rows(old_ids, new_ids, ld, skip_additions=False):
     old_ids = [str(x) for x in (old_ids or [])]
     new_ids = [str(x) for x in (new_ids or [])]
     n = max(len(old_ids), len(new_ids))
@@ -17988,6 +18004,9 @@ def _build_ability_slot_rows(old_ids, new_ids, ld):
         oa = old_ids[i] if i < len(old_ids) else None
         na = new_ids[i] if i < len(new_ids) else None
         if oa == na:
+            continue
+        # Balance History: empty Previous = new kit/slot, not a 性能調整.
+        if skip_additions and not oa:
             continue
         o_name = get_ability_name_for_search(str(oa), ld['abil_name_map'], abil_link_map) if oa else ''
         n_name = get_ability_name_for_search(str(na), ld['abil_name_map'], abil_link_map) if na else ''
@@ -18004,7 +18023,7 @@ def _build_ability_slot_rows(old_ids, new_ids, ld):
         })
     return rows
 
-def _build_weapon_slot_rows(old_ids, new_ids, ld):
+def _build_weapon_slot_rows(old_ids, new_ids, ld, skip_additions=False):
     old_ids = [str(x) for x in (old_ids or [])]
     new_ids = [str(x) for x in (new_ids or [])]
     n = max(len(old_ids), len(new_ids))
@@ -18013,6 +18032,9 @@ def _build_weapon_slot_rows(old_ids, new_ids, ld):
         ow = old_ids[i] if i < len(old_ids) else None
         nw = new_ids[i] if i < len(new_ids) else None
         if ow == nw:
+            continue
+        # Balance History: empty Previous = newly added weapon, not an adjustment.
+        if skip_additions and not ow:
             continue
         o_name = _wn_weapon_name(ow, ld) if ow else '—'
         n_name = _wn_weapon_name(nw, ld) if nw else '—'
@@ -18024,6 +18046,21 @@ def _build_weapon_slot_rows(old_ids, new_ids, ld):
             'to_text': n_name,
         })
     return rows
+
+
+def _bh_list_change_is_addition_only(ch):
+    """True when ids were only appended (no removals / replacements)."""
+    if not isinstance(ch, dict):
+        return False
+    fr = [str(x) for x in (ch.get('from') or [])]
+    to = [str(x) for x in (ch.get('to') or [])]
+    added = ch.get('added')
+    removed = ch.get('removed')
+    if added is None:
+        added = [x for x in to if x not in fr]
+    if removed is None:
+        removed = [x for x in fr if x not in to]
+    return bool(added) and not removed
 
 def compute_whats_new_delta_between(snap_old, snap_new, lang_code=None):
     """Diff two snapshot dicts (version 1). Used for pending (baseline vs live) and historical archive pairs."""
@@ -32888,6 +32925,869 @@ def get_languages():
     return resp
 
 WHATS_NEW_JSON_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'whats_new.json')
+
+# ── Balance history archive (popup catalog + optional per-id) ───────────────
+_BALANCE_HISTORY_PATH = os.path.join(app_dir, 'data', 'published', 'balance_history.json')
+_BALANCE_HISTORY_CACHE = {'mtime': None, 'data': None}
+
+
+def _load_balance_history_raw():
+    """Lazy-load published balance_history.json (append-only MD dump archive)."""
+    path = _BALANCE_HISTORY_PATH
+    if not os.path.isfile(path):
+        return None
+    try:
+        mtime = os.path.getmtime(path)
+    except OSError:
+        return None
+    cached = _BALANCE_HISTORY_CACHE
+    if cached.get('data') is not None and cached.get('mtime') == mtime:
+        return cached['data']
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+    except Exception as e:
+        print(f'balance_history load failed: {e}', flush=True)
+        return None
+    cached['mtime'] = mtime
+    cached['data'] = data
+    return data
+
+
+def _balance_history_entity_rows(kind, entity_id):
+    raw = _load_balance_history_raw()
+    if not raw:
+        return []
+    eid = normalize_id(entity_id)
+    if not eid or eid == '0':
+        return []
+    bucket = {
+        'unit': 'units',
+        'character': 'characters',
+        'supporter': 'supporters',
+    }.get(kind)
+    if not bucket:
+        return []
+    return list((raw.get(bucket) or {}).get(eid) or [])
+
+
+def _bh_prefer_sp_stats(stats):
+    """Keep SpMax* when both SpMax and Max exist for the same key (community ATK numbers)."""
+    if not stats:
+        return []
+    by_key = {}
+    for row in stats:
+        if not isinstance(row, dict):
+            continue
+        key = str(row.get('key') or '')
+        field = str(row.get('field') or '')
+        prev = by_key.get(key)
+        if prev is None:
+            by_key[key] = row
+            continue
+        prev_field = str(prev.get('field') or '')
+        if field.startswith('Sp') and not prev_field.startswith('Sp'):
+            by_key[key] = row
+        elif prev_field.startswith('Sp') and not field.startswith('Sp'):
+            continue
+        else:
+            by_key[key] = row
+    # Stable order matching UNIT/CHAR display
+    order = ['HP', 'EN', 'Attack', 'Defense', 'Mobility', 'Move', 'Ranged', 'Melee', 'Reaction', 'Awaken']
+    out = []
+    seen = set()
+    for k in order:
+        if k in by_key:
+            out.append(by_key[k])
+            seen.add(k)
+    for k, row in by_key.items():
+        if k not in seen:
+            out.append(row)
+    return out
+
+
+def _bh_stat_label(key, lc):
+    """Map archive stat keys to UI labels (reuse existing detail copy keys when possible)."""
+    k = str(key or '')
+    ui = (UI_LABELS.get(lc) or UI_LABELS.get(DEFAULT_LANG) or {})
+    mapping = {
+        'HP': ui.get('stat_hp') or ui.get('col_hp') or 'HP',
+        'EN': ui.get('stat_en') or ui.get('col_en') or 'EN',
+        'Attack': ui.get('stat_atk') or ui.get('col_atk') or 'Attack',
+        'Defense': ui.get('stat_def') or ui.get('col_def') or 'Defense',
+        'Mobility': ui.get('stat_mob') or ui.get('col_mob') or 'Mobility',
+        'Move': ui.get('stat_move') or ui.get('col_move') or 'Move',
+        'Ranged': ui.get('stat_ranged') or 'Ranged',
+        'Melee': ui.get('stat_melee') or 'Melee',
+        'Reaction': ui.get('stat_reaction') or 'Reaction',
+        'Awaken': ui.get('stat_awaken') or 'Awaken',
+    }
+    return mapping.get(k) or k
+
+
+def _bh_lineage_name(lid, ld):
+    lid = normalize_id(lid)
+    if not lid or lid == '0':
+        return lid
+    lookup = (ld or {}).get('lineage_lookup') or {}
+    row = lookup.get(lid) if isinstance(lookup, dict) else None
+    if isinstance(row, dict):
+        return row.get('name') or row.get('Name') or lid
+    if isinstance(row, str) and row.strip():
+        return row.strip()
+    # fallback: list scan
+    for item in (ld or {}).get('lineage_list') or []:
+        if not isinstance(item, dict):
+            continue
+        if normalize_id(item.get('id') or item.get('Id')) == lid:
+            return item.get('name') or item.get('Name') or lid
+    return lid
+
+
+# Official LANG phrasing for per-trait archive lines (one effect per TraitType).
+# Needed when a DescriptionLanguageId was rewritten to cover newly added sibling traits
+# (e.g. Riddhe 201510103 LANG now includes damage-dealt + taken, while MD only had taken).
+_BH_PILOT_TAGS_PREAMBLE = {
+    'EN': 'When piloting units with specified tags,',
+    'JA': '搭乗ユニットが上記の「タグ」を含む時',
+    'TW': '搭乘單位含有上述「標籤」時，',
+    'HK': '搭乘單位含有上述「標籤」時，',
+}
+# Enemy / AttackTarget tag gates (official trait LANG, e.g. Amuro Red).
+_BH_COMBAT_TAGS_PREAMBLE = {
+    'EN': 'When combating enemies with a specified tag,',
+    'JA': '戦闘を行う敵が上記の「タグ」を含む時',
+    'TW': '發起對戰的敵方包含上述「標籤」時，',
+    'HK': '發起對戰的敵方包含上述「標籤」時，',
+}
+# Vigor rank labels (m_help / trait gates) — MD TensionTypes → LANG.
+_BH_VIGOR_RANK_LANG = {
+    'EN': {'Normal': 'Normal', 'High': 'High', 'SuperHigh': 'Max', 'Max': 'Max', 'Supercharged': 'Supercharged'},
+    'JA': {'Normal': '普通', 'High': '強気', 'SuperHigh': '超強気', 'Max': '超強気', 'Supercharged': '超一撃'},
+    'TW': {'Normal': '一般', 'High': '強勢', 'SuperHigh': '超強勢', 'Max': '超強勢', 'Supercharged': '超一擊'},
+    'HK': {'Normal': '一般', 'High': '強勢', 'SuperHigh': '超強勢', 'Max': '超強勢', 'Supercharged': '超一擊'},
+}
+# MapBattleActionTypes → short title (trait-set / unit-skill LANG).
+_BH_MAP_ACTION_TITLE = {
+    'EN': {
+        'SupportAttack,SupportCounter': 'Support Attack/Counter',
+        'SupportAttack': 'Support Attack',
+        'SupportCounter': 'Counter Support',
+        'SupportDefense': 'Support Defense',
+        'Counter': 'Counter',
+        'Defense': 'Defense',
+        'Attack': 'Attack',
+        'Evasion': 'Evasion',
+    },
+    'JA': {
+        'SupportAttack,SupportCounter': '支援攻撃/反撃',
+        'SupportAttack': '支援攻撃',
+        'SupportCounter': '支援反撃',
+        'SupportDefense': '支援防御',
+        'Counter': '反撃',
+        'Defense': '防御',
+        'Attack': '攻撃',
+        'Evasion': '回避',
+    },
+    'TW': {
+        'SupportAttack,SupportCounter': '支援攻擊／反擊',
+        'SupportAttack': '支援攻擊',
+        'SupportCounter': '支援反擊',
+        'SupportDefense': '支援防禦',
+        'Counter': '反擊',
+        'Defense': '防禦',
+        'Attack': '攻擊',
+        'Evasion': '閃避',
+    },
+    'HK': {
+        'SupportAttack,SupportCounter': '支援攻擊／反擊',
+        'SupportAttack': '支援攻擊',
+        'SupportCounter': '支援反擊',
+        'SupportDefense': '支援防禦',
+        'Counter': '反擊',
+        'Defense': '防禦',
+        'Attack': '攻擊',
+        'Evasion': '閃避',
+    },
+}
+# Gate preambles for non-tag ActiveConditionSetIds (official trait LANG shape).
+_BH_VIGOR_PREAMBLE = {
+    'EN': 'When Vigor is "{rank}" or greater,',
+    'JA': '自身のテンションが「{rank}」以上の時',
+    'TW': '自身戰意為「{rank}」以上時，',
+    'HK': '自身戰意為「{rank}」以上時，',
+}
+_BH_MAP_ACTION_PREAMBLE = {
+    'EN': {
+        'SupportAttack,SupportCounter': 'When executing Support Attack/Counter,',
+        'SupportDefense': 'When executing Support Defense,',
+        'SupportAttack': 'When executing Support Attack,',
+        'SupportCounter': 'When executing Counter Support,',
+    },
+    'JA': {
+        'SupportAttack,SupportCounter': '自身が支援攻撃、支援反撃時',
+        'SupportDefense': '自身が支援防御時',
+        'SupportAttack': '自身が支援攻撃時',
+        'SupportCounter': '自身が支援反撃時',
+    },
+    'TW': {
+        'SupportAttack,SupportCounter': '自身進行支援攻擊、支援反擊時，',
+        'SupportDefense': '自身進行支援防禦時，',
+        'SupportAttack': '自身進行支援攻擊時，',
+        'SupportCounter': '自身進行支援反擊時，',
+    },
+    'HK': {
+        'SupportAttack,SupportCounter': '自身進行支援攻擊、支援反擊時，',
+        'SupportDefense': '自身進行支援防禦時，',
+        'SupportAttack': '自身進行支援攻擊時，',
+        'SupportCounter': '自身進行支援反擊時，',
+    },
+}
+_BH_TRAIT_EFFECT_TMPL = {
+    'EN': {
+        7: 'increase ATK by {n}%',
+        9: 'increase own DEF by {n}%',
+        14: 'reduce damage taken by {n}%',
+        17: 'increase damage dealt to enemies by {n}%',
+        25: 'increase Defense by {n}%',
+        46: 'increase MP by {n}',
+        52: 'Support Defense +{n} time(s)',
+        86: 'Support Attack/Counter +{n} time(s)',
+    },
+    'JA': {
+        7: '自身の攻撃力が{n}%上昇',
+        9: '自身の防御力が{n}%上昇',
+        14: '自身の被ダメージが{n}%軽減',
+        17: '敵への与ダメージが{n}%上昇',
+        25: '自身の守備値が{n}%上昇',
+        46: '自身のMPが{n}上昇',
+        52: '「支援防御」+{n}回',
+        86: '「支援攻撃/反撃」+{n}回',
+    },
+    'TW': {
+        7: '自身攻擊力提升{n}%',
+        9: '自身防禦力提升{n}%',
+        14: '自身受到的損傷減輕{n}%',
+        17: '對敵方造成的損傷提升{n}%',
+        25: '自身守備值提升{n}%',
+        46: '自身MP提升{n}',
+        52: '「支援防禦」+{n}次',
+        86: '「支援攻擊／反擊」+{n}次',
+    },
+    'HK': {
+        7: '自身攻擊力提升{n}%',
+        9: '自身防禦力提升{n}%',
+        14: '自身受到的損傷減輕{n}%',
+        17: '對敵方造成的損傷提升{n}%',
+        25: '自身守備值提升{n}%',
+        46: '自身MP提升{n}',
+        52: '「支援防禦」+{n}次',
+        86: '「支援攻擊／反擊」+{n}次',
+    },
+}
+
+
+def _bh_split_cond_csv(val):
+    if val is None:
+        return []
+    return [p.strip() for p in str(val).replace('，', ',').split(',') if p.strip()]
+
+
+def _bh_condition_master_row(cond_id):
+    """First master row for an ActiveConditionSetId (Tension / MapBattle / tags)."""
+    cid = normalize_id(cond_id)
+    if not cid or cid == '0':
+        return None
+    rows = trait_condition_rows_by_set_id.get(cid) if 'trait_condition_rows_by_set_id' in globals() else None
+    if rows:
+        return rows[0] if isinstance(rows[0], dict) else None
+    return None
+
+
+def _bh_condition_meta(cond_id, ld, lc):
+    """Title + gate preamble for a condition set — tags, Vigor, or map action. Never returns raw ids."""
+    cid = normalize_id(cond_id)
+    loc = (lc or 'EN').upper()
+    if loc not in _BH_PILOT_TAGS_PREAMBLE:
+        loc = 'EN'
+    empty = {'kind': '', 'title': '', 'preamble': ''}
+    if not cid or cid == '0':
+        return empty
+
+    row = _bh_condition_master_row(cid)
+    target_types = set()
+    if isinstance(row, dict):
+        target_types = set(_bh_split_cond_csv(row.get('TargetTypes') or row.get('targetTypes')))
+
+    tags = resolve_condition_tags(
+        cid,
+        trait_condition_raw_map,
+        (ld or {}).get('lineage_lookup') or {},
+        (ld or {}).get('series_name_map') or {},
+        lc,
+    ) or []
+    parts = []
+    for i, tag in enumerate(tags):
+        if not isinstance(tag, dict):
+            continue
+        nm = str(tag.get('name') or '').strip()
+        if not nm or nm.isdigit():
+            continue
+        if i and tag.get('join') in ('and', 'or'):
+            parts.append(str(tag.get('join')))
+        parts.append(nm)
+    if parts:
+        combat = bool(target_types & {'AttackTarget', 'Enemy', 'EnemyUnit', 'EnemyCharacter'})
+        pre = (
+            (_BH_COMBAT_TAGS_PREAMBLE.get(loc) or _BH_COMBAT_TAGS_PREAMBLE['EN'])
+            if combat
+            else (_BH_PILOT_TAGS_PREAMBLE.get(loc) or _BH_PILOT_TAGS_PREAMBLE['EN'])
+        )
+        return {
+            'kind': 'combat_tags' if combat else 'tags',
+            'title': ' '.join(parts),
+            'preamble': pre,
+        }
+
+    if not isinstance(row, dict):
+        return empty
+
+    tension = _bh_split_cond_csv(row.get('TensionTypes') or row.get('tensionTypes'))
+    if tension:
+        rank_map = _BH_VIGOR_RANK_LANG.get(loc) or _BH_VIGOR_RANK_LANG['EN']
+        ranks = [rank_map.get(t, '') for t in tension]
+        ranks = [r for r in ranks if r]
+        if not ranks:
+            return empty
+        # Title = highest / only rank name (matches chip-style headers like NT-D).
+        title = ranks[-1] if len(ranks) == 1 else ' / '.join(ranks)
+        pre_tmpl = _BH_VIGOR_PREAMBLE.get(loc) or _BH_VIGOR_PREAMBLE['EN']
+        return {
+            'kind': 'tension',
+            'title': title,
+            'preamble': pre_tmpl.replace('{rank}', ranks[-1]),
+        }
+
+    actions = _bh_split_cond_csv(row.get('MapBattleActionTypes') or row.get('mapBattleActionTypes'))
+    if actions:
+        key = ','.join(actions)
+        title_map = _BH_MAP_ACTION_TITLE.get(loc) or _BH_MAP_ACTION_TITLE['EN']
+        pre_map = _BH_MAP_ACTION_PREAMBLE.get(loc) or _BH_MAP_ACTION_PREAMBLE['EN']
+        title = title_map.get(key) or ' / '.join(
+            title_map.get(a, '') for a in actions if title_map.get(a)
+        )
+        pre = pre_map.get(key) or ''
+        if not title:
+            return empty
+        return {'kind': 'map_action', 'title': title, 'preamble': pre}
+
+    return empty
+
+
+def _bh_condition_prose(cond_id, ld, lc):
+    """Official condition header for an ActiveConditionSetId (LANG only — never raw ids)."""
+    return (_bh_condition_meta(cond_id, ld, lc) or {}).get('title') or ''
+
+
+def _bh_lang_is_merged_damage_blob(text):
+    """True when one LANG string covers both damage-dealt and damage-taken (post-patch rewrite)."""
+    if not text:
+        return False
+    t = str(text)
+    tl = t.lower()
+    has_given = (
+        'damage dealt' in tl
+        or '与ダメージ' in t
+        or '造成的損傷' in t
+        or '造成的损伤' in t
+    )
+    has_taken = (
+        'damage taken' in tl
+        or '被ダメージ' in t
+        or '受到的損傷' in t
+        or '受到的损伤' in t
+    )
+    return has_given and has_taken
+
+
+def _bh_trait_effect_body(tr, ld, lc):
+    """Single-effect body line (no condition header / preamble) for an archived trait row."""
+    if not isinstance(tr, dict):
+        return ''
+    tti = safe_int(tr.get('type'), -1)
+    tv = safe_int(tr.get('value'), 0)
+    loc = (lc or 'EN').upper()
+    if loc not in _BH_TRAIT_EFFECT_TMPL:
+        loc = 'EN'
+    ltm = (ld or {}).get('lang_text_map') or {}
+    en_ltm = ((LANG_DATA.get('EN') or {}).get('lang_text_map') or {}) if LANG_DATA else {}
+    desc_lid = normalize_id(tr.get('desc_lid'))
+    text = ''
+    if desc_lid and desc_lid != '0':
+        text = _format_trait_desc_placeholders((ltm.get(desc_lid) or '').strip(), tv)
+        if not text:
+            text = _format_trait_desc_placeholders((en_ltm.get(desc_lid) or '').strip(), tv)
+        # Drop multi-line preambles from LANG; group header owns the condition context.
+        if text and '\n' in text:
+            parts = [p.strip() for p in text.split('\n') if p.strip()]
+
+            def _looks_like_gate(p):
+                pl = p.lower()
+                return (
+                    p.startswith('When ')
+                    or 'タグ' in p
+                    or '標籤' in p
+                    or 'テンションが' in p
+                    or '戰意為' in p
+                    or '战意为' in p
+                    or '支援攻撃' in p
+                    or '支援攻擊' in p
+                    or '支援防御' in p
+                    or '支援防禦' in p
+                    or 'executing support' in pl
+                    or 'vigor is' in pl
+                )
+
+            if len(parts) >= 2 and any(_looks_like_gate(p) for p in parts[:-1]):
+                # Keep effect lines after the gate (may be more than one).
+                start = 0
+                for i, p in enumerate(parts):
+                    if _looks_like_gate(p):
+                        start = i + 1
+                text = '\n'.join(parts[start:] if start < len(parts) else parts[-1:])
+    # Prefer TraitType templates when LANG is missing or was rewritten to cover sibling effects.
+    if (not text) or _bh_lang_is_merged_damage_blob(text) or tti in (9, 14, 17, 46, 86):
+        tmpl = (_BH_TRAIT_EFFECT_TMPL.get(loc) or {}).get(tti) or (_BH_TRAIT_EFFECT_TMPL['EN'].get(tti) or '')
+        if tmpl:
+            text = tmpl.replace('{n}', str(tv))
+    text = (text or '').strip().rstrip('.')
+    return text
+
+
+def _bh_ability_content_lang_block(aid, traits_fp, ld, lc):
+    """Before/after ability text grouped by condition (official LANG; blank line after each '.' group)."""
+    name = (
+        get_ability_name_for_search(str(aid), (ld or {}).get('abil_name_map') or {}, abil_link_map)
+        or str(aid or '')
+    ).strip()
+    loc = (lc or 'EN').upper()
+    if loc not in _BH_PILOT_TAGS_PREAMBLE:
+        loc = 'EN'
+    # Merge separate ActiveConditionSetIds that share the same player-facing title+preamble
+    # (e.g. Amuro Red dealt 1000584 + taken 1000585 → one Red combat block).
+    groups = {}
+    order = []
+    for tr in traits_fp or []:
+        if not isinstance(tr, dict):
+            continue
+        cid = normalize_id(tr.get('cond')) or '0'
+        if cid == '0':
+            gkey = ('0', '', '')
+        else:
+            meta = _bh_condition_meta(cid, ld, lc) or {}
+            title = str(meta.get('title') or '').strip()
+            pre = str(meta.get('preamble') or '').strip()
+            if title.isdigit():
+                title = ''
+            gkey = (meta.get('kind') or 'cond', title, pre) if title or pre else ('cond', cid, '')
+        if gkey not in groups:
+            groups[gkey] = {'meta_title': gkey[1], 'meta_pre': gkey[2], 'cid': cid, 'traits': []}
+            order.append(gkey)
+        groups[gkey]['traits'].append(tr)
+    # Unconditional first
+    order = [k for k in order if k[0] == '0'] + [k for k in order if k[0] != '0']
+
+    # Damage given before damage taken when both sit under the same condition.
+    _sort_key = {17: 0, 46: 1, 14: 2, 25: 3, 9: 4, 7: 5, 52: 6, 86: 7}
+
+    def _trait_sort(t):
+        return (_sort_key.get(safe_int(t.get('type'), 99), 50), str(t.get('id') or ''))
+
+    blocks = [name] if name else []
+    for gkey in order:
+        g = groups[gkey]
+        traits = sorted(g.get('traits') or [], key=_trait_sort)
+        bodies = []
+        for tr in traits:
+            body = _bh_trait_effect_body(tr, ld, lc)
+            if body and name and body.strip() == name:
+                continue
+            if body:
+                bodies.append(body)
+        if not bodies:
+            continue
+        if gkey[0] == '0':
+            # Unconditional — period after each sentence.
+            lines = []
+            for b in bodies:
+                lines.append(b + ('.' if loc == 'EN' and b and not b.endswith('.') else ''))
+            blocks.append('\n'.join(lines))
+            continue
+        title = str(g.get('meta_title') or '').strip()
+        pre = str(g.get('meta_pre') or '').strip()
+        lines = []
+        if title:
+            lines.append(title)
+        if pre:
+            lines.append(pre)
+        for i, body in enumerate(bodies):
+            is_last = i == len(bodies) - 1
+            b = body
+            if i == 0 or not (title or pre or i):
+                if loc == 'EN' and is_last and b and not b.endswith('.'):
+                    b = b + '.'
+                lines.append(b)
+            else:
+                # Official multi-effect shape: "and reduce…" (no period on prior lines).
+                if loc == 'EN':
+                    if b[:1].isupper():
+                        b = b[0].lower() + b[1:]
+                    if not b.startswith('and '):
+                        b = 'and ' + b
+                    if is_last and not b.endswith('.'):
+                        b = b + '.'
+                elif loc == 'JA':
+                    if not b.startswith('および') and not b.startswith('そして'):
+                        b = 'および' + b
+                else:
+                    if not b.startswith('並') and not b.startswith('以及'):
+                        b = '以及' + b
+                lines.append(b)
+        blocks.append('\n'.join(lines))
+    return '\n\n'.join(blocks) if blocks else '—'
+
+
+def _bh_enrich_entry(entry, lc, ld):
+    """Localize one archive entry for the detail panel."""
+    if not isinstance(entry, dict):
+        return None
+    out = {
+        'date': entry.get('date'),
+        'prev': entry.get('prev'),
+        'official': bool(entry.get('official')),
+    }
+    stats = _bh_prefer_sp_stats(entry.get('stats') or [])
+    if stats:
+        out_stats = []
+        for s in stats:
+            fr = int(s.get('from') or 0)
+            to = int(s.get('to') or 0)
+            delta = to - fr
+            delta_pct = None
+            if fr:
+                delta_pct = round((delta / abs(fr)) * 1000) / 10.0  # one decimal
+            out_stats.append({
+                'key': s.get('key'),
+                'label': _bh_stat_label(s.get('key'), lc),
+                'from': fr,
+                'to': to,
+                'delta': delta,
+                'delta_pct': delta_pct,
+                'field': s.get('field'),
+            })
+        out['stats'] = out_stats
+
+    ab = entry.get('abilities')
+    if isinstance(ab, dict) and (ab.get('from') or ab.get('to') or ab.get('content')):
+        rows = []
+        # Slot list appends (— → new ability) are releases, not adjustments.
+        if (ab.get('from') or ab.get('to')) and not _bh_list_change_is_addition_only(ab):
+            rows.extend(
+                _build_ability_slot_rows(
+                    ab.get('from') or [], ab.get('to') or [], ld, skip_additions=True
+                ) or []
+            )
+        for c in ab.get('content') or []:
+            if not isinstance(c, dict):
+                continue
+            aid = normalize_id(c.get('id'))
+            if not aid or aid == '0':
+                continue
+            name = get_ability_name_for_search(str(aid), ld.get('abil_name_map') or {}, abil_link_map) or aid
+            # Both sides from archived fingerprints so condition / trait add diffs stay visible in LANG.
+            from_text = _bh_ability_content_lang_block(aid, c.get('from_traits'), ld, lc)
+            to_text = _bh_ability_content_lang_block(aid, c.get('to_traits'), ld, lc)
+            rows.append({
+                'slot': len(rows) + 1,
+                'from': name,
+                'to': name,
+                'from_text': from_text,
+                'to_text': to_text,
+            })
+        if rows:
+            out['abilities'] = rows
+
+    tags = entry.get('tags')
+    if isinstance(tags, dict):
+        def _tag_rows(ids):
+            rows = []
+            for tid in ids or []:
+                rows.append({'id': str(tid), 'name': _bh_lineage_name(tid, ld)})
+            return rows
+        added = _tag_rows(tags.get('added'))
+        removed = _tag_rows(tags.get('removed'))
+        if added or removed:
+            out['tags'] = {'added': added, 'removed': removed}
+
+    weapons = entry.get('weapons')
+    if isinstance(weapons, dict):
+        w_out = {}
+        slots = weapons.get('slots')
+        # New weapon slots (e.g. ULT Funnels with Previous —) are adds, not adjustments.
+        if (
+            isinstance(slots, dict)
+            and (slots.get('from') or slots.get('to'))
+            and not _bh_list_change_is_addition_only(slots)
+        ):
+            wrows = _build_weapon_slot_rows(
+                slots.get('from') or [], slots.get('to') or [], ld, skip_additions=True
+            )
+            if wrows:
+                w_out['slots'] = wrows
+        status_rows = []
+        for wr in weapons.get('status') or []:
+            if not isinstance(wr, dict):
+                continue
+            wid = normalize_id(wr.get('id'))
+            ch = wr.get('changes') or []
+            if not ch:
+                continue
+            status_rows.append({
+                'id': wid,
+                'name': _wn_weapon_name(wid, ld) if wid else wid,
+                'changes': ch,
+            })
+        if status_rows:
+            w_out['status'] = status_rows
+        if w_out:
+            out['weapons'] = w_out
+
+    skills = entry.get('skills')
+    if isinstance(skills, dict):
+        # Supporters: keep fingerprint; client shows compact before/after JSON text sparingly
+        out['skills'] = skills
+
+    # Drop empty shells
+    if not any(k in out for k in ('stats', 'abilities', 'tags', 'weapons', 'skills')):
+        return None
+    return out
+
+
+def build_balance_history_payload(kind, entity_id, lang_code=None):
+    lc = validate_lang_code(lang_code)
+    ld = get_lang_data(lc) or get_lang_data(DEFAULT_LANG)
+    eid = normalize_id(entity_id)
+    rows = _balance_history_entity_rows(kind, eid)
+    entries = []
+    for row in rows:
+        enriched = _bh_enrich_entry(row, lc, ld)
+        if enriched:
+            entries.append(enriched)
+    meta = _bh_entity_meta(kind, eid, lc, ld) or {}
+    return {
+        'id': eid,
+        'kind': kind,
+        'lang': lc,
+        'name': meta.get('name') or eid,
+        'thum': meta.get('thum') or '',
+        'rarity': meta.get('rarity') or 'N',
+        'role_icon': meta.get('role_icon') or '',
+        'acquisition_icon': meta.get('acquisition_icon') or '',
+        'is_ultimate': bool(meta.get('is_ultimate')),
+        'entries': entries,
+        'count': len(entries),
+    }
+
+
+
+def _bh_entity_meta(kind, eid, lc, ld):
+    """Name + list-thumb fields for archive rows (same composite chrome as browse)."""
+    eid = normalize_id(eid)
+    if kind == 'unit':
+        info = unit_info_map.get(eid) or {}
+        name = _wn_unit_name(eid, ld)
+        thum = find_list_thumb(info.get('resource_ids', []), eid, 'images/unit_portraits') or ''
+        ri = str(info.get('rarity', '1'))
+        role = normalize_id(info.get('role', '0'))
+        acq = normalize_id(info.get('acquisition_route', '0'))
+        return {
+            'name': name,
+            'thum': thum,
+            'rarity': RARITY_MAP.get(ri, 'N'),
+            'role_icon': ROLE_ICON_MAP.get(role, '') or '',
+            'acquisition_icon': ACQUISITION_ROUTE_ICONS.get(acq, '') or '',
+            'is_ultimate': bool(info.get('is_ultimate')),
+        }
+    if kind == 'character':
+        info = char_info_map.get(eid) or {}
+        name = _wn_char_name(eid, ld)
+        thum = find_list_thumb(info.get('resource_ids', []), eid, 'images/portraits') or ''
+        ri = str(info.get('rarity', '1'))
+        role = normalize_id(info.get('role', '0'))
+        acq = normalize_id(info.get('acquisition_route', '0'))
+        return {
+            'name': name,
+            'thum': thum,
+            'rarity': RARITY_MAP.get(ri, 'N'),
+            'role_icon': ROLE_ICON_MAP.get(role, '') or '',
+            'acquisition_icon': ACQUISITION_ROUTE_ICONS.get(acq, '') or '',
+            'is_ultimate': False,
+        }
+    if kind == 'supporter':
+        name = _wn_supporter_name(eid, ld)
+        info = (supporter_info_map or {}).get(eid) or {}
+        rid = info.get('resource_id') or info.get('ResourceId') or ''
+        thum = find_supporter_portrait(rid, eid) or ''
+        ri = str(info.get('rarity', '1'))
+        acq = normalize_id(info.get('acquisition_route', '0'))
+        return {
+            'name': name,
+            'thum': thum,
+            'rarity': RARITY_MAP.get(ri, 'N') if ri in RARITY_MAP else (ri if ri in RARITY_LETTERS else 'N'),
+            'role_icon': '',
+            'acquisition_icon': ACQUISITION_ROUTE_ICONS.get(acq, '') or '',
+            'is_ultimate': False,
+        }
+    return {'name': eid, 'thum': '', 'rarity': 'N', 'role_icon': '', 'acquisition_icon': '', 'is_ultimate': False}
+
+
+def _bh_change_kinds(entry):
+    kinds = []
+    if entry.get('stats'):
+        kinds.append('stats')
+    if entry.get('abilities'):
+        kinds.append('abilities')
+    if entry.get('weapons'):
+        kinds.append('weapons')
+    if entry.get('tags'):
+        kinds.append('tags')
+    if entry.get('skills'):
+        kinds.append('skills')
+    return kinds
+
+
+def build_balance_history_catalog(lang_code=None):
+    """All archive rows grouped by date (newest first) for the Balance History popup."""
+    lc = validate_lang_code(lang_code)
+    ld = get_lang_data(lc) or get_lang_data(DEFAULT_LANG)
+    raw = _load_balance_history_raw() or {}
+    by_date = {}
+    for kind, bucket in (('unit', 'units'), ('character', 'characters'), ('supporter', 'supporters')):
+        for eid, rows in (raw.get(bucket) or {}).items():
+            for row in rows or []:
+                enriched = _bh_enrich_entry(row, lc, ld)
+                if not enriched:
+                    continue
+                date = str(enriched.get('date') or '')
+                if not date:
+                    continue
+                meta = _bh_entity_meta(kind, eid, lc, ld) or {}
+                item = {
+                    'kind': kind,
+                    'id': normalize_id(eid),
+                    'name': meta.get('name') or eid,
+                    'thum': meta.get('thum') or '',
+                    'rarity': meta.get('rarity') or 'N',
+                    'role_icon': meta.get('role_icon') or '',
+                    'acquisition_icon': meta.get('acquisition_icon') or '',
+                    'is_ultimate': bool(meta.get('is_ultimate')),
+                    'change_kinds': _bh_change_kinds(enriched),
+                    'entry': enriched,
+                }
+                slot = by_date.setdefault(date, {
+                    'date': date,
+                    'prev': enriched.get('prev'),
+                    'official': bool(enriched.get('official')),
+                    'items': [],
+                })
+                if enriched.get('official'):
+                    slot['official'] = True
+                if enriched.get('prev') and not slot.get('prev'):
+                    slot['prev'] = enriched.get('prev')
+                slot['items'].append(item)
+
+    dates = []
+    for date in sorted(by_date.keys(), reverse=True):
+        slot = by_date[date]
+        # Units → characters → supporters, then name
+        order = {'unit': 0, 'character': 1, 'supporter': 2}
+        slot['items'].sort(key=lambda it: (order.get(it.get('kind'), 9), str(it.get('name') or '').lower(), str(it.get('id') or '')))
+        slot['counts'] = {
+            'units': sum(1 for it in slot['items'] if it.get('kind') == 'unit'),
+            'characters': sum(1 for it in slot['items'] if it.get('kind') == 'character'),
+            'supporters': sum(1 for it in slot['items'] if it.get('kind') == 'supporter'),
+            'total': len(slot['items']),
+        }
+        dates.append(slot)
+
+    return {
+        'lang': lc,
+        'built_at': raw.get('built_at'),
+        'patch_count': len(dates),
+        'entity_counts': raw.get('entity_counts') or {},
+        'dates': dates,
+    }
+
+
+
+@app.route('/api/balance_history/ids')
+def api_balance_history_ids():
+    """Lightweight id index for detail ID-chip indicators (no enriched bodies)."""
+    raw = _load_balance_history_raw() or {}
+
+    def _ids(bucket):
+        out = []
+        for eid, rows in (raw.get(bucket) or {}).items():
+            if rows:
+                out.append(normalize_id(eid))
+        out.sort()
+        return out
+
+    payload = {
+        'units': _ids('units'),
+        'characters': _ids('characters'),
+        'supporters': _ids('supporters'),
+    }
+    ck = f"bh_ids_{int((_BALANCE_HISTORY_CACHE.get('mtime') or 0))}"
+    return jsonify_cacheable(payload, ck, public=True, max_age=3600, convert_images=False)
+
+
+@app.route('/api/balance_history')
+def api_balance_history_catalog():
+    """Full MasterData balance archive grouped by date (popup)."""
+    lc = validate_lang_code(request.args.get('lang', DEFAULT_LANG))
+    payload = build_balance_history_catalog(lc)
+    payload = convert_image_urls(payload)
+    ck = f"bh_cat_{lc}_{int((_BALANCE_HISTORY_CACHE.get('mtime') or 0))}"
+    return jsonify_cacheable(payload, ck, public=True, max_age=3600, convert_images=False)
+
+
+@app.route('/api/unit/<unit_id>/balance_history')
+def api_unit_balance_history(unit_id):
+    lc = validate_lang_code(request.args.get('lang', DEFAULT_LANG))
+    uid = normalize_id(unit_id)
+    payload = convert_image_urls(build_balance_history_payload('unit', uid, lc))
+    ck = f"bh_u_{uid}_{lc}_{int((_BALANCE_HISTORY_CACHE.get('mtime') or 0))}"
+    return jsonify_cacheable(payload, ck, public=True, max_age=3600, convert_images=False)
+
+
+@app.route('/api/character/<char_id>/balance_history')
+def api_character_balance_history(char_id):
+    lc = validate_lang_code(request.args.get('lang', DEFAULT_LANG))
+    cid = normalize_id(char_id)
+    payload = convert_image_urls(build_balance_history_payload('character', cid, lc))
+    ck = f"bh_c_{cid}_{lc}_{int((_BALANCE_HISTORY_CACHE.get('mtime') or 0))}"
+    return jsonify_cacheable(payload, ck, public=True, max_age=3600, convert_images=False)
+
+
+@app.route('/api/supporter/<supporter_id>/balance_history')
+def api_supporter_balance_history(supporter_id):
+    lc = validate_lang_code(request.args.get('lang', DEFAULT_LANG))
+    sid = normalize_id(supporter_id)
+    payload = convert_image_urls(build_balance_history_payload('supporter', sid, lc))
+    ck = f"bh_s_{sid}_{lc}_{int((_BALANCE_HISTORY_CACHE.get('mtime') or 0))}"
+    return jsonify_cacheable(payload, ck, public=True, max_age=3600, convert_images=False)
+
 
 @app.route('/api/whats_new')
 def api_whats_new():
