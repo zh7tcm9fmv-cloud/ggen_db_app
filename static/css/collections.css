@@ -58,7 +58,24 @@
   text-align:right;
 }
 
-.collections-main{max-width:1600px;margin:0 auto;padding:16px 20px 40px;min-width:0}
+.collections-main{max-width:1600px;margin:0 auto;padding:16px 20px 40px;min-width:0;position:relative}
+/* Quiet gasha dots (same pitch/opacity as main shell browse) */
+.collections-main::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:url('/static/images/UI/gasha_ui_bg_dot_tile.webp');
+  background-size:500px 300px;
+  background-position:0 0;
+  background-repeat:repeat;
+  opacity:.18;
+}
+.collections-main > *{
+  position:relative;
+  z-index:1;
+}
 
 /*
  * Faded hangar BG — same opacity as /u /s tab-panel::before (.15).

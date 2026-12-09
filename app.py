@@ -23729,6 +23729,16 @@ def tier_demo_page():
     abort(404)
 
 
+@app.route('/theme-demo')
+def theme_demo_page():
+    """Unlisted palette demos — real shell + Teko (ggen-15). No production token changes."""
+    return render_template(
+        'theme_demo.html',
+        image_cdn=IMAGE_CDN or '',
+        game_images_use_cdn=GAME_IMAGES_USE_CDN,
+    )
+
+
 _PUBLISHED_TIER_MOCKUP_FILE = os.path.join(app_dir, 'data', 'published', 'tier_mockup_v2.json')
 
 
@@ -46306,6 +46316,7 @@ def _robots_txt_body(base):
         'Disallow: /font/\n'
         'Disallow: /sp-list-preview\n'
         'Disallow: /sp-list-demo\n'
+        'Disallow: /theme-demo\n'
         'Disallow: /sp-list\n'
         'Disallow: /investment-guide\n'
         'Disallow: /investment-priority\n'

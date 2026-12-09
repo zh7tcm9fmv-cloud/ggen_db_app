@@ -24,6 +24,24 @@ body.dev-page{
   margin:0;
   padding:10px 12px 12px;
   box-sizing:border-box;
+  position:relative;
+}
+/* Quiet sitewide gasha-dot wash (standalone /develop; SPA uses main.main-content) */
+body.dev-page .dev-main::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:url('/static/images/UI/gasha_ui_bg_dot_tile.webp');
+  background-size:500px 300px;
+  background-position:0 0;
+  background-repeat:repeat;
+  opacity:.18;
+}
+body.dev-page .dev-main > *{
+  position:relative;
+  z-index:1;
 }
 .dev-toolbar{
   display:flex;

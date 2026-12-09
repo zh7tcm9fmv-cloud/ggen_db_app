@@ -135,6 +135,7 @@ def _make_boot_app() -> Flask:
             'Disallow: /font/\n'
             'Disallow: /sp-list-preview\n'
             'Disallow: /sp-list-demo\n'
+            'Disallow: /theme-demo\n'
             f'Sitemap: {_PUBLIC_ORIGIN}/sitemap.xml\n'
         )
         resp = make_response(body)

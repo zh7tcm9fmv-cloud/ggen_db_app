@@ -102,7 +102,9 @@ body{font-family:var(--font-body);background:var(--bg-primary);color:var(--text-
 .ui-notice-flare-img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 0 6px rgba(255,40,40,.85));transform-origin:center center}
 .site-footer-links a.ui-notice-anchor{position:relative;display:inline-flex}
 .site-footer-links a .ui-notice-flare{top:-2px;right:-10px;width:18px;height:18px}
-.main-content{max-width:1600px;margin:0 auto;padding:20px 24px 40px;flex:1;min-width:0;width:100%;min-height:0;display:flex;flex-direction:column}
+.main-content{max-width:1600px;margin:0 auto;padding:20px 24px 40px;flex:1;min-width:0;width:100%;min-height:0;display:flex;flex-direction:column;position:relative}
+.main-content::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background-image:url('{% if image_cdn and game_images_use_cdn %}{{ image_cdn }}/images/UI/gasha_ui_bg_dot_tile.webp{% else %}/static/images/UI/gasha_ui_bg_dot_tile.webp{% endif %}');background-size:500px 300px;background-position:0 0;background-repeat:repeat;opacity:.18}
+.main-content > *{position:relative;z-index:1}
 .game-news-main{padding-top:16px;padding-bottom:32px;flex:1;min-height:0;display:flex;flex-direction:column}
 .game-news-stage{position:relative;border-radius:var(--radius-lg);overflow:hidden;border:1px solid rgba(74,144,217,.35);box-shadow:var(--shadow-lg);flex:1;min-height:0;display:flex;flex-direction:column}
 .game-news-stage::before{content:'';position:absolute;inset:0;background-image:url('{% if image_cdn and game_images_use_cdn %}{{ image_cdn }}/images/Background/obg_shop_top.webp{% else %}/static/images/Background/obg_shop_top.webp{% endif %}');background-size:cover;background-position:center top;background-repeat:no-repeat;transform:scale(1.02)}

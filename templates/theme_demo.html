@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" class="ggen-15" data-theme-demo="current" data-ui-lang="EN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Theme direction demos — GGen Eternal Database</title>
+<style>
+@font-face{font-family:'RobotoMediumNumbers';src:url('/static/font/roboto_medium_numbers.ttf') format('truetype');font-weight:normal;font-style:normal;font-display:swap}
+@font-face{font-family:'Teko';src:url('/static/font/Teko-ML.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'FOTK Yoon Gothic 780 JP';src:url('/static/font/FOTK-YoonGothic780_JP-brand.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+html{--font-body:'RobotoMediumNumbers',-apple-system,BlinkMacSystemFont,'Segoe UI','Yu Gothic UI','Yu Gothic','Meiryo',sans-serif;--font-brand:'FOTK Yoon Gothic 780 JP',var(--font-body)}
+.brand-title-row::before{background-image:url('{% if image_cdn %}{{ image_cdn }}/images/UI/brand-emblem-panel.webp{% else %}/static/images/UI/brand-emblem-panel.webp{% endif %}')}
+</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app_shell_bundle.min.css') }}?v={{ app_js_version or 'td' }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ggen_15.css') }}?v={{ app_js_version or 'td' }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/theme_demo.css') }}?v=4">
+</head>
+<body class="theme-demo-page">
+<div class="td-picker">
+  <a class="td-picker-back" href="/">← Back</a>
+  <span class="td-picker-label">Themes</span>
+  <nav class="td-picker-tabs" aria-label="Theme direction">
+    <button type="button" data-theme="current" aria-pressed="true">Current</button>
+    <button type="button" data-theme="steel" aria-pressed="false">Steel</button>
+    <button type="button" data-theme="eternal" aria-pressed="false">Eternal</button>
+    <button type="button" data-theme="ink-brass" aria-pressed="false">Ink+Brass</button>
+    <button type="button" data-theme="reference" aria-pressed="false">Reference</button>
+    <button type="button" data-theme="deepbook" aria-pressed="false">DeepBook</button>
+  </nav>
+  <p class="td-picker-blurb" id="tdBlurb">Live shell + Teko HUD (ggen-15). Same chrome as the site — only tokens change.</p>
+</div>
+
+<div class="td-site">
+  <div class="bg-pattern" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-brand" style="cursor:default">
+        <div class="brand-logo">
+          <img alt="GGen Eternal Database" width="42" height="42" src="{% if image_cdn %}{{ image_cdn }}/images/UI/IMG_Common_Logo_ETERNALBASE.webp{% else %}/static/images/UI/IMG_Common_Logo_ETERNALBASE.webp{% endif %}">
+        </div>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <h1 class="brand-text">
+              <span class="brand-word brand-word-ggen">GGEN</span>
+              <span class="brand-word">ETERNAL</span>
+              <span class="brand-word brand-word-db">DATABASE</span>
+            </h1>
+          </div>
+          <div class="brand-sub">SD Gundam G Generation</div>
+        </div>
+      </div>
+      <div class="header-controls">
+        <div class="lang-selector">
+          <button type="button" class="lang-btn" aria-label="Language">EN</button>
+        </div>
+      </div>
+    </div>
+    <div class="nav-tabs-shell" id="navTabsShell">
+      <div class="nav-tabs" id="navTabs">
+        <button type="button" class="nav-tab active" data-tab="characters">
+          <img class="nav-tab-icon" src="{% if image_cdn %}{{ image_cdn }}/images/UI/UI_Common_Tmb_PriorPilot_Icon.webp{% else %}/static/images/UI/UI_Common_Tmb_PriorPilot_Icon.webp{% endif %}" alt="" width="24" height="24">
+          <span class="nav-tab-label">Characters</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="units">
+          <img class="nav-tab-icon" src="{% if image_cdn %}{{ image_cdn }}/images/UI/UI_Common_Icon_Bromide_MS.webp{% else %}/static/images/UI/UI_Common_Icon_Bromide_MS.webp{% endif %}" alt="" width="24" height="24">
+          <span class="nav-tab-label">Units</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="supporters">
+          <img class="nav-tab-icon" src="{% if image_cdn %}{{ image_cdn }}/images/UI/UI_Common_Icon_Category_Supporter_Main.webp{% else %}/static/images/UI/UI_Common_Icon_Category_Supporter_Main.webp{% endif %}" alt="" width="24" height="24">
+          <span class="nav-tab-label">Supporters</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="banner_timeline">
+          <img class="nav-tab-icon" src="{% if image_cdn %}{{ image_cdn }}/images/UI/UI_Common_FooterIcon_Gasha_Nega.webp{% else %}/static/images/UI/UI_Common_FooterIcon_Gasha_Nega.webp{% endif %}" alt="" width="24" height="24">
+          <span class="nav-tab-label">Unit Assembly</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="latest_release">
+          <img class="nav-tab-icon" src="{% if image_cdn %}{{ image_cdn }}/images/UI/UI_Common_FooterIcon_Menu_Nega.webp{% else %}/static/images/UI/UI_Common_FooterIcon_Menu_Nega.webp{% endif %}" alt="" width="24" height="24">
+          <span class="nav-tab-label">Latest Release</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <p class="td-demo-note">Mock browse using live list API thumbs + Teko nav / stat numbers. Production tokens unchanged.</p>
+
+    <div class="td-filters" aria-label="Filters">
+      <button type="button" class="role-filter-dd-btn active">
+        <span class="filter-btn-label-inner">
+          <img class="filter-inline-icon role-filter-chip" src="{% if image_cdn %}{{ image_cdn }}/images/UI/UI_Common_TypeIcon_Attack_M.webp{% else %}/static/images/UI/UI_Common_TypeIcon_Attack_M.webp{% endif %}" alt="">
+          Attack
+        </span>
+      </button>
+      <button type="button" class="role-filter-dd-btn">
+        <span class="filter-btn-label-inner">
+          <img class="filter-inline-icon role-filter-chip" src="{% if image_cdn %}{{ image_cdn }}/images/UI/UI_Common_TypeIcon_Support_M.webp{% else %}/static/images/UI/UI_Common_TypeIcon_Support_M.webp{% endif %}" alt="">
+          Support
+        </span>
+      </button>
+      <button type="button" class="role-filter-dd-btn">
+        <span class="filter-btn-label-inner">
+          <img class="filter-inline-icon role-filter-chip" src="{% if image_cdn %}{{ image_cdn }}/images/UI/UI_Common_TypeIcon_Defense_M.webp{% else %}/static/images/UI/UI_Common_TypeIcon_Defense_M.webp{% endif %}" alt="">
+          Durability
+        </span>
+      </button>
+      <button type="button" class="rarity-filter-btn active">UR</button>
+      <button type="button" class="rarity-filter-btn">SSR</button>
+      <button type="button" class="whats-new-btn" style="margin-left:auto">
+        <span style="font-family:var(--font-hud,Teko,sans-serif);letter-spacing:.06em;text-transform:uppercase;font-weight:600">Official</span>
+      </button>
+    </div>
+
+    <div class="list-wrap" style="overflow-x:auto">
+      <table class="list-table" id="tdCharTable" aria-label="Sample characters">
+        <thead>
+          <tr>
+            <th class="col-thum"></th>
+            <th>Name</th>
+            <th class="col-stat">Ranged</th>
+            <th class="col-stat td-hide-sm">Melee</th>
+            <th class="col-stat td-hide-sm">Defense</th>
+            <th class="col-stat">CP</th>
+          </tr>
+        </thead>
+        <tbody id="tdCharBody">
+          <tr><td colspan="6" style="color:var(--text-muted);padding:16px">Loading browse sample…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="td-detail-preview" aria-label="Detail stats preview">
+      <h2>Detail HUD · Stat cards</h2>
+      <div class="stats-grid" id="tdStatGrid" style="max-width:520px">
+        <div class="stat-card"><div class="stat-card-label">Ranged</div><div class="stat-card-value-row"><span class="stat-card-value stat-value">772</span></div></div>
+        <div class="stat-card"><div class="stat-card-label">Melee</div><div class="stat-card-value-row"><span class="stat-card-value stat-value">613</span></div></div>
+        <div class="stat-card"><div class="stat-card-label">Defense</div><div class="stat-card-value-row"><span class="stat-card-value stat-value stat-boosted">+48</span></div></div>
+        <div class="stat-card"><div class="stat-card-label">CP</div><div class="stat-card-value-row"><span class="stat-card-value stat-value">3621</span></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  var blurbs = {
+    current: 'Live shell + Teko HUD (ggen-15). Neon cyan / navy — baseline.',
+    steel: 'Steel: cooler slate, desaturated accent, matte — same Teko chrome.',
+    eternal: 'Eternal: campaign cyan/deep blue, flatter radii — same Teko chrome.',
+    'ink-brass': 'Ink+Brass: warm charcoal, gold hierarchy — same Teko chrome.',
+    reference: 'Reference desk: graphite + Type-plate slate — same Teko chrome.',
+    deepbook: 'DeepBook: black / grey / #1E6EF3, tick field, denser — same Teko chrome.'
+  };
+  var root = document.documentElement;
+  var blurb = document.getElementById('tdBlurb');
+  var tabs = document.querySelectorAll('.td-picker-tabs button[data-theme]');
+  var navTabs = document.querySelectorAll('#navTabs .nav-tab');
+  var filterBtns = document.querySelectorAll('.td-filters .role-filter-dd-btn, .td-filters .rarity-filter-btn');
+
+  function setTheme(id) {
+    root.setAttribute('data-theme-demo', id);
+    tabs.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-theme') === id ? 'true' : 'false');
+    });
+    if (blurb) blurb.textContent = blurbs[id] || '';
+    try { localStorage.setItem('ggen_theme_demo', id); } catch (e) {}
+  }
+
+  tabs.forEach(function (btn) {
+    btn.addEventListener('click', function () { setTheme(btn.getAttribute('data-theme')); });
+  });
+
+  navTabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      navTabs.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+    });
+  });
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var group = btn.classList.contains('rarity-filter-btn') ? '.rarity-filter-btn' : '.role-filter-dd-btn';
+      document.querySelectorAll('.td-filters ' + group).forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+    });
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem('ggen_theme_demo'); } catch (e) {}
+  if (saved && blurbs[saved]) setTheme(saved);
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  fetch('/api/characters?lang=EN&page=1&per_page=6', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      var rows = (data && data.rows) || [];
+      var tb = document.getElementById('tdCharBody');
+      if (!tb) return;
+      if (!rows.length) {
+        tb.innerHTML = '<tr><td colspan="6" style="color:var(--text-muted);padding:16px">No browse rows (API empty).</td></tr>';
+        return;
+      }
+      tb.innerHTML = rows.slice(0, 6).map(function (r, i) {
+        var thum = r.thum || '';
+        var roleIc = r.role_icon || '';
+        var boosted = i === 0 ? ' stat-boosted' : '';
+        return '<tr>' +
+          '<td class="col-thum"><img class="list-thumb" src="' + esc(thum) + '" alt="" loading="' + (i < 3 ? 'eager' : 'lazy') + '"></td>' +
+          '<td><div class="name-cell"><span class="name-text">' + esc(r.name) + '</span>' +
+          '<div class="name-meta">' +
+          (roleIc ? '<img src="' + esc(roleIc) + '" alt="">' : '') +
+          esc(r.rarity || '') + ' · ' + esc(r.role || '') +
+          '</div></div></td>' +
+          '<td class="col-stat"><span class="stat-value' + boosted + '">' + esc(r.Ranged) + '</span></td>' +
+          '<td class="col-stat td-hide-sm"><span class="stat-value">' + esc(r.Melee) + '</span></td>' +
+          '<td class="col-stat td-hide-sm"><span class="stat-value">' + esc(r.Defense) + '</span></td>' +
+          '<td class="col-stat col-cp"><span class="stat-value">' + esc(r.CP) + '</span></td>' +
+          '</tr>';
+      }).join('');
+    })
+    .catch(function () {
+      var tb = document.getElementById('tdCharBody');
+      if (tb) tb.innerHTML = '<tr><td colspan="6" style="color:var(--text-muted);padding:16px">Could not load /api/characters.</td></tr>';
+    });
+})();
+</script>
+</body>
+</html>

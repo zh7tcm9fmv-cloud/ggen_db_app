@@ -359,7 +359,39 @@ a.nav-tab.active:any-link,a.nav-tab.active:visited{color:var(--accent-cyan)}
 a.nav-tab:any-link:hover:not(.active),a.nav-tab:visited:hover:not(.active){color:var(--text-primary)}
 .nav-tab::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--accent-cyan);border-radius:2px;transition:width 0.3s ease}
 .nav-tab:hover{color:var(--text-primary)}.nav-tab:hover::after{width:60%}.nav-tab.active{color:var(--accent-cyan)}.nav-tab.active::after{width:80%}
-.main-content{max-width:1600px;margin:0 auto;padding:20px 24px 40px;flex:1;min-width:0;width:100%}
+.main-content{max-width:1600px;margin:0 auto;padding:20px 24px 40px;flex:1;min-width:0;width:100%;position:relative}
+/* Quiet gasha-dot wash on every main shell page — fill blank navy, not attention */
+main.main-content,
+main.tm-main,
+main.dm-main,
+main.trk-main,
+body.spi-page > main{
+  position:relative;
+}
+main.main-content::before,
+main.tm-main::before,
+main.dm-main::before,
+main.trk-main::before,
+body.spi-page > main::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:url('/static/images/UI/gasha_ui_bg_dot_tile.webp');
+  background-size:500px 300px;
+  background-position:0 0;
+  background-repeat:repeat;
+  opacity:.18;
+}
+main.main-content > *,
+main.tm-main > *,
+main.dm-main > *,
+main.trk-main > *,
+body.spi-page > main > *{
+  position:relative;
+  z-index:1;
+}
 /* isolation: keep panel ::before plates inside the panel. Without it, z-index:-1
    escapes under opaque .bg-pattern and tab backgrounds never paint (incl. /new). */
 .tab-panel{display:none;position:relative;isolation:isolate;min-height:calc(100vh - 200px)}.tab-panel.active{display:block}
@@ -643,22 +675,20 @@ a.nav-tab:any-link:hover:not(.active),a.nav-tab:visited:hover:not(.active){color
 /* /new earth plate on body (not .bg-pattern / panel ::before):
    - panel ::before + cover on a tall tab zooms into a black crop
    - .bg-pattern is z-index:-1 under opaque body{background} so it never shows in content
-   - gasha dots: seamless transparent tile (25px grid) layered ABOVE earth + wash */
+   - quiet dots live on main.main-content::before (sitewide) — do not double-layer here */
 #panel-latest_release::before{background-image:none;opacity:0}
 body:has(#panel-latest_release.active){
   background-color:var(--bg-primary);
   background-image:
-    url('/static/images/UI/gasha_ui_bg_dot_tile.webp'),
     linear-gradient(180deg,rgba(10,14,23,.62),rgba(10,14,23,.82)),
     url('/static/images/Background/747900e19c26.webp');
-  /* lock tile px size so repeat keeps exact 25px pitch (no seam clustering) */
-  background-size:500px 300px,auto,cover;
-  background-position:0 0,center,50% 40%;
-  background-repeat:repeat,no-repeat,no-repeat;
-  background-attachment:fixed,scroll,fixed;
+  background-size:auto,cover;
+  background-position:center,50% 40%;
+  background-repeat:no-repeat;
+  background-attachment:scroll,fixed;
 }
 body:has(#panel-latest_release.active) .bg-pattern{
-  /* keep ambient dots off so they don’t fight the earth + gasha grid */
+  /* keep ambient wash off so it doesn’t fight the earth plate */
   background-image:none;
 }
 #panel-banner_timeline::before{background-image:url('/static/images/Background/obg_013_garage.webp')}
