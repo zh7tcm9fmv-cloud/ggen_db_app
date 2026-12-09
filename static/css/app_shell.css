@@ -642,20 +642,23 @@ a.nav-tab:any-link:hover:not(.active),a.nav-tab:visited:hover:not(.active){color
 }
 /* /new earth plate on body (not .bg-pattern / panel ::before):
    - panel ::before + cover on a tall tab zooms into a black crop
-   - .bg-pattern is z-index:-1 under opaque body{background} so it never shows in content */
+   - .bg-pattern is z-index:-1 under opaque body{background} so it never shows in content
+   - gasha dots: seamless transparent tile (25px grid) layered ABOVE earth + wash */
 #panel-latest_release::before{background-image:none;opacity:0}
 body:has(#panel-latest_release.active){
   background-color:var(--bg-primary);
   background-image:
+    url('/static/images/UI/gasha_ui_bg_dot_tile.webp'),
     linear-gradient(180deg,rgba(10,14,23,.62),rgba(10,14,23,.82)),
     url('/static/images/Background/747900e19c26.webp');
-  background-size:auto,cover;
-  background-position:center,50% 40%;
-  background-repeat:no-repeat;
-  background-attachment:scroll,fixed;
+  /* lock tile px size so repeat keeps exact 25px pitch (no seam clustering) */
+  background-size:500px 300px,auto,cover;
+  background-position:0 0,center,50% 40%;
+  background-repeat:repeat,no-repeat,no-repeat;
+  background-attachment:fixed,scroll,fixed;
 }
 body:has(#panel-latest_release.active) .bg-pattern{
-  /* keep ambient dots off so they don’t fight the earth plate */
+  /* keep ambient dots off so they don’t fight the earth + gasha grid */
   background-image:none;
 }
 #panel-banner_timeline::before{background-image:url('/static/images/Background/obg_013_garage.webp')}
