@@ -202,10 +202,7 @@
   filter:none!important;
   will-change:auto!important;
 }
-/* Detail overlay: no enter fade (instant). */
-#detailModal.modal-overlay.active:not(.is-detail-wash):not(.is-detail-wash-out){
-  animation:none!important;
-}
+/* Detail overlay enter wash lives with chip/toast FX below (opacity only). */
 #detailModal.modal-overlay.is-detail-exiting{
   animation:none!important;
   pointer-events:none;
@@ -556,6 +553,60 @@ input[type=range].ui-range.ui-range-snap::-moz-range-thumb{
   transform:translateX(-50%) scaleX(1);
 }
 
+/* —— Browse filter chips: CSS press only (no Motion / no browse listeners) —— */
+.rarity-filter-btn:active,
+.role-filter-dd-btn:active,
+.stage-source-toggle-btn:active,
+.rarity-star-opt:active,
+.weapon-attr-filter-chip:active,
+.dc-picker-filter-chip:active{
+  transform:scale(0.96);
+}
+.rarity-filter-btn.active,
+.role-filter-dd-btn.active,
+.stage-source-toggle-btn.active{
+  transition:var(--motion-interactive),box-shadow var(--motion-dur-standard) var(--motion-ease-enter)!important;
+}
+
+/* —— Detail overlay wash: CSS opacity only (holo-safe; never transform #modalContent) —— */
+@keyframes ggen-detail-wash-in{
+  from{opacity:0}
+  to{opacity:1}
+}
+#detailModal.modal-overlay.active:not(.is-detail-wash):not(.is-detail-wash-out):not(.is-detail-exiting){
+  animation:ggen-detail-wash-in var(--motion-dur-modal) var(--motion-ease-enter) both!important;
+}
+
+/* —— Lazy Motion FX toast host (created on first toast; not on cold browse) —— */
+.ggen-fx-toast-host{
+  position:fixed;
+  right:max(16px,env(safe-area-inset-right,0px));
+  bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  z-index:560;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  align-items:flex-end;
+  pointer-events:none;
+}
+.ggen-fx-toast{
+  pointer-events:none;
+  min-width:140px;
+  max-width:min(320px,86vw);
+  padding:10px 14px;
+  border:1px solid rgba(0,212,255,.4);
+  background:var(--bg-card,#101826);
+  color:var(--accent-cyan,#00d4ff);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.04em;
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
+  opacity:0;
+}
+.ggen-fx-toast.is-on{
+  opacity:1;
+}
+
 /* —— Search spotlight: Corporate enter —— */
 .search-spotlight-backdrop{
   transition:opacity var(--motion-dur-modal) var(--motion-ease-standard)!important;
@@ -902,6 +953,18 @@ body:not(.tm-page):not(.dm-page).nav-tabs-overlay-freeze #navTabsShell{
   }
   #detailModal.modal-overlay.active:not(.is-detail-wash):not(.is-detail-wash-out){
     animation:none!important;
+  }
+  .rarity-filter-btn:active,
+  .role-filter-dd-btn:active,
+  .stage-source-toggle-btn:active,
+  .rarity-star-opt:active,
+  .weapon-attr-filter-chip:active,
+  .dc-picker-filter-chip:active{
+    transform:none;
+  }
+  .ggen-fx-toast{
+    opacity:1;
+    transition:none!important;
   }
   .ggen-ripple-wave{
     display:none!important;

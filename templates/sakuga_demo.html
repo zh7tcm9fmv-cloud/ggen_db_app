@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" class="ggen-15 sakuga-demo" data-ui-lang="EN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sakuga feel mock — GGen Eternal Database</title>
+<style>
+@font-face{font-family:'Teko';src:url('/static/font/Teko-ML.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'RobotoMediumNumbers';src:url('/static/font/roboto_medium_numbers.ttf') format('truetype');font-weight:normal;font-style:normal;font-display:swap}
+html{--font-body:'RobotoMediumNumbers',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--font-hud:Teko,sans-serif}
+</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app_shell_bundle.min.css') }}?v={{ app_js_version }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ggen_15.css') }}?v={{ app_js_version }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sakuga_demo.css') }}?v=3">
+</head>
+<body class="sakuga-demo-page">
+<div class="sk-note">
+  <a href="/">← Back</a>
+  <p>Feel mock — Sakuga reactions on GGen HUD chrome. Not on browse. Hard-refresh if CSS looks stale.</p>
+</div>
+
+<main class="sk-site">
+  <div class="sk-brand">
+    <h1>Sakuga × GGen</h1>
+    <span class="sk-tag">HUD twist</span>
+  </div>
+  <p class="sk-lead">Same reactions, quieter faces: chamfer plates, cyan / gold, Teko, no comic drop-shadow. Scenes mimic where these might live — not a component zoo.</p>
+  <p class="sk-perf"><strong>Perf read:</strong> sitewide on every filter / keystroke = yes, that would hurt (RAF canvas + ~45KB per control; toggle alone ~500KB). Sparse confirm / toast / tooltip only = manageable but still not free. Browse stays CSS motion. This page is judgment only.</p>
+
+  <section class="sk-scene">
+    <div class="sk-scene__head">
+      <h2>Browse · filters</h2>
+      <span class="sk-fit sk-fit--maybe">sparse only</span>
+    </div>
+    <div class="sk-scene__body">
+      <p class="sk-hint">Role + event toggle — fine as a demo; wiring this on every chip would tax scroll.</p>
+      <div class="sk-filter-strip">
+        <span class="sk-label">Role</span>
+        <sakuga-radio name="skRole" label="Role" value="attack">
+          <option value="attack">Attack</option>
+          <option value="support">Support</option>
+          <option value="durability">Durability</option>
+        </sakuga-radio>
+      </div>
+      <div class="sk-row" style="margin-top:12px">
+        <sakuga-checkbox>Grand Offensive +100%</sakuga-checkbox>
+      </div>
+    </div>
+  </section>
+
+  <section class="sk-scene">
+    <div class="sk-scene__head">
+      <h2>Detail · Limit Break</h2>
+      <span class="sk-fit sk-fit--yes">best fit</span>
+    </div>
+    <div class="sk-scene__body">
+      <p class="sk-hint">Rare actions — slider + confirm burst once, not every browse paint.</p>
+      <div class="sk-detail-bar">
+        <span class="sk-label">LB</span>
+        <sakuga-slider min="0" max="5" step="1" value="3" unit="" label="Limit Break"></sakuga-slider>
+        <sakuga-button id="skConfirm">Apply</sakuga-button>
+        <sakuga-button variant="secondary">Cancel</sakuga-button>
+        <button type="button" class="sk-plain">Plain</button>
+        <sakuga-tooltip text="Limit Break raises stats and unlocks EX traits.">?</sakuga-tooltip>
+      </div>
+    </div>
+  </section>
+
+  <section class="sk-scene">
+    <div class="sk-scene__head">
+      <h2>Save · toast</h2>
+      <span class="sk-fit sk-fit--yes">best fit</span>
+    </div>
+    <div class="sk-scene__body">
+      <p class="sk-hint">Team Builder / collections save — one streak-in notice.</p>
+      <div class="sk-row">
+        <sakuga-button id="skSave" variant="secondary">Save team</sakuga-button>
+        <sakuga-rating value="0" label="Rate kit"></sakuga-rating>
+      </div>
+      <sakuga-toast id="skToast"></sakuga-toast>
+    </div>
+  </section>
+
+  <section class="sk-scene">
+    <div class="sk-scene__head">
+      <h2>Boot · progress</h2>
+      <span class="sk-fit sk-fit--yes">ok if rare</span>
+    </div>
+    <div class="sk-scene__body">
+      <p class="sk-hint">Cold load bar — click to replay. Do not run alongside browse lists.</p>
+      <sakuga-progress id="skProg" demo label="Database"></sakuga-progress>
+    </div>
+  </section>
+
+  <section class="sk-scene">
+    <div class="sk-scene__head">
+      <h2>Heavy · skip for browse</h2>
+      <span class="sk-fit sk-fit--no">costly</span>
+    </div>
+    <div class="sk-scene__body">
+      <p class="sk-hint">Toggle ≈ 500KB painted frames. Input puffs on every key — bad for search.</p>
+      <div class="sk-row">
+        <span class="sk-label">Skills</span>
+        <sakuga-toggle label="Skills on"></sakuga-toggle>
+      </div>
+      <div class="sk-row">
+        <span class="sk-label">Search</span>
+        <sakuga-input placeholder="Unit name…" label="Search"></sakuga-input>
+      </div>
+      <p class="sk-meta">Tabs omitted — wrong as site nav.</p>
+    </div>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/sakuga/button.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sakuga/checkbox.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sakuga/radio.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sakuga/slider.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sakuga/toggle.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sakuga/input.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sakuga/progress.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sakuga/rating.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sakuga/toast.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sakuga/tooltip.js') }}"></script>
+<script>
+(function () {
+  var FONT = 'Teko, var(--font-hud, sans-serif)';
+  var CH = 'polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)';
+  function paintHosts() {
+    document.querySelectorAll('sakuga-button,sakuga-checkbox,sakuga-radio,sakuga-slider,sakuga-toggle,sakuga-input,sakuga-progress,sakuga-rating,sakuga-toast,sakuga-tooltip').forEach(function (el) {
+      try {
+        var root = el.shadowRoot;
+        if (!root || root.querySelector('style[data-ggen-teko]')) return;
+        var s = document.createElement('style');
+        s.setAttribute('data-ggen-teko', '1');
+        s.textContent = [
+          ':host, :host * { font-family: ' + FONT + ' !important; font-style: normal !important; }',
+          'button, input, label, .btn, .msg, .pct, .val, .tip, .help, .box, .dot, .toast, .prog, .bar { font-family: ' + FONT + ' !important; font-style: normal !important; letter-spacing: 0.05em; }',
+          '.btn, .box, .dot, .toast, .prog, .trk, input { border-radius: 0 !important; box-shadow: none !important; }',
+          '.btn, .box, .toast, input { clip-path: ' + CH + '; }',
+          '.btn { font-weight: 600 !important; font-size: 18px !important; text-transform: uppercase; }',
+          '.pct, .val, .msg, .tip, label { text-transform: uppercase; letter-spacing: 0.05em; }'
+        ].join('\n');
+        root.appendChild(s);
+      } catch (e) {}
+    });
+  }
+
+  var confirm = document.getElementById('skConfirm');
+  if (confirm) confirm.addEventListener('click', function () { if (typeof confirm.done === 'function') confirm.done(); });
+
+  var save = document.getElementById('skSave');
+  var toast = document.getElementById('skToast');
+  if (save && toast) {
+    save.addEventListener('click', function () {
+      if (typeof toast.show === 'function') toast.show('Team saved');
+      if (typeof save.done === 'function') save.done();
+    });
+  }
+
+  if (window.customElements && customElements.whenDefined) {
+    Promise.all([
+      'sakuga-button','sakuga-checkbox','sakuga-radio','sakuga-slider','sakuga-toggle',
+      'sakuga-input','sakuga-progress','sakuga-rating','sakuga-toast','sakuga-tooltip'
+    ].map(function (t) { return customElements.whenDefined(t).catch(function () {}); })).then(function () {
+      paintHosts();
+      setTimeout(paintHosts, 60);
+    });
+  } else {
+    setTimeout(paintHosts, 120);
+  }
+})();
+</script>
+</body>
+</html>

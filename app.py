@@ -23739,6 +23739,18 @@ def theme_demo_page():
     )
 
 
+@app.route('/sakuga-demo')
+def sakuga_demo_page():
+    """Unlisted feel mock — Sakuga reactions on GGen chrome. Not production UI."""
+    return render_template('sakuga_demo.html')
+
+
+@app.route('/motion-demo')
+def motion_demo_page():
+    """Unlisted feel mock — Motion (vanilla) on GGen chrome. Not production UI."""
+    return render_template('motion_demo.html')
+
+
 _PUBLISHED_TIER_MOCKUP_FILE = os.path.join(app_dir, 'data', 'published', 'tier_mockup_v2.json')
 
 
@@ -27576,6 +27588,52 @@ def _dev_lang():
 def develop_page(series_id=None):
     """Development Diagram — SPA tab (same shell as /c /u /s)."""
     return _serve_index()
+
+
+def _develop_content_status_payload(last_seen_fp=''):
+    """Unread Develop trees — fingerprint of series / diagram / piece structure."""
+    idx = _dev_tree_index()
+    parts = []
+    series_count = 0
+    diagram_count = 0
+    piece_count = 0
+    for sid, _row in (idx.get('series_by_id') or {}).items():
+        diags = (idx.get('diagrams_by_series') or {}).get(sid) or []
+        n_diag = len(diags)
+        if n_diag <= 0:
+            continue
+        n_pieces = 0
+        for drow in diags:
+            did = normalize_id(drow.get('Id') or drow.get('id'))
+            n_pieces += len((idx.get('pieces_by_diagram') or {}).get(did) or [])
+        series_count += 1
+        diagram_count += n_diag
+        piece_count += n_pieces
+        parts.append('%s:%d:%d' % (sid, n_diag, n_pieces))
+    parts.sort()
+    content_fp = ''
+    if parts:
+        raw = '|'.join(parts).encode('utf-8')
+        content_fp = hashlib.sha256(raw).hexdigest()[:32]
+    seen_fp = (last_seen_fp or '').strip()
+    has_new = bool(content_fp) and content_fp != seen_fp
+    return {
+        'content_fp': content_fp,
+        'series_count': series_count,
+        'diagram_count': diagram_count,
+        'piece_count': piece_count,
+        'has_new': has_new,
+    }
+
+
+@app.route('/api/develop/status')
+def api_develop_status():
+    """Develop tab unread indicator — new/changed development trees since last visit."""
+    last_seen_fp = request.args.get('last_seen_fp', '')
+    payload = _develop_content_status_payload(last_seen_fp)
+    r = jsonify(payload)
+    r.headers['Cache-Control'] = 'public, max-age=120'
+    return r
 
 
 @app.route('/api/develop/series')
@@ -46317,6 +46375,8 @@ def _robots_txt_body(base):
         'Disallow: /sp-list-preview\n'
         'Disallow: /sp-list-demo\n'
         'Disallow: /theme-demo\n'
+        'Disallow: /sakuga-demo\n'
+        'Disallow: /motion-demo\n'
         'Disallow: /sp-list\n'
         'Disallow: /investment-guide\n'
         'Disallow: /investment-priority\n'

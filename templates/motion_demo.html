@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" class="ggen-15 motion-demo" data-ui-lang="EN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Motion feel mock — GGen Eternal Database</title>
+<style>
+@font-face{font-family:'Teko';src:url('/static/font/Teko-ML.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'RobotoMediumNumbers';src:url('/static/font/roboto_medium_numbers.ttf') format('truetype');font-weight:normal;font-style:normal;font-display:swap}
+html{--font-body:'RobotoMediumNumbers',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--font-hud:Teko,sans-serif}
+</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app_shell_bundle.min.css') }}?v={{ app_js_version }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ggen_15.css') }}?v={{ app_js_version }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/motion_demo.css') }}?v=6">
+</head>
+<body class="motion-demo-page">
+<div class="md-note">
+  <a href="/">← Back</a>
+  <a href="/sakuga-demo">Sakuga mock</a>
+  <p>Shortlist only — morph / reorder / SVG dropped. Hard-refresh.</p>
+</div>
+
+<main class="md-site">
+  <div class="md-brand">
+    <h1>Motion × GGen</h1>
+    <span class="md-tag">explore</span>
+  </div>
+  <p class="md-lead">Shortlist only. Morph / drag-reorder / SVG path removed. Accordion kept with an honest “where it would live” note.</p>
+  <p class="md-callout"><strong>Accordion on this site:</strong> detail already shows EX / Awaken / Reaction open. Real use would be optional collapse for long trait stacks, dense secondary panels (help, stage NPC groups already use <code>&lt;details&gt;</code>), or What’s New / filter “more” — not a must-have if you prefer always-open dossiers.</p>
+
+  <section class="md-scene md-scene--focus">
+    <div class="md-scene__head">
+      <h2>Detail modal</h2>
+      <span class="md-fit md-fit--yes">kept · fixed</span>
+    </div>
+    <div class="md-scene__body">
+      <p class="md-hint">Wash → card → badges. Should stay open now.</p>
+      <button type="button" class="md-btn md-btn--cyan" id="mdOpenDetail">Open unit detail</button>
+    </div>
+  </section>
+
+  <section class="md-scene md-scene--focus">
+    <div class="md-scene__head">
+      <h2>Filter chips</h2>
+      <span class="md-fit md-fit--yes">kept</span>
+    </div>
+    <div class="md-scene__body">
+      <div class="md-row">
+        <button type="button" class="md-chip is-on">Attack</button>
+        <button type="button" class="md-chip">Support</button>
+        <button type="button" class="md-chip">Durability</button>
+        <button type="button" class="md-chip">UR</button>
+        <button type="button" class="md-chip">SSR</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="md-scene md-scene--focus">
+    <div class="md-scene__head">
+      <h2>Save toast</h2>
+      <span class="md-fit md-fit--yes">kept</span>
+    </div>
+    <div class="md-scene__body">
+      <button type="button" class="md-btn md-btn--cyan" id="mdSave">Save team</button>
+    </div>
+  </section>
+
+  <section class="md-scene md-scene--focus">
+    <div class="md-scene__head">
+      <h2>Nav · underline + panel</h2>
+      <span class="md-fit md-fit--yes">kept</span>
+    </div>
+    <div class="md-scene__body">
+      <div class="md-uline-tabs" id="mdUlineTabs" role="tablist">
+        <div class="md-uline md-uline--shared" id="mdSharedUline" aria-hidden="true"></div>
+        <button type="button" class="md-uline-tab is-on" data-tab="characters" role="tab">Characters</button>
+        <button type="button" class="md-uline-tab" data-tab="units" role="tab">Units</button>
+        <button type="button" class="md-uline-tab" data-tab="supporters" role="tab">Supporters</button>
+      </div>
+      <div class="md-panel" id="mdPanel">
+        <h3>Characters</h3>
+        <p>Browse pilots — panel fades out, then back in.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="md-scene md-scene--focus">
+    <div class="md-scene__head">
+      <h2>Team slot · add / remove</h2>
+      <span class="md-fit md-fit--yes">kept</span>
+    </div>
+    <div class="md-scene__body">
+      <div class="md-row">
+        <button type="button" class="md-btn md-btn--cyan" id="mdAddSlot">Add unit</button>
+        <button type="button" class="md-btn" id="mdClearSlots">Clear</button>
+      </div>
+      <div class="md-slots" id="mdSlots" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="md-scene md-scene--focus">
+    <div class="md-scene__head">
+      <h2>Combat Power · count-up</h2>
+      <span class="md-fit md-fit--yes">kept</span>
+    </div>
+    <div class="md-scene__body">
+      <div class="md-row">
+        <button type="button" class="md-btn md-btn--cyan" id="mdRollCp">Roll CP</button>
+        <div class="md-cp"><span class="md-cp__label">CP</span><span class="md-cp__val" id="mdCpVal">128450</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="md-scene">
+    <div class="md-scene__head">
+      <h2>Accordion · optional collapse</h2>
+      <span class="md-fit md-fit--maybe">optional</span>
+    </div>
+    <div class="md-scene__body">
+      <p class="md-hint">Only if we choose to collapse long detail blocks — not replacing always-open trait sheets.</p>
+      <div class="md-acc" data-acc>
+        <button type="button" class="md-acc__btn">EX Ability <span class="md-acc__chev">›</span></button>
+        <div class="md-acc__panel">
+          <div class="md-acc__inner">When Vigor is Max, increase damage dealt by Beam weapons. Mock copy only.</div>
+        </div>
+      </div>
+      <div class="md-acc" data-acc>
+        <button type="button" class="md-acc__btn">Awaken <span class="md-acc__chev">›</span></button>
+        <div class="md-acc__panel">
+          <div class="md-acc__inner">At Limit Break 3+, unlock additional trait text. Mock copy only.</div>
+        </div>
+      </div>
+      <div class="md-acc" data-acc>
+        <button type="button" class="md-acc__btn">Reaction <span class="md-acc__chev">›</span></button>
+        <div class="md-acc__panel">
+          <div class="md-acc__inner">Support attack / counter lines would expand here without layout jump.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="md-modal-root" id="mdModal" aria-hidden="true">
+  <div class="md-modal-wash" id="mdWash"></div>
+  <div class="md-modal-card" id="mdModalCard" role="dialog" aria-modal="true" aria-labelledby="mdModalTitle">
+    <h3 id="mdModalTitle">Unit detail</h3>
+    <p>Should stay visible after the enter sequence.</p>
+    <div class="md-modal-badges" id="mdModalBadges">
+      <span class="md-badge">UR</span>
+      <span class="md-badge">Attack</span>
+      <span class="md-badge">EX</span>
+    </div>
+    <button type="button" class="md-btn" id="mdCloseDetail">Close</button>
+  </div>
+</div>
+
+<div class="md-toast-host" id="mdToastHost" aria-live="polite"></div>
+
+<script type="module" src="{{ url_for('static', filename='js/motion_demo.js') }}?v=6"></script>
+</body>
+</html>

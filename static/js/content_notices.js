@@ -4,6 +4,7 @@
   const WHATS_NEW_SEEN_KEY = 'ggen_whats_new_seen';
   const LATEST_RELEASE_SEEN_KEY = 'ggen_latest_release_seen';
   const STAGES_CATALOG_SEEN_KEY = 'ggen_stages_catalog_seen';
+  const DEVELOP_SEEN_KEY = 'ggen_develop_seen';
   const KOFI_NOTICE_SEEN_KEY = 'ggen_kofi_notice_seen';
   const PAGE_VISITS_KEY = 'ggen_page_visits';
   const COLLECTIONS_OWNED_KEY = 'ggen_collections_v1';
@@ -46,6 +47,7 @@
     latestRelease: null,
     whatsNew: null,
     stagesCatalog: null,
+    develop: null,
     btVoteLoaded: false,
     btBanners: null,
     btVotePools: null,
@@ -429,6 +431,13 @@
     syncOverflowHints();
   }
 
+  function updateDevelopNotice(show) {
+    const tab = document.getElementById('navDevelopTab');
+    if (tab) tab.classList.add('ui-notice-anchor');
+    setNotice(tab, show);
+    syncOverflowHints();
+  }
+
   function updateWhatsNewNotice(show) {
     document.querySelectorAll('.btn-whats-new').forEach((btn) => setNotice(btn, show));
     syncOverflowHints();
@@ -521,6 +530,7 @@
       !!(state.gameNews && state.gameNews.has_new) ||
       !!(state.latestRelease && state.latestRelease.has_new) ||
       !!(state.whatsNew && state.whatsNew.has_new) ||
+      !!(state.develop && state.develop.has_new) ||
       stagesCatalogHasNew() ||
       btUserNeedsVoteNotice() ||
       hasUnreadPageVisitNotices() ||
@@ -684,6 +694,47 @@
     }
   }
 
+  async function bootstrapDevelop() {
+    const tab = document.getElementById('navDevelopTab');
+    if (tab) tab.classList.add('ui-notice-anchor');
+    ensureNoticeFlare(tab);
+    const seen = readGlobalSeen(DEVELOP_SEEN_KEY);
+    try {
+      const r = await fetch(
+        '/api/develop/status?last_seen_fp=' + encodeURIComponent(seen.fp || ''),
+        { credentials: 'same-origin', cache: 'no-store' }
+      );
+      if (!r.ok) {
+        updateDevelopNotice(false);
+        return;
+      }
+      const d = await r.json();
+      state.develop = d;
+      updateDevelopNotice(!!d.has_new);
+      refreshHomeAggregate();
+    } catch (_) {
+      updateDevelopNotice(false);
+    }
+  }
+
+  async function markDevelopSeen() {
+    try {
+      const r = await fetch('/api/develop/status', {
+        credentials: 'same-origin',
+        cache: 'no-store',
+      });
+      if (!r.ok) return;
+      const d = await r.json();
+      writeGlobalSeen(DEVELOP_SEEN_KEY, {
+        at: Date.now(),
+        fp: String(d.content_fp || ''),
+      });
+      state.develop = Object.assign({}, d, { has_new: false });
+      updateDevelopNotice(false);
+      refreshHomeAggregate();
+    } catch (_) {}
+  }
+
   async function markStagesCatalogSeen() {
     try {
       const r = await fetch('/api/stages/status', { credentials: 'same-origin', cache: 'no-store' });
@@ -806,6 +857,7 @@
         ev.key === WHATS_NEW_SEEN_KEY ||
         ev.key === LATEST_RELEASE_SEEN_KEY ||
         ev.key === STAGES_CATALOG_SEEN_KEY ||
+        ev.key === DEVELOP_SEEN_KEY ||
         ev.key === KOFI_NOTICE_SEEN_KEY ||
         ev.key === PAGE_VISITS_KEY ||
         ev.key === COLLECTIONS_OWNED_KEY ||
@@ -832,6 +884,7 @@
       bootstrapLatestRelease(),
       bootstrapWhatsNew(),
       bootstrapStagesCatalog(),
+      bootstrapDevelop(),
       bootstrapBtVotes(state.lang),
       bootstrapKofiNotice(),
     ]);
@@ -846,11 +899,13 @@
     bootstrapLatestRelease,
     bootstrapWhatsNew,
     bootstrapStagesCatalog,
+    bootstrapDevelop,
     bootstrapBtVotes,
     markGameNewsSeenForLang,
     markLatestReleaseSeen,
     markWhatsNewSeen,
     markStagesCatalogSeen,
+    markDevelopSeen,
     markKofiNoticeSeen,
     markKofiPostSeen,
     bootstrapKofiNotice,
@@ -861,6 +916,7 @@
     refreshStagesNavNotice,
     refreshSpecialOpsButtonNotices,
     updateStagesCatalogNotice,
+    updateDevelopNotice,
     updateBtVoteNotices,
     updateCollectionsCensusNotice,
     markCollectionsCensusSubmitted,
@@ -875,6 +931,7 @@
     WHATS_NEW_SEEN_KEY,
     LATEST_RELEASE_SEEN_KEY,
     STAGES_CATALOG_SEEN_KEY,
+    DEVELOP_SEEN_KEY,
     KOFI_NOTICE_SEEN_KEY,
     KOFI_POST_SEEN_KEY: KOFI_NOTICE_SEEN_KEY,
     PAGE_VISITS_KEY,
