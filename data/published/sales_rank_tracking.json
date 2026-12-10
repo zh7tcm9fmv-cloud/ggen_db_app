@@ -1,47 +1,12 @@
 {
   "v": 1,
-  "saved_ms": 1796867831833,
+  "saved_ms": 1796868446654,
   "meta": {
-    "last_ok_ms": 1796867765597,
+    "last_ok_ms": 1796868386838,
     "last_err": "",
     "started_ms": 1793557196594
   },
   "samples": [
-    {
-      "t": 1796522323972,
-      "countries": {
-        "hk": {
-          "overall": 16,
-          "games": 9,
-          "gamei_today": 16
-        },
-        "mo": {
-          "overall": 7,
-          "games": 6,
-          "gamei_today": null
-        },
-        "tw": {
-          "overall": null,
-          "games": null,
-          "gamei_today": 161
-        },
-        "jp": {
-          "overall": 83,
-          "games": 46,
-          "gamei_today": 83
-        },
-        "sg": {
-          "overall": null,
-          "games": null,
-          "gamei_today": 399
-        },
-        "kr": {
-          "overall": null,
-          "games": null,
-          "gamei_today": 242
-        }
-      }
-    },
     {
       "t": 1796522933253,
       "countries": {
@@ -20114,6 +20079,41 @@
           "overall": null,
           "games": null,
           "gamei_today": 208
+        },
+        "jp": {
+          "overall": 80,
+          "games": 44,
+          "gamei_today": 81
+        },
+        "sg": {
+          "overall": null,
+          "games": null,
+          "gamei_today": 367
+        },
+        "kr": {
+          "overall": null,
+          "games": null,
+          "gamei_today": 333
+        }
+      }
+    },
+    {
+      "t": 1796868386838,
+      "countries": {
+        "hk": {
+          "overall": 22,
+          "games": 12,
+          "gamei_today": 22
+        },
+        "mo": {
+          "overall": 21,
+          "games": 12,
+          "gamei_today": null
+        },
+        "tw": {
+          "overall": null,
+          "games": null,
+          "gamei_today": 210
         },
         "jp": {
           "overall": 80,
