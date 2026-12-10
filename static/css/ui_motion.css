@@ -568,16 +568,13 @@ input[type=range].ui-range.ui-range-snap::-moz-range-thumb{
   transition:var(--motion-interactive),box-shadow var(--motion-dur-standard) var(--motion-ease-enter)!important;
 }
 
-/* —— Detail overlay wash: CSS opacity only (holo-safe; never transform #modalContent) —— */
-@keyframes ggen-detail-wash-in{
-  from{opacity:0}
-  to{opacity:1}
-}
+/* Detail overlay enter: instant (wash fade made dossier feel slower to appear).
+   Soft content land stays on #detailInner children only (~180ms crossfade). */
 #detailModal.modal-overlay.active:not(.is-detail-wash):not(.is-detail-wash-out):not(.is-detail-exiting){
-  animation:ggen-detail-wash-in var(--motion-dur-modal) var(--motion-ease-enter) both!important;
+  animation:none!important;
 }
 
-/* —— Lazy Motion FX toast host (created on first toast; not on cold browse) —— */
+/* —— FX toast / TB slot: CSS only (no CDN; never on detail open) —— */
 .ggen-fx-toast-host{
   position:fixed;
   right:max(16px,env(safe-area-inset-right,0px));
@@ -602,9 +599,24 @@ input[type=range].ui-range.ui-range-snap::-moz-range-thumb{
   letter-spacing:.04em;
   box-shadow:0 8px 24px rgba(0,0,0,.45);
   opacity:0;
+  transform:translate3d(0,10px,0);
+  transition:opacity var(--motion-dur-standard) var(--motion-ease-enter),transform var(--motion-dur-standard) var(--motion-ease-enter);
 }
 .ggen-fx-toast.is-on{
   opacity:1;
+  transform:translate3d(0,0,0);
+}
+.ggen-fx-toast.is-out{
+  opacity:0;
+  transform:translate3d(0,6px,0);
+  transition:opacity 180ms var(--motion-ease-exit),transform 180ms var(--motion-ease-exit);
+}
+@keyframes ggen-fx-slot-enter{
+  from{opacity:0;transform:translate3d(0,6px,0) scale(0.96)}
+  to{opacity:1;transform:none}
+}
+.tb-slot.ggen-fx-slot-enter{
+  animation:ggen-fx-slot-enter var(--motion-dur-standard) var(--motion-ease-enter) both;
 }
 
 /* —— Search spotlight: Corporate enter —— */
@@ -962,9 +974,15 @@ body:not(.tm-page):not(.dm-page).nav-tabs-overlay-freeze #navTabsShell{
   .dc-picker-filter-chip:active{
     transform:none;
   }
-  .ggen-fx-toast{
+  .ggen-fx-toast,
+  .ggen-fx-toast.is-on,
+  .ggen-fx-toast.is-out{
     opacity:1;
+    transform:none;
     transition:none!important;
+  }
+  .tb-slot.ggen-fx-slot-enter{
+    animation:none!important;
   }
   .ggen-ripple-wave{
     display:none!important;
