@@ -31,6 +31,13 @@ const VIDEO_HASH_SUFFIX = window.__GGEN_VIDEO_HASH_SUFFIX__ != null ? String(win
 const VIDEO_UNIT_SUBDIR = String(window.__GGEN_VIDEO_UNIT_SUBDIR__ || 'unit').replace(/^\/+|\/+$/g, '');
 const VIDEO_PROXY_ENABLED = window.__GGEN_VIDEO_PROXY__ === true;
 const GAME_IMAGES_USE_CDN = window.__GGEN_GAME_IMAGES_USE_CDN__ !== false && !!(IMAGE_CDN || window.__GGEN_GAME_IMAGES_USE_CDN__);
+/* Bust browser HTTP cache for /api/units|/api/characters after a local MasterData
+ * reload. Those list APIs are public max-age=3600; identical URLs keep the pre-MD
+ * roster (e.g. /cal "over" missing Over.on EX) until the hour expires. */
+function _ggenCatalogCacheBust(){
+const c=(typeof window!=='undefined'&&window.__GGEN_CATALOG_VERSION__)||'';
+return c?('&c='+encodeURIComponent(String(c))):'';
+}
 function _isBlockedMediaUrl(u) {
     if (!u) return true;
     const s = String(u).trim();
@@ -2988,8 +2995,8 @@ openTagModal(tags,op,view,{source:source});
 return true;
 }
 
-function buildCharactersListUrl(p,pp,sp,cond){const s=S.characters;const q=document.getElementById('charFilter').value.trim();const roleQ=getRoleQuerySuffix('char');const rq=getRarityQuerySuffix('char');const stQ=listStatQChar(!!sp,!!cond);const srcQ=getSourceQuerySuffix('char');const linQ=getLineageQuerySuffix('char');const linOp=getLineageOpSuffix('char');const serQ=getSeriesQuerySuffix('char');const serOp=getSeriesOpSuffix('char');const skillQ=getSkillOrAbilityQuerySuffix('char');const skOp=getCharSkillOpSuffix();const abilQ=getAbilityQuerySuffix('char');const traitOp=getCharTraitAbilityOpSuffix();const gsQ=getListViewMode('characters')==='grid'&&getListGridVariant('characters')===2?'&grid_skills=1':'';const chainQ=browseSortChainQuery('characters');return`/api/characters?lang=${S.lang}&page=${p}&per_page=${pp}&sort=${s.sort}&dir=${s.dir}&lsv=${BROWSE_LIST_SORT_SEMVER}&q=${encodeURIComponent(q)}${roleQ}${rq}${stQ}${srcQ}${linQ}${linOp}${serQ}${serOp}${skillQ}${skOp}${abilQ}${traitOp}${gsQ}${chainQ}`}
-function buildUnitsListApiUrl(p,pp,sp,ssp,cond,pilotCond){const s=S.units;const qRaw=document.getElementById('unitFilter').value.trim();const qApi=expandUnitSearchQuery(qRaw);const roleQ=getRoleQuerySuffix('unit');const rq=getRarityQuerySuffix('unit');const stQ=listStatQUnit(!!sp,!!ssp,!!cond,!!pilotCond,!!S.listUnitSkill);const srcQ=getSourceQuerySuffix('unit');const terrQ=getUnitTerrainQuerySuffix();const movQ=getUnitMovQuerySuffix();const terrOp=getTerrainOpSuffix();const aeQ=getUnitAbilityEffectQuerySuffix();const aeOp=getAbilityEffectOpSuffix();const debQ=getUnitWeaponDebuffQuerySuffix();const debOp=getWeaponDebuffOpSuffix();const waQ=getUnitWeaponAttrSetQuerySuffix();const waOp=getWeaponAttrSetOpSuffix();const wrQ=getUnitWeaponRangeQuerySuffix();const wrOp=getWeaponRangeOpSuffix();const wrnmQ=getUnitWeaponRangeNonMapQuerySuffix();const wrnmOp=getWeaponRangeNonMapOpSuffix();const wrnmSex=S.listUnitWeaponRangeNonMapSspExOnly?'&weapon_range_non_map_ssp_ex=1':'';const mwrQ=getUnitMapWeaponRangeQuerySuffix();const mwrOp=getMapWeaponRangeOpSuffix();const mechQ=getUnitMechanismQuerySuffix();const mechOp=getMechanismOpSuffix();const linQ=getLineageQuerySuffix('unit');const linOp=getLineageOpSuffix('unit');const serQ=getSeriesQuerySuffix('unit');const serOp=getSeriesOpSuffix('unit');const abQ=getSkillOrAbilityQuerySuffix('unit');const abOp=getUnitBrowseAbilityOpSuffix();const gsU=getListViewMode('units')==='grid'&&getListGridVariant('units')===2?'&grid_skills=1':'';const chainQ=browseSortChainQuery('units');return`/api/units?lang=${S.lang}&page=${p}&per_page=${pp}&sort=${s.sort}&dir=${s.dir}&lsv=${BROWSE_LIST_SORT_SEMVER}&q=${encodeURIComponent(qApi)}${roleQ}${rq}${stQ}${srcQ}${terrQ}${terrOp}${movQ}${aeQ}${aeOp}${debQ}${debOp}${waQ}${waOp}${wrQ}${wrOp}${wrnmQ}${wrnmOp}${wrnmSex}${mwrQ}${mwrOp}${mechQ}${mechOp}${linQ}${linOp}${serQ}${serOp}${abQ}${abOp}${gsU}${chainQ}`}
+function buildCharactersListUrl(p,pp,sp,cond){const s=S.characters;const q=document.getElementById('charFilter').value.trim();const roleQ=getRoleQuerySuffix('char');const rq=getRarityQuerySuffix('char');const stQ=listStatQChar(!!sp,!!cond);const srcQ=getSourceQuerySuffix('char');const linQ=getLineageQuerySuffix('char');const linOp=getLineageOpSuffix('char');const serQ=getSeriesQuerySuffix('char');const serOp=getSeriesOpSuffix('char');const skillQ=getSkillOrAbilityQuerySuffix('char');const skOp=getCharSkillOpSuffix();const abilQ=getAbilityQuerySuffix('char');const traitOp=getCharTraitAbilityOpSuffix();const gsQ=getListViewMode('characters')==='grid'&&getListGridVariant('characters')===2?'&grid_skills=1':'';const chainQ=browseSortChainQuery('characters');return`/api/characters?lang=${S.lang}&page=${p}&per_page=${pp}&sort=${s.sort}&dir=${s.dir}&lsv=${BROWSE_LIST_SORT_SEMVER}&q=${encodeURIComponent(q)}${roleQ}${rq}${stQ}${srcQ}${linQ}${linOp}${serQ}${serOp}${skillQ}${skOp}${abilQ}${traitOp}${gsQ}${chainQ}${_ggenCatalogCacheBust()}`}
+function buildUnitsListApiUrl(p,pp,sp,ssp,cond,pilotCond){const s=S.units;const qRaw=document.getElementById('unitFilter').value.trim();const qApi=expandUnitSearchQuery(qRaw);const roleQ=getRoleQuerySuffix('unit');const rq=getRarityQuerySuffix('unit');const stQ=listStatQUnit(!!sp,!!ssp,!!cond,!!pilotCond,!!S.listUnitSkill);const srcQ=getSourceQuerySuffix('unit');const terrQ=getUnitTerrainQuerySuffix();const movQ=getUnitMovQuerySuffix();const terrOp=getTerrainOpSuffix();const aeQ=getUnitAbilityEffectQuerySuffix();const aeOp=getAbilityEffectOpSuffix();const debQ=getUnitWeaponDebuffQuerySuffix();const debOp=getWeaponDebuffOpSuffix();const waQ=getUnitWeaponAttrSetQuerySuffix();const waOp=getWeaponAttrSetOpSuffix();const wrQ=getUnitWeaponRangeQuerySuffix();const wrOp=getWeaponRangeOpSuffix();const wrnmQ=getUnitWeaponRangeNonMapQuerySuffix();const wrnmOp=getWeaponRangeNonMapOpSuffix();const wrnmSex=S.listUnitWeaponRangeNonMapSspExOnly?'&weapon_range_non_map_ssp_ex=1':'';const mwrQ=getUnitMapWeaponRangeQuerySuffix();const mwrOp=getMapWeaponRangeOpSuffix();const mechQ=getUnitMechanismQuerySuffix();const mechOp=getMechanismOpSuffix();const linQ=getLineageQuerySuffix('unit');const linOp=getLineageOpSuffix('unit');const serQ=getSeriesQuerySuffix('unit');const serOp=getSeriesOpSuffix('unit');const abQ=getSkillOrAbilityQuerySuffix('unit');const abOp=getUnitBrowseAbilityOpSuffix();const gsU=getListViewMode('units')==='grid'&&getListGridVariant('units')===2?'&grid_skills=1':'';const chainQ=browseSortChainQuery('units');return`/api/units?lang=${S.lang}&page=${p}&per_page=${pp}&sort=${s.sort}&dir=${s.dir}&lsv=${BROWSE_LIST_SORT_SEMVER}&q=${encodeURIComponent(qApi)}${roleQ}${rq}${stQ}${srcQ}${terrQ}${terrOp}${movQ}${aeQ}${aeOp}${debQ}${debOp}${waQ}${waOp}${wrQ}${wrOp}${wrnmQ}${wrnmOp}${wrnmSex}${mwrQ}${mwrOp}${mechQ}${mechOp}${linQ}${linOp}${serQ}${serOp}${abQ}${abOp}${gsU}${chainQ}${_ggenCatalogCacheBust()}`}
 function loadPersistedListView(){const def={characters:'grid',units:'grid',supporters:'grid',stages:'grid',modifications:'grid'};try{const s=localStorage.getItem('ggen_list_view');if(s){const o=JSON.parse(s);Object.keys(def).forEach(k=>{if(o[k]==='grid'||o[k]==='table')def[k]=o[k]})}}catch(e){}S.listView=def}
 function persistListView(){try{localStorage.setItem('ggen_list_view',JSON.stringify(S.listView))}catch(e){}}
 function getListViewMode(tab){if(tab==='stages')return'grid';return(S.listView&&S.listView[tab])||'grid'}
@@ -3973,16 +3980,16 @@ function bindUnitLbVideoDelegation(){
     if(t.closest('.unit-gacha-pull-video-btn,.unit-lb-video-btn,.unit-best-pilot-btn'))ev.stopPropagation();
   },true);
 }
-function _btSessionCacheKey(lang){return'ggen_bt_cache_v22_'+String(lang||'EN')}
+function _btSessionCacheKey(lang){return'ggen_bt_cache_v23_'+String(lang||'EN')}
 function _btReadSessionCache(lang){try{const raw=sessionStorage.getItem(_btSessionCacheKey(lang));if(!raw)return null;const data=JSON.parse(raw);if(!data||!Array.isArray(data.banners))return null;return data}catch(_){return null}}
 function _btWriteSessionCache(lang,data){try{if(!data||!Array.isArray(data.banners))return;const key=_btSessionCacheKey(lang);const payload=JSON.stringify(data);const w=()=>{try{sessionStorage.setItem(key,payload)}catch(_){}};if(window.requestIdleCallback)requestIdleCallback(w,{timeout:4000});else setTimeout(w,0)}catch(_){}}
 function _btApplyVotePayload(vd){if(!vd||typeof vd!=='object')return;S.btVoteTotals=vd.totals||{};S.btVoteMine=vd.mine||{};if(Array.isArray(vd.vote_pools))S._btVotePools=vd.vote_pools;S._btVoteStatusLoaded=true}
 function _btConsumeBootFetch(cacheKey){const boot=window.__GGEN_BT_BOOT__;if(!boot||boot.cacheKey!==cacheKey)return null;window.__GGEN_BT_BOOT__=null;return boot}
-async function loadBannerTimeline(){const root=document.getElementById('bannerTimelineRoot');const load=document.getElementById('bannerTimelineLoading');if(!root)return;if(S.currentTab==='banner_timeline')armScrollTopFabBaseline();const cacheKey=S.lang+'|drl23';const hideLoad=()=>{if(load)load.style.display='none'};const softKeep=!!(S._softListReload&&root.childNodes&&root.childNodes.length);if(S._softListReload)S._softListReload=0;if(S.btCacheKey!==cacheKey)S._btShowAll=false;if(S.btCacheKey===cacheKey&&S.btCacheData){renderBannerTimeline(S.btCacheData);updateBtVoteNotices();void fetchBtVoteTotals().then(()=>{if(S.currentTab==='banner_timeline'){renderBannerTimeline(S.btCacheData);updateBtVoteNotices()}});return}const sessionHit=_btReadSessionCache(S.lang);if(sessionHit){S.btCacheKey=cacheKey;S.btCacheData=sessionHit;renderBannerTimeline(sessionHit);updateBtVoteNotices();/* Background refresh — same UI; no spinner. */void(async()=>{try{const boot=_btConsumeBootFetch(cacheKey);const[data,vd]=boot?[await boot.timeline,await boot.votes]:await Promise.all([fetch('/api/banner_timeline?lang='+encodeURIComponent(S.lang)+'&sv=23',{credentials:'same-origin'}).then(r=>r.ok?r.json():null),fetch('/api/banner_timeline/votes?lang='+encodeURIComponent(S.lang),{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]);if(data&&Array.isArray(data.banners)){S.btCacheKey=cacheKey;S.btCacheData=data;_btWriteSessionCache(S.lang,data);if(S.currentTab==='banner_timeline')renderBannerTimeline(data)}_btApplyVotePayload(vd);if(S.currentTab==='banner_timeline')updateBtVoteNotices()}catch(_){}})();return}let showTimer=null;const armSpinner=()=>{if(softKeep)return;if(load)showTimer=setTimeout(()=>{if(load)load.style.display='flex'},100)};try{armSpinner();const boot=_btConsumeBootFetch(cacheKey);let data=null,vd=null;if(boot){[data,vd]=await Promise.all([boot.timeline,boot.votes])}else{const[r1,r2]=await Promise.all([fetch('/api/banner_timeline?lang='+encodeURIComponent(S.lang)+'&sv=23',{credentials:'same-origin'}),fetch('/api/banner_timeline/votes?lang='+encodeURIComponent(S.lang),{credentials:'same-origin',cache:'no-store'})]);if(!r1.ok)throw new Error('HTTP '+r1.status);data=await r1.json();if(r2.ok)vd=await r2.json()}if(showTimer)clearTimeout(showTimer);if(!data||!Array.isArray(data.banners))throw new Error('empty timeline');S.btCacheKey=cacheKey;S.btCacheData=data;_btWriteSessionCache(S.lang,data);_btApplyVotePayload(vd);renderBannerTimeline(data);updateBtVoteNotices()}catch(e){if(showTimer)clearTimeout(showTimer);S.btCacheKey=null;S.btCacheData=null;root.innerHTML='<div class="empty-state"><div class="empty-state-text">'+esc(String(e))+'</div></div>';requestAnimationFrame(()=>{armScrollTopFabBaseline();updateScrollTopFabVisibility()})}finally{hideLoad()}}
-function prefetchBannerTimeline(){const cacheKey=S.lang+'|drl23';if(S.btCacheKey===cacheKey&&S.btCacheData)return;if(S._btPrefetchInflight===cacheKey)return;S._btPrefetchInflight=cacheKey;fetch('/api/banner_timeline?lang='+encodeURIComponent(S.lang)+'&sv=23',{credentials:'same-origin',priority:'low'}).then(r=>r.ok?r.json():null).then(data=>{if(!data||!Array.isArray(data.banners))return;if(S.btCacheKey===cacheKey&&S.btCacheData)return;S.btCacheKey=cacheKey;S.btCacheData=data;/* Do NOT JSON.stringify into sessionStorage here — that freezes /u detail opens right after browse paint. Session write only from loadBannerTimeline. */}).catch(()=>{}).finally(()=>{if(S._btPrefetchInflight===cacheKey)S._btPrefetchInflight=null})}
+async function loadBannerTimeline(){const root=document.getElementById('bannerTimelineRoot');const load=document.getElementById('bannerTimelineLoading');if(!root)return;if(S.currentTab==='banner_timeline')armScrollTopFabBaseline();const cacheKey=S.lang+'|drl24';const hideLoad=()=>{if(load)load.style.display='none'};const softKeep=!!(S._softListReload&&root.childNodes&&root.childNodes.length);if(S._softListReload)S._softListReload=0;if(S.btCacheKey!==cacheKey)S._btShowAll=false;if(S.btCacheKey===cacheKey&&S.btCacheData){renderBannerTimeline(S.btCacheData);updateBtVoteNotices();void fetchBtVoteTotals().then(()=>{if(S.currentTab==='banner_timeline'){renderBannerTimeline(S.btCacheData);updateBtVoteNotices()}});return}const sessionHit=_btReadSessionCache(S.lang);if(sessionHit){S.btCacheKey=cacheKey;S.btCacheData=sessionHit;renderBannerTimeline(sessionHit);updateBtVoteNotices();/* Background refresh — same UI; no spinner. */void(async()=>{try{const boot=_btConsumeBootFetch(cacheKey);const[data,vd]=boot?[await boot.timeline,await boot.votes]:await Promise.all([fetch('/api/banner_timeline?lang='+encodeURIComponent(S.lang)+'&sv=24',{credentials:'same-origin'}).then(r=>r.ok?r.json():null),fetch('/api/banner_timeline/votes?lang='+encodeURIComponent(S.lang),{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]);if(data&&Array.isArray(data.banners)){S.btCacheKey=cacheKey;S.btCacheData=data;_btWriteSessionCache(S.lang,data);if(S.currentTab==='banner_timeline')renderBannerTimeline(data)}_btApplyVotePayload(vd);if(S.currentTab==='banner_timeline')updateBtVoteNotices()}catch(_){}})();return}let showTimer=null;const armSpinner=()=>{if(softKeep)return;if(load)showTimer=setTimeout(()=>{if(load)load.style.display='flex'},100)};try{armSpinner();const boot=_btConsumeBootFetch(cacheKey);let data=null,vd=null;if(boot){[data,vd]=await Promise.all([boot.timeline,boot.votes])}else{const[r1,r2]=await Promise.all([fetch('/api/banner_timeline?lang='+encodeURIComponent(S.lang)+'&sv=24',{credentials:'same-origin'}),fetch('/api/banner_timeline/votes?lang='+encodeURIComponent(S.lang),{credentials:'same-origin',cache:'no-store'})]);if(!r1.ok)throw new Error('HTTP '+r1.status);data=await r1.json();if(r2.ok)vd=await r2.json()}if(showTimer)clearTimeout(showTimer);if(!data||!Array.isArray(data.banners))throw new Error('empty timeline');S.btCacheKey=cacheKey;S.btCacheData=data;_btWriteSessionCache(S.lang,data);_btApplyVotePayload(vd);renderBannerTimeline(data);updateBtVoteNotices()}catch(e){if(showTimer)clearTimeout(showTimer);S.btCacheKey=null;S.btCacheData=null;root.innerHTML='<div class="empty-state"><div class="empty-state-text">'+esc(String(e))+'</div></div>';requestAnimationFrame(()=>{armScrollTopFabBaseline();updateScrollTopFabVisibility()})}finally{hideLoad()}}
+function prefetchBannerTimeline(){const cacheKey=S.lang+'|drl24';if(S.btCacheKey===cacheKey&&S.btCacheData)return;if(S._btPrefetchInflight===cacheKey)return;S._btPrefetchInflight=cacheKey;fetch('/api/banner_timeline?lang='+encodeURIComponent(S.lang)+'&sv=24',{credentials:'same-origin',priority:'low'}).then(r=>r.ok?r.json():null).then(data=>{if(!data||!Array.isArray(data.banners))return;if(S.btCacheKey===cacheKey&&S.btCacheData)return;S.btCacheKey=cacheKey;S.btCacheData=data;/* Do NOT JSON.stringify into sessionStorage here — that freezes /u detail opens right after browse paint. Session write only from loadBannerTimeline. */}).catch(()=>{}).finally(()=>{if(S._btPrefetchInflight===cacheKey)S._btPrefetchInflight=null})}
 function bindBannerTimelineNavPrefetch(){const tab=document.getElementById('navBannerTimelineTab');if(!tab||tab.dataset.btPrefetchBound==='1')return;tab.dataset.btPrefetchBound='1';tab.addEventListener('pointerenter',prefetchBannerTimeline,{passive:true});tab.addEventListener('pointerdown',prefetchBannerTimeline,{passive:true});tab.addEventListener('focus',prefetchBannerTimeline)}
 function scheduleBrowseVisibleDetailPrefetchFromBrowse(){try{const tab=S.currentTab;let root=null;if(tab==='units')root=document.getElementById('unitList')||document.getElementById('panel-units');else if(tab==='characters')root=document.getElementById('charList')||document.getElementById('panel-characters');else if(tab==='supporters')root=document.getElementById('suppList')||document.getElementById('panel-supporters');if(root)scheduleBrowseVisibleDetailPrefetch(root);}catch(_){}}
-function scheduleBannerTimelineIdlePrefetch(){if(S._btIdlePrefetchArmed)return;S._btIdlePrefetchArmed=1;const go=()=>{try{if(S.currentTab==='banner_timeline')return;if(S.btCacheKey===(S.lang+'|drl23')&&S.btCacheData)return;const dm=document.getElementById('detailModal');if(dm&&dm.classList.contains('active')){S._btIdlePrefetchArmed=0;setTimeout(()=>scheduleBannerTimelineIdlePrefetch(),8000);return}prefetchBannerTimeline()}catch(_){}};/* After portrait/detail bandwidth window — never race /u /c opens (Oct 2026). */if(window.requestIdleCallback)requestIdleCallback(go,{timeout:12000});else setTimeout(go,8000)}
+function scheduleBannerTimelineIdlePrefetch(){if(S._btIdlePrefetchArmed)return;S._btIdlePrefetchArmed=1;const go=()=>{try{if(S.currentTab==='banner_timeline')return;if(S.btCacheKey===(S.lang+'|drl24')&&S.btCacheData)return;const dm=document.getElementById('detailModal');if(dm&&dm.classList.contains('active')){S._btIdlePrefetchArmed=0;setTimeout(()=>scheduleBannerTimelineIdlePrefetch(),8000);return}prefetchBannerTimeline()}catch(_){}};/* After portrait/detail bandwidth window — never race /u /c opens (Oct 2026). */if(window.requestIdleCallback)requestIdleCallback(go,{timeout:12000});else setTimeout(go,8000)}
 function mlTerrainLabel(name){const m={Space:'terrain_space',Atmospheric:'terrain_atmo',Ground:'terrain_ground',Land:'terrain_ground',Sea:'terrain_sea',Underwater:'terrain_underwater'};return t(m[name]||'terrain')}
 function mlFmtTerrainPrimary(terrain){return t('ml_stage_label').replace('{terrain}',esc(mlTerrainLabel(terrain)||terrain))}
 function mlStatusLabel(st){if(st==='active')return t('ml_status_active');if(st==='upcoming')return t('ml_status_upcoming');return t('ml_status_ended')}
@@ -14997,7 +15004,7 @@ if(!q){body.innerHTML=`<div style="padding:24px;text-align:center;color:var(--te
 body.innerHTML='<div class="loading-overlay"><div class="spinner"></div></div>';
 try{
 const base=S.compareType==='character'?'/api/characters':'/api/units';
-const r=await fetch(`${base}?lang=${S.lang}&page=1&per_page=100&sort=rarity&dir=desc&q=${encodeURIComponent(q)}`);
+const r=await fetch(`${base}?lang=${S.lang}&page=1&per_page=100&sort=rarity&dir=desc&q=${encodeURIComponent(q)}${_ggenCatalogCacheBust()}`,{cache:'no-store',credentials:'same-origin'});
 const d=await r.json();
 const items=d.rows||[];
 if(!items.length){body.innerHTML='<div style="padding:20px;text-align:center;color:var(--text-muted)">No results</div>';return}
@@ -20488,7 +20495,9 @@ const terr=_tbTerrainQuery();
 const lang=S.lang;
 try{
 try{await waitForBrowseReady(90000)}catch(_){}
-const charP=fetchJsonWithWarmupRetry(`/api/characters?lang=${lang}&page=1&per_page=100&sort=rarity&dir=desc&q=`).then(r=>r.data).then(d=>{
+/* Catalog bust on TB prime — same max-age trap as /cal picker. */
+const _tbCat=_ggenCatalogCacheBust();
+const charP=fetchJsonWithWarmupRetry(`/api/characters?lang=${lang}&page=1&per_page=100&sort=rarity&dir=desc&q=${encodeURIComponent('')}${_tbCat}`).then(r=>r.data).then(d=>{
 const rows=_tbSortPickerEntityRows(d.rows||[]);
 S._tbPickerRowCache=S._tbPickerRowCache||{};
 S._tbPickerRowCache.character={key:_tbPickerCharCacheKey(),rows};
@@ -20498,7 +20507,7 @@ const sup=S.tb.supBySide[side];
 const bq=sup&&sup.id?String(sup.id):'';
 const boostQ=bq?'&tb_boost_supporter='+encodeURIComponent(bq):'';
 const pp=bq?'600':'100';
-const url=`/api/units?lang=${lang}&page=1&per_page=${pp}&sort=rarity&dir=desc&q=${encodeURIComponent('')}&rarity=ALL${terr}${boostQ}`;
+const url=`/api/units?lang=${lang}&page=1&per_page=${pp}&sort=rarity&dir=desc&q=${encodeURIComponent('')}&rarity=ALL${terr}${boostQ}${_tbCat}`;
 return fetchJsonWithWarmupRetry(url).then(r=>r.data).then(d=>{
 const rows=_tbSortPickerEntityRows(d.rows||[]);
 S._tbPickerRowCache=S._tbPickerRowCache||{};
@@ -20607,8 +20616,8 @@ const waQ=type==='unit'?_tbPickerWeaponAttrQuery():'';
 const haveInstantList=!qU&&!waQ&&S.tb.picker.rows&&S.tb.picker.rows.length&&sortKey==='rarity'&&sortDir==='desc';
 if(!haveInstantList||qU||waQ)body.innerHTML=`<div style="padding:12px;color:var(--text-muted)">…</div>`;
 try{
-const url=`${base}?lang=${S.lang}&page=1&per_page=${ppTb}&sort=${encodeURIComponent(apiSort)}&dir=${encodeURIComponent(sortDir)}&q=${encodeURIComponent(qU)}&rarity=ALL${terr}${boostQ}${waQ}`;
-const r=await fetch(url,{signal:ac.signal});
+const url=`${base}?lang=${S.lang}&page=1&per_page=${ppTb}&sort=${encodeURIComponent(apiSort)}&dir=${encodeURIComponent(sortDir)}&q=${encodeURIComponent(qU)}&rarity=ALL${terr}${boostQ}${waQ}${_ggenCatalogCacheBust()}`;
+const r=await fetch(url,{signal:ac.signal,cache:'no-store',credentials:'same-origin'});
 const d=await r.json();
 if(myGen!==_tbPickerGen)return;
 S.tb.picker.rows=_tbSortPickerEntityRows(d.rows||[],sortKey,sortDir);
@@ -24404,7 +24413,7 @@ const pp=suppBulk?500:100;
 const bulkQ=suppBulk?'&ranking_bulk=1':'';
 const rows=[];let page=1;let totalPages=1;
 do{
-const r=await fetch(`${base}?lang=${S.lang}&page=${page}&per_page=${pp}&sort=rarity&dir=desc&q=${encodeURIComponent(qv)}&${extra}${bulkQ}`);
+const r=await fetch(`${base}?lang=${S.lang}&page=${page}&per_page=${pp}&sort=rarity&dir=desc&q=${encodeURIComponent(qv)}&${extra}${bulkQ}${_ggenCatalogCacheBust()}`,{cache:'no-store',credentials:'same-origin'});
 const d=await r.json();
 rows.push(...(d.rows||[]));
 totalPages=d.total_pages||1;
@@ -25208,7 +25217,7 @@ if(body)body.innerHTML='<div style="padding:20px;text-align:center;color:var(--t
 }
 const _dcPickerSearchResultCache=new Map();
 const _DC_PICKER_SEARCH_CACHE_MAX=32;
-function _dcPickerSearchCacheKey(type,qExp,filtQ){return String(S.lang||'EN')+'|'+String(type||'')+'|'+String(qExp||'')+'|'+String(filtQ||'')}
+function _dcPickerSearchCacheKey(type,qExp,filtQ){return String(S.lang||'EN')+'|'+String((typeof window!=='undefined'&&window.__GGEN_CATALOG_VERSION__)||'')+'|'+String(type||'')+'|'+String(qExp||'')+'|'+String(filtQ||'')}
 function _dcPickerSearchCacheGet(type,qExp,filtQ){
 const k=_dcPickerSearchCacheKey(type,qExp,filtQ);
 const hit=_dcPickerSearchResultCache.get(k);
@@ -25232,7 +25241,7 @@ const fq=String(filtQ||'');
 if(qe.length<2||fq)return null;
 let bestQ='',bestRows=null;
 _dcPickerSearchResultCache.forEach((rows,k)=>{
-const pref=String(S.lang||'EN')+'|'+String(type||'')+'|';
+const pref=String(S.lang||'EN')+'|'+String((typeof window!=='undefined'&&window.__GGEN_CATALOG_VERSION__)||'')+'|'+String(type||'')+'|';
 if(k.indexOf(pref)!==0)return;
 const rest=k.slice(pref.length);
 const pipe=rest.lastIndexOf('|');
@@ -25266,14 +25275,15 @@ body.innerHTML=_dcPickerEmptyHintHtml();
 return
 }
 const qExp=(qRaw.length>=2&&(type==='character'||type==='def_character'||type==='unit'||type==='def_unit'))?expandUnitSearchQuery(qRaw):(qRaw.length>=2?qRaw:'');
+/* Soft-paint from cache only — always revalidate. After a local MasterData
+   reload the same search key can still hold a pre-update roster (no new EX kits). */
 const exact=_dcPickerSearchCacheGet(type,qExp,filtQ);
 if(exact){
 S._dcPickerCache=_tbSortPickerEntityRows(exact);
 renderDcPickerList();
-return;
 }
 const prefixCached=_dcPickerSearchCachePrefixHit(type,qExp,filtQ);
-if(prefixCached&&prefixCached.length){
+if(!exact&&prefixCached&&prefixCached.length){
 S._dcPickerCache=_tbSortPickerEntityRows(prefixCached);
 renderDcPickerList();
 }
@@ -25285,7 +25295,7 @@ const haveVisible=!!(S._dcPickerCache&&S._dcPickerCache.length);
 if(!haveVisible)body.innerHTML='<div style="padding:10px;text-align:center;color:var(--text-muted);font-size:12px">Searching...</div>';
 try{
 const pp=(hasFilt&&!qExp)?100:50;
-const r=await fetch(`${base}?lang=${S.lang}&page=1&per_page=${pp}&sort=rarity&dir=desc&q=${encodeURIComponent(qExp)}${filtQ}`,{signal:ac.signal});
+const r=await fetch(`${base}?lang=${S.lang}&page=1&per_page=${pp}&sort=rarity&dir=desc&q=${encodeURIComponent(qExp)}${filtQ}${_ggenCatalogCacheBust()}`,{signal:ac.signal,cache:'no-store',credentials:'same-origin'});
 const d=await r.json();
 if(myGen!==_dcPickerSearchGen)return;
 const rows=_tbSortPickerEntityRows(d.rows||[]);

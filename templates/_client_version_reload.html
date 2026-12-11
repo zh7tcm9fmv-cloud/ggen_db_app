@@ -1,9 +1,12 @@
-{# Auto hard-reload when Railway deploys a new commit (iOS Safari has no hard-refresh). #}
+{# Auto hard-reload when Railway deploys a new commit (iOS Safari has no hard-refresh),
+   or when MasterData roster fingerprint changes (local Flask restart / MD import). #}
 <script>
 window.__GGEN_APP_VERSION__ = {{ (app_js_version if app_js_version is defined else '') | tojson }};
+window.__GGEN_CATALOG_VERSION__ = {{ (catalog_version if catalog_version is defined else '') | tojson }};
 (function () {
   var boot = window.__GGEN_APP_VERSION__ || '';
-  if (!boot) return;
+  var bootCatalog = window.__GGEN_CATALOG_VERSION__ || '';
+  if (!boot && !bootCatalog) return;
   var checking = false;
   var reloading = false;
   function scrubReloadParams() {
@@ -35,6 +38,14 @@ window.__GGEN_APP_VERSION__ = {{ (app_js_version if app_js_version is defined el
       }
     } catch (_) {}
     try {
+      var keys = [];
+      for (var i = 0; i < sessionStorage.length; i++) {
+        var k = sessionStorage.key(i);
+        if (k && k.indexOf('ggen_bt_cache_') === 0) keys.push(k);
+      }
+      keys.forEach(function (k) { sessionStorage.removeItem(k); });
+    } catch (_) {}
+    try {
       sessionStorage.setItem('ggen_deploy_reload', String(Date.now()));
     } catch (_) {}
     // Bust document HTTP cache (standalone pages may use max-age HTML).
@@ -56,7 +67,11 @@ window.__GGEN_APP_VERSION__ = {{ (app_js_version if app_js_version is defined el
     fetch('/api/client_version?_=' + bucket, { cache: 'default', credentials: 'same-origin' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
-        if (d && d.v && d.v !== boot) hardReload();
+        if (!d) return;
+        if (boot && d.v && d.v !== boot) { hardReload(); return; }
+        // MasterData-only updates (same JS bundle): /cal picker + InstantBrowse stay stale
+        // under identical API URLs until the document reloads.
+        if (bootCatalog && d.c && d.c !== bootCatalog) hardReload();
       })
       .catch(function () {})
       .finally(function () { checking = false; });

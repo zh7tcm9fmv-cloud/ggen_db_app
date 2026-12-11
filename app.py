@@ -1051,6 +1051,7 @@ def _inject_public_origin():
         # Available on every template so deploy auto-reload + ?v= cache-bust work
         # without each route having to pass app_js_version explicitly.
         'app_js_version': _app_js_bundle_version_tag(),
+        'catalog_version': _catalog_content_version_tag(),
         'holo_js_bundle': _holo_js_served_bundle_name(),
         'ml_sim_js_bundle': _ml_sim_js_served_bundle_name(),
         'ml_sim_rules_js_bundle': _ml_sim_rules_js_served_bundle_name(),
@@ -1221,6 +1222,28 @@ def _ggen_block_js_source_on_prod():
     if min_leaf and os.path.isfile(os.path.join(root, min_leaf)):
         abort(404)
     return None
+
+
+def _catalog_content_version_tag():
+    """Roster fingerprint so open tabs hard-reload after MasterData / Flask restart.
+
+    JS/CSS ``v`` alone does not change when only Desktop MasterData_* is updated;
+    InstantBrowse + /cal picker caches then keep a pre-update roster under the same
+    API URLs. Counts flip whenever playable kits land or drop.
+    """
+    u_ids = globals().get('unit_list_playable_ids')
+    c_ids = globals().get('char_list_playable_ids')
+    try:
+        u = len(u_ids) if u_ids is not None else 0
+    except Exception:
+        u = 0
+    try:
+        c = len(c_ids) if c_ids is not None else 0
+    except Exception:
+        c = 0
+    if not u and not c:
+        return ''
+    return f'{u}u-{c}c'
 
 
 def _app_js_bundle_version_tag():
@@ -23399,6 +23422,8 @@ def api_client_version():
     payload = {
         'v': _app_js_bundle_version_tag(),
         'git': _app_git_revision() or '',
+        # Catalog roster fingerprint (MasterData / local Flask restart without JS change).
+        'c': _catalog_content_version_tag(),
     }
     r = make_response(jsonify(payload))
     # Short private cache: focus/pageshow storms across tabs should not all hit origin.
