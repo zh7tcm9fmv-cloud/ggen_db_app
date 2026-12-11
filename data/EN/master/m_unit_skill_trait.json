@@ -12,8 +12,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 102900075012,
@@ -28,8 +28,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 3,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 109900055081,
@@ -44,8 +44,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 18,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 109900055082,
@@ -60,8 +60,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 3,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 111400045011,
@@ -76,8 +76,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 112500155071,
@@ -92,8 +92,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 112500155072,
@@ -108,8 +108,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 114400055011,
@@ -124,8 +124,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 114400055012,
@@ -140,8 +140,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 116300015011,
@@ -156,8 +156,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 116300015012,
@@ -172,8 +172,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 11,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 117500105011,
@@ -188,8 +188,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 117500105012,
@@ -204,8 +204,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 3,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 117500105013,
@@ -220,8 +220,8 @@
     "ActiveTraitConditionSetId": 1000005,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 117500105014,
@@ -236,8 +236,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 137000595011,
@@ -252,8 +252,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 137000595012,
@@ -268,8 +268,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 137001115011,
@@ -284,8 +284,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 137001115012,
@@ -300,8 +300,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 3,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 200020100011,
@@ -316,8 +316,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 200030100011,
@@ -332,8 +332,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 200040100011,
@@ -348,8 +348,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 200060100011,
@@ -364,8 +364,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 200070100011,
@@ -380,8 +380,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 200080100011,
@@ -396,8 +396,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 200100100011,
@@ -412,8 +412,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 7,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 200110100011,
@@ -428,8 +428,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 3,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 200120100011,
@@ -444,8 +444,8 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   },
   {
     "Id": 200130100011,
@@ -460,7 +460,7 @@
     "ActiveTraitConditionSetId": 0,
     "OverrideTraitActionTimingTypeIndex": 0,
     "TargetWeaponConditionId": 0,
-    "Unknown_Col_12": 0,
-    "Unknown_Col_13": 0
+    "TargetTraitConditionSetId": 0,
+    "OutgameDescriptionLanguageId": 0
   }
 ]

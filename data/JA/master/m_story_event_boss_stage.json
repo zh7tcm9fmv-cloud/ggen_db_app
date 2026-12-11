@@ -11,7 +11,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000001305001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 1305002,
@@ -25,7 +25,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000001305002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 1305003,
@@ -39,7 +39,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000001305003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 1306001,
@@ -53,7 +53,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000001306001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 1306002,
@@ -67,7 +67,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000001306002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 1306003,
@@ -81,7 +81,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000001306003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 1705001,
@@ -95,7 +95,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000001705001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 1705002,
@@ -109,7 +109,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000001705002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 1705003,
@@ -123,7 +123,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000001705003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 1706001,
@@ -137,7 +137,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000001706001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 1706002,
@@ -151,7 +151,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000001706002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 1706003,
@@ -165,7 +165,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000001706003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2105001,
@@ -179,7 +179,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000002105001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2105002,
@@ -193,7 +193,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000002105002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2105003,
@@ -207,7 +207,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000002105003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2106001,
@@ -221,7 +221,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000002106001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2106002,
@@ -235,7 +235,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000002106002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2106003,
@@ -249,7 +249,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000002106003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2205001,
@@ -263,7 +263,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000002205001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2205002,
@@ -277,7 +277,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000002205002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2205003,
@@ -291,7 +291,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000002205003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2206001,
@@ -305,7 +305,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000002206001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2206002,
@@ -319,7 +319,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000002206002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2206003,
@@ -333,7 +333,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000002206003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2405001,
@@ -347,7 +347,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000002405001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2405002,
@@ -361,7 +361,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000002405002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2405003,
@@ -375,7 +375,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000002405003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2905001,
@@ -389,7 +389,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000002905001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2905002,
@@ -403,7 +403,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000002905002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2905003,
@@ -417,7 +417,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000002905003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2905004,
@@ -431,7 +431,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000002905004,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2906001,
@@ -445,7 +445,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000002906001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2906002,
@@ -459,7 +459,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000002906002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2906003,
@@ -473,7 +473,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000002906003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 2906004,
@@ -487,7 +487,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000002906004,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 3205001,
@@ -501,7 +501,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000003205001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 3205002,
@@ -515,7 +515,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000003205002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 3205003,
@@ -529,7 +529,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000003205003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 3206001,
@@ -543,7 +543,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000003206001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 3206002,
@@ -557,7 +557,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000003206002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 3206003,
@@ -571,7 +571,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000003206003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 3305001,
@@ -585,7 +585,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000003305001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 3305002,
@@ -599,7 +599,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000003305002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 3305003,
@@ -613,7 +613,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000003305003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 3306001,
@@ -627,7 +627,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000003306001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 3306002,
@@ -641,7 +641,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000003306002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 3306003,
@@ -655,7 +655,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000003306003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 6005001,
@@ -669,7 +669,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000006005001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 6005002,
@@ -683,7 +683,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000006005002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 6005003,
@@ -697,7 +697,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000006005003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 6006001,
@@ -711,7 +711,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000006006001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 6006002,
@@ -725,7 +725,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000006006002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 6006003,
@@ -739,7 +739,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000006006003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 6015001,
@@ -753,7 +753,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000006015001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 6015002,
@@ -767,7 +767,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000006015002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 6015003,
@@ -781,7 +781,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000006015003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 6016001,
@@ -795,7 +795,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000006016001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 6016002,
@@ -809,7 +809,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000006016002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 6016003,
@@ -823,7 +823,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000006016003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 21705001,
@@ -837,7 +837,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000021705001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 21705002,
@@ -851,7 +851,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000021705002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 21705003,
@@ -865,7 +865,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000021705003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 21706001,
@@ -879,7 +879,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000021706001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 21706002,
@@ -893,7 +893,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000021706002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 21706003,
@@ -907,7 +907,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000021706003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 30505001,
@@ -921,7 +921,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000030505001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 30505002,
@@ -935,7 +935,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000030505002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 30505003,
@@ -949,7 +949,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000030505003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 30506001,
@@ -963,7 +963,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000030506001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 30506002,
@@ -977,7 +977,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000030506002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 30506003,
@@ -991,7 +991,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000030506003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 30805001,
@@ -1005,7 +1005,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000030805001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 30805002,
@@ -1019,7 +1019,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000030805002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 30805003,
@@ -1033,7 +1033,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000030805003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 30806001,
@@ -1047,7 +1047,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000030806001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 30806002,
@@ -1061,7 +1061,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000030806002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 30806003,
@@ -1075,7 +1075,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000030806003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 33605001,
@@ -1089,7 +1089,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000033605001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 33605002,
@@ -1103,7 +1103,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000033605002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 33605003,
@@ -1117,7 +1117,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000033605003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 33606001,
@@ -1131,7 +1131,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000033606001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 33606002,
@@ -1145,7 +1145,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000033606002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 33606003,
@@ -1159,7 +1159,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000033606003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 37605001,
@@ -1173,7 +1173,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000037605001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 37605002,
@@ -1187,7 +1187,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000037605002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 37605003,
@@ -1201,7 +1201,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000037605003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 37606001,
@@ -1215,7 +1215,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000037606001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 37606002,
@@ -1229,7 +1229,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000037606002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 37606003,
@@ -1243,7 +1243,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000037606003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 43105001,
@@ -1257,7 +1257,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000043105001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 43105002,
@@ -1271,7 +1271,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000043105002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 43105003,
@@ -1285,7 +1285,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000043105003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 43106001,
@@ -1299,7 +1299,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000043106001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 43106002,
@@ -1313,7 +1313,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000043106002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 43106003,
@@ -1327,7 +1327,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000043106003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 70505001,
@@ -1341,7 +1341,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000070505001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 70505002,
@@ -1355,7 +1355,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000070505002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 70505003,
@@ -1369,7 +1369,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000070505003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 70506001,
@@ -1383,7 +1383,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000070506001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 70506002,
@@ -1397,7 +1397,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000070506002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 70506003,
@@ -1411,7 +1411,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000070506003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 70525001,
@@ -1425,7 +1425,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000070525001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 70525002,
@@ -1439,7 +1439,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000070525002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 70525003,
@@ -1453,7 +1453,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000070525003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 70526001,
@@ -1467,7 +1467,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000070526001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 70526002,
@@ -1481,7 +1481,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000070526002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 70526003,
@@ -1495,7 +1495,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000070526003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 70535001,
@@ -1509,7 +1509,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000070535001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 70535002,
@@ -1523,7 +1523,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000070535002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 70535003,
@@ -1537,7 +1537,7 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000070535003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 70536001,
@@ -1551,7 +1551,7 @@
     "HpGaugeCount": 12,
     "StageNameLanguageId": 130100000070536001,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 70536002,
@@ -1565,7 +1565,7 @@
     "HpGaugeCount": 24,
     "StageNameLanguageId": 130100000070536002,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   },
   {
     "Id": 70536003,
@@ -1579,6 +1579,6 @@
     "HpGaugeCount": 36,
     "StageNameLanguageId": 130100000070536003,
     "MaxFieldRewardCount": 0,
-    "Unknown_Col_11": 0
+    "AdditionalStageDropPickupRewardId": 0
   }
 ]

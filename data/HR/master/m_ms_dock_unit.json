@@ -8,7 +8,7 @@
     "SeriesId": 10,
     "ModelNumber": "RX-78-2",
     "ScheduleId": 0,
-    "Unknown_Col_8": 100001
+    "SortOrder": 100001
   },
   {
     "Id": 1001001100,
@@ -19,7 +19,7 @@
     "SeriesId": 10,
     "ModelNumber": "MS-06S",
     "ScheduleId": 0,
-    "Unknown_Col_8": 0
+    "SortOrder": 0
   },
   {
     "Id": 1009000100,
@@ -30,7 +30,7 @@
     "SeriesId": 90,
     "ModelNumber": "EMS-10",
     "ScheduleId": 2601209901,
-    "Unknown_Col_8": 0
+    "SortOrder": 0
   },
   {
     "Id": 1013000300,
@@ -41,7 +41,7 @@
     "SeriesId": 130,
     "ModelNumber": "RX-79[G]Ez-8",
     "ScheduleId": 2603209901,
-    "Unknown_Col_8": 0
+    "SortOrder": 0
   },
   {
     "Id": 1017000100,
@@ -52,7 +52,7 @@
     "SeriesId": 170,
     "ModelNumber": "RX-78NT-1",
     "ScheduleId": 2512309901,
-    "Unknown_Col_8": 0
+    "SortOrder": 0
   },
   {
     "Id": 1022000100,
@@ -63,7 +63,7 @@
     "SeriesId": 220,
     "ModelNumber": "RX-79BD-1",
     "ScheduleId": 2511109901,
-    "Unknown_Col_8": 2200002
+    "SortOrder": 2200002
   },
   {
     "Id": 1024000600,
@@ -74,7 +74,7 @@
     "SeriesId": 240,
     "ModelNumber": "RGM-79SP",
     "ScheduleId": 2610309901,
-    "Unknown_Col_8": 2400004
+    "SortOrder": 2400004
   },
   {
     "Id": 1029000700,
@@ -85,7 +85,7 @@
     "SeriesId": 290,
     "ModelNumber": "AMX-018[HADES] ",
     "ScheduleId": 2612059903,
-    "Unknown_Col_8": 2900021
+    "SortOrder": 2900021
   },
   {
     "Id": 1031000100,
@@ -96,7 +96,7 @@
     "SeriesId": 310,
     "ModelNumber": "FA-78",
     "ScheduleId": 2507109901,
-    "Unknown_Col_8": 3100001
+    "SortOrder": 3100001
   },
   {
     "Id": 1031001200,
@@ -107,7 +107,7 @@
     "SeriesId": 330,
     "ModelNumber": "RX-78AL",
     "ScheduleId": 2605209901,
-    "Unknown_Col_8": 3100011
+    "SortOrder": 3100011
   },
   {
     "Id": 1060000100,
@@ -118,7 +118,7 @@
     "SeriesId": 600,
     "ModelNumber": "RX-78GP01",
     "ScheduleId": 2505401303,
-    "Unknown_Col_8": 6000004
+    "SortOrder": 6000004
   },
   {
     "Id": 1060000300,
@@ -129,7 +129,7 @@
     "SeriesId": 600,
     "ModelNumber": "RX-78GP02A",
     "ScheduleId": 2510309901,
-    "Unknown_Col_8": 6000006
+    "SortOrder": 6000006
   },
   {
     "Id": 1080000100,
@@ -140,7 +140,7 @@
     "SeriesId": 810,
     "ModelNumber": "MSZ-006",
     "ScheduleId": 0,
-    "Unknown_Col_8": 8000001
+    "SortOrder": 8000001
   },
   {
     "Id": 1080003200,
@@ -151,7 +151,7 @@
     "SeriesId": 810,
     "ModelNumber": "PMX-003",
     "ScheduleId": 0,
-    "Unknown_Col_8": 8000027
+    "SortOrder": 8000027
   },
   {
     "Id": 1095000100,
@@ -162,7 +162,7 @@
     "SeriesId": 950,
     "ModelNumber": "MSZ-010",
     "ScheduleId": 0,
-    "Unknown_Col_8": 9500001
+    "SortOrder": 9500001
   },
   {
     "Id": 1095002500,
@@ -173,7 +173,7 @@
     "SeriesId": 950,
     "ModelNumber": "AMX-004",
     "ScheduleId": 0,
-    "Unknown_Col_8": 9500023
+    "SortOrder": 9500023
   },
   {
     "Id": 1110000100,
@@ -184,7 +184,7 @@
     "SeriesId": 1100,
     "ModelNumber": "RX-93",
     "ScheduleId": 2506309901,
-    "Unknown_Col_8": 0
+    "SortOrder": 0
   },
   {
     "Id": 1110000500,
@@ -195,7 +195,7 @@
     "SeriesId": 1100,
     "ModelNumber": "MSN-04",
     "ScheduleId": 2506309901,
-    "Unknown_Col_8": 0
+    "SortOrder": 0
   },
   {
     "Id": 1125000200,
@@ -206,7 +206,7 @@
     "SeriesId": 1250,
     "ModelNumber": "RX-0",
     "ScheduleId": 2509609901,
-    "Unknown_Col_8": 0
+    "SortOrder": 0
   },
   {
     "Id": 1125001100,
@@ -217,7 +217,7 @@
     "SeriesId": 1250,
     "ModelNumber": "RX-0",
     "ScheduleId": 2509609901,
-    "Unknown_Col_8": 0
+    "SortOrder": 0
   },
   {
     "Id": 1144000300,
@@ -228,7 +228,7 @@
     "SeriesId": 1440,
     "ModelNumber": "RX-9/C",
     "ScheduleId": 2604509901,
-    "Unknown_Col_8": 14400004
+    "SortOrder": 14400004
   },
   {
     "Id": 1144000500,
@@ -239,7 +239,7 @@
     "SeriesId": 1440,
     "ModelNumber": "RX-0",
     "ScheduleId": 2604509901,
-    "Unknown_Col_8": 0
+    "SortOrder": 0
   },
   {
     "Id": 1150000100,
@@ -250,7 +250,7 @@
     "SeriesId": 1500,
     "ModelNumber": "RX-105",
     "ScheduleId": 2511409901,
-    "Unknown_Col_8": 15000001
+    "SortOrder": 15000001
   },
   {
     "Id": 1162000100,
@@ -261,7 +261,7 @@
     "SeriesId": 1620,
     "ModelNumber": "F91",
     "ScheduleId": 2606509901,
-    "Unknown_Col_8": 0
+    "SortOrder": 0
   },
   {
     "Id": 1162000300,
@@ -272,7 +272,7 @@
     "SeriesId": 1620,
     "ModelNumber": "XM-07",
     "ScheduleId": 2606509901,
-    "Unknown_Col_8": 16200005
+    "SortOrder": 16200005
   },
   {
     "Id": 1175001100,
@@ -283,7 +283,7 @@
     "SeriesId": 1750,
     "ModelNumber": "ZMTS33S",
     "ScheduleId": 2609509901,
-    "Unknown_Col_8": 17500036
+    "SortOrder": 17500036
   },
   {
     "Id": 1175001900,
@@ -294,7 +294,7 @@
     "SeriesId": 1750,
     "ModelNumber": "LM314V21",
     "ScheduleId": 2609509901,
-    "Unknown_Col_8": 17500006
+    "SortOrder": 17500006
   },
   {
     "Id": 1200000100,
@@ -305,7 +305,7 @@
     "SeriesId": 2000,
     "ModelNumber": "GF13-017NJ",
     "ScheduleId": 0,
-    "Unknown_Col_8": 20000001
+    "SortOrder": 20000001
   },
   {
     "Id": 1200001300,
@@ -316,7 +316,7 @@
     "SeriesId": 2000,
     "ModelNumber": "GF13-001NHII",
     "ScheduleId": 2509609901,
-    "Unknown_Col_8": 20000021
+    "SortOrder": 20000021
   },
   {
     "Id": 1200003900,
@@ -327,7 +327,7 @@
     "SeriesId": 2000,
     "ModelNumber": "GF13-017NJII",
     "ScheduleId": 2509609901,
-    "Unknown_Col_8": 20000032
+    "SortOrder": 20000032
   },
   {
     "Id": 1210000300,
@@ -338,7 +338,7 @@
     "SeriesId": 2100,
     "ModelNumber": "XXXG-00W0",
     "ScheduleId": 0,
-    "Unknown_Col_8": 21000002
+    "SortOrder": 21000002
   },
   {
     "Id": 1210000900,
@@ -349,7 +349,7 @@
     "SeriesId": 2100,
     "ModelNumber": "OZ-13MS",
     "ScheduleId": 0,
-    "Unknown_Col_8": 21000030
+    "SortOrder": 21000030
   },
   {
     "Id": 1217002100,
@@ -360,7 +360,7 @@
     "SeriesId": 2170,
     "ModelNumber": "OZ-19MASX",
     "ScheduleId": 2611201303,
-    "Unknown_Col_8": 21700007
+    "SortOrder": 21700007
   },
   {
     "Id": 1219000100,
@@ -371,7 +371,7 @@
     "SeriesId": 2190,
     "ModelNumber": "XXXG-00W0",
     "ScheduleId": 2603609901,
-    "Unknown_Col_8": 21900001
+    "SortOrder": 21900001
   },
   {
     "Id": 1219000300,
@@ -382,7 +382,7 @@
     "SeriesId": 2190,
     "ModelNumber": "OZ-00MS2B",
     "ScheduleId": 2603609901,
-    "Unknown_Col_8": 21900006
+    "SortOrder": 21900006
   },
   {
     "Id": 1230000100,
@@ -393,7 +393,7 @@
     "SeriesId": 2300,
     "ModelNumber": "GX-9900",
     "ScheduleId": 0,
-    "Unknown_Col_8": 23000001
+    "SortOrder": 23000001
   },
   {
     "Id": 1230003800,
@@ -404,7 +404,7 @@
     "SeriesId": 2300,
     "ModelNumber": "GX-9901-DX",
     "ScheduleId": 2601509901,
-    "Unknown_Col_8": 23000036
+    "SortOrder": 23000036
   },
   {
     "Id": 1230003900,
@@ -415,7 +415,7 @@
     "SeriesId": 2300,
     "ModelNumber": "NRX-0013-CB",
     "ScheduleId": 2601509901,
-    "Unknown_Col_8": 23000045
+    "SortOrder": 23000045
   },
   {
     "Id": 1300004200,
@@ -426,7 +426,7 @@
     "SeriesId": 3000,
     "ModelNumber": "ZGMF-X10A",
     "ScheduleId": 0,
-    "Unknown_Col_8": 30000040
+    "SortOrder": 30000040
   },
   {
     "Id": 1300004400,
@@ -437,7 +437,7 @@
     "SeriesId": 3000,
     "ModelNumber": "ZGMF-X09A",
     "ScheduleId": 0,
-    "Unknown_Col_8": 30000042
+    "SortOrder": 30000042
   },
   {
     "Id": 1305000100,
@@ -448,7 +448,7 @@
     "SeriesId": 3050,
     "ModelNumber": "MBF-P02",
     "ScheduleId": 2504301801,
-    "Unknown_Col_8": 30500001
+    "SortOrder": 30500001
   },
   {
     "Id": 1308000400,
@@ -459,7 +459,7 @@
     "SeriesId": 3080,
     "ModelNumber": "YMF-X000A",
     "ScheduleId": 2602209901,
-    "Unknown_Col_8": 30800004
+    "SortOrder": 30800004
   },
   {
     "Id": 1310000300,
@@ -470,7 +470,7 @@
     "SeriesId": 3100,
     "ModelNumber": "MBF-03+P208QX",
     "ScheduleId": 2504301801,
-    "Unknown_Col_8": 31000002
+    "SortOrder": 31000002
   },
   {
     "Id": 1310000400,
@@ -481,7 +481,7 @@
     "SeriesId": 3100,
     "ModelNumber": "MVF-P11-1428T",
     "ScheduleId": 2504301801,
-    "Unknown_Col_8": 31000003
+    "SortOrder": 31000003
   },
   {
     "Id": 1330000300,
@@ -492,7 +492,7 @@
     "SeriesId": 3300,
     "ModelNumber": "ZGMF-X56S/α",
     "ScheduleId": 2506309901,
-    "Unknown_Col_8": 33000003
+    "SortOrder": 33000003
   },
   {
     "Id": 1330000700,
@@ -503,7 +503,7 @@
     "SeriesId": 3300,
     "ModelNumber": "ZGMF-X42S",
     "ScheduleId": 2512409901,
-    "Unknown_Col_8": 33000024
+    "SortOrder": 33000024
   },
   {
     "Id": 1330005200,
@@ -514,7 +514,7 @@
     "SeriesId": 3300,
     "ModelNumber": "ZGMF-X666S",
     "ScheduleId": 2512409901,
-    "Unknown_Col_8": 33000025
+    "SortOrder": 33000025
   },
   {
     "Id": 1336000200,
@@ -525,7 +525,7 @@
     "SeriesId": 3360,
     "ModelNumber": "GSX-401FW",
     "ScheduleId": 2606209901,
-    "Unknown_Col_8": 33600001
+    "SortOrder": 33600001
   },
   {
     "Id": 1370000100,
@@ -536,7 +536,7 @@
     "SeriesId": 3700,
     "ModelNumber": "GN-001",
     "ScheduleId": 0,
-    "Unknown_Col_8": 37000001
+    "SortOrder": 37000001
   },
   {
     "Id": 1370005900,
@@ -547,7 +547,7 @@
     "SeriesId": 3700,
     "ModelNumber": "GN-0000+GNR-010",
     "ScheduleId": 2603609901,
-    "Unknown_Col_8": 37000047
+    "SortOrder": 37000047
   },
   {
     "Id": 1370011100,
@@ -558,7 +558,7 @@
     "SeriesId": 3700,
     "ModelNumber": "CB-0000G/C",
     "ScheduleId": 2603609901,
-    "Unknown_Col_8": 37000060
+    "SortOrder": 37000060
   },
   {
     "Id": 1376000100,
@@ -569,7 +569,7 @@
     "SeriesId": 3760,
     "ModelNumber": "GNY-001F",
     "ScheduleId": 2609309901,
-    "Unknown_Col_8": 37600001
+    "SortOrder": 37600001
   },
   {
     "Id": 1400000100,
@@ -580,7 +580,7 @@
     "SeriesId": 4000,
     "ModelNumber": "AGE-1",
     "ScheduleId": 2602409901,
-    "Unknown_Col_8": 0
+    "SortOrder": 0
   },
   {
     "Id": 1400000500,
@@ -591,7 +591,7 @@
     "SeriesId": 4000,
     "ModelNumber": "AGE-2",
     "ScheduleId": 2602409901,
-    "Unknown_Col_8": 40000019
+    "SortOrder": 40000019
   },
   {
     "Id": 1430000200,
@@ -602,7 +602,7 @@
     "SeriesId": 4300,
     "ModelNumber": "ASW-G-08",
     "ScheduleId": 0,
-    "Unknown_Col_8": 43000002
+    "SortOrder": 43000002
   },
   {
     "Id": 1430003400,
@@ -613,7 +613,7 @@
     "SeriesId": 4300,
     "ModelNumber": "ASW-G-08",
     "ScheduleId": 2510809901,
-    "Unknown_Col_8": 43000034
+    "SortOrder": 43000034
   },
   {
     "Id": 1430003600,
@@ -624,7 +624,7 @@
     "SeriesId": 4300,
     "ModelNumber": "ASW-G-08",
     "ScheduleId": 2510809901,
-    "Unknown_Col_8": 43000033
+    "SortOrder": 43000033
   },
   {
     "Id": 1431000100,
@@ -635,7 +635,7 @@
     "SeriesId": 4310,
     "ModelNumber": "ASW-G-29",
     "ScheduleId": 2509309901,
-    "Unknown_Col_8": 0
+    "SortOrder": 0
   },
   {
     "Id": 1501000100,
@@ -646,7 +646,7 @@
     "SeriesId": 5010,
     "ModelNumber": "XVX-016",
     "ScheduleId": 0,
-    "Unknown_Col_8": 50100001
+    "SortOrder": 50100001
   },
   {
     "Id": 1501001600,
@@ -657,7 +657,7 @@
     "SeriesId": 5010,
     "ModelNumber": "XVX-016RN",
     "ScheduleId": 2512409901,
-    "Unknown_Col_8": 50100003
+    "SortOrder": 50100003
   },
   {
     "Id": 1501002000,
@@ -668,7 +668,7 @@
     "SeriesId": 5010,
     "ModelNumber": "X-EX01",
     "ScheduleId": 2512409901,
-    "Unknown_Col_8": 50100020
+    "SortOrder": 50100020
   },
   {
     "Id": 1705003100,
@@ -679,6 +679,6 @@
     "SeriesId": 7052,
     "ModelNumber": "-",
     "ScheduleId": 2608209901,
-    "Unknown_Col_8": 70500017
+    "SortOrder": 70500017
   }
 ]

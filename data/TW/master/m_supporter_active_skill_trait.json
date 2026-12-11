@@ -10,7 +10,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1001000250,
@@ -23,7 +23,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1001000450,
@@ -36,7 +36,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1001000550,
@@ -49,7 +49,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1001000650,
@@ -62,7 +62,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1001000750,
@@ -75,7 +75,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1013000150,
@@ -88,7 +88,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1022000150,
@@ -101,7 +101,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1024000150,
@@ -114,7 +114,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": false,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1029000150,
@@ -127,7 +127,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1029000151,
@@ -140,7 +140,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1031000150,
@@ -153,7 +153,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1031000250,
@@ -166,7 +166,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1055000360,
@@ -179,7 +179,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1060000150,
@@ -192,7 +192,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1060000250,
@@ -205,7 +205,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1080000150,
@@ -218,7 +218,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1080000250,
@@ -231,7 +231,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1080000350,
@@ -244,7 +244,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1080000360,
@@ -257,7 +257,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": false,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1080000450,
@@ -270,7 +270,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1080000550,
@@ -283,7 +283,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1080000650,
@@ -296,7 +296,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1095000150,
@@ -309,7 +309,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1095000250,
@@ -322,7 +322,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1095000350,
@@ -335,7 +335,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1095000450,
@@ -348,7 +348,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1095000560,
@@ -361,7 +361,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1110000150,
@@ -374,7 +374,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1110000250,
@@ -387,7 +387,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1110000350,
@@ -400,7 +400,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1110000450,
@@ -413,7 +413,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1125000150,
@@ -426,7 +426,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1125000250,
@@ -439,7 +439,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1125000350,
@@ -452,7 +452,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1125000450,
@@ -465,7 +465,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1125000550,
@@ -478,7 +478,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1125000551,
@@ -491,7 +491,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1144000150,
@@ -504,7 +504,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1144000260,
@@ -517,7 +517,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1150000150,
@@ -530,7 +530,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1150000260,
@@ -543,7 +543,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1150000360,
@@ -556,7 +556,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1162000150,
@@ -569,7 +569,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1162000151,
@@ -582,7 +582,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1162000250,
@@ -595,7 +595,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1175000150,
@@ -608,7 +608,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": false,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1175000151,
@@ -621,7 +621,7 @@
     "BuffLabelColorTypeIndex": 3,
     "IsDisplayUpDown": false,
     "EffectResourceId": "ef_mps_0007_004_damagetakendown_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1175000250,
@@ -634,7 +634,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": false,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1200000150,
@@ -647,7 +647,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1200000250,
@@ -660,7 +660,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1200000350,
@@ -673,7 +673,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1210000150,
@@ -686,7 +686,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1210000250,
@@ -699,7 +699,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1210000350,
@@ -712,7 +712,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1210000460,
@@ -725,7 +725,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1210000550,
@@ -738,7 +738,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1217000150,
@@ -751,7 +751,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1217000151,
@@ -764,7 +764,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1230000150,
@@ -777,7 +777,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1230000250,
@@ -790,7 +790,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1230000350,
@@ -803,7 +803,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1230000460,
@@ -816,7 +816,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1300000150,
@@ -829,7 +829,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1300000250,
@@ -842,7 +842,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1300000350,
@@ -855,7 +855,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1300000450,
@@ -868,7 +868,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1300000550,
@@ -881,7 +881,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1300000650,
@@ -894,7 +894,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1300000760,
@@ -907,7 +907,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1305000150,
@@ -920,7 +920,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1305000250,
@@ -933,7 +933,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1305000350,
@@ -946,7 +946,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1330000150,
@@ -959,7 +959,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1330000250,
@@ -972,7 +972,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1330000251,
@@ -985,7 +985,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1330000450,
@@ -998,7 +998,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1330000550,
@@ -1011,7 +1011,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": false,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1336000150,
@@ -1024,7 +1024,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1370000150,
@@ -1037,7 +1037,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1370000250,
@@ -1050,7 +1050,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1370000350,
@@ -1063,7 +1063,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1370000450,
@@ -1076,7 +1076,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1370000550,
@@ -1089,7 +1089,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": false,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1370000551,
@@ -1102,7 +1102,7 @@
     "BuffLabelColorTypeIndex": 3,
     "IsDisplayUpDown": false,
     "EffectResourceId": "ef_mps_0007_004_damagetakendown_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1370000660,
@@ -1115,7 +1115,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1370000750,
@@ -1128,7 +1128,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": false,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1376000150,
@@ -1141,7 +1141,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": false,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1400000150,
@@ -1154,7 +1154,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1400000250,
@@ -1167,7 +1167,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1430000150,
@@ -1180,7 +1180,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1430000250,
@@ -1193,7 +1193,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1430000350,
@@ -1206,7 +1206,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1430000450,
@@ -1219,7 +1219,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1430000550,
@@ -1232,7 +1232,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1431000150,
@@ -1245,7 +1245,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1501000150,
@@ -1258,7 +1258,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1501000250,
@@ -1271,7 +1271,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1501000450,
@@ -1284,7 +1284,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1501000550,
@@ -1297,7 +1297,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1705000150,
@@ -1310,7 +1310,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1705000260,
@@ -1323,7 +1323,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1705000350,
@@ -1336,7 +1336,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1705000460,
@@ -1349,7 +1349,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1850000160,
@@ -1362,7 +1362,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1850000260,
@@ -1375,7 +1375,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1850000360,
@@ -1388,7 +1388,7 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   },
   {
     "Id": 1850000460,
@@ -1401,6 +1401,6 @@
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
     "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
-    "Unknown_Col_10": 0
+    "DurationCount": 0
   }
 ]

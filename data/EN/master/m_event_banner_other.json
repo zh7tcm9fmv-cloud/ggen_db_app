@@ -5,8 +5,8 @@
     "RewardId": 1700250110012301,
     "ResourceId": "pm_banner_250110011",
     "DescriptionLanguageId": 221000000000000001,
-    "Unknown_Col_5": 0,
-    "Unknown_Col_6": 0
+    "Priority": 0,
+    "ScheduleId": 0
   },
   {
     "Id": 2,
@@ -14,8 +14,8 @@
     "RewardId": 0,
     "ResourceId": "el_banner_250110011",
     "DescriptionLanguageId": 221000000000000002,
-    "Unknown_Col_5": 0,
-    "Unknown_Col_6": 0
+    "Priority": 0,
+    "ScheduleId": 0
   },
   {
     "Id": 3,
@@ -23,7 +23,7 @@
     "RewardId": 0,
     "ResourceId": "mc_banner_3000100001",
     "DescriptionLanguageId": 221000000000000002,
-    "Unknown_Col_5": 0,
-    "Unknown_Col_6": 0
+    "Priority": 0,
+    "ScheduleId": 0
   }
 ]

@@ -7,7 +7,7 @@
     "Y": 14,
     "Width": 2,
     "Height": 2,
-    "Unknown_Col_7": 0
+    "ReinforcementConditionTypeIndex": 0
   },
   {
     "Id": 170500102,
@@ -17,7 +17,7 @@
     "Y": 14,
     "Width": 2,
     "Height": 2,
-    "Unknown_Col_7": 0
+    "ReinforcementConditionTypeIndex": 0
   },
   {
     "Id": 170500201,
@@ -27,7 +27,7 @@
     "Y": 14,
     "Width": 2,
     "Height": 2,
-    "Unknown_Col_7": 0
+    "ReinforcementConditionTypeIndex": 0
   },
   {
     "Id": 170500202,
@@ -37,7 +37,7 @@
     "Y": 14,
     "Width": 2,
     "Height": 2,
-    "Unknown_Col_7": 0
+    "ReinforcementConditionTypeIndex": 0
   },
   {
     "Id": 170500203,
@@ -47,7 +47,7 @@
     "Y": 9,
     "Width": 3,
     "Height": 2,
-    "Unknown_Col_7": 0
+    "ReinforcementConditionTypeIndex": 0
   },
   {
     "Id": 170500301,
@@ -57,7 +57,7 @@
     "Y": 9,
     "Width": 3,
     "Height": 2,
-    "Unknown_Col_7": 0
+    "ReinforcementConditionTypeIndex": 0
   },
   {
     "Id": 170500302,
@@ -67,7 +67,7 @@
     "Y": 14,
     "Width": 3,
     "Height": 2,
-    "Unknown_Col_7": 0
+    "ReinforcementConditionTypeIndex": 0
   },
   {
     "Id": 170500303,
@@ -77,7 +77,7 @@
     "Y": 14,
     "Width": 3,
     "Height": 2,
-    "Unknown_Col_7": 0
+    "ReinforcementConditionTypeIndex": 0
   },
   {
     "Id": 170500304,
@@ -87,7 +87,7 @@
     "Y": 17,
     "Width": 3,
     "Height": 2,
-    "Unknown_Col_7": 0
+    "ReinforcementConditionTypeIndex": 0
   },
   {
     "Id": 170600101,
@@ -97,7 +97,7 @@
     "Y": 16,
     "Width": 3,
     "Height": 2,
-    "Unknown_Col_7": 0
+    "ReinforcementConditionTypeIndex": 0
   },
   {
     "Id": 170600102,
@@ -107,7 +107,7 @@
     "Y": 25,
     "Width": 3,
     "Height": 2,
-    "Unknown_Col_7": 0
+    "ReinforcementConditionTypeIndex": 0
   },
   {
     "Id": 170600201,
@@ -117,7 +117,7 @@
     "Y": 20,
     "Width": 2,
     "Height": 2,
-    "Unknown_Col_7": 0
+    "ReinforcementConditionTypeIndex": 0
   },
   {
     "Id": 170600202,
@@ -127,7 +127,7 @@
     "Y": 17,
     "Width": 3,
     "Height": 2,
-    "Unknown_Col_7": 0
+    "ReinforcementConditionTypeIndex": 0
   },
   {
     "Id": 170600203,
@@ -137,7 +137,7 @@
     "Y": 20,
     "Width": 1,
     "Height": 2,
-    "Unknown_Col_7": 0
+    "ReinforcementConditionTypeIndex": 0
   },
   {
     "Id": 170600204,
@@ -147,7 +147,7 @@
     "Y": 25,
     "Width": 4,
     "Height": 3,
-    "Unknown_Col_7": 0
+    "ReinforcementConditionTypeIndex": 0
   },
   {
     "Id": 170600301,
@@ -157,7 +157,7 @@
     "Y": 14,
     "Width": 2,
     "Height": 3,
-    "Unknown_Col_7": 0
+    "ReinforcementConditionTypeIndex": 0
   },
   {
     "Id": 170600302,
@@ -167,7 +167,7 @@
     "Y": 17,
     "Width": 2,
     "Height": 1,
-    "Unknown_Col_7": 0
+    "ReinforcementConditionTypeIndex": 0
   },
   {
     "Id": 170600303,
@@ -177,7 +177,7 @@
     "Y": 15,
     "Width": 2,
     "Height": 2,
-    "Unknown_Col_7": 0
+    "ReinforcementConditionTypeIndex": 0
   },
   {
     "Id": 170600304,
@@ -187,6 +187,6 @@
     "Y": 14,
     "Width": 2,
     "Height": 1,
-    "Unknown_Col_7": 0
+    "ReinforcementConditionTypeIndex": 0
   }
 ]

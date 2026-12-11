@@ -12,7 +12,7 @@
     "TargetUserTypeIndex": 1,
     "ScheduleId": 0,
     "PrefabResourceId": "",
-    "Unknown_Col_12": 0
+    "RewardLayoutTypeIndex": 0
   },
   {
     "Id": 326033501,
@@ -27,7 +27,7 @@
     "TargetUserTypeIndex": 3,
     "ScheduleId": 2603352201,
     "PrefabResourceId": "llb_326033501",
-    "Unknown_Col_12": 0
+    "RewardLayoutTypeIndex": 0
   },
   {
     "Id": 326092001,
@@ -42,7 +42,7 @@
     "TargetUserTypeIndex": 3,
     "ScheduleId": 2609202201,
     "PrefabResourceId": "llb_326092001",
-    "Unknown_Col_12": 0
+    "RewardLayoutTypeIndex": 0
   },
   {
     "Id": 425041001,
@@ -57,7 +57,7 @@
     "TargetUserTypeIndex": 1,
     "ScheduleId": 2504102201,
     "PrefabResourceId": "llb_425041001",
-    "Unknown_Col_12": 0
+    "RewardLayoutTypeIndex": 0
   },
   {
     "Id": 425043001,
@@ -72,7 +72,7 @@
     "TargetUserTypeIndex": 1,
     "ScheduleId": 2504302201,
     "PrefabResourceId": "",
-    "Unknown_Col_12": 0
+    "RewardLayoutTypeIndex": 0
   },
   {
     "Id": 425062001,
@@ -87,7 +87,7 @@
     "TargetUserTypeIndex": 1,
     "ScheduleId": 2506202201,
     "PrefabResourceId": "llb_425062001",
-    "Unknown_Col_12": 0
+    "RewardLayoutTypeIndex": 0
   },
   {
     "Id": 425081001,
@@ -102,7 +102,7 @@
     "TargetUserTypeIndex": 1,
     "ScheduleId": 2508102201,
     "PrefabResourceId": "llb_425081001",
-    "Unknown_Col_12": 0
+    "RewardLayoutTypeIndex": 0
   },
   {
     "Id": 425095001,
@@ -117,7 +117,7 @@
     "TargetUserTypeIndex": 1,
     "ScheduleId": 2509502201,
     "PrefabResourceId": "llb_425095001",
-    "Unknown_Col_12": 0
+    "RewardLayoutTypeIndex": 0
   },
   {
     "Id": 425107001,
@@ -132,7 +132,7 @@
     "TargetUserTypeIndex": 1,
     "ScheduleId": 2510702202,
     "PrefabResourceId": "llb_425107001",
-    "Unknown_Col_12": 0
+    "RewardLayoutTypeIndex": 0
   },
   {
     "Id": 425123001,
@@ -147,7 +147,7 @@
     "TargetUserTypeIndex": 1,
     "ScheduleId": 2512302201,
     "PrefabResourceId": "llb_425123001",
-    "Unknown_Col_12": 0
+    "RewardLayoutTypeIndex": 0
   },
   {
     "Id": 426014001,
@@ -162,7 +162,7 @@
     "TargetUserTypeIndex": 1,
     "ScheduleId": 2601402201,
     "PrefabResourceId": "llb_426014001",
-    "Unknown_Col_12": 0
+    "RewardLayoutTypeIndex": 0
   },
   {
     "Id": 426023001,
@@ -177,7 +177,7 @@
     "TargetUserTypeIndex": 1,
     "ScheduleId": 2602302201,
     "PrefabResourceId": "llb_426023001",
-    "Unknown_Col_12": 0
+    "RewardLayoutTypeIndex": 0
   },
   {
     "Id": 426035001,
@@ -192,7 +192,7 @@
     "TargetUserTypeIndex": 1,
     "ScheduleId": 2603502201,
     "PrefabResourceId": "llb_426035001",
-    "Unknown_Col_12": 0
+    "RewardLayoutTypeIndex": 0
   },
   {
     "Id": 426044001,
@@ -207,7 +207,7 @@
     "TargetUserTypeIndex": 1,
     "ScheduleId": 2604402201,
     "PrefabResourceId": "llb_426044001",
-    "Unknown_Col_12": 0
+    "RewardLayoutTypeIndex": 0
   },
   {
     "Id": 426064001,
@@ -222,7 +222,7 @@
     "TargetUserTypeIndex": 1,
     "ScheduleId": 2606402201,
     "PrefabResourceId": "llb_426064001",
-    "Unknown_Col_12": 0
+    "RewardLayoutTypeIndex": 0
   },
   {
     "Id": 426081001,
@@ -237,7 +237,7 @@
     "TargetUserTypeIndex": 1,
     "ScheduleId": 2608102201,
     "PrefabResourceId": "llb_426081001",
-    "Unknown_Col_12": 0
+    "RewardLayoutTypeIndex": 0
   },
   {
     "Id": 426084001,
@@ -252,7 +252,7 @@
     "TargetUserTypeIndex": 1,
     "ScheduleId": 2608402201,
     "PrefabResourceId": "llb_426084001",
-    "Unknown_Col_12": 0
+    "RewardLayoutTypeIndex": 0
   },
   {
     "Id": 426094001,
@@ -267,7 +267,7 @@
     "TargetUserTypeIndex": 1,
     "ScheduleId": 2609402201,
     "PrefabResourceId": "llb_426094001",
-    "Unknown_Col_12": 0
+    "RewardLayoutTypeIndex": 0
   },
   {
     "Id": 426102001,
@@ -282,6 +282,6 @@
     "TargetUserTypeIndex": 1,
     "ScheduleId": 2610202201,
     "PrefabResourceId": "llb_426102001",
-    "Unknown_Col_12": 0
+    "RewardLayoutTypeIndex": 0
   }
 ]

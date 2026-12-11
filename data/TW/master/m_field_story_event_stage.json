@@ -9,7 +9,7 @@
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_01",
     "FlavorImageName2": "field_story_event_stage_flavor_200018_17",
-    "Unknown_Col_9": 0
+    "LineBendRatePercent": 0
   },
   {
     "Id": 2000181002,
@@ -21,7 +21,7 @@
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_02",
     "FlavorImageName2": "field_story_event_stage_flavor_200018_18",
-    "Unknown_Col_9": 0
+    "LineBendRatePercent": 0
   },
   {
     "Id": 2000181003,
@@ -33,7 +33,7 @@
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_03",
     "FlavorImageName2": "field_story_event_stage_flavor_200018_19",
-    "Unknown_Col_9": 0
+    "LineBendRatePercent": 0
   },
   {
     "Id": 2000181004,
@@ -45,7 +45,7 @@
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_04",
     "FlavorImageName2": "field_story_event_stage_flavor_200018_20",
-    "Unknown_Col_9": 0
+    "LineBendRatePercent": 0
   },
   {
     "Id": 2000181005,
@@ -57,7 +57,7 @@
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_05",
     "FlavorImageName2": "field_story_event_stage_flavor_200018_21",
-    "Unknown_Col_9": 0
+    "LineBendRatePercent": 0
   },
   {
     "Id": 2000181006,
@@ -69,7 +69,7 @@
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_06",
     "FlavorImageName2": "field_story_event_stage_flavor_200018_22",
-    "Unknown_Col_9": 0
+    "LineBendRatePercent": 0
   },
   {
     "Id": 2000182001,
@@ -81,7 +81,7 @@
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_07",
     "FlavorImageName2": "field_story_event_stage_flavor_200018_23",
-    "Unknown_Col_9": 0
+    "LineBendRatePercent": 0
   },
   {
     "Id": 2000182002,
@@ -93,7 +93,7 @@
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_08",
     "FlavorImageName2": "field_story_event_stage_flavor_200018_24",
-    "Unknown_Col_9": 0
+    "LineBendRatePercent": 0
   },
   {
     "Id": 2000182003,
@@ -105,7 +105,7 @@
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_09",
     "FlavorImageName2": "field_story_event_stage_flavor_200018_25",
-    "Unknown_Col_9": 0
+    "LineBendRatePercent": 0
   },
   {
     "Id": 2000184001,
@@ -117,7 +117,7 @@
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_13",
     "FlavorImageName2": "field_story_event_stage_flavor_200018_29",
-    "Unknown_Col_9": 0
+    "LineBendRatePercent": 0
   },
   {
     "Id": 2000184002,
@@ -129,7 +129,7 @@
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_14",
     "FlavorImageName2": "field_story_event_stage_flavor_200018_30",
-    "Unknown_Col_9": 0
+    "LineBendRatePercent": 0
   },
   {
     "Id": 2000184003,
@@ -141,7 +141,7 @@
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_15",
     "FlavorImageName2": "field_story_event_stage_flavor_200018_31",
-    "Unknown_Col_9": 0
+    "LineBendRatePercent": 0
   },
   {
     "Id": 2000185001,
@@ -153,7 +153,7 @@
     "PremiumUnitImageName": "field_story_event_premium_stage_s_200018",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_16",
     "FlavorImageName2": "field_story_event_stage_flavor_200018_32",
-    "Unknown_Col_9": 0
+    "LineBendRatePercent": 0
   },
   {
     "Id": 2000186001,
@@ -165,7 +165,7 @@
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_10",
     "FlavorImageName2": "field_story_event_stage_flavor_200018_26",
-    "Unknown_Col_9": 0
+    "LineBendRatePercent": 0
   },
   {
     "Id": 2000186002,
@@ -177,7 +177,7 @@
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_11",
     "FlavorImageName2": "field_story_event_stage_flavor_200018_27",
-    "Unknown_Col_9": 0
+    "LineBendRatePercent": 0
   },
   {
     "Id": 2000186003,
@@ -189,6 +189,6 @@
     "PremiumUnitImageName": "",
     "FlavorImageName1": "field_story_event_stage_flavor_200018_12",
     "FlavorImageName2": "field_story_event_stage_flavor_200018_28",
-    "Unknown_Col_9": 0
+    "LineBendRatePercent": 0
   }
 ]

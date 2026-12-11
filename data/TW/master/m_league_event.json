@@ -17,7 +17,7 @@
     "MotifTypeIndex": 0,
     "RankingTopPercentileDisplayScoreThreshold": 0,
     "IsSkipShopReset": false,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300002,
@@ -37,7 +37,7 @@
     "MotifTypeIndex": 0,
     "RankingTopPercentileDisplayScoreThreshold": 0,
     "IsSkipShopReset": false,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300003,
@@ -57,7 +57,7 @@
     "MotifTypeIndex": 0,
     "RankingTopPercentileDisplayScoreThreshold": 0,
     "IsSkipShopReset": false,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300004,
@@ -77,7 +77,7 @@
     "MotifTypeIndex": 0,
     "RankingTopPercentileDisplayScoreThreshold": 0,
     "IsSkipShopReset": false,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300005,
@@ -97,7 +97,7 @@
     "MotifTypeIndex": 0,
     "RankingTopPercentileDisplayScoreThreshold": 0,
     "IsSkipShopReset": false,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300006,
@@ -117,7 +117,7 @@
     "MotifTypeIndex": 0,
     "RankingTopPercentileDisplayScoreThreshold": 0,
     "IsSkipShopReset": false,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300007,
@@ -137,7 +137,7 @@
     "MotifTypeIndex": 0,
     "RankingTopPercentileDisplayScoreThreshold": 0,
     "IsSkipShopReset": false,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300008,
@@ -157,7 +157,7 @@
     "MotifTypeIndex": 0,
     "RankingTopPercentileDisplayScoreThreshold": 0,
     "IsSkipShopReset": false,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300009,
@@ -177,7 +177,7 @@
     "MotifTypeIndex": 0,
     "RankingTopPercentileDisplayScoreThreshold": 0,
     "IsSkipShopReset": false,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300010,
@@ -197,7 +197,7 @@
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
     "IsSkipShopReset": false,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300011,
@@ -217,7 +217,7 @@
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
     "IsSkipShopReset": false,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300012,
@@ -237,7 +237,7 @@
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
     "IsSkipShopReset": false,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300013,
@@ -257,7 +257,7 @@
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
     "IsSkipShopReset": true,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300014,
@@ -277,7 +277,7 @@
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
     "IsSkipShopReset": false,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300015,
@@ -297,7 +297,7 @@
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
     "IsSkipShopReset": false,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300016,
@@ -317,7 +317,7 @@
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
     "IsSkipShopReset": false,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300017,
@@ -337,7 +337,7 @@
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
     "IsSkipShopReset": false,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300018,
@@ -357,7 +357,7 @@
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
     "IsSkipShopReset": true,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300019,
@@ -377,7 +377,7 @@
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
     "IsSkipShopReset": false,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300020,
@@ -397,7 +397,7 @@
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
     "IsSkipShopReset": false,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300021,
@@ -417,7 +417,7 @@
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
     "IsSkipShopReset": false,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   },
   {
     "EventId": 300022,
@@ -437,6 +437,6 @@
     "MotifTypeIndex": 2,
     "RankingTopPercentileDisplayScoreThreshold": 200000,
     "IsSkipShopReset": false,
-    "Unknown_Col_17": 0
+    "LeagueBuffSetId": 0
   }
 ]

@@ -6,7 +6,7 @@
     "ReleaseConditionOperatorTypeIndex": 0,
     "NameLanguageId": 251500000002001801,
     "SortOrder": 1,
-    "Unknown_Col_6": 0
+    "ReleaseScheduleId": 0
   },
   {
     "Id": 2001802,
@@ -15,7 +15,7 @@
     "ReleaseConditionOperatorTypeIndex": 2,
     "NameLanguageId": 251500000002001802,
     "SortOrder": 2,
-    "Unknown_Col_6": 0
+    "ReleaseScheduleId": 0
   },
   {
     "Id": 2001803,
@@ -24,7 +24,7 @@
     "ReleaseConditionOperatorTypeIndex": 0,
     "NameLanguageId": 251500000002001803,
     "SortOrder": 3,
-    "Unknown_Col_6": 0
+    "ReleaseScheduleId": 0
   },
   {
     "Id": 2001804,
@@ -33,7 +33,7 @@
     "ReleaseConditionOperatorTypeIndex": 0,
     "NameLanguageId": 251500000002001804,
     "SortOrder": 4,
-    "Unknown_Col_6": 0
+    "ReleaseScheduleId": 0
   },
   {
     "Id": 2001805,
@@ -42,7 +42,7 @@
     "ReleaseConditionOperatorTypeIndex": 0,
     "NameLanguageId": 251500000002001805,
     "SortOrder": 5,
-    "Unknown_Col_6": 0
+    "ReleaseScheduleId": 0
   },
   {
     "Id": 2001806,
@@ -51,6 +51,6 @@
     "ReleaseConditionOperatorTypeIndex": 0,
     "NameLanguageId": 251500000002001806,
     "SortOrder": 6,
-    "Unknown_Col_6": 0
+    "ReleaseScheduleId": 0
   }
 ]

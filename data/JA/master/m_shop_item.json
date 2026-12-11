@@ -21,8 +21,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010002,
@@ -46,8 +46,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010003,
@@ -71,8 +71,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010004,
@@ -96,8 +96,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000102,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010005,
@@ -121,8 +121,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000102,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010006,
@@ -146,8 +146,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000102,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010007,
@@ -171,8 +171,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000103,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010008,
@@ -196,8 +196,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000103,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010009,
@@ -221,8 +221,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000103,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010010,
@@ -246,8 +246,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010011,
@@ -271,8 +271,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010012,
@@ -296,8 +296,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010013,
@@ -321,8 +321,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010014,
@@ -346,8 +346,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010015,
@@ -371,8 +371,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010016,
@@ -396,8 +396,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010017,
@@ -421,8 +421,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010018,
@@ -446,8 +446,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010019,
@@ -471,8 +471,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010020,
@@ -496,8 +496,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010021,
@@ -521,8 +521,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010022,
@@ -546,8 +546,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010023,
@@ -571,8 +571,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010024,
@@ -596,8 +596,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010025,
@@ -621,8 +621,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010026,
@@ -646,8 +646,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010027,
@@ -671,8 +671,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010028,
@@ -696,8 +696,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010029,
@@ -721,8 +721,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010030,
@@ -746,8 +746,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010031,
@@ -771,8 +771,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010032,
@@ -796,8 +796,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010033,
@@ -821,8 +821,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010034,
@@ -846,8 +846,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010035,
@@ -871,8 +871,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010036,
@@ -896,8 +896,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010037,
@@ -921,8 +921,8 @@
     "IsSale": false,
     "IsBargain": true,
     "ShopLotteryTargetSetId": 1000000104,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010038,
@@ -946,8 +946,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010039,
@@ -971,8 +971,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010040,
@@ -996,8 +996,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010041,
@@ -1021,8 +1021,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010042,
@@ -1046,8 +1046,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010043,
@@ -1071,8 +1071,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010044,
@@ -1096,8 +1096,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010045,
@@ -1121,8 +1121,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010046,
@@ -1146,8 +1146,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010047,
@@ -1171,8 +1171,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010048,
@@ -1196,8 +1196,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010049,
@@ -1221,8 +1221,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010050,
@@ -1246,8 +1246,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010051,
@@ -1271,8 +1271,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010052,
@@ -1296,8 +1296,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010053,
@@ -1321,8 +1321,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010054,
@@ -1346,8 +1346,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010055,
@@ -1371,8 +1371,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010056,
@@ -1396,8 +1396,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010057,
@@ -1421,8 +1421,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 100000010058,
@@ -1446,8 +1446,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010001,
@@ -1471,8 +1471,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010002,
@@ -1496,8 +1496,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010003,
@@ -1521,8 +1521,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010004,
@@ -1546,8 +1546,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010005,
@@ -1571,8 +1571,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010006,
@@ -1596,8 +1596,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010007,
@@ -1621,8 +1621,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010008,
@@ -1646,8 +1646,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010009,
@@ -1671,8 +1671,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010010,
@@ -1696,8 +1696,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010011,
@@ -1721,8 +1721,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010012,
@@ -1746,8 +1746,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010013,
@@ -1771,8 +1771,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010014,
@@ -1796,8 +1796,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010015,
@@ -1821,8 +1821,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010016,
@@ -1846,8 +1846,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010017,
@@ -1871,8 +1871,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010018,
@@ -1896,8 +1896,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010019,
@@ -1921,8 +1921,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010020,
@@ -1946,8 +1946,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010021,
@@ -1971,8 +1971,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010022,
@@ -1996,8 +1996,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010023,
@@ -2021,8 +2021,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010024,
@@ -2046,8 +2046,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010025,
@@ -2071,8 +2071,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010026,
@@ -2096,8 +2096,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010027,
@@ -2121,8 +2121,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010028,
@@ -2146,8 +2146,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010029,
@@ -2171,8 +2171,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010030,
@@ -2196,8 +2196,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010031,
@@ -2221,8 +2221,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010032,
@@ -2246,8 +2246,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010033,
@@ -2271,8 +2271,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010034,
@@ -2296,8 +2296,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010035,
@@ -2321,8 +2321,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010036,
@@ -2346,8 +2346,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010037,
@@ -2371,8 +2371,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010038,
@@ -2396,8 +2396,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010039,
@@ -2421,8 +2421,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010040,
@@ -2446,8 +2446,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010041,
@@ -2471,8 +2471,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010042,
@@ -2496,8 +2496,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010043,
@@ -2521,8 +2521,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010044,
@@ -2546,8 +2546,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010045,
@@ -2571,8 +2571,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010046,
@@ -2596,8 +2596,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010047,
@@ -2621,8 +2621,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010048,
@@ -2646,8 +2646,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010049,
@@ -2671,8 +2671,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010050,
@@ -2696,8 +2696,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010051,
@@ -2721,8 +2721,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010052,
@@ -2746,8 +2746,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010053,
@@ -2771,8 +2771,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010054,
@@ -2796,8 +2796,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010055,
@@ -2821,8 +2821,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010056,
@@ -2846,8 +2846,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010057,
@@ -2871,8 +2871,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010058,
@@ -2896,8 +2896,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010059,
@@ -2921,8 +2921,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010060,
@@ -2946,8 +2946,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010061,
@@ -2971,8 +2971,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010062,
@@ -2996,8 +2996,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010063,
@@ -3021,8 +3021,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010064,
@@ -3046,8 +3046,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010065,
@@ -3071,8 +3071,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010066,
@@ -3096,8 +3096,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010067,
@@ -3121,8 +3121,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010068,
@@ -3146,8 +3146,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010069,
@@ -3171,8 +3171,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010070,
@@ -3196,8 +3196,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010071,
@@ -3221,8 +3221,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010072,
@@ -3246,8 +3246,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010073,
@@ -3271,8 +3271,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010074,
@@ -3296,8 +3296,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010075,
@@ -3321,8 +3321,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010076,
@@ -3346,8 +3346,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010077,
@@ -3371,8 +3371,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010078,
@@ -3396,8 +3396,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010079,
@@ -3421,8 +3421,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010080,
@@ -3446,8 +3446,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010081,
@@ -3471,8 +3471,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010082,
@@ -3496,8 +3496,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010083,
@@ -3521,8 +3521,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000101,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010084,
@@ -3546,8 +3546,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000102,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010085,
@@ -3571,8 +3571,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000102,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010086,
@@ -3596,8 +3596,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000102,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010087,
@@ -3621,8 +3621,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 1100000102,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010088,
@@ -3646,8 +3646,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010089,
@@ -3671,8 +3671,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010090,
@@ -3696,8 +3696,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010091,
@@ -3721,8 +3721,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010092,
@@ -3746,8 +3746,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010093,
@@ -3771,8 +3771,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010094,
@@ -3796,8 +3796,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010095,
@@ -3821,8 +3821,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010096,
@@ -3846,8 +3846,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010097,
@@ -3871,8 +3871,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010098,
@@ -3896,8 +3896,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010099,
@@ -3921,8 +3921,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 110000010100,
@@ -3946,8 +3946,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 120000010001,
@@ -3971,8 +3971,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 120000010002,
@@ -3996,8 +3996,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 120000010003,
@@ -4021,8 +4021,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 122500010001,
@@ -4046,8 +4046,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 130000010001,
@@ -4071,8 +4071,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 130000010002,
@@ -4096,8 +4096,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 130000010003,
@@ -4121,8 +4121,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 130000010004,
@@ -4146,8 +4146,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 130000010005,
@@ -4171,8 +4171,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 130000010006,
@@ -4196,8 +4196,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 130000010008,
@@ -4221,8 +4221,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 130000010009,
@@ -4246,8 +4246,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 130000010010,
@@ -4271,8 +4271,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 130000010011,
@@ -4296,8 +4296,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 130000010012,
@@ -4321,8 +4321,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 130000010013,
@@ -4346,8 +4346,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 130000010014,
@@ -4371,8 +4371,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 130000010018,
@@ -4396,8 +4396,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 130000010022,
@@ -4421,8 +4421,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 130000010026,
@@ -4446,8 +4446,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 130000010030,
@@ -4471,8 +4471,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 130000010034,
@@ -4496,8 +4496,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 130000010038,
@@ -4521,8 +4521,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 130000010042,
@@ -4546,8 +4546,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100010001,
@@ -4571,8 +4571,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100010002,
@@ -4596,8 +4596,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100010003,
@@ -4621,8 +4621,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100010004,
@@ -4646,8 +4646,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100010005,
@@ -4671,8 +4671,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100010006,
@@ -4696,8 +4696,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100010007,
@@ -4721,8 +4721,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100010008,
@@ -4746,8 +4746,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100010009,
@@ -4771,8 +4771,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100010010,
@@ -4796,8 +4796,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100010011,
@@ -4821,8 +4821,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100010012,
@@ -4846,8 +4846,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020001,
@@ -4871,8 +4871,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020002,
@@ -4896,8 +4896,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020003,
@@ -4921,8 +4921,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020004,
@@ -4946,8 +4946,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020005,
@@ -4971,8 +4971,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020006,
@@ -4996,8 +4996,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020007,
@@ -5021,8 +5021,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020008,
@@ -5046,8 +5046,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020009,
@@ -5071,8 +5071,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020010,
@@ -5096,8 +5096,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020011,
@@ -5121,8 +5121,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020012,
@@ -5146,8 +5146,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020013,
@@ -5171,8 +5171,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020014,
@@ -5196,8 +5196,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020015,
@@ -5221,8 +5221,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020016,
@@ -5246,8 +5246,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020017,
@@ -5271,8 +5271,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020018,
@@ -5296,8 +5296,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020019,
@@ -5321,8 +5321,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020020,
@@ -5346,8 +5346,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142100020021,
@@ -5371,8 +5371,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010001,
@@ -5396,8 +5396,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010002,
@@ -5421,8 +5421,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010003,
@@ -5446,8 +5446,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010004,
@@ -5471,8 +5471,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010005,
@@ -5496,8 +5496,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010006,
@@ -5521,8 +5521,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010007,
@@ -5546,8 +5546,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010008,
@@ -5571,8 +5571,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010009,
@@ -5596,8 +5596,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010010,
@@ -5621,8 +5621,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010011,
@@ -5646,8 +5646,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010012,
@@ -5671,8 +5671,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010013,
@@ -5696,8 +5696,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010014,
@@ -5721,8 +5721,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010015,
@@ -5746,8 +5746,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010016,
@@ -5771,8 +5771,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010017,
@@ -5796,8 +5796,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010018,
@@ -5821,8 +5821,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010019,
@@ -5846,8 +5846,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010020,
@@ -5871,8 +5871,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400010021,
@@ -5896,8 +5896,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020001,
@@ -5921,8 +5921,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020002,
@@ -5946,8 +5946,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020003,
@@ -5971,8 +5971,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020004,
@@ -5996,8 +5996,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020005,
@@ -6021,8 +6021,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020006,
@@ -6046,8 +6046,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020007,
@@ -6071,8 +6071,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020008,
@@ -6096,8 +6096,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020009,
@@ -6121,8 +6121,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020010,
@@ -6146,8 +6146,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020011,
@@ -6171,8 +6171,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020012,
@@ -6196,8 +6196,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020013,
@@ -6221,8 +6221,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020014,
@@ -6246,8 +6246,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020015,
@@ -6271,8 +6271,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020016,
@@ -6296,8 +6296,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020017,
@@ -6321,8 +6321,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020018,
@@ -6346,8 +6346,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020019,
@@ -6371,8 +6371,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020020,
@@ -6396,8 +6396,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400020021,
@@ -6421,8 +6421,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030001,
@@ -6446,8 +6446,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030002,
@@ -6471,8 +6471,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030003,
@@ -6496,8 +6496,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030004,
@@ -6521,8 +6521,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030005,
@@ -6546,8 +6546,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030006,
@@ -6571,8 +6571,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030007,
@@ -6596,8 +6596,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030008,
@@ -6621,8 +6621,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030009,
@@ -6646,8 +6646,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030010,
@@ -6671,8 +6671,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030011,
@@ -6696,8 +6696,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030012,
@@ -6721,8 +6721,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030013,
@@ -6746,8 +6746,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030014,
@@ -6771,8 +6771,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030015,
@@ -6796,8 +6796,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030016,
@@ -6821,8 +6821,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030017,
@@ -6846,8 +6846,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030018,
@@ -6871,8 +6871,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030019,
@@ -6896,8 +6896,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030020,
@@ -6921,8 +6921,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 142400030021,
@@ -6946,8 +6946,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 150000010001,
@@ -6971,8 +6971,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 150000010002,
@@ -6996,8 +6996,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 150000010003,
@@ -7021,8 +7021,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 150000010004,
@@ -7046,8 +7046,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 150000010005,
@@ -7071,8 +7071,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 150000010006,
@@ -7096,8 +7096,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 150000010007,
@@ -7121,8 +7121,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 150000010008,
@@ -7146,8 +7146,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 150000010009,
@@ -7171,8 +7171,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 150000010010,
@@ -7196,8 +7196,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 150000010011,
@@ -7221,8 +7221,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 150000010012,
@@ -7246,8 +7246,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 150000010013,
@@ -7271,8 +7271,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 150000010014,
@@ -7296,8 +7296,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010001,
@@ -7321,8 +7321,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010002,
@@ -7346,8 +7346,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010003,
@@ -7371,8 +7371,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010004,
@@ -7396,8 +7396,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010006,
@@ -7421,8 +7421,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010007,
@@ -7446,8 +7446,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010008,
@@ -7471,8 +7471,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010009,
@@ -7496,8 +7496,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010010,
@@ -7521,8 +7521,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010011,
@@ -7546,8 +7546,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010012,
@@ -7571,8 +7571,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010013,
@@ -7596,8 +7596,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010014,
@@ -7621,8 +7621,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010015,
@@ -7646,8 +7646,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010016,
@@ -7671,8 +7671,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010017,
@@ -7696,8 +7696,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010018,
@@ -7721,8 +7721,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010019,
@@ -7746,8 +7746,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010020,
@@ -7771,8 +7771,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010021,
@@ -7796,8 +7796,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010022,
@@ -7821,8 +7821,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010023,
@@ -7846,8 +7846,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 172500010024,
@@ -7871,8 +7871,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000040001,
@@ -7896,8 +7896,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000040002,
@@ -7921,8 +7921,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000040003,
@@ -7946,8 +7946,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000040004,
@@ -7971,8 +7971,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000040005,
@@ -7996,8 +7996,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000040006,
@@ -8021,8 +8021,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000040007,
@@ -8046,8 +8046,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000040008,
@@ -8071,8 +8071,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150001,
@@ -8096,8 +8096,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150002,
@@ -8121,8 +8121,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150003,
@@ -8146,8 +8146,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150004,
@@ -8171,8 +8171,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150005,
@@ -8196,8 +8196,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150006,
@@ -8221,8 +8221,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150007,
@@ -8246,8 +8246,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150008,
@@ -8271,8 +8271,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150009,
@@ -8296,8 +8296,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150010,
@@ -8321,8 +8321,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150011,
@@ -8346,8 +8346,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150012,
@@ -8371,8 +8371,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150013,
@@ -8396,8 +8396,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150014,
@@ -8421,8 +8421,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150015,
@@ -8446,8 +8446,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150016,
@@ -8471,8 +8471,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150017,
@@ -8496,8 +8496,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150018,
@@ -8521,8 +8521,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150019,
@@ -8546,8 +8546,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150020,
@@ -8571,8 +8571,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150021,
@@ -8596,8 +8596,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150022,
@@ -8621,8 +8621,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150023,
@@ -8646,8 +8646,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150024,
@@ -8671,8 +8671,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150025,
@@ -8696,8 +8696,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150026,
@@ -8721,8 +8721,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150027,
@@ -8746,8 +8746,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150028,
@@ -8771,8 +8771,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150029,
@@ -8796,8 +8796,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150030,
@@ -8821,8 +8821,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150031,
@@ -8846,8 +8846,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150032,
@@ -8871,8 +8871,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 182000150033,
@@ -8896,8 +8896,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 900000010001,
@@ -8921,8 +8921,8 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   },
   {
     "Id": 900000010002,
@@ -8946,7 +8946,7 @@
     "IsSale": false,
     "IsBargain": false,
     "ShopLotteryTargetSetId": 0,
-    "Unknown_Col_21": 0,
-    "Unknown_Col_22": ""
+    "ThumbnailLabelLanguageId": 0,
+    "ThumbnailLabelResourceId": ""
   }
 ]

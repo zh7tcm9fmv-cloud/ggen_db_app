@@ -36,8 +36,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000002,
@@ -76,8 +76,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000003,
@@ -116,8 +116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000004,
@@ -156,8 +156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000005,
@@ -196,8 +196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000006,
@@ -236,8 +236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000007,
@@ -276,8 +276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000008,
@@ -316,8 +316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000009,
@@ -356,8 +356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000010,
@@ -396,8 +396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000011,
@@ -436,8 +436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000012,
@@ -476,8 +476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000013,
@@ -516,8 +516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000014,
@@ -556,8 +556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000015,
@@ -596,8 +596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000016,
@@ -636,8 +636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000017,
@@ -676,8 +676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000018,
@@ -716,8 +716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000019,
@@ -756,8 +756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000020,
@@ -796,8 +796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000021,
@@ -836,8 +836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000022,
@@ -876,8 +876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000023,
@@ -916,8 +916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000024,
@@ -956,8 +956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000025,
@@ -996,8 +996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000026,
@@ -1036,8 +1036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000027,
@@ -1076,8 +1076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000028,
@@ -1116,8 +1116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000029,
@@ -1156,8 +1156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000030,
@@ -1196,8 +1196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000031,
@@ -1236,8 +1236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000032,
@@ -1276,8 +1276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000033,
@@ -1316,8 +1316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000034,
@@ -1356,8 +1356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000035,
@@ -1396,8 +1396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000036,
@@ -1436,8 +1436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000037,
@@ -1476,8 +1476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000038,
@@ -1516,8 +1516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000039,
@@ -1556,8 +1556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000040,
@@ -1596,8 +1596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000041,
@@ -1636,8 +1636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000042,
@@ -1676,8 +1676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000043,
@@ -1716,8 +1716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000044,
@@ -1756,8 +1756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000045,
@@ -1796,8 +1796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000046,
@@ -1836,8 +1836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000047,
@@ -1876,8 +1876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000048,
@@ -1916,8 +1916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000049,
@@ -1956,8 +1956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000050,
@@ -1996,8 +1996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000051,
@@ -2036,8 +2036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000052,
@@ -2076,8 +2076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000053,
@@ -2116,8 +2116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000054,
@@ -2156,8 +2156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000055,
@@ -2196,8 +2196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000056,
@@ -2236,8 +2236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000057,
@@ -2276,8 +2276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000058,
@@ -2316,8 +2316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000059,
@@ -2356,8 +2356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000060,
@@ -2396,8 +2396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000061,
@@ -2436,8 +2436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000062,
@@ -2476,8 +2476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000063,
@@ -2516,8 +2516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000064,
@@ -2556,8 +2556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000065,
@@ -2596,8 +2596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000066,
@@ -2636,8 +2636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000067,
@@ -2676,8 +2676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000068,
@@ -2716,8 +2716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000069,
@@ -2756,8 +2756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000070,
@@ -2796,8 +2796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000071,
@@ -2836,8 +2836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000072,
@@ -2876,8 +2876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000073,
@@ -2916,8 +2916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000074,
@@ -2956,8 +2956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000075,
@@ -2996,8 +2996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000076,
@@ -3036,8 +3036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000077,
@@ -3076,8 +3076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000078,
@@ -3116,8 +3116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000079,
@@ -3156,8 +3156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000080,
@@ -3196,8 +3196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000081,
@@ -3236,8 +3236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000082,
@@ -3276,8 +3276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000083,
@@ -3316,8 +3316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000084,
@@ -3356,8 +3356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000085,
@@ -3396,8 +3396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000086,
@@ -3436,8 +3436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000087,
@@ -3476,8 +3476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000088,
@@ -3516,8 +3516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000089,
@@ -3556,8 +3556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000090,
@@ -3596,8 +3596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000091,
@@ -3636,8 +3636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000092,
@@ -3676,8 +3676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000093,
@@ -3716,8 +3716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000094,
@@ -3756,8 +3756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000095,
@@ -3796,8 +3796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000096,
@@ -3836,8 +3836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000097,
@@ -3876,8 +3876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000098,
@@ -3916,8 +3916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000099,
@@ -3956,8 +3956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000100,
@@ -3996,8 +3996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000101,
@@ -4036,8 +4036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000102,
@@ -4076,8 +4076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000103,
@@ -4116,8 +4116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000104,
@@ -4156,8 +4156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000105,
@@ -4196,8 +4196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000106,
@@ -4236,8 +4236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000107,
@@ -4276,8 +4276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000108,
@@ -4316,8 +4316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000109,
@@ -4356,8 +4356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000110,
@@ -4396,8 +4396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000111,
@@ -4436,8 +4436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000112,
@@ -4476,8 +4476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000113,
@@ -4516,8 +4516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000114,
@@ -4556,8 +4556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000115,
@@ -4596,8 +4596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000116,
@@ -4636,8 +4636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000117,
@@ -4676,8 +4676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000118,
@@ -4716,8 +4716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000119,
@@ -4756,8 +4756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000120,
@@ -4796,8 +4796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000121,
@@ -4836,8 +4836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000122,
@@ -4876,8 +4876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000123,
@@ -4916,8 +4916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000124,
@@ -4956,8 +4956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000125,
@@ -4996,8 +4996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000126,
@@ -5036,8 +5036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000127,
@@ -5076,8 +5076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000128,
@@ -5116,8 +5116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000129,
@@ -5156,8 +5156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000130,
@@ -5196,8 +5196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000131,
@@ -5236,8 +5236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000132,
@@ -5276,8 +5276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000133,
@@ -5316,8 +5316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000134,
@@ -5356,8 +5356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000135,
@@ -5396,8 +5396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000136,
@@ -5436,8 +5436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000137,
@@ -5476,8 +5476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000138,
@@ -5516,8 +5516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000139,
@@ -5556,8 +5556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000140,
@@ -5596,8 +5596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000141,
@@ -5636,8 +5636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000142,
@@ -5676,8 +5676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000143,
@@ -5716,8 +5716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000144,
@@ -5756,8 +5756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000145,
@@ -5796,8 +5796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000147,
@@ -5836,8 +5836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000148,
@@ -5876,8 +5876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000149,
@@ -5916,8 +5916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000150,
@@ -5956,8 +5956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000151,
@@ -5996,8 +5996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000153,
@@ -6036,8 +6036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000154,
@@ -6076,8 +6076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000155,
@@ -6116,8 +6116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000156,
@@ -6156,8 +6156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000157,
@@ -6196,8 +6196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000158,
@@ -6236,8 +6236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000159,
@@ -6276,8 +6276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000160,
@@ -6316,8 +6316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000161,
@@ -6356,8 +6356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000162,
@@ -6396,8 +6396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000163,
@@ -6436,8 +6436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000164,
@@ -6476,8 +6476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000165,
@@ -6516,8 +6516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000166,
@@ -6556,8 +6556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000167,
@@ -6596,8 +6596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000168,
@@ -6636,8 +6636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000169,
@@ -6676,8 +6676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000170,
@@ -6716,8 +6716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000171,
@@ -6756,8 +6756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000172,
@@ -6796,8 +6796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000173,
@@ -6836,8 +6836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000174,
@@ -6876,8 +6876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000175,
@@ -6916,8 +6916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000176,
@@ -6956,8 +6956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000177,
@@ -6996,8 +6996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000178,
@@ -7036,8 +7036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000179,
@@ -7076,8 +7076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000180,
@@ -7116,8 +7116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000181,
@@ -7156,8 +7156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000182,
@@ -7196,8 +7196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000183,
@@ -7236,8 +7236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000184,
@@ -7276,8 +7276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000185,
@@ -7316,8 +7316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000186,
@@ -7356,8 +7356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000187,
@@ -7396,8 +7396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000188,
@@ -7436,8 +7436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000189,
@@ -7476,8 +7476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000190,
@@ -7516,8 +7516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000191,
@@ -7556,8 +7556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000192,
@@ -7596,8 +7596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000193,
@@ -7636,8 +7636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000194,
@@ -7676,8 +7676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000195,
@@ -7716,8 +7716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000196,
@@ -7756,8 +7756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000197,
@@ -7796,8 +7796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000198,
@@ -7836,8 +7836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000199,
@@ -7876,8 +7876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000200,
@@ -7916,8 +7916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000201,
@@ -7956,8 +7956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000202,
@@ -7996,8 +7996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000203,
@@ -8036,8 +8036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000204,
@@ -8076,8 +8076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000205,
@@ -8116,8 +8116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000206,
@@ -8156,8 +8156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000207,
@@ -8196,8 +8196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000208,
@@ -8236,8 +8236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000209,
@@ -8276,8 +8276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000210,
@@ -8316,8 +8316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000211,
@@ -8356,8 +8356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000212,
@@ -8396,8 +8396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000213,
@@ -8436,8 +8436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000214,
@@ -8476,8 +8476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000215,
@@ -8516,8 +8516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000216,
@@ -8556,8 +8556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000217,
@@ -8596,8 +8596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000218,
@@ -8636,8 +8636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000219,
@@ -8676,8 +8676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000220,
@@ -8716,8 +8716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000221,
@@ -8756,8 +8756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000222,
@@ -8796,8 +8796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000223,
@@ -8836,8 +8836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000224,
@@ -8876,8 +8876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000225,
@@ -8916,8 +8916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000226,
@@ -8956,8 +8956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000227,
@@ -8996,8 +8996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000228,
@@ -9036,8 +9036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000229,
@@ -9076,8 +9076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000230,
@@ -9116,8 +9116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000231,
@@ -9156,8 +9156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000232,
@@ -9196,8 +9196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000233,
@@ -9236,8 +9236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000234,
@@ -9276,8 +9276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000235,
@@ -9316,8 +9316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000236,
@@ -9356,8 +9356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000237,
@@ -9396,8 +9396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000238,
@@ -9436,8 +9436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000239,
@@ -9476,8 +9476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000240,
@@ -9516,8 +9516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000241,
@@ -9556,8 +9556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000242,
@@ -9596,8 +9596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000243,
@@ -9636,8 +9636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000244,
@@ -9676,8 +9676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000245,
@@ -9716,8 +9716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000246,
@@ -9756,8 +9756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000247,
@@ -9796,8 +9796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000248,
@@ -9836,8 +9836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000249,
@@ -9876,8 +9876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000250,
@@ -9916,8 +9916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000251,
@@ -9956,8 +9956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000252,
@@ -9996,8 +9996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000253,
@@ -10036,8 +10036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000254,
@@ -10076,8 +10076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000255,
@@ -10116,8 +10116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000256,
@@ -10156,8 +10156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000257,
@@ -10196,8 +10196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000258,
@@ -10236,8 +10236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000259,
@@ -10276,8 +10276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000260,
@@ -10316,8 +10316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000261,
@@ -10356,8 +10356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000262,
@@ -10396,8 +10396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000263,
@@ -10436,8 +10436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000264,
@@ -10476,8 +10476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000265,
@@ -10516,8 +10516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000266,
@@ -10556,8 +10556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000270,
@@ -10596,8 +10596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000271,
@@ -10636,8 +10636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000272,
@@ -10676,8 +10676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000273,
@@ -10716,8 +10716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000274,
@@ -10756,8 +10756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000275,
@@ -10796,8 +10796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000276,
@@ -10836,8 +10836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000278,
@@ -10876,8 +10876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000279,
@@ -10916,8 +10916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000280,
@@ -10956,8 +10956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000281,
@@ -10996,8 +10996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000282,
@@ -11036,8 +11036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000283,
@@ -11076,8 +11076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000284,
@@ -11116,8 +11116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000285,
@@ -11156,8 +11156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000286,
@@ -11196,8 +11196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000287,
@@ -11236,8 +11236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000288,
@@ -11276,8 +11276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000289,
@@ -11316,8 +11316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000290,
@@ -11356,8 +11356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000291,
@@ -11396,8 +11396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000292,
@@ -11436,8 +11436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000293,
@@ -11476,8 +11476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000294,
@@ -11516,8 +11516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000295,
@@ -11556,8 +11556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000297,
@@ -11596,8 +11596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000298,
@@ -11636,8 +11636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000299,
@@ -11676,8 +11676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000300,
@@ -11716,8 +11716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000301,
@@ -11756,8 +11756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000302,
@@ -11796,8 +11796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000303,
@@ -11836,8 +11836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000304,
@@ -11876,8 +11876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000305,
@@ -11916,8 +11916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000306,
@@ -11956,8 +11956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000307,
@@ -11996,8 +11996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000308,
@@ -12036,8 +12036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000309,
@@ -12076,8 +12076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000310,
@@ -12116,8 +12116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000311,
@@ -12156,8 +12156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000312,
@@ -12196,8 +12196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000313,
@@ -12236,8 +12236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000314,
@@ -12276,8 +12276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000316,
@@ -12316,8 +12316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000317,
@@ -12356,8 +12356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000318,
@@ -12396,8 +12396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000319,
@@ -12436,8 +12436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000320,
@@ -12476,8 +12476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000321,
@@ -12516,8 +12516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000322,
@@ -12556,8 +12556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000323,
@@ -12596,8 +12596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000324,
@@ -12636,8 +12636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000325,
@@ -12676,8 +12676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000326,
@@ -12716,8 +12716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000327,
@@ -12756,8 +12756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000328,
@@ -12796,8 +12796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000329,
@@ -12836,8 +12836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000330,
@@ -12876,8 +12876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000332,
@@ -12916,8 +12916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000333,
@@ -12956,8 +12956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000334,
@@ -12996,8 +12996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000336,
@@ -13036,8 +13036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000337,
@@ -13076,8 +13076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000338,
@@ -13116,8 +13116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000339,
@@ -13156,8 +13156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000340,
@@ -13196,8 +13196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000341,
@@ -13236,8 +13236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000342,
@@ -13276,8 +13276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000343,
@@ -13316,8 +13316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000345,
@@ -13356,8 +13356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000346,
@@ -13396,8 +13396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000347,
@@ -13436,8 +13436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000348,
@@ -13476,8 +13476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000349,
@@ -13516,8 +13516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000350,
@@ -13556,8 +13556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000351,
@@ -13596,8 +13596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000352,
@@ -13636,8 +13636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000353,
@@ -13676,8 +13676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000354,
@@ -13716,8 +13716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000355,
@@ -13756,8 +13756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000356,
@@ -13796,8 +13796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000357,
@@ -13836,8 +13836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000358,
@@ -13876,8 +13876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000359,
@@ -13916,8 +13916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000360,
@@ -13956,8 +13956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000362,
@@ -13996,8 +13996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000363,
@@ -14036,8 +14036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000364,
@@ -14076,8 +14076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000365,
@@ -14116,8 +14116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000366,
@@ -14156,8 +14156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000367,
@@ -14196,8 +14196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000370,
@@ -14236,8 +14236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000371,
@@ -14276,8 +14276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000372,
@@ -14316,8 +14316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000375,
@@ -14356,8 +14356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000376,
@@ -14396,8 +14396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000377,
@@ -14436,8 +14436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000378,
@@ -14476,8 +14476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000379,
@@ -14516,8 +14516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000380,
@@ -14556,8 +14556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000381,
@@ -14596,8 +14596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000382,
@@ -14636,8 +14636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000383,
@@ -14676,8 +14676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000384,
@@ -14716,8 +14716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000385,
@@ -14756,8 +14756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000386,
@@ -14796,8 +14796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000387,
@@ -14836,8 +14836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000388,
@@ -14876,8 +14876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000389,
@@ -14916,8 +14916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000390,
@@ -14956,8 +14956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000391,
@@ -14996,8 +14996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000394,
@@ -15036,8 +15036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000395,
@@ -15076,8 +15076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000396,
@@ -15116,8 +15116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000397,
@@ -15156,8 +15156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000398,
@@ -15196,8 +15196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000399,
@@ -15236,8 +15236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000400,
@@ -15276,8 +15276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000401,
@@ -15316,8 +15316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000402,
@@ -15356,8 +15356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000403,
@@ -15396,8 +15396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000404,
@@ -15436,8 +15436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000405,
@@ -15476,8 +15476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000406,
@@ -15516,8 +15516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000407,
@@ -15556,8 +15556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000408,
@@ -15596,8 +15596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000409,
@@ -15636,8 +15636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000410,
@@ -15676,8 +15676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000411,
@@ -15716,8 +15716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000412,
@@ -15756,8 +15756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000413,
@@ -15796,8 +15796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000414,
@@ -15836,8 +15836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000415,
@@ -15876,8 +15876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000416,
@@ -15916,8 +15916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000417,
@@ -15956,8 +15956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000418,
@@ -15996,8 +15996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000419,
@@ -16036,8 +16036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000420,
@@ -16076,8 +16076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000421,
@@ -16116,8 +16116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000422,
@@ -16156,8 +16156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000423,
@@ -16196,8 +16196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000424,
@@ -16236,8 +16236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000425,
@@ -16276,8 +16276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000426,
@@ -16316,8 +16316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000427,
@@ -16356,8 +16356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000428,
@@ -16396,8 +16396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000429,
@@ -16436,8 +16436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000431,
@@ -16476,8 +16476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000432,
@@ -16516,8 +16516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000433,
@@ -16556,8 +16556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000434,
@@ -16596,8 +16596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000435,
@@ -16636,8 +16636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000436,
@@ -16676,8 +16676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000437,
@@ -16716,8 +16716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000438,
@@ -16756,8 +16756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000439,
@@ -16796,8 +16796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000440,
@@ -16836,8 +16836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000441,
@@ -16876,8 +16876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000442,
@@ -16916,8 +16916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000443,
@@ -16956,8 +16956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000444,
@@ -16996,8 +16996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000445,
@@ -17036,8 +17036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000446,
@@ -17076,8 +17076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000447,
@@ -17116,8 +17116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000448,
@@ -17156,8 +17156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000450,
@@ -17196,8 +17196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000451,
@@ -17236,8 +17236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000452,
@@ -17276,8 +17276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000453,
@@ -17316,8 +17316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000454,
@@ -17356,8 +17356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000455,
@@ -17396,8 +17396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000456,
@@ -17436,8 +17436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000457,
@@ -17476,8 +17476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000458,
@@ -17516,8 +17516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000459,
@@ -17556,8 +17556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000460,
@@ -17596,8 +17596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000462,
@@ -17636,8 +17636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000463,
@@ -17676,8 +17676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000464,
@@ -17716,8 +17716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000465,
@@ -17756,8 +17756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000466,
@@ -17796,8 +17796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000470,
@@ -17836,8 +17836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000471,
@@ -17876,8 +17876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000472,
@@ -17916,8 +17916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000473,
@@ -17956,8 +17956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000474,
@@ -17996,8 +17996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000475,
@@ -18036,8 +18036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000476,
@@ -18076,8 +18076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000477,
@@ -18116,8 +18116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000478,
@@ -18156,8 +18156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000479,
@@ -18196,8 +18196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000480,
@@ -18236,8 +18236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000481,
@@ -18276,8 +18276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000484,
@@ -18316,8 +18316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000485,
@@ -18356,8 +18356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000486,
@@ -18396,8 +18396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000487,
@@ -18436,8 +18436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000488,
@@ -18476,8 +18476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000490,
@@ -18516,8 +18516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000491,
@@ -18556,8 +18556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000492,
@@ -18596,8 +18596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000493,
@@ -18636,8 +18636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000494,
@@ -18676,8 +18676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000495,
@@ -18716,8 +18716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000496,
@@ -18756,8 +18756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000497,
@@ -18796,8 +18796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000498,
@@ -18836,8 +18836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000499,
@@ -18876,8 +18876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000500,
@@ -18916,8 +18916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000501,
@@ -18956,8 +18956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000502,
@@ -18996,8 +18996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000503,
@@ -19036,8 +19036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000504,
@@ -19076,8 +19076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000505,
@@ -19116,8 +19116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000506,
@@ -19156,8 +19156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000507,
@@ -19196,8 +19196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000508,
@@ -19236,8 +19236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000509,
@@ -19276,8 +19276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000510,
@@ -19316,8 +19316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000511,
@@ -19356,8 +19356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000512,
@@ -19396,8 +19396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000513,
@@ -19436,8 +19436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000514,
@@ -19476,8 +19476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000515,
@@ -19516,8 +19516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000516,
@@ -19556,8 +19556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000517,
@@ -19596,8 +19596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000518,
@@ -19636,8 +19636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000519,
@@ -19676,8 +19676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000521,
@@ -19716,8 +19716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000522,
@@ -19756,8 +19756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000523,
@@ -19796,8 +19796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000524,
@@ -19836,8 +19836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000528,
@@ -19876,8 +19876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000529,
@@ -19916,8 +19916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000530,
@@ -19956,8 +19956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000531,
@@ -19996,8 +19996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000532,
@@ -20036,8 +20036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000533,
@@ -20076,8 +20076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000535,
@@ -20116,8 +20116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000536,
@@ -20156,8 +20156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000537,
@@ -20196,8 +20196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000538,
@@ -20236,8 +20236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000539,
@@ -20276,8 +20276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000540,
@@ -20316,8 +20316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000541,
@@ -20356,8 +20356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000542,
@@ -20396,8 +20396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000544,
@@ -20436,8 +20436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000545,
@@ -20476,8 +20476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000546,
@@ -20516,8 +20516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000547,
@@ -20556,8 +20556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000548,
@@ -20596,8 +20596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000549,
@@ -20636,8 +20636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000550,
@@ -20676,8 +20676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000551,
@@ -20716,8 +20716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000552,
@@ -20756,8 +20756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000553,
@@ -20796,8 +20796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000554,
@@ -20836,8 +20836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000555,
@@ -20876,8 +20876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000556,
@@ -20916,8 +20916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000557,
@@ -20956,8 +20956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000558,
@@ -20996,8 +20996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000559,
@@ -21036,8 +21036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000560,
@@ -21076,8 +21076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000561,
@@ -21116,8 +21116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000562,
@@ -21156,8 +21156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000563,
@@ -21196,8 +21196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000564,
@@ -21236,8 +21236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000565,
@@ -21276,8 +21276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000566,
@@ -21316,8 +21316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000567,
@@ -21356,8 +21356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000568,
@@ -21396,8 +21396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000569,
@@ -21436,8 +21436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000570,
@@ -21476,8 +21476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000571,
@@ -21516,8 +21516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000572,
@@ -21556,8 +21556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000573,
@@ -21596,8 +21596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000574,
@@ -21636,8 +21636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000575,
@@ -21676,8 +21676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000576,
@@ -21716,8 +21716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000577,
@@ -21756,8 +21756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000578,
@@ -21796,8 +21796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000579,
@@ -21836,8 +21836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000580,
@@ -21876,8 +21876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000581,
@@ -21916,8 +21916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000582,
@@ -21956,8 +21956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000583,
@@ -21996,8 +21996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000584,
@@ -22036,8 +22036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000585,
@@ -22076,8 +22076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000586,
@@ -22116,8 +22116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000587,
@@ -22156,8 +22156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000588,
@@ -22196,8 +22196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000589,
@@ -22236,8 +22236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000590,
@@ -22276,8 +22276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000591,
@@ -22316,8 +22316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000592,
@@ -22356,8 +22356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000593,
@@ -22396,8 +22396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000594,
@@ -22436,8 +22436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000595,
@@ -22476,8 +22476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000596,
@@ -22516,8 +22516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000597,
@@ -22556,8 +22556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000598,
@@ -22596,8 +22596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000599,
@@ -22636,8 +22636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000600,
@@ -22676,8 +22676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000601,
@@ -22716,8 +22716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000602,
@@ -22756,8 +22756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000603,
@@ -22796,8 +22796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000604,
@@ -22836,8 +22836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000605,
@@ -22876,8 +22876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000606,
@@ -22916,8 +22916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000607,
@@ -22956,8 +22956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000608,
@@ -22996,8 +22996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000609,
@@ -23036,8 +23036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 1,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000610,
@@ -23076,8 +23076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000611,
@@ -23116,8 +23116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000612,
@@ -23156,8 +23156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000613,
@@ -23196,8 +23196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000614,
@@ -23236,8 +23236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000615,
@@ -23276,8 +23276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000616,
@@ -23316,8 +23316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000617,
@@ -23356,8 +23356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000618,
@@ -23396,8 +23396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000619,
@@ -23436,8 +23436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000620,
@@ -23476,8 +23476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000621,
@@ -23516,8 +23516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000622,
@@ -23556,8 +23556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000623,
@@ -23596,8 +23596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000624,
@@ -23636,8 +23636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000625,
@@ -23676,8 +23676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000626,
@@ -23716,8 +23716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000627,
@@ -23756,8 +23756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000628,
@@ -23796,8 +23796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000629,
@@ -23836,8 +23836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000632,
@@ -23876,8 +23876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000634,
@@ -23916,8 +23916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000635,
@@ -23956,8 +23956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000636,
@@ -23996,8 +23996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000637,
@@ -24036,8 +24036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000638,
@@ -24076,8 +24076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000639,
@@ -24116,8 +24116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000641,
@@ -24156,8 +24156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000643,
@@ -24196,8 +24196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000644,
@@ -24236,8 +24236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000645,
@@ -24276,8 +24276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000646,
@@ -24316,8 +24316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000647,
@@ -24356,8 +24356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000648,
@@ -24396,8 +24396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000649,
@@ -24436,8 +24436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000650,
@@ -24476,8 +24476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000651,
@@ -24516,8 +24516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000653,
@@ -24556,8 +24556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000654,
@@ -24596,8 +24596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000655,
@@ -24636,8 +24636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000656,
@@ -24676,8 +24676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000659,
@@ -24716,8 +24716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000660,
@@ -24756,8 +24756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000661,
@@ -24796,8 +24796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000662,
@@ -24836,8 +24836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000663,
@@ -24876,8 +24876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000668,
@@ -24916,8 +24916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000669,
@@ -24956,8 +24956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000670,
@@ -24996,8 +24996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000671,
@@ -25036,8 +25036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000672,
@@ -25076,8 +25076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000673,
@@ -25116,8 +25116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000674,
@@ -25156,8 +25156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000675,
@@ -25196,8 +25196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000676,
@@ -25236,8 +25236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000678,
@@ -25276,8 +25276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000679,
@@ -25316,8 +25316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000680,
@@ -25356,8 +25356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000681,
@@ -25396,8 +25396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000682,
@@ -25436,8 +25436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000683,
@@ -25476,8 +25476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000684,
@@ -25516,8 +25516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000686,
@@ -25556,8 +25556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": true,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000687,
@@ -25596,8 +25596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000688,
@@ -25636,8 +25636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000689,
@@ -25676,8 +25676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000690,
@@ -25716,8 +25716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000691,
@@ -25756,8 +25756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000692,
@@ -25796,8 +25796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000693,
@@ -25836,8 +25836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000694,
@@ -25876,8 +25876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000695,
@@ -25916,8 +25916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000696,
@@ -25956,8 +25956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000697,
@@ -25996,8 +25996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000698,
@@ -26036,8 +26036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000699,
@@ -26076,8 +26076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000700,
@@ -26116,8 +26116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000701,
@@ -26156,8 +26156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000702,
@@ -26196,8 +26196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000703,
@@ -26236,8 +26236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000704,
@@ -26276,8 +26276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000708,
@@ -26316,8 +26316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000709,
@@ -26356,8 +26356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000710,
@@ -26396,8 +26396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000711,
@@ -26436,8 +26436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000712,
@@ -26476,8 +26476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000713,
@@ -26516,8 +26516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000714,
@@ -26556,8 +26556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000715,
@@ -26596,8 +26596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000716,
@@ -26636,8 +26636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000717,
@@ -26676,8 +26676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000718,
@@ -26716,8 +26716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000719,
@@ -26756,8 +26756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000720,
@@ -26796,8 +26796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000721,
@@ -26836,8 +26836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000725,
@@ -26876,8 +26876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000726,
@@ -26916,8 +26916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000727,
@@ -26956,8 +26956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000728,
@@ -26996,8 +26996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": true,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000729,
@@ -27036,8 +27036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000730,
@@ -27076,8 +27076,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000731,
@@ -27116,8 +27116,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000733,
@@ -27156,8 +27156,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000734,
@@ -27196,8 +27196,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000738,
@@ -27236,8 +27236,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000745,
@@ -27276,8 +27276,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000772,
@@ -27316,8 +27316,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000773,
@@ -27356,8 +27356,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000776,
@@ -27396,8 +27396,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1000777,
@@ -27436,8 +27436,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1100001,
@@ -27476,8 +27476,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1100002,
@@ -27516,8 +27516,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1100003,
@@ -27556,8 +27556,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1100004,
@@ -27596,8 +27596,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1100005,
@@ -27636,8 +27636,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1100006,
@@ -27676,8 +27676,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1100007,
@@ -27716,8 +27716,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1100008,
@@ -27756,8 +27756,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1100009,
@@ -27796,8 +27796,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1100010,
@@ -27836,8 +27836,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1100011,
@@ -27876,8 +27876,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1100012,
@@ -27916,8 +27916,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1100013,
@@ -27956,8 +27956,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1100014,
@@ -27996,8 +27996,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1100015,
@@ -28036,8 +28036,8 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   },
   {
     "Id": 1100016,
@@ -28076,7 +28076,7 @@
     "WeaponBaseMaxRangeLteThreshold": 0,
     "IsIncorrectOrAllowed": false,
     "IsHpDamaged": false,
-    "Unknown_Col_36": "",
-    "Unknown_Col_37": ""
+    "AttackSequenceTypes": "",
+    "UnitRarityTypes": ""
   }
 ]

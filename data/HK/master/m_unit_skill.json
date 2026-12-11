@@ -12,7 +12,7 @@
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
     "MultiTargetCount": 0,
-    "Unknown_Col_12": ""
+    "TensionTypes": ""
   },
   {
     "Id": 109900055000,
@@ -27,7 +27,7 @@
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
     "MultiTargetCount": 0,
-    "Unknown_Col_12": ""
+    "TensionTypes": ""
   },
   {
     "Id": 111400045000,
@@ -42,7 +42,7 @@
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 3,
     "MultiTargetCount": 1,
-    "Unknown_Col_12": ""
+    "TensionTypes": ""
   },
   {
     "Id": 112500155000,
@@ -57,7 +57,7 @@
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
     "MultiTargetCount": 0,
-    "Unknown_Col_12": ""
+    "TensionTypes": ""
   },
   {
     "Id": 114400055000,
@@ -72,7 +72,7 @@
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
     "MultiTargetCount": 0,
-    "Unknown_Col_12": ""
+    "TensionTypes": ""
   },
   {
     "Id": 116300015000,
@@ -87,7 +87,7 @@
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
     "MultiTargetCount": 0,
-    "Unknown_Col_12": ""
+    "TensionTypes": ""
   },
   {
     "Id": 117500105000,
@@ -102,7 +102,7 @@
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
     "MultiTargetCount": 0,
-    "Unknown_Col_12": ""
+    "TensionTypes": ""
   },
   {
     "Id": 137000595000,
@@ -117,7 +117,7 @@
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
     "MultiTargetCount": 0,
-    "Unknown_Col_12": ""
+    "TensionTypes": ""
   },
   {
     "Id": 137001115000,
@@ -132,7 +132,7 @@
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
     "MultiTargetCount": 0,
-    "Unknown_Col_12": ""
+    "TensionTypes": ""
   },
   {
     "Id": 200020100001,
@@ -147,7 +147,7 @@
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
     "MultiTargetCount": 0,
-    "Unknown_Col_12": ""
+    "TensionTypes": ""
   },
   {
     "Id": 200030100001,
@@ -162,7 +162,7 @@
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
     "MultiTargetCount": 0,
-    "Unknown_Col_12": ""
+    "TensionTypes": ""
   },
   {
     "Id": 200040100001,
@@ -177,7 +177,7 @@
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
     "MultiTargetCount": 0,
-    "Unknown_Col_12": ""
+    "TensionTypes": ""
   },
   {
     "Id": 200060100001,
@@ -192,7 +192,7 @@
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
     "MultiTargetCount": 0,
-    "Unknown_Col_12": ""
+    "TensionTypes": ""
   },
   {
     "Id": 200070100001,
@@ -207,7 +207,7 @@
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
     "MultiTargetCount": 0,
-    "Unknown_Col_12": ""
+    "TensionTypes": ""
   },
   {
     "Id": 200080100001,
@@ -222,7 +222,7 @@
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
     "MultiTargetCount": 0,
-    "Unknown_Col_12": ""
+    "TensionTypes": ""
   },
   {
     "Id": 200100100001,
@@ -237,7 +237,7 @@
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
     "MultiTargetCount": 0,
-    "Unknown_Col_12": ""
+    "TensionTypes": ""
   },
   {
     "Id": 200110100001,
@@ -252,7 +252,7 @@
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
     "MultiTargetCount": 0,
-    "Unknown_Col_12": ""
+    "TensionTypes": ""
   },
   {
     "Id": 200120100001,
@@ -267,7 +267,7 @@
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
     "MultiTargetCount": 0,
-    "Unknown_Col_12": ""
+    "TensionTypes": ""
   },
   {
     "Id": 200130100001,
@@ -282,6 +282,6 @@
     "MultiTargetRangeMin": 0,
     "MultiTargetRangeMax": 0,
     "MultiTargetCount": 0,
-    "Unknown_Col_12": ""
+    "TensionTypes": ""
   }
 ]
