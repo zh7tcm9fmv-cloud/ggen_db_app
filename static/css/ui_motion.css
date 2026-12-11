@@ -568,6 +568,92 @@ input[type=range].ui-range.ui-range-snap::-moz-range-thumb{
   transition:var(--motion-interactive),box-shadow var(--motion-dur-standard) var(--motion-ease-enter)!important;
 }
 
+/* HUD density — aspect-driven only (no toggle / no localStorage).
+   Compact when portrait-ish or short viewport; comfortable on wide landscape. */
+@media (max-aspect-ratio: 1/1), (max-height: 720px){
+  .rarity-filter-btn,
+  .role-filter-dd-btn,
+  .stage-source-toggle-btn,
+  .view-toggle-btn,
+  .weapon-attr-filter-chip,
+  .browse-filters-clear-btn{
+    padding-top:4px;
+    padding-bottom:4px;
+    font-size:11px;
+  }
+  .list-toolbar,
+  .filters-row,
+  .ml-toolbar-filters{
+    gap:6px;
+  }
+  .nav-tab{
+    padding-left:10px;
+    padding-right:10px;
+  }
+}
+
+/* Unit detail stats — kill orphan Move (auto-fit minmax(92px) → 5+1).
+   Mid / tight column: denser 3×2 so Move stays with Mobility.
+   Wide stats host: 6-up. Phone ≤480 keeps app_shell 2-col. */
+.modal-content.unit-detail:not(.detail-ranking-view) #detailStatsWrapper{
+  container-type:inline-size;
+  container-name:ggen-unit-stats;
+}
+@media (min-width:481px){
+  .modal-content.unit-detail:not(.detail-ranking-view) .header-stats-wrapper .stats-grid:not(.stats-grid--ranking-list){
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:6px;
+  }
+  .modal-content.unit-detail:not(.detail-ranking-view) .header-stats-wrapper .stats-grid:not(.stats-grid--ranking-list)>.stat-card:not(.detail-panel-v-card){
+    padding:4px 3px;
+    gap:1px;
+  }
+  .modal-content.unit-detail:not(.detail-ranking-view) .header-stats-wrapper .stats-grid:not(.stats-grid--ranking-list)>.stat-card:not(.detail-panel-v-card) .stat-card-label{
+    /* Fill the cell — keep near the normal 13px so HP/EN stay readable in 3×2 */
+    width:100%;
+    max-width:100%;
+    font-size:clamp(12.5px,3.6cqi + .15rem,14px);
+    letter-spacing:.04em;
+  }
+  .modal-content.unit-detail:not(.detail-ranking-view) .header-stats-wrapper .stats-grid:not(.stats-grid--ranking-list)>.stat-card:not(.detail-panel-v-card) .stat-card-value{
+    font-size:clamp(18px,3.2cqi + .35rem,26px);
+  }
+  .modal-content.unit-detail:not(.detail-ranking-view) .header-stats-wrapper .stats-grid:not(.stats-grid--ranking-list)>.stat-card:not(.detail-panel-v-card) .stat-card-bonus{
+    font-size:13px;
+  }
+}
+/* Room for six equal cells without dropping to 5+1 (~6×92px + gaps). */
+@container ggen-unit-stats (min-width:640px){
+  .stats-grid:not(.stats-grid--ranking-list){
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:10px;
+  }
+  .stats-grid:not(.stats-grid--ranking-list)>.stat-card:not(.detail-panel-v-card){
+    padding:6px;
+    gap:2px;
+  }
+  .stats-grid:not(.stats-grid--ranking-list)>.stat-card:not(.detail-panel-v-card) .stat-card-label{
+    font-size:13px;
+    letter-spacing:.5px;
+  }
+  .stats-grid:not(.stats-grid--ranking-list)>.stat-card:not(.detail-panel-v-card) .stat-card-bonus{
+    font-size:15px;
+  }
+  /* Restore value sizes (3-col band sets a denser clamp) */
+  .stats-grid:not(.stats-grid--ranking-list)>.stat-card:not(.detail-panel-v-card) .stat-card-value{
+    font-size:30px;
+  }
+  .stats-grid.stats-grid--val-mid:not(.stats-grid--ranking-list)>.stat-card:not(.detail-panel-v-card) .stat-card-value{
+    font-size:clamp(22px,2.2vw + .45rem,30px);
+  }
+  .stats-grid.stats-grid--val-long:not(.stats-grid--ranking-list)>.stat-card:not(.detail-panel-v-card) .stat-card-value{
+    font-size:clamp(18px,1.9vw + .4rem,26px);
+  }
+  .stats-grid.stats-grid--val-xl:not(.stats-grid--ranking-list)>.stat-card:not(.detail-panel-v-card) .stat-card-value{
+    font-size:clamp(16px,1.6vw + .35rem,22px);
+  }
+}
+
 /* Detail overlay enter: instant (wash fade made dossier feel slower to appear).
    Soft content land stays on #detailInner children only (~180ms crossfade). */
 #detailModal.modal-overlay.active:not(.is-detail-wash):not(.is-detail-wash-out):not(.is-detail-exiting){

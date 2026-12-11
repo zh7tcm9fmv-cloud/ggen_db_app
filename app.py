@@ -12978,7 +12978,8 @@ def extract_stat_percent_char(text, full_detail_text=None, char_id=None):
     # MS combat lines use abbreviated ATK/DEF (word boundary so pilot "own Defense" is not skipped).
     if re.search(r'\bown\s+atk\b', tl) or re.search(r'\bown\s+attack\b', tl):
         return bonuses
-    if re.search(r'\bown\s+def\b', tl):
+    # Pilot dossier uses "decrease own DEF by N%" — only bail on bare own DEF *increase* MS lines.
+    if re.search(r'\bown\s+def\b', tl) and not re.search(r'(?:decrease|reduce)', tl):
         return bonuses
     # Triple: "Increase own Critical Rate, Melee, and Reaction by 20%" (Supercharged EX; Critical is not a dossier stat).
     m3 = re.search(
@@ -44627,7 +44628,8 @@ def get_character(char_id):
         # r21: condition chips use in-game id order (Zeon & Land, not file order).
         # r27: empty-text ActiveCondition siblings attach to specified-tags prose, not next SAC ATK line (Argi EX).
         # r28: is_sd_linked + linked_unit_id for exclusive SD pilot gating (TB/MLS/Max CP).
-        ck = f"c_{char_id}_{lc}_r28_{1 if view_ranking else 0}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+        # r29: pilot dossier parses \"decrease own DEF by N%\" (was early-returned as MS DEF).
+        ck = f"c_{char_id}_{lc}_r29_{1 if view_ranking else 0}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
         _cc = _detail_http_cache_kwargs()
         # Published gzip shards (anonymous default) — serve-bytes, no dossier assemble.
         if (

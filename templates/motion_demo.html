@@ -12,13 +12,13 @@ html{--font-body:'RobotoMediumNumbers',-apple-system,BlinkMacSystemFont,'Segoe U
 </style>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/app_shell_bundle.min.css') }}?v={{ app_js_version }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/ggen_15.css') }}?v={{ app_js_version }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/motion_demo.css') }}?v=6">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/motion_demo.css') }}?v=8">
 </head>
 <body class="motion-demo-page">
 <div class="md-note">
   <a href="/">← Back</a>
   <a href="/sakuga-demo">Sakuga mock</a>
-  <p>Shortlist only — morph / reorder / SVG dropped. Hard-refresh.</p>
+  <p>Shortlist + ReactiveCSS-inspired mocks (no ReactiveCSS runtime). Hard-refresh.</p>
 </div>
 
 <main class="md-site">
@@ -26,8 +26,8 @@ html{--font-body:'RobotoMediumNumbers',-apple-system,BlinkMacSystemFont,'Segoe U
     <h1>Motion × GGen</h1>
     <span class="md-tag">explore</span>
   </div>
-  <p class="md-lead">Shortlist only. Morph / drag-reorder / SVG path removed. Accordion kept with an honest “where it would live” note.</p>
-  <p class="md-callout"><strong>Accordion on this site:</strong> detail already shows EX / Awaken / Reaction open. Real use would be optional collapse for long trait stacks, dense secondary panels (help, stage NPC groups already use <code>&lt;details&gt;</code>), or What’s New / filter “more” — not a must-have if you prefer always-open dossiers.</p>
+  <p class="md-lead">Upper block = kept Motion shortlist. Lower block = ideas from <a href="https://reactivecss.com/examples/" rel="noopener">ReactiveCSS examples</a>, remixed as CSS + tiny vanilla — demo-only, not on browse/detail production paths.</p>
+  <p class="md-callout"><strong>ReactiveCSS library:</strong> experimental, not a CSS standard — we do <em>not</em> ship it. Useful patterns below (delta history, mode switch, density pref, pointer wash). Skipped: accordion height, drag, wizards, form mirrors, notice strip (red dots already cover unread) — weak fit or already rejected.</p>
 
   <section class="md-scene md-scene--focus">
     <div class="md-scene__head">
@@ -112,33 +112,81 @@ html{--font-body:'RobotoMediumNumbers',-apple-system,BlinkMacSystemFont,'Segoe U
     </div>
   </section>
 
-  <section class="md-scene">
+  <h2 class="md-section-label">ReactiveCSS-inspired · CSS + vanilla</h2>
+
+  <section class="md-scene md-scene--focus">
     <div class="md-scene__head">
-      <h2>Accordion · optional collapse</h2>
-      <span class="md-fit md-fit--maybe">optional</span>
+      <h2>CP delta history</h2>
+      <span class="md-fit md-fit--yes">useful</span>
     </div>
     <div class="md-scene__body">
-      <p class="md-hint">Only if we choose to collapse long detail blocks — not replacing always-open trait sheets.</p>
-      <div class="md-acc" data-acc>
-        <button type="button" class="md-acc__btn">EX Ability <span class="md-acc__chev">›</span></button>
-        <div class="md-acc__panel">
-          <div class="md-acc__inner">When Vigor is Max, increase damage dealt by Beam weapons. Mock copy only.</div>
-        </div>
-      </div>
-      <div class="md-acc" data-acc>
-        <button type="button" class="md-acc__btn">Awaken <span class="md-acc__chev">›</span></button>
-        <div class="md-acc__panel">
-          <div class="md-acc__inner">At Limit Break 3+, unlock additional trait text. Mock copy only.</div>
-        </div>
-      </div>
-      <div class="md-acc" data-acc>
-        <button type="button" class="md-acc__btn">Reaction <span class="md-acc__chev">›</span></button>
-        <div class="md-acc__panel">
-          <div class="md-acc__inner">Support attack / counter lines would expand here without layout jump.</div>
+      <p class="md-hint">From Score history — show previous + direction. Instant snap (no count-up delay). CSS pulse only.</p>
+      <div class="md-row">
+        <button type="button" class="md-btn md-btn--cyan" id="mdDeltaUp">LB +</button>
+        <button type="button" class="md-btn" id="mdDeltaDown">LB −</button>
+        <div class="md-delta" id="mdDelta" data-dir="none">
+          <span class="md-delta__prev" id="mdDeltaPrev">—</span>
+          <span class="md-delta__arrow" aria-hidden="true">→</span>
+          <span class="md-delta__cur" id="mdDeltaCur">128,450</span>
+          <span class="md-delta__chip" id="mdDeltaChip">·</span>
         </div>
       </div>
     </div>
   </section>
+
+  <section class="md-scene md-scene--focus">
+    <div class="md-scene__head">
+      <h2>Stat mode switch</h2>
+      <span class="md-fit md-fit--yes">useful</span>
+    </div>
+    <div class="md-scene__body">
+      <p class="md-hint">From billing switch — N / SP / SSP flips the readout. CSS state only.</p>
+      <div class="md-mode" id="mdMode" data-mode="n" role="group" aria-label="Stat mode">
+        <button type="button" class="md-mode__btn is-on" data-mode="n" aria-pressed="true">Normal</button>
+        <button type="button" class="md-mode__btn" data-mode="sp" aria-pressed="false">SP</button>
+        <button type="button" class="md-mode__btn" data-mode="ssp" aria-pressed="false">SSP</button>
+      </div>
+      <div class="md-mode-card" id="mdModeCard">
+        <div class="md-mode-card__label" id="mdModeLabel">Normal panel</div>
+        <div class="md-mode-card__val" id="mdModeVal">ATK 12,840</div>
+        <div class="md-mode-card__note" id="mdModeNote">Base grown stats</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="md-scene md-scene--focus">
+    <div class="md-scene__head">
+      <h2>HUD density preference</h2>
+      <span class="md-fit md-fit--maybe">maybe</span>
+    </div>
+    <div class="md-scene__body">
+      <p class="md-hint">From persistent preference — survives reload via localStorage. Demo-scoped key only.</p>
+      <button type="button" class="md-btn md-btn--cyan" id="mdDensityBtn" aria-pressed="false">Density: Comfortable</button>
+      <div class="md-density-sample" id="mdDensitySample">
+        <span class="md-density-chip">Filter</span>
+        <span class="md-density-chip">Series</span>
+        <span class="md-density-chip">Role</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="md-scene md-scene--focus">
+    <div class="md-scene__head">
+      <h2>Pointer wash card</h2>
+      <span class="md-fit md-fit--maybe">demo only</span>
+    </div>
+    <div class="md-scene__body">
+      <p class="md-hint">From mouse tracker — CSS vars + transform. Fine on a promo card; never on browse grids.</p>
+      <div class="md-ptr" id="mdPtr" aria-hidden="true">
+        <div class="md-ptr__glow"></div>
+        <div class="md-ptr__body">
+          <strong>Unit card</strong>
+          <span>Move pointer — cyan wash follows.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <div class="md-modal-root" id="mdModal" aria-hidden="true">
@@ -157,6 +205,6 @@ html{--font-body:'RobotoMediumNumbers',-apple-system,BlinkMacSystemFont,'Segoe U
 
 <div class="md-toast-host" id="mdToastHost" aria-live="polite"></div>
 
-<script type="module" src="{{ url_for('static', filename='js/motion_demo.js') }}?v=6"></script>
+<script type="module" src="{{ url_for('static', filename='js/motion_demo.js') }}?v=8"></script>
 </body>
 </html>

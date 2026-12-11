@@ -1,6 +1,6 @@
 /**
- * Motion feel mock v6 — shortlist only (no morph / reorder / SVG).
- * Isolated /motion-demo only.
+ * Motion feel mock v7 — shortlist + ReactiveCSS-inspired CSS/vanilla mocks.
+ * Isolated /motion-demo only. No ReactiveCSS runtime.
  */
 import {
   animate,
@@ -268,32 +268,105 @@ document.querySelector('#mdRollCp')?.addEventListener('click', () => {
   animate(cpEl, { scale: [1, 1.08, 1] }, { duration: dur(0.45), ease: EASE_STD });
 });
 
-/* —— Accordion —— */
-document.querySelectorAll('[data-acc]').forEach((acc) => {
-  const btn = acc.querySelector('.md-acc__btn');
-  const panelEl = acc.querySelector('.md-acc__panel');
-  const inner = acc.querySelector('.md-acc__inner');
-  if (!btn || !panelEl || !inner) return;
+/* —— ReactiveCSS-inspired: CP delta history (instant; no count-up delay) —— */
+const deltaRoot = document.querySelector('#mdDelta');
+const deltaPrev = document.querySelector('#mdDeltaPrev');
+const deltaCur = document.querySelector('#mdDeltaCur');
+const deltaChip = document.querySelector('#mdDeltaChip');
+let deltaCp = 128450;
 
-  btn.addEventListener('click', async () => {
-    const open = acc.classList.contains('is-open');
-    if (open) {
-      acc.classList.remove('is-open');
-      if (reduce) {
-        panelEl.style.height = '0px';
-        return;
-      }
-      await animate(panelEl, { height: 0 }, { duration: dur(0.22), ease: EASE_EXIT }).finished;
-    } else {
-      acc.classList.add('is-open');
-      const h = inner.scrollHeight;
-      if (reduce) {
-        panelEl.style.height = h + 'px';
-        return;
-      }
-      panelEl.style.height = '0px';
-      await animate(panelEl, { height: h }, { duration: dur(0.28), ease: EASE_ENTER }).finished;
-      panelEl.style.height = 'auto';
-    }
-  });
+function fmtDelta(n) {
+  return Math.round(n).toLocaleString('en-US');
+}
+
+function paintDelta(next) {
+  if (!deltaRoot || !deltaCur || !deltaPrev || !deltaChip) return;
+  const prev = deltaCp;
+  const dir = next > prev ? 'up' : next < prev ? 'down' : 'none';
+  deltaPrev.textContent = fmtDelta(prev);
+  deltaCp = next;
+  deltaCur.textContent = fmtDelta(next);
+  deltaRoot.dataset.dir = dir;
+  deltaChip.textContent = dir === 'up' ? '+UP' : dir === 'down' ? '−DN' : '·';
+  if (!reduce && dir !== 'none') {
+    deltaCur.style.animation = 'none';
+    void deltaCur.offsetWidth;
+    deltaCur.style.animation = '';
+  }
+}
+
+document.querySelector('#mdDeltaUp')?.addEventListener('click', () => {
+  paintDelta(deltaCp + 3500 + Math.floor(Math.random() * 9000));
 });
+document.querySelector('#mdDeltaDown')?.addEventListener('click', () => {
+  paintDelta(Math.max(1000, deltaCp - 2500 - Math.floor(Math.random() * 7000)));
+});
+
+/* —— Stat mode switch (N / SP / SSP) —— */
+const MODE_COPY = {
+  n: { label: 'Normal panel', val: 'ATK 12,840', note: 'Base grown stats' },
+  sp: { label: 'SP panel', val: 'ATK 15,920', note: 'SP Conversion ceiling' },
+  ssp: { label: 'SSP panel', val: 'ATK 18,110', note: 'SSP + RF mock' },
+};
+const modeRoot = document.querySelector('#mdMode');
+const modeCard = document.querySelector('#mdModeCard');
+const modeLabel = document.querySelector('#mdModeLabel');
+const modeVal = document.querySelector('#mdModeVal');
+const modeNote = document.querySelector('#mdModeNote');
+
+function setMode(mode) {
+  if (!modeRoot || !MODE_COPY[mode]) return;
+  modeRoot.dataset.mode = mode;
+  if (modeCard) modeCard.dataset.mode = mode;
+  modeRoot.querySelectorAll('.md-mode__btn').forEach((btn) => {
+    const on = btn.dataset.mode === mode;
+    btn.classList.toggle('is-on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const c = MODE_COPY[mode];
+  if (modeLabel) modeLabel.textContent = c.label;
+  if (modeVal) modeVal.textContent = c.val;
+  if (modeNote) modeNote.textContent = c.note;
+}
+
+modeRoot?.querySelectorAll('.md-mode__btn').forEach((btn) => {
+  btn.addEventListener('click', () => setMode(btn.dataset.mode));
+});
+
+/* —— HUD density preference (localStorage, demo key only) —— */
+const DENSITY_KEY = 'ggen_md_density_v1';
+const densityBtn = document.querySelector('#mdDensityBtn');
+function applyDensity(compact) {
+  document.documentElement.dataset.mdDensity = compact ? 'compact' : 'comfortable';
+  if (densityBtn) {
+    densityBtn.textContent = compact ? 'Density: Compact' : 'Density: Comfortable';
+    densityBtn.setAttribute('aria-pressed', compact ? 'true' : 'false');
+  }
+  try {
+    localStorage.setItem(DENSITY_KEY, compact ? 'compact' : 'comfortable');
+  } catch (_) {}
+}
+try {
+  applyDensity(localStorage.getItem(DENSITY_KEY) === 'compact');
+} catch (_) {
+  applyDensity(false);
+}
+densityBtn?.addEventListener('click', () => {
+  applyDensity(document.documentElement.dataset.mdDensity !== 'compact');
+});
+
+/* —— Pointer wash (pointermove scoped to one card) —— */
+const ptr = document.querySelector('#mdPtr');
+if (ptr && !reduce && window.matchMedia('(pointer:fine)').matches) {
+  ptr.addEventListener('pointermove', (ev) => {
+    const r = ptr.getBoundingClientRect();
+    const x = ((ev.clientX - r.left) / Math.max(1, r.width)) * 100;
+    const y = ((ev.clientY - r.top) / Math.max(1, r.height)) * 100;
+    ptr.style.setProperty('--mx', x.toFixed(2) + '%');
+    ptr.style.setProperty('--my', y.toFixed(2) + '%');
+  });
+  ptr.addEventListener('pointerleave', () => {
+    ptr.style.setProperty('--mx', '50%');
+    ptr.style.setProperty('--my', '50%');
+  });
+}
