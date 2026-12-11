@@ -8,11 +8,22 @@ const IMAGE_CDN = (function(){
 })();
 /* jsDelivr mirror kept for /mls koma onerror retry (ml_sim.js). Do not force-rewrite
  * Simulator → jsDelivr on first paint: jsDelivr 403s individual koma plates that
- * github.io still serves, which made live /mls fall back to Trait/thum boxes. */
+ * github.io still serves, which made live /mls fall back to Trait/thum boxes.
+ * UI/ chrome is safe on jsDelivr: GitHub Pages often lags new icon pushes (404 →
+ * badge onerror hides splash/preemptive), while jsDelivr serves @main promptly. */
 const IMAGE_CDN_JSDELIVR = 'https://cdn.jsdelivr.net/gh/zh7tcm9fmv-cloud/ggen_db_images@main';
 function _imageCdnBaseForRel(relUnderImages){
     const base = IMAGE_CDN;
     if (!base) return '';
+    const rel = String(relUnderImages || '').replace(/^\/+/, '');
+    if (
+        rel &&
+        /^UI\//i.test(rel) &&
+        base.indexOf('github.io/ggen_db_images') >= 0 &&
+        IMAGE_CDN_JSDELIVR
+    ) {
+        return IMAGE_CDN_JSDELIVR;
+    }
     return base;
 }
 /** Pass-through — Simulator host failover is handled in ml_sim onKomaImgError. */
