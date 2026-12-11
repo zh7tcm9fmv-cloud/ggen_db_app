@@ -2593,19 +2593,30 @@ def entity_is_nonplayable_schedule_shell(schedule_id, acquisition_route=None, ki
     return normalize_id(acquisition_route) not in allowed
 
 def jst_three_month_window_start_ms():
-    """First instant of JST calendar month = (current month − 2), i.e. current + 2 prior months."""
+    """First instant of JST calendar month = (current month − 2), i.e. current + 2 prior months.
+
+    Windows often lacks tzdata: ZoneInfo('Asia/Tokyo') raises even when the
+    ZoneInfo class exists — must fall back to UTC+9 (same as _jst_today_date).
+    Returning 0 here used to disable the /new recent window and dump the full
+    catalog (~1300+ cards) into one paint → endless spinner on local Flask.
+    """
     try:
-        if ZoneInfo is None:
-            return 0
-        tz = ZoneInfo('Asia/Tokyo')
-        now = datetime.now(tz)
+        now = None
+        if ZoneInfo is not None:
+            try:
+                now = datetime.now(ZoneInfo('Asia/Tokyo'))
+            except Exception:
+                now = None
+        if now is None:
+            now = datetime.now(timezone.utc) + timedelta(hours=9)
         y, m = now.year, now.month
         m -= 2
         while m <= 0:
             m += 12
             y -= 1
-        start = datetime(y, m, 1, 0, 0, 0, tzinfo=tz)
-        return int(start.timestamp() * 1000)
+        # Anchor as UTC+9 wall time → epoch ms (no ZoneInfo required).
+        start_utc = datetime(y, m, 1, 0, 0, 0, tzinfo=timezone.utc) - timedelta(hours=9)
+        return int(start_utc.timestamp() * 1000)
     except Exception:
         return 0
 
@@ -3087,6 +3098,7 @@ UNIT_WEAPON_DEBUFF_FILTER_KEYS = frozenset({
     'crit', 'crit_dmg',
     'mp_1', 'mp_up',
     'preemptive',
+    'shockwave',
     'absolute_hit',
     'map_weapon',
     'enemy_def_atk',
@@ -5102,6 +5114,10 @@ def classify_unit_weapon_trait_debuff_keys(line):
     if _trait_text_indicates_preemptive_strike(s):
         keys.add('preemptive')
 
+    # Shockwave Attack / Collateral Damage (TraitTypeIndex 120) — EX corner badge under EX.
+    if _trait_text_indicates_shockwave_attack(s):
+        keys.add('shockwave')
+
     if _trait_text_indicates_absolute_hit(s):
         keys.add('absolute_hit')
 
@@ -5319,6 +5335,74 @@ def _trait_text_indicates_preemptive_strike(text):
         or '先发攻击' in s
         or '先制' in s
     )
+
+
+def _trait_text_indicates_shockwave_attack(text):
+    """True if trait line is Shockwave Attack / Collateral Damage (TraitType 120).
+
+    Official LANG: EN Collateral Damage · JA 余波ダメージ · TW/HK 「餘波損傷」.
+    UI icon: UI_Common_Icon_ShockwaveAttack (in-game under EX badge).
+    """
+    if not text:
+        return False
+    s = str(text).strip()
+    sl = s.lower()
+    return (
+        'collateral damage' in sl
+        or 'shockwave attack' in sl
+        or '餘波損傷' in s
+        or '余波ダメージ' in s
+        or '余波损伤' in s
+        or '여파 대미지' in s
+        or '여파대미지' in s
+    )
+
+
+# TraitType.SplashDamage (dump) — Rate + Range; weapon PassiveTrait TargetValue → m_trait.
+TRAIT_TYPE_SPLASH_DAMAGE = 120
+
+
+def _weapon_trait_ids_indicate_shockwave(trait_ids):
+    """True when any weapon-trait id is PassiveTrait → m_trait TraitTypeIndex 120."""
+    ids = [normalize_id(x) for x in (trait_ids or []) if normalize_id(x) != '0']
+    if not ids:
+        return False
+    splash_wts = _shockwave_weapon_trait_id_set()
+    return any(tid in splash_wts for tid in ids)
+
+
+_SHOCKWAVE_WEAPON_TRAIT_IDS = None
+
+
+def _shockwave_weapon_trait_id_set():
+    """WeaponTrait Ids whose PassiveTrait TargetValue is TraitTypeIndex 120."""
+    global _SHOCKWAVE_WEAPON_TRAIT_IDS
+    if _SHOCKWAVE_WEAPON_TRAIT_IDS is not None:
+        return _SHOCKWAVE_WEAPON_TRAIT_IDS
+    out = set()
+    tdm = globals().get('trait_data_map') or {}
+    for item in extract_data_list(globals().get('weapon_trait_base_data') or []):
+        if not isinstance(item, dict):
+            continue
+        if safe_int(item.get('WeaponTraitTypeIndex') or item.get('weaponTraitTypeIndex'), 0) != 3:
+            continue
+        tv = normalize_id(item.get('TargetValue') or item.get('targetValue'))
+        if tv == '0':
+            continue
+        tti = safe_int((tdm.get(tv) or {}).get('trait_type_index'), 0)
+        if tti != TRAIT_TYPE_SPLASH_DAMAGE:
+            continue
+        wid = normalize_id(item.get('Id') or item.get('id'))
+        if wid != '0':
+            out.add(wid)
+    _SHOCKWAVE_WEAPON_TRAIT_IDS = frozenset(out)
+    return _SHOCKWAVE_WEAPON_TRAIT_IDS
+
+
+def _weapon_row_has_shockwave_attack(trait_texts, weapon_trait_ids=None):
+    if any(_trait_text_indicates_shockwave_attack(tr) for tr in (trait_texts or [])):
+        return True
+    return _weapon_trait_ids_indicate_shockwave(weapon_trait_ids)
 
 
 def _strip_custom_core_trait_prefix_for_dc(text):
@@ -21152,7 +21236,7 @@ def resolve_npc_unit_weapons(wsid, uid, ubr, lc, extra_ex_icon_candidates=None):
                 lev['ammo'] = oa
         min_r = ws.get('range_min', 0) if w.get('range_min') is None else safe_int(w.get('range_min'), 0)
         max_r = ws.get('range_max', 0) if w.get('range_max') is None else safe_int(w.get('range_max'), 0)
-        lv5t = levels[4]['traits'] if len(levels) > 4 else (levels[-1].get('traits', []) if levels else []); ip = any(_trait_text_indicates_preemptive_strike(tr) for tr in lv5t); icc = eval_icon_color(lv5t, wt)
+        lv5t = levels[4]['traits'] if len(levels) > 4 else (levels[-1].get('traits', []) if levels else []); ip = any(_trait_text_indicates_preemptive_strike(tr) for tr in lv5t); isw_atk = _weapon_row_has_shockwave_attack(lv5t); icc = eval_icon_color(lv5t, wt)
         oer = (w.get('override_effect_range') or '').strip()
         osr = (w.get('override_shooting_range') or '').strip()
         mc = _parse_map_weapon_override_coords(oer) if oer else [dict(c) for c in (ws.get('map_coords') or [])]
@@ -21203,6 +21287,7 @@ def resolve_npc_unit_weapons(wsid, uid, ubr, lc, extra_ex_icon_candidates=None):
             'map_trait_category': wm.get('map_trait_category', '0'),
             'is_ssp_weapon': False, 'ssp_icon': '', 'ssp_power_bonus': 0,
             'ssp_ammo_bonus': 0, 'ssp_range_bonus': 0, 'ssp_traits': [], 'is_preemptive': ip,
+            'is_shockwave_attack': bool(isw_atk),
         })
     weapons.sort(key=lambda x: (0 if x['weapon_type'] == '3' else 1, x['sort']))
     return weapons
@@ -22153,8 +22238,8 @@ def _prewarm_latest_release_caches():
     """Seed /api/latest_release so /new is not a cold catalog scan on first open."""
     warmed = 0
     for lc in _prewarm_lang_list():
-        # Matches api_latest_release lock-free recent key: lr_v10_{lc}_na_recent_0
-        ck = f'lr_v10_{lc}_na_recent_0'
+        # Matches api_latest_release lock-free recent key: lr_v11_{lc}_na_recent_0
+        ck = f'lr_v11_{lc}_na_recent_0'
         if get_cached_response(ck):
             continue
         try:
@@ -40353,7 +40438,7 @@ def api_latest_release():
     show_all = request.args.get('full', '').lower() in ('1', 'true', 'yes') or request.args.get('all', '').lower() in ('1', 'true', 'yes')
     scope = 'full' if show_all else 'recent'
     wm_ck = wm or 'na'
-    ck = f"lr_v10_{lc}_{wm_ck}_{scope}_{1 if unlocked else 0}"
+    ck = f"lr_v11_{lc}_{wm_ck}_{scope}_{1 if unlocked else 0}"
     cached = get_cached_response(ck)
     if cached:
         return jsonify_preserialized(cached, ck, public=True, max_age=300, convert_images=False)
@@ -45396,7 +45481,7 @@ def get_unit(unit_id):
         if stat_mode_arg not in ('normal', 'sp', 'ssp'):
             stat_mode_arg = 'normal'
         cond_for_ranking = request.args.get('cond', '').strip().lower() in ('1', 'true', 'yes')
-        ck = f"u_{unit_id}_{lc}_ssp20_ult8_cpwr1_usk5_{stat_mode_arg}_{1 if cond_for_ranking else 0}_{1 if view_ranking else 0}_bp4_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+        ck = f"u_{unit_id}_{lc}_ssp20_ult8_cpwr1_usk5_{stat_mode_arg}_{1 if cond_for_ranking else 0}_{1 if view_ranking else 0}_bp5sw_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
         _cc = _detail_http_cache_kwargs()
         # Published gzip shards for default anonymous dossiers (normal / not ranking).
         if (
@@ -45733,6 +45818,19 @@ def get_unit(unit_id):
                 levels = enrich_weapon_levels_with_enemy_def_debuff(levels_raw, sat)
                 lv5t = trl
                 ip = any(_trait_text_indicates_preemptive_strike(tr) for tr in lv5t + sat)
+                # Collect Lv5 / pattern weapon-trait ids for TraitType 120 (Splash / Shockwave).
+                _sw_ids = []
+                _tsi = normalize_id((weapon_status_map.get(normalize_id(wid)) or {}).get('trait_correction_id') or '0')
+                if _tsi == '0':
+                    _tsi = normalize_id((weapon_status_map.get(normalize_id(wm.get('main_weapon_id') or '0')) or {}).get('trait_correction_id') or '0')
+                if _tsi != '0':
+                    _sw_ids = list((weapon_trait_change_map.get(_tsi) or {}).get(5) or [])
+                    if not _sw_ids:
+                        for _lv in range(5, 0, -1):
+                            _sw_ids = list((weapon_trait_change_map.get(_tsi) or {}).get(_lv) or [])
+                            if _sw_ids:
+                                break
+                isw_atk = _weapon_row_has_shockwave_attack(lv5t + sat, _sw_ids)
                 icc = eval_icon_color(lv5t, wt); sicc = eval_icon_color(lv5t + sat, wt)
                 isw = wid.endswith('90') or wid.endswith('80')
                 siu = ''
@@ -45779,6 +45877,7 @@ def get_unit(unit_id):
                     'is_ssp_weapon': isw, 'is_ult_weapon': is_ult_wpn, 'ssp_icon': siu,
                     'ssp_power_bonus': ssp_power, 'ssp_ammo_bonus': ssp_ammo,
                     'ssp_range_bonus': ssp_range, 'ssp_traits': sat, 'is_preemptive': ip,
+                    'is_shockwave_attack': bool(isw_atk),
                 })
             weapons.sort(key=lambda w: (0 if w['weapon_type']=='3' else 1, w['sort']))
         sicons = []
