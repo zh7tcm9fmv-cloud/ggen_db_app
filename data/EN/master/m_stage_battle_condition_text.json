@@ -20013,6 +20013,552 @@
     "UnitId": 0
   },
   {
+    "StageBattleConditionSetId": 91030101,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103010101,
+    "UnitId": 1080001300
+  },
+  {
+    "StageBattleConditionSetId": 91030101,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103010104,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030102,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103010201,
+    "UnitId": 1080001400
+  },
+  {
+    "StageBattleConditionSetId": 91030102,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103010204,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030103,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103010301,
+    "UnitId": 1330001700
+  },
+  {
+    "StageBattleConditionSetId": 91030103,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103010304,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030104,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103010401,
+    "UnitId": 1080000900
+  },
+  {
+    "StageBattleConditionSetId": 91030104,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103010404,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030105,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103010501,
+    "UnitId": 1330002400
+  },
+  {
+    "StageBattleConditionSetId": 91030105,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103010504,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030106,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103010601,
+    "UnitId": 1330001000
+  },
+  {
+    "StageBattleConditionSetId": 91030106,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103010604,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030106,
+    "CategoryTypeIndex": 4,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103010603,
+    "UnitId": 1330001000
+  },
+  {
+    "StageBattleConditionSetId": 91030107,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103010701,
+    "UnitId": 1080004200
+  },
+  {
+    "StageBattleConditionSetId": 91030107,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103010704,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030107,
+    "CategoryTypeIndex": 4,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103010703,
+    "UnitId": 1080004200
+  },
+  {
+    "StageBattleConditionSetId": 91030108,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009103010801,
+    "UnitId": 1080000600
+  },
+  {
+    "StageBattleConditionSetId": 91030108,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 4,
+    "TextLanguageId": 130300009103010804,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030109,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009103010901,
+    "UnitId": 1330002800
+  },
+  {
+    "StageBattleConditionSetId": 91030109,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 4,
+    "TextLanguageId": 130300009103010904,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030109,
+    "CategoryTypeIndex": 4,
+    "SortOrder": 3,
+    "TextLanguageId": 130300009103010903,
+    "UnitId": 1330006900
+  },
+  {
+    "StageBattleConditionSetId": 91030110,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009103011001,
+    "UnitId": 1080003200
+  },
+  {
+    "StageBattleConditionSetId": 91030110,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 4,
+    "TextLanguageId": 130300009103011004,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030110,
+    "CategoryTypeIndex": 4,
+    "SortOrder": 3,
+    "TextLanguageId": 130300009103011003,
+    "UnitId": 1850002200
+  },
+  {
+    "StageBattleConditionSetId": 91030201,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103020101,
+    "UnitId": 1080001100
+  },
+  {
+    "StageBattleConditionSetId": 91030201,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103020104,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030202,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103020201,
+    "UnitId": 1330004500
+  },
+  {
+    "StageBattleConditionSetId": 91030202,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103020204,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030203,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103020301,
+    "UnitId": 1330005500
+  },
+  {
+    "StageBattleConditionSetId": 91030203,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103020304,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030204,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103020401,
+    "UnitId": 1330002100
+  },
+  {
+    "StageBattleConditionSetId": 91030204,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103020404,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030205,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103020501,
+    "UnitId": 1080004000
+  },
+  {
+    "StageBattleConditionSetId": 91030205,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103020504,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030206,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103020601,
+    "UnitId": 1330001600
+  },
+  {
+    "StageBattleConditionSetId": 91030206,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103020604,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030207,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103020701,
+    "UnitId": 1080001200
+  },
+  {
+    "StageBattleConditionSetId": 91030207,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103020704,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030207,
+    "CategoryTypeIndex": 4,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103020703,
+    "UnitId": 1080000900
+  },
+  {
+    "StageBattleConditionSetId": 91030208,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103020801,
+    "UnitId": 1330004910
+  },
+  {
+    "StageBattleConditionSetId": 91030208,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103020804,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030208,
+    "CategoryTypeIndex": 4,
+    "SortOrder": 0,
+    "TextLanguageId": 130300009103020803,
+    "UnitId": 1330004910
+  },
+  {
+    "StageBattleConditionSetId": 91030209,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009103020901,
+    "UnitId": 1330002700
+  },
+  {
+    "StageBattleConditionSetId": 91030209,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 4,
+    "TextLanguageId": 130300009103020904,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030210,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009103021001,
+    "UnitId": 1080003800
+  },
+  {
+    "StageBattleConditionSetId": 91030210,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 4,
+    "TextLanguageId": 130300009103021004,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030210,
+    "CategoryTypeIndex": 4,
+    "SortOrder": 3,
+    "TextLanguageId": 130300009103021003,
+    "UnitId": 1330002700
+  },
+  {
+    "StageBattleConditionSetId": 91030211,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009103021101,
+    "UnitId": 1330000100
+  },
+  {
+    "StageBattleConditionSetId": 91030211,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 4,
+    "TextLanguageId": 130300009103021104,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030211,
+    "CategoryTypeIndex": 4,
+    "SortOrder": 3,
+    "TextLanguageId": 130300009103021103,
+    "UnitId": 1330006700
+  },
+  {
+    "StageBattleConditionSetId": 91030301,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009103030101,
+    "UnitId": 1330004700
+  },
+  {
+    "StageBattleConditionSetId": 91030301,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 4,
+    "TextLanguageId": 130300009103030104,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030302,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009103030201,
+    "UnitId": 1330001300
+  },
+  {
+    "StageBattleConditionSetId": 91030302,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 4,
+    "TextLanguageId": 130300009103030204,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030303,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009103030301,
+    "UnitId": 1080004300
+  },
+  {
+    "StageBattleConditionSetId": 91030303,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 4,
+    "TextLanguageId": 130300009103030304,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030304,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009103030401,
+    "UnitId": 1850001800
+  },
+  {
+    "StageBattleConditionSetId": 91030304,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 4,
+    "TextLanguageId": 130300009103030404,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030305,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009103030501,
+    "UnitId": 1330002600
+  },
+  {
+    "StageBattleConditionSetId": 91030305,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 4,
+    "TextLanguageId": 130300009103030504,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030306,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009103030601,
+    "UnitId": 1330002500
+  },
+  {
+    "StageBattleConditionSetId": 91030306,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 4,
+    "TextLanguageId": 130300009103030604,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030307,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009103030701,
+    "UnitId": 1080001000
+  },
+  {
+    "StageBattleConditionSetId": 91030307,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 4,
+    "TextLanguageId": 130300009103030704,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030308,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009103030801,
+    "UnitId": 1080000400
+  },
+  {
+    "StageBattleConditionSetId": 91030308,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 4,
+    "TextLanguageId": 130300009103030804,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030309,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009103030901,
+    "UnitId": 1330001200
+  },
+  {
+    "StageBattleConditionSetId": 91030309,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 4,
+    "TextLanguageId": 130300009103030904,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030310,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009103031001,
+    "UnitId": 1330001400
+  },
+  {
+    "StageBattleConditionSetId": 91030310,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 4,
+    "TextLanguageId": 130300009103031004,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030311,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009103031101,
+    "UnitId": 1080000800
+  },
+  {
+    "StageBattleConditionSetId": 91030311,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 4,
+    "TextLanguageId": 130300009103031104,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030312,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009103031201,
+    "UnitId": 1080000300
+  },
+  {
+    "StageBattleConditionSetId": 91030312,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 4,
+    "TextLanguageId": 130300009103031204,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030313,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009103031301,
+    "UnitId": 1080000100
+  },
+  {
+    "StageBattleConditionSetId": 91030313,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 4,
+    "TextLanguageId": 130300009103031304,
+    "UnitId": 0
+  },
+  {
+    "StageBattleConditionSetId": 91030314,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009103031401,
+    "UnitId": 1080000100
+  },
+  {
+    "StageBattleConditionSetId": 91030314,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 4,
+    "TextLanguageId": 130300009103031404,
+    "UnitId": 0
+  },
+  {
     "StageBattleConditionSetId": 92011002,
     "CategoryTypeIndex": 1,
     "SortOrder": 1,

@@ -58,5 +58,20 @@
     "TutorialPartnerResourceId": "map_event_tutorial_tips_240002",
     "TutorialBossResourceId": "map_event_tutorial_tips_boss_240002",
     "PartnerVoiceResourceId": "vc_strategy_partner_02"
+  },
+  {
+    "Id": 240003,
+    "EventId": 240003,
+    "DailyStageSkipLimit": 0,
+    "ThumbnailCharacterId": 0,
+    "EventLogoResourceId": "map_event_logo_240003",
+    "DescriptionResourceId": "0",
+    "BackgroundResourceId": "0",
+    "BromideResourceId": "0",
+    "MapEventPpConfigId": 1,
+    "MapEventPartnerSetId": 24000301,
+    "TutorialPartnerResourceId": "map_event_tutorial_tips_240003",
+    "TutorialBossResourceId": "map_event_tutorial_tips_boss_240003",
+    "PartnerVoiceResourceId": "vc_strategy_partner_03"
   }
 ]

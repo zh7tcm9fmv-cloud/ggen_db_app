@@ -1365,6 +1365,34 @@
     "MapGroupTypeIndex": 2
   },
   {
+    "Id": 910300101002000001,
+    "MapStageId": 910300101002000000,
+    "GroupNumber": 0,
+    "TeamNumber": 1,
+    "MapGroupTypeIndex": 2
+  },
+  {
+    "Id": 910300301202000001,
+    "MapStageId": 910300301202000000,
+    "GroupNumber": 0,
+    "TeamNumber": 1,
+    "MapGroupTypeIndex": 2
+  },
+  {
+    "Id": 910300301302000001,
+    "MapStageId": 910300301302000000,
+    "GroupNumber": 0,
+    "TeamNumber": 1,
+    "MapGroupTypeIndex": 2
+  },
+  {
+    "Id": 910300301402000001,
+    "MapStageId": 910300301402000000,
+    "GroupNumber": 0,
+    "TeamNumber": 1,
+    "MapGroupTypeIndex": 2
+  },
+  {
     "Id": 920101000202000019,
     "MapStageId": 920101000202000000,
     "GroupNumber": 0,

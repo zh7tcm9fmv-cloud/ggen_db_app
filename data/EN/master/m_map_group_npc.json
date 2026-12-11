@@ -12446,6 +12446,594 @@
     "NpcGroupName": "<default>"
   },
   {
+    "MapGroupId": 910300101002000001,
+    "MapNpcId": 910300101002000012,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300101002000001,
+    "MapNpcId": 910300101002000013,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300101002000001,
+    "MapNpcId": 910300101002000014,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300101002000001,
+    "MapNpcId": 910300101002000015,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300101002000001,
+    "MapNpcId": 910300101002000016,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300101002000001,
+    "MapNpcId": 910300101002000017,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300101002000001,
+    "MapNpcId": 910300101002000018,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300101002000001,
+    "MapNpcId": 910300101002000019,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300101002000001,
+    "MapNpcId": 910300101002000020,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301202000001,
+    "MapNpcId": 910300301202000001,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301202000001,
+    "MapNpcId": 910300301202000002,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301202000001,
+    "MapNpcId": 910300301202000003,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301202000001,
+    "MapNpcId": 910300301202000004,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301202000001,
+    "MapNpcId": 910300301202000005,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301202000001,
+    "MapNpcId": 910300301202000006,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301202000001,
+    "MapNpcId": 910300301202000007,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301202000001,
+    "MapNpcId": 910300301202000008,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301202000001,
+    "MapNpcId": 910300301202000009,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301202000001,
+    "MapNpcId": 910300301202000010,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301202000001,
+    "MapNpcId": 910300301202000011,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301202000001,
+    "MapNpcId": 910300301202000012,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301202000001,
+    "MapNpcId": 910300301202000013,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000001,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000002,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000003,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000004,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000005,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000006,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000007,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000008,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000009,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000010,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000011,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000012,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000013,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000014,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000015,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000016,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000017,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000018,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000019,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000020,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000021,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000022,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000023,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000024,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000025,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000026,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000027,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000028,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000029,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000030,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301302000001,
+    "MapNpcId": 910300301302000031,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000001,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000002,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000003,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000004,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000005,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000006,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000007,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000008,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000009,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000010,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000011,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000012,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000013,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000014,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000015,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000016,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000017,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000018,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000019,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000020,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000021,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000022,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000023,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000024,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000025,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000026,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000027,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000028,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000029,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000030,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
+    "MapGroupId": 910300301402000001,
+    "MapNpcId": 910300301402000031,
+    "GroupUnitTypeIndex": 0,
+    "SortOrder": 0,
+    "NpcGroupName": "a"
+  },
+  {
     "MapGroupId": 920101000202000019,
     "MapNpcId": 920101000202000007,
     "GroupUnitTypeIndex": 3,

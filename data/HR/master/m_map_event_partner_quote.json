@@ -493,5 +493,212 @@
     "MapEventPanelConditionTypeIndex": 2,
     "MinCount": 0,
     "MaxCount": 33
+  },
+  {
+    "Id": 240003010101,
+    "MapEventPartnerQuoteTimingTypeIndex": 1,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030101,
+    "MapEventPanelConditionTypeIndex": 0,
+    "MinCount": 0,
+    "MaxCount": 0
+  },
+  {
+    "Id": 240003020101,
+    "MapEventPartnerQuoteTimingTypeIndex": 2,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030201,
+    "MapEventPanelConditionTypeIndex": 0,
+    "MinCount": 0,
+    "MaxCount": 0
+  },
+  {
+    "Id": 240003030101,
+    "MapEventPartnerQuoteTimingTypeIndex": 3,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030301,
+    "MapEventPanelConditionTypeIndex": 0,
+    "MinCount": 0,
+    "MaxCount": 0
+  },
+  {
+    "Id": 240003040101,
+    "MapEventPartnerQuoteTimingTypeIndex": 4,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030401,
+    "MapEventPanelConditionTypeIndex": 2,
+    "MinCount": 0,
+    "MaxCount": 33
+  },
+  {
+    "Id": 240003040201,
+    "MapEventPartnerQuoteTimingTypeIndex": 4,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030402,
+    "MapEventPanelConditionTypeIndex": 2,
+    "MinCount": 0,
+    "MaxCount": 33
+  },
+  {
+    "Id": 240003040301,
+    "MapEventPartnerQuoteTimingTypeIndex": 4,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030403,
+    "MapEventPanelConditionTypeIndex": 2,
+    "MinCount": 0,
+    "MaxCount": 66
+  },
+  {
+    "Id": 240003040401,
+    "MapEventPartnerQuoteTimingTypeIndex": 4,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030404,
+    "MapEventPanelConditionTypeIndex": 2,
+    "MinCount": 0,
+    "MaxCount": 66
+  },
+  {
+    "Id": 240003040501,
+    "MapEventPartnerQuoteTimingTypeIndex": 4,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030405,
+    "MapEventPanelConditionTypeIndex": 2,
+    "MinCount": 33,
+    "MaxCount": 100
+  },
+  {
+    "Id": 240003040601,
+    "MapEventPartnerQuoteTimingTypeIndex": 4,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030406,
+    "MapEventPanelConditionTypeIndex": 2,
+    "MinCount": 33,
+    "MaxCount": 100
+  },
+  {
+    "Id": 240003040701,
+    "MapEventPartnerQuoteTimingTypeIndex": 4,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030407,
+    "MapEventPanelConditionTypeIndex": 2,
+    "MinCount": 33,
+    "MaxCount": 100
+  },
+  {
+    "Id": 240003040801,
+    "MapEventPartnerQuoteTimingTypeIndex": 4,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030408,
+    "MapEventPanelConditionTypeIndex": 2,
+    "MinCount": 66,
+    "MaxCount": 100
+  },
+  {
+    "Id": 240003040901,
+    "MapEventPartnerQuoteTimingTypeIndex": 7,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030409,
+    "MapEventPanelConditionTypeIndex": 0,
+    "MinCount": 0,
+    "MaxCount": 0
+  },
+  {
+    "Id": 240003041001,
+    "MapEventPartnerQuoteTimingTypeIndex": 6,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030410,
+    "MapEventPanelConditionTypeIndex": 0,
+    "MinCount": 0,
+    "MaxCount": 0
+  },
+  {
+    "Id": 240003050101,
+    "MapEventPartnerQuoteTimingTypeIndex": 5,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030501,
+    "MapEventPanelConditionTypeIndex": 2,
+    "MinCount": 0,
+    "MaxCount": 33
+  },
+  {
+    "Id": 240003050201,
+    "MapEventPartnerQuoteTimingTypeIndex": 5,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030502,
+    "MapEventPanelConditionTypeIndex": 2,
+    "MinCount": 33,
+    "MaxCount": 100
+  },
+  {
+    "Id": 240003050301,
+    "MapEventPartnerQuoteTimingTypeIndex": 5,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030503,
+    "MapEventPanelConditionTypeIndex": 2,
+    "MinCount": 0,
+    "MaxCount": 66
+  },
+  {
+    "Id": 240003050401,
+    "MapEventPartnerQuoteTimingTypeIndex": 5,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030504,
+    "MapEventPanelConditionTypeIndex": 2,
+    "MinCount": 66,
+    "MaxCount": 100
+  },
+  {
+    "Id": 240003050501,
+    "MapEventPartnerQuoteTimingTypeIndex": 5,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030505,
+    "MapEventPanelConditionTypeIndex": 2,
+    "MinCount": 33,
+    "MaxCount": 100
+  },
+  {
+    "Id": 240003050601,
+    "MapEventPartnerQuoteTimingTypeIndex": 5,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030506,
+    "MapEventPanelConditionTypeIndex": 2,
+    "MinCount": 66,
+    "MaxCount": 100
+  },
+  {
+    "Id": 240003050701,
+    "MapEventPartnerQuoteTimingTypeIndex": 5,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030507,
+    "MapEventPanelConditionTypeIndex": 2,
+    "MinCount": 33,
+    "MaxCount": 100
+  },
+  {
+    "Id": 240003050801,
+    "MapEventPartnerQuoteTimingTypeIndex": 5,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030508,
+    "MapEventPanelConditionTypeIndex": 2,
+    "MinCount": 0,
+    "MaxCount": 66
+  },
+  {
+    "Id": 240003050901,
+    "MapEventPartnerQuoteTimingTypeIndex": 5,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030509,
+    "MapEventPanelConditionTypeIndex": 2,
+    "MinCount": 0,
+    "MaxCount": 66
+  },
+  {
+    "Id": 240003051001,
+    "MapEventPartnerQuoteTimingTypeIndex": 5,
+    "PartnerId": 24000301,
+    "MapEventPartnerQuoteSetId": 2400030510,
+    "MapEventPanelConditionTypeIndex": 2,
+    "MinCount": 0,
+    "MaxCount": 33
   }
 ]

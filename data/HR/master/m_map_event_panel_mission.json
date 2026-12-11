@@ -166,5 +166,96 @@
     "TargetProgressCount": 1,
     "DescriptionLanguageId": 180100260430110013,
     "TransitionId": 39000000003700
+  },
+  {
+    "Id": 261210110001,
+    "GameEventConditionId": 261210110001,
+    "TargetProgressCount": 5000,
+    "DescriptionLanguageId": 180100261210110001,
+    "TransitionId": 0
+  },
+  {
+    "Id": 261210110002,
+    "GameEventConditionId": 261210110002,
+    "TargetProgressCount": 1,
+    "DescriptionLanguageId": 180100261210110002,
+    "TransitionId": 39000000000810
+  },
+  {
+    "Id": 261210110003,
+    "GameEventConditionId": 261210110003,
+    "TargetProgressCount": 1,
+    "DescriptionLanguageId": 180100261210110003,
+    "TransitionId": 39000000000810
+  },
+  {
+    "Id": 261210110004,
+    "GameEventConditionId": 261210110004,
+    "TargetProgressCount": 1,
+    "DescriptionLanguageId": 180100261210110004,
+    "TransitionId": 39000000000810
+  },
+  {
+    "Id": 261210110005,
+    "GameEventConditionId": 261210110005,
+    "TargetProgressCount": 1,
+    "DescriptionLanguageId": 180100261210110005,
+    "TransitionId": 39000000000810
+  },
+  {
+    "Id": 261210110006,
+    "GameEventConditionId": 261210110006,
+    "TargetProgressCount": 1,
+    "DescriptionLanguageId": 180100261210110006,
+    "TransitionId": 39000000000810
+  },
+  {
+    "Id": 261210110007,
+    "GameEventConditionId": 261210110007,
+    "TargetProgressCount": 1,
+    "DescriptionLanguageId": 180100261210110007,
+    "TransitionId": 39000000000810
+  },
+  {
+    "Id": 261210110008,
+    "GameEventConditionId": 261210110008,
+    "TargetProgressCount": 1,
+    "DescriptionLanguageId": 180100261210110008,
+    "TransitionId": 39000000000810
+  },
+  {
+    "Id": 261210110009,
+    "GameEventConditionId": 261210110009,
+    "TargetProgressCount": 3000,
+    "DescriptionLanguageId": 180100261210110009,
+    "TransitionId": 0
+  },
+  {
+    "Id": 261210110010,
+    "GameEventConditionId": 261210110010,
+    "TargetProgressCount": 1,
+    "DescriptionLanguageId": 180100261210110010,
+    "TransitionId": 39000000000810
+  },
+  {
+    "Id": 261210110011,
+    "GameEventConditionId": 261210110011,
+    "TargetProgressCount": 1,
+    "DescriptionLanguageId": 180100261210110011,
+    "TransitionId": 39000000000810
+  },
+  {
+    "Id": 261210110012,
+    "GameEventConditionId": 261210110012,
+    "TargetProgressCount": 1,
+    "DescriptionLanguageId": 180100261210110012,
+    "TransitionId": 39000000000810
+  },
+  {
+    "Id": 261210110013,
+    "GameEventConditionId": 261210110013,
+    "TargetProgressCount": 1,
+    "DescriptionLanguageId": 180100261210110013,
+    "TransitionId": 39000000000810
   }
 ]

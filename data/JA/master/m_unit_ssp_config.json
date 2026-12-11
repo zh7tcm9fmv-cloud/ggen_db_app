@@ -2144,10 +2144,42 @@
     "ScheduleId": 2511209901
   },
   {
+    "UnitId": 1080002660,
+    "UnitSspInitialReleaseSetId": 0,
+    "UnitSspCustomCoreGroupId": 1080002660,
+    "UnitSspAddStatusId": 100015,
+    "UnitSspMaterialConsumeSetId": 1,
+    "ScheduleId": 2511209901
+  },
+  {
+    "UnitId": 1080002670,
+    "UnitSspInitialReleaseSetId": 0,
+    "UnitSspCustomCoreGroupId": 1080002670,
+    "UnitSspAddStatusId": 100015,
+    "UnitSspMaterialConsumeSetId": 1,
+    "ScheduleId": 2511209901
+  },
+  {
     "UnitId": 1080002700,
     "UnitSspInitialReleaseSetId": 1080002700,
     "UnitSspCustomCoreGroupId": 1080002700,
     "UnitSspAddStatusId": 100003,
+    "UnitSspMaterialConsumeSetId": 1,
+    "ScheduleId": 2511209901
+  },
+  {
+    "UnitId": 1080002760,
+    "UnitSspInitialReleaseSetId": 0,
+    "UnitSspCustomCoreGroupId": 1080002760,
+    "UnitSspAddStatusId": 100015,
+    "UnitSspMaterialConsumeSetId": 1,
+    "ScheduleId": 2511209901
+  },
+  {
+    "UnitId": 1080002770,
+    "UnitSspInitialReleaseSetId": 0,
+    "UnitSspCustomCoreGroupId": 1080002770,
+    "UnitSspAddStatusId": 100015,
     "UnitSspMaterialConsumeSetId": 1,
     "ScheduleId": 2511209901
   },

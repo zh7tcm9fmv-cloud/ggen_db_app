@@ -306,6 +306,12 @@
     "TargetId2": 0
   },
   {
+    "Id": 12000000240003,
+    "TransitionTypeIndex": 3,
+    "TargetId1": 240003,
+    "TargetId2": 0
+  },
+  {
     "Id": 12000000250001,
     "TransitionTypeIndex": 58,
     "TargetId1": 250001,
@@ -1467,6 +1473,12 @@
     "Id": 28002611400301,
     "TransitionTypeIndex": 19,
     "TargetId1": 2611400301,
+    "TargetId2": 0
+  },
+  {
+    "Id": 28002612100302,
+    "TransitionTypeIndex": 19,
+    "TargetId1": 2612100302,
     "TargetId2": 0
   },
   {

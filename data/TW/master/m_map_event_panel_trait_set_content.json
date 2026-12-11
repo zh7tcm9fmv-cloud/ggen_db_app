@@ -188,5 +188,45 @@
     "MapEventPanelTraitSetId": 2400026,
     "MapEventBuffTraitTypeIndex": 21,
     "TraitValue": 8
+  },
+  {
+    "MapEventPanelTraitSetId": 2400031,
+    "MapEventBuffTraitTypeIndex": 3,
+    "TraitValue": 10
+  },
+  {
+    "MapEventPanelTraitSetId": 2400032,
+    "MapEventBuffTraitTypeIndex": 5,
+    "TraitValue": 10
+  },
+  {
+    "MapEventPanelTraitSetId": 2400033,
+    "MapEventBuffTraitTypeIndex": 21,
+    "TraitValue": 10
+  },
+  {
+    "MapEventPanelTraitSetId": 2400034,
+    "MapEventBuffTraitTypeIndex": 27,
+    "TraitValue": 10
+  },
+  {
+    "MapEventPanelTraitSetId": 2400035,
+    "MapEventBuffTraitTypeIndex": 3,
+    "TraitValue": 8
+  },
+  {
+    "MapEventPanelTraitSetId": 2400035,
+    "MapEventBuffTraitTypeIndex": 27,
+    "TraitValue": 8
+  },
+  {
+    "MapEventPanelTraitSetId": 2400036,
+    "MapEventBuffTraitTypeIndex": 5,
+    "TraitValue": 8
+  },
+  {
+    "MapEventPanelTraitSetId": 2400036,
+    "MapEventBuffTraitTypeIndex": 21,
+    "TraitValue": 8
   }
 ]

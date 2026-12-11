@@ -54,5 +54,12 @@
     "GroupId": "",
     "UnitTags": "",
     "UnitSeries": "3700"
+  },
+  {
+    "Id": 1000009,
+    "TraitBoostConditionSetId": 1000009,
+    "GroupId": "",
+    "UnitTags": "1089",
+    "UnitSeries": ""
   }
 ]

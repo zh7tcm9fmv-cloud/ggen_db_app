@@ -786,6 +786,12 @@
     "Value": 1430005910
   },
   {
+    "Id": 29284363,
+    "MissionId": 310037000201,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
+  },
+  {
     "Id": 29408529,
     "MissionId": 261205031201,
     "MissionFormationFilterTypeIndex": 1,
@@ -1002,6 +1008,12 @@
     "Value": 1230004300
   },
   {
+    "Id": 36529312,
+    "MissionId": 310037001001,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
+  },
+  {
     "Id": 36551328,
     "MissionId": 310037000901,
     "MissionFormationFilterTypeIndex": 1,
@@ -1198,6 +1210,12 @@
     "MissionId": 260730120109,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1007000200
+  },
+  {
+    "Id": 44733115,
+    "MissionId": 260730120109,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
   },
   {
     "Id": 44893457,
@@ -3660,6 +3678,12 @@
     "Value": 1376000900
   },
   {
+    "Id": 136282786,
+    "MissionId": 310009500201,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1330005250
+  },
+  {
     "Id": 136704559,
     "MissionId": 260120031303,
     "MissionFormationFilterTypeIndex": 1,
@@ -3676,6 +3700,12 @@
     "MissionId": 310037000201,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1175000410
+  },
+  {
+    "Id": 137342121,
+    "MissionId": 310037001001,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
   },
   {
     "Id": 137498283,
@@ -7122,6 +7152,12 @@
     "Value": 1008000300
   },
   {
+    "Id": 263859091,
+    "MissionId": 310009500201,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
+  },
+  {
     "Id": 263859338,
     "MissionId": 300010201101,
     "MissionFormationFilterTypeIndex": 1,
@@ -8020,6 +8056,12 @@
     "MissionId": 260120031303,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1060001200
+  },
+  {
+    "Id": 294345556,
+    "MissionId": 310011000501,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
   },
   {
     "Id": 294386416,
@@ -10986,6 +11028,12 @@
     "Value": 1154000100
   },
   {
+    "Id": 398960177,
+    "MissionId": 310008100101,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
+  },
+  {
     "Id": 398972884,
     "MissionId": 310011000401,
     "MissionFormationFilterTypeIndex": 1,
@@ -11130,6 +11178,12 @@
     "Value": 1084000110
   },
   {
+    "Id": 404560702,
+    "MissionId": 260730120105,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
+  },
+  {
     "Id": 404665668,
     "MissionId": 300010200701,
     "MissionFormationFilterTypeIndex": 1,
@@ -11176,6 +11230,12 @@
     "MissionId": 260120031412,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1764000300
+  },
+  {
+    "Id": 405950974,
+    "MissionId": 310009500401,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
   },
   {
     "Id": 406039903,
@@ -15630,6 +15690,12 @@
     "Value": 1431000100
   },
   {
+    "Id": 572086452,
+    "MissionId": 261205031301,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
+  },
+  {
     "Id": 572095093,
     "MissionId": 310009500201,
     "MissionFormationFilterTypeIndex": 1,
@@ -15742,6 +15808,12 @@
     "MissionId": 300010200501,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1001002900
+  },
+  {
+    "Id": 575661068,
+    "MissionId": 260120031309,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
   },
   {
     "Id": 575773323,
@@ -16510,6 +16582,12 @@
     "MissionId": 260120031410,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1175000600
+  },
+  {
+    "Id": 600288953,
+    "MissionId": 300010200701,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1330005250
   },
   {
     "Id": 600740305,
@@ -17808,6 +17886,12 @@
     "Value": 1125001600
   },
   {
+    "Id": 647247083,
+    "MissionId": 260730120109,
+    "MissionFormationFilterTypeIndex": 2,
+    "Value": 1080001902
+  },
+  {
     "Id": 647468898,
     "MissionId": 261205031301,
     "MissionFormationFilterTypeIndex": 1,
@@ -18214,6 +18298,12 @@
     "MissionId": 260120031403,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1001001610
+  },
+  {
+    "Id": 664024702,
+    "MissionId": 260730120109,
+    "MissionFormationFilterTypeIndex": 2,
+    "Value": 1080001901
   },
   {
     "Id": 664640566,
@@ -18718,6 +18808,12 @@
     "MissionId": 310009500601,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1430006800
+  },
+  {
+    "Id": 680196077,
+    "MissionId": 261205031201,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
   },
   {
     "Id": 680364994,
@@ -24108,6 +24204,12 @@
     "Value": 1060002300
   },
   {
+    "Id": 885074427,
+    "MissionId": 310037001001,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1330005250
+  },
+  {
     "Id": 885188169,
     "MissionId": 310011000201,
     "MissionFormationFilterTypeIndex": 1,
@@ -28266,6 +28368,12 @@
     "Value": 1024000800
   },
   {
+    "Id": 1030535058,
+    "MissionId": 200010102501,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1330005200
+  },
+  {
     "Id": 1030595013,
     "MissionId": 310037000101,
     "MissionFormationFilterTypeIndex": 1,
@@ -29436,6 +29544,12 @@
     "Value": 1200000200
   },
   {
+    "Id": 1072844246,
+    "MissionId": 260730120203,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
+  },
+  {
     "Id": 1072891187,
     "MissionId": 300010200201,
     "MissionFormationFilterTypeIndex": 1,
@@ -30040,6 +30154,12 @@
     "MissionId": 260730120109,
     "MissionFormationFilterTypeIndex": 2,
     "Value": 1430004901
+  },
+  {
+    "Id": 1093920544,
+    "MissionId": 310021000601,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
   },
   {
     "Id": 1094053148,
@@ -30874,6 +30994,12 @@
     "MissionId": 310009500201,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1005000210
+  },
+  {
+    "Id": 1121900892,
+    "MissionId": 300010200802,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
   },
   {
     "Id": 1122069591,
@@ -32472,6 +32598,12 @@
     "Value": 1022000500
   },
   {
+    "Id": 1173657055,
+    "MissionId": 260730120203,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
+  },
+  {
     "Id": 1173791826,
     "MissionId": 310021000501,
     "MissionFormationFilterTypeIndex": 1,
@@ -33010,6 +33142,12 @@
     "MissionId": 310011000301,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1125000300
+  },
+  {
+    "Id": 1194733353,
+    "MissionId": 310021000601,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
   },
   {
     "Id": 1194865957,
@@ -33892,6 +34030,12 @@
     "MissionId": 300010200802,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1400006400
+  },
+  {
+    "Id": 1224148508,
+    "MissionId": 310009500501,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
   },
   {
     "Id": 1224160739,
@@ -38778,6 +38922,12 @@
     "Value": 1230003900
   },
   {
+    "Id": 1393992729,
+    "MissionId": 200010002501,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
+  },
+  {
     "Id": 1394129016,
     "MissionId": 310011000201,
     "MissionFormationFilterTypeIndex": 1,
@@ -40210,6 +40360,12 @@
     "MissionId": 260120031403,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1031000700
+  },
+  {
+    "Id": 1446336178,
+    "MissionId": 260730120103,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1330005250
   },
   {
     "Id": 1446607683,
@@ -42568,6 +42724,12 @@
     "MissionId": 260730120304,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1001003300
+  },
+  {
+    "Id": 1529454957,
+    "MissionId": 310037000301,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
   },
   {
     "Id": 1529605165,
@@ -46338,6 +46500,12 @@
     "Value": 1095000300
   },
   {
+    "Id": 1674647550,
+    "MissionId": 310008100601,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
+  },
+  {
     "Id": 1674802544,
     "MissionId": 260930031201,
     "MissionFormationFilterTypeIndex": 1,
@@ -46846,6 +47014,12 @@
     "MissionId": 300010201101,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1430003450
+  },
+  {
+    "Id": 1692484553,
+    "MissionId": 260730120101,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
   },
   {
     "Id": 1692801362,
@@ -48934,6 +49108,12 @@
     "MissionId": 260120031403,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1031001700
+  },
+  {
+    "Id": 1770832138,
+    "MissionId": 310009500301,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
   },
   {
     "Id": 1771572784,
@@ -53226,6 +53406,12 @@
     "Value": 1084000110
   },
   {
+    "Id": 1921028772,
+    "MissionId": 200010102501,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
+  },
+  {
     "Id": 1921065253,
     "MissionId": 260730120303,
     "MissionFormationFilterTypeIndex": 3,
@@ -53484,6 +53670,12 @@
     "Value": 1009000700
   },
   {
+    "Id": 1931361257,
+    "MissionId": 310021000101,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
+  },
+  {
     "Id": 1931384404,
     "MissionId": 260730120106,
     "MissionFormationFilterTypeIndex": 1,
@@ -53506,6 +53698,12 @@
     "MissionId": 200010002501,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1370000100
+  },
+  {
+    "Id": 1932308112,
+    "MissionId": 260730120205,
+    "MissionFormationFilterTypeIndex": 2,
+    "Value": 1080001902
   },
   {
     "Id": 1932310533,
@@ -53782,6 +53980,12 @@
     "MissionId": 310008100601,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1175000110
+  },
+  {
+    "Id": 1942465659,
+    "MissionId": 310021000601,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1330005250
   },
   {
     "Id": 1942754364,
@@ -54228,6 +54432,12 @@
     "Value": 1001003300
   },
   {
+    "Id": 1957001536,
+    "MissionId": 260730120108,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
+  },
+  {
     "Id": 1957255283,
     "MissionId": 260730120102,
     "MissionFormationFilterTypeIndex": 1,
@@ -54502,6 +54712,12 @@
     "MissionId": 310037000901,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1376000500
+  },
+  {
+    "Id": 1967542230,
+    "MissionId": 300010200701,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
   },
   {
     "Id": 1967769939,
@@ -54910,6 +55126,12 @@
     "MissionId": 300010200802,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1400008110
+  },
+  {
+    "Id": 1982640969,
+    "MissionId": 260730120205,
+    "MissionFormationFilterTypeIndex": 2,
+    "Value": 1080001901
   },
   {
     "Id": 1982690429,
@@ -55588,6 +55810,12 @@
     "MissionId": 261205031301,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1029001600
+  },
+  {
+    "Id": 2007312718,
+    "MissionId": 300010200201,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
   },
   {
     "Id": 2007477076,
@@ -57192,6 +57420,12 @@
     "Value": 1085000310
   },
   {
+    "Id": 2068355039,
+    "MissionId": 300010200701,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
+  },
+  {
     "Id": 2068403421,
     "MissionId": 310037001001,
     "MissionFormationFilterTypeIndex": 1,
@@ -58248,6 +58482,12 @@
     "Value": 1144001400
   },
   {
+    "Id": 2108125527,
+    "MissionId": 300010200201,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
+  },
+  {
     "Id": 2108346189,
     "MissionId": 200010102501,
     "MissionFormationFilterTypeIndex": 1,
@@ -58996,6 +59236,12 @@
     "MissionId": 300010301001,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 2308000100
+  },
+  {
+    "Id": 2135310300,
+    "MissionId": 260730120204,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
   },
   {
     "Id": 2135389207,
@@ -59944,6 +60190,12 @@
     "MissionId": 260730120208,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1850001650
+  },
+  {
+    "Id": 2171964577,
+    "MissionId": 260730120105,
+    "MissionFormationFilterTypeIndex": 2,
+    "Value": 1100000102
   },
   {
     "Id": 2171984826,
@@ -61870,6 +62122,12 @@
     "MissionId": 260120032901,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1009000510
+  },
+  {
+    "Id": 2236123109,
+    "MissionId": 260730120204,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
   },
   {
     "Id": 2236242899,
@@ -64474,6 +64732,12 @@
     "MissionId": 260730120105,
     "MissionFormationFilterTypeIndex": 2,
     "Value": 1300001902
+  },
+  {
+    "Id": 2335718111,
+    "MissionId": 310009500601,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
   },
   {
     "Id": 2335890318,
@@ -67092,6 +67356,12 @@
     "Value": 1022000300
   },
   {
+    "Id": 2430728041,
+    "MissionId": 310037000901,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1330005250
+  },
+  {
     "Id": 2430842107,
     "MissionId": 310008100301,
     "MissionFormationFilterTypeIndex": 1,
@@ -67714,6 +67984,12 @@
     "MissionId": 260730120304,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1031002500
+  },
+  {
+    "Id": 2455386694,
+    "MissionId": 200010200301,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1330005250
   },
   {
     "Id": 2455710770,
@@ -71400,6 +71676,12 @@
     "Value": 1310000400
   },
   {
+    "Id": 2595417347,
+    "MissionId": 260120031203,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
+  },
+  {
     "Id": 2595447073,
     "MissionId": 260120031203,
     "MissionFormationFilterTypeIndex": 1,
@@ -73068,6 +73350,12 @@
     "Value": 1300002200
   },
   {
+    "Id": 2652908743,
+    "MissionId": 260730120105,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
+  },
+  {
     "Id": 2654031386,
     "MissionId": 300010200101,
     "MissionFormationFilterTypeIndex": 1,
@@ -73084,6 +73372,12 @@
     "MissionId": 300010200101,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1125002900
+  },
+  {
+    "Id": 2654299015,
+    "MissionId": 310009500401,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
   },
   {
     "Id": 2654348438,
@@ -75726,6 +76020,12 @@
     "Value": 1031001600
   },
   {
+    "Id": 2750037736,
+    "MissionId": 310037000101,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
+  },
+  {
     "Id": 2750340889,
     "MissionId": 310009500201,
     "MissionFormationFilterTypeIndex": 1,
@@ -77058,6 +77358,12 @@
     "Value": 1060000700
   },
   {
+    "Id": 2798164278,
+    "MissionId": 310037001001,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1330005200
+  },
+  {
     "Id": 2798318362,
     "MissionId": 300010200802,
     "MissionFormationFilterTypeIndex": 1,
@@ -77688,6 +77994,12 @@
     "Value": 1024001000
   },
   {
+    "Id": 2824009109,
+    "MissionId": 260120031309,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
+  },
+  {
     "Id": 2824659897,
     "MissionId": 260120031203,
     "MissionFormationFilterTypeIndex": 1,
@@ -77926,6 +78238,12 @@
     "MissionId": 310021000601,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1017000600
+  },
+  {
+    "Id": 2834743299,
+    "MissionId": 260120031211,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
   },
   {
     "Id": 2834750661,
@@ -82668,6 +82986,12 @@
     "Value": 1085001710
   },
   {
+    "Id": 3012987683,
+    "MissionId": 260730120208,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
+  },
+  {
     "Id": 3013163545,
     "MissionId": 200010102501,
     "MissionFormationFilterTypeIndex": 1,
@@ -83256,6 +83580,12 @@
     "Value": 1705004500
   },
   {
+    "Id": 3031488346,
+    "MissionId": 260120031203,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
+  },
+  {
     "Id": 3031545965,
     "MissionId": 300010200301,
     "MissionFormationFilterTypeIndex": 1,
@@ -83682,6 +84012,12 @@
     "Value": 1370001810
   },
   {
+    "Id": 3050262612,
+    "MissionId": 300010200701,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1330005200
+  },
+  {
     "Id": 3050443871,
     "MissionId": 260120031203,
     "MissionFormationFilterTypeIndex": 1,
@@ -84042,6 +84378,12 @@
     "Value": 1376000300
   },
   {
+    "Id": 3061671426,
+    "MissionId": 260730120102,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
+  },
+  {
     "Id": 3061938084,
     "MissionId": 260120031602,
     "MissionFormationFilterTypeIndex": 1,
@@ -84346,6 +84688,12 @@
     "MissionId": 260730120301,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1001000100
+  },
+  {
+    "Id": 3071961596,
+    "MissionId": 260120031410,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
   },
   {
     "Id": 3072096694,
@@ -84868,6 +85216,12 @@
     "MissionId": 260120031211,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1031003200
+  },
+  {
+    "Id": 3092719086,
+    "MissionId": 260120031409,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
   },
   {
     "Id": 3092892172,
@@ -86400,6 +86754,12 @@
     "Value": 1139000100
   },
   {
+    "Id": 3145250527,
+    "MissionId": 200010102501,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1330005250
+  },
+  {
     "Id": 3145788887,
     "MissionId": 260550031001,
     "MissionFormationFilterTypeIndex": 1,
@@ -86868,6 +87228,12 @@
     "Value": 1001001300
   },
   {
+    "Id": 3162069510,
+    "MissionId": 310011000401,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
+  },
+  {
     "Id": 3162087431,
     "MissionId": 260730120105,
     "MissionFormationFilterTypeIndex": 1,
@@ -87244,6 +87610,12 @@
     "MissionId": 310008100101,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1779000110
+  },
+  {
+    "Id": 3172774405,
+    "MissionId": 260120031410,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
   },
   {
     "Id": 3173007846,
@@ -87772,6 +88144,12 @@
     "MissionId": 260620031001,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1219000460
+  },
+  {
+    "Id": 3193531895,
+    "MissionId": 260120031409,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
   },
   {
     "Id": 3193682383,
@@ -89496,6 +89874,12 @@
     "Value": 1029002700
   },
   {
+    "Id": 3262882319,
+    "MissionId": 310011000401,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
+  },
+  {
     "Id": 3262932058,
     "MissionId": 260120031310,
     "MissionFormationFilterTypeIndex": 1,
@@ -89722,6 +90106,12 @@
     "MissionId": 260120031310,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1001000910
+  },
+  {
+    "Id": 3270814298,
+    "MissionId": 260120031211,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
   },
   {
     "Id": 3271027462,
@@ -90354,6 +90744,12 @@
     "Value": 1401000110
   },
   {
+    "Id": 3291578101,
+    "MissionId": 300010201101,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
+  },
+  {
     "Id": 3291878990,
     "MissionId": 260120031412,
     "MissionFormationFilterTypeIndex": 1,
@@ -90634,6 +91030,12 @@
     "MissionId": 260120031211,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1001001200
+  },
+  {
+    "Id": 3300858065,
+    "MissionId": 260730120105,
+    "MissionFormationFilterTypeIndex": 2,
+    "Value": 1330000501
   },
   {
     "Id": 3301297457,
@@ -90922,6 +91324,12 @@
     "MissionId": 310009500501,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1095002500
+  },
+  {
+    "Id": 3312472926,
+    "MissionId": 260120031310,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
   },
   {
     "Id": 3312499520,
@@ -92358,6 +92766,12 @@
     "Value": 1013001100
   },
   {
+    "Id": 3364885940,
+    "MissionId": 310008100201,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
+  },
+  {
     "Id": 3365037604,
     "MissionId": 260120031412,
     "MissionFormationFilterTypeIndex": 1,
@@ -93646,6 +94060,12 @@
     "MissionId": 310037000101,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1330000500
+  },
+  {
+    "Id": 3413285735,
+    "MissionId": 260120031310,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
   },
   {
     "Id": 3413352497,
@@ -95028,6 +95448,12 @@
     "Value": 1085000450
   },
   {
+    "Id": 3465698749,
+    "MissionId": 310008100201,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
+  },
+  {
     "Id": 3465715514,
     "MissionId": 260120031412,
     "MissionFormationFilterTypeIndex": 1,
@@ -96004,6 +96430,12 @@
     "MissionId": 260120031411,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1001002700
+  },
+  {
+    "Id": 3508253098,
+    "MissionId": 310021000201,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
   },
   {
     "Id": 3508485565,
@@ -97972,6 +98404,12 @@
     "MissionId": 260730120205,
     "MissionFormationFilterTypeIndex": 2,
     "Value": 1330001101
+  },
+  {
+    "Id": 3576074212,
+    "MissionId": 310037000301,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
   },
   {
     "Id": 3576165502,
@@ -100848,6 +101286,12 @@
     "Value": 1330000200
   },
   {
+    "Id": 3676810907,
+    "MissionId": 310008100301,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
+  },
+  {
     "Id": 3677078347,
     "MissionId": 310009500401,
     "MissionFormationFilterTypeIndex": 1,
@@ -103182,6 +103626,12 @@
     "Value": 1080003000
   },
   {
+    "Id": 3760138930,
+    "MissionId": 260730120209,
+    "MissionFormationFilterTypeIndex": 2,
+    "Value": 1330000501
+  },
+  {
     "Id": 3760176915,
     "MissionId": 300010200501,
     "MissionFormationFilterTypeIndex": 1,
@@ -103854,6 +104304,12 @@
     "Value": 1200004700
   },
   {
+    "Id": 3783759918,
+    "MissionId": 260120031303,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
+  },
+  {
     "Id": 3783847524,
     "MissionId": 261030031001,
     "MissionFormationFilterTypeIndex": 1,
@@ -104158,6 +104614,12 @@
     "MissionId": 200010200201,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1211000102
+  },
+  {
+    "Id": 3795842484,
+    "MissionId": 260730120209,
+    "MissionFormationFilterTypeIndex": 2,
+    "Value": 1080001902
   },
   {
     "Id": 3795845350,
@@ -105546,6 +106008,12 @@
     "Value": 1430003450
   },
   {
+    "Id": 3844287083,
+    "MissionId": 310011000201,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
+  },
+  {
     "Id": 3844329606,
     "MissionId": 260120031203,
     "MissionFormationFilterTypeIndex": 1,
@@ -105604,6 +106072,12 @@
     "MissionId": 260120031103,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1060001800
+  },
+  {
+    "Id": 3846175341,
+    "MissionId": 260730120209,
+    "MissionFormationFilterTypeIndex": 2,
+    "Value": 1080001901
   },
   {
     "Id": 3846347522,
@@ -105946,6 +106420,12 @@
     "MissionId": 310009500201,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1430003400
+  },
+  {
+    "Id": 3855555510,
+    "MissionId": 310021000601,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1330005200
   },
   {
     "Id": 3855622394,
@@ -106350,6 +106830,12 @@
     "Value": 1430008001
   },
   {
+    "Id": 3871611460,
+    "MissionId": 260120031212,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
+  },
+  {
     "Id": 3871674548,
     "MissionId": 310009500601,
     "MissionFormationFilterTypeIndex": 1,
@@ -106530,6 +107016,12 @@
     "Value": 1219000700
   },
   {
+    "Id": 3877738886,
+    "MissionId": 260120031404,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
+  },
+  {
     "Id": 3878041564,
     "MissionId": 260120031403,
     "MissionFormationFilterTypeIndex": 1,
@@ -106690,6 +107182,12 @@
     "MissionId": 261030031001,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1400003400
+  },
+  {
+    "Id": 3884572727,
+    "MissionId": 260120031303,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
   },
   {
     "Id": 3884970282,
@@ -108984,6 +109482,12 @@
     "Value": 1420001810
   },
   {
+    "Id": 3972424269,
+    "MissionId": 260120031212,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
+  },
+  {
     "Id": 3972767364,
     "MissionId": 310009500201,
     "MissionFormationFilterTypeIndex": 1,
@@ -109120,6 +109624,12 @@
     "MissionId": 310021000201,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1082000110
+  },
+  {
+    "Id": 3978551695,
+    "MissionId": 260120031404,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
   },
   {
     "Id": 3979335685,
@@ -109462,6 +109972,12 @@
     "MissionId": 260730120106,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1408000410
+  },
+  {
+    "Id": 3989360049,
+    "MissionId": 260120031602,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
   },
   {
     "Id": 3989390421,
@@ -111480,6 +111996,12 @@
     "Value": 1210000100
   },
   {
+    "Id": 4062135532,
+    "MissionId": 300010200501,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002670
+  },
+  {
     "Id": 4062386067,
     "MissionId": 300010200802,
     "MissionFormationFilterTypeIndex": 1,
@@ -111988,6 +112510,12 @@
     "MissionId": 260120031212,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1080002010
+  },
+  {
+    "Id": 4081066749,
+    "MissionId": 310008100501,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1100000150
   },
   {
     "Id": 4081074039,
@@ -114180,6 +114708,12 @@
     "Value": 1095000100
   },
   {
+    "Id": 4162948341,
+    "MissionId": 300010200501,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
+  },
+  {
     "Id": 4163152919,
     "MissionId": 300010300601,
     "MissionFormationFilterTypeIndex": 1,
@@ -114352,6 +114886,12 @@
     "MissionId": 260730120106,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1001003300
+  },
+  {
+    "Id": 4169376813,
+    "MissionId": 200010102501,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1080002660
   },
   {
     "Id": 4169600449,
@@ -115996,6 +116536,12 @@
     "MissionId": 310037000901,
     "MissionFormationFilterTypeIndex": 1,
     "Value": 1376001100
+  },
+  {
+    "Id": 4227218396,
+    "MissionId": 310008100101,
+    "MissionFormationFilterTypeIndex": 1,
+    "Value": 1330005250
   },
   {
     "Id": 4227841542,

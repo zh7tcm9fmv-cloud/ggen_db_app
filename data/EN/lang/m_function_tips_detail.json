@@ -705,11 +705,15 @@
   },
   {
     "id": 170800000000921112,
-    "value": "When you max out a Squadmate unit's rarity, level, weapon level, and limit break level, as well as perform SP conversion on them,\nthey receive a maximum upgrade bonus, enhancing certain weapon effects and stats (excluding EN and MOV)."
+    "value": "When you upgrade a Squadmate to the maximum, they receive a maximum upgrade bonus, enhancing abilities and stats (excluding EN and MOV)."
   },
   {
     "id": 170800000000921113,
     "value": "You can attempt the Score Attack once you have cleared the final Danger Zone.\nAim for the highest score by leveraging upgraded Squadmates and boosts."
+  },
+  {
+    "id": 170800000000921401,
+    "value": "Boosts are event-exclusive upgrade elements that can be acquired in Combat Zones and at the Communications Base. They apply to individual series and tags, providing stat upgrades and other special upgrade effects to units and characters."
   },
   {
     "id": 170800000000940101,

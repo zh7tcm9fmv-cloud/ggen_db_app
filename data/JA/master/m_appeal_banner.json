@@ -808,5 +808,15 @@
     "ResourceId": "gasha_2611400301",
     "ScheduleId": 2611401701,
     "BannerResourceTypeIndex": 0
+  },
+  {
+    "Id": 2612100101,
+    "TransitionId": 28002612100302,
+    "DestinationTypeIndex": 1,
+    "DestinationId": 2612100302,
+    "SortOrder": 1010,
+    "ResourceId": "gasha_2612100302",
+    "ScheduleId": 2612101701,
+    "BannerResourceTypeIndex": 0
   }
 ]

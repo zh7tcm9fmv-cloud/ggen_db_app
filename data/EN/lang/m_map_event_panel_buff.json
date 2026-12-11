@@ -158,5 +158,29 @@
   {
     "id": 280100002400020006,
     "value": "Increase Max HP by 8% and DEF by 8%."
+  },
+  {
+    "id": 280100002400030001,
+    "value": "Increase ATK by 10%"
+  },
+  {
+    "id": 280100002400030002,
+    "value": "Increase DEF by 10%"
+  },
+  {
+    "id": 280100002400030003,
+    "value": "Increase Max HP by 10%."
+  },
+  {
+    "id": 280100002400030004,
+    "value": "Increase Critical Rate by 10%."
+  },
+  {
+    "id": 280100002400030005,
+    "value": "Increase ATK by 8% and Critical Rate by 8%."
+  },
+  {
+    "id": 280100002400030006,
+    "value": "Increase Max HP by 8% and DEF by 8%."
   }
 ]

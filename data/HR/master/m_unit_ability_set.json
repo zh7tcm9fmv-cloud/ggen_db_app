@@ -1660,9 +1660,69 @@
     "AbilityId": 1000301
   },
   {
+    "UnitId": 1080002660,
+    "SortOrder": 1,
+    "AbilityId": 1000101
+  },
+  {
+    "UnitId": 1080002660,
+    "SortOrder": 2,
+    "AbilityId": 1017401
+  },
+  {
+    "UnitId": 1080002660,
+    "SortOrder": 3,
+    "AbilityId": 1001001
+  },
+  {
+    "UnitId": 1080002670,
+    "SortOrder": 1,
+    "AbilityId": 1000102
+  },
+  {
+    "UnitId": 1080002670,
+    "SortOrder": 2,
+    "AbilityId": 1017402
+  },
+  {
+    "UnitId": 1080002670,
+    "SortOrder": 3,
+    "AbilityId": 1001002
+  },
+  {
     "UnitId": 1080002700,
     "SortOrder": 1,
     "AbilityId": 1000301
+  },
+  {
+    "UnitId": 1080002760,
+    "SortOrder": 1,
+    "AbilityId": 1000101
+  },
+  {
+    "UnitId": 1080002760,
+    "SortOrder": 2,
+    "AbilityId": 1017401
+  },
+  {
+    "UnitId": 1080002760,
+    "SortOrder": 3,
+    "AbilityId": 1001001
+  },
+  {
+    "UnitId": 1080002770,
+    "SortOrder": 1,
+    "AbilityId": 1000102
+  },
+  {
+    "UnitId": 1080002770,
+    "SortOrder": 2,
+    "AbilityId": 1017402
+  },
+  {
+    "UnitId": 1080002770,
+    "SortOrder": 3,
+    "AbilityId": 1001002
   },
   {
     "UnitId": 1080002800,
@@ -2308,6 +2368,21 @@
     "UnitId": 1099000550,
     "SortOrder": 3,
     "AbilityId": 1018602
+  },
+  {
+    "UnitId": 1100000150,
+    "SortOrder": 1,
+    "AbilityId": 1000503
+  },
+  {
+    "UnitId": 1100000150,
+    "SortOrder": 2,
+    "AbilityId": 1007401
+  },
+  {
+    "UnitId": 1100000150,
+    "SortOrder": 3,
+    "AbilityId": 1018001
   },
   {
     "UnitId": 1100000210,
@@ -7073,6 +7148,21 @@
     "UnitId": 1330005200,
     "SortOrder": 3,
     "AbilityId": 1005003
+  },
+  {
+    "UnitId": 1330005250,
+    "SortOrder": 1,
+    "AbilityId": 1007903
+  },
+  {
+    "UnitId": 1330005250,
+    "SortOrder": 2,
+    "AbilityId": 1005004
+  },
+  {
+    "UnitId": 1330005250,
+    "SortOrder": 3,
+    "AbilityId": 1000501
   },
   {
     "UnitId": 1330005310,

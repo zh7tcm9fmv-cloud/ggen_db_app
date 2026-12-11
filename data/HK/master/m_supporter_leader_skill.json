@@ -612,6 +612,42 @@
     "IsUsingMaxTraitValue": false
   },
   {
+    "Id": 108000036000,
+    "SupporterLeaderSkillContentSetId": 108000036000,
+    "NameLanguageId": 0,
+    "DescriptionLanguageId": 160700000000100150,
+    "ResourceId": "0",
+    "RarityIndex": 4,
+    "IsUsingMaxTraitValue": false
+  },
+  {
+    "Id": 108000036001,
+    "SupporterLeaderSkillContentSetId": 108000036001,
+    "NameLanguageId": 0,
+    "DescriptionLanguageId": 160700000000100180,
+    "ResourceId": "0",
+    "RarityIndex": 4,
+    "IsUsingMaxTraitValue": false
+  },
+  {
+    "Id": 108000036002,
+    "SupporterLeaderSkillContentSetId": 108000036002,
+    "NameLanguageId": 0,
+    "DescriptionLanguageId": 160700000000100200,
+    "ResourceId": "0",
+    "RarityIndex": 4,
+    "IsUsingMaxTraitValue": false
+  },
+  {
+    "Id": 108000036003,
+    "SupporterLeaderSkillContentSetId": 108000036003,
+    "NameLanguageId": 0,
+    "DescriptionLanguageId": 160700000000100220,
+    "ResourceId": "0",
+    "RarityIndex": 4,
+    "IsUsingMaxTraitValue": false
+  },
+  {
     "Id": 108000045000,
     "SupporterLeaderSkillContentSetId": 108000045000,
     "NameLanguageId": 0,
@@ -690,7 +726,7 @@
     "DescriptionLanguageId": 160700000000100250,
     "ResourceId": "0",
     "RarityIndex": 5,
-    "IsUsingMaxTraitValue": true
+    "IsUsingMaxTraitValue": false
   },
   {
     "Id": 108000065001,
@@ -699,7 +735,7 @@
     "DescriptionLanguageId": 160700000000100300,
     "ResourceId": "0",
     "RarityIndex": 5,
-    "IsUsingMaxTraitValue": true
+    "IsUsingMaxTraitValue": false
   },
   {
     "Id": 108000065002,
@@ -708,7 +744,7 @@
     "DescriptionLanguageId": 160700000000100330,
     "ResourceId": "0",
     "RarityIndex": 5,
-    "IsUsingMaxTraitValue": true
+    "IsUsingMaxTraitValue": false
   },
   {
     "Id": 108000065003,
@@ -717,7 +753,7 @@
     "DescriptionLanguageId": 160700000000100360,
     "ResourceId": "0",
     "RarityIndex": 5,
-    "IsUsingMaxTraitValue": true
+    "IsUsingMaxTraitValue": false
   },
   {
     "Id": 109500015000,
@@ -2482,6 +2518,42 @@
     "ResourceId": "0",
     "RarityIndex": 5,
     "IsUsingMaxTraitValue": false
+  },
+  {
+    "Id": 133000055000,
+    "SupporterLeaderSkillContentSetId": 133000055000,
+    "NameLanguageId": 0,
+    "DescriptionLanguageId": 160700000000100300,
+    "ResourceId": "0",
+    "RarityIndex": 5,
+    "IsUsingMaxTraitValue": true
+  },
+  {
+    "Id": 133000055001,
+    "SupporterLeaderSkillContentSetId": 133000055001,
+    "NameLanguageId": 0,
+    "DescriptionLanguageId": 160700000000100360,
+    "ResourceId": "0",
+    "RarityIndex": 5,
+    "IsUsingMaxTraitValue": true
+  },
+  {
+    "Id": 133000055002,
+    "SupporterLeaderSkillContentSetId": 133000055002,
+    "NameLanguageId": 0,
+    "DescriptionLanguageId": 160700000000100400,
+    "ResourceId": "0",
+    "RarityIndex": 5,
+    "IsUsingMaxTraitValue": true
+  },
+  {
+    "Id": 133000055003,
+    "SupporterLeaderSkillContentSetId": 133000055003,
+    "NameLanguageId": 0,
+    "DescriptionLanguageId": 160700000000100440,
+    "ResourceId": "0",
+    "RarityIndex": 5,
+    "IsUsingMaxTraitValue": true
   },
   {
     "Id": 133600015000,

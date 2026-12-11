@@ -133,5 +133,77 @@
     "GrowthWeaponLevel": 0,
     "MapEventPanelMissionId": 260430110008,
     "GrowthIsSpecialize": true
+  },
+  {
+    "Id": 2400030106,
+    "MapEventPartnerId": 24000301,
+    "GrowthLevel": 10,
+    "GrowthLimitBreakStep": 0,
+    "GrowthWeaponLevel": 0,
+    "MapEventPanelMissionId": 261210110001,
+    "GrowthIsSpecialize": false
+  },
+  {
+    "Id": 2400030123,
+    "MapEventPartnerId": 24000301,
+    "GrowthLevel": 10,
+    "GrowthLimitBreakStep": 0,
+    "GrowthWeaponLevel": 0,
+    "MapEventPanelMissionId": 261210110002,
+    "GrowthIsSpecialize": false
+  },
+  {
+    "Id": 2400030202,
+    "MapEventPartnerId": 24000301,
+    "GrowthLevel": 0,
+    "GrowthLimitBreakStep": 1,
+    "GrowthWeaponLevel": 0,
+    "MapEventPanelMissionId": 261210110003,
+    "GrowthIsSpecialize": false
+  },
+  {
+    "Id": 2400030203,
+    "MapEventPartnerId": 24000301,
+    "GrowthLevel": 10,
+    "GrowthLimitBreakStep": 0,
+    "GrowthWeaponLevel": 2,
+    "MapEventPanelMissionId": 261210110004,
+    "GrowthIsSpecialize": false
+  },
+  {
+    "Id": 2400030214,
+    "MapEventPartnerId": 24000301,
+    "GrowthLevel": 10,
+    "GrowthLimitBreakStep": 0,
+    "GrowthWeaponLevel": 2,
+    "MapEventPanelMissionId": 261210110005,
+    "GrowthIsSpecialize": false
+  },
+  {
+    "Id": 2400030222,
+    "MapEventPartnerId": 24000301,
+    "GrowthLevel": 0,
+    "GrowthLimitBreakStep": 1,
+    "GrowthWeaponLevel": 0,
+    "MapEventPanelMissionId": 261210110006,
+    "GrowthIsSpecialize": false
+  },
+  {
+    "Id": 2400030302,
+    "MapEventPartnerId": 24000301,
+    "GrowthLevel": 0,
+    "GrowthLimitBreakStep": 1,
+    "GrowthWeaponLevel": 0,
+    "MapEventPanelMissionId": 261210110007,
+    "GrowthIsSpecialize": false
+  },
+  {
+    "Id": 2400030324,
+    "MapEventPartnerId": 24000301,
+    "GrowthLevel": 10,
+    "GrowthLimitBreakStep": 0,
+    "GrowthWeaponLevel": 0,
+    "MapEventPanelMissionId": 261210110008,
+    "GrowthIsSpecialize": true
   }
 ]

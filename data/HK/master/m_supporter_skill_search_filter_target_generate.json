@@ -43,6 +43,12 @@
   },
   {
     "SupporterActiveSkillTraitTypeIndex": 3,
+    "SupporterId": 1080000360,
+    "Unknown_Col_2": 1,
+    "Unknown_Col_3": 2612109901
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 3,
     "SupporterId": 1080000550,
     "Unknown_Col_2": 1,
     "Unknown_Col_3": 2505109901
@@ -526,6 +532,12 @@
     "SupporterId": 1330000450,
     "Unknown_Col_2": 1,
     "Unknown_Col_3": 2606209901
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 4,
+    "SupporterId": 1330000550,
+    "Unknown_Col_2": 1,
+    "Unknown_Col_3": 2612109901
   },
   {
     "SupporterActiveSkillTraitTypeIndex": 4,

@@ -3592,6 +3592,70 @@
     "LineageId": 1108
   },
   {
+    "CharacterId": 1080001901,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1080001901,
+    "LineageId": 1006
+  },
+  {
+    "CharacterId": 1080001901,
+    "LineageId": 1017
+  },
+  {
+    "CharacterId": 1080001901,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1080001901,
+    "LineageId": 1104
+  },
+  {
+    "CharacterId": 1080001901,
+    "LineageId": 1105
+  },
+  {
+    "CharacterId": 1080001901,
+    "LineageId": 1106
+  },
+  {
+    "CharacterId": 1080001901,
+    "LineageId": 1108
+  },
+  {
+    "CharacterId": 1080001902,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1080001902,
+    "LineageId": 1006
+  },
+  {
+    "CharacterId": 1080001902,
+    "LineageId": 1017
+  },
+  {
+    "CharacterId": 1080001902,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1080001902,
+    "LineageId": 1104
+  },
+  {
+    "CharacterId": 1080001902,
+    "LineageId": 1105
+  },
+  {
+    "CharacterId": 1080001902,
+    "LineageId": 1106
+  },
+  {
+    "CharacterId": 1080001902,
+    "LineageId": 1108
+  },
+  {
     "CharacterId": 1080002000,
     "LineageId": 1001
   },
@@ -4578,6 +4642,30 @@
   {
     "CharacterId": 1099000400,
     "LineageId": 1109
+  },
+  {
+    "CharacterId": 1100000102,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1100000102,
+    "LineageId": 1005
+  },
+  {
+    "CharacterId": 1100000102,
+    "LineageId": 1100
+  },
+  {
+    "CharacterId": 1100000102,
+    "LineageId": 1102
+  },
+  {
+    "CharacterId": 1100000102,
+    "LineageId": 1105
+  },
+  {
+    "CharacterId": 1100000102,
+    "LineageId": 1106
   },
   {
     "CharacterId": 1101000100,
@@ -9677,6 +9765,38 @@
   },
   {
     "CharacterId": 1330000500,
+    "LineageId": 1106
+  },
+  {
+    "CharacterId": 1330000501,
+    "LineageId": 1002
+  },
+  {
+    "CharacterId": 1330000501,
+    "LineageId": 1006
+  },
+  {
+    "CharacterId": 1330000501,
+    "LineageId": 1021
+  },
+  {
+    "CharacterId": 1330000501,
+    "LineageId": 1089
+  },
+  {
+    "CharacterId": 1330000501,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1330000501,
+    "LineageId": 1102
+  },
+  {
+    "CharacterId": 1330000501,
+    "LineageId": 1105
+  },
+  {
+    "CharacterId": 1330000501,
     "LineageId": 1106
   },
   {

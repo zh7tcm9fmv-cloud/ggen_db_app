@@ -852,22 +852,22 @@
   {
     "Id": 921102,
     "ContentLanguageId": 170800000000921102,
-    "ImageResourceId": "tips_920014"
+    "ImageResourceId": "tips_920014_2"
   },
   {
     "Id": 921103,
     "ContentLanguageId": 170800000000921103,
-    "ImageResourceId": "tips_920024"
+    "ImageResourceId": "tips_920024_2"
   },
   {
     "Id": 921104,
     "ContentLanguageId": 170800000000921104,
-    "ImageResourceId": "tips_920016"
+    "ImageResourceId": "tips_920016_2"
   },
   {
     "Id": 921105,
     "ContentLanguageId": 170800000000921105,
-    "ImageResourceId": "tips_920017"
+    "ImageResourceId": "tips_920017_2"
   },
   {
     "Id": 921106,
@@ -902,12 +902,17 @@
   {
     "Id": 921112,
     "ContentLanguageId": 170800000000921112,
-    "ImageResourceId": "tips_920015"
+    "ImageResourceId": "tips_920015_2"
   },
   {
     "Id": 921113,
     "ContentLanguageId": 170800000000921113,
     "ImageResourceId": "tips_930002"
+  },
+  {
+    "Id": 921401,
+    "ContentLanguageId": 170800000000921401,
+    "ImageResourceId": "tips_920025"
   },
   {
     "Id": 930101,

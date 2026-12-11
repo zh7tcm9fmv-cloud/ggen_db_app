@@ -698,5 +698,355 @@
     "UnitStandbyTypeIndex": 0,
     "MapNpcAiPresetId": 1,
     "UnitLeaveTypeIndex": 0
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030101,
+    "X": 13,
+    "Y": 14,
+    "DirectionIndex": 4,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030102,
+    "X": 8,
+    "Y": 14,
+    "DirectionIndex": 4,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030103,
+    "X": 14,
+    "Y": 11,
+    "DirectionIndex": 1,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030104,
+    "X": 3,
+    "Y": 6,
+    "DirectionIndex": 1,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030105,
+    "X": 6,
+    "Y": 8,
+    "DirectionIndex": 2,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030106,
+    "X": 12,
+    "Y": 6,
+    "DirectionIndex": 3,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030107,
+    "X": 13,
+    "Y": 7,
+    "DirectionIndex": 2,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030108,
+    "X": 8,
+    "Y": 18,
+    "DirectionIndex": 4,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030109,
+    "X": 9,
+    "Y": 17,
+    "DirectionIndex": 4,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030110,
+    "X": 11,
+    "Y": 10,
+    "DirectionIndex": 3,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030201,
+    "X": 11,
+    "Y": 10,
+    "DirectionIndex": 1,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030202,
+    "X": 4,
+    "Y": 11,
+    "DirectionIndex": 1,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030203,
+    "X": 9,
+    "Y": 9,
+    "DirectionIndex": 4,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030204,
+    "X": 14,
+    "Y": 15,
+    "DirectionIndex": 3,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030205,
+    "X": 12,
+    "Y": 12,
+    "DirectionIndex": 4,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030206,
+    "X": 11,
+    "Y": 11,
+    "DirectionIndex": 3,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030207,
+    "X": 9,
+    "Y": 12,
+    "DirectionIndex": 3,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030208,
+    "X": 9,
+    "Y": 4,
+    "DirectionIndex": 2,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030209,
+    "X": 2,
+    "Y": 13,
+    "DirectionIndex": 1,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030210,
+    "X": 7,
+    "Y": 8,
+    "DirectionIndex": 1,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030211,
+    "X": 10,
+    "Y": 10,
+    "DirectionIndex": 1,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030301,
+    "X": 10,
+    "Y": 14,
+    "DirectionIndex": 1,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030302,
+    "X": 12,
+    "Y": 13,
+    "DirectionIndex": 2,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030303,
+    "X": 12,
+    "Y": 9,
+    "DirectionIndex": 2,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030304,
+    "X": 20,
+    "Y": 7,
+    "DirectionIndex": 3,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030305,
+    "X": 6,
+    "Y": 16,
+    "DirectionIndex": 3,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030306,
+    "X": 9,
+    "Y": 14,
+    "DirectionIndex": 1,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030307,
+    "X": 3,
+    "Y": 24,
+    "DirectionIndex": 4,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030308,
+    "X": 13,
+    "Y": 18,
+    "DirectionIndex": 4,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030309,
+    "X": 11,
+    "Y": 11,
+    "DirectionIndex": 4,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030310,
+    "X": 10,
+    "Y": 14,
+    "DirectionIndex": 4,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030311,
+    "X": 13,
+    "Y": 23,
+    "DirectionIndex": 4,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030312,
+    "X": 14,
+    "Y": 12,
+    "DirectionIndex": 4,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030313,
+    "X": 22,
+    "Y": 11,
+    "DirectionIndex": 1,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "StageId": 91030314,
+    "X": 22,
+    "Y": 11,
+    "DirectionIndex": 1,
+    "UnitStandbyTypeIndex": 0,
+    "MapNpcAiPresetId": 1,
+    "UnitLeaveTypeIndex": 2
   }
 ]

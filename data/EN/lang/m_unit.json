@@ -1264,7 +1264,23 @@
     "value": "Baund Doc"
   },
   {
+    "id": 110100001080002660,
+    "value": "Baund Doc"
+  },
+  {
+    "id": 110100001080002670,
+    "value": "Baund Doc"
+  },
+  {
     "id": 110100001080002700,
+    "value": "Baund Doc [MA]"
+  },
+  {
+    "id": 110100001080002760,
+    "value": "Baund Doc [MA]"
+  },
+  {
+    "id": 110100001080002770,
     "value": "Baund Doc [MA]"
   },
   {
@@ -1774,6 +1790,10 @@
   {
     "id": 110100001099000550,
     "value": "Char Aznable's Dijeh (EX)"
+  },
+  {
+    "id": 110100001100000150,
+    "value": "Over.on (EX)"
   },
   {
     "id": 110100001100000210,
@@ -4570,6 +4590,10 @@
   {
     "id": 110100001330005200,
     "value": "Legend Gundam"
+  },
+  {
+    "id": 110100001330005250,
+    "value": "Legend Gundam (EX)"
   },
   {
     "id": 110100001330005300,
@@ -8569,10 +8593,26 @@
   },
   {
     "id": 110200001080002600,
-    "value": "A transformable mobile armor for Newtypes, developed by the Federation Forces with the assistance of the Newtype Laboratories.\nThis specialized machine is equipped with a psycommu interface which enables Newtypes and Cyber-Newtypes to transmit their thoughts directly to its control system.\nThe onboard psycommu system allows the machine to emit psycho-waves to suppress the pilot's consciousness and stimulate their fighting urges.\nThe remote control features that previously caused such stress for Cyber-Newtype pilots are also improved, but compared to previous Newtype systems, they still tend to erode the pilot's mind.\nThere is confirmation that three of these machines were used during the Gryps Conflict, with the pink-colored second unit piloted by Rosamia Badam.\nFurther demonstrating its potential, its control program could be adjusted for use by ordinary soldiers as well as Newtypes and Cyber-Newtypes."
+    "value": "A transformable mobile armor for Newtypes, developed by the Federation Forces with the assistance of the Newtype Laboratories.\nThis specialized machine is equipped with a Psycommu interface that enables Newtypes and Cyber-Newtypes to transmit their thoughts directly to its control system.\nThe onboard Psycommu system allows the machine to emit psycho-waves to suppress the pilot's consciousness and stimulate their fighting urges.\nThe remote control features that previously caused such stress for Cyber-Newtype pilots are also improved, but compared to previous Newtype systems, they tend to affect the pilot's mind.\nThere is confirmation that three of these machines were used during the Gryps Conflict, with the pink-colored second unit piloted by Rosamia Badam.\nFurther demonstrating its potential, its control program could be adjusted for use by ordinary soldiers as well as Newtypes and Cyber-Newtypes."
+  },
+  {
+    "id": 110200001080002660,
+    "value": "A transformable mobile armor for Newtypes, developed by the Federation Forces with the assistance of the Newtype Laboratories.\nThis specialized machine is equipped with a Psycommu interface that enables Newtypes and Cyber-Newtypes to transmit their thoughts directly to its control system.\nThe onboard Psycommu system allows the machine to emit psycho-waves to suppress the pilot's consciousness and stimulate their fighting urges.\nThe remote control features that previously caused such stress for Cyber-Newtype pilots are also improved, but compared to previous Newtype systems, they tend to affect the pilot's mind.\nThere is confirmation that three of these machines were used during the Gryps Conflict, with the pink-colored second unit piloted by Rosamia Badam.\nFurther demonstrating its potential, its control program could be adjusted for use by ordinary soldiers as well as Newtypes and Cyber-Newtypes."
+  },
+  {
+    "id": 110200001080002670,
+    "value": "A transformable mobile armor for Newtypes, developed by the Federation Forces with the assistance of the Newtype Laboratories.\nThis specialized machine is equipped with a Psycommu interface that enables Newtypes and Cyber-Newtypes to transmit their thoughts directly to its control system.\nThe onboard Psycommu system allows the machine to emit psycho-waves to suppress the pilot's consciousness and stimulate their fighting urges.\nThe remote control features that previously caused such stress for Cyber-Newtype pilots are also improved, but compared to previous Newtype systems, they tend to affect the pilot's mind.\nThere is confirmation that three of these machines were used during the Gryps Conflict, with the pink-colored second unit piloted by Rosamia Badam.\nFurther demonstrating its potential, its control program could be adjusted for use by ordinary soldiers as well as Newtypes and Cyber-Newtypes."
   },
   {
     "id": 110200001080002700,
+    "value": "-"
+  },
+  {
+    "id": 110200001080002760,
+    "value": "-"
+  },
+  {
+    "id": 110200001080002770,
     "value": "-"
   },
   {
@@ -9022,6 +9062,10 @@
   {
     "id": 110200001099000550,
     "value": "A specially designed unit said to have been built for Char Aznable, leader of the revitalized Neo Zeon, to conduct tests on the psycho-frame.\nThe Dijeh that serves as its base was heavily modified by Karaba after analyzing the Rick Dias.\nNevertheless, in order to accommodate combat in space, the land-type Dijeh underwent even more extensive modifications than are readily apparent, such as the attitude control thrusters that are installed throughout the unit.\nEquipped with the same Grye Binders as the Schuzrum Dias on its back, it boasts enhanced mobility and firepower.\nIt also comes installed with the same arms and optional equipment as the Geara Doga, which is currently under development as the primary mobile suit of the revitalized Neo Zeon.\nIts most important feature, the psycho-frame, is connected to a backup Biosensor, and when active, its reaction speed is greatly enhanced.\nHowever, it does not possess the rigidity necessary to withstand activation, and it is said to have been nothing more than a test unit for the psycho-frame."
+  },
+  {
+    "id": 110200001100000150,
+    "value": "A mobile suit that Paptimus Scirocco envisaged for use after the Gryps Conflict.\nTonio Mannheim, its co-developer, described the concept behind its design as the Gundam-type The-O.\nAfter the war, it was reproduced by Anaheim."
   },
   {
     "id": 110200001100000200,
@@ -11558,6 +11602,10 @@
   {
     "id": 110200001330005200,
     "value": "A general-purpose ZAFT Mobile Suit developed as the successor to the Providence Gundam.\nBoasting supremely high performance courtesy of the hybrid-nuclear Hyper Deuterion System, it possesses even higher performance than other Second Stage Series suits.\nIt carries forward the Providence Gundam's DRAGOON System, with a more powerful Beam Cannon and the ability to have the two large DRAGOONs form spike-like beam blades to penetrate enemy defenses.\nThe Legend is also installed with a next-generation control system that even pilots lacking finely-honed spatial awareness skills can handle.\nWith defensive capabilities that include the Solidus Fulgor beam shield generators on its hands, the Legend has a staggeringly high level of overall performance."
+  },
+  {
+    "id": 110200001330005250,
+    "value": "A general-purpose ZAFT Mobile Suit developed as the successor to the Providence Gundam.\nBoasting supremely high performance thanks to the hybrid-nuclear Hyper Deuterion System, it possesses even higher performance than other Second Stage Series suits.\nIt carries forward the Providence Gundam's DRAGOON System, with a more powerful beam cannon and the ability to have the two large DRAGOONs form spike-like beam blades to penetrate enemy defenses.\nThe Legend is also installed with a next-generation control system that even pilots lacking finely honed spatial awareness skills can handle.\nWith defensive capabilities that include the Solidus Fulgor beam shield generators on its hands, the Legend has a staggeringly high level of overall performance."
   },
   {
     "id": 110200001330005300,
@@ -15492,7 +15540,23 @@
     "value": "Baund Doc"
   },
   {
+    "id": 110300001080002660,
+    "value": "Baund Doc"
+  },
+  {
+    "id": 110300001080002670,
+    "value": "Baund Doc"
+  },
+  {
     "id": 110300001080002700,
+    "value": "Baund Doc [MA]"
+  },
+  {
+    "id": 110300001080002760,
+    "value": "Baund Doc [MA]"
+  },
+  {
+    "id": 110300001080002770,
     "value": "Baund Doc [MA]"
   },
   {
@@ -16002,6 +16066,10 @@
   {
     "id": 110300001099000550,
     "value": "Char Aznable's Dijeh (EX)"
+  },
+  {
+    "id": 110300001100000150,
+    "value": "Over.on (EX)"
   },
   {
     "id": 110300001100000210,
@@ -18798,6 +18866,10 @@
   {
     "id": 110300001330005200,
     "value": "Legend Gundam"
+  },
+  {
+    "id": 110300001330005250,
+    "value": "Legend Gundam (EX)"
   },
   {
     "id": 110300001330005300,
@@ -23016,7 +23088,23 @@
     "value": "Baund Doc"
   },
   {
+    "id": 110400001080002660,
+    "value": "Baund Doc"
+  },
+  {
+    "id": 110400001080002670,
+    "value": "Baund Doc"
+  },
+  {
     "id": 110400001080002700,
+    "value": "Baund Doc [MA]"
+  },
+  {
+    "id": 110400001080002760,
+    "value": "Baund Doc [MA]"
+  },
+  {
+    "id": 110400001080002770,
     "value": "Baund Doc [MA]"
   },
   {
@@ -23526,6 +23614,10 @@
   {
     "id": 110400001099000550,
     "value": "Char Aznable's Dijeh (EX)"
+  },
+  {
+    "id": 110400001100000150,
+    "value": "Over.on (EX)"
   },
   {
     "id": 110400001100000210,
@@ -26322,6 +26414,10 @@
   {
     "id": 110400001330005200,
     "value": "Legend Gundam"
+  },
+  {
+    "id": 110400001330005250,
+    "value": "Legend Gundam (EX)"
   },
   {
     "id": 110400001330005300,

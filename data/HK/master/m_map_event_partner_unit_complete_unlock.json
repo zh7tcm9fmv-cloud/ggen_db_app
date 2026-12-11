@@ -4,5 +4,11 @@
     "MainUnitId": 1370000370,
     "MapEventPartnerUnitCompleteUnlockTypeIndex": 1,
     "TargetId": 2400020001
+  },
+  {
+    "MapEventPartnerId": 24000301,
+    "MainUnitId": 1080002670,
+    "MapEventPartnerUnitCompleteUnlockTypeIndex": 2,
+    "TargetId": 2400030001
   }
 ]

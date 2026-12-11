@@ -216,6 +216,14 @@
     "ScheduleId": 2512409901
   },
   {
+    "FilterCategoryIndex": 1,
+    "FilterValue": 1029,
+    "SortOrder": 109,
+    "WeaponEffectGroupTypeIndex": 1,
+    "NameLanguageId": 141700000000000029,
+    "ScheduleId": 2612109901
+  },
+  {
     "FilterCategoryIndex": 2,
     "FilterValue": 1,
     "SortOrder": 1,

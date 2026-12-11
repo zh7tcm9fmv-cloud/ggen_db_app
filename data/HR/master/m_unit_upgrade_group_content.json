@@ -18,5 +18,15 @@
     "UnitUpgradeGroupId": 24000201,
     "UpgradeStep": 2,
     "UnitId": 1370000370
+  },
+  {
+    "UnitUpgradeGroupId": 24000301,
+    "UpgradeStep": 1,
+    "UnitId": 1080002660
+  },
+  {
+    "UnitUpgradeGroupId": 24000301,
+    "UpgradeStep": 2,
+    "UnitId": 1080002670
   }
 ]

@@ -94,5 +94,29 @@
     "MapEventBuffTargetTypeIndex": 1,
     "TargetId": 1133,
     "MapEventPanelTraitRuleSetId": 24000201001
+  },
+  {
+    "Id": 24000301,
+    "MapEventBuffTargetTypeIndex": 2,
+    "TargetId": 800,
+    "MapEventPanelTraitRuleSetId": 24000301001
+  },
+  {
+    "Id": 24000302,
+    "MapEventBuffTargetTypeIndex": 1,
+    "TargetId": 1134,
+    "MapEventPanelTraitRuleSetId": 24000301001
+  },
+  {
+    "Id": 24000303,
+    "MapEventBuffTargetTypeIndex": 2,
+    "TargetId": 3300,
+    "MapEventPanelTraitRuleSetId": 24000301001
+  },
+  {
+    "Id": 24000304,
+    "MapEventBuffTargetTypeIndex": 1,
+    "TargetId": 1082,
+    "MapEventPanelTraitRuleSetId": 24000301001
   }
 ]

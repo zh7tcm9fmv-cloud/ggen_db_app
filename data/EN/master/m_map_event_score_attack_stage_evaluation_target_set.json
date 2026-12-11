@@ -78,5 +78,25 @@
     "MapEventScoreAttackStageEvaluationTargetSetId": 4,
     "TargetTypeIndex": 4,
     "MapEventScoreAttackScoreEvaluationStandardSetId": 44
+  },
+  {
+    "MapEventScoreAttackStageEvaluationTargetSetId": 5,
+    "TargetTypeIndex": 1,
+    "MapEventScoreAttackScoreEvaluationStandardSetId": 51
+  },
+  {
+    "MapEventScoreAttackStageEvaluationTargetSetId": 5,
+    "TargetTypeIndex": 2,
+    "MapEventScoreAttackScoreEvaluationStandardSetId": 52
+  },
+  {
+    "MapEventScoreAttackStageEvaluationTargetSetId": 5,
+    "TargetTypeIndex": 3,
+    "MapEventScoreAttackScoreEvaluationStandardSetId": 53
+  },
+  {
+    "MapEventScoreAttackStageEvaluationTargetSetId": 5,
+    "TargetTypeIndex": 4,
+    "MapEventScoreAttackScoreEvaluationStandardSetId": 54
   }
 ]

@@ -730,6 +730,16 @@
     "CharacterId": 1080001900
   },
   {
+    "CharacterCollectionBookId": 8000009,
+    "DisplayPriority": 1080001901,
+    "CharacterId": 1080001901
+  },
+  {
+    "CharacterCollectionBookId": 8000009,
+    "DisplayPriority": 1080001902,
+    "CharacterId": 1080001902
+  },
+  {
     "CharacterCollectionBookId": 8000010,
     "DisplayPriority": 1,
     "CharacterId": 1080002000
@@ -893,6 +903,11 @@
     "CharacterCollectionBookId": 9900002,
     "DisplayPriority": 1099000400,
     "CharacterId": 1099000400
+  },
+  {
+    "CharacterCollectionBookId": 10000001,
+    "DisplayPriority": 1100000102,
+    "CharacterId": 1100000102
   },
   {
     "CharacterCollectionBookId": 10100001,
@@ -2133,6 +2148,11 @@
     "CharacterCollectionBookId": 33000004,
     "DisplayPriority": 2,
     "CharacterId": 1330000502
+  },
+  {
+    "CharacterCollectionBookId": 33000004,
+    "DisplayPriority": 1330000501,
+    "CharacterId": 1330000501
   },
   {
     "CharacterCollectionBookId": 33000005,

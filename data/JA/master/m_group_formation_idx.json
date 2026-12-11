@@ -492,6 +492,12 @@
     "GroupFormationNumber": 1
   },
   {
+    "Id": 2537035417,
+    "GroupFormationTypeIndex": 15,
+    "ContentTargetId": 110001,
+    "GroupFormationNumber": 1
+  },
+  {
     "Id": 2545584958,
     "GroupFormationTypeIndex": 6,
     "ContentTargetId": 0,
@@ -876,6 +882,12 @@
     "GroupFormationNumber": 1
   },
   {
+    "Id": 3538541067,
+    "GroupFormationTypeIndex": 15,
+    "ContentTargetId": 130023,
+    "GroupFormationNumber": 1
+  },
+  {
     "Id": 3545286182,
     "GroupFormationTypeIndex": 2,
     "ContentTargetId": 90510016,
@@ -1071,6 +1083,12 @@
     "Id": 4136187547,
     "GroupFormationTypeIndex": 5,
     "ContentTargetId": 0,
+    "GroupFormationNumber": 1
+  },
+  {
+    "Id": 4159720470,
+    "GroupFormationTypeIndex": 15,
+    "ContentTargetId": 130019,
     "GroupFormationNumber": 1
   },
   {

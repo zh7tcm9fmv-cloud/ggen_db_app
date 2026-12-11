@@ -1352,6 +1352,10 @@
     "value": "Advantage: Rival LV 5"
   },
   {
+    "id": 140100000100740100,
+    "value": "Advantage: Psycommu LV 1"
+  },
+  {
     "id": 140100000100740200,
     "value": "Advantage: Psycommu LV 2"
   },
@@ -1625,7 +1629,7 @@
   },
   {
     "id": 140100000101010101,
-    "value": "(Cond: Vigor) Beam Weapons Max Range Up LV 1"
+    "value": "(Cond: Vigor) Beam Weapon Max Range Up LV 1"
   },
   {
     "id": 140100000101020101,
@@ -2196,6 +2200,10 @@
     "value": "(Cond: HP & Vigor) HP Restoration LV 5"
   },
   {
+    "id": 140100000101740100,
+    "value": "(Cond: Combat) Increased ATK & DEF LV 1"
+  },
+  {
     "id": 140100000101740200,
     "value": "(Cond: Combat) Increased ATK & DEF LV 2"
   },
@@ -2233,7 +2241,7 @@
   },
   {
     "id": 140100000101800101,
-    "value": "(Cond: Vigor) Beam Weapons Max Range Up LV 1"
+    "value": "(Cond: Vigor) Beam Weapon Max Range Up LV 1"
   },
   {
     "id": 140100000101820250,
@@ -5568,6 +5576,22 @@
     "value": "(Cond: Series) Support Attack / Counter Support LV 1"
   },
   {
+    "id": 140100000203270100,
+    "value": "EX Character Ability"
+  },
+  {
+    "id": 140100000203280100,
+    "value": "EX Character Ability"
+  },
+  {
+    "id": 140100000203290101,
+    "value": "(Cond: Tag) Support Defense (Counter) LV 1"
+  },
+  {
+    "id": 140100000203300100,
+    "value": "(Cond: HP & Vigor & Tag) HP Restoration LV 1"
+  },
+  {
     "id": 140100000203310101,
     "value": "(Cond: Series) Support Defense LV 1"
   },
@@ -6666,6 +6690,18 @@
   {
     "id": 140100000300520101,
     "value": "Strike and Move LV 1"
+  },
+  {
+    "id": 140100000300530401,
+    "value": "Collateral Damage LV 4"
+  },
+  {
+    "id": 140100000300530501,
+    "value": "Collateral Damage LV 5"
+  },
+  {
+    "id": 140100000300530601,
+    "value": "Collateral Damage LV 6"
   },
   {
     "id": 140100000310010101,
@@ -11460,6 +11496,30 @@
     "value": "Booster Parts SR (Mobile Suit Gundam Side Story: Missing Link)"
   },
   {
+    "id": 140100000407320101,
+    "value": "Add-On Armor SR (Mobile Suit Z Gundam)"
+  },
+  {
+    "id": 140100000407330101,
+    "value": "Add-On Armor SR (One-Shot Killer)"
+  },
+  {
+    "id": 140100000407340101,
+    "value": "Booster Parts SR (Mobile Suit Gundam SEED Destiny)"
+  },
+  {
+    "id": 140100000407350101,
+    "value": "Limiter OFF SR (Heavy Hitter)"
+  },
+  {
+    "id": 140100000407360101,
+    "value": "Energy Tank SR (Mobile Suit Gundam SEED Destiny)"
+  },
+  {
+    "id": 140100000407370101,
+    "value": "Reinforced Armor SSR (Mobile Suit Z Gundam)"
+  },
+  {
     "id": 140100000510010101,
     "value": "Increased ATK LV 1"
   },
@@ -13122,6 +13182,10 @@
   {
     "id": 140100000511760101,
     "value": "EN Restoration  (All Units)"
+  },
+  {
+    "id": 140100000511780101,
+    "value": "(Cond: HP) Increased ATK LV 10"
   },
   {
     "id": 140100000530010100,
@@ -15486,6 +15550,14 @@
   {
     "id": 140100000613310501,
     "value": "(Cond: Character) Increased DEF"
+  },
+  {
+    "id": 140100000613320101,
+    "value": "(Cond: Defeat) Increased ATK"
+  },
+  {
+    "id": 140100000613330101,
+    "value": "(Cond: HP & Vigor & Tag) HP Restoration & Support Defense LV 1"
   },
   {
     "id": 140100000699000101,

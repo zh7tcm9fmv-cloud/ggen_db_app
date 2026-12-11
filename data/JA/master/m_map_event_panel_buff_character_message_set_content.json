@@ -20,6 +20,16 @@
     "MessageLanguageId": 100811080000701012
   },
   {
+    "MapEventPanelBuffCharacterMessageSetId": 1108000200001,
+    "SortOrder": 1,
+    "MessageLanguageId": 101611080002000011
+  },
+  {
+    "MapEventPanelBuffCharacterMessageSetId": 1108000200001,
+    "SortOrder": 2,
+    "MessageLanguageId": 101611080002000012
+  },
+  {
     "MapEventPanelBuffCharacterMessageSetId": 1108000270001,
     "SortOrder": 1,
     "MessageLanguageId": 100811080002700011
@@ -28,6 +38,11 @@
     "MapEventPanelBuffCharacterMessageSetId": 1108000270001,
     "SortOrder": 2,
     "MessageLanguageId": 100811080002700012
+  },
+  {
+    "MapEventPanelBuffCharacterMessageSetId": 1108000270201,
+    "SortOrder": 1,
+    "MessageLanguageId": 101611080002702011
   },
   {
     "MapEventPanelBuffCharacterMessageSetId": 1109500010101,
@@ -78,6 +93,26 @@
     "MapEventPanelBuffCharacterMessageSetId": 1130400010001,
     "SortOrder": 1,
     "MessageLanguageId": 100811304000100011
+  },
+  {
+    "MapEventPanelBuffCharacterMessageSetId": 1133000010701,
+    "SortOrder": 1,
+    "MessageLanguageId": 101611330000107011
+  },
+  {
+    "MapEventPanelBuffCharacterMessageSetId": 1133000010701,
+    "SortOrder": 2,
+    "MessageLanguageId": 101611330000107012
+  },
+  {
+    "MapEventPanelBuffCharacterMessageSetId": 1133000040201,
+    "SortOrder": 1,
+    "MessageLanguageId": 101611330000402011
+  },
+  {
+    "MapEventPanelBuffCharacterMessageSetId": 1133000040201,
+    "SortOrder": 2,
+    "MessageLanguageId": 101611330000402012
   },
   {
     "MapEventPanelBuffCharacterMessageSetId": 1137000010101,

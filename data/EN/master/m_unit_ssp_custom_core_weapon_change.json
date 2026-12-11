@@ -1365,9 +1365,19 @@
     "AfterWeaponId": 108000260090
   },
   {
+    "Id": 108000267001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 108000267090
+  },
+  {
     "Id": 108000270001,
     "BeforeWeaponId": 0,
     "AfterWeaponId": 108000270090
+  },
+  {
+    "Id": 108000277001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 108000277090
   },
   {
     "Id": 108000280001,

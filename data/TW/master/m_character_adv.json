@@ -1386,6 +1386,18 @@
     "AbbreviationLanguageId": 100400001080001900
   },
   {
+    "Id": 1080001901,
+    "MapToolId": "g0800c01901",
+    "ResourceId": "g0800c01901",
+    "AbbreviationLanguageId": 100400001080001901
+  },
+  {
+    "Id": 1080001902,
+    "MapToolId": "g0800c01902",
+    "ResourceId": "g0800c01902",
+    "AbbreviationLanguageId": 100400001080001902
+  },
+  {
     "Id": 1080002000,
     "MapToolId": "g0800c02000",
     "ResourceId": "g0800c02000",
@@ -1864,6 +1876,12 @@
     "MapToolId": "g0990c00400",
     "ResourceId": "g0990c00400",
     "AbbreviationLanguageId": 100400001099000400
+  },
+  {
+    "Id": 1100000102,
+    "MapToolId": "g1000c00102",
+    "ResourceId": "g1000c00102",
+    "AbbreviationLanguageId": 100400001100000102
   },
   {
     "Id": 1101000100,

@@ -6980,6 +6980,156 @@
     "MissionGroupCategoryTypeIndex": 2
   },
   {
+    "Id": 2612101001,
+    "EventId": 240003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 3,
+    "AvailableScheduleId": 2612103001,
+    "ReceivableScheduleId": 2612103002,
+    "TransitionId": 12000000240003,
+    "MissionGroupCategoryTypeIndex": 2
+  },
+  {
+    "Id": 2612101002,
+    "EventId": 240003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 4,
+    "AvailableScheduleId": 2612103002,
+    "ReceivableScheduleId": 2612103002,
+    "TransitionId": 12000000240003,
+    "MissionGroupCategoryTypeIndex": 2
+  },
+  {
+    "Id": 2612101005,
+    "EventId": 240003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 2,
+    "AvailableScheduleId": 2612103001,
+    "ReceivableScheduleId": 2612103002,
+    "TransitionId": 12000000240003,
+    "MissionGroupCategoryTypeIndex": 2
+  },
+  {
+    "Id": 2612101006,
+    "EventId": 240003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 1,
+    "AvailableScheduleId": 2612103001,
+    "ReceivableScheduleId": 2612103002,
+    "TransitionId": 12000000240003,
+    "MissionGroupCategoryTypeIndex": 2
+  },
+  {
+    "Id": 2612101007,
+    "EventId": 240003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 5,
+    "AvailableScheduleId": 2612103001,
+    "ReceivableScheduleId": 2612103002,
+    "TransitionId": 12000000240003,
+    "MissionGroupCategoryTypeIndex": 2
+  },
+  {
+    "Id": 2612101008,
+    "EventId": 240003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 6,
+    "AvailableScheduleId": 2612103001,
+    "ReceivableScheduleId": 2612103002,
+    "TransitionId": 12000000240003,
+    "MissionGroupCategoryTypeIndex": 2
+  },
+  {
+    "Id": 2612101009,
+    "EventId": 240003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 7,
+    "AvailableScheduleId": 2612103001,
+    "ReceivableScheduleId": 2612103002,
+    "TransitionId": 12000000240003,
+    "MissionGroupCategoryTypeIndex": 2
+  },
+  {
+    "Id": 2612101010,
+    "EventId": 240003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 8,
+    "AvailableScheduleId": 2612103001,
+    "ReceivableScheduleId": 2612103002,
+    "TransitionId": 12000000240003,
+    "MissionGroupCategoryTypeIndex": 2
+  },
+  {
+    "Id": 2612101011,
+    "EventId": 240003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 9,
+    "AvailableScheduleId": 2612103001,
+    "ReceivableScheduleId": 2612103002,
+    "TransitionId": 12000000240003,
+    "MissionGroupCategoryTypeIndex": 2
+  },
+  {
+    "Id": 2612101012,
+    "EventId": 240003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 10,
+    "AvailableScheduleId": 2612103001,
+    "ReceivableScheduleId": 2612103002,
+    "TransitionId": 12000000240003,
+    "MissionGroupCategoryTypeIndex": 2
+  },
+  {
+    "Id": 2612101013,
+    "EventId": 240003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 11,
+    "AvailableScheduleId": 2612103001,
+    "ReceivableScheduleId": 2612103002,
+    "TransitionId": 12000000240003,
+    "MissionGroupCategoryTypeIndex": 2
+  },
+  {
+    "Id": 2612101014,
+    "EventId": 240003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 12,
+    "AvailableScheduleId": 2612103001,
+    "ReceivableScheduleId": 2612103002,
+    "TransitionId": 12000000240003,
+    "MissionGroupCategoryTypeIndex": 2
+  },
+  {
+    "Id": 2612101015,
+    "EventId": 240003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 13,
+    "AvailableScheduleId": 2612103001,
+    "ReceivableScheduleId": 2612103002,
+    "TransitionId": 12000000240003,
+    "MissionGroupCategoryTypeIndex": 2
+  },
+  {
+    "Id": 2612101016,
+    "EventId": 240003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 14,
+    "AvailableScheduleId": 2612103001,
+    "ReceivableScheduleId": 2612103002,
+    "TransitionId": 12000000240003,
+    "MissionGroupCategoryTypeIndex": 2
+  },
+  {
+    "Id": 2612101017,
+    "EventId": 240003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 15,
+    "AvailableScheduleId": 2612103001,
+    "ReceivableScheduleId": 2612103002,
+    "TransitionId": 12000000240003,
+    "MissionGroupCategoryTypeIndex": 2
+  },
+  {
     "Id": 3000102001,
     "EventId": 0,
     "MissionResetTypeIndex": 1,

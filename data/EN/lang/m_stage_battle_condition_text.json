@@ -11264,6 +11264,318 @@
     "value": "All of your units are defeated.\nSquadmate Lockon Stratos defeated."
   },
   {
+    "id": 130300009103010101,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103010104,
+    "value": "All of your units are defeated.\nLimit: 5 turns."
+  },
+  {
+    "id": 130300009103010201,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103010204,
+    "value": "All of your units are defeated.\nLimit: 5 turns."
+  },
+  {
+    "id": 130300009103010301,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103010304,
+    "value": "All of your units are defeated.\nLimit: 5 turns."
+  },
+  {
+    "id": 130300009103010401,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103010404,
+    "value": "All of your units are defeated.\nLimit: 5 turns."
+  },
+  {
+    "id": 130300009103010501,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103010504,
+    "value": "All of your units are defeated.\nLimit: 5 turns."
+  },
+  {
+    "id": 130300009103010601,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103010603,
+    "value": "Defeat Stella Loussier within 2 turns."
+  },
+  {
+    "id": 130300009103010604,
+    "value": "All of your units are defeated.\nLimit: 5 turns."
+  },
+  {
+    "id": 130300009103010701,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103010703,
+    "value": "Defeat Haman Karn within 2 turns."
+  },
+  {
+    "id": 130300009103010704,
+    "value": "All of your units are defeated.\nLimit: 5 turns."
+  },
+  {
+    "id": 130300009103010801,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103010804,
+    "value": "Enemy force Kamille Bidan reaches the Defense Area.\nAll of your units defeated. / Limit: 3 turns."
+  },
+  {
+    "id": 130300009103010901,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103010903,
+    "value": "Defeat [Athrun Zala] and [Quattro Bajeena] within 2 turns."
+  },
+  {
+    "id": 130300009103010904,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300009103011001,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103011003,
+    "value": "Defeat [Paptimus Scirocco] and [Lacus Clyne] within 2 turns."
+  },
+  {
+    "id": 130300009103011004,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300009103020101,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103020104,
+    "value": "All of your units are defeated.\nLimit: 4 turns."
+  },
+  {
+    "id": 130300009103020201,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103020204,
+    "value": "All of your units are defeated.\nLimit: 4 turns."
+  },
+  {
+    "id": 130300009103020301,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103020304,
+    "value": "All of your units are defeated.\nLimit: 4 turns."
+  },
+  {
+    "id": 130300009103020401,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103020404,
+    "value": "All of your units are defeated.\nLimit: 4 turns."
+  },
+  {
+    "id": 130300009103020501,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103020504,
+    "value": "All of your units are defeated.\nLimit: 4 turns."
+  },
+  {
+    "id": 130300009103020601,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103020604,
+    "value": "All of your units are defeated.\nLimit: 4 turns."
+  },
+  {
+    "id": 130300009103020701,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103020703,
+    "value": "Defeat Katz Kobayashi within 2 turns."
+  },
+  {
+    "id": 130300009103020704,
+    "value": "All of your units are defeated.\nLimit: 4 turns."
+  },
+  {
+    "id": 130300009103020801,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103020803,
+    "value": "Defeat Neo Roanoke within 2 turns."
+  },
+  {
+    "id": 130300009103020804,
+    "value": "All of your units are defeated.\nLimit: 4 turns."
+  },
+  {
+    "id": 130300009103020901,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103020904,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300009103021001,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103021003,
+    "value": "Defeat [Four Murasame] and [Kamille Bidan] within 2 turns."
+  },
+  {
+    "id": 130300009103021004,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300009103021101,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103021103,
+    "value": "Defeat [Kira], [Athrun], [Kamille], and [Quattro] within 2 turns."
+  },
+  {
+    "id": 130300009103021104,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300009103030101,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103030104,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300009103030201,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103030204,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300009103030301,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103030304,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300009103030401,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103030404,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300009103030501,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103030504,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300009103030601,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103030604,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300009103030701,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103030704,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300009103030801,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103030804,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300009103030901,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103030904,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300009103031001,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103031004,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300009103031101,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103031104,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300009103031201,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103031204,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300009103031301,
+    "value": "Defeat all enemy units."
+  },
+  {
+    "id": 130300009103031304,
+    "value": "All of your units are defeated.\nLimit: 3 turns."
+  },
+  {
+    "id": 130300009103031401,
+    "value": "Defeat Kamille Bidan."
+  },
+  {
+    "id": 130300009103031404,
+    "value": "All of your units are defeated."
+  },
+  {
     "id": 130300009201100201,
     "value": "Defeat all enemy units."
   },

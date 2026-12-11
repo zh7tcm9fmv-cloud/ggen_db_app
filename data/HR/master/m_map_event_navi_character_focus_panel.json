@@ -8,5 +8,10 @@
     "FocusConditionClearPanelId": 2400020110,
     "MapEventNaviCharacterFocusPanelQuoteTypeIndex": 1,
     "FocusPanelId": 2400020127
+  },
+  {
+    "FocusConditionClearPanelId": 2400030112,
+    "MapEventNaviCharacterFocusPanelQuoteTypeIndex": 1,
+    "FocusPanelId": 2400030109
   }
 ]

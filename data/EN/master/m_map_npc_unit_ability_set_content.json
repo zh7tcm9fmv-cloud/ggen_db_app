@@ -3595,6 +3595,11 @@
     "AbilityId": 1005002
   },
   {
+    "MapNpcUnitAbilitySetId": 20000001330000801,
+    "SortOrder": 1,
+    "AbilityId": 1005002
+  },
+  {
     "MapNpcUnitAbilitySetId": 20000001330000901,
     "SortOrder": 1,
     "AbilityId": 1005002
@@ -5208,6 +5213,11 @@
     "MapNpcUnitAbilitySetId": 20000001850003201,
     "SortOrder": 2,
     "AbilityId": 1000501
+  },
+  {
+    "MapNpcUnitAbilitySetId": 20000001850005301,
+    "SortOrder": 1,
+    "AbilityId": 1002102
   },
   {
     "MapNpcUnitAbilitySetId": 20000002300000101,
@@ -9610,6 +9620,46 @@
     "AbilityId": 5100805
   },
   {
+    "MapNpcUnitAbilitySetId": 29103031304000201,
+    "SortOrder": 1,
+    "AbilityId": 1003101
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29103031330001201,
+    "SortOrder": 1,
+    "AbilityId": 1001401
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29103031330001601,
+    "SortOrder": 1,
+    "AbilityId": 1005001
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29103031330002501,
+    "SortOrder": 1,
+    "AbilityId": 1005701
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29103031330002601,
+    "SortOrder": 1,
+    "AbilityId": 1005701
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29103031330002602,
+    "SortOrder": 1,
+    "AbilityId": 1005001
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29103031330002602,
+    "SortOrder": 2,
+    "AbilityId": 1005701
+  },
+  {
+    "MapNpcUnitAbilitySetId": 29103031330002801,
+    "SortOrder": 1,
+    "AbilityId": 1005001
+  },
+  {
     "MapNpcUnitAbilitySetId": 29201101850002801,
     "SortOrder": 1,
     "AbilityId": 1002102
@@ -9803,6 +9853,31 @@
     "MapNpcUnitAbilitySetId": 90300138121000361,
     "SortOrder": 3,
     "AbilityId": 5103002
+  },
+  {
+    "MapNpcUnitAbilitySetId": 90301101330005901,
+    "SortOrder": 1,
+    "AbilityId": 5100710
+  },
+  {
+    "MapNpcUnitAbilitySetId": 90302091300004201,
+    "SortOrder": 1,
+    "AbilityId": 1001401
+  },
+  {
+    "MapNpcUnitAbilitySetId": 90302101080003801,
+    "SortOrder": 1,
+    "AbilityId": 1002102
+  },
+  {
+    "MapNpcUnitAbilitySetId": 90303122080000101,
+    "SortOrder": 1,
+    "AbilityId": 5100820
+  },
+  {
+    "MapNpcUnitAbilitySetId": 90303132300000201,
+    "SortOrder": 1,
+    "AbilityId": 5100820
   },
   {
     "MapNpcUnitAbilitySetId": 90500024172800011,

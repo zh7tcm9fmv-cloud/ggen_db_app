@@ -1376,6 +1376,14 @@
     "value": "SR Baund Doc Limit Break Material"
   },
   {
+    "id": 150100171080002660,
+    "value": "SR Baund Doc Limit Break Material"
+  },
+  {
+    "id": 150100171080002670,
+    "value": "SSR Baund Doc Limit Break Material"
+  },
+  {
     "id": 150100171080002800,
     "value": "SR Messala Limit Break Material"
   },
@@ -1782,6 +1790,10 @@
   {
     "id": 150100171099000550,
     "value": "UR Char Aznable's Dijeh (EX) Limit Break Material"
+  },
+  {
+    "id": 150100171100000150,
+    "value": "UR Over.on (EX) Limit Break Material"
   },
   {
     "id": 150100171100000210,
@@ -3922,6 +3934,10 @@
   {
     "id": 150100171330005200,
     "value": "SSR Legend Gundam Limit Break Material"
+  },
+  {
+    "id": 150100171330005250,
+    "value": "UR Legend Gundam (EX) Limit Break Material"
   },
   {
     "id": 150100171330005310,
@@ -6544,6 +6560,10 @@
     "value": "[Limited-Time] Featured Unit Assembly Ticket (11/17/2026 JST)"
   },
   {
+    "id": 150100191100000021,
+    "value": "[Limited-Time] Featured Unit Assembly Ticket (12/11/2026 JST)"
+  },
+  {
     "id": 150100191100000022,
     "value": "[Limited-Time] Featured Unit Assembly Ticket (11/30/2026 JST)"
   },
@@ -6865,6 +6885,14 @@
   },
   {
     "id": 150100230000240022,
+    "value": "PP Pack"
+  },
+  {
+    "id": 150100230000240031,
+    "value": "Inspection Medal"
+  },
+  {
+    "id": 150100230000240032,
     "value": "PP Pack"
   },
   {
@@ -8624,6 +8652,14 @@
     "value": "An item used to perform Limit Break on SR Baund Doc"
   },
   {
+    "id": 150200171080002660,
+    "value": "An item used to perform Limit Break on SR Baund Doc"
+  },
+  {
+    "id": 150200171080002670,
+    "value": "An item used to perform Limit Break on SSR Baund Doc"
+  },
+  {
     "id": 150200171080002800,
     "value": "An item used to perform Limit Break on SR Messala"
   },
@@ -9030,6 +9066,10 @@
   {
     "id": 150200171099000550,
     "value": "An item used to perform Limit Break on UR Char Aznable's Dijeh (EX)"
+  },
+  {
+    "id": 150200171100000150,
+    "value": "An item used to perform Limit Break on UR Over.on (EX)"
   },
   {
     "id": 150200171100000210,
@@ -11170,6 +11210,10 @@
   {
     "id": 150200171330005200,
     "value": "An item used to perform Limit Break on SSR Legend Gundam"
+  },
+  {
+    "id": 150200171330005250,
+    "value": "An item used to perform Limit Break on UR Legend Gundam (EX)"
   },
   {
     "id": 150200171330005310,
@@ -13792,6 +13836,10 @@
     "value": "A ticket that lets you pull from the ticket-only Unit Assembly featuring the Hydra Gundam (EX) and Gundam Griepe (EX)."
   },
   {
+    "id": 150200191100000021,
+    "value": "A ticket that lets you pull from the ticket-only Unit Assembly featuring the Legend Gundam (EX) and Over.on (EX)."
+  },
+  {
     "id": 150200191100000022,
     "value": "A ticket that lets you pull from the ticket-only Unit Assembly featuring the Todesritter(EX) and Annerose Rosenheim's Quin Mantha (EX)."
   },
@@ -14113,6 +14161,14 @@
   },
   {
     "id": 150200230000240022,
+    "value": "An item that restores PP used in the Grand Offensive.\n<color=#e03f42>*This item cannot be carried over to the next Grand Offensive event.</color>"
+  },
+  {
+    "id": 150200230000240031,
+    "value": "A medal available in the Grand Offensive.\nCan be used in the Inspection Shop."
+  },
+  {
+    "id": 150200230000240032,
     "value": "An item that restores PP used in the Grand Offensive.\n<color=#e03f42>*This item cannot be carried over to the next Grand Offensive event.</color>"
   },
   {

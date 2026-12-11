@@ -12915,6 +12915,249 @@
     "TargetValue5": 0
   },
   {
+    "Id": 261210100101,
+    "GameEventConditionTypeIndex": 213,
+    "TargetValue1": 240003,
+    "TargetValue2": 0,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210100201,
+    "GameEventConditionTypeIndex": 204,
+    "TargetValue1": 230000240031,
+    "TargetValue2": 0,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210100401,
+    "GameEventConditionTypeIndex": 102,
+    "TargetValue1": 240003,
+    "TargetValue2": 10000,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210100402,
+    "GameEventConditionTypeIndex": 102,
+    "TargetValue1": 240003,
+    "TargetValue2": 20000,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210100403,
+    "GameEventConditionTypeIndex": 102,
+    "TargetValue1": 240003,
+    "TargetValue2": 40000,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210100404,
+    "GameEventConditionTypeIndex": 102,
+    "TargetValue1": 240003,
+    "TargetValue2": 60000,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210100405,
+    "GameEventConditionTypeIndex": 102,
+    "TargetValue1": 240003,
+    "TargetValue2": 80000,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210100406,
+    "GameEventConditionTypeIndex": 102,
+    "TargetValue1": 240003,
+    "TargetValue2": 100000,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210100407,
+    "GameEventConditionTypeIndex": 102,
+    "TargetValue1": 240003,
+    "TargetValue2": 110000,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210100408,
+    "GameEventConditionTypeIndex": 102,
+    "TargetValue1": 240003,
+    "TargetValue2": 120000,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210100409,
+    "GameEventConditionTypeIndex": 102,
+    "TargetValue1": 240003,
+    "TargetValue2": 130000,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210100410,
+    "GameEventConditionTypeIndex": 102,
+    "TargetValue1": 240003,
+    "TargetValue2": 140000,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210100411,
+    "GameEventConditionTypeIndex": 102,
+    "TargetValue1": 240003,
+    "TargetValue2": 150000,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210100501,
+    "GameEventConditionTypeIndex": 235,
+    "TargetValue1": 240003,
+    "TargetValue2": 0,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210110001,
+    "GameEventConditionTypeIndex": 43,
+    "TargetValue1": 0,
+    "TargetValue2": 0,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210110002,
+    "GameEventConditionTypeIndex": 44,
+    "TargetValue1": 300026121001,
+    "TargetValue2": 0,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210110003,
+    "GameEventConditionTypeIndex": 44,
+    "TargetValue1": 300026121002,
+    "TargetValue2": 0,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210110004,
+    "GameEventConditionTypeIndex": 44,
+    "TargetValue1": 300026121003,
+    "TargetValue2": 0,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210110005,
+    "GameEventConditionTypeIndex": 44,
+    "TargetValue1": 300026121004,
+    "TargetValue2": 0,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210110006,
+    "GameEventConditionTypeIndex": 44,
+    "TargetValue1": 300026121005,
+    "TargetValue2": 0,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210110007,
+    "GameEventConditionTypeIndex": 44,
+    "TargetValue1": 300026121006,
+    "TargetValue2": 0,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210110008,
+    "GameEventConditionTypeIndex": 44,
+    "TargetValue1": 300026121007,
+    "TargetValue2": 0,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210110009,
+    "GameEventConditionTypeIndex": 43,
+    "TargetValue1": 0,
+    "TargetValue2": 0,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210110010,
+    "GameEventConditionTypeIndex": 44,
+    "TargetValue1": 300026121008,
+    "TargetValue2": 0,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210110011,
+    "GameEventConditionTypeIndex": 44,
+    "TargetValue1": 300026121009,
+    "TargetValue2": 0,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210110012,
+    "GameEventConditionTypeIndex": 44,
+    "TargetValue1": 300026121010,
+    "TargetValue2": 0,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 261210110013,
+    "GameEventConditionTypeIndex": 44,
+    "TargetValue1": 300026121011,
+    "TargetValue2": 0,
+    "TargetValue3": 0,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
     "Id": 300010200101,
     "GameEventConditionTypeIndex": 276,
     "TargetValue1": 101501,

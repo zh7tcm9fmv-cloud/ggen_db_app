@@ -10,5 +10,11 @@
     "EnhancementConditionMapEventPanelId": 2400020126,
     "UnitGrowthUpgradeStep": 1,
     "CharacterGrowthUpgradeStep": 1
+  },
+  {
+    "MapEventPartnerUpgradeSetId": 24000301,
+    "EnhancementConditionMapEventPanelId": 2400030128,
+    "UnitGrowthUpgradeStep": 1,
+    "CharacterGrowthUpgradeStep": 1
   }
 ]

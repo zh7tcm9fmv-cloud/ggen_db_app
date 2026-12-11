@@ -757,6 +757,12 @@
   },
   {
     "CharacterSkillTraitTypeIndex": 3,
+    "CharacterId": 1100000102,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 3,
     "CharacterId": 1110000100,
     "IsSp": false,
     "RequiredLevel": 60
@@ -1573,6 +1579,12 @@
   },
   {
     "CharacterSkillTraitTypeIndex": 4,
+    "CharacterId": 1100000102,
+    "IsSp": false,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 4,
     "CharacterId": 1110000101,
     "IsSp": true,
     "RequiredLevel": 30
@@ -2239,6 +2251,12 @@
   },
   {
     "CharacterSkillTraitTypeIndex": 5,
+    "CharacterId": 1330000501,
+    "IsSp": false,
+    "RequiredLevel": 60
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 5,
     "CharacterId": 1330001400,
     "IsSp": true,
     "RequiredLevel": 30
@@ -2536,6 +2554,12 @@
     "CharacterId": 1310000200,
     "IsSp": true,
     "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 6,
+    "CharacterId": 1330000501,
+    "IsSp": false,
+    "RequiredLevel": 60
   },
   {
     "CharacterSkillTraitTypeIndex": 6,
@@ -3421,6 +3445,12 @@
   },
   {
     "CharacterSkillTraitTypeIndex": 7,
+    "CharacterId": 1330000501,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 7,
     "CharacterId": 1330001101,
     "IsSp": true,
     "RequiredLevel": 30
@@ -4112,6 +4142,18 @@
   {
     "CharacterSkillTraitTypeIndex": 8,
     "CharacterId": 1080001600,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 8,
+    "CharacterId": 1080001901,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 8,
+    "CharacterId": 1080001902,
     "IsSp": false,
     "RequiredLevel": 1
   },
@@ -5239,6 +5281,12 @@
   },
   {
     "CharacterSkillTraitTypeIndex": 9,
+    "CharacterId": 1080001902,
+    "IsSp": false,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 9,
     "CharacterId": 1080003300,
     "IsSp": true,
     "RequiredLevel": 30
@@ -6193,6 +6241,12 @@
   },
   {
     "CharacterSkillTraitTypeIndex": 11,
+    "CharacterId": 1100000102,
+    "IsSp": false,
+    "RequiredLevel": 60
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 11,
     "CharacterId": 1110000202,
     "IsSp": false,
     "RequiredLevel": 1
@@ -6254,6 +6308,12 @@
   {
     "CharacterSkillTraitTypeIndex": 11,
     "CharacterId": 1300001801,
+    "IsSp": false,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 11,
+    "CharacterId": 1330000501,
     "IsSp": false,
     "RequiredLevel": 30
   },

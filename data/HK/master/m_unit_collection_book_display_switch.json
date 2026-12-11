@@ -1400,6 +1400,16 @@
     "UnitId": 1080002600
   },
   {
+    "UnitCollectionBookId": 8000023,
+    "DisplayPriority": 1080002660,
+    "UnitId": 1080002660
+  },
+  {
+    "UnitCollectionBookId": 8000023,
+    "DisplayPriority": 1080002670,
+    "UnitId": 1080002670
+  },
+  {
     "UnitCollectionBookId": 8000024,
     "DisplayPriority": 1,
     "UnitId": 1080002800
@@ -1873,6 +1883,11 @@
     "UnitCollectionBookId": 10000001,
     "DisplayPriority": 1,
     "UnitId": 1100000210
+  },
+  {
+    "UnitCollectionBookId": 10000002,
+    "DisplayPriority": 1100000150,
+    "UnitId": 1100000150
   },
   {
     "UnitCollectionBookId": 10100001,
@@ -4558,6 +4573,11 @@
     "UnitCollectionBookId": 33000025,
     "DisplayPriority": 1330005200,
     "UnitId": 1330005200
+  },
+  {
+    "UnitCollectionBookId": 33000025,
+    "DisplayPriority": 1330005250,
+    "UnitId": 1330005250
   },
   {
     "UnitCollectionBookId": 33000026,

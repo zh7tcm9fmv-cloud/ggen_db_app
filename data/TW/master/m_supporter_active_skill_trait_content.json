@@ -114,6 +114,12 @@
     "TargetCountLteThreshold": 0
   },
   {
+    "Id": 1080000360,
+    "SupporterActiveSkillTraitId": 1080000360,
+    "TraitConditionSetId": 0,
+    "TargetCountLteThreshold": 0
+  },
+  {
     "Id": 1080000450,
     "SupporterActiveSkillTraitId": 1080000450,
     "TraitConditionSetId": 0,
@@ -452,6 +458,12 @@
   {
     "Id": 1330000450,
     "SupporterActiveSkillTraitId": 1330000450,
+    "TraitConditionSetId": 0,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 1330000550,
+    "SupporterActiveSkillTraitId": 1330000550,
     "TraitConditionSetId": 0,
     "TargetCountLteThreshold": 0
   },

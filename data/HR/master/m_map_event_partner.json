@@ -16,5 +16,14 @@
     "CharacterInitialLevel": 50,
     "MapEventPartnerUpgradeSetId": 24000201,
     "AuraEffectResourceId": "ef_mpc_0084_01_warningability_guest"
+  },
+  {
+    "Id": 24000301,
+    "UnitUpgradeGroupId": 24000301,
+    "CharacterUpgradeGroupId": 24000302,
+    "UnitInitialLevel": 50,
+    "CharacterInitialLevel": 50,
+    "MapEventPartnerUpgradeSetId": 24000301,
+    "AuraEffectResourceId": "ef_mpc_0084_01_warningability_guest"
   }
 ]

@@ -61,5 +61,40 @@
     "GrowthLevel": 10,
     "MapEventPanelMissionId": 260430110013,
     "GrowthIsSpecialize": true
+  },
+  {
+    "Id": 2400030112,
+    "MapEventPartnerId": 24000301,
+    "GrowthLevel": 10,
+    "MapEventPanelMissionId": 261210110009,
+    "GrowthIsSpecialize": false
+  },
+  {
+    "Id": 2400030127,
+    "MapEventPartnerId": 24000301,
+    "GrowthLevel": 10,
+    "MapEventPanelMissionId": 261210110010,
+    "GrowthIsSpecialize": false
+  },
+  {
+    "Id": 2400030204,
+    "MapEventPartnerId": 24000301,
+    "GrowthLevel": 10,
+    "MapEventPanelMissionId": 261210110011,
+    "GrowthIsSpecialize": false
+  },
+  {
+    "Id": 2400030223,
+    "MapEventPartnerId": 24000301,
+    "GrowthLevel": 10,
+    "MapEventPanelMissionId": 261210110012,
+    "GrowthIsSpecialize": false
+  },
+  {
+    "Id": 2400030232,
+    "MapEventPartnerId": 24000301,
+    "GrowthLevel": 10,
+    "MapEventPanelMissionId": 261210110013,
+    "GrowthIsSpecialize": true
   }
 ]

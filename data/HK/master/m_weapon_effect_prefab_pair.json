@@ -2298,6 +2298,18 @@
     "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
   },
   {
+    "Id": 310059,
+    "WeaponEffectPrefabPairSetId": 310059,
+    "WeaponEffectId": "ef_mpa_0024_015_funnel_legend_a",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 310060,
+    "WeaponEffectPrefabPairSetId": 310060,
+    "WeaponEffectId": "ef_mpa_0024_015_funnel_legend_b",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
     "Id": 320006,
     "WeaponEffectPrefabPairSetId": 320006,
     "WeaponEffectId": "ef_mpa_0030_006_funnelcannon",
@@ -3082,6 +3094,12 @@
     "WeaponEffectPrefabPairSetId": 340056,
     "WeaponEffectId": "ef_mpa_0024_006_funnel_quinmantha_annerose",
     "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
+  },
+  {
+    "Id": 340057,
+    "WeaponEffectPrefabPairSetId": 340057,
+    "WeaponEffectId": "ef_mpa_0024_015_funnel_legend",
+    "DamagedEffectId": "ef_mpd_0024_015_funnel_legend"
   },
   {
     "Id": 350001,
@@ -4989,6 +5007,12 @@
     "Id": 900254,
     "WeaponEffectPrefabPairSetId": 900254,
     "WeaponEffectId": "ef_mpw_114_00_bomb_altron_ew",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900260,
+    "WeaponEffectPrefabPairSetId": 900260,
+    "WeaponEffectId": "ef_mpw_080_17_funnel_legend",
     "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
   },
   {
@@ -10582,6 +10606,108 @@
     "WeaponEffectPrefabPairSetId": 80095,
     "WeaponEffectId": "ef_mpa_1000_000_null",
     "DamagedEffectId": "ef_mpd_1000_000_null"
+  },
+  {
+    "Id": 8009601,
+    "WeaponEffectPrefabPairSetId": 80096,
+    "WeaponEffectId": "ef_mpa_1000_000_beambuster_overon",
+    "DamagedEffectId": "ef_mpd_1000_000_beambuster_overon"
+  },
+  {
+    "Id": 8009602,
+    "WeaponEffectPrefabPairSetId": 80096,
+    "WeaponEffectId": "ef_mpa_1000_000_beamrifle_overon",
+    "DamagedEffectId": "ef_mpd_1000_000_beamrifle_overon"
+  },
+  {
+    "Id": 8009603,
+    "WeaponEffectPrefabPairSetId": 80096,
+    "WeaponEffectId": "ef_mpa_1000_000_spark_overon",
+    "DamagedEffectId": "ef_mpd_1000_000_spark_overon"
+  },
+  {
+    "Id": 8009604,
+    "WeaponEffectPrefabPairSetId": 80096,
+    "WeaponEffectId": "ef_mpa_1000_000_beambigsaber_overon",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8009605,
+    "WeaponEffectPrefabPairSetId": 80096,
+    "WeaponEffectId": "ef_mpa_1000_000_aura_overon",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8009606,
+    "WeaponEffectPrefabPairSetId": 80096,
+    "WeaponEffectId": "ef_mpa_1000_000_aurahit_overon",
+    "DamagedEffectId": "ef_mpd_1000_000_aurahit_overon"
+  },
+  {
+    "Id": 8009607,
+    "WeaponEffectPrefabPairSetId": 80096,
+    "WeaponEffectId": "ef_mpa_1000_000_dobblecrossslash_overon",
+    "DamagedEffectId": "ef_mpd_1000_000_dobblecrossslash_overon"
+  },
+  {
+    "Id": 8009701,
+    "WeaponEffectPrefabPairSetId": 80097,
+    "WeaponEffectId": "ef_mpa_1000_000_funnel01_legend",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8009702,
+    "WeaponEffectPrefabPairSetId": 80097,
+    "WeaponEffectId": "ef_mpa_1000_000_funnel02_legend",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8009703,
+    "WeaponEffectPrefabPairSetId": 80097,
+    "WeaponEffectId": "ef_mpa_1000_000_beamrifle_legend",
+    "DamagedEffectId": "ef_mpd_1000_000_beamrifle_legend"
+  },
+  {
+    "Id": 8009704,
+    "WeaponEffectPrefabPairSetId": 80097,
+    "WeaponEffectId": "ef_mpa_1000_000_slash_legend_ex1",
+    "DamagedEffectId": "ef_mpd_1000_000_slash_legend_ex1"
+  },
+  {
+    "Id": 8009705,
+    "WeaponEffectPrefabPairSetId": 80097,
+    "WeaponEffectId": "ef_mpa_1000_000_slash_legend_ex2",
+    "DamagedEffectId": "ef_mpd_1000_000_slash_legend_ex2"
+  },
+  {
+    "Id": 8009706,
+    "WeaponEffectPrefabPairSetId": 80097,
+    "WeaponEffectId": "ef_mpa_1000_000_slash_legend_ex3",
+    "DamagedEffectId": "ef_mpd_1000_000_slash_legend_ex3"
+  },
+  {
+    "Id": 8009707,
+    "WeaponEffectPrefabPairSetId": 80097,
+    "WeaponEffectId": "ef_mpa_1000_000_slash_legend_ex4",
+    "DamagedEffectId": "ef_mpd_1000_000_slash_legend_ex4"
+  },
+  {
+    "Id": 8009708,
+    "WeaponEffectPrefabPairSetId": 80097,
+    "WeaponEffectId": "ef_mpa_1000_000_funnel02hit_legend",
+    "DamagedEffectId": "ef_mpd_1000_000_funnel02hit_legend"
+  },
+  {
+    "Id": 8009709,
+    "WeaponEffectPrefabPairSetId": 80097,
+    "WeaponEffectId": "ef_mpa_1000_000_beambigsaber_legend",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8009710,
+    "WeaponEffectPrefabPairSetId": 80097,
+    "WeaponEffectId": "ef_mpa_1000_000_finishbeam_legend",
+    "DamagedEffectId": "ef_mpd_1000_000_finishbeam_legend"
   },
   {
     "Id": 99999990,

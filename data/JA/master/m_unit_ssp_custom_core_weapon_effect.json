@@ -2586,9 +2586,21 @@
     "BattlePowerRatingPointRatePercent": 5
   },
   {
+    "Id": 108000267003,
+    "TargetWeaponId": 108000267090,
+    "WeaponTraitId": 320330501,
+    "BattlePowerRatingPointRatePercent": 5
+  },
+  {
     "Id": 108000270003,
     "TargetWeaponId": 108000270090,
     "WeaponTraitId": 320310301,
+    "BattlePowerRatingPointRatePercent": 5
+  },
+  {
+    "Id": 108000277003,
+    "TargetWeaponId": 108000277090,
+    "WeaponTraitId": 320330501,
     "BattlePowerRatingPointRatePercent": 5
   },
   {

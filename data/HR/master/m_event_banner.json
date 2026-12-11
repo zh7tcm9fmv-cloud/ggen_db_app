@@ -402,6 +402,12 @@
     "TransitionId": 12000000240002
   },
   {
+    "Id": 240003,
+    "EventId": 240003,
+    "Priority": 26121001,
+    "TransitionId": 12000000240003
+  },
+  {
     "Id": 250001,
     "EventId": 250001,
     "Priority": 26073001,

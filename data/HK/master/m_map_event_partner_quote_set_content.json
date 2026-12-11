@@ -467,5 +467,257 @@
     "FacialExpressionTypeIndex": 1,
     "QuoteLanguageId": 340100240002051001,
     "VoiceName": "vc_strategy_partner_02_0027"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030101,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003010101,
+    "VoiceName": "vc_strategy_partner_03_0001"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030101,
+    "SortOrder": 2,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003010102,
+    "VoiceName": "vc_strategy_partner_03_0002"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030201,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003020101,
+    "VoiceName": "vc_strategy_partner_03_0003"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030201,
+    "SortOrder": 2,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003020102,
+    "VoiceName": "vc_strategy_partner_03_0004"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030301,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003030101,
+    "VoiceName": "vc_strategy_partner_03_0005"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030301,
+    "SortOrder": 2,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003030102,
+    "VoiceName": "vc_strategy_partner_03_0006"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030401,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003040101,
+    "VoiceName": "vc_strategy_partner_03_0007"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030401,
+    "SortOrder": 2,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003040102,
+    "VoiceName": "vc_strategy_partner_03_0008"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030402,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003040201,
+    "VoiceName": "vc_strategy_partner_03_0009"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030402,
+    "SortOrder": 2,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003040202,
+    "VoiceName": "vc_strategy_partner_03_0010"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030403,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003040301,
+    "VoiceName": "vc_strategy_partner_03_0011"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030403,
+    "SortOrder": 2,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003040302,
+    "VoiceName": "vc_strategy_partner_03_0012"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030404,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003040401,
+    "VoiceName": "vc_strategy_partner_03_0013"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030404,
+    "SortOrder": 2,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003040402,
+    "VoiceName": "vc_strategy_partner_03_0014"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030405,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003040501,
+    "VoiceName": "vc_strategy_partner_03_0015"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030405,
+    "SortOrder": 2,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003040502,
+    "VoiceName": "vc_strategy_partner_03_0016"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030406,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003040601,
+    "VoiceName": "vc_strategy_partner_03_0017"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030406,
+    "SortOrder": 2,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003040602,
+    "VoiceName": "vc_strategy_partner_03_0018"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030407,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003040701,
+    "VoiceName": "vc_strategy_partner_03_0019"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030407,
+    "SortOrder": 2,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003040702,
+    "VoiceName": "vc_strategy_partner_03_0020"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030408,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003040801,
+    "VoiceName": "vc_strategy_partner_03_0021"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030408,
+    "SortOrder": 2,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003040802,
+    "VoiceName": "vc_strategy_partner_03_0022"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030409,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003040901,
+    "VoiceName": "vc_strategy_partner_03_0023"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030409,
+    "SortOrder": 2,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003040902,
+    "VoiceName": "vc_strategy_partner_03_0024"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030410,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003041001,
+    "VoiceName": "vc_strategy_partner_03_0025"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030410,
+    "SortOrder": 2,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003041002,
+    "VoiceName": "vc_strategy_partner_03_0026"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030501,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003050101,
+    "VoiceName": "vc_strategy_partner_03_0028"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030502,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003050201,
+    "VoiceName": "vc_strategy_partner_03_0033"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030503,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003050301,
+    "VoiceName": "vc_strategy_partner_03_0030"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030504,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 1,
+    "QuoteLanguageId": 340100240003050401,
+    "VoiceName": "vc_strategy_partner_03_0035"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030505,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 1,
+    "QuoteLanguageId": 340100240003050501,
+    "VoiceName": "vc_strategy_partner_03_0032"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030506,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003050601,
+    "VoiceName": "vc_strategy_partner_03_0036"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030507,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 1,
+    "QuoteLanguageId": 340100240003050701,
+    "VoiceName": "vc_strategy_partner_03_0034"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030508,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003050801,
+    "VoiceName": "vc_strategy_partner_03_0029"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030509,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 2,
+    "QuoteLanguageId": 340100240003050901,
+    "VoiceName": "vc_strategy_partner_03_0031"
+  },
+  {
+    "MapEventPartnerQuoteSetId": 2400030510,
+    "SortOrder": 1,
+    "FacialExpressionTypeIndex": 1,
+    "QuoteLanguageId": 340100240003051001,
+    "VoiceName": "vc_strategy_partner_03_0027"
   }
 ]

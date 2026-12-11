@@ -247,6 +247,19 @@
     "Unknown_Col_10": 0
   },
   {
+    "Id": 1080000360,
+    "TraitTypeIndex": 3,
+    "Value": 35,
+    "DurationTurn": 0,
+    "ResourceId": "trait_10010401",
+    "NameLanguageId": 160400001080000360,
+    "DescriptionLanguageId": 160500001080000360,
+    "BuffLabelColorTypeIndex": 5,
+    "IsDisplayUpDown": false,
+    "EffectResourceId": "ef_mps_0001_005_hprecovery_ssr",
+    "Unknown_Col_10": 0
+  },
+  {
     "Id": 1080000450,
     "TraitTypeIndex": 4,
     "Value": 40,
@@ -984,6 +997,19 @@
     "DescriptionLanguageId": 160500001330000450,
     "BuffLabelColorTypeIndex": 5,
     "IsDisplayUpDown": true,
+    "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
+    "Unknown_Col_10": 0
+  },
+  {
+    "Id": 1330000550,
+    "TraitTypeIndex": 4,
+    "Value": 50,
+    "DurationTurn": 0,
+    "ResourceId": "trait_10020501",
+    "NameLanguageId": 160400001330000550,
+    "DescriptionLanguageId": 160500001330000550,
+    "BuffLabelColorTypeIndex": 5,
+    "IsDisplayUpDown": false,
     "EffectResourceId": "ef_mps_0002_001_enrecovery_ur",
     "Unknown_Col_10": 0
   },

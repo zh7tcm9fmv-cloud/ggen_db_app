@@ -1222,5 +1222,311 @@
     "DamageUpRatePercent": 0,
     "StageNameLanguageId": 130100000091020313,
     "Rank": 8
+  },
+  {
+    "Id": 2400030102,
+    "MapEventPanelId": 2400030102,
+    "StageId": 91030101,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030101,
+    "Rank": 1
+  },
+  {
+    "Id": 2400030103,
+    "MapEventPanelId": 2400030103,
+    "StageId": 91030102,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030102,
+    "Rank": 1
+  },
+  {
+    "Id": 2400030108,
+    "MapEventPanelId": 2400030108,
+    "StageId": 91030103,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030103,
+    "Rank": 2
+  },
+  {
+    "Id": 2400030109,
+    "MapEventPanelId": 2400030109,
+    "StageId": 91030109,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030109,
+    "Rank": 6
+  },
+  {
+    "Id": 2400030113,
+    "MapEventPanelId": 2400030113,
+    "StageId": 91030106,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030106,
+    "Rank": 4
+  },
+  {
+    "Id": 2400030114,
+    "MapEventPanelId": 2400030114,
+    "StageId": 91030104,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030104,
+    "Rank": 2
+  },
+  {
+    "Id": 2400030119,
+    "MapEventPanelId": 2400030119,
+    "StageId": 91030105,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030105,
+    "Rank": 3
+  },
+  {
+    "Id": 2400030120,
+    "MapEventPanelId": 2400030120,
+    "StageId": 91030107,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030107,
+    "Rank": 4
+  },
+  {
+    "Id": 2400030121,
+    "MapEventPanelId": 2400030121,
+    "StageId": 91030110,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030110,
+    "Rank": 8
+  },
+  {
+    "Id": 2400030128,
+    "MapEventPanelId": 2400030128,
+    "StageId": 91030108,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030108,
+    "Rank": 5
+  },
+  {
+    "Id": 2400030206,
+    "MapEventPanelId": 2400030206,
+    "StageId": 91030201,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030201,
+    "Rank": 3
+  },
+  {
+    "Id": 2400030207,
+    "MapEventPanelId": 2400030207,
+    "StageId": 91030202,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030202,
+    "Rank": 3
+  },
+  {
+    "Id": 2400030208,
+    "MapEventPanelId": 2400030208,
+    "StageId": 91030203,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030203,
+    "Rank": 4
+  },
+  {
+    "Id": 2400030212,
+    "MapEventPanelId": 2400030212,
+    "StageId": 91030204,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030204,
+    "Rank": 4
+  },
+  {
+    "Id": 2400030215,
+    "MapEventPanelId": 2400030215,
+    "StageId": 91030205,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030205,
+    "Rank": 5
+  },
+  {
+    "Id": 2400030221,
+    "MapEventPanelId": 2400030221,
+    "StageId": 91030207,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030207,
+    "Rank": 6
+  },
+  {
+    "Id": 2400030224,
+    "MapEventPanelId": 2400030224,
+    "StageId": 91030208,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030208,
+    "Rank": 6
+  },
+  {
+    "Id": 2400030226,
+    "MapEventPanelId": 2400030226,
+    "StageId": 91030206,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030206,
+    "Rank": 5
+  },
+  {
+    "Id": 2400030228,
+    "MapEventPanelId": 2400030228,
+    "StageId": 91030210,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030210,
+    "Rank": 8
+  },
+  {
+    "Id": 2400030234,
+    "MapEventPanelId": 2400030234,
+    "StageId": 91030211,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030211,
+    "Rank": 11
+  },
+  {
+    "Id": 2400030235,
+    "MapEventPanelId": 2400030235,
+    "StageId": 91030209,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030209,
+    "Rank": 7
+  },
+  {
+    "Id": 2400030305,
+    "MapEventPanelId": 2400030305,
+    "StageId": 91030301,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030301,
+    "Rank": 5
+  },
+  {
+    "Id": 2400030307,
+    "MapEventPanelId": 2400030307,
+    "StageId": 91030304,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030304,
+    "Rank": 6
+  },
+  {
+    "Id": 2400030308,
+    "MapEventPanelId": 2400030308,
+    "StageId": 91030302,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030302,
+    "Rank": 5
+  },
+  {
+    "Id": 2400030310,
+    "MapEventPanelId": 2400030310,
+    "StageId": 91030305,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030305,
+    "Rank": 6
+  },
+  {
+    "Id": 2400030313,
+    "MapEventPanelId": 2400030313,
+    "StageId": 91030303,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030303,
+    "Rank": 5
+  },
+  {
+    "Id": 2400030316,
+    "MapEventPanelId": 2400030316,
+    "StageId": 91030306,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030306,
+    "Rank": 6
+  },
+  {
+    "Id": 2400030317,
+    "MapEventPanelId": 2400030317,
+    "StageId": 91030307,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030307,
+    "Rank": 6
+  },
+  {
+    "Id": 2400030322,
+    "MapEventPanelId": 2400030322,
+    "StageId": 91030308,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030308,
+    "Rank": 7
+  },
+  {
+    "Id": 2400030325,
+    "MapEventPanelId": 2400030325,
+    "StageId": 91030309,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030309,
+    "Rank": 7
+  },
+  {
+    "Id": 2400030326,
+    "MapEventPanelId": 2400030326,
+    "StageId": 91030310,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030310,
+    "Rank": 7
+  },
+  {
+    "Id": 2400030333,
+    "MapEventPanelId": 2400030333,
+    "StageId": 91030313,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030313,
+    "Rank": 9
+  },
+  {
+    "Id": 2400030337,
+    "MapEventPanelId": 2400030337,
+    "StageId": 91030311,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030311,
+    "Rank": 10
+  },
+  {
+    "Id": 2400030338,
+    "MapEventPanelId": 2400030338,
+    "StageId": 91030312,
+    "BuffTargetTagSetId": 0,
+    "DamageUpRatePercent": 0,
+    "StageNameLanguageId": 130100000091030312,
+    "Rank": 10
   }
 ]

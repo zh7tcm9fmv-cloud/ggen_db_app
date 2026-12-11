@@ -8,5 +8,10 @@
     "MapEventPartnerSetId": 24000201,
     "MapEventPartnerId": 24000201,
     "StatusBuffPercent": 50
+  },
+  {
+    "MapEventPartnerSetId": 24000301,
+    "MapEventPartnerId": 24000301,
+    "StatusBuffPercent": 50
   }
 ]

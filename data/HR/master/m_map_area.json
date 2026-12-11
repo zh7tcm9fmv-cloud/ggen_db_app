@@ -1166,6 +1166,28 @@
     "AreaUniqueName": "1"
   },
   {
+    "Id": 910300100802000001,
+    "MapStageId": 910300100802000000,
+    "GroupNumber": 0,
+    "TargetAreaTypeIndex": 1,
+    "AreaPositionTypeIndex": 2,
+    "CoordX": 14,
+    "CoordY": 23,
+    "CoordW": 2,
+    "CoordH": 1,
+    "IngameEventConditionParameterTypeIndex": 0,
+    "IngameEventConditionParameterValue": "",
+    "PinX": 14,
+    "PinY": 23,
+    "PinW": 2,
+    "PinH": 1,
+    "AreaArrivalTypeIndex": 0,
+    "UnitAreaSize": 0,
+    "IsDisplayPin": true,
+    "IsDisplayArea": true,
+    "AreaUniqueName": "1"
+  },
+  {
     "Id": 920101000602000001,
     "MapStageId": 920101000602000000,
     "GroupNumber": 0,

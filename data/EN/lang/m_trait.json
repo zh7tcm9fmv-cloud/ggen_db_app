@@ -1676,6 +1676,14 @@
     "value": ""
   },
   {
+    "id": 141200000100740101,
+    "value": "When combating enemies with a specified tag, increase own ATK and DEF by 15%."
+  },
+  {
+    "id": 141200000100740102,
+    "value": ""
+  },
+  {
     "id": 141200000100740201,
     "value": "When combating enemies with a specified tag, increase own ATK and DEF by 20%."
   },
@@ -3145,6 +3153,14 @@
   },
   {
     "id": 141200000101730502,
+    "value": ""
+  },
+  {
+    "id": 141200000101740101,
+    "value": "When attacking,\nincrease ATK by 5%\nand DEF by 10%.\n*Excluding Counter, Support Attack, and Counter Support."
+  },
+  {
+    "id": 141200000101740102,
     "value": ""
   },
   {
@@ -9372,6 +9388,62 @@
     "value": "When piloting units from specified series,\nSupport Attack/Counter +1 time(s)"
   },
   {
+    "id": 141200000203270101,
+    "value": "Support Attack/Counter +1 time(s)."
+  },
+  {
+    "id": 141200000203270102,
+    "value": "When own Vigor is \"Supercharged\" or greater,\nincrease own Ranged and Awaken by 25%,\nand decrease own Defense by 25%."
+  },
+  {
+    "id": 141200000203270103,
+    "value": ""
+  },
+  {
+    "id": 141200000203270104,
+    "value": ""
+  },
+  {
+    "id": 141200000203270105,
+    "value": "When piloting units with specified tags,\nincrease damage dealt to enemies by 15%\nand reduce damage taken by 15%."
+  },
+  {
+    "id": 141200000203270106,
+    "value": ""
+  },
+  {
+    "id": 141200000203280101,
+    "value": "When piloting the Legend Gundam (EX),\nincrease max range of special weapons by 1\nand reduce own weapon MP consumption by 4."
+  },
+  {
+    "id": 141200000203280102,
+    "value": ""
+  },
+  {
+    "id": 141200000203280103,
+    "value": "When piloting the Legend Gundam (EX),\nincrease ATK by 3% (up to 15%)\nfor each unit in the same squad with specified tags."
+  },
+  {
+    "id": 141200000203280104,
+    "value": "When piloting units with specified tags,\nincrease MP by 7, and\nincrease damage dealt to enemies by 15%."
+  },
+  {
+    "id": 141200000203280105,
+    "value": ""
+  },
+  {
+    "id": 141200000203290101,
+    "value": "When piloting units with specified tags,\ncan execute Support Defense when enemies responds to an ally's attack with a counter during a combat."
+  },
+  {
+    "id": 141200000203300101,
+    "value": "When piloting units with specified tags, own Vigor is \"Max\" or greater, and own HP becomes 0%,\nrestore own HP by 3%. (Once)"
+  },
+  {
+    "id": 141200000203300102,
+    "value": ""
+  },
+  {
     "id": 141200000203310101,
     "value": "When piloting units from specified series,\nSupport Defense +1 time(s)."
   },
@@ -10490,6 +10562,18 @@
   {
     "id": 141200000300520101,
     "value": "Able to move after use"
+  },
+  {
+    "id": 141200000300530401,
+    "value": "When attacking a 1x1-sized enemy,\ndeal 20% Collateral Damage to enemies within [$値1] spaces of the target."
+  },
+  {
+    "id": 141200000300530501,
+    "value": "When attacking a 1x1-sized enemy,\ndeal 20% Collateral Damage to enemies within [$値1] spaces of the target."
+  },
+  {
+    "id": 141200000300530601,
+    "value": "When attacking a 1x1-sized enemy,\ndeal 20% Collateral Damage to enemies within [$値1] spaces of the target."
   },
   {
     "id": 141200000310010101,
@@ -15956,6 +16040,30 @@
     "value": "Increase Mobility by 8%."
   },
   {
+    "id": 141200000407320101,
+    "value": "Increase Max HP by 8%."
+  },
+  {
+    "id": 141200000407330101,
+    "value": "Increase Max HP by 8%."
+  },
+  {
+    "id": 141200000407340101,
+    "value": "Increase Mobility by 8%."
+  },
+  {
+    "id": 141200000407350101,
+    "value": "Increase ATK by 8%."
+  },
+  {
+    "id": 141200000407360101,
+    "value": "Increase Max EN by 8%."
+  },
+  {
+    "id": 141200000407370101,
+    "value": "Increase DEF by 12%."
+  },
+  {
     "id": 141200000510010101,
     "value": "Increase ATK by 10%."
   },
@@ -17818,6 +17926,10 @@
   {
     "id": 141200000511760101,
     "value": "Restore squad EN by 10% at the start of every turn."
+  },
+  {
+    "id": 141200000511780101,
+    "value": "When HP is 50% or below,\nincrease own ATK by 100%."
   },
   {
     "id": 141200000512910101,
@@ -20846,6 +20958,22 @@
   {
     "id": 141200000613310501,
     "value": "Increase DEF by 500% for squad units piloted by Master Asia, Undefeated of the East."
+  },
+  {
+    "id": 141200000613320101,
+    "value": "When your squad's Four Murasame is destroyed,\nincrease own ATK by 100%."
+  },
+  {
+    "id": 141200000613330101,
+    "value": "When piloting units with the specified tags, Vigor is \"Max\" or greater, and own HP becomes 0%,\nrestore own HP by 3%. (3 time(s))."
+  },
+  {
+    "id": 141200000613330102,
+    "value": ""
+  },
+  {
+    "id": 141200000613330103,
+    "value": "Support Defense +2 time(s)."
   },
   {
     "id": 141200000699000101,

@@ -5220,6 +5220,12 @@
     "Value": 1095003200
   },
   {
+    "Id": 1605733251,
+    "InvasionRestrictionEventRestrictionLevelId": 902000010402,
+    "FormationFilterTypeIndex": 1,
+    "Value": 1080002660
+  },
+  {
     "Id": 1605762977,
     "InvasionRestrictionEventRestrictionLevelId": 902000010402,
     "FormationFilterTypeIndex": 1,
@@ -6580,6 +6586,12 @@
     "InvasionRestrictionEventRestrictionLevelId": 902000010601,
     "FormationFilterTypeIndex": 1,
     "Value": 1001000500
+  },
+  {
+    "Id": 2041804250,
+    "InvasionRestrictionEventRestrictionLevelId": 902000010402,
+    "FormationFilterTypeIndex": 1,
+    "Value": 1080002670
   },
   {
     "Id": 2044566328,
@@ -11376,6 +11388,12 @@
     "Value": 1013001400
   },
   {
+    "Id": 3557178518,
+    "InvasionRestrictionEventRestrictionLevelId": 902000010403,
+    "FormationFilterTypeIndex": 1,
+    "Value": 1080002660
+  },
+  {
     "Id": 3557987783,
     "InvasionRestrictionEventRestrictionLevelId": 902000010502,
     "FormationFilterTypeIndex": 1,
@@ -11650,6 +11668,12 @@
     "InvasionRestrictionEventRestrictionLevelId": 902000010403,
     "FormationFilterTypeIndex": 1,
     "Value": 1764000202
+  },
+  {
+    "Id": 3657991327,
+    "InvasionRestrictionEventRestrictionLevelId": 902000010403,
+    "FormationFilterTypeIndex": 1,
+    "Value": 1080002670
   },
   {
     "Id": 3658675287,
@@ -12654,6 +12678,12 @@
     "Value": 1431001600
   },
   {
+    "Id": 4008138364,
+    "InvasionRestrictionEventRestrictionLevelId": 902000010401,
+    "FormationFilterTypeIndex": 1,
+    "Value": 1080002660
+  },
+  {
     "Id": 4008563726,
     "InvasionRestrictionEventRestrictionLevelId": 902000010603,
     "FormationFilterTypeIndex": 1,
@@ -12976,6 +13006,12 @@
     "InvasionRestrictionEventRestrictionLevelId": 902000010601,
     "FormationFilterTypeIndex": 1,
     "Value": 2001000900
+  },
+  {
+    "Id": 4108951173,
+    "InvasionRestrictionEventRestrictionLevelId": 902000010401,
+    "FormationFilterTypeIndex": 1,
+    "Value": 1080002670
   },
   {
     "Id": 4109355809,

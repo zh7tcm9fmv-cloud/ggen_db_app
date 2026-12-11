@@ -3300,6 +3300,17 @@
     "KomaMovePositionY": 0
   },
   {
+    "Id": 10000002,
+    "DefaultUnitId": 1100000150,
+    "SortOrder": 10000002,
+    "SeriesId": 1000,
+    "DescriptionLanguageId": 110200001100000150,
+    "ScheduleId": 2612109901,
+    "OverrideKomaSize": 0,
+    "KomaMovePositionX": 0,
+    "KomaMovePositionY": 0
+  },
+  {
     "Id": 10100001,
     "DefaultUnitId": 1101000110,
     "SortOrder": 10100001,

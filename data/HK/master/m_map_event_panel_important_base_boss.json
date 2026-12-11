@@ -34,5 +34,23 @@
     "ScoreAttackBossReductionDefencePercent": 50,
     "ScoreAttackBossReductionMobilityPercent": 0,
     "BossCharacterId": 1370000402
+  },
+  {
+    "MapEventPanelStageId": 2400030337,
+    "Number": 1,
+    "ScoreAttackBossReductionHpPercent": 0,
+    "ScoreAttackBossReductionAttackPercent": 0,
+    "ScoreAttackBossReductionDefencePercent": 0,
+    "ScoreAttackBossReductionMobilityPercent": 50,
+    "BossCharacterId": 1080002702
+  },
+  {
+    "MapEventPanelStageId": 2400030338,
+    "Number": 2,
+    "ScoreAttackBossReductionHpPercent": 0,
+    "ScoreAttackBossReductionAttackPercent": 0,
+    "ScoreAttackBossReductionDefencePercent": 50,
+    "ScoreAttackBossReductionMobilityPercent": 0,
+    "BossCharacterId": 1080002000
   }
 ]

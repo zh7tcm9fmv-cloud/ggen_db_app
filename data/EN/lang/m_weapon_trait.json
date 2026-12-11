@@ -7572,6 +7572,42 @@
     "value": "Able to move after use"
   },
   {
+    "id": 140700000301270401,
+    "value": "Absolute Hit"
+  },
+  {
+    "id": 140700000301270402,
+    "value": "Scaling Weapon Power(High MP) LV 4"
+  },
+  {
+    "id": 140700000301270403,
+    "value": "Collateral Damage LV 4"
+  },
+  {
+    "id": 140700000301270501,
+    "value": "Absolute Hit"
+  },
+  {
+    "id": 140700000301270502,
+    "value": "Scaling Weapon Power(High MP) LV 5"
+  },
+  {
+    "id": 140700000301270503,
+    "value": "Collateral Damage LV 5"
+  },
+  {
+    "id": 140700000301270601,
+    "value": "Absolute Hit"
+  },
+  {
+    "id": 140700000301270602,
+    "value": "Scaling Weapon Power(High MP) LV 6"
+  },
+  {
+    "id": 140700000301270603,
+    "value": "Collateral Damage LV 6"
+  },
+  {
     "id": 140700000310010101,
     "value": "Decreased ATK (1 turn(s)) LV 1"
   },
@@ -19010,6 +19046,42 @@
   {
     "id": 140800000301260903,
     "value": "Able to move after use"
+  },
+  {
+    "id": 140800000301270401,
+    "value": "Absolute Hit\nNullify Weapon Attribute & Weapon Type Damage Reduction"
+  },
+  {
+    "id": 140800000301270402,
+    "value": "The higher own MP is, the greater Weapon Power increases (up to 12% increase) at the start of combat."
+  },
+  {
+    "id": 140800000301270403,
+    "value": "When attacking a 1x1-sized enemy,\ndeal 20% Collateral Damage to enemies within 1 spaces of the target."
+  },
+  {
+    "id": 140800000301270501,
+    "value": "Absolute Hit\nNullify Weapon Attribute & Weapon Type Damage Reduction"
+  },
+  {
+    "id": 140800000301270502,
+    "value": "The higher own MP is, the greater Weapon Power increases (up to 15% increase) at the start of combat."
+  },
+  {
+    "id": 140800000301270503,
+    "value": "When attacking a 1x1-sized enemy,\ndeal 20% Collateral Damage to enemies within 1 spaces of the target."
+  },
+  {
+    "id": 140800000301270601,
+    "value": "Absolute Hit\nNullify Weapon Attribute & Weapon Type Damage Reduction"
+  },
+  {
+    "id": 140800000301270602,
+    "value": "The higher own MP is, the greater Weapon Power increases (up to 17% increase) at the start of combat."
+  },
+  {
+    "id": 140800000301270603,
+    "value": "When attacking a 1x1-sized enemy,\ndeal 20% Collateral Damage to enemies within 1 spaces of the target."
   },
   {
     "id": 140800000310010101,

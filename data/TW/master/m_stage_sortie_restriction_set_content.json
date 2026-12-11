@@ -66,6 +66,12 @@
     "StageSortieRestrictionSetGroupId": 37
   },
   {
+    "StageSortieRestrictionSetId": 110001,
+    "SortieRestrictionTargetTypeIndex": 1,
+    "IsAnd": false,
+    "StageSortieRestrictionSetGroupId": 110002
+  },
+  {
     "StageSortieRestrictionSetId": 120001,
     "SortieRestrictionTargetTypeIndex": 3,
     "IsAnd": false,
@@ -298,6 +304,12 @@
     "SortieRestrictionTargetTypeIndex": 1,
     "IsAnd": false,
     "StageSortieRestrictionSetGroupId": 130029
+  },
+  {
+    "StageSortieRestrictionSetId": 130023,
+    "SortieRestrictionTargetTypeIndex": 1,
+    "IsAnd": false,
+    "StageSortieRestrictionSetGroupId": 130030
   },
   {
     "StageSortieRestrictionSetId": 150001,

@@ -1350,6 +1350,15 @@
     "IsHideVoiceButton": false
   },
   {
+    "Id": 10000001,
+    "DefaultCharacterId": 1100000102,
+    "SortOrder": 10000001,
+    "SeriesId": 1000,
+    "DescriptionLanguageId": 100200001100000102,
+    "ScheduleId": 2612109901,
+    "IsHideVoiceButton": false
+  },
+  {
     "Id": 10100001,
     "DefaultCharacterId": 1101000100,
     "SortOrder": 10100001,

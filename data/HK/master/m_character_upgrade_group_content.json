@@ -18,5 +18,15 @@
     "CharacterUpgradeGroupId": 24000202,
     "UpgradeStep": 2,
     "CharacterId": 1370000202
+  },
+  {
+    "CharacterUpgradeGroupId": 24000302,
+    "UpgradeStep": 1,
+    "CharacterId": 1080001901
+  },
+  {
+    "CharacterUpgradeGroupId": 24000302,
+    "UpgradeStep": 2,
+    "CharacterId": 1080001902
   }
 ]

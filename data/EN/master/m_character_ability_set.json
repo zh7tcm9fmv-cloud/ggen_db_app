@@ -4720,6 +4720,70 @@
     "ScheduleId": 2510309902
   },
   {
+    "CharacterId": 1080001901,
+    "SortOrder": 1,
+    "AbilityId": 2010002,
+    "RequiredLevel": 1,
+    "SpAbilityId": 0,
+    "ScheduleId": 0
+  },
+  {
+    "CharacterId": 1080001901,
+    "SortOrder": 2,
+    "AbilityId": 2010901,
+    "RequiredLevel": 10,
+    "SpAbilityId": 0,
+    "ScheduleId": 0
+  },
+  {
+    "CharacterId": 1080001901,
+    "SortOrder": 3,
+    "AbilityId": 2033001,
+    "RequiredLevel": 45,
+    "SpAbilityId": 0,
+    "ScheduleId": 0
+  },
+  {
+    "CharacterId": 1080001901,
+    "SortOrder": 4,
+    "AbilityId": 2032901,
+    "RequiredLevel": 80,
+    "SpAbilityId": 0,
+    "ScheduleId": 0
+  },
+  {
+    "CharacterId": 1080001902,
+    "SortOrder": 1,
+    "AbilityId": 2010003,
+    "RequiredLevel": 1,
+    "SpAbilityId": 0,
+    "ScheduleId": 0
+  },
+  {
+    "CharacterId": 1080001902,
+    "SortOrder": 2,
+    "AbilityId": 2010901,
+    "RequiredLevel": 10,
+    "SpAbilityId": 0,
+    "ScheduleId": 0
+  },
+  {
+    "CharacterId": 1080001902,
+    "SortOrder": 3,
+    "AbilityId": 2033001,
+    "RequiredLevel": 45,
+    "SpAbilityId": 0,
+    "ScheduleId": 0
+  },
+  {
+    "CharacterId": 1080001902,
+    "SortOrder": 4,
+    "AbilityId": 2032901,
+    "RequiredLevel": 80,
+    "SpAbilityId": 0,
+    "ScheduleId": 0
+  },
+  {
     "CharacterId": 1080002000,
     "SortOrder": 1,
     "AbilityId": 2010002,
@@ -5827,6 +5891,38 @@
     "CharacterId": 1099000400,
     "SortOrder": 4,
     "AbilityId": 2000101,
+    "RequiredLevel": 80,
+    "SpAbilityId": 0,
+    "ScheduleId": 0
+  },
+  {
+    "CharacterId": 1100000102,
+    "SortOrder": 1,
+    "AbilityId": 2012904,
+    "RequiredLevel": 1,
+    "SpAbilityId": 0,
+    "ScheduleId": 0
+  },
+  {
+    "CharacterId": 1100000102,
+    "SortOrder": 2,
+    "AbilityId": 2010903,
+    "RequiredLevel": 10,
+    "SpAbilityId": 0,
+    "ScheduleId": 0
+  },
+  {
+    "CharacterId": 1100000102,
+    "SortOrder": 3,
+    "AbilityId": 2032701,
+    "RequiredLevel": 45,
+    "SpAbilityId": 0,
+    "ScheduleId": 0
+  },
+  {
+    "CharacterId": 1100000102,
+    "SortOrder": 4,
+    "AbilityId": 2000301,
     "RequiredLevel": 80,
     "SpAbilityId": 0,
     "ScheduleId": 0
@@ -13942,6 +14038,38 @@
     "RequiredLevel": 80,
     "SpAbilityId": 2000501,
     "ScheduleId": 2510309902
+  },
+  {
+    "CharacterId": 1330000501,
+    "SortOrder": 1,
+    "AbilityId": 2001003,
+    "RequiredLevel": 1,
+    "SpAbilityId": 0,
+    "ScheduleId": 0
+  },
+  {
+    "CharacterId": 1330000501,
+    "SortOrder": 2,
+    "AbilityId": 2003104,
+    "RequiredLevel": 10,
+    "SpAbilityId": 0,
+    "ScheduleId": 0
+  },
+  {
+    "CharacterId": 1330000501,
+    "SortOrder": 3,
+    "AbilityId": 2032801,
+    "RequiredLevel": 45,
+    "SpAbilityId": 0,
+    "ScheduleId": 0
+  },
+  {
+    "CharacterId": 1330000501,
+    "SortOrder": 4,
+    "AbilityId": 2000501,
+    "RequiredLevel": 80,
+    "SpAbilityId": 0,
+    "ScheduleId": 0
   },
   {
     "CharacterId": 1330000502,

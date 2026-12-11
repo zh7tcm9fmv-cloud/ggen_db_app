@@ -20823,6 +20823,105 @@
     "TargetLimit": 0
   },
   {
+    "Id": 301270401,
+    "ResourceId": "trait_10150100",
+    "NameLanguageId": 140700000301270401,
+    "DescriptionLanguageId": 140800000301270401,
+    "WeaponTraitTypeIndex": 5,
+    "TargetValue": 0,
+    "ApplyRate": 100,
+    "ApplyConditionSetId": 1100005,
+    "TargetLimit": 0
+  },
+  {
+    "Id": 301270402,
+    "ResourceId": "trait_10030100",
+    "NameLanguageId": 140700000301270402,
+    "DescriptionLanguageId": 140800000301270402,
+    "WeaponTraitTypeIndex": 3,
+    "TargetValue": 300270401,
+    "ApplyRate": 100,
+    "ApplyConditionSetId": 1100005,
+    "TargetLimit": 0
+  },
+  {
+    "Id": 301270403,
+    "ResourceId": "",
+    "NameLanguageId": 140700000301270403,
+    "DescriptionLanguageId": 140800000301270403,
+    "WeaponTraitTypeIndex": 3,
+    "TargetValue": 300530401,
+    "ApplyRate": 100,
+    "ApplyConditionSetId": 1100005,
+    "TargetLimit": 0
+  },
+  {
+    "Id": 301270501,
+    "ResourceId": "trait_10150100",
+    "NameLanguageId": 140700000301270501,
+    "DescriptionLanguageId": 140800000301270501,
+    "WeaponTraitTypeIndex": 5,
+    "TargetValue": 0,
+    "ApplyRate": 100,
+    "ApplyConditionSetId": 1100005,
+    "TargetLimit": 0
+  },
+  {
+    "Id": 301270502,
+    "ResourceId": "trait_10030100",
+    "NameLanguageId": 140700000301270502,
+    "DescriptionLanguageId": 140800000301270502,
+    "WeaponTraitTypeIndex": 3,
+    "TargetValue": 300270501,
+    "ApplyRate": 100,
+    "ApplyConditionSetId": 1100005,
+    "TargetLimit": 0
+  },
+  {
+    "Id": 301270503,
+    "ResourceId": "",
+    "NameLanguageId": 140700000301270503,
+    "DescriptionLanguageId": 140800000301270503,
+    "WeaponTraitTypeIndex": 3,
+    "TargetValue": 300530501,
+    "ApplyRate": 100,
+    "ApplyConditionSetId": 1100005,
+    "TargetLimit": 0
+  },
+  {
+    "Id": 301270601,
+    "ResourceId": "trait_10150100",
+    "NameLanguageId": 140700000301270601,
+    "DescriptionLanguageId": 140800000301270601,
+    "WeaponTraitTypeIndex": 5,
+    "TargetValue": 0,
+    "ApplyRate": 100,
+    "ApplyConditionSetId": 1100005,
+    "TargetLimit": 0
+  },
+  {
+    "Id": 301270602,
+    "ResourceId": "trait_10030100",
+    "NameLanguageId": 140700000301270602,
+    "DescriptionLanguageId": 140800000301270602,
+    "WeaponTraitTypeIndex": 3,
+    "TargetValue": 300270601,
+    "ApplyRate": 100,
+    "ApplyConditionSetId": 1100005,
+    "TargetLimit": 0
+  },
+  {
+    "Id": 301270603,
+    "ResourceId": "",
+    "NameLanguageId": 140700000301270603,
+    "DescriptionLanguageId": 140800000301270603,
+    "WeaponTraitTypeIndex": 3,
+    "TargetValue": 300530601,
+    "ApplyRate": 100,
+    "ApplyConditionSetId": 1100005,
+    "TargetLimit": 0
+  },
+  {
     "Id": 310010101,
     "ResourceId": "trait_10030200",
     "NameLanguageId": 140700000310010101,

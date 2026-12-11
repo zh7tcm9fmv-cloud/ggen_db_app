@@ -5496,6 +5496,24 @@
     "IsDefender": true
   },
   {
+    "TraitId": 203270105,
+    "IsHitOnly": true,
+    "IsAttacker": true,
+    "IsDefender": false
+  },
+  {
+    "TraitId": 203270106,
+    "IsHitOnly": true,
+    "IsAttacker": false,
+    "IsDefender": true
+  },
+  {
+    "TraitId": 203280105,
+    "IsHitOnly": true,
+    "IsAttacker": true,
+    "IsDefender": false
+  },
+  {
     "TraitId": 203400101,
     "IsHitOnly": true,
     "IsAttacker": true,

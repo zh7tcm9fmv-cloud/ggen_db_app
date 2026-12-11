@@ -130,5 +130,38 @@
     "FirstMapEventPanelId": 2400020301,
     "NameLanguageId": 280100000024000203,
     "BgEffectLevel": 0
+  },
+  {
+    "MapEventId": 240003,
+    "AreaNumber": 1,
+    "AreaPositionX": 1,
+    "AreaPositionY": 1,
+    "ScheduleId": 2612103001,
+    "ReleaseConditionMapEventPanelId": 0,
+    "FirstMapEventPanelId": 2400030101,
+    "NameLanguageId": 280100000024000301,
+    "BgEffectLevel": 0
+  },
+  {
+    "MapEventId": 240003,
+    "AreaNumber": 2,
+    "AreaPositionX": 1,
+    "AreaPositionY": 2,
+    "ScheduleId": 2612103001,
+    "ReleaseConditionMapEventPanelId": 2400030128,
+    "FirstMapEventPanelId": 2400030201,
+    "NameLanguageId": 280100000024000302,
+    "BgEffectLevel": 0
+  },
+  {
+    "MapEventId": 240003,
+    "AreaNumber": 3,
+    "AreaPositionX": 1,
+    "AreaPositionY": 3,
+    "ScheduleId": 2612103001,
+    "ReleaseConditionMapEventPanelId": 2400030235,
+    "FirstMapEventPanelId": 2400030301,
+    "NameLanguageId": 280100000024000303,
+    "BgEffectLevel": 0
   }
 ]
