@@ -21,9 +21,10 @@ DEFAULT_FETCH_TIMEOUT = 12.0
 HEALTH_FETCH_TIMEOUT = 20.0
 MATRIX_FETCH_TIMEOUT = 15.0
 LIVE_HEALTH_ABORT_MS = 5000
-# Per-worker RSS abort (workers=2 era on ~24GB). Old 1400 aborted healthy dual-worker boxes.
-LIVE_RSS_ABORT_MB = 2200.0
-LIVE_RSS_CONTAINER_ABORT_MB = 4500.0
+# Per-worker RSS abort (workers=2). Align with adaptive pressure (~1900) — 3GB spikes
+# must abort audits, not wait for 2200 while /health is already multi‑second.
+LIVE_RSS_ABORT_MB = 1900.0
+LIVE_RSS_CONTAINER_ABORT_MB = 4000.0
 APP_ROOT = Path(__file__).resolve().parent.parent
 # Canary: EX type-2 Range 5 must match without list SSP (Build Strike Full Package EX + SEED).
 LOCAL_RANGE_EX_CANARY_UID = "1604000150"
@@ -34,10 +35,16 @@ SNAPPY_HEALTH_WARN_MS = 500
 SNAPPY_HEALTH_BAD_MS = 1000
 SNAPPY_WARM_WARN_MS = 500
 SNAPPY_WARM_BAD_MS = 800
+# Tiny endpoints: multi‑second = gthread queue death (Dec 2026 Max CP / GIL class).
+SNAPPY_PROBE_WARN_MS = 800
+SNAPPY_PROBE_BAD_MS = 2000
 SNAPPY_RSS_WORKER_WARN_MB = 1400.0
-SNAPPY_RSS_WORKER_BAD_MB = 2000.0
+SNAPPY_RSS_WORKER_BAD_MB = 1900.0
 SNAPPY_RSS_CONTAINER_WARN_MB = 2800.0
-SNAPPY_RSS_CONTAINER_BAD_MB = 4000.0
+SNAPPY_RSS_CONTAINER_BAD_MB = 3800.0
+# Adaptive mid/pressure defaults (meta_synergy_rank). Higher = GIL death while "calm".
+SNAPPY_ADAPTIVE_MID_MAX_MB = 1600.0
+SNAPPY_ADAPTIVE_PRESSURE_MAX_MB = 2100.0
 # workers=1 historical quiet floor ~0.95GB; workers=2 expected ~1.5–2.5GB container when warm.
 WORKERS1_BASELINE_RSS_MB = 950.0
 WORKERS2_EXPECTED_CONTAINER_MB = 1900.0
@@ -177,6 +184,10 @@ def parse_health(row: dict[str, Any]) -> dict[str, Any]:
         "detail_hit_rate": m.get("http_json_detail_body_hit_rate"),
         "gunicorn_workers": m.get("gunicorn_workers"),
         "rss_container_est_mb": m.get("rss_container_est_mb"),
+        "rss_mid_mb": a.get("rss_mid_mb"),
+        "rss_pressure_mb": a.get("rss_pressure_mb"),
+        "boot_rss_baseline_mb": a.get("boot_rss_baseline_mb"),
+        "maxcp": m.get("maxcp"),
     }
 
 
@@ -657,11 +668,13 @@ def probe_live_pulse(
     prog("pulse: /health…")
     hrow = fetch(base, "/health")
     health = parse_health(hrow)
-    unit_ms = char_ms = chars_ms = tl_ms = None
+    unit_ms = char_ms = chars_ms = tl_ms = probe_ms = None
     if include_warm_sample and health.get("reachable") and health.get("ok") and not health.get("booting"):
         prog("pulse: warm samples…")
         # One warm hit each — cheap vs full audit; still needs Referer (fetch sets it).
+        # client_version is the queue canary: multi‑second on ~67B = worker saturated.
         for path, key in (
+            ("/api/client_version", "probe"),
             ("/api/characters?lang=EN", "chars"),
             ("/api/banner_timeline?lang=EN&sv=23", "tl"),
             ("/api/unit/1001000150?lang=EN", "unit"),
@@ -673,7 +686,9 @@ def probe_live_pulse(
                     ms = int(row["ms"])
                 except (TypeError, ValueError, KeyError):
                     ms = None
-                if key == "chars":
+                if key == "probe":
+                    probe_ms = ms
+                elif key == "chars":
                     chars_ms = ms
                 elif key == "tl":
                     tl_ms = ms
@@ -728,6 +743,9 @@ def probe_live_pulse(
         "char_warm_ms": char_ms,
         "chars_list_ms": chars_ms,
         "timeline_ms": tl_ms,
+        "client_version_ms": probe_ms,
+        "rss_mid_mb": health.get("rss_mid_mb"),
+        "rss_pressure_mb": health.get("rss_pressure_mb"),
         "health": health,
         "err": health.get("err"),
     }
@@ -880,6 +898,71 @@ def evaluate_alerts(pulse: dict[str, Any]) -> list[dict[str, Any]]:
                 "Band stuck on pressure while idle",
                 f"rss={rss} rpm={rpm} — snappy-bar says this is a bug class.",
                 "Inspect adaptive thresholds / stuck trim. Prefer restart if /health also elevated.",
+            )
+    except (TypeError, ValueError):
+        pass
+
+    # Observability: /health must always expose workers + body cache (Dec 2026 indent bug).
+    raw_health = pulse.get("health") if isinstance(pulse.get("health"), dict) else {}
+    if pulse.get("reachable") and raw_health:
+        if raw_health.get("gunicorn_workers") is None:
+            add(
+                "critical",
+                "health_missing_workers",
+                "/health missing gunicorn_workers",
+                "Body-cache/worker fields likely indented under an except again.",
+                "Fix /health payload; do not ship until gunicorn_workers is always present.",
+            )
+        if raw_health.get("body_keys") is None and raw_health.get("body_mb") is None:
+            add(
+                "warn",
+                "health_missing_body_cache",
+                "/health missing http_json body cache stats",
+                "Cannot diagnose GIL rebuild storms without body cache keys/MB.",
+                "Confirm /health always reports http_json_body_cache_* fields.",
+            )
+
+    # Adaptive mid/pressure too high → calm while browse is dead (Dec 2026 2600/3200).
+    try:
+        mid = pulse.get("rss_mid_mb")
+        press = pulse.get("rss_pressure_mb")
+        if mid is not None and float(mid) > SNAPPY_ADAPTIVE_MID_MAX_MB:
+            add(
+                "critical",
+                "adaptive_mid_too_high",
+                f"Adaptive mid {mid} MB (cap {int(SNAPPY_ADAPTIVE_MID_MAX_MB)})",
+                "Thresholds raised for RAM headroom — GIL death stays 'calm'.",
+                "Clear Railway MSY_ADAPTIVE_RSS_MID/PRESSURE overrides; keep defaults ≤1450/1900.",
+            )
+        elif press is not None and float(press) > SNAPPY_ADAPTIVE_PRESSURE_MAX_MB:
+            add(
+                "critical",
+                "adaptive_pressure_too_high",
+                f"Adaptive pressure {press} MB (cap {int(SNAPPY_ADAPTIVE_PRESSURE_MAX_MB)})",
+                "Worker will not trim until near-OOM.",
+                "Clear MSY_ADAPTIVE_RSS_PRESSURE env override on Railway.",
+            )
+    except (TypeError, ValueError):
+        pass
+
+    # Queue canary — tiny JSON delayed = Max CP / rebuild monopoly.
+    try:
+        pms = pulse.get("client_version_ms")
+        if pms is not None and int(pms) >= SNAPPY_PROBE_BAD_MS:
+            add(
+                "critical",
+                "queue_saturated",
+                f"/api/client_version {pms} ms (queue canary)",
+                "Tiny endpoint delayed — gthread worker saturated (often Max CP / cold rebuild).",
+                "Restart Railway. Confirm Max CP slots=1 under mid RSS; do not add workers.",
+            )
+        elif pms is not None and int(pms) >= SNAPPY_PROBE_WARN_MS:
+            add(
+                "warn",
+                "queue_elevated",
+                f"/api/client_version {pms} ms — queue climbing",
+                "Early signal before browse looks dead.",
+                "Watch Max CP in_flight + RSS. Restart if next pulse stays elevated.",
             )
     except (TypeError, ValueError):
         pass

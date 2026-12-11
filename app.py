@@ -22036,10 +22036,11 @@ def _boot_secondary_prewarm_wait(label, *, max_wait_s=90.0, poll_s=2.5):
             band = _msr_pw.adaptive_band_for(rss, rpm)
         except Exception:
             return False
-        # Calm enough: below pressure RSS and not in a request storm.
-        rss_ok = rss is None or float(rss) < press
-        rpm_ok = rpm < 80
-        if band != 'pressure' and rss_ok and (rpm_ok or (rss is not None and float(rss) < mid)):
+        # Only warm when truly calm — mid/pressure + high RSS used to still pass
+        # because press≈3200, so ~3GB deploy spikes stacked timeline/BSP on the worker.
+        rss_ok = rss is None or float(rss) < float(mid)
+        rpm_ok = rpm < 60
+        if band == 'calm' and rss_ok and rpm_ok:
             waited = time.time() - t0
             if waited >= 0.5:
                 print(
@@ -23450,42 +23451,47 @@ def health_check():
         mem['maxcp'] = _maxcp_status()
     except Exception:
         pass
-    # Matrix decoded-board eviction lives in pressure_trim_aux_caches (adaptive tick),
-    # not on /health — Railway probes must stay cheap under GIL pressure (Dec 2026).
+    # Body-cache + worker counts must always run (were wrongly indented under the
+    # maxcp `except`, so they only appeared when _maxcp_status raised — Dec 2026).
+    # Matrix decoded-board eviction stays in pressure_trim_aux_caches (adaptive tick),
+    # not on /health — Railway probes must stay cheap under GIL pressure.
+    try:
         mem['api_cache_keys'] = len(_api_cache)
-        try:
-            with _HTTP_JSON_BODY_CACHE_LOCK:
-                mem['http_json_body_cache_keys'] = len(_HTTP_JSON_BODY_CACHE)
-                mem['http_json_detail_body_cache_keys'] = len(_HTTP_JSON_DETAIL_BODY_CACHE)
-            _bc = _http_json_body_cache_stats()
-            mem['http_json_body_cache_mb'] = round((_bc.get('body_bytes') or 0) / (1024 * 1024), 2)
-            mem['http_json_detail_body_cache_mb'] = round((_bc.get('detail_bytes') or 0) / (1024 * 1024), 2)
-            mem['http_json_body_cache_budget_mb'] = round((_bc.get('body_budget') or 0) / (1024 * 1024), 2)
-            mem['http_json_detail_body_budget_mb'] = round(
-                (_HTTP_JSON_DETAIL_BODY_BUDGET or 0) / (1024 * 1024), 2
-            )
-            _dh = _http_json_detail_body_hit_stats()
-            mem['http_json_detail_body_hits'] = _dh.get('hits')
-            mem['http_json_detail_body_misses'] = _dh.get('misses')
-            mem['http_json_detail_body_hit_rate'] = _dh.get('hit_rate')
-        except Exception:
-            pass
-        # Perf bar / watchdog: configured gunicorn workers (Procfile sets GGEN_GUNICORN_WORKERS).
-        # /health RSS is per-worker; estimated container RSS ≈ workers × rss_mb.
-        try:
-            _gw = int(os.environ.get('GGEN_GUNICORN_WORKERS') or '0')
-        except (TypeError, ValueError):
-            _gw = 0
-        if _gw <= 0:
-            # Match Procfile/railway.toml default (workers 2) on Railway when env not yet set.
-            _gw = 2 if os.environ.get('RAILWAY_ENVIRONMENT') else 1
-        mem['gunicorn_workers'] = _gw
-        try:
-            _rss = float(mem.get('rss_mb') or 0)
-        except (TypeError, ValueError):
-            _rss = 0.0
-        if _rss > 0 and _gw > 0:
-            mem['rss_container_est_mb'] = round(_rss * _gw, 1)
+    except Exception:
+        pass
+    try:
+        with _HTTP_JSON_BODY_CACHE_LOCK:
+            mem['http_json_body_cache_keys'] = len(_HTTP_JSON_BODY_CACHE)
+            mem['http_json_detail_body_cache_keys'] = len(_HTTP_JSON_DETAIL_BODY_CACHE)
+        _bc = _http_json_body_cache_stats()
+        mem['http_json_body_cache_mb'] = round((_bc.get('body_bytes') or 0) / (1024 * 1024), 2)
+        mem['http_json_detail_body_cache_mb'] = round((_bc.get('detail_bytes') or 0) / (1024 * 1024), 2)
+        mem['http_json_body_cache_budget_mb'] = round((_bc.get('body_budget') or 0) / (1024 * 1024), 2)
+        mem['http_json_detail_body_budget_mb'] = round(
+            (_HTTP_JSON_DETAIL_BODY_BUDGET or 0) / (1024 * 1024), 2
+        )
+        _dh = _http_json_detail_body_hit_stats()
+        mem['http_json_detail_body_hits'] = _dh.get('hits')
+        mem['http_json_detail_body_misses'] = _dh.get('misses')
+        mem['http_json_detail_body_hit_rate'] = _dh.get('hit_rate')
+    except Exception:
+        pass
+    # Perf bar / watchdog: configured gunicorn workers (Procfile sets GGEN_GUNICORN_WORKERS).
+    # /health RSS is per-worker; estimated container RSS ≈ workers × rss_mb.
+    try:
+        _gw = int(os.environ.get('GGEN_GUNICORN_WORKERS') or '0')
+    except (TypeError, ValueError):
+        _gw = 0
+    if _gw <= 0:
+        # Match Procfile/railway.toml default (workers 2) on Railway when env not yet set.
+        _gw = 2 if os.environ.get('RAILWAY_ENVIRONMENT') else 1
+    mem['gunicorn_workers'] = _gw
+    try:
+        _rss = float(mem.get('rss_mb') or 0)
+    except (TypeError, ValueError):
+        _rss = 0.0
+    if _rss > 0 and _gw > 0:
+        mem['rss_container_est_mb'] = round(_rss * _gw, 1)
     payload = {
         'ok': True,
         'booting': False,
@@ -45211,7 +45217,7 @@ def _maxcp_rss_shed_threshold_mb():
 
 
 def _maxcp_effective_slots():
-    """Live slot budget: cap normally; 1 when adaptive band is pressure / RSS hot."""
+    """Live slot budget: cap normally; 1 when mid/pressure or RSS past mid (GIL-heavy)."""
     cap = int(_MAXCP_CONCURRENCY_CAP)
     try:
         import meta_synergy_rank as _msr_mc
@@ -45219,10 +45225,14 @@ def _maxcp_effective_slots():
         rpm = int(_msr_mc._adaptive_requests_per_min() or 0)
         band = _msr_mc.adaptive_band_for(rss, rpm)
         try:
-            _mid, press = _msr_mc.effective_adaptive_rss_thresholds()
+            mid, press = _msr_mc.effective_adaptive_rss_thresholds()
         except Exception:
-            press = float(getattr(_msr_mc, '_ADAPTIVE_RSS_PRESSURE_MB', 1450) or 1450)
-        if band == 'pressure' or (rss is not None and float(rss) >= press):
+            mid = float(getattr(_msr_mc, '_ADAPTIVE_RSS_MID_MB', 1450) or 1450)
+            press = float(getattr(_msr_mc, '_ADAPTIVE_RSS_PRESSURE_MB', 1900) or 1900)
+        # Two concurrent Max CP builds on a hot worker starve browse (Dec 2026).
+        if band in ('mid', 'pressure') or (
+            rss is not None and float(rss) >= float(mid)
+        ) or (rss is not None and float(rss) >= float(press)):
             return 1
     except Exception:
         pass
