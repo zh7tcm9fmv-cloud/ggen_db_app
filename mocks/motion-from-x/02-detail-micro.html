@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mock 02 · Detail micro</title>
+<style>
+  :root{
+    --bg:#0a0e17;--card:#1a2236;--border:#2a3654;--text:#f0f2f7;--muted:#8494ae;
+    --cyan:#00d4ff;--gold:#ffd700;--ease:cubic-bezier(0.05,0.7,0.1,1);
+    --snap:cubic-bezier(0.16,1,0.3,1);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--text)}
+  .wrap{max-width:720px;margin:0 auto;padding:24px 18px 56px}
+  a.back{color:var(--cyan);font-size:13px;text-decoration:none}
+  .kicker{margin-top:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:700}
+  h1{font-size:24px;margin:6px 0 8px}
+  .lead{color:var(--muted);font-size:14px;max-width:58ch}
+  .panel{margin-top:22px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:1px solid var(--border);background:#111827;color:var(--text);border-radius:8px;
+    padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;
+    transition:transform .12s var(--ease),border-color .2s var(--ease),background .2s var(--ease);
+  }
+  .chip:hover{border-color:rgba(0,212,255,.45)}
+  .chip:active{transform:scale(.96)}
+  .chip[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,.1);box-shadow:inset 0 0 0 1px rgba(0,212,255,.12)}
+  .lb{margin-top:18px}
+  .lb label{display:block;font-size:12px;color:var(--muted);margin-bottom:8px}
+  .lb-row{display:flex;gap:6px}
+  .lb-btn{
+    flex:1;height:36px;border-radius:8px;border:1px solid var(--border);background:#0d1321;color:var(--muted);
+    font-weight:800;cursor:pointer;position:relative;overflow:hidden;
+    transition:color .2s,border-color .2s,background .2s;
+  }
+  .lb-btn.active{color:var(--gold);border-color:rgba(255,215,0,.45);background:rgba(255,215,0,.08)}
+  .lb-btn .tick{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left center;transition:transform .28s var(--snap)}
+  .lb-btn.active .tick{transform:scaleX(1)}
+  .ranks{margin-top:18px}
+  .rank{
+    display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:6px;
+    background:#111827;border:1px solid var(--border);border-radius:10px;
+    transition:transform .28s var(--snap),opacity .22s var(--ease),border-color .2s;
+  }
+  .rank.swap-out{transform:translateY(8px);opacity:.35}
+  .rank.swap-in{animation:in .32s var(--snap)}
+  @keyframes in{from{transform:translateY(-6px);opacity:.4}to{transform:none;opacity:1}}
+  .rank .n{width:28px;font-weight:900;color:var(--cyan)}
+  .rank .name{flex:1;font-weight:700}
+  .rank .dmg{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+  .btns{margin-top:14px}
+  button.go{appearance:none;border:1px solid rgba(0,212,255,.4);background:rgba(0,212,255,.1);color:var(--cyan);border-radius:8px;padding:8px 14px;font-weight:800;font-size:12px;cursor:pointer}
+  .note{margin-top:16px;font-size:12px;color:var(--muted);border-left:3px solid var(--cyan);padding:8px 12px;background:rgba(0,0,0,.22)}
+  @media (prefers-reduced-motion:reduce){
+    .chip,.lb-btn .tick,.rank{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html">← Review hub</a>
+    <div class="kicker">Inspired by AffectUI / Motion</div>
+    <h1>Detail chrome microinteractions</h1>
+    <p class="lead">Press feedback, LB underline settle, Top 10 row reorder — Corporate timing, CSS only. No Framer on the live app.</p>
+
+    <div class="panel">
+      <div class="chips" id="chips">
+        <button type="button" class="chip" aria-pressed="true">Support Attack</button>
+        <button type="button" class="chip" aria-pressed="false">No UR</button>
+        <button type="button" class="chip" aria-pressed="false">Same Role</button>
+        <button type="button" class="chip" aria-pressed="false">Skills Off</button>
+      </div>
+
+      <div class="lb">
+        <label>Limit Break</label>
+        <div class="lb-row" id="lb">
+          <button type="button" class="lb-btn" data-lb="0">LB0<span class="tick"></span></button>
+          <button type="button" class="lb-btn" data-lb="1">LB1<span class="tick"></span></button>
+          <button type="button" class="lb-btn" data-lb="2">LB2<span class="tick"></span></button>
+          <button type="button" class="lb-btn active" data-lb="3">LB3<span class="tick"></span></button>
+        </div>
+      </div>
+
+      <div class="ranks" id="ranks">
+        <div class="rank" data-id="a"><span class="n">#1</span><span class="name">Shinn Asuka</span><span class="dmg">146,236</span></div>
+        <div class="rank" data-id="b"><span class="n">#2</span><span class="name">Banagher Links</span><span class="dmg">128,440</span></div>
+        <div class="rank" data-id="c"><span class="n">#3</span><span class="name">Mashiro Okusu</span><span class="dmg">47,067</span></div>
+      </div>
+      <div class="btns"><button type="button" class="go" id="reorder">Simulate board refresh</button></div>
+    </div>
+
+    <p class="note">Maps to existing tokens: <code>--motion-dur-quick</code>, <code>--motion-ease-snap</code>. Soft-patch Top 10 rows instead of wiping the board (same lesson as supporter LB soft update).</p>
+  </div>
+  <script>
+  document.getElementById('chips').addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b) return;
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')==='true'?'false':'true');
+  });
+  document.getElementById('lb').addEventListener('click',e=>{
+    const b=e.target.closest('.lb-btn'); if(!b) return;
+    document.querySelectorAll('.lb-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+  });
+  document.getElementById('reorder').onclick=()=>{
+    const box=document.getElementById('ranks');
+    const rows=[...box.children];
+    rows.forEach(r=>r.classList.add('swap-out'));
+    setTimeout(()=>{
+      // swap #2 and #3 for demo
+      box.appendChild(rows[0]);
+      box.insertBefore(rows[2], rows[1]);
+      box.insertBefore(rows[1], null);
+      [...box.children].forEach((r,i)=>{
+        r.classList.remove('swap-out');
+        r.classList.add('swap-in');
+        r.querySelector('.n').textContent='#'+(i+1);
+        setTimeout(()=>r.classList.remove('swap-in'),340);
+      });
+    },160);
+  };
+  </script>
+</body>
+</html>

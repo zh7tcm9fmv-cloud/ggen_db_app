@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GGen · Motion mocks (live samples)</title>
+<style>
+  :root{
+    --bg:#0a0e17;--card:#1a2236;--border:#2a3654;--text:#f0f2f7;--muted:#8494ae;
+    --cyan:#00d4ff;--gold:#ffd700;--green:#2ed573;--orange:#ff9500;--red:#ff4757;
+    --ease:cubic-bezier(0.05,0.7,0.1,1);--snap:cubic-bezier(0.16,1,0.3,1);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto;padding:24px 18px 72px}
+  .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:700}
+  h1{font-size:26px;margin:8px 0 8px}
+  .lead{color:var(--muted);max-width:62ch;margin:0 0 8px;font-size:14px}
+  .src{font-size:12px;color:var(--muted);margin-bottom:28px}
+  .src a{color:var(--cyan)}
+  .block{margin:0 0 22px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 16px 18px}
+  .block h2{margin:0 0 4px;font-size:15px;color:var(--cyan)}
+  .block .why{margin:0 0 14px;font-size:12px;color:var(--muted)}
+  .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:4px;border:1px solid rgba(0,212,255,.3);color:var(--cyan);background:rgba(0,212,255,.08);margin-bottom:12px}
+  .tag.warn{border-color:rgba(255,149,0,.35);color:var(--orange);background:rgba(255,149,0,.08)}
+  button{
+    appearance:none;border:1px solid rgba(0,212,255,.4);background:rgba(0,212,255,.1);color:var(--cyan);
+    border-radius:8px;padding:8px 12px;font-weight:800;font-size:12px;cursor:pointer;
+  }
+  button:hover{background:rgba(0,212,255,.18)}
+  button.ghost{border-color:var(--border);background:transparent;color:var(--muted)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  /* 01 countup */
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid rgba(42,54,84,.65)}
+  .row:last-of-type{border-bottom:0}
+  .lab{font-size:12px;color:var(--muted)}
+  .val{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px}
+  .val.dmg{color:var(--cyan);font-size:28px}
+  .val.pct{color:var(--green)}
+  .flash{animation:pop .28s var(--ease)}
+  @keyframes pop{from{transform:scale(1.06);opacity:.65}to{transform:scale(1);opacity:1}}
+  /* 02 chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:1px solid var(--border);background:#111827;color:var(--text);border-radius:8px;
+    padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;
+    transition:transform .12s var(--ease),border-color .2s,background .2s;
+  }
+  .chip:active{transform:scale(.96)}
+  .chip[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,.1)}
+  .lb-row{display:flex;gap:6px;margin-top:12px}
+  .lb-btn{
+    flex:1;height:34px;border-radius:8px;border:1px solid var(--border);background:#0d1321;color:var(--muted);
+    font-weight:800;cursor:pointer;position:relative;overflow:hidden;font-size:12px;
+  }
+  .lb-btn.active{color:var(--gold);border-color:rgba(255,215,0,.45);background:rgba(255,215,0,.08)}
+  .lb-btn .tick{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .28s var(--snap)}
+  .lb-btn.active .tick{transform:scaleX(1)}
+  .ranks{margin-top:12px}
+  .rank{
+    display:flex;align-items:center;gap:10px;padding:9px 11px;margin-bottom:6px;
+    background:#111827;border:1px solid var(--border);border-radius:10px;
+    transition:transform .28s var(--snap),opacity .2s;
+  }
+  .rank.swap-out{transform:translateY(8px);opacity:.35}
+  .rank.swap-in{animation:in .32s var(--snap)}
+  @keyframes in{from{transform:translateY(-6px);opacity:.4}to{transform:none;opacity:1}}
+  .rank .n{width:26px;font-weight:900;color:var(--cyan);font-size:13px}
+  .rank .name{flex:1;font-weight:700;font-size:13px}
+  .rank .dmg{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
+  /* 03 pipeline */
+  svg{width:100%;height:auto;display:block}
+  .node{fill:#111827;stroke:var(--border);stroke-width:1.5}
+  .node.active{stroke:var(--cyan)}
+  .labt{fill:var(--text);font-size:11px;font-weight:700;font-family:system-ui,sans-serif}
+  .subt{fill:var(--muted);font-size:9px;font-family:system-ui,sans-serif}
+  .flow{stroke:rgba(0,212,255,.35);stroke-width:2;fill:none;stroke-dasharray:6 6}
+  .flow.run{animation:dash 1.1s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-24}}
+  .readout{margin-top:8px;font-size:13px;color:var(--muted)}
+  .readout b{color:var(--cyan)}
+  /* 04 promo */
+  .stage{
+    position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--border);
+    background:#0d1524;min-height:200px;padding:22px 18px;
+  }
+  .stage::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 18% 0%,rgba(0,212,255,.14),transparent 55%)}
+  .badge,.title,.sub,.cta{opacity:0;transform:translateY(12px);position:relative}
+  .stage.is-on .badge,.stage.is-on .title,.stage.is-on .sub,.stage.is-on .cta{animation:rise .48s var(--ease) forwards}
+  .stage.is-on .title{animation-delay:.08s}
+  .stage.is-on .sub{animation-delay:.16s}
+  .stage.is-on .cta{animation-delay:.26s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .badge{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--gold);border:1px solid rgba(255,215,0,.35);padding:4px 8px;border-radius:4px;background:rgba(255,215,0,.08)}
+  .title{margin:12px 0 6px;font-size:22px;font-weight:900;color:var(--cyan)}
+  .sub{margin:0;color:var(--muted);font-size:13px;max-width:42ch}
+  .cta{margin-top:14px;display:inline-flex;border:1px solid rgba(0,212,255,.45);background:rgba(0,212,255,.12);color:var(--cyan);border-radius:8px;padding:9px 14px;font-weight:800;font-size:12px;cursor:pointer}
+  .note{margin-top:20px;padding:12px 14px;border-left:3px solid var(--cyan);background:rgba(0,0,0,.25);font-size:12px;color:var(--muted)}
+  @media (prefers-reduced-motion:reduce){
+    .flash,.rank,.flow.run,.badge,.title,.sub,.cta{animation:none!important}
+    .badge,.title,.sub,.cta{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="kicker">Live samples · open in browser (not Cursor preview as source)</div>
+    <h1>Motion ideas for GGen</h1>
+    <p class="lead">Click the buttons below — each block is an interactive sample. Patterns from the X posts, styled to our HUD.</p>
+    <p class="src">
+      <a href="https://x.com/maxinspo/status/2132094639792423271" target="_blank" rel="noopener">@maxinspo</a> ·
+      <a href="https://x.com/Hartdrawss/status/2131758675211468849" target="_blank" rel="noopener">@Hartdrawss</a>
+    </p>
+
+    <!-- 01 -->
+    <section class="block">
+      <span class="tag">01 · HIGH FIT · Ola / Anime number tween</span>
+      <h2>Damage / % count-up</h2>
+      <p class="why">When /cal or Top 10 refreshes, numbers settle instead of hard-cutting.</p>
+      <div class="row"><span class="lab">Super Crit damage</span><span class="val dmg" id="dmg">87,355</span></div>
+      <div class="row"><span class="lab">Weapon power from effects</span><span class="val pct" id="wp">+9%</span></div>
+      <div class="btns">
+        <button type="button" id="btnSwap">Recalc (new damage)</button>
+        <button type="button" id="btnHigh">Vigor → Super (+17%)</button>
+        <button type="button" class="ghost" id="btnReset">Reset</button>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="block">
+      <span class="tag">02 · HIGH FIT · AffectUI / Motion micro</span>
+      <h2>Detail chrome</h2>
+      <p class="why">Press chips, LB underline settle, soft Top 10 reorder.</p>
+      <div class="chips" id="chips">
+        <button type="button" class="chip" aria-pressed="true">Support Attack</button>
+        <button type="button" class="chip" aria-pressed="false">No UR</button>
+        <button type="button" class="chip" aria-pressed="false">Same Role</button>
+      </div>
+      <div class="lb-row" id="lb">
+        <button type="button" class="lb-btn" data-lb="0">LB0<span class="tick"></span></button>
+        <button type="button" class="lb-btn" data-lb="1">LB1<span class="tick"></span></button>
+        <button type="button" class="lb-btn" data-lb="2">LB2<span class="tick"></span></button>
+        <button type="button" class="lb-btn active" data-lb="3">LB3<span class="tick"></span></button>
+      </div>
+      <div class="ranks" id="ranks">
+        <div class="rank"><span class="n">#1</span><span class="name">Shinn Asuka</span><span class="dmg">146,236</span></div>
+        <div class="rank"><span class="n">#2</span><span class="name">Banagher Links</span><span class="dmg">128,440</span></div>
+        <div class="rank"><span class="n">#3</span><span class="name">Mashiro Okusu</span><span class="dmg">47,067</span></div>
+      </div>
+      <div class="btns"><button type="button" id="reorder">Simulate board refresh</button></div>
+    </section>
+
+    <!-- 03 -->
+    <section class="block">
+      <span class="tag warn">03 · MAYBE · Konva idea as SVG</span>
+      <h2>Combat pipeline</h2>
+      <p class="why">Battle Stats as a flowing board — no canvas library.</p>
+      <svg viewBox="0 0 760 160" role="img" aria-label="Damage pipeline">
+        <path id="path" class="flow" d="M100 80 H200 M240 80 H340 M380 80 H480 M520 80 H620"/>
+        <g class="stage" data-i="0"><rect class="node" x="20" y="40" width="80" height="80" rx="10"/><text class="labt" x="60" y="78" text-anchor="middle">MS ATK</text><text class="subt" x="60" y="96" text-anchor="middle">12,480</text></g>
+        <g class="stage" data-i="1"><rect class="node" x="160" y="40" width="80" height="80" rx="10"/><text class="labt" x="200" y="78" text-anchor="middle">Weapon</text><text class="subt" x="200" y="96" text-anchor="middle">7,455</text></g>
+        <g class="stage" data-i="2"><rect class="node" x="300" y="40" width="80" height="80" rx="10"/><text class="labt" x="340" y="78" text-anchor="middle">Traits</text><text class="subt" x="340" y="96" text-anchor="middle">+9%</text></g>
+        <g class="stage" data-i="3"><rect class="node" x="440" y="40" width="80" height="80" rx="10"/><text class="labt" x="480" y="78" text-anchor="middle">Vigor</text><text class="subt" x="480" y="96" text-anchor="middle">High</text></g>
+        <g class="stage" data-i="4"><rect class="node" x="580" y="40" width="100" height="80" rx="10"/><text class="labt" x="630" y="78" text-anchor="middle">Final</text><text class="subt" x="630" y="96" text-anchor="middle">87,355</text></g>
+      </svg>
+      <div class="readout">Active: <b id="stageName">Idle</b></div>
+      <div class="btns">
+        <button type="button" id="play">Play pipeline</button>
+        <button type="button" class="ghost" id="stop">Stop</button>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="block">
+      <span class="tag warn">04 · PROMO ONLY · Lottie-feel CSS</span>
+      <h2>What’s New stage entrance</h2>
+      <p class="why">Staggered HUD reveal — never on browse rows.</p>
+      <div class="stage" id="promo">
+        <div class="badge">WHAT’S NEW</div>
+        <div class="title">Domination season</div>
+        <p class="sub">Outpost grades · Citadel waves · Challenge Point — mock copy only.</p>
+        <button type="button" class="cta">Open notes</button>
+      </div>
+      <div class="btns">
+        <button type="button" id="replay">Replay entrance</button>
+        <button type="button" class="ghost" id="resetPromo">Reset</button>
+      </div>
+    </section>
+
+    <p class="note">If Cursor opened this as code, use the browser window that launched, or double-click this file in Explorer. Prefer / reject each sample (#1–#4) and I’ll implement only the keepers.</p>
+  </div>
+  <script>
+  function easeOutCubic(t){return 1-Math.pow(1-t,3)}
+  function tweenNumber(el, from, to, ms, fmt){
+    const t0=performance.now();
+    function frame(now){
+      const p=Math.min(1,(now-t0)/ms);
+      el.textContent=fmt(from+(to-from)*easeOutCubic(p));
+      if(p<1)requestAnimationFrame(frame);
+      else{el.textContent=fmt(to);el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+    }
+    requestAnimationFrame(frame);
+  }
+  const fmtInt=n=>Math.round(n).toLocaleString('en-US');
+  const fmtPct=n=>'+'+Math.round(n)+'%';
+  let dmg=87355, wp=9;
+  const elD=document.getElementById('dmg'), elW=document.getElementById('wp');
+  document.getElementById('btnSwap').onclick=()=>{const n=146236;tweenNumber(elD,dmg,n,420,fmtInt);dmg=n};
+  document.getElementById('btnHigh').onclick=()=>{
+    tweenNumber(elW,wp,17,380,fmtPct);wp=17;
+    const n=Math.round(dmg*1.08);tweenNumber(elD,dmg,n,420,fmtInt);dmg=n;
+  };
+  document.getElementById('btnReset').onclick=()=>{
+    tweenNumber(elD,dmg,87355,360,fmtInt);dmg=87355;
+    tweenNumber(elW,wp,9,360,fmtPct);wp=9;
+  };
+
+  document.getElementById('chips').onclick=e=>{
+    const b=e.target.closest('.chip'); if(!b) return;
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')==='true'?'false':'true');
+  };
+  document.getElementById('lb').onclick=e=>{
+    const b=e.target.closest('.lb-btn'); if(!b) return;
+    document.querySelectorAll('.lb-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+  };
+  document.getElementById('reorder').onclick=()=>{
+    const box=document.getElementById('ranks');
+    const rows=[...box.children];
+    rows.forEach(r=>r.classList.add('swap-out'));
+    setTimeout(()=>{
+      box.insertBefore(rows[2], rows[1]);
+      box.appendChild(rows[1]);
+      [...box.children].forEach((r,i)=>{
+        r.classList.remove('swap-out'); r.classList.add('swap-in');
+        r.querySelector('.n').textContent='#'+(i+1);
+        setTimeout(()=>r.classList.remove('swap-in'),340);
+      });
+    },160);
+  };
+
+  const names=['MS ATK','Weapon','Traits','Vigor','Final'];
+  const nodes=[...document.querySelectorAll('.stage .node')];
+  const path=document.getElementById('path');
+  const label=document.getElementById('stageName');
+  let timer=null;
+  function clearPipe(){nodes.forEach(n=>n.classList.remove('active'));path.classList.remove('run');label.textContent='Idle'}
+  document.getElementById('stop').onclick=()=>{clearInterval(timer);timer=null;clearPipe()};
+  document.getElementById('play').onclick=()=>{
+    clearInterval(timer);clearPipe(); let i=-1; path.classList.add('run');
+    timer=setInterval(()=>{
+      i++; nodes.forEach(n=>n.classList.remove('active'));
+      if(i>=names.length){clearInterval(timer);timer=null;path.classList.remove('run');label.textContent='Done';return}
+      nodes[i].classList.add('active'); label.textContent=names[i];
+    },520);
+  };
+
+  const promo=document.getElementById('promo');
+  function playPromo(){promo.classList.remove('is-on');void promo.offsetWidth;promo.classList.add('is-on')}
+  document.getElementById('replay').onclick=playPromo;
+  document.getElementById('resetPromo').onclick=()=>promo.classList.remove('is-on');
+  playPromo();
+  </script>
+</body>
+</html>

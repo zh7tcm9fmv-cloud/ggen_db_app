@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GGen · Theme directions (review)</title>
+<style>
+  /* Shared structure — themes swap via [data-theme] */
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#07090f;color:#eee;line-height:1.45}
+  .page{max-width:1100px;margin:0 auto;padding:20px 16px 64px}
+  .intro .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7dd3fc;font-weight:700}
+  .intro h1{font-size:24px;margin:8px 0 6px}
+  .intro p{margin:0 0 18px;color:#9aa6bc;font-size:14px;max-width:60ch}
+  .picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;position:sticky;top:0;z-index:5;padding:10px 0;background:linear-gradient(#07090f 70%,transparent)}
+  .picker button{
+    appearance:none;border:1px solid #2a3654;background:#121826;color:#c8d0e0;border-radius:999px;
+    padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;
+  }
+  .picker button[aria-pressed="true"]{border-color:#00d4ff;color:#00d4ff;background:rgba(0,212,255,.1)}
+  .hint{font-size:12px;color:#8494ae;margin-bottom:14px}
+
+  /* ===== Theme tokens ===== */
+  .shell{
+    --bg: #0a0e17;
+    --bg2: #111827;
+    --card: #1a2236;
+    --card2: #1f2a42;
+    --border: #2a3654;
+    --text: #f0f2f7;
+    --muted: #8494ae;
+    --accent: #00d4ff;
+    --accent2: #ffd700;
+    --wash: rgba(0,212,255,.06);
+    --hero-glow: rgba(0,212,255,.08);
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    background:var(--bg);
+    color:var(--text);
+    box-shadow:0 12px 40px rgba(0,0,0,.35);
+  }
+  .shell[data-theme="current"]{/* defaults */}
+  .shell[data-theme="anniversary"]{
+    --bg:#061018;--bg2:#0a1a28;--card:#0f2436;--card2:#143048;
+    --border:#1e4a66;--text:#e8f7ff;--muted:#7aa8c0;
+    --accent:#00d9ff;--accent2:#ffd400;
+    --wash:rgba(0,217,255,.08);--hero-glow:rgba(0,140,255,.14);
+  }
+  .shell[data-theme="oled"]{
+    --bg:#000000;--bg2:#0a0a0a;--card:#121212;--card2:#1a1a1a;
+    --border:#2a2a2a;--text:#f5f5f5;--muted:#8a8a8a;
+    --accent:#5eead4;--accent2:#fbbf24;
+    --wash:rgba(94,234,212,.06);--hero-glow:rgba(94,234,212,.07);
+  }
+  .shell[data-theme="prestige"]{
+    --bg:#0c0a08;--bg2:#16120e;--card:#1c1812;--card2:#262018;
+    --border:#3d3426;--text:#f7f1e6;--muted:#a89880;
+    --accent:#e8c56a;--accent2:#00d4ff;
+    --wash:rgba(232,197,106,.07);--hero-glow:rgba(232,197,106,.1);
+  }
+  .shell[data-theme="steel"]{
+    --bg:#0e1218;--bg2:#151b24;--card:#1a222d;--card2:#222b38;
+    --border:#3a4558;--text:#eef2f7;--muted:#8b97ab;
+    --accent:#7aa2ff;--accent2:#9ae6b4;
+    --wash:rgba(122,162,255,.07);--hero-glow:rgba(122,162,255,.1);
+  }
+  .shell[data-theme="soft"]{
+    --bg:#10141c;--bg2:#171d28;--card:#1e2633;--card2:#252e3d;
+    --border:#334155;--text:#f1f5f9;--muted:#94a3b8;
+    --accent:#38bdf8;--accent2:#f472b6;
+    --wash:rgba(56,189,248,.06);--hero-glow:rgba(56,189,248,.08);
+  }
+
+  .topbar{
+    display:flex;align-items:center;gap:12px;padding:12px 14px;
+    background:var(--bg2);border-bottom:1px solid var(--border);
+  }
+  .brand{font-weight:900;letter-spacing:.02em;color:var(--accent);font-size:15px;white-space:nowrap}
+  .nav{display:flex;gap:4px;flex-wrap:wrap;flex:1;min-width:0}
+  .nav span{
+    font-size:11px;font-weight:700;padding:6px 9px;border-radius:6px;color:var(--muted);cursor:default;
+  }
+  .nav span.on{color:var(--accent);background:var(--wash);box-shadow:inset 0 -2px 0 var(--accent)}
+  .search{
+    margin-left:auto;height:32px;min-width:120px;max-width:180px;flex:1;
+    border-radius:8px;border:1px solid var(--border);background:var(--bg);
+    color:var(--muted);font-size:11px;padding:0 10px;display:flex;align-items:center;
+  }
+
+  .hero{
+    padding:18px 14px 14px;
+    background:
+      radial-gradient(ellipse at 15% 0%, var(--hero-glow), transparent 55%),
+      var(--bg);
+    border-bottom:1px solid var(--border);
+  }
+  .hero .eyebrow{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);font-weight:800}
+  .hero h2{margin:6px 0 4px;font-size:20px;font-weight:900}
+  .hero p{margin:0;font-size:12px;color:var(--muted);max-width:46ch}
+
+  .filters{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px;border-bottom:1px solid var(--border);background:var(--bg2)}
+  .chip{
+    font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;
+    border:1px solid var(--border);color:var(--muted);background:var(--card);
+  }
+  .chip.on{border-color:var(--accent);color:var(--accent);background:var(--wash)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px;background:var(--bg)}
+  @media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px;
+    transition:border-color .15s,background .15s;
+  }
+  .card:hover{border-color:var(--accent);background:var(--card2)}
+  .thumb{
+    aspect-ratio:1;border-radius:8px;margin-bottom:8px;
+    background:
+      linear-gradient(145deg, var(--wash), transparent 60%),
+      repeating-linear-gradient(135deg, var(--card2) 0 8px, var(--card) 8px 16px);
+    border:1px solid var(--border);position:relative;
+  }
+  .thumb .rarity{
+    position:absolute;left:6px;bottom:6px;font-size:9px;font-weight:900;
+    padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.55);color:var(--accent2);
+    border:1px solid color-mix(in srgb, var(--accent2) 40%, transparent);
+  }
+  .card .name{font-size:12px;font-weight:800;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .meta{font-size:10px;color:var(--muted)}
+
+  .detail{
+    display:grid;grid-template-columns:120px 1fr;gap:12px;padding:14px;
+    border-top:1px solid var(--border);background:var(--bg2);
+  }
+  .portrait{
+    aspect-ratio:3/4;border-radius:10px;border:1px solid var(--border);
+    background:
+      radial-gradient(circle at 40% 30%, var(--hero-glow), transparent 55%),
+      var(--card);
+  }
+  .detail h3{margin:0 0 6px;font-size:16px;font-weight:900}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .tag{
+    height:20px;display:inline-flex;align-items:center;padding:0 8px;border-radius:4px;
+    font-size:10px;font-weight:800;background:var(--card);border:1px solid var(--border);color:var(--accent);
+  }
+  .statrow{display:flex;gap:8px;flex-wrap:wrap}
+  .stat{
+    flex:1;min-width:70px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px;
+  }
+  .stat b{display:block;font-size:10px;color:var(--muted);font-weight:700}
+  .stat span{font-size:14px;font-weight:900;color:var(--text);font-variant-numeric:tabular-nums}
+
+  .caption{margin-top:12px;font-size:12px;color:#8494ae}
+  .caption strong{color:#c8d4e8}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="intro">
+      <div class="k">Theme review · look only · fonts unchanged</div>
+      <h1>Pick a visual direction</h1>
+      <p>Same layout chrome (nav / filters / cards / detail). Only colors, surfaces, and accent personality change. Click a theme below — the preview updates live.</p>
+    </div>
+
+    <div class="picker" id="picker" role="group" aria-label="Theme">
+      <button type="button" data-theme="current" aria-pressed="true">A · Current cyan</button>
+      <button type="button" data-theme="anniversary" aria-pressed="false">B · 1.5 Anniversary</button>
+      <button type="button" data-theme="oled" aria-pressed="false">C · OLED teal</button>
+      <button type="button" data-theme="prestige" aria-pressed="false">D · Prestige gold</button>
+      <button type="button" data-theme="steel" aria-pressed="false">E · Steel blue</button>
+      <button type="button" data-theme="soft" aria-pressed="false">F · Soft sky</button>
+    </div>
+    <p class="hint" id="hint">A · Current — production look (cyan / navy HUD).</p>
+
+    <div class="shell" id="shell" data-theme="current">
+      <div class="topbar">
+        <div class="brand">GGen Eternal DB</div>
+        <div class="nav">
+          <span class="on">Units</span>
+          <span>Characters</span>
+          <span>Supporters</span>
+          <span>/cal</span>
+          <span>/tl</span>
+        </div>
+        <div class="search">Search name or ID…</div>
+      </div>
+      <div class="hero">
+        <div class="eyebrow">Browse · Attack Type</div>
+        <h2>Units</h2>
+        <p>Theme mock only — portraits are placeholders. Judging color, contrast, and chrome feel.</p>
+      </div>
+      <div class="filters">
+        <span class="chip on">UR</span>
+        <span class="chip">SSR</span>
+        <span class="chip on">Attack</span>
+        <span class="chip">Support</span>
+        <span class="chip">Beam</span>
+        <span class="chip">EX only</span>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="thumb"><span class="rarity">UR</span></div><p class="name">Unicorn Gundam (EX)</p><p class="meta">Attack · UC</p></div>
+        <div class="card"><div class="thumb"><span class="rarity">UR</span></div><p class="name">Nu Gundam (EX)</p><p class="meta">Attack · CCA</p></div>
+        <div class="card"><div class="thumb"><span class="rarity">SSR</span></div><p class="name">Sazabi</p><p class="meta">Durability · CCA</p></div>
+        <div class="card"><div class="thumb"><span class="rarity">UR</span></div><p class="name">Nightingale (EX)</p><p class="meta">Attack · CCA</p></div>
+        <div class="card"><div class="thumb"><span class="rarity">UR</span></div><p class="name">Over.on (EX)</p><p class="meta">Attack · Over.on</p></div>
+        <div class="card"><div class="thumb"><span class="rarity">SSR</span></div><p class="name">Penelope</p><p class="meta">Attack · Hathaway</p></div>
+      </div>
+      <div class="detail">
+        <div class="portrait" aria-hidden="true"></div>
+        <div>
+          <h3>Unicorn Gundam (Destroy Mode)</h3>
+          <div class="tags">
+            <span class="tag">SERIES · UC</span>
+            <span class="tag">TAG · Newtype</span>
+            <span class="tag">TYPE · Attack</span>
+          </div>
+          <div class="statrow">
+            <div class="stat"><b>HP</b><span>28,400</span></div>
+            <div class="stat"><b>ATK</b><span>12,480</span></div>
+            <div class="stat"><b>DEF</b><span>9,220</span></div>
+            <div class="stat"><b>CP</b><span>18,960</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="caption" id="cap">
+      <strong>A · Current cyan</strong> — keep as baseline. Reply with a letter (B–F) or “blend A+D” etc. Fonts stay locked either way.
+    </p>
+  </div>
+  <script>
+  const copy={
+    current:{hint:'A · Current — production look (cyan / navy HUD).',cap:'<strong>A · Current cyan</strong> — keep as baseline. Reply with a letter (B–F) or “blend A+D” etc. Fonts stay locked either way.'},
+    anniversary:{hint:'B · 1.5 Anniversary — deeper blue stage, campaign cyan + gold (from Bandai 1.5 page).',cap:'<strong>B · 1.5 Anniversary</strong> — more “event microsite” atmosphere on the same DB chrome.'},
+    oled:{hint:'C · OLED teal — true black surfaces, mint accent, lower blue cast.',cap:'<strong>C · OLED teal</strong> — phone-friendly blacks; accent shifts off pure cyan.'},
+    prestige:{hint:'D · Prestige gold — warm charcoal, gold primary, cyan secondary (ML / UR feel).',cap:'<strong>D · Prestige gold</strong> — luxury/competition tone; good if you want Master League energy sitewide.'},
+    steel:{hint:'E · Steel blue — cooler grey-blue HUD, softer cyan → periwinkle.',cap:'<strong>E · Steel blue</strong> — tactical / cockpit, less neon.'},
+    soft:{hint:'F · Soft sky — slightly lifted surfaces, sky accent + pink secondary (lighter modern).',cap:'<strong>F · Soft sky</strong> — less heavy “game client”; more product UI.'}
+  };
+  const shell=document.getElementById('shell');
+  const hint=document.getElementById('hint');
+  const cap=document.getElementById('cap');
+  document.getElementById('picker').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-theme]'); if(!b) return;
+    const t=b.dataset.theme;
+    document.querySelectorAll('#picker button').forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false'));
+    shell.setAttribute('data-theme', t);
+    hint.textContent=copy[t].hint;
+    cap.innerHTML=copy[t].cap;
+  });
+  </script>
+</body>
+</html>

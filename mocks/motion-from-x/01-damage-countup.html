@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mock 01 · Damage count-up</title>
+<style>
+  :root{
+    --bg:#0a0e17;--card:#1a2236;--border:#2a3654;--text:#f0f2f7;--muted:#8494ae;
+    --cyan:#00d4ff;--gold:#ffd700;--green:#2ed573;--ease:cubic-bezier(0.05,0.7,0.1,1);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--text)}
+  .wrap{max-width:720px;margin:0 auto;padding:24px 18px 56px}
+  a.back{color:var(--cyan);font-size:13px;text-decoration:none}
+  .kicker{margin-top:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:700}
+  h1{font-size:24px;margin:6px 0 8px}
+  .lead{color:var(--muted);font-size:14px;max-width:58ch}
+  .panel{margin-top:22px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid rgba(42,54,84,.7)}
+  .row:last-child{border-bottom:0}
+  .lab{font-size:13px;color:var(--muted)}
+  .val{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px;color:var(--text);letter-spacing:.02em}
+  .val.dmg{color:var(--cyan);font-size:32px}
+  .val.pct{color:var(--green)}
+  .val.gold{color:var(--gold)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  button{appearance:none;border:1px solid rgba(0,212,255,.4);background:rgba(0,212,255,.1);color:var(--cyan);border-radius:8px;padding:8px 14px;font-weight:800;font-size:12px;cursor:pointer}
+  button:hover{background:rgba(0,212,255,.18)}
+  button.ghost{border-color:var(--border);background:transparent;color:var(--muted)}
+  .note{margin-top:16px;font-size:12px;color:var(--muted);border-left:3px solid var(--cyan);padding:8px 12px;background:rgba(0,0,0,.22)}
+  .flash{animation:pop .28s var(--ease)}
+  @keyframes pop{from{transform:scale(1.06);opacity:.7}to{transform:scale(1);opacity:1}}
+  @media (prefers-reduced-motion:reduce){.flash{animation:none}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html">← Review hub</a>
+    <div class="kicker">Inspired by Ola / Shifty / Anime</div>
+    <h1>Damage &amp; % count-up</h1>
+    <p class="lead">When rankings or /cal recalc, numbers should settle into place — not hard-cut. Pattern only (no new npm lib).</p>
+
+    <div class="panel" id="panel">
+      <div class="row">
+        <span class="lab">Super Crit damage</span>
+        <span class="val dmg" id="dmg">87,355</span>
+      </div>
+      <div class="row">
+        <span class="lab">Weapon power from effects</span>
+        <span class="val pct" id="wp">+9%</span>
+      </div>
+      <div class="row">
+        <span class="lab">Pilot #1 score</span>
+        <span class="val gold" id="score">#1 · Shinn</span>
+      </div>
+    </div>
+
+    <div class="btns">
+      <button type="button" id="btnSwap">Recalc (new pilot)</button>
+      <button type="button" id="btnHigh">Vigor → Super</button>
+      <button type="button" class="ghost" id="btnReset">Reset</button>
+    </div>
+
+    <p class="note">
+      Ship path: ~30 lines of <code>requestAnimationFrame</code> ease-out on damage/CP/% nodes after calculateDamage.
+      Skip on prefers-reduced-motion. Never on browse list recycle.
+    </p>
+  </div>
+  <script>
+  function easeOutCubic(t){return 1-Math.pow(1-t,3)}
+  function tweenNumber(el, from, to, ms, fmt){
+    const t0=performance.now();
+    function frame(now){
+      const p=Math.min(1,(now-t0)/ms);
+      const v=from+(to-from)*easeOutCubic(p);
+      el.textContent=fmt(v);
+      if(p<1)requestAnimationFrame(frame);
+      else{el.textContent=fmt(to);el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+    }
+    requestAnimationFrame(frame);
+  }
+  const fmtInt=n=>Math.round(n).toLocaleString('en-US');
+  const fmtPct=n=>'+'+Math.round(n)+'%';
+  let dmg=87355,wp=9;
+  const elD=document.getElementById('dmg');
+  const elW=document.getElementById('wp');
+  const elS=document.getElementById('score');
+  document.getElementById('btnSwap').onclick=()=>{
+    const next=146236;
+    tweenNumber(elD,dmg,next,420,fmtInt);dmg=next;
+    elS.textContent='#1 · Shinn';
+  };
+  document.getElementById('btnHigh').onclick=()=>{
+    const next=17;
+    tweenNumber(elW,wp,next,380,fmtPct);wp=next;
+    const nextD=Math.round(dmg*1.08);
+    tweenNumber(elD,dmg,nextD,420,fmtInt);dmg=nextD;
+  };
+  document.getElementById('btnReset').onclick=()=>{
+    tweenNumber(elD,dmg,87355,360,fmtInt);dmg=87355;
+    tweenNumber(elW,wp,9,360,fmtPct);wp=9;
+    elS.textContent='#1 · Shinn';
+  };
+  </script>
+</body>
+</html>

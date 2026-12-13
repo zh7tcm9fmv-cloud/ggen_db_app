@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mock 04 · Promo stage</title>
+<style>
+  :root{
+    --bg:#0a0e17;--card:#1a2236;--border:#2a3654;--text:#f0f2f7;--muted:#8494ae;
+    --cyan:#00d4ff;--gold:#ffd700;--ease:cubic-bezier(0.05,0.7,0.1,1);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--text)}
+  .wrap{max-width:720px;margin:0 auto;padding:24px 18px 56px}
+  a.back{color:var(--cyan);font-size:13px;text-decoration:none}
+  .kicker{margin-top:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:700}
+  h1{font-size:24px;margin:6px 0 8px}
+  .lead{color:var(--muted);font-size:14px;max-width:58ch}
+  .stage{
+    margin-top:22px;position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--border);
+    background:linear-gradient(145deg,#0d1524 0%,#152038 55%,#1a2236 100%);
+    min-height:280px;padding:28px 24px;
+  }
+  .stage::before{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 20% 0%,rgba(0,212,255,.12),transparent 55%);
+  }
+  .badge,.title,.sub,.cta{opacity:0;transform:translateY(14px)}
+  .stage.is-on .badge,.stage.is-on .title,.stage.is-on .sub,.stage.is-on .cta{
+    animation:rise .48s var(--ease) forwards;
+  }
+  .stage.is-on .title{animation-delay:.08s}
+  .stage.is-on .sub{animation-delay:.16s}
+  .stage.is-on .cta{animation-delay:.26s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .badge{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--gold);border:1px solid rgba(255,215,0,.35);padding:4px 8px;border-radius:4px;background:rgba(255,215,0,.08)}
+  .title{margin:14px 0 8px;font-size:28px;font-weight:900;letter-spacing:.02em;color:var(--cyan);max-width:14ch}
+  .sub{margin:0;color:var(--muted);font-size:14px;max-width:42ch}
+  .cta{margin-top:20px;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,212,255,.45);background:rgba(0,212,255,.12);color:var(--cyan);border-radius:8px;padding:10px 16px;font-weight:800;font-size:13px;cursor:pointer}
+  .cta:hover{background:rgba(0,212,255,.2)}
+  .btns{margin-top:14px;display:flex;gap:8px}
+  button{appearance:none;border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:8px;padding:8px 14px;font-weight:800;font-size:12px;cursor:pointer}
+  button.prim{border-color:rgba(0,212,255,.4);background:rgba(0,212,255,.1);color:var(--cyan)}
+  .note{margin-top:16px;font-size:12px;color:var(--muted);border-left:3px solid var(--gold);padding:8px 12px;background:rgba(0,0,0,.22)}
+  @media (prefers-reduced-motion:reduce){
+    .badge,.title,.sub,.cta{opacity:1;transform:none;animation:none!important}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html">← Review hub</a>
+    <div class="kicker">Inspired by Lottie / Motion — promo lane only</div>
+    <h1>What’s New / campaign stage</h1>
+    <p class="lead">Staggered HUD reveal for promotional surfaces. Same class as Ko-fi playful motion — never on unit browse rows.</p>
+
+    <div class="stage" id="stage">
+      <div class="badge">WHAT’S NEW</div>
+      <h2 class="title">Domination season boards</h2>
+      <p class="sub">Outpost grades · Citadel waves · Challenge Point stamina — LANG pending, client already ships the loop.</p>
+      <button type="button" class="cta">Open dump notes</button>
+    </div>
+
+    <div class="btns">
+      <button type="button" class="prim" id="replay">Replay entrance</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+
+    <p class="note">If we want “Lottie feel” later, keep it as CSS staged reveal (or a tiny Lottie only inside promo iframes). Remotion/Blender stay for marketing video export — offline.</p>
+  </div>
+  <script>
+  const stage=document.getElementById('stage');
+  function play(){stage.classList.remove('is-on');void stage.offsetWidth;stage.classList.add('is-on')}
+  document.getElementById('replay').onclick=play;
+  document.getElementById('reset').onclick=()=>stage.classList.remove('is-on');
+  play();
+  </script>
+</body>
+</html>

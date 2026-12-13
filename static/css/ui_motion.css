@@ -553,13 +553,23 @@ input[type=range].ui-range.ui-range-snap::-moz-range-thumb{
   transform:translateX(-50%) scaleX(1);
 }
 
-/* —— Browse filter chips: CSS press only (no Motion / no browse listeners) —— */
+/* —— Chip / LB / toggle press: CSS only (Takayu 1 — confirm tap, no new colors) —— */
 .rarity-filter-btn:active,
 .role-filter-dd-btn:active,
 .stage-source-toggle-btn:active,
 .rarity-star-opt:active,
 .weapon-attr-filter-chip:active,
-.dc-picker-filter-chip:active{
+.dc-picker-filter-chip:active,
+.lb-icon-btn:active,
+.dc-lb-btn:active,
+.view-toggle-btn:active,
+.browse-filters-clear-btn:active,
+.ranking-mode-btn:active,
+.ranking-view-btn:active,
+[data-ubp-filter]:active,
+[data-ubp-board]:active,
+.msy-pilot-sac-toggle:active,
+.ubp-support-counter-btn:active{
   transform:scale(0.96);
 }
 .rarity-filter-btn.active,
@@ -1057,7 +1067,17 @@ body:not(.tm-page):not(.dm-page).nav-tabs-overlay-freeze #navTabsShell{
   .stage-source-toggle-btn:active,
   .rarity-star-opt:active,
   .weapon-attr-filter-chip:active,
-  .dc-picker-filter-chip:active{
+  .dc-picker-filter-chip:active,
+  .lb-icon-btn:active,
+  .dc-lb-btn:active,
+  .view-toggle-btn:active,
+  .browse-filters-clear-btn:active,
+  .ranking-mode-btn:active,
+  .ranking-view-btn:active,
+  [data-ubp-filter]:active,
+  [data-ubp-board]:active,
+  .msy-pilot-sac-toggle:active,
+  .ubp-support-counter-btn:active{
     transform:none;
   }
   .ggen-fx-toast,

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GGen · Takayu experience mocks (review)</title>
+<style>
+  :root{
+    --bg:#0a0e17;--bg2:#111827;--card:#1a2236;--card2:#1f2a42;--border:#2a3654;
+    --text:#f0f2f7;--muted:#8494ae;--cyan:#00d4ff;--gold:#ffd700;--green:#2ed573;--orange:#ff9500;--red:#ff4757;
+    --ease-enter:cubic-bezier(0.05,0.7,0.1,1);
+    --ease-std:cubic-bezier(0.2,0,0,1);
+    --ease-out-cubic:cubic-bezier(0.33,1,0.68,1);
+    --ease-snap:cubic-bezier(0.16,1,0.3,1);
+    --dur-quick:120ms;--dur-cross:180ms;--dur-snap:280ms;--dur-std:220ms;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+  .page{max-width:900px;margin:0 auto;padding:20px 16px 80px}
+  .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:700}
+  h1{font-size:24px;margin:8px 0 6px}
+  .lead{color:var(--muted);font-size:14px;max-width:62ch;margin:0 0 8px}
+  .src{font-size:12px;color:var(--muted);margin-bottom:20px}
+  .src a{color:var(--cyan)}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;position:sticky;top:0;z-index:5;padding:10px 0;background:linear-gradient(var(--bg) 75%,transparent)}
+  .toc a{
+    text-decoration:none;font-size:11px;font-weight:800;padding:7px 11px;border-radius:999px;
+    border:1px solid var(--border);color:var(--muted);background:var(--bg2);
+  }
+  .toc a:hover{border-color:var(--cyan);color:var(--cyan)}
+  .toc a.skip{opacity:.55;border-style:dashed}
+
+  .block{margin:0 0 20px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+  .block h2{margin:0 0 4px;font-size:16px;color:var(--cyan)}
+  .why{margin:0 0 12px;font-size:12px;color:var(--muted)}
+  .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.05em;padding:3px 8px;border-radius:4px;margin-bottom:10px;border:1px solid rgba(0,212,255,.3);color:var(--cyan);background:rgba(0,212,255,.08)}
+  .tag.park{border-color:rgba(255,71,87,.4);color:var(--red);background:rgba(255,71,87,.08)}
+  .tag.ok{border-color:rgba(46,213,115,.35);color:var(--green);background:rgba(46,213,115,.08)}
+  button.act{
+    appearance:none;border:1px solid rgba(0,212,255,.4);background:rgba(0,212,255,.1);color:var(--cyan);
+    border-radius:8px;padding:8px 12px;font-weight:800;font-size:12px;cursor:pointer;
+  }
+  button.act:hover{background:rgba(0,212,255,.18)}
+  button.ghost{border-color:var(--border);background:transparent;color:var(--muted)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+  /* parked morph */
+  .park-box{border:1px dashed rgba(255,71,87,.35);border-radius:10px;padding:12px;background:rgba(255,71,87,.04);font-size:13px;color:var(--muted)}
+  .park-box strong{color:var(--red)}
+
+  /* chips / LB */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:1px solid var(--border);background:#111827;color:var(--text);border-radius:8px;
+    padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;
+    transition:transform var(--dur-quick) var(--ease-std),border-color var(--dur-std),background var(--dur-std),color var(--dur-std);
+  }
+  .chip:active{transform:scale(.96)}
+  .chip[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,.1)}
+  .lb-row{display:flex;gap:6px;margin-top:12px}
+  .lb-btn{
+    flex:1;height:36px;border-radius:8px;border:1px solid var(--border);background:#0d1321;color:var(--muted);
+    font-weight:800;cursor:pointer;position:relative;overflow:hidden;font-size:12px;
+    transition:color var(--dur-std),border-color var(--dur-std),background var(--dur-std);
+  }
+  .lb-btn.active{color:var(--gold);border-color:rgba(255,215,0,.45);background:rgba(255,215,0,.08)}
+  .lb-btn .tick{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-snap) var(--ease-snap)}
+  .lb-btn.active .tick{transform:scaleX(1)}
+
+  /* numbers */
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid rgba(42,54,84,.65)}
+  .row:last-of-type{border-bottom:0}
+  .lab{font-size:12px;color:var(--muted)}
+  .val{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px}
+  .val.dmg{color:var(--cyan);font-size:28px}
+  .val.pct{color:var(--green)}
+  .flash{animation:pop .28s var(--ease-enter)}
+  @keyframes pop{from{transform:scale(1.05);opacity:.7}to{transform:scale(1);opacity:1}}
+
+  /* tabs */
+  .fake-nav{display:flex;gap:4px;margin-bottom:10px;border-bottom:1px solid var(--border);padding-bottom:8px}
+  .fake-nav button{
+    appearance:none;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:12px;
+    padding:8px 12px;cursor:pointer;position:relative;
+  }
+  .fake-nav button.on{color:var(--cyan)}
+  .fake-nav button.on::after{content:'';position:absolute;left:20%;right:20%;bottom:0;height:2px;background:var(--cyan);border-radius:2px}
+  .panels{position:relative;min-height:110px}
+  .panel{
+    position:absolute;inset:0;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px;
+    opacity:0;transform:translateY(8px);pointer-events:none;
+    transition:opacity var(--dur-cross) var(--ease-enter),transform var(--dur-cross) var(--ease-enter);
+  }
+  .panel.on{opacity:1;transform:none;pointer-events:auto;position:relative}
+  .panel h3{margin:0 0 6px;font-size:14px}
+  .panel p{margin:0;font-size:12px;color:var(--muted)}
+
+  /* bsp reorder */
+  .ranks{margin-top:4px}
+  .rank{
+    display:flex;align-items:center;gap:10px;padding:9px 11px;margin-bottom:6px;
+    background:#111827;border:1px solid var(--border);border-radius:10px;
+    transition:transform var(--dur-snap) var(--ease-snap),opacity var(--dur-std) var(--ease-out-cubic),border-color var(--dur-std);
+  }
+  .rank.swap-out{transform:translateY(8px);opacity:.35}
+  .rank.swap-in{animation:rankIn .32s var(--ease-snap)}
+  @keyframes rankIn{from{transform:translateY(-6px);opacity:.35}to{transform:none;opacity:1}}
+  .rank .n{width:26px;font-weight:900;color:var(--cyan);font-size:13px}
+  .rank .name{flex:1;font-weight:700;font-size:13px}
+  .rank .dmg{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
+
+  /* whats new stage */
+  .stage{
+    position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--border);
+    background:var(--bg2);min-height:180px;padding:20px 16px;
+  }
+  .stage::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 18% 0%,rgba(0,212,255,.12),transparent 55%)}
+  .badge,.title,.sub,.cta{opacity:0;transform:translateY(12px);position:relative}
+  .stage.is-on .badge,.stage.is-on .title,.stage.is-on .sub,.stage.is-on .cta{animation:rise .45s var(--ease-enter) forwards}
+  .stage.is-on .title{animation-delay:.07s}
+  .stage.is-on .sub{animation-delay:.14s}
+  .stage.is-on .cta{animation-delay:.22s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .badge{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--gold);border:1px solid rgba(255,215,0,.35);padding:4px 8px;border-radius:4px;background:rgba(255,215,0,.08)}
+  .title{margin:12px 0 6px;font-size:20px;font-weight:900;color:var(--cyan)}
+  .sub{margin:0;color:var(--muted);font-size:13px;max-width:44ch}
+  .cta{margin-top:14px;display:inline-flex;border:1px solid rgba(0,212,255,.45);background:rgba(0,212,255,.12);color:var(--cyan);border-radius:8px;padding:9px 14px;font-weight:800;font-size:12px;cursor:pointer}
+
+  /* battle stats HUD */
+  .hud{
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  }
+  @media(max-width:560px){.hud{grid-template-columns:1fr}}
+  .hud-cell{
+    border:1px solid var(--border);border-radius:10px;background:var(--bg2);padding:10px 12px;
+    opacity:0;transform:translateY(6px);
+  }
+  .hud.is-on .hud-cell{animation:rise .36s var(--ease-enter) forwards}
+  .hud.is-on .hud-cell:nth-child(2){animation-delay:.05s}
+  .hud.is-on .hud-cell:nth-child(3){animation-delay:.1s}
+  .hud.is-on .hud-cell:nth-child(4){animation-delay:.15s}
+  .hud-cell .k2{font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+  .hud-cell .v2{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:4px}
+  .hud-cell .v2.hi{color:var(--cyan)}
+  .hud-pipe{margin-top:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:800;color:var(--muted)}
+  .hud-pipe span.step{padding:4px 8px;border-radius:6px;border:1px solid var(--border);background:#0d1321}
+  .hud-pipe span.step.on{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,.08)}
+  .hud-pipe .arrow{color:var(--cyan)}
+
+  .foot{margin-top:18px;font-size:12px;color:var(--muted);border-left:3px solid var(--cyan);padding:10px 12px;background:rgba(0,0,0,.22)}
+  @media (prefers-reduced-motion:reduce){
+    .chip,.lb-btn .tick,.panel,.rank,.flash,.badge,.title,.sub,.cta,.hud-cell{transition:none!important;animation:none!important}
+    .badge,.title,.sub,.cta,.hud-cell,.panel.on{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="k">Takayu experience mocks · open in browser</div>
+    <h1>Experience levers (no theme swap)</h1>
+    <p class="lead">Interactive samples for the items we discussed. Detail morph is parked — not mocked for ship.</p>
+    <p class="src">
+      Refs:
+      <a href="https://motion-reference.takayustudio.jp/" target="_blank" rel="noopener">motion-reference</a> ·
+      <a href="https://ae-reference.takayustudio.jp/" target="_blank" rel="noopener">ae-reference (UI/HUD)</a>
+    </p>
+
+    <nav class="toc">
+      <a href="#park" class="skip">0 Parked: detail morph</a>
+      <a href="#press">1 Chip / LB press</a>
+      <a href="#numbers">2 /cal number settle</a>
+      <a href="#tabs">3 Tab crossfade</a>
+      <a href="#bsp">4 BSP soft reorder</a>
+      <a href="#wn">5 What’s New stage</a>
+      <a href="#hud">6 Battle Stats HUD</a>
+    </nav>
+
+    <!-- 0 parked -->
+    <section class="block" id="park">
+      <span class="tag park">0 · PARKED</span>
+      <h2>Detail morph (browse → dossier)</h2>
+      <p class="why">motion-ref dialog/morph + AE transitions — high desire, historically hard on this site.</p>
+      <div class="park-box">
+        <strong>Not proposing a new morph mock.</strong>
+        Past attempts either looked cheap, fought portrait/holo layout, or cost frame time.
+        Tokens remain <code>--motion-dur-modal-morph: 0ms</code> until there’s a recipe that is both professional and free on the snappy bar.
+        Soft land for spinner → dossier content can stay; shared-element morph stays off.
+      </div>
+    </section>
+
+    <!-- 1 press -->
+    <section class="block" id="press">
+      <span class="tag ok">1 · HIGH · cheap sitewide</span>
+      <h2>Chip / LB press feedback</h2>
+      <p class="why"><b>Where:</b> rarity/role filters, LB pills, Skills / Support Attack toggles.<br>
+        <b>Why:</b> motion-ref press/snap — confirm tap on desktop + iPhone without new colors.</p>
+      <div class="chips" id="chips">
+        <button type="button" class="chip" aria-pressed="true">Support Attack</button>
+        <button type="button" class="chip" aria-pressed="false">No UR</button>
+        <button type="button" class="chip" aria-pressed="false">Same Role</button>
+        <button type="button" class="chip" aria-pressed="false">Skills Off</button>
+      </div>
+      <div class="lb-row" id="lb">
+        <button type="button" class="lb-btn">LB0<span class="tick"></span></button>
+        <button type="button" class="lb-btn">LB1<span class="tick"></span></button>
+        <button type="button" class="lb-btn">LB2<span class="tick"></span></button>
+        <button type="button" class="lb-btn active">LB3<span class="tick"></span></button>
+      </div>
+      <p class="why" style="margin-top:12px;margin-bottom:0">Tap chips (press scale) and LB (gold underline settle). Corporate durations — not playful spring.</p>
+    </section>
+
+    <!-- 2 numbers -->
+    <section class="block" id="numbers">
+      <span class="tag ok">2 · HIGH · /cal + Top 10</span>
+      <h2>Number settle (easeOutCubic)</h2>
+      <p class="why"><b>Where:</b> final damage, weapon % from effects, BSP damage columns after recalc.<br>
+        <b>Why:</b> motion-ref easing dictionary — hard-cut numbers feel like a bug after calc.</p>
+      <div class="row"><span class="lab">Super Crit damage</span><span class="val dmg" id="dmg">87,355</span></div>
+      <div class="row"><span class="lab">Weapon power from effects</span><span class="val pct" id="wp">+9%</span></div>
+      <div class="btns">
+        <button type="button" class="act" id="btnSwap">Recalc</button>
+        <button type="button" class="act" id="btnHigh">Vigor → Super</button>
+        <button type="button" class="act ghost" id="btnReset">Reset</button>
+      </div>
+    </section>
+
+    <!-- 3 tabs -->
+    <section class="block" id="tabs">
+      <span class="tag ok">3 · MED · nav / cal tabs</span>
+      <h2>Panel crossfade</h2>
+      <p class="why"><b>Where:</b> main tabs, /cal attacker panels, lang soft-reload content.<br>
+        <b>Why:</b> AE screen transition as opacity + tiny Y (~180ms) — not wipe/glitch. Avoids “content teleported.”</p>
+      <div class="fake-nav" id="tabNav">
+        <button type="button" class="on" data-p="0">Units</button>
+        <button type="button" data-p="1">/tl</button>
+        <button type="button" data-p="2">/cal</button>
+      </div>
+      <div class="panels">
+        <div class="panel on" data-p="0"><h3>Units browse</h3><p>Soft panel enter — same chrome, content settles.</p></div>
+        <div class="panel" data-p="1"><h3>Banner timeline</h3><p>When data is ready, no full blank; short crossfade only.</p></div>
+        <div class="panel" data-p="2"><h3>Damage Calculator</h3><p>Attacker / defender tab hop uses the same enter recipe.</p></div>
+      </div>
+    </section>
+
+    <!-- 4 bsp -->
+    <section class="block" id="bsp">
+      <span class="tag ok">4 · MED · boards ≤20</span>
+      <h2>BSP / ranking soft reorder</h2>
+      <p class="why"><b>Where:</b> detail Top 10, ranking board when filter flips.<br>
+        <b>Why:</b> list settle / soft reorder — not wipe. Never stagger full browse grids.</p>
+      <div class="ranks" id="ranks">
+        <div class="rank"><span class="n">#1</span><span class="name">Shinn Asuka</span><span class="dmg">146,236</span></div>
+        <div class="rank"><span class="n">#2</span><span class="name">Banagher Links</span><span class="dmg">128,440</span></div>
+        <div class="rank"><span class="n">#3</span><span class="name">Mashiro Okusu</span><span class="dmg">47,067</span></div>
+      </div>
+      <div class="btns"><button type="button" class="act" id="reorder">Simulate Support Attack refresh</button></div>
+    </section>
+
+    <!-- 5 wn -->
+    <section class="block" id="wn">
+      <span class="tag ok">5 · PROMO lane</span>
+      <h2>What’s New staged HUD</h2>
+      <p class="why"><b>Where:</b> What’s New modal, banner day cards, Ko-fi promo — never browse rows.<br>
+        <b>Why:</b> AE UI/HUD + motion-ref scroll-reveal — event surfaces feel intentional.</p>
+      <div class="stage" id="promo">
+        <div class="badge">WHAT’S NEW</div>
+        <div class="title">Season boards</div>
+        <p class="sub">Stagger title → body → CTA under 500ms total. Corporate ease, not AE particle soup.</p>
+        <button type="button" class="cta">Open notes</button>
+      </div>
+      <div class="btns">
+        <button type="button" class="act" id="replay">Replay</button>
+        <button type="button" class="act ghost" id="resetPromo">Reset</button>
+      </div>
+    </section>
+
+    <!-- 6 hud -->
+    <section class="block" id="hud">
+      <span class="tag ok">6 · /cal readability</span>
+      <h2>Battle Stats HUD readout</h2>
+      <p class="why"><b>Where:</b> Battle Stats overlay / trait breakdown.<br>
+        <b>Why:</b> AE <b>UI・HUD / FUI</b> — framed stats + short staged enter, not theme colors or VFX.</p>
+      <div class="hud" id="hudBoard">
+        <div class="hud-cell"><div class="k2">MS ATK</div><div class="v2">12,480</div></div>
+        <div class="hud-cell"><div class="k2">Weapon</div><div class="v2 hi">7,455</div></div>
+        <div class="hud-cell"><div class="k2">Traits</div><div class="v2">+9% WP</div></div>
+        <div class="hud-cell"><div class="k2">Final</div><div class="v2 hi">87,355</div></div>
+      </div>
+      <div class="hud-pipe" id="pipe">
+        <span class="step">ATK</span><span class="arrow">→</span>
+        <span class="step">WPN</span><span class="arrow">→</span>
+        <span class="step">TRAIT</span><span class="arrow">→</span>
+        <span class="step">VIGOR</span><span class="arrow">→</span>
+        <span class="step">FINAL</span>
+      </div>
+      <div class="btns">
+        <button type="button" class="act" id="hudPlay">Play readout</button>
+        <button type="button" class="act ghost" id="hudReset">Reset</button>
+      </div>
+    </section>
+
+    <p class="foot">
+      Prefer / reject by number in chat (e.g. “ship 1+2, skip 6”). Detail morph stays parked unless you explicitly reopen it with a new constraint.
+    </p>
+  </div>
+
+  <script>
+  /* 1 chips / LB */
+  document.getElementById('chips').onclick=e=>{
+    const b=e.target.closest('.chip'); if(!b) return;
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')==='true'?'false':'true');
+  };
+  document.getElementById('lb').onclick=e=>{
+    const b=e.target.closest('.lb-btn'); if(!b) return;
+    document.querySelectorAll('.lb-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+  };
+
+  /* 2 numbers */
+  function easeOutCubic(t){return 1-Math.pow(1-t,3)}
+  function tweenNumber(el, from, to, ms, fmt){
+    const t0=performance.now();
+    function frame(now){
+      const p=Math.min(1,(now-t0)/ms);
+      el.textContent=fmt(from+(to-from)*easeOutCubic(p));
+      if(p<1)requestAnimationFrame(frame);
+      else{el.textContent=fmt(to);el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+    }
+    requestAnimationFrame(frame);
+  }
+  const fmtInt=n=>Math.round(n).toLocaleString('en-US');
+  const fmtPct=n=>'+'+Math.round(n)+'%';
+  let dmg=87355, wp=9;
+  const elD=document.getElementById('dmg'), elW=document.getElementById('wp');
+  document.getElementById('btnSwap').onclick=()=>{const n=146236;tweenNumber(elD,dmg,n,420,fmtInt);dmg=n};
+  document.getElementById('btnHigh').onclick=()=>{
+    tweenNumber(elW,wp,17,380,fmtPct);wp=17;
+    const n=Math.round(dmg*1.08);tweenNumber(elD,dmg,n,420,fmtInt);dmg=n;
+  };
+  document.getElementById('btnReset').onclick=()=>{
+    tweenNumber(elD,dmg,87355,360,fmtInt);dmg=87355;
+    tweenNumber(elW,wp,9,360,fmtPct);wp=9;
+  };
+
+  /* 3 tabs */
+  document.getElementById('tabNav').onclick=e=>{
+    const b=e.target.closest('button[data-p]'); if(!b) return;
+    const id=b.dataset.p;
+    document.querySelectorAll('#tabNav button').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('.panels .panel').forEach(p=>{
+      const on=p.dataset.p===id;
+      p.classList.toggle('on', on);
+    });
+  };
+
+  /* 4 bsp */
+  document.getElementById('reorder').onclick=()=>{
+    const box=document.getElementById('ranks');
+    const rows=[...box.children];
+    rows.forEach(r=>r.classList.add('swap-out'));
+    setTimeout(()=>{
+      box.insertBefore(rows[2], rows[1]);
+      box.appendChild(rows[1]);
+      [...box.children].forEach((r,i)=>{
+        r.classList.remove('swap-out'); r.classList.add('swap-in');
+        r.querySelector('.n').textContent='#'+(i+1);
+        setTimeout(()=>r.classList.remove('swap-in'),340);
+      });
+    },160);
+  };
+
+  /* 5 promo */
+  const promo=document.getElementById('promo');
+  function playPromo(){promo.classList.remove('is-on');void promo.offsetWidth;promo.classList.add('is-on')}
+  document.getElementById('replay').onclick=playPromo;
+  document.getElementById('resetPromo').onclick=()=>promo.classList.remove('is-on');
+  playPromo();
+
+  /* 6 hud */
+  const hud=document.getElementById('hudBoard');
+  const steps=[...document.querySelectorAll('#pipe .step')];
+  let hudTimer=null;
+  function hudReset(){
+    clearInterval(hudTimer); hudTimer=null;
+    hud.classList.remove('is-on');
+    steps.forEach(s=>s.classList.remove('on'));
+  }
+  document.getElementById('hudReset').onclick=hudReset;
+  document.getElementById('hudPlay').onclick=()=>{
+    hudReset();
+    void hud.offsetWidth;
+    hud.classList.add('is-on');
+    let i=-1;
+    hudTimer=setInterval(()=>{
+      i++;
+      steps.forEach(s=>s.classList.remove('on'));
+      if(i>=steps.length){clearInterval(hudTimer);hudTimer=null;return}
+      steps[i].classList.add('on');
+    },420);
+  };
+  </script>
+</body>
+</html>

@@ -1935,7 +1935,7 @@
       + '<span class="msy-pilot-dmg-val">' + fmtN(dmg) + '</span>';
     var skillIcons = state.skillsOn ? pilotActiveSkillIconsHtml(pilot) : '';
     var sacCardToggle = attackMsCardSacToggleHtml(pilot);
-    return '<div class="msy-pilot-card' + (sacCardToggle ? ' msy-pilot-card--has-sac-toggle' : '') + '">'
+    return '<div class="msy-pilot-card' + (sacCardToggle ? ' msy-pilot-card--has-sac-toggle' : '') + '" data-ubp-cid="' + escAttr(String(c.id)) + '">'
       + '<span class="msy-pilot-rank">' + esc(String(pilot.rank || '')) + '</span>'
       + '<button type="button" class="msy-pilot-open" title="' + escAttr(t('msy_open_char') || 'Open pilot') + '" onclick="openDetail(\'character\',\'' + escJs(String(c.id)) + '\')">'
       + '<div class="msy-pilot-thumb">' + pilotThumb(c) + '</div>'
