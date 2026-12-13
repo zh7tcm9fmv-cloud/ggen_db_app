@@ -20658,7 +20658,10 @@
     "ip_990a53acdc294de1be4b1711a2304982:unit:1304000110:ssp": "up",
     "ip_990a53acdc294de1be4b1711a2304982:unit:1370010800:ssp": "up",
     "ip_990a53acdc294de1be4b1711a2304982:unit:1330006900:ssp": "up",
-    "ip_990a53acdc294de1be4b1711a2304982:unit:1705005400:ssp": "up"
+    "ip_990a53acdc294de1be4b1711a2304982:unit:1705005400:ssp": "up",
+    "ip_990a53acdc294de1be4b1711a2304982:unit:1095003460:ssp": "up",
+    "ip_990a53acdc294de1be4b1711a2304982:unit:1230000600:ssp": "up",
+    "ip_990a53acdc294de1be4b1711a2304982:unit:1003000200:ssp": "up"
   },
   "targets": {
     "unit:1155000700:sp": {
@@ -21370,7 +21373,7 @@
       "down": 4
     },
     "unit:1003000200:ssp": {
-      "up": 28,
+      "up": 29,
       "down": 3
     },
     "unit:1306000210:ssp": {
@@ -21406,7 +21409,7 @@
       "down": 13
     },
     "unit:1230000600:ssp": {
-      "up": 27,
+      "up": 28,
       "down": 5
     },
     "unit:1017000110:ssp": {
@@ -29066,7 +29069,7 @@
       "down": 0
     },
     "unit:1095003460:ssp": {
-      "up": 10,
+      "up": 11,
       "down": 0
     },
     "unit:1376000300:ssp": {
