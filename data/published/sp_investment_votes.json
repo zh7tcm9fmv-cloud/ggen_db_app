@@ -20697,7 +20697,8 @@
     "ip_b34dc0a59cf661f067d6dd5ac3c7a0b5:character:1370003702:sp": "up",
     "ip_b34dc0a59cf661f067d6dd5ac3c7a0b5:character:1370002600:sp": "up",
     "ip_c4bd35963c5d1a5db0d281f0ebc8e001:unit:1370005900:sp": "up",
-    "ip_e4bde07791bc7e365d85cb7cf5082a29:unit:1330006700:sp": "down"
+    "ip_e4bde07791bc7e365d85cb7cf5082a29:unit:1330006700:sp": "down",
+    "ip_2ca788ff053ac6108293e9783fbce0fc:unit:1029001310:sp": "up"
   },
   "targets": {
     "unit:1155000700:sp": {
@@ -32045,7 +32046,7 @@
       "down": 0
     },
     "unit:1029001310:sp": {
-      "up": 3,
+      "up": 4,
       "down": 0
     },
     "unit:1029000200:sp": {
