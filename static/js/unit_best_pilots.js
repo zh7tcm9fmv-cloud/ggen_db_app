@@ -286,7 +286,7 @@
 
   /** Keep SAC ATK% discoverability — skills-off boards strip Support Attack MS ATK %. */
   function ensureSupportAttackSkillsOn() {
-    if (isSupportRoleMode() || state.supportCounterOn) {
+    if (skillsOffLocked()) {
       state.skillsOn = true;
     }
   }
@@ -486,20 +486,35 @@
     });
   }
 
+  function skillsOffLocked() {
+    /* Support Attack boards strip SAC ATK% when skills-off — keep Skills forced on. */
+    return isSupportRoleMode() || !!state.supportCounterOn;
+  }
+
   function syncSkillsToggle() {
     var btn = global.document.getElementById('ubpSkillsBtn');
     if (!btn) return;
     // Skills on/off applies to both Damage and Defender boards.
     btn.style.display = '';
     btn.setAttribute('aria-hidden', 'false');
+    var locked = skillsOffLocked();
+    if (locked) state.skillsOn = true;
+    btn.disabled = !!locked;
+    btn.classList.toggle('is-locked', !!locked);
+    btn.setAttribute('aria-disabled', locked ? 'true' : 'false');
     // Active = skills OFF (same pattern as No Shinn / No UR slash buttons).
     var off = !state.skillsOn;
     btn.classList.toggle('is-active', off);
     btn.classList.toggle('active', off);
     btn.setAttribute('aria-pressed', off ? 'true' : 'false');
-    btn.title = off
-      ? (t('unit_best_pilot_skills_off_on') || 'Showing rankings without active skills')
-      : (t('unit_best_pilot_skills_off') || 'Rank without active skills');
+    if (locked) {
+      btn.title = t('unit_best_pilot_skills_locked')
+        || 'Skills stay on for Support Attack rankings (skills-off removes SAC ATK %).';
+    } else {
+      btn.title = off
+        ? (t('unit_best_pilot_skills_off_on') || 'Showing rankings without active skills')
+        : (t('unit_best_pilot_skills_off') || 'Rank without active skills');
+    }
   }
 
   function syncSupportCounterToggle() {
@@ -868,7 +883,7 @@
       state.excludeShinn = !state.excludeShinn;
     } else if (kind === 'no_skills') {
       /* Attack-MS Support Attack list / Support-MS SAC keep Skills on — skills-off drops SAC ATK%. */
-      if (isSupportRoleMode() || state.supportCounterOn) {
+      if (skillsOffLocked()) {
         state.skillsOn = true;
         syncFilterButtons();
         renderActivePanel();
@@ -1447,7 +1462,10 @@
     if (!state.open || !state.unitId) return;
     var entry = getCachedEntry(state.unitId);
     if (!entry) return;
+    var skillsBefore = state.skillsOn;
     var view = pilotsForView(entry);
+    /* pilotsForView may force skills on for SAC boards — keep the Skills button in sync. */
+    if (skillsBefore !== state.skillsOn) syncSkillsToggle();
     var pilots = view.pilots || [];
     if (!pilots.length) {
       var emptyMsg = view.supportCounter

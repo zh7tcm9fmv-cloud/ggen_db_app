@@ -3044,8 +3044,8 @@ html[data-ui-lang="KR"] .detail-rec-link-card .detail-rec-limited-wrap--on-thumb
   min-width:0;
   align-self:start;
 }
-.modal-content.char-detail:not(.detail-ranking-view) .detail-header:not(:has(.detail-rec-shortcut--mobile .detail-rec-link-card)) .char-detail-head-row,
-.modal-content.unit-detail:not(.detail-ranking-view) .detail-header:not(:has(.detail-rec-shortcut--mobile .detail-rec-link-card)) .unit-detail-head-row{
+.modal-content.char-detail:not(.detail-ranking-view) .detail-header:not(:has(.detail-rec-shortcut--mobile .detail-rec-link-card)):not(:has(.detail-rec-shortcut--mobile .unit-detail-tool-row)) .char-detail-head-row,
+.modal-content.unit-detail:not(.detail-ranking-view) .detail-header:not(:has(.detail-rec-shortcut--mobile .detail-rec-link-card)):not(:has(.detail-rec-shortcut--mobile .unit-detail-tool-row)) .unit-detail-head-row{
   grid-column:1 / -1;
 }
 /* Series flush-left with name (col 1). Tags span full title width under name|rec —
@@ -9577,3 +9577,96 @@ html.ggen-offhost .dc-panel{
     margin-bottom:0;
   }
 }
+
+/* Unit detail — tool icons under recommended pilot (or that slot if none).
+   With BSP: same hanging band as the BSP button (left of it), never over the name.
+   Keep these in shell CSS — unit_best_pilots.css is lazy and would flash wrong. */
+.detail-rec-shortcut-wrap .unit-detail-tool-row{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-start;
+  gap:6px;
+  width:100%;
+  max-width:100%;
+  margin:6px 0 0;
+  box-sizing:border-box;
+}
+.detail-rec-shortcut-wrap:not(:has(.detail-rec-link-card)) .unit-detail-tool-row{margin-top:0}
+.detail-rec-link-card--has-bsp > .unit-detail-tool-row{
+  position:absolute;
+  left:4px;
+  right:52px;
+  top:auto;
+  bottom:-6px;
+  z-index:9;
+  display:flex;
+  flex-wrap:nowrap;
+  justify-content:flex-start;
+  align-items:center;
+  gap:6px;
+  width:auto;
+  max-width:none;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  pointer-events:none;
+  transform:translateY(50%);
+}
+.detail-rec-link-card--has-bsp > .unit-detail-tool-row .unit-detail-tool-btn{pointer-events:auto}
+/* BSP panel opens under the rec card — hanging tools must not steal filter clicks. */
+.modal-content.unit-detail:has(#unitBestPilotPanelWrap.is-open) .unit-detail-tool-row{
+  visibility:hidden;
+  pointer-events:none !important;
+}
+.modal-content.unit-detail:has(#unitBestPilotPanelWrap.is-open) .unit-detail-tool-row .unit-detail-tool-btn{
+  pointer-events:none !important;
+}
+@media (max-width:768px){
+  .detail-rec-link-card--has-bsp > .unit-detail-tool-row{
+    left:2px;
+    right:44px;
+    bottom:-14px;
+    gap:4px;
+  }
+  .detail-rec-link-card--has-bsp > .unit-detail-tool-row .unit-detail-tool-btn{
+    width:32px;
+    height:32px;
+  }
+}
+.unit-detail-tool-btn{
+  position:relative;
+  width:36px;
+  height:36px;
+  flex:0 0 auto;
+  padding:0;
+  border-radius:8px;
+  border:1px solid var(--border-color);
+  background:var(--bg-input);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  text-decoration:none;
+  color:inherit;
+}
+.unit-detail-tool-btn img{width:18px;height:18px;object-fit:contain;display:block}
+.unit-detail-tool-btn:hover{border-color:var(--accent-cyan)}
+.unit-detail-tool-tip{
+  position:absolute;
+  left:50%;
+  bottom:calc(100% + 6px);
+  transform:translateX(-50%);
+  background:var(--bg-input);
+  color:var(--text-primary);
+  border:1px solid var(--border-color);
+  border-radius:6px;
+  padding:3px 7px;
+  font-size:11px;
+  font-weight:700;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  z-index:5;
+}
+.unit-detail-tool-btn:hover .unit-detail-tool-tip,
+.unit-detail-tool-btn:focus-visible .unit-detail-tool-tip{opacity:1}

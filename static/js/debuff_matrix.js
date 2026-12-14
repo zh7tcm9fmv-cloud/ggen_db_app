@@ -2420,6 +2420,15 @@
     });
     applyStaticI18n();
     try {
+      var qParam = new URLSearchParams(location.search).get('q') || '';
+      qParam = String(qParam).trim();
+      if (qParam) {
+        state.search = qParam;
+        var qInput = document.getElementById('dmSearch');
+        if (qInput) qInput.value = qParam;
+      }
+    } catch (_) {}
+    try {
       if (typeof window.__ggenInjectBrandFonts === 'function') {
         window.__ggenInjectBrandFonts();
       }

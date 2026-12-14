@@ -122,7 +122,9 @@
     anchorTagId: null,
     /* Mobile only: toolbar Squad toggle → tap units to multi-select (desktop keeps right-click). */
     squadMode: false,
-    ownedOnly: false
+    ownedOnly: false,
+    /* Soft highlight from /tm?unit= — does NOT activate squad focus (which hides other rows). */
+    jumpUnitId: null
   };
 
   /* In-memory payload + O(1) hover lookup (avoid baking hover HTML into every tile). */
@@ -1308,12 +1310,19 @@
 
   function unitCellHtml(item, eager) {
     var id = String(item.id || '');
+    var isJump = !!(state.jumpUnitId && id === String(state.jumpUnitId));
+    var jumpCls = isJump ? ' tm-tile--jump' : '';
+    /* CSS-only mark (no img) — inset ring cannot be clipped by .tm-units overflow. */
     return (
-      '<span class="tm-tile" data-kind="unit" data-id="' +
+      '<span class="tm-tile' +
+      jumpCls +
+      '" data-kind="unit" data-id="' +
       escAttr(id) +
       '" data-item-key="u:' +
       escAttr(id) +
-      '">' +
+      '"' +
+      (isJump ? ' data-tm-jump="1"' : '') +
+      '>' +
       framedThumbHtml(item, 'unit', BOARD_THUMB_PX, { eager: !!eager }) +
       '</span>'
     );
@@ -2685,6 +2694,67 @@
     });
   }
 
+  /* Detail-page jump: /tm?unit=<id> soft-highlights that unit (keeps full board scrollable).
+     Do not use squad selectedIds here — focus-out hides non-hit rows and the board stops scrolling. */
+  function applyDeepLinkFromUrl() {
+    var sp = new URLSearchParams(location.search || '');
+    var unitId = String(sp.get('unit') || '').trim();
+    var qParam = String(sp.get('q') || '').trim();
+    if (!unitId && qParam && /^\d{6,}$/.test(qParam)) unitId = qParam;
+    if (qParam && !(unitId && qParam === unitId)) {
+      state.search = qParam;
+      var qInput = document.getElementById('tmSearch');
+      if (qInput) qInput.value = qParam;
+    }
+    state.jumpUnitId = unitId || null;
+    document.body.classList.toggle('tm-jump-on', !!state.jumpUnitId);
+  }
+
+  function scrollDeepLinkUnitIntoView() {
+    if (!state.jumpUnitId) return;
+    var board = document.getElementById('tmBoard');
+    var wrap = document.querySelector('.tm-board-wrap');
+    if (!board || !wrap) return;
+    var el = board.querySelector('.tm-tile--jump');
+    if (!el) return;
+    try {
+      var er = el.getBoundingClientRect();
+      var wr = wrap.getBoundingClientRect();
+      var delta = er.top - wr.top - wr.height * 0.28;
+      wrap.scrollTop = Math.max(0, wrap.scrollTop + delta);
+    } catch (_) {}
+  }
+
+  function clearJumpHighlight() {
+    if (!state.jumpUnitId) return;
+    state.jumpUnitId = null;
+    document.body.classList.remove('tm-jump-on');
+    var board = document.getElementById('tmBoard');
+    if (!board) return;
+    board.querySelectorAll('.tm-tile--jump').forEach(function (el) {
+      el.classList.remove('tm-tile--jump');
+      el.removeAttribute('data-tm-jump');
+    });
+  }
+
+  function bindJumpDismiss() {
+    var wrap = document.querySelector('.tm-board-wrap');
+    if (!wrap || wrap._tmJumpDismiss) return;
+    wrap._tmJumpDismiss = 1;
+    wrap.addEventListener('click', function (ev) {
+      if (!state.jumpUnitId) return;
+      /* Empty board chrome / gutters only — not tiles, links, or controls. */
+      if (
+        ev.target.closest(
+          '.tm-tile, a, button, input, select, textarea, label, .tm-chip, .tm-hover-card, .tm-rail-group-bar'
+        )
+      ) {
+        return;
+      }
+      clearJumpHighlight();
+    });
+  }
+
   function init() {
     try { localStorage.setItem('ggen_visited_tm', '1'); } catch (_) {}
     state.lang = readLang();
@@ -2703,6 +2773,9 @@
       if (raw && raw !== disp) localStorage.setItem(STORAGE_LANG, disp);
     } catch (_) {}
     applyCopy();
+    try {
+      applyDeepLinkFromUrl();
+    } catch (_) {}
 
     bindLang();
     var groupTabs = document.getElementById('tmGroupTabs');
@@ -2812,12 +2885,19 @@
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') {
         hideHoverPortal();
-        if (state.squadMode && !selectedCount()) setSquadMode(false);
+        if (state.jumpUnitId) clearJumpHighlight();
+        else if (state.squadMode && !selectedCount()) setSquadMode(false);
         else clearSelection();
       }
     });
+    bindJumpDismiss();
     Promise.resolve(loadMatrix()).then(function () {
       syncFixedChrome();
+      requestAnimationFrame(function () {
+        scrollDeepLinkUnitIntoView();
+        /* Second pass after sticky chrome / fonts settle. */
+        setTimeout(scrollDeepLinkUnitIntoView, 120);
+      });
     }).catch(function () {
       syncFixedChrome();
     });

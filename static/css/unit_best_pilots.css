@@ -190,6 +190,9 @@
   border-color: rgba(0, 212, 255, 0.28);
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
   overflow: visible;
+  /* Above hanging detail tool icons so Skills / filters stay clickable. */
+  position: relative;
+  z-index: 20;
 }
 
 .unit-best-pilot-panel-head {
@@ -333,6 +336,12 @@
   transition: opacity 0.22s ease, transform 0.22s ease;
 }
 
+.unit-best-pilot-filters .ubp-skills-btn.is-locked,
+.unit-best-pilot-filters .ubp-skills-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.35);
+}
 .unit-best-pilot-filters .ubp-skills-btn.is-active .ubp-skills-x::before,
 .unit-best-pilot-filters .ubp-skills-btn.active .ubp-skills-x::before {
   opacity: 1;
