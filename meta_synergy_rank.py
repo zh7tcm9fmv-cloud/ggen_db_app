@@ -710,12 +710,19 @@ def _pilot_passive_pct_from_grown(grown, passive_total):
 
 
 def _pilot_skill_adjusted_stat(grown, totals, stat_name, pct):
-    """Mirror app.js _dcPilotSkillAdjustedStat: floor on base×(trait%+skill%)."""
+    """Mirror app.js _dcPilotSkillAdjustedStat.
+
+    Ranged/Melee: one floor on base×(trait%+skill%).
+    Awaken: passive panel total + floor(base×skill%) — in-game / DC (Mashiro 894+137=1031,
+    not combined-floor 1032).
+    """
     p = max(0, int(pct or 0))
     passive_total = int(round(float(totals.get(stat_name, 0) or 0)))
     if p <= 0:
         return passive_total
     base = max(0, int(grown.get(stat_name, 0) or 0))
+    if str(stat_name) == 'Awaken':
+        return passive_total + _pilot_active_skill_pct_bonus(base, p)
     passive_pct = _pilot_passive_pct_from_grown(base, passive_total)
     return math.floor(base * (100 + passive_pct + p) / 100)
 

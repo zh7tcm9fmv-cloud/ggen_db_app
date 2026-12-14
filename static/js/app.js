@@ -21553,10 +21553,12 @@ if(cd.has_conditional_passive)return true;
 if(characterHasConditionalChanceOrSupportAbility(cd))return true;
 return false;
 }
-/** Character EX/CP is tied to a specific MS (recommend unit or pair maps from API). */
+/** True only when EX/CP *stat* bonuses are MS-gated via pair maps from the API.
+ *  Do NOT treat recommend_unit alone as a gate — most EX pilots list a recommend MS while
+ *  Supercharged Ranged/Awaken (etc.) still apply on any unit (tag/series damage clauses are separate).
+ *  Mis-gating recommend_unit forced CP off → e.g. Mashiro 859 (Boost, no EX) instead of 1031. */
 function _dcCharHasPairRequirement(cd){
 if(!cd||cd._manual)return false;
-if(cd.recommend_unit&&cd.recommend_unit.id)return true;
 const pm=cd.pair_unit_stat_mod;
 if(pm&&Object.keys(pm).length)return true;
 const cm=cd.pair_unit_counter_atk_mod;

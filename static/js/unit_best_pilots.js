@@ -284,11 +284,9 @@
     return !!state.supportCounterOn;
   }
 
-  /** Keep SAC ATK% discoverability — skills-off boards strip Support Attack MS ATK %. */
+  /** SAC ATK% and active skills are independent axes — do not force Skills on for Support/SAC. */
   function ensureSupportAttackSkillsOn() {
-    if (skillsOffLocked()) {
-      state.skillsOn = true;
-    }
+    /* no-op: kept for call-site compat */
   }
 
   /**
@@ -487,8 +485,8 @@
   }
 
   function skillsOffLocked() {
-    /* Support Attack boards strip SAC ATK% when skills-off — keep Skills forced on. */
-    return isSupportRoleMode() || !!state.supportCounterOn;
+    /* Skills on/off is independent of Support filter and SAC ATK%. Always allow both. */
+    return false;
   }
 
   function syncSkillsToggle() {
@@ -497,24 +495,17 @@
     // Skills on/off applies to both Damage and Defender boards.
     btn.style.display = '';
     btn.setAttribute('aria-hidden', 'false');
-    var locked = skillsOffLocked();
-    if (locked) state.skillsOn = true;
-    btn.disabled = !!locked;
-    btn.classList.toggle('is-locked', !!locked);
-    btn.setAttribute('aria-disabled', locked ? 'true' : 'false');
+    btn.disabled = false;
+    btn.classList.remove('is-locked');
+    btn.setAttribute('aria-disabled', 'false');
     // Active = skills OFF (same pattern as No Shinn / No UR slash buttons).
     var off = !state.skillsOn;
     btn.classList.toggle('is-active', off);
     btn.classList.toggle('active', off);
     btn.setAttribute('aria-pressed', off ? 'true' : 'false');
-    if (locked) {
-      btn.title = t('unit_best_pilot_skills_locked')
-        || 'Skills stay on for Support Attack rankings (skills-off removes SAC ATK %).';
-    } else {
-      btn.title = off
-        ? (t('unit_best_pilot_skills_off_on') || 'Showing rankings without active skills')
-        : (t('unit_best_pilot_skills_off') || 'Rank without active skills');
-    }
+    btn.title = off
+      ? (t('unit_best_pilot_skills_off_on') || 'Showing rankings without active skills')
+      : (t('unit_best_pilot_skills_off') || 'Rank without active skills');
   }
 
   function syncSupportCounterToggle() {
@@ -882,19 +873,11 @@
       if (!shinnFilterRelevant()) return;
       state.excludeShinn = !state.excludeShinn;
     } else if (kind === 'no_skills') {
-      /* Attack-MS Support Attack list / Support-MS SAC keep Skills on — skills-off drops SAC ATK%. */
-      if (skillsOffLocked()) {
-        state.skillsOn = true;
-        syncFilterButtons();
-        renderActivePanel();
-        return;
-      }
+      /* Independent of SAC ATK% — use dedicated skills-off boards when available. */
       state.skillsOn = !state.skillsOn;
-      if (!state.skillsOn) state.supportCounterOn = false;
     } else if (kind === 'support_counter') {
       if (isDefenderBoard() || !(isSupportUnit() || isAttackUnit())) return;
       state.supportCounterOn = !state.supportCounterOn;
-      if (state.supportCounterOn) state.skillsOn = true;
     } else {
       return;
     }
