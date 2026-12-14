@@ -20713,6 +20713,18 @@
     "ip_1cf1dd03ba3c33753e6dfafb79ba95bd:unit:1125004110:ssp": "down",
     "ip_1cf1dd03ba3c33753e6dfafb79ba95bd:unit:1080002770:ssp": "down",
     "ip_1cf1dd03ba3c33753e6dfafb79ba95bd:unit:1217001900:ssp": "up",
+    "ip_6397f6be1dcb3c1e74d704636a6e5f1a:unit:1007001160:sp": "up",
+    "ip_6397f6be1dcb3c1e74d704636a6e5f1a:unit:1330006700:sp": "up",
+    "ip_6397f6be1dcb3c1e74d704636a6e5f1a:unit:1175001900:sp": "up",
+    "ip_6397f6be1dcb3c1e74d704636a6e5f1a:unit:1850001400:sp": "up",
+    "ip_6397f6be1dcb3c1e74d704636a6e5f1a:unit:1430003400:sp": "up",
+    "ip_6397f6be1dcb3c1e74d704636a6e5f1a:unit:1370000370:sp": "up",
+    "ip_6397f6be1dcb3c1e74d704636a6e5f1a:unit:1230003800:sp": "up",
+    "ip_6397f6be1dcb3c1e74d704636a6e5f1a:unit:1133000600:sp": "up",
+    "ip_6397f6be1dcb3c1e74d704636a6e5f1a:unit:1376000300:sp": "up",
+    "ip_6397f6be1dcb3c1e74d704636a6e5f1a:unit:1400006400:sp": "up",
+    "ip_6397f6be1dcb3c1e74d704636a6e5f1a:unit:1085001010:sp": "up",
+    "ip_6397f6be1dcb3c1e74d704636a6e5f1a:unit:1219000600:sp": "up",
     "ip_1cf1dd03ba3c33753e6dfafb79ba95bd:unit:1730000100:ssp": "up"
   },
   "targets": {
@@ -20953,7 +20965,7 @@
       "down": 1
     },
     "unit:1219000600:sp": {
-      "up": 41,
+      "up": 42,
       "down": 2
     },
     "unit:1750000210:ssp": {
@@ -21109,7 +21121,7 @@
       "down": 4
     },
     "unit:1400006400:sp": {
-      "up": 23,
+      "up": 24,
       "down": 10
     },
     "character:1159000100:sp": {
@@ -21893,7 +21905,7 @@
       "down": 5
     },
     "unit:1330006700:sp": {
-      "up": 78,
+      "up": 79,
       "down": 19
     },
     "unit:1230003000:sp": {
@@ -22609,7 +22621,7 @@
       "down": 0
     },
     "unit:1133000600:sp": {
-      "up": 54,
+      "up": 55,
       "down": 8
     },
     "unit:1013001200:ssp": {
@@ -22721,7 +22733,7 @@
       "down": 2
     },
     "unit:1230003800:sp": {
-      "up": 22,
+      "up": 23,
       "down": 4
     },
     "unit:1305000400:ssp": {
@@ -22845,7 +22857,7 @@
       "down": 3
     },
     "unit:1430003400:sp": {
-      "up": 63,
+      "up": 64,
       "down": 13
     },
     "unit:1085000210:ssp": {
@@ -22965,7 +22977,7 @@
       "down": 1
     },
     "unit:1370000370:sp": {
-      "up": 77,
+      "up": 78,
       "down": 14
     },
     "unit:1005000210:sp": {
@@ -23877,7 +23889,7 @@
       "down": 11
     },
     "unit:1007001160:sp": {
-      "up": 141,
+      "up": 142,
       "down": 16
     },
     "unit:1144000500:sp": {
@@ -23933,7 +23945,7 @@
       "down": 0
     },
     "unit:1085001010:sp": {
-      "up": 50,
+      "up": 51,
       "down": 3
     },
     "unit:1308000710:sp": {
@@ -26421,7 +26433,7 @@
       "down": 0
     },
     "unit:1850001400:sp": {
-      "up": 104,
+      "up": 105,
       "down": 13
     },
     "unit:1850001400:ssp": {
@@ -29085,7 +29097,7 @@
       "down": 0
     },
     "unit:1376000300:sp": {
-      "up": 13,
+      "up": 14,
       "down": 5
     },
     "character:1376000102:sp": {
@@ -31421,7 +31433,7 @@
       "down": 4
     },
     "unit:1175001900:sp": {
-      "up": 55,
+      "up": 56,
       "down": 9
     },
     "unit:1175001202:sp": {
