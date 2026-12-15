@@ -23602,6 +23602,12 @@ def roadmap_calendar_page():
     return _serve_index()
 
 
+@app.route('/newyear2027')
+def newyear2027_countdown_page():
+    """NY2027 Roadmap Live countdown landing (top hero) — forces overlay open."""
+    return _serve_index()
+
+
 def _roadmap_local_asset_dirs():
     """Local checkout folders that hold 1.5 calendar WebPs (dev only).
 
@@ -23854,6 +23860,56 @@ def theme_demo_page():
         image_cdn=IMAGE_CDN or '',
         game_images_use_cdn=GAME_IMAGES_USE_CDN,
     )
+
+
+@app.route('/unit-character-review')
+@app.route('/pr')
+def unit_character_review_index_page():
+    """Unit / Character review hub — published kit report cards."""
+    return render_template(
+        'kit_review_index.html',
+        image_cdn=IMAGE_CDN or '',
+        game_images_use_cdn=GAME_IMAGES_USE_CDN,
+    )
+
+
+@app.route('/unit-character-review/legend')
+@app.route('/pr/legend')
+def unit_character_review_legend_page():
+    """Unit / Character review — Legend Gundam (EX)."""
+    return render_template(
+        'kit_review_legend.html',
+        image_cdn=IMAGE_CDN or '',
+        game_images_use_cdn=GAME_IMAGES_USE_CDN,
+    )
+
+
+@app.route('/unit-character-review/overon')
+@app.route('/pr/overon')
+def unit_character_review_overon_page():
+    """Unit / Character review — Over.on (EX)."""
+    return render_template(
+        'kit_review_overon.html',
+        image_cdn=IMAGE_CDN or '',
+        game_images_use_cdn=GAME_IMAGES_USE_CDN,
+    )
+
+
+@app.route('/unit-character-review/todesritter')
+@app.route('/pr/todesritter')
+def unit_character_review_todesritter_page():
+    """Unit / Character review — Todesritter (EX)."""
+    return render_template(
+        'kit_review_todesritter.html',
+        image_cdn=IMAGE_CDN or '',
+        game_images_use_cdn=GAME_IMAGES_USE_CDN,
+    )
+
+
+@app.route('/kit-review/<slug>')
+def unit_character_review_legacy_redirect(slug):
+    """Legacy path → /unit-character-review/<slug>."""
+    return redirect(f'/unit-character-review/{slug}', code=301)
 
 
 @app.route('/sakuga-demo')

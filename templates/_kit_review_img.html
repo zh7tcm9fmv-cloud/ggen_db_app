@@ -1,0 +1,47 @@
+{# CDN-aware image helper for unit-review mocks #}
+{% macro kr_img(path, alt='', cls='', w=None, h=None, loading='lazy') -%}
+{%- set src = (image_cdn ~ path.replace('/static','')) if image_cdn and path.startswith('/static/') else path -%}
+<img class="{{ cls }}" src="{{ src }}" alt="{{ alt }}"{% if w is not none %} width="{{ w }}"{% endif %}{% if h is not none %} height="{{ h }}"{% endif %} loading="{{ loading }}" decoding="async">
+{%- endmacro %}
+
+{# Detail-style weapon glyph: grayscale webp + attribute hue (icon_color) #}
+{% macro kr_weapon_icon(path, color='green', alt='') -%}
+{%- set src = (image_cdn ~ path.replace('/static','')) if image_cdn and path.startswith('/static/') else path -%}
+<span class="kr-wpn-ic" title="{{ alt }}">
+  <span class="kr-wpn-ic-mask color-{{ color }}" style="-webkit-mask-image:url('{{ src }}');mask-image:url('{{ src }}');" role="img" aria-label="{{ alt }}"></span>
+</span>
+{%- endmacro %}
+
+{# Same plate family as browse/detail TAG chips (tag-composite--tag) #}
+{% macro kr_tag_chip(name, icon='/static/images/UI/UI_Common_Icon_Category_MS_Main.webp') -%}
+{%- set icon_src = (image_cdn ~ icon.replace('/static','')) if image_cdn and icon.startswith('/static/') else icon -%}
+<div class="tag-composite tag-composite--tag kr-tag-chip" title="{{ name }}">
+  <div class="tag-part-icon"><img class="tag-icon-fg" src="{{ icon_src }}" alt="" loading="lazy" decoding="async"></div>
+  <div class="tag-part-label" aria-hidden="true"></div>
+  <div class="tag-part-value"><span class="tag-part-value-text">{{ name }}</span></div>
+</div>
+{%- endmacro %}
+
+{# Browse-style character list thumb (rarity plate + frame + role), same class family as list-grid-card-thumb #}
+{% macro kr_char_list_thumb(thum_path, alt='', rarity='UR', role_icon='/static/images/UI/UI_Common_TypeIcon_Support_M.webp', size=64) -%}
+{%- set base = '/static/images/UI/UI_Common_Tmb_Square_' ~ rarity ~ '_Base.webp' -%}
+{%- set frame = '/static/images/UI/UI_Common_Tmb_Square_' ~ rarity ~ '_Frame.webp' -%}
+{%- set base_src = (image_cdn ~ base.replace('/static','')) if image_cdn else base -%}
+{%- set frame_src = (image_cdn ~ frame.replace('/static','')) if image_cdn else frame -%}
+{%- set thum_src = (image_cdn ~ thum_path.replace('/static','')) if image_cdn and thum_path.startswith('/static/') else thum_path -%}
+{%- set role_src = (image_cdn ~ role_icon.replace('/static','')) if image_cdn and role_icon and role_icon.startswith('/static/') else role_icon -%}
+<div class="kr-list-thumb list-thumb-composite list-thumb-has-frame" style="width:{{ size }}px;aspect-ratio:1 / 1;height:auto;--thumb-inner-mask:url('{{ base_src }}')">
+  <div class="list-thumb-back">
+    <img class="list-thumb-base" src="{{ base_src }}" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="list-thumb-portrait-wrap">
+    <img class="list-thumb-portrait" src="{{ thum_src }}" alt="{{ alt }}" loading="lazy" decoding="async">
+  </div>
+  <img class="list-thumb-frame" src="{{ frame_src }}" alt="" loading="lazy" decoding="async">
+  {% if role_icon %}
+  <div class="list-thumb-icons">
+    <span class="list-thumb-icon-wrap"><img class="list-thumb-role-icon" src="{{ role_src }}" alt="" loading="lazy" decoding="async"></span>
+  </div>
+  {% endif %}
+</div>
+{%- endmacro %}

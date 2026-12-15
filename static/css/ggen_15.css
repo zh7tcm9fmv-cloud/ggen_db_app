@@ -118,6 +118,15 @@ html.ggen-15[data-ui-lang="HK"]{
 }
 .header-15-toggle--calendar.is-img-failed img{display:none !important}
 
+/* NY2027 header countdown clock → official Roadmap Live page */
+.header-15-slot .header-15-toggle--ny2027{
+  pointer-events:auto;
+}
+a.header-15-toggle--ny2027{
+  text-decoration:none !important;
+  color:inherit;
+}
+
 /* Subtle rule between design toggles (Special / Classic) and calendar */
 .header-15-slot .header-15-divider{
   display:inline-block;

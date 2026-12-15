@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit / Character review</title>
+{% from '_kit_review_img.html' import kr_img %}
+<link rel="icon" type="image/webp" href="{% if image_cdn %}{{ image_cdn }}/images/UI/UI_Gallery_Comics_Logo_Eternalbase.webp{% else %}/static/images/UI/UI_Gallery_Comics_Logo_Eternalbase.webp{% endif %}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/kit_review.css') }}">
+</head>
+<body class="kit-review-page">
+<div class="kr-shell">
+  <nav class="kr-nav" aria-label="Unit reviews">
+    <a class="kr-back" href="/">← Back to GGen Eternal Database</a>
+  </nav>
+  <p class="kr-mock-pill">Unit · Character review</p>
+
+  <header class="kr-hero kr-hero--index">
+    <div class="kr-hero-copy">
+      <p class="kr-kicker">
+        <span class="kr-index-mark" aria-hidden="true">
+          {{ kr_img('/static/images/UI/UI_Event_Map_PartnerThumb_Bg.webp', '', 'kr-index-mark-bg', None, None, 'eager') }}
+          {{ kr_img('/static/images/UI/UI_Common_MenuIcon_Profile.webp', '', 'kr-index-mark-fg', None, None, 'eager') }}
+        </span>
+        Performance notes for Units and Characters
+      </p>
+      <h1>Unit / Character review</h1>
+      <p class="kr-job">
+        Short report cards for flagship Units — open a Unit detail and tap the Profile plate, or pick a review below.
+      </p>
+    </div>
+  </header>
+
+  <section class="kr-section" aria-labelledby="krIndexTitle">
+    <div class="kr-section-head">
+      <h2 id="krIndexTitle">Published reviews</h2>
+      <span class="kr-axis">3 reviews</span>
+    </div>
+    <div class="kr-index-grid">
+      <a class="kr-index-card" href="/unit-character-review/legend">
+        {{ kr_img('/static/images/unit_portraits/ub_g3300u05250.webp', 'Legend Gundam (EX)', 'kr-index-thum', None, None, 'eager') }}
+        <span class="kr-index-meta">
+          <strong>Legend Gundam (EX)</strong>
+          <span>{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', '', 'kr-ic') }} Attack · Rey Za Burrel</span>
+        </span>
+      </a>
+      <a class="kr-index-card" href="/unit-character-review/overon">
+        {{ kr_img('/static/images/unit_portraits/ub_g1000u00150.webp', 'Over.on (EX)', 'kr-index-thum', None, None, 'eager') }}
+        <span class="kr-index-meta">
+          <strong>Over.on (EX)</strong>
+          <span>{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Support_M.webp', '', 'kr-ic') }} Support · Mashiro Okusu</span>
+        </span>
+      </a>
+      <a class="kr-index-card" href="/unit-character-review/todesritter">
+        {{ kr_img('/static/images/unit_portraits/ub_g0290u00750.webp', 'Todesritter (EX)', 'kr-index-thum', None, None, 'eager') }}
+        <span class="kr-index-meta">
+          <strong>Todesritter (EX)</strong>
+          <span>{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', '', 'kr-ic') }} Attack · Chloe Croce</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="kr-foot">
+    <p class="kr-foot-nav"><a href="/">← GGen Eternal Database</a></p>
+  </footer>
+</div>
+</body>
+</html>

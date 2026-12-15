@@ -1,0 +1,421 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit / Character review — Legend Gundam (EX)</title>
+{% from '_kit_review_img.html' import kr_img, kr_char_list_thumb %}
+<link rel="icon" type="image/webp" href="{% if image_cdn %}{{ image_cdn }}/images/UI/UI_Gallery_Comics_Logo_Eternalbase.webp{% else %}/static/images/UI/UI_Gallery_Comics_Logo_Eternalbase.webp{% endif %}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/kit_review.css') }}">
+</head>
+<body class="kit-review-page">
+<div class="kr-shell">
+  <nav class="kr-nav" aria-label="Review">
+    <a class="kr-back" href="/">← Back</a>
+  </nav>
+  <p class="kr-mock-pill">Unit · Character review</p>
+
+  <header class="kr-hero">
+    <div class="kr-hero-copy">
+      <p class="kr-kicker">
+        {{ kr_img('/static/images/Rarity/UI_Common_RarityIcon_UR.webp', 'UR', 'kr-ic kr-ic--xl', 22, 22, 'eager') }}
+        Permanent UR
+        <span class="kr-kicker-sep" aria-hidden="true">·</span>
+        {{ kr_img('/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 'Attack', 'kr-ic kr-ic--xl', 22, 22, 'eager') }}
+        Attack Type
+        <span class="kr-kicker-sep" aria-hidden="true">·</span>
+        {{ kr_img('/static/images/Logo-Series/logo_l_series_3300.webp', 'SEED Destiny', 'kr-ic--series', 56, 40, 'eager') }}
+      </p>
+      <h1>Legend Gundam (EX)</h1>
+      <p class="kr-job">
+        Strongest with <strong>Rey Za Burrel</strong> (Rey-exclusive EX Character Ability):
+        longer Special weapon range, lower weapon MP cost, squad ATK from
+        <strong>SEED Series</strong> squad Units, plus EX <strong>Collateral Damage</strong>.
+      </p>
+    </div>
+    <div class="kr-portraits">
+      <figure class="kr-portrait kr-portrait--unit">
+        {{ kr_img('/static/images/unit_portraits/ub_g3300u05250.webp', 'Legend Gundam (EX)', '', None, None, 'eager') }}
+        <figcaption>Legend Gundam (EX)</figcaption>
+      </figure>
+      <figure class="kr-portrait">
+        {{ kr_img('/static/images/portraits/cb_g3300c00501.webp', 'Rey Za Burrel', '', None, None, 'eager') }}
+        <figcaption>Rey Za Burrel</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <div class="kr-bench" role="group" aria-label="Benchmark">
+    <span class="kr-bench-label">Benchmark</span>
+    <span class="kr-chip">{{ kr_img('/static/images/UI/Sprite/UI_Common_Icon_MapWeapon_Mp.webp', 'MP', 'kr-ic') }} Vigor: Supercharged</span>
+    <span class="kr-chip">Limit Break 3</span>
+    <span class="kr-chip">{{ kr_img('/static/images/WeaponIcon/UI_Common_TypeIcon_Awaken_S.webp', 'Awaken', 'kr-ic') }} Awaken Boost on</span>
+    <span class="kr-chip kr-chip--ok">{{ kr_img('/static/images/portraits/cb_g3300c00501.webp', '', 'kr-ic') }} Rey on Legend Gundam (EX)</span>
+    <span class="kr-chip kr-chip--warn">{{ kr_img('/static/images/UI/Sprite/UI_Common_Icon_MapWeapon_Mp.webp', 'MP', 'kr-ic') }} Without Rey: EX needs 6 MP</span>
+  </div>
+
+  <section class="kr-section" aria-labelledby="krPilotTitle">
+    <div class="kr-section-head">
+      <h2 id="krPilotTitle">{{ kr_img('/static/images/WeaponIcon/UI_Common_TypeIcon_Awaken_S.webp', '', 'kr-ic kr-ic--lg') }} Rey Za Burrel</h2>
+      <span class="kr-axis">Character · Rey-exclusive EX Ability on Legend</span>
+    </div>
+    <article class="kr-sheet kr-pilot-sheet">
+      <p class="kr-pilot-badge">
+        {{ kr_img('/static/images/WeaponIcon/UI_Common_TypeIcon_Awaken_S.webp', '', 'kr-ic') }}
+        Awaken already ~800+
+      </p>
+      <ul class="kr-skill-rows">
+        <li>
+          <span class="kr-sk-icon">{{ kr_img('/static/images/UI/UI_Battle_Button_FooterList_IconBaseEX_MiniIcon.webp', 'EX', 'kr-ic kr-ic--lg') }}</span>
+          <span class="kr-sk-main">
+            <strong>EX Character Ability · Legend only</strong>
+            <span class="kr-sk-sub">Special weapon max range <strong>+1</strong> · weapon MP cost <strong>−4</strong></span>
+          </span>
+          <span class="kr-sk-side">EX MP 6 → 2</span>
+        </li>
+        <li>
+          <span class="kr-sk-icon">{{ kr_img('/static/images/Logo-Series/logo_l_series_3300.webp', 'SEED', 'kr-ic--series') }}</span>
+          <span class="kr-sk-main">
+            <strong>SEED Series Formation ATK</strong>
+            <span class="kr-sk-sub">+3% ATK per SEED Series squad Unit · cap <strong>15%</strong> at ×5</span>
+          </span>
+          <span class="kr-sk-side">Squad stack</span>
+        </li>
+        <li>
+          <span class="kr-sk-icon">{{ kr_img('/static/images/Trait/trait_10110101.webp', 'Awaken Boost', 'kr-ic kr-ic--lg') }}</span>
+          <span class="kr-sk-main">
+            <strong>Awaken Boost LV 4</strong>
+            <span class="kr-sk-sub">Awaken +20% · 1 turn · SP 5</span>
+          </span>
+          <span class="kr-sk-side">Damage path</span>
+        </li>
+        <li>
+          <span class="kr-sk-icon">{{ kr_img('/static/images/Trait/trait_10270101.webp', 'High Speed', 'kr-ic kr-ic--lg') }}</span>
+          <span class="kr-sk-main">
+            <strong>High Speed · Increased ACC</strong>
+            <span class="kr-sk-sub">Utility skills · <strong>no MP Up</strong> on this Character</span>
+          </span>
+          <span class="kr-sk-side">Why Rey matters for EX MP</span>
+        </li>
+      </ul>
+      <ul class="kr-checks">
+        <li>Off Rey: EX costs <strong>6 MP</strong> and loses 1 max range — treat Legend as MAP Weapon support, not the EX loop.</li>
+        <li>Legend’s ZAFT Tag helps opening MP; Rey’s −4 MP cost is what keeps Supercharged EX practical.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="kr-section" aria-labelledby="krUnitTitle">
+    <div class="kr-section-head">
+      <h2 id="krUnitTitle">{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', '', 'kr-ic kr-ic--lg') }} Legend · what the Unit brings</h2>
+      <span class="kr-axis">EX · Collateral Damage · MAP</span>
+    </div>
+    <article class="kr-sheet">
+      <ul class="kr-breakdown">
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/UI/UI_Battle_Button_FooterList_IconBaseEX_MiniIcon.webp', 'EX', 'kr-ic') }} DRAGOON System EX</span>
+          <span class="kr-bd-val">Beam / Special · range <strong>4 → 5</strong> with Rey · MP <strong>6 → 2</strong> with Rey · Weapon Power scales with MP (up to 17%)</span>
+        </li>
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/UI/UI_Common_Icon_ShockwaveAttack.webp', 'Collateral Damage', 'kr-ic') }} Collateral Damage</span>
+          <span class="kr-bd-val"><strong>20%</strong> to enemies within 1 space · <strong>1×1</strong> targets only</span>
+        </li>
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/WeaponIcon/UI_Common_WeaponIcon_map.webp', 'MAP', 'kr-ic') }} MAP Weapon</span>
+          <span class="kr-bd-val">Wide impact pattern · up to ~7 cells</span>
+        </li>
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/WeaponIcon/UI_Common_TypeIcon_Awaken_S.webp', 'DRAGOON', 'kr-ic') }} Normal DRAGOON</span>
+          <span class="kr-bd-val">Max range <strong>5 → 6</strong> with Rey</span>
+        </li>
+      </ul>
+      <ul class="kr-checks">
+        <li>Support Defense can eat the main hit — Collateral Damage still resolves around the original target.</li>
+        <li>Large Units skip Collateral Damage — use the MAP Weapon there.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="kr-section" aria-labelledby="krTierTitle">
+    <div class="kr-section-head">
+      <h2 id="krTierTitle">{{ kr_img('/static/images/UI/UI_Battle_Button_FooterList_IconBaseEX_MiniIcon.webp', 'EX', 'kr-ic kr-ic--lg') }} EX Weapon tier · max range 5</h2>
+      <span class="kr-axis">/cal · Eternal Expert · one EX hit</span>
+    </div>
+    <div class="kr-lede-stack">
+      <p class="kr-lede">
+        Verified on this site’s <a href="/?tab=calculator">Damage Calculator (/cal)</a>:
+        Eternal Expert DEF · LB3 · Supercharged · skills on · EX weapon · no Option Parts / Supporter · no enemy Tag Advantage.
+        These EX weapons sit at <strong>0% Critical</strong> here, so figures are <strong>normal hit</strong> (not theoretical Critical).
+      </p>
+      <p class="kr-lede">
+        Each Unit with its recommend Character.
+        <strong>Max range 5:</strong> Heavyarms + Trowa <strong>98k</strong>
+        · Legend + Rey + SEED Series ×5 <strong>91k</strong>
+        · Wing Zero + Heero <strong>84k</strong>.
+        Drop SEED Series and Legend falls to <strong>78k</strong>.
+      </p>
+      <p class="kr-lede">
+        <strong>Formation stack peers:</strong> Qubeley + Haman (Neo Zeon EX squad ATK 20%) <strong>134k</strong>
+        · Neue Ziel + Gato (Zeon stack +15%) <strong>96k</strong>.
+      </p>
+    </div>
+    <ol class="kr-ladder" id="krLadder">
+      <li class="kr-ladder-row" data-pct="100">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g0950u02550.webp', 'Qubeley (ZZ) (EX)', 'UR', '/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 64) }}
+          <span>Qubeley<span class="kr-ladder-note">Haman · Neo Zeon EX squad ATK 20%</span></span>
+        </div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">134k</div>
+      </li>
+      <li class="kr-ladder-row" data-pct="73">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g2190u00450.webp', 'Gundam Heavyarms Custom (EW) (EX)', 'UR', '/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 64) }}
+          <span>Heavyarms<span class="kr-ladder-note">Trowa Barton (EW) · recommend</span></span>
+        </div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">98k</div>
+      </li>
+      <li class="kr-ladder-row" data-pct="72">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g0600u01850.webp', 'Neue Ziel (EX)', 'UR', '/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 64) }}
+          <span>Neue Ziel<span class="kr-ladder-note">Anavel Gato · Zeon squad ATK +15%</span></span>
+        </div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">96k</div>
+      </li>
+      <li class="kr-ladder-row is-focus" data-pct="68">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g3300u05250.webp', 'Legend Gundam (EX)', 'UR', '/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 64) }}
+          <span>Legend + SEED Series ×5<span class="kr-ladder-note">Rey · Awaken Boost · SEED squad ATK +15%</span></span>
+        </div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">91k</div>
+      </li>
+      <li class="kr-ladder-row" data-pct="63">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g2190u00150.webp', 'Wing Gundam Zero (EW) (EX)', 'UR', '/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 64) }}
+          <span>Wing Zero<span class="kr-ladder-note">Heero (EW) · recommend</span></span>
+        </div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">84k</div>
+      </li>
+      <li class="kr-ladder-row" data-pct="58">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g3300u05250.webp', 'Legend Gundam (EX)', 'UR', '/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 64) }}
+          <span>Legend alone<span class="kr-ladder-note">Rey · Awaken Boost · no SEED stack · −13k</span></span>
+        </div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">78k</div>
+      </li>
+      <li class="kr-ladder-row" data-pct="56">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g1100u00550.webp', 'Sazabi (EX)', 'UR', '/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 64) }}
+          <span>Sazabi<span class="kr-ladder-note">Char · one EX hit (no Chance Step)</span></span>
+        </div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">75k</div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="kr-section" aria-labelledby="krFormTitle">
+    <div class="kr-section-head">
+      <h2 id="krFormTitle">{{ kr_img('/static/images/UI/Sprite/UI_Common_Label_Tag_Text.webp', 'TAG', 'kr-ic kr-ic--lg') }} Formation</h2>
+      <span class="kr-axis">Supporter + squad Units · SEED Series · Commander Type &amp; Rival · ATK %</span>
+    </div>
+    <div class="kr-lede-stack">
+      <p class="kr-lede">
+        First slot is the <strong>Supporter</strong>. Rey’s SEED Series ATK counts the wider Tag — not only SEED Destiny.
+      </p>
+    </div>
+
+    <h3 class="kr-sheet-kicker">Formation</h3>
+    <article class="kr-sheet">
+      <div class="kr-pct-hero">
+        {{ kr_img('/static/images/Trait/thum/thum_g3000u04650.webp', 'Providence Gundam (EX)', 'kr-pct-hero-thum') }}
+        <div>
+          <p class="kr-pct-hero-title">Providence + ZAFT</p>
+          <p class="kr-pct-hero-sub">Same-squad ZAFT · ATK +5% / Defense +5%</p>
+        </div>
+      </div>
+      <ul class="kr-pct-rows">
+        <li>
+          <span class="kr-pct-name">SEED Series ×5</span>
+          <span class="kr-pct-eq">Supporter 36% + SEED Series 15%</span>
+          <span class="kr-pct-sum">51%</span>
+        </li>
+        <li>
+          <span class="kr-pct-name">Commander Type + Rival</span>
+          <span class="kr-pct-eq">Two Tags 44% + SEED ×2 (6%) + ZAFT 5%</span>
+          <span class="kr-pct-sum">50% → <strong>55%</strong></span>
+        </li>
+        <li class="is-best">
+          <span class="kr-pct-name">SEED ×5 · Noir → Providence</span>
+          <span class="kr-pct-eq">36% + 15% + ZAFT 5%</span>
+          <span class="kr-pct-sum">56%</span>
+        </li>
+      </ul>
+      <ul class="kr-checks">
+        <li>Compares only the extra ATK % on this Attack Type.</li>
+        <li>Excludes shared passives.</li>
+        <li>Separate from final damage increase rate (Beam / Special debuffs).</li>
+        <li>56% is highest ATK % — you drop Strike Noir’s Damage Taken from Special Weapons Up. Keep Noir when Special damage is the plan.</li>
+      </ul>
+    </article>
+
+    <h3 class="kr-sheet-kicker">SEED Series ×5 · two Attack Types on one target</h3>
+    <article class="kr-sheet">
+      <div class="kr-roster" aria-label="SEED Series example Formation">
+        <figure class="kr-roster-item kr-roster-item--supp">
+          {{ kr_img('/static/images/Supporters/sb_g3300s00400.webp', 'Cagalli Yula Athha & Kusanagi', 'kr-roster-thum') }}
+          <figcaption>Cagalli &amp; Kusanagi<span class="kr-roster-role">Supporter · 36%</span></figcaption>
+        </figure>
+        <figure class="kr-roster-item">
+          {{ kr_img('/static/images/Trait/thum/thum_g3300u00750.webp', 'Destiny Gundam (EX)', 'kr-roster-thum') }}
+          <figcaption>{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 'Attack', 'kr-ic') }} Destiny</figcaption>
+        </figure>
+        <figure class="kr-roster-item is-focus">
+          {{ kr_img('/static/images/Trait/thum/thum_g3300u05250.webp', 'Legend Gundam (EX)', 'kr-roster-thum') }}
+          <figcaption>{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 'Attack', 'kr-ic') }} Legend</figcaption>
+        </figure>
+        <figure class="kr-roster-item">
+          {{ kr_img('/static/images/Trait/thum/thum_g3000u04250.webp', 'Freedom Gundam (EX)', 'kr-roster-thum') }}
+          <figcaption>{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 'Support', 'kr-ic') }} Freedom</figcaption>
+        </figure>
+        <figure class="kr-roster-item">
+          {{ kr_img('/static/images/Trait/thum/thum_g3360u00150.webp', 'Strike Noir Gundam (EX)', 'kr-roster-thum') }}
+          <figcaption>{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 'Support', 'kr-ic') }} Strike Noir</figcaption>
+        </figure>
+        <figure class="kr-roster-item">
+          {{ kr_img('/static/images/Trait/thum/thum_g3050u00350.webp', 'Gundam Astray Gold Frame Amatsu Mina (EX)', 'kr-roster-thum') }}
+          <figcaption>{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Defense_M.webp', 'Durability', 'kr-ic') }} Amatsu Mina</figcaption>
+        </figure>
+      </div>
+      <ul class="kr-breakdown">
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/Logo-Series/logo_l_series_3300.webp', 'SEED', 'kr-ic--series') }} SEED Series</span>
+          <span class="kr-bd-val">Rey’s Formation bonus · 5 Units × 3% = <strong>ATK +15%</strong></span>
+        </li>
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Support_M.webp', '', 'kr-ic') }} Beam + Special on boss</span>
+          <span class="kr-bd-val">Freedom Damage Taken from Beam Weapons Up <strong>35%</strong> + Strike Noir Damage Taken from Special Weapons Up <strong>35%</strong></span>
+        </li>
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/UI/UI_Battle_Button_FooterList_IconBaseEX_MiniIcon.webp', 'EX', 'kr-ic') }} Both EX apply</span>
+          <span class="kr-bd-val">Destiny + Legend · both EX Weapons are <strong>Beam / Special</strong></span>
+        </li>
+      </ul>
+      <ul class="kr-checks">
+        <li>Supporter here is SEED Destiny. Rey still counts the wider <strong>SEED Series</strong> Tag on the Units.</li>
+      </ul>
+    </article>
+
+    <h3 class="kr-sheet-kicker">Commander Type &amp; Rival · Hydra + Legend</h3>
+    <article class="kr-sheet">
+      <div class="kr-roster" aria-label="Commander Type and Rival example Formation">
+        <figure class="kr-roster-item kr-roster-item--supp">
+          {{ kr_img('/static/images/Supporters/sb_g3700s00700.webp', 'Kati Mannequin & Ural', 'kr-roster-thum') }}
+          <figcaption>Kati &amp; Ural<span class="kr-roster-role">Supporter · 44%</span></figcaption>
+        </figure>
+        <figure class="kr-roster-item">
+          {{ kr_img('/static/images/Trait/thum/thum_g2170u00650.webp', 'Hydra Gundam (EX)', 'kr-roster-thum') }}
+          <figcaption>{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 'Attack', 'kr-ic') }} Hydra</figcaption>
+        </figure>
+        <figure class="kr-roster-item is-focus">
+          {{ kr_img('/static/images/Trait/thum/thum_g3300u05250.webp', 'Legend Gundam (EX)', 'kr-roster-thum') }}
+          <figcaption>{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 'Attack', 'kr-ic') }} Legend</figcaption>
+        </figure>
+        <figure class="kr-roster-item">
+          {{ kr_img('/static/images/Trait/thum/thum_g3700u11150.webp', 'Reborns Gundam (EX)', 'kr-roster-thum') }}
+          <figcaption>{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 'Support', 'kr-ic') }} Reborns</figcaption>
+        </figure>
+        <figure class="kr-roster-item">
+          {{ kr_img('/static/images/Trait/thum/thum_g3000u04650.webp', 'Providence Gundam (EX)', 'kr-roster-thum') }}
+          <figcaption>{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 'Support', 'kr-ic') }} Providence</figcaption>
+        </figure>
+        <figure class="kr-roster-item">
+          {{ kr_img('/static/images/Trait/thum/thum_g1250u01550.webp', 'Neo Zeong (EX)', 'kr-roster-thum') }}
+          <figcaption>{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Defense_M.webp', 'Durability', 'kr-ic') }} Neo Zeong</figcaption>
+        </figure>
+      </div>
+      <ul class="kr-breakdown">
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/UI/UI_Battle_Button_FooterList_IconBaseEX_MiniIcon.webp', 'EX', 'kr-ic') }} Both EX</span>
+          <span class="kr-bd-val">Hydra + Legend · <strong>Beam / Special</strong> · Defense Down also OK</span>
+        </li>
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/Trait/thum/thum_g3700u11150.webp', 'Reborns', 'kr-ic') }} Reborns</span>
+          <span class="kr-bd-val">Damage Taken from Beam Weapons Up <strong>35%</strong> · Damage Taken from Special Weapons Up <strong>25%</strong></span>
+        </li>
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/Trait/thum/thum_g3000u04650.webp', 'Providence', 'kr-ic') }} Providence</span>
+          <span class="kr-bd-val">Defense Down <strong>35%</strong> · Damage Taken from Special Weapons Up <strong>25%</strong> (stacks with Reborns)</span>
+        </li>
+      </ul>
+      <ul class="kr-checks">
+        <li>Covers the three lanes both Attack Types need for this EX package.</li>
+        <li>Damage Taken from Physical Weapons Up is unused on Legend’s Beam / Special EX.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="kr-section" aria-labelledby="krSplashTitle">
+    <div class="kr-section-head">
+      <h2 id="krSplashTitle">{{ kr_img('/static/images/UI/UI_Common_Icon_ShockwaveAttack.webp', '', 'kr-ic kr-ic--lg') }} Collateral Damage</h2>
+      <span class="kr-axis">EX Weapon trait</span>
+    </div>
+    <div class="kr-facts">
+      <article class="kr-fact">
+        <h3>{{ kr_img('/static/images/UI/UI_Common_Icon_ShockwaveAttack.webp', '', 'kr-ic') }} 1×1 enemies</h3>
+        <p>When attacking a 1×1-sized enemy, deal 20% Collateral Damage to enemies within 1 space. Large Units do not take Collateral Damage — use the MAP Weapon there.</p>
+      </article>
+      <article class="kr-fact">
+        <h3>{{ kr_img('/static/images/UI/UI_Common_BattleIcon_AssistDeffence_S.webp', '', 'kr-ic') }} Support Defense</h3>
+        <p>If Support Defense takes the main hit, Collateral Damage still resolves on neighbors of the original target. The 20% is vs each neighbor’s own damage, not 20% of the blocked hit.</p>
+      </article>
+      <article class="kr-fact">
+        <h3>
+          {{ kr_img('/static/images/UI/UI_Common_Icon_ChanceStep.webp', 'Chance Step', 'kr-ic') }}
+          {{ kr_img('/static/images/UI/Sprite/UI_Common_Icon_MapWeapon_Mp.webp', 'MP', 'kr-ic') }}
+          Chance Step &amp; MP
+        </h3>
+        <p>A Collateral Damage defeat can still trigger Chance Step. MP from defeat tracks the main target only — another reason Rey’s −4 MP cost matters.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="kr-section" aria-labelledby="krJobsTitle">
+    <div class="kr-section-head">
+      <h2 id="krJobsTitle">Roles in a squad</h2>
+      <span class="kr-axis">Top 3 highlights</span>
+    </div>
+    <ol class="kr-jobs">
+      <li class="kr-job-item">
+        <span class="kr-job-n" aria-hidden="true">01</span>
+        <div>
+          <strong>{{ kr_img('/static/images/UI/UI_Battle_MapUI_Icon_Hit.webp', '', 'kr-ic') }} SEED Series Crowd control (CC)</strong>
+          <span>MAP Weapon plus Collateral Damage when enemies are adjacent. Eternal Road spawns are often staggered — expect 1–2 Collateral Damage hits more often than a full cross of five.</span>
+        </div>
+      </li>
+      <li class="kr-job-item">
+        <span class="kr-job-n" aria-hidden="true">02</span>
+        <div>
+          <strong>{{ kr_img('/static/images/portraits/cb_g3300c00501.webp', '', 'kr-ic') }} Rey-exclusive EX loop</strong>
+          <span>Without Rey, EX Weapon costs 6 MP and loses 1 max range. Off-Rey, treat this Unit as MAP Weapon support, not the EX loop.</span>
+        </div>
+      </li>
+      <li class="kr-job-item">
+        <span class="kr-job-n" aria-hidden="true">03</span>
+        <div>
+          <strong>{{ kr_img('/static/images/Rarity/UI_Common_RarityIcon_UR.webp', '', 'kr-ic') }} Permanent UR ceiling</strong>
+          <span>On the /cal Eternal Expert max-range-5 ladder, Legend + SEED ×5 sits under Heavyarms + Trowa (98k) and above Wing Zero + Heero (84k). Squad ATK and Collateral Damage are the upside.</span>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+</div>
+<script src="{{ url_for('static', filename='js/kit_review.js') }}" defer></script>
+</body>
+</html>

@@ -145,6 +145,29 @@
     border: 0;
   }
 
+  .header-lang-col .header-support-btns .alipayhk-header-btn.is-label-open,
+  .header-lang-col .header-support-btns .kofi-header-link.is-label-open {
+    width: auto;
+    min-width: 0;
+    padding: 3px 9px;
+    gap: 5px;
+    font-size: 11px;
+  }
+
+  .header-lang-col .header-support-btns .alipayhk-header-btn.is-label-open > span,
+  .header-lang-col .header-support-btns .kofi-header-link.is-label-open > span {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: nowrap;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
   .header-lang-col .header-support-btns .alipayhk-header-ic,
   .header-lang-col .header-support-btns .kofi-header-ic {
     width: 16px;

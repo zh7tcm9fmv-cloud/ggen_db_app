@@ -1,0 +1,54 @@
+{# NY2027 Roadmap Live countdown — top hero only. Target: 2026-12-22 20:00 JST.
+   Images: IMAGE_CDN when game_images_use_cdn (else local /static/images — no Railway in prod with CDN on).
+   Video: VIDEO_CDN /newyear2027 first; official host as fallback until repo push propagates. #}
+{% if game_images_use_cdn and image_cdn %}
+{% set ny27_img = image_cdn ~ '/images/newyear2027' %}
+{% else %}
+{% set ny27_img = '/static/images/newyear2027' %}
+{% endif %}
+{% set ny27_vid_cdn_webm = (video_cdn ~ '/newyear2027/b85bc5add139.webm') if video_cdn else '' %}
+{% set ny27_vid_cdn_mp4 = (video_cdn ~ '/newyear2027/f77be9a9e0d5.mp4') if video_cdn else '' %}
+{% set ny27_vid_off_webm = 'https://gget.ggame.jp/assets/newyear2027/video/b85bc5add139.webm' %}
+{% set ny27_vid_off_mp4 = 'https://gget.ggame.jp/assets/newyear2027/video/f77be9a9e0d5.mp4' %}
+<div id="ny2027Landing" class="ny27-landing" role="dialog" aria-modal="true" aria-labelledby="ny27Title" aria-hidden="false">
+  <div class="ny27-bg" aria-hidden="true">
+    <img class="ny27-poster" src="{{ ny27_img }}/29f65143604e.webp" alt="" width="1520" height="860" decoding="async" fetchpriority="high">
+    <video class="ny27-video" autoplay muted loop playsinline poster="{{ ny27_img }}/29f65143604e.webp" oncontextmenu="return false;">
+      {% if ny27_vid_cdn_webm %}<source src="{{ ny27_vid_cdn_webm }}" type="video/webm">{% endif %}
+      {% if ny27_vid_cdn_mp4 %}<source src="{{ ny27_vid_cdn_mp4 }}" type="video/mp4">{% endif %}
+      <source src="{{ ny27_vid_off_webm }}" type="video/webm">
+      <source src="{{ ny27_vid_off_mp4 }}" type="video/mp4">
+    </video>
+  </div>
+  <div class="ny27-inner">
+    <img class="ny27-logo" src="{{ ny27_img }}/88909acc0a0f.webp" alt="SD Gundam G Generation ETERNAL" width="1250" height="640" decoding="async" fetchpriority="high">
+    <img class="ny27-year" id="ny27Title" src="{{ ny27_img }}/28afc815007c.webp" alt="2026 → 2027" width="391" height="200" decoding="async">
+    <p class="ny27-cd-head">COUNT DOWN <span class="ny27-to">to</span><span class="ny27-live">ROADMAP LIVE</span></p>
+    <ul class="ny27-units" aria-label="Countdown">
+      <li class="ny27-unit">
+        <span class="ny27-unit-label">DAYS</span>
+        <span class="ny27-unit-num" data-countdown="day"><span class="digit">-</span><span class="digit">-</span></span>
+      </li>
+      <li class="ny27-unit">
+        <span class="ny27-unit-label">HOURS</span>
+        <span class="ny27-unit-num" data-countdown="hour"><span class="digit">-</span><span class="digit">-</span></span>
+      </li>
+      <li class="ny27-unit">
+        <span class="ny27-unit-label">MIN</span>
+        <span class="ny27-unit-num" data-countdown="minute"><span class="digit">-</span><span class="digit">-</span></span>
+      </li>
+      <li class="ny27-unit">
+        <span class="ny27-unit-label">SEC</span>
+        <span class="ny27-unit-num" data-countdown="second"><span class="digit">-</span><span class="digit">-</span></span>
+      </li>
+    </ul>
+    <div class="ny27-actions">
+      <button type="button" class="ny27-btn" data-ny27-enter>Enter Database</button>
+    </div>
+    <label class="ny27-pref">
+      <input type="checkbox" id="ny27SkipPref" autocomplete="off">
+      <span>Skip this countdown page next visit</span>
+    </label>
+    <p class="ny27-official">Official page: <a id="ny27OfficialLink" href="https://gget.ggame.jp/en/newyear2027/" target="_blank" rel="noopener noreferrer">gget.ggame.jp/en/newyear2027</a> · Live 12.22 20:00 (JST)</p>
+  </div>
+</div>

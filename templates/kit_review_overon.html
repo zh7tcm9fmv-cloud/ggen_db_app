@@ -1,0 +1,429 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit / Character review — Over.on (EX)</title>
+{% from '_kit_review_img.html' import kr_img, kr_char_list_thumb, kr_tag_chip, kr_weapon_icon %}
+<link rel="icon" type="image/webp" href="{% if image_cdn %}{{ image_cdn }}/images/UI/UI_Gallery_Comics_Logo_Eternalbase.webp{% else %}/static/images/UI/UI_Gallery_Comics_Logo_Eternalbase.webp{% endif %}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/kit_review.css') }}">
+</head>
+<body class="kit-review-page">
+<div class="kr-shell">
+  <nav class="kr-nav" aria-label="Review">
+    <a class="kr-back" href="/">← Back</a>
+  </nav>
+  <p class="kr-mock-pill">Unit · Character review</p>
+
+  <header class="kr-hero">
+    <div class="kr-hero-copy">
+      <p class="kr-kicker">
+        {{ kr_img('/static/images/Rarity/UI_Common_RarityIcon_UR.webp', 'UR', 'kr-ic kr-ic--xl', 22, 22, 'eager') }}
+        Permanent UR
+        <span class="kr-kicker-sep" aria-hidden="true">·</span>
+        {{ kr_img('/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 'Support', 'kr-ic kr-ic--xl', 22, 22, 'eager') }}
+        Support Type
+        <span class="kr-kicker-sep" aria-hidden="true">·</span>
+        {{ kr_img('/static/images/Logo-Series/logo_l_series_1000.webp', 'Valpurgis', 'kr-ic--series', 56, 40, 'eager') }}
+      </p>
+      <h1>Over.on (EX)</h1>
+      <p class="kr-job">
+        Built around <strong>Mashiro Okusu</strong>: turn-1 <strong>Supercharged</strong>,
+        Beam Weapon max range up, EX Damage Taken from Special Weapons Up 35%,
+        and Awaken Boost for Psycommu Attack Type Support Attack.
+      </p>
+    </div>
+    <div class="kr-portraits">
+      <figure class="kr-portrait kr-portrait--unit">
+        {{ kr_img('/static/images/unit_portraits/ub_g1000u00150.webp', 'Over.on (EX)', '', None, None, 'eager') }}
+        <figcaption>Over.on (EX)</figcaption>
+      </figure>
+      <figure class="kr-portrait">
+        {{ kr_img('/static/images/portraits/cb_g1000c00102.webp', 'Mashiro Okusu', '', None, None, 'eager') }}
+        <figcaption>Mashiro Okusu</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <div class="kr-bench" role="group" aria-label="Benchmark">
+    <span class="kr-bench-label">Benchmark</span>
+    <span class="kr-chip">{{ kr_img('/static/images/UI/Sprite/UI_Common_Icon_MapWeapon_Mp.webp', 'MP', 'kr-ic') }} Vigor: Supercharged</span>
+    <span class="kr-chip">Limit Break 3</span>
+    <span class="kr-chip">{{ kr_img('/static/images/WeaponIcon/UI_Common_TypeIcon_Awaken_S.webp', 'Awaken', 'kr-ic') }} Awaken Boost on</span>
+    <span class="kr-chip kr-chip--ok">{{ kr_img('/static/images/portraits/cb_g1000c00102.webp', '', 'kr-ic') }} Mashiro on Over.on (EX)</span>
+    <span class="kr-chip">{{ kr_img('/static/images/UI/UI_Common_BattleIcon_AssistAtack_S.webp', 'Support Attack', 'kr-ic') }} Support Attack ×2</span>
+  </div>
+
+  <section class="kr-section" aria-labelledby="krPilotTitle">
+    <div class="kr-section-head">
+      <h2 id="krPilotTitle">{{ kr_img('/static/images/UI/UI_Common_BattleIcon_AssistAtack_S.webp', '', 'kr-ic kr-ic--lg') }} Mashiro Okusu</h2>
+      <span class="kr-axis">Character · ready on turn 1</span>
+    </div>
+    <article class="kr-sheet kr-pilot-sheet">
+      <p class="kr-pilot-badge">
+        {{ kr_img('/static/images/UI/UI_Common_BattleIcon_AssistAtack_S.webp', '', 'kr-ic') }}
+        {{ kr_img('/static/images/UI/UI_Common_BattleIcon_AssistAtack_S.webp', '', 'kr-ic') }}
+        Support Attack <strong>×2</strong>
+      </p>
+      <ul class="kr-skill-rows">
+        <li>
+          <span class="kr-sk-icon">{{ kr_img('/static/images/UI/Sprite/UI_Common_Icon_MapWeapon_Mp.webp', 'MP', 'kr-ic kr-ic--lg') }}</span>
+          <span class="kr-sk-main">
+            <strong>Start MP 6 → 12</strong>
+            <span class="kr-sk-sub">Increased MP + MP Up → <strong>Supercharged</strong></span>
+          </span>
+          <span class="kr-sk-side">Turn 1</span>
+        </li>
+        <li>
+          <span class="kr-sk-icon">{{ kr_img('/static/images/Trait/trait_10120701.webp', 'MP Up', 'kr-ic kr-ic--lg') }}</span>
+          <span class="kr-sk-main">
+            <strong>MP Up LV 4</strong>
+            <span class="kr-sk-sub">+6 MP · SP 3</span>
+          </span>
+          <span class="kr-sk-side">Opens Supercharged</span>
+        </li>
+        <li>
+          <span class="kr-sk-icon">{{ kr_img('/static/images/Trait/trait_10280101.webp', 'Boost Range', 'kr-ic kr-ic--lg') }}</span>
+          <span class="kr-sk-main">
+            <strong>Boost Range LV 1</strong>
+            <span class="kr-sk-sub">Weapon max range +1 · SP 5</span>
+          </span>
+          <span class="kr-sk-side">Next combat · once</span>
+        </li>
+        <li>
+          <span class="kr-sk-icon">{{ kr_img('/static/images/Trait/trait_10110101.webp', 'Awaken Boost', 'kr-ic kr-ic--lg') }}</span>
+          <span class="kr-sk-main">
+            <strong>Awaken Boost LV 4</strong>
+            <span class="kr-sk-sub">Awaken +20% · 1 turn · SP 5</span>
+          </span>
+          <span class="kr-sk-side">~1031 Awaken</span>
+        </li>
+      </ul>
+      <ul class="kr-checks">
+        <li>MP Up → Supercharged from the opening turn · Beam Weapon max range already +1 from the Unit at Max Vigor or greater.</li>
+        <li>Boost Range is for the <strong>next</strong> combat (6 → 7 when stacked with Unit range).</li>
+        <li>All three Character Skills: SP <strong>13 / 15</strong>.</li>
+        <li>At Supercharged: Ranged jumps (video ~855) · with Awaken Boost, Awaken reaches ~1031.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="kr-section" aria-labelledby="krUnitTitle">
+    <div class="kr-section-head">
+      <h2 id="krUnitTitle">{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Support_M.webp', '', 'kr-ic kr-ic--lg') }} Over.on · what the Unit brings</h2>
+      <span class="kr-axis">EX · weapons · Vigor gate</span>
+    </div>
+    <article class="kr-sheet">
+      <ul class="kr-breakdown">
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/UI/UI_Battle_Button_FooterList_IconBaseEX_MiniIcon.webp', 'EX', 'kr-ic') }} Beam Saber EX</span>
+          <span class="kr-bd-val">Damage Taken from Special Weapons Up <strong>35%</strong> (1 turn) · Beam / Special · range <strong>4 → 5</strong> at Max Vigor+</span>
+        </li>
+        <li>
+          <span class="kr-bd-label">{{ kr_weapon_icon('/static/images/WeaponIcon/UI_Common_WeaponIcon_01.webp', 'yellow', 'Diffuse Mega Particle Cannon') }} Diffuse Mega Particle Cannon</span>
+          <span class="kr-bd-val">DEF Down <strong>25%</strong> · range <strong>5 → 6</strong> at Max Vigor+</span>
+        </li>
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/UI/Sprite/UI_Common_Icon_MapWeapon_Mp.webp', 'Vigor', 'kr-ic') }} Unit ability</span>
+          <span class="kr-bd-val">When Vigor is Max or greater · Beam Weapon max range <strong>+1</strong></span>
+        </li>
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/UI/Sprite/UI_Common_Label_Tag_Text.webp', 'TAG', 'kr-ic') }} Advantage</span>
+          <span class="kr-bd-val">Specified Tags (Psycommu) · damage dealt <strong>+15%</strong> / damage taken <strong>−15%</strong></span>
+        </li>
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/WeaponIcon/UI_Common_WeaponIcon_map.webp', 'MAP', 'kr-ic') }} MAP Weapon</span>
+          <span class="kr-bd-val">Max range <strong>6</strong></span>
+        </li>
+      </ul>
+      <ul class="kr-checks">
+        <li>Special EX at 5 range + DEF Down Diffuse Mega Particle Cannon at 6 range once Supercharged is up.</li>
+        <li>Character EX at Supercharged: Ranged and Awaken <strong>+25%</strong>, Defense <strong>−25%</strong>.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="kr-section" aria-labelledby="krOneTitle">
+    <div class="kr-section-head">
+      <h2 id="krOneTitle">{{ kr_img('/static/images/UI/UI_Battle_Button_FooterList_IconBaseEX_MiniIcon.webp', 'EX', 'kr-ic kr-ic--lg') }} Support EX · one hit</h2>
+      <span class="kr-axis">/cal · Eternal Expert · one Support EX hit</span>
+    </div>
+    <p class="kr-lede">
+      <a href="/?tab=calculator">/cal</a> · Eternal Expert DEF · LB3 · Supercharged · skills on · EX · Support Counter ATK on · each Unit with its recommend Character · no Option Parts / Supporter.
+      These EX weapons are 0% Critical → <strong>normal hit</strong>.
+    </p>
+    <ol class="kr-ladder kr-ladder--rich" id="krLadder">
+      <li class="kr-ladder-row" data-pct="100">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g2190u00650.webp', 'Altron', 'UR', '/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 64) }}
+          <span>Altron + Chang Wufei (EW)</span>
+        </div>
+        <div class="kr-ladder-skill">Recommend Character · Support Counter ATK</div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">82k</div>
+      </li>
+      <li class="kr-ladder-row is-focus" data-pct="82">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g1000u00150.webp', 'Over.on', 'UR', '/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 64) }}
+          <span>Over.on + Mashiro</span>
+        </div>
+        <div class="kr-ladder-skill">Awaken Boost · Support Counter ATK</div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">67k</div>
+      </li>
+      <li class="kr-ladder-row" data-pct="74">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g4000u00550.webp', 'AGE-2', 'UR', '/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 64) }}
+          <span>AGE-2 + Asemu</span>
+        </div>
+        <div class="kr-ladder-skill">Recommend Character · Support Counter ATK</div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">61k</div>
+      </li>
+      <li class="kr-ladder-row" data-pct="65">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g3700u11150.webp', 'Reborns', 'UR', '/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 64) }}
+          <span>Reborns + Ribbons</span>
+        </div>
+        <div class="kr-ladder-skill">Recommend Character · Support Counter ATK · first hit</div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">53k</div>
+      </li>
+    </ol>
+    <ul class="kr-checks">
+      <li>Each Unit uses its recommend Character. First Support EX only — not the phase total.</li>
+      <li>Reborns can ramp on later Support Attacks; the 53k row is hit 1 only.</li>
+    </ul>
+  </section>
+
+  <section class="kr-section" aria-labelledby="krShotsTitle">
+    <div class="kr-section-head">
+      <h2 id="krShotsTitle">{{ kr_img('/static/images/UI/UI_Common_BattleIcon_AssistAtack_S.webp', '', 'kr-ic kr-ic--lg') }} Support Attack total · one turn</h2>
+      <span class="kr-axis">/cal one-hit × Support Attack count</span>
+    </div>
+    <p class="kr-lede">One-hit × Support Attack count (no Reborns ramp). Ribbons on Reborns at Supercharged: Support Attack/Counter +1 ×3.</p>
+    <ol class="kr-ladder kr-ladder--shots" id="krShotsLadder">
+      <li class="kr-ladder-row" data-pct="100">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g4000u00550.webp', 'AGE-2', 'UR', '/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 64) }}
+          <span>AGE-2 + Asemu</span>
+        </div>
+        <div class="kr-shot-count" aria-label="3 Support Attacks">{{ kr_img('/static/images/UI/UI_Common_BattleIcon_AssistAtack_S.webp', '', 'kr-shot-ic') }}{{ kr_img('/static/images/UI/UI_Common_BattleIcon_AssistAtack_S.webp', '', 'kr-shot-ic') }}{{ kr_img('/static/images/UI/UI_Common_BattleIcon_AssistAtack_S.webp', '', 'kr-shot-ic') }} <span class="kr-shot-mult">×3</span></div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">183k</div>
+      </li>
+      <li class="kr-ladder-row" data-pct="90">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g2190u00650.webp', 'Altron', 'UR', '/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 64) }}
+          <span>Altron + Wufei</span>
+        </div>
+        <div class="kr-shot-count" aria-label="2 Support Attacks">{{ kr_img('/static/images/UI/UI_Common_BattleIcon_AssistAtack_S.webp', '', 'kr-shot-ic') }}{{ kr_img('/static/images/UI/UI_Common_BattleIcon_AssistAtack_S.webp', '', 'kr-shot-ic') }} <span class="kr-shot-mult">×2</span></div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">165k</div>
+      </li>
+      <li class="kr-ladder-row" data-pct="87">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g3700u11150.webp', 'Reborns', 'UR', '/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 64) }}
+          <span>Reborns + Ribbons</span>
+        </div>
+        <div class="kr-shot-count" aria-label="3 Support Attacks">{{ kr_img('/static/images/UI/UI_Common_BattleIcon_AssistAtack_S.webp', '', 'kr-shot-ic') }}{{ kr_img('/static/images/UI/UI_Common_BattleIcon_AssistAtack_S.webp', '', 'kr-shot-ic') }}{{ kr_img('/static/images/UI/UI_Common_BattleIcon_AssistAtack_S.webp', '', 'kr-shot-ic') }} <span class="kr-shot-mult">×3</span></div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">160k</div>
+      </li>
+      <li class="kr-ladder-row is-focus" data-pct="73">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g1000u00150.webp', 'Over.on', 'UR', '/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 64) }}
+          <span>Over.on + Mashiro</span>
+        </div>
+        <div class="kr-shot-count" aria-label="2 Support Attacks">{{ kr_img('/static/images/UI/UI_Common_BattleIcon_AssistAtack_S.webp', '', 'kr-shot-ic') }}{{ kr_img('/static/images/UI/UI_Common_BattleIcon_AssistAtack_S.webp', '', 'kr-shot-ic') }} <span class="kr-shot-mult">×2</span></div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">134k</div>
+      </li>
+    </ol>
+    <ul class="kr-checks">
+      <li>Reborns 160k = 53k × 3 with Ribbons (flat; ramp not modeled).</li>
+      <li>Over.on one-hit beats AGE-2 (67k vs 61k); phase total loses to AGE-2 / Altron / Reborns.</li>
+    </ul>
+  </section>
+
+  <section class="kr-section" aria-labelledby="krPeerTitle">
+    <div class="kr-section-head">
+      <h2 id="krPeerTitle">{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Support_M.webp', '', 'kr-ic kr-ic--lg') }} Same Support slot · Special Weapons Up / DEF Down</h2>
+      <span class="kr-axis"><a href="/?tab=calculator">/cal</a> · recommend Character · Support Counter ATK · one EX hit</span>
+    </div>
+    <p class="kr-lede">
+      Squad Units that also cover Damage Taken from Special Weapons Up and/or DEF Down.
+      Same /cal board as above · each Unit with its recommend Character · normal hit.
+    </p>
+    <ol class="kr-ladder kr-ladder--rich" id="krPeerLadder">
+      <li class="kr-ladder-row is-focus" data-pct="100">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g1000u00150.webp', 'Over.on', 'UR', '/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 64) }}
+          <span>Over.on + Mashiro</span>
+        </div>
+        <div class="kr-ladder-skill">Special Weapons Up 35% · DEF Down 25%</div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">67k</div>
+      </li>
+      <li class="kr-ladder-row" data-pct="81">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g1250u01450.webp', 'Unicorn Awakened', 'UR', '/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 64) }}
+          <span>Unicorn (Awakened) + Banagher</span>
+        </div>
+        <div class="kr-ladder-skill">Special Weapons Up 25% · DEF Down 40%</div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">54k</div>
+      </li>
+      <li class="kr-ladder-row" data-pct="79">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g3360u00150.webp', 'Strike Noir', 'UR', '/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 64) }}
+          <span>Strike Noir + Sven</span>
+        </div>
+        <div class="kr-ladder-skill">Special Weapons Up 35% · DEF Down 30%</div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">53k</div>
+      </li>
+      <li class="kr-ladder-row" data-pct="54">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g1100u00150.webp', 'Nu Gundam', 'UR', '/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 64) }}
+          <span>Nu Gundam + Amuro</span>
+        </div>
+        <div class="kr-ladder-skill">Special Weapons Up 35% · DEF Down 25%</div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">36k</div>
+      </li>
+      <li class="kr-ladder-row" data-pct="52">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g3300u00350.webp', 'Force Impulse', 'UR', '/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 64) }}
+          <span>Force Impulse + Shinn</span>
+        </div>
+        <div class="kr-ladder-skill">recommend Character</div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">35k</div>
+      </li>
+    </ol>
+    <ul class="kr-checks">
+      <li>One Support EX hit · not phase total.</li>
+      <li>If Strike Noir is already on the squad for Special Weapons Up + DEF Down, Over.on covers the same effects.</li>
+    </ul>
+  </section>
+
+  <section class="kr-section" aria-labelledby="krZetaTitle">
+    <div class="kr-section-head">
+      <h2 id="krZetaTitle">{{ kr_img('/static/images/Trait/thum/thum_g0800u00150.webp', 'Zeta Gundam', 'kr-ic kr-ic--lg') }} Mashiro on Zeta</h2>
+      <span class="kr-axis"><a href="/?tab=calculator">/cal</a> · Zeta EX · Support Attack total vs Kamille Critical</span>
+    </div>
+    <p class="kr-lede">
+      Same Eternal Expert board on Zeta’s EX.
+      Support pilots: one-hit × Support Attack count.
+      Kamille: one Critical hit (Unit Skill).
+    </p>
+    <ol class="kr-ladder kr-ladder--rich" id="krLadder2">
+      <li class="kr-ladder-row is-focus" data-pct="100">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g1000c00102.webp', 'Mashiro', 'UR', '/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 64) }}
+          <span>Mashiro</span>
+        </div>
+        <div class="kr-ladder-skill">97k × 2 · Support Counter ATK</div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">194k</div>
+      </li>
+      <li class="kr-ladder-row" data-pct="87">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g4000c02000.webp', 'Asemu', 'UR', '/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 64) }}
+          <span>Asemu</span>
+        </div>
+        <div class="kr-ladder-skill">84k × 2 · Support Counter ATK</div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">168k</div>
+      </li>
+      <li class="kr-ladder-row" data-pct="70">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g0800c00101.webp', 'Kamille', 'UR', '/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 64) }}
+          <span>Kamille</span>
+        </div>
+        <div class="kr-ladder-skill">×1 Critical · Unit Skill</div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">135k</div>
+      </li>
+      <li class="kr-ladder-row" data-pct="68">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g0690c00100.webp', 'Asuna', 'UR', '/static/images/UI/UI_Common_TypeIcon_Support_M.webp', 64) }}
+          <span>Asuna</span>
+        </div>
+        <div class="kr-ladder-skill">66k × 2 · Support Counter ATK</div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">132k</div>
+      </li>
+    </ol>
+    <ul class="kr-checks">
+      <li>Kamille wins a single Critical hit (135k vs Mashiro’s 97k one-hit).</li>
+      <li>Mashiro wins the two-shot Support Attack total (194k).</li>
+    </ul>
+  </section>
+
+  <section class="kr-section" aria-labelledby="krFormTitle">
+    <div class="kr-section-head">
+      <h2 id="krFormTitle">{{ kr_img('/static/images/UI/Sprite/UI_Common_Label_Tag_Text.webp', 'TAG', 'kr-ic kr-ic--lg') }} Formation</h2>
+      <span class="kr-axis">Damage Taken Up · Beam / Physical / Special · DEF Down</span>
+    </div>
+
+    <h3 class="kr-sheet-kicker">Over.on + Sinanju · Beam / Physical / Special + DEF Down</h3>
+    <article class="kr-sheet">
+      <div class="kr-duo">
+        <figure class="kr-duo-card is-focus">
+          {{ kr_img('/static/images/Trait/thum/thum_g1000u00150.webp', 'Over.on (EX)', 'kr-duo-thum') }}
+          <figcaption>
+            <strong>Over.on</strong>
+            <span><span class="kr-attr kr-attr--special">Special Weapons Up 35%</span> + <span class="kr-attr kr-attr--def">DEF Down 25%</span></span>
+          </figcaption>
+        </figure>
+        <figure class="kr-duo-card">
+          {{ kr_img('/static/images/Trait/thum/thum_g1250u01250.webp', 'Sinanju (EX)', 'kr-duo-thum') }}
+          <figcaption>
+            <strong>Sinanju</strong>
+            <span><span class="kr-attr kr-attr--beam">Beam Weapons Up 35%</span> + <span class="kr-attr kr-attr--phys">Physical Weapons Up 25%</span></span>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="kr-sheet-label">Shared Tags</p>
+      <div class="kr-tag-pills" aria-label="Shared Tags">
+        {{ kr_tag_chip('Psycommu') }}
+        {{ kr_tag_chip('One-Shot Killer') }}
+        {{ kr_tag_chip('Shippujinrai') }}
+      </div>
+      <ul class="kr-checks">
+        <li>Split weapons between the two Units so Beam / Physical / Special Weapons Up and DEF Down all land.</li>
+        <li>Stack both Units’ effects on the same enemy.</li>
+        <li>If Strike Noir already covers Special Weapons Up + DEF Down, Over.on overlaps — keep Noir unless you want turn-1 Supercharged Support Attack.</li>
+      </ul>
+    </article>
+
+    <h3 class="kr-sheet-kicker">Beam + Special EX · Damage Taken from Special Weapons Up once</h3>
+    <article class="kr-sheet">
+      <p class="kr-lede" style="margin:0 0 0.75rem">Over.on inflicts Damage Taken from Special Weapons Up · Attack Type Units with Beam / Special EX all benefit from that effect.</p>
+      <div class="kr-roster" aria-label="Beam Special EX Units">
+        <figure class="kr-roster-item">
+          {{ kr_img('/static/images/Trait/thum/thum_g0800u00150.webp', 'Zeta Gundam (EX)', 'kr-roster-thum') }}
+          <figcaption>{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 'Attack', 'kr-ic') }} Zeta<span class="kr-roster-role"><span class="kr-attr kr-attr--beam">Beam</span> + <span class="kr-attr kr-attr--special">Special</span></span></figcaption>
+        </figure>
+        <figure class="kr-roster-item">
+          {{ kr_img('/static/images/Trait/thum/thum_g0850u00450.webp', 'Ex-S Gundam (EX)', 'kr-roster-thum') }}
+          <figcaption>{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 'Attack', 'kr-ic') }} Ex-S<span class="kr-roster-role"><span class="kr-attr kr-attr--beam">Beam</span> + <span class="kr-attr kr-attr--special">Special</span></span></figcaption>
+        </figure>
+        <figure class="kr-roster-item">
+          {{ kr_img('/static/images/Trait/thum/thum_g0950u02550.webp', 'Qubeley (ZZ) (EX)', 'kr-roster-thum') }}
+          <figcaption>{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 'Attack', 'kr-ic') }} Qubeley<span class="kr-roster-role"><span class="kr-attr kr-attr--beam">Beam</span> + <span class="kr-attr kr-attr--special">Special</span></span></figcaption>
+        </figure>
+      </div>
+      <ul class="kr-checks">
+        <li>Inflict Damage Taken from Special Weapons Up once · focus three EX Weapons.</li>
+        <li>DEF Down from Over.on’s Diffuse Mega Particle Cannon still helps regardless of Weapon Attribute.</li>
+      </ul>
+    </article>
+  </section>
+
+</div>
+<script src="{{ url_for('static', filename='js/kit_review.js') }}" defer></script>
+</body>
+</html>

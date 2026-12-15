@@ -47,15 +47,44 @@ html.ggen-scrollbar-ready.is-scrolling ::-webkit-scrollbar-thumb:hover{backgroun
 .header-lang-col{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .header-lang-kofi-row{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;max-width:min(calc(100% - 32px),520px)}
 .header-support-btns{display:flex;flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
-.header-lang-col .alipayhk-header-btn,.header-lang-col .kofi-header-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:28px;padding:3px 9px;border-radius:var(--radius-sm);font-size:11px;font-weight:600;line-height:1;max-width:100%;white-space:nowrap;box-sizing:border-box;vertical-align:middle}
+/* Support chips: icon-only by default; expand label on hover (fine pointer) or .is-label-open (tap). */
+.header-lang-col .alipayhk-header-btn,.header-lang-col .kofi-header-link{display:inline-flex;align-items:center;justify-content:center;gap:0;min-height:28px;min-width:28px;width:28px;padding:4px;border-radius:var(--radius-sm);font-size:0;font-weight:600;line-height:1;max-width:100%;white-space:nowrap;box-sizing:border-box;vertical-align:middle;overflow:hidden;transition:width .2s cubic-bezier(.2,0,0,1),padding .2s cubic-bezier(.2,0,0,1),gap .2s cubic-bezier(.2,0,0,1),min-width .2s cubic-bezier(.2,0,0,1)}
+.header-lang-col .header-support-btns .alipayhk-header-btn>span,.header-lang-col .header-support-btns .kofi-header-link>span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;opacity:0;pointer-events:none}
+.header-lang-col .header-support-btns .alipayhk-header-btn,.header-lang-col .header-support-btns .kofi-header-link{position:relative}
+.header-lang-col .header-support-btns .alipayhk-header-ic,.header-lang-col .header-support-btns .kofi-header-ic{width:16px;height:16px;min-width:16px;min-height:16px}
+@media(hover:hover) and (pointer:fine){
+  .header-lang-col .header-support-btns .alipayhk-header-btn:hover,
+  .header-lang-col .header-support-btns .kofi-header-link:hover,
+  .header-lang-col .header-support-btns .alipayhk-header-btn:focus-visible,
+  .header-lang-col .header-support-btns .kofi-header-link:focus-visible{
+    width:auto;min-width:0;padding:3px 9px;gap:5px;font-size:11px
+  }
+  .header-lang-col .header-support-btns .alipayhk-header-btn:hover>span,
+  .header-lang-col .header-support-btns .kofi-header-link:hover>span,
+  .header-lang-col .header-support-btns .alipayhk-header-btn:focus-visible>span,
+  .header-lang-col .header-support-btns .kofi-header-link:focus-visible>span{
+    position:static;width:auto;height:auto;margin:0;padding:0;overflow:visible;clip:auto;white-space:nowrap;opacity:1;pointer-events:auto
+  }
+  .header-lang-col .header-support-btns .alipayhk-header-btn:hover .alipayhk-header-ic,
+  .header-lang-col .header-support-btns .kofi-header-link:hover .kofi-header-ic,
+  .header-lang-col .header-support-btns .alipayhk-header-btn:focus-visible .alipayhk-header-ic,
+  .header-lang-col .header-support-btns .kofi-header-link:focus-visible .kofi-header-ic{width:18px;height:18px;min-width:18px;min-height:18px}
+}
+.header-lang-col .header-support-btns .alipayhk-header-btn.is-label-open,
+.header-lang-col .header-support-btns .kofi-header-link.is-label-open{
+  width:auto;min-width:0;padding:3px 9px;gap:5px;font-size:11px
+}
+.header-lang-col .header-support-btns .alipayhk-header-btn.is-label-open>span,
+.header-lang-col .header-support-btns .kofi-header-link.is-label-open>span{
+  position:static;width:auto;height:auto;margin:0;padding:0;overflow:visible;clip:auto;white-space:nowrap;opacity:1;pointer-events:auto
+}
+.header-lang-col .header-support-btns .alipayhk-header-btn.is-label-open .alipayhk-header-ic,
+.header-lang-col .header-support-btns .kofi-header-link.is-label-open .kofi-header-ic{width:18px;height:18px;min-width:18px;min-height:18px}
 @media(max-width:768px){
   .header-controls{flex:0 0 auto;flex-shrink:0;min-width:0;align-self:flex-start;max-width:none}
   .header-lang-col{min-width:0;max-width:100%;gap:0}
   .header-lang-kofi-row{max-width:100%;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:4px}
   .header-support-btns{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-end;align-self:flex-start;gap:4px;max-width:none;min-width:0}
-  .header-lang-col .header-support-btns .alipayhk-header-btn,.header-lang-col .header-support-btns .kofi-header-link{position:relative;justify-content:center;align-items:center;white-space:nowrap;text-align:center;line-height:1;font-size:0;padding:4px;min-width:28px;min-height:28px;width:28px;gap:0}
-  .header-lang-col .header-support-btns .alipayhk-header-btn>span,.header-lang-col .header-support-btns .kofi-header-link>span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  .header-lang-col .header-support-btns .alipayhk-header-ic,.header-lang-col .header-support-btns .kofi-header-ic{width:16px;height:16px;min-width:16px;min-height:16px}
 }
 /* oklch blend (sanyam tip): cyan↔purple mid stays vivid instead of muddy sRGB grey */
 .header-lang-col .alipayhk-header-btn{margin:0;background:linear-gradient(135deg,rgba(0,200,255,.12),rgba(140,70,200,.14));background:linear-gradient(135deg in oklch,rgba(0,200,255,.18),rgba(140,70,200,.22));border:1px solid rgba(100,170,255,.5);color:#e8f0ff!important;cursor:pointer;box-shadow:0 0 0 1px rgba(80,140,220,.35),0 2px 8px rgba(0,0,0,.25);transition:box-shadow .2s ease,border-color .2s ease;-webkit-appearance:none;appearance:none}.header-lang-col .alipayhk-header-btn:hover{box-shadow:0 0 0 1px rgba(0,220,255,.5),0 0 12px rgba(120,80,200,.3);border-color:rgba(0,212,255,.6)}
@@ -105,12 +134,17 @@ html.ggen-scrollbar-ready.is-scrolling ::-webkit-scrollbar-thumb:hover{backgroun
   position:absolute;left:0;right:0;top:0;bottom:0;z-index:40;pointer-events:none;
 }
 .modal-content.unit-detail .detail-portrait-stack:has(#unitLbVideoBtnSlot .unit-lb-video-btn) .unit-portrait-wrap,
-.modal-content.unit-detail .detail-portrait-stack:has(#unitLbVideoBtnSlot .unit-gacha-pull-video-btn) .unit-portrait-wrap{padding-bottom:26px}
+.modal-content.unit-detail .detail-portrait-stack:has(#unitLbVideoBtnSlot .unit-gacha-pull-video-btn) .unit-portrait-wrap,
+.modal-content.unit-detail .detail-portrait-stack:has(#unitLbVideoBtnSlot .unit-char-review-link) .unit-portrait-wrap,
+.modal-content.char-detail .detail-portrait-stack:has(#unitLbVideoBtnSlot .unit-char-review-link) .unit-portrait-wrap{padding-bottom:26px}
 .modal-content.unit-detail .detail-portrait-stack:has(#unitLbVideoBtnSlot .unit-lb-video-btn) #unitLbVideoBtnSlot,
-.modal-content.unit-detail .detail-portrait-stack:has(#unitLbVideoBtnSlot .unit-gacha-pull-video-btn) #unitLbVideoBtnSlot{bottom:4px;right:8px}
+.modal-content.unit-detail .detail-portrait-stack:has(#unitLbVideoBtnSlot .unit-gacha-pull-video-btn) #unitLbVideoBtnSlot,
+.modal-content.unit-detail .detail-portrait-stack:has(#unitLbVideoBtnSlot .unit-char-review-link) #unitLbVideoBtnSlot,
+.modal-content.char-detail .detail-portrait-stack:has(#unitLbVideoBtnSlot .unit-char-review-link) #unitLbVideoBtnSlot{bottom:4px;right:8px}
 #unitLbVideoBtnSlot{position:absolute;right:10px;bottom:28px;z-index:41;line-height:0;padding:4px;pointer-events:none;display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:8px}
 #unitLbVideoBtnSlot .unit-lb-video-btn,
-#unitLbVideoBtnSlot .unit-gacha-pull-video-btn{
+#unitLbVideoBtnSlot .unit-gacha-pull-video-btn,
+#unitLbVideoBtnSlot .unit-char-review-link{
   pointer-events:auto;position:relative;z-index:42;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
@@ -9651,6 +9685,183 @@ html.ggen-offhost .dc-panel{
 }
 .unit-detail-tool-btn img{width:18px;height:18px;object-fit:contain;display:block}
 .unit-detail-tool-btn:hover{border-color:var(--accent-cyan)}
+/* Review overlay — stacks on top of open unit/character detail; Back restores detail underneath.
+   Chrome stays pinned; only #unitCharReviewInner scrolls (outer overlay must NOT scroll the chrome away). */
+.unit-char-review-overlay{
+  z-index:320;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px 12px;
+  overflow:hidden;
+  overscroll-behavior:contain;
+  background:rgba(0,0,0,.82);
+}
+.unit-char-review-overlay.active{display:flex}
+.unit-char-review-overlay[hidden]{display:none!important}
+.unit-char-review-modal{
+  width:min(960px,100%);
+  max-width:960px;
+  max-height:min(92vh,calc(100dvh - 24px));
+  margin:0 auto;
+  background:var(--bg-modal);
+  border:1px solid var(--border-color);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-lg);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+}
+.unit-char-review-chrome{
+  flex:0 0 auto;
+  position:relative;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 12px;
+  background:var(--bg-modal);
+  border-bottom:1px solid var(--border-color);
+  pointer-events:auto;
+}
+.unit-char-review-chrome .modal-detail-chrome-start{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  flex:1 1 auto;
+}
+.unit-char-review-chrome .modal-detail-chrome-end{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  pointer-events:auto;
+}
+.unit-char-review-chrome-title{
+  font-size:13px;
+  font-weight:700;
+  color:var(--text-secondary);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.unit-char-review-back,
+.unit-char-review-chrome .modal-close{
+  position:relative;
+  z-index:4;
+  pointer-events:auto;
+  cursor:pointer;
+}
+.unit-char-review-back{
+  flex:0 0 auto;
+  font:inherit;
+  font-size:13px;
+  font-weight:700;
+  color:var(--accent-cyan);
+  background:transparent;
+  border:1px solid var(--border-color);
+  border-radius:8px;
+  padding:6px 10px;
+}
+.unit-char-review-back:hover{border-color:var(--accent-cyan)}
+.unit-char-review-inner{
+  flex:1 1 auto;
+  min-height:0;
+  padding:0;
+  background:var(--bg-primary);
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.unit-char-review-inner .kr-shell{padding-top:0.75rem}
+/* Overlay uses chrome Back/X only — never show review sibling strip or page back. */
+.unit-char-review-inner .kr-nav{display:none!important}
+.unit-char-review-err{
+  padding:24px 18px;
+  color:var(--text-secondary);
+  font-size:14px;
+}
+/* PartnerThumb_Bg (full plate, not cropped) + larger Profile — sits in #unitLbVideoBtnSlot with movie btns */
+.unit-char-review-link{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:70px;
+  height:52px;
+  margin:0;
+  padding:0;
+  border:none;
+  border-radius:0;
+  background:transparent;
+  text-decoration:none;
+  color:inherit;
+  box-sizing:border-box;
+  overflow:visible;
+  flex:0 0 auto;
+  box-shadow:none;
+  cursor:pointer;
+  font:inherit;
+  appearance:none;
+  -webkit-appearance:none;
+}
+.unit-char-review-link:hover{filter:brightness(1.08)}
+.unit-char-review-ic{
+  position:relative;
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+.unit-char-review-bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  display:block;
+  pointer-events:none;
+}
+.unit-char-review-fg{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:68%;
+  height:68%;
+  transform:translate(-50%,-50%);
+  object-fit:contain;
+  display:block;
+  pointer-events:none;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));
+}
+.unit-char-review-tip{
+  position:absolute;
+  left:50%;
+  bottom:calc(100% + 6px);
+  transform:translateX(-50%);
+  background:var(--bg-input);
+  color:var(--text-primary);
+  border:1px solid var(--border-color);
+  border-radius:6px;
+  padding:3px 7px;
+  font-size:11px;
+  font-weight:700;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  z-index:5;
+}
+.unit-char-review-link:hover .unit-char-review-tip,
+.unit-char-review-link:focus-visible .unit-char-review-tip{opacity:1}
+@media(max-width:768px){
+  .unit-char-review-link{width:64px;height:48px}
+  .unit-char-review-fg{width:70%;height:70%}
+}
 .unit-detail-tool-tip{
   position:absolute;
   left:50%;

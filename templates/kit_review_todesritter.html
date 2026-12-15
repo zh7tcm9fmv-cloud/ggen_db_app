@@ -1,0 +1,368 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit / Character review — Todesritter (EX)</title>
+{% from '_kit_review_img.html' import kr_img, kr_char_list_thumb, kr_tag_chip %}
+<link rel="icon" type="image/webp" href="{% if image_cdn %}{{ image_cdn }}/images/UI/UI_Gallery_Comics_Logo_Eternalbase.webp{% else %}/static/images/UI/UI_Gallery_Comics_Logo_Eternalbase.webp{% endif %}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/kit_review.css') }}">
+</head>
+<body class="kit-review-page">
+<div class="kr-shell">
+  <nav class="kr-nav" aria-label="Review">
+    <a class="kr-back" href="/">← Back</a>
+  </nav>
+  <p class="kr-mock-pill">Unit · Character review</p>
+
+  <header class="kr-hero">
+    <div class="kr-hero-copy">
+      <p class="kr-kicker">
+        {{ kr_img('/static/images/Rarity/UI_Common_RarityIcon_UR.webp', 'UR', 'kr-ic kr-ic--xl', 22, 22, 'eager') }}
+        Limited UR
+        <span class="kr-kicker-sep" aria-hidden="true">·</span>
+        {{ kr_img('/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 'Attack', 'kr-ic kr-ic--xl', 22, 22, 'eager') }}
+        Attack Type
+        <span class="kr-kicker-sep" aria-hidden="true">·</span>
+        {{ kr_img('/static/images/Logo-Series/logo_l_series_0290.webp', 'Missing Link', 'kr-ic--series', 56, 40, 'eager') }}
+      </p>
+      <h1>Todesritter (EX)</h1>
+      <p class="kr-job">
+        With <strong>Chloe Croce</strong>:
+        <strong>Chance Step</strong> without defeat,
+        HADES EX HP cost cancelled at ≤50% HP,
+        <strong>Guaranteed Critical</strong> turn 1 (Unit Skill) and turn 2 (Heavy Boost Critical).
+      </p>
+    </div>
+    <div class="kr-portraits">
+      <figure class="kr-portrait kr-portrait--unit">
+        {{ kr_img('/static/images/unit_portraits/ub_g0290u00750.webp', 'Todesritter (EX)', '', None, None, 'eager') }}
+        <figcaption>Todesritter (EX)</figcaption>
+      </figure>
+      <figure class="kr-portrait">
+        {{ kr_img('/static/images/portraits/cb_g0290c00601.webp', 'Chloe Croce', '', None, None, 'eager') }}
+        <figcaption>Chloe Croce</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <div class="kr-bench" role="group" aria-label="Benchmark">
+    <span class="kr-bench-label">Benchmark</span>
+    <span class="kr-chip">{{ kr_img('/static/images/UI/Sprite/UI_Common_Icon_MapWeapon_Mp.webp', 'MP', 'kr-ic') }} Vigor: Supercharged</span>
+    <span class="kr-chip">Limit Break 3</span>
+    <span class="kr-chip">{{ kr_img('/static/images/UI/UI_Battle_MapUI_Label_Critical.webp', 'Critical', 'kr-ic') }} Guaranteed Critical on</span>
+    <span class="kr-chip kr-chip--ok">{{ kr_img('/static/images/Trait/thum/thum_g0290c00601.webp', '', 'kr-ic') }} Chloe on Todesritter (EX)</span>
+    <span class="kr-chip">{{ kr_img('/static/images/UI/UI_Common_Icon_ChanceStep.webp', 'Chance Step', 'kr-ic') }} Chance Step ×1</span>
+  </div>
+
+  <section class="kr-section" aria-labelledby="krPilotTitle">
+    <div class="kr-section-head">
+      <h2 id="krPilotTitle">{{ kr_img('/static/images/UI/UI_Common_Icon_ChanceStep.webp', '', 'kr-ic kr-ic--lg') }} Chloe Croce</h2>
+      <span class="kr-axis">Character · Chloe-exclusive EX Ability on Todesritter</span>
+    </div>
+    <article class="kr-sheet kr-pilot-sheet">
+      <p class="kr-pilot-badge">
+        {{ kr_img('/static/images/UI/UI_Common_Icon_ChanceStep.webp', '', 'kr-ic') }}
+        Chance Step without defeat
+      </p>
+      <ul class="kr-skill-rows">
+        <li>
+          <span class="kr-sk-icon">{{ kr_img('/static/images/UI/UI_Battle_Button_FooterList_IconBaseEX_MiniIcon.webp', 'EX', 'kr-ic kr-ic--lg') }}</span>
+          <span class="kr-sk-main">
+            <strong>EX Character Ability · Todesritter only</strong>
+            <span class="kr-sk-sub">Chance Step 1 time at end of combat · whether or not enemies were defeated</span>
+          </span>
+          <span class="kr-sk-side">Chance Step without defeat</span>
+        </li>
+        <li>
+          <span class="kr-sk-icon">{{ kr_img('/static/images/UI/Sprite/UI_Common_Icon_MapWeapon_Mp.webp', 'HP', 'kr-ic kr-ic--lg') }}</span>
+          <span class="kr-sk-main">
+            <strong>HP ≤50% · weapon HP cost −10%</strong>
+            <span class="kr-sk-sub">Cancels HADES EX’s 10% HP consumption while piloting Todesritter (EX)</span>
+          </span>
+          <span class="kr-sk-side">EX HP cost → 0%</span>
+        </li>
+        <li>
+          <span class="kr-sk-icon">{{ kr_img('/static/images/Trait/trait_10030101.webp', 'Heavy Boost Critical', 'kr-ic kr-ic--lg') }}</span>
+          <span class="kr-sk-main">
+            <strong>Heavy Boost Critical LV 4</strong>
+            <span class="kr-sk-sub">Critical Rate +75% · 1 turn · SP 7</span>
+          </span>
+          <span class="kr-sk-side">Turn 2 Guaranteed Critical</span>
+        </li>
+        <li>
+          <span class="kr-sk-icon">{{ kr_img('/static/images/Trait/trait_10060101.webp', 'Sway', 'kr-ic kr-ic--lg') }}</span>
+          <span class="kr-sk-main">
+            <strong>Sway LV 2</strong>
+            <span class="kr-sk-sub">Evasion +100% during the next combat · SP 7</span>
+          </span>
+          <span class="kr-sk-side">After Chance Step</span>
+        </li>
+        <li>
+          <span class="kr-sk-icon">{{ kr_img('/static/images/Trait/trait_10090101.webp', 'Ranged Boost', 'kr-ic kr-ic--lg') }}</span>
+          <span class="kr-sk-main">
+            <strong>Ranged Boost LV 5</strong>
+            <span class="kr-sk-sub">Ranged +25% · 1 turn · SP 5</span>
+          </span>
+          <span class="kr-sk-side">Ranged</span>
+        </li>
+      </ul>
+      <ul class="kr-checks">
+        <li>Off Chloe: no Chance Step without defeat, and HADES EX keeps its 10% HP cost.</li>
+        <li>Specified-Tag path on Chloe: damage dealt +15% / damage taken −15% when piloting matching Tags.</li>
+        <li>Cyber-Newtype: Increased MP +7 · helps opening Vigor.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="kr-section" aria-labelledby="krUnitTitle">
+    <div class="kr-section-head">
+      <h2 id="krUnitTitle">{{ kr_img('/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', '', 'kr-ic kr-ic--lg') }} Todesritter · what the Unit brings</h2>
+      <span class="kr-axis">EX · Guaranteed Critical · HP restore</span>
+    </div>
+    <article class="kr-sheet">
+      <ul class="kr-breakdown">
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/UI/UI_Battle_Button_FooterList_IconBaseEX_MiniIcon.webp', 'EX', 'kr-ic') }} HADES EX</span>
+          <span class="kr-bd-val">Beam / Special · Absolute Hit · Critical Damage <strong>+40%</strong> · HP cost <strong>10%</strong> (0% with Chloe at ≤50% HP)</span>
+        </li>
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/Trait/trait_12010101.webp', 'Unit Skill', 'kr-ic') }} Unit Skill</span>
+          <span class="kr-bd-val">Guaranteed Critical · ATK +10% · 1 turn · once per battle</span>
+        </li>
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/UI/UI_Battle_MapUI_Label_Critical.webp', 'Critical', 'kr-ic') }} Critical Damage</span>
+          <span class="kr-bd-val">Unit +10% · with EX = <strong>+50%</strong> Critical Damage on HADES EX</span>
+        </li>
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/UI/Sprite/UI_Common_Icon_MapWeapon_Mp.webp', 'HP', 'kr-ic') }} Cond: HP &amp; Vigor</span>
+          <span class="kr-bd-val">When Vigor is High or greater and HP becomes 0% · restore HP by <strong>7%</strong> (1 time)</span>
+        </li>
+      </ul>
+      <ul class="kr-checks">
+        <li>Increased ATK 15% on the Unit · pairs with Unit Skill ATK +10% on the Guaranteed Critical turn.</li>
+        <li>HADES EX does not scale Critical Damage with remaining HP — unlike Units that peak only while HP is high.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="kr-section" aria-labelledby="krOneTitle">
+    <div class="kr-section-head">
+      <h2 id="krOneTitle">{{ kr_img('/static/images/UI/UI_Battle_Button_FooterList_IconBaseEX_MiniIcon.webp', 'EX', 'kr-ic kr-ic--lg') }} EX Weapon · one hit</h2>
+      <span class="kr-axis"><a href="/?tab=calculator">/cal</a> · Critical damage · Eternal Expert</span>
+    </div>
+    <p class="kr-lede">
+      All rows are <strong>Critical</strong> damage.
+      Todesritter has <strong>Guaranteed Critical</strong> (146k every time).
+      Burning’s Critical is higher (181k) but Critical Rate is only 15%.
+    </p>
+    <ol class="kr-ladder kr-ladder--rich" id="krLadder">
+      <li class="kr-ladder-row" data-pct="100">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g2000u03950.webp', 'Burning Gundam (EX)', 'UR', '/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 64) }}
+          <span>Burning Gundam<span class="kr-ladder-note">Critical Rate 15%</span></span>
+        </div>
+        <div class="kr-ladder-skill">Critical</div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">181k</div>
+      </li>
+      <li class="kr-ladder-row is-focus" data-pct="81">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g0290u00750.webp', 'Todesritter (EX)', 'UR', '/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 64) }}
+          <span>Todesritter<span class="kr-ladder-note">Guaranteed Critical</span></span>
+        </div>
+        <div class="kr-ladder-skill">Unit Skill</div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">146k</div>
+      </li>
+      <li class="kr-ladder-row" data-pct="75">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g0800u00150.webp', 'Zeta Gundam (EX)', 'UR', '/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 64) }}
+          <span>Zeta<span class="kr-ladder-note">Critical Rate 60%</span></span>
+        </div>
+        <div class="kr-ladder-skill">Kamille</div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">135k</div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="kr-section" aria-labelledby="krCsTitle">
+    <div class="kr-section-head">
+      <h2 id="krCsTitle">{{ kr_img('/static/images/UI/UI_Common_Icon_ChanceStep.webp', '', 'kr-ic kr-ic--lg') }} Chance Step · two hits · one turn</h2>
+      <span class="kr-axis">Chloe · Chance Step without defeat</span>
+    </div>
+    <p class="kr-lede">
+      One turn. Chloe’s Chance Step does not need a defeat → Todesritter EX twice.
+      Burning with no defeat → one EX.
+    </p>
+    <ol class="kr-ladder kr-ladder--shots" id="krCsLadder">
+      <li class="kr-ladder-row is-focus" data-pct="100">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g0290u00750.webp', 'Todesritter', 'UR', '/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 64) }}
+          <span>Todesritter</span>
+        </div>
+        <div class="kr-shot-count" aria-label="2 Guaranteed Critical hits">
+          {{ kr_img('/static/images/UI/UI_Common_Icon_ChanceStep.webp', '', 'kr-shot-ic') }}
+          {{ kr_img('/static/images/UI/UI_Common_Icon_ChanceStep.webp', '', 'kr-shot-ic') }}
+          <span class="kr-shot-mult">×2</span>
+        </div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">291k</div>
+      </li>
+      <li class="kr-ladder-row" data-pct="62">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g2000u03950.webp', 'Burning', 'UR', '/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 64) }}
+          <span>Burning</span>
+        </div>
+        <div class="kr-shot-count" aria-label="1 Critical hit">
+          {{ kr_img('/static/images/UI/UI_Battle_Button_FooterList_IconBaseEX_MiniIcon.webp', '', 'kr-shot-ic') }}
+          <span class="kr-shot-mult">×1</span>
+        </div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">181k</div>
+      </li>
+      <li class="kr-ladder-row" data-pct="40">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g0220u00150.webp', 'Blue Destiny Unit-1', 'UR', '/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 64) }}
+          <span>Blue Destiny Unit-1</span>
+        </div>
+        <div class="kr-shot-count" aria-label="Chance Step · low HP">
+          {{ kr_img('/static/images/UI/UI_Common_Icon_ChanceStep.webp', '', 'kr-shot-ic') }}
+          <span class="kr-shot-mult">Chance Step</span>
+        </div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">low HP</div>
+      </li>
+    </ol>
+    <ul class="kr-checks">
+      <li>291k = Guaranteed Critical 146k × 2.</li>
+      <li>Sway (Evasion +100% next combat) covers the Chance Step hit.</li>
+    </ul>
+  </section>
+
+  <section class="kr-section" aria-labelledby="krTwoTitle">
+    <div class="kr-section-head">
+      <h2 id="krTwoTitle">{{ kr_img('/static/images/UI/UI_Battle_MapUI_Label_Critical.webp', '', 'kr-ic kr-ic--lg') }} Two-turn Guaranteed Critical</h2>
+      <span class="kr-axis">4 hits vs 2 hits · /cal Critical</span>
+    </div>
+    <p class="kr-lede">
+      Todesritter: turn 1 Unit Skill Guaranteed Critical + Chance Step (146k × 2 = 291k),
+      turn 2 Heavy Boost Critical + Chance Step (131k × 2 = 262k) → <strong>4 Guaranteed Critical hits · 554k</strong>.
+      Burning with no defeat: one EX per turn (181k × 2) → <strong>2 hits · 362k</strong>.
+    </p>
+    <ol class="kr-ladder kr-ladder--shots" id="krLadder2">
+      <li class="kr-ladder-row is-focus" data-pct="100">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g0290u00750.webp', 'Todesritter (EX)', 'UR', '/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 64) }}
+          <span>Todesritter<span class="kr-ladder-note">291k + 262k</span></span>
+        </div>
+        <div class="kr-shot-count" aria-label="4 Guaranteed Critical hits">
+          {{ kr_img('/static/images/UI/UI_Common_Icon_ChanceStep.webp', '', 'kr-shot-ic') }}
+          {{ kr_img('/static/images/UI/UI_Common_Icon_ChanceStep.webp', '', 'kr-shot-ic') }}
+          {{ kr_img('/static/images/UI/UI_Common_Icon_ChanceStep.webp', '', 'kr-shot-ic') }}
+          {{ kr_img('/static/images/UI/UI_Common_Icon_ChanceStep.webp', '', 'kr-shot-ic') }}
+          <span class="kr-shot-mult">×4</span>
+        </div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">554k</div>
+      </li>
+      <li class="kr-ladder-row" data-pct="65">
+        <div class="kr-ladder-name">
+          {{ kr_char_list_thumb('/static/images/Trait/thum/thum_g2000u03950.webp', 'Burning Gundam (EX)', 'UR', '/static/images/UI/UI_Common_TypeIcon_Attack_M.webp', 64) }}
+          <span>Burning<span class="kr-ladder-note">181×2 · no Chance Step</span></span>
+        </div>
+        <div class="kr-shot-count" aria-label="2 Critical hits">
+          {{ kr_img('/static/images/UI/UI_Battle_Button_FooterList_IconBaseEX_MiniIcon.webp', '', 'kr-shot-ic') }}
+          {{ kr_img('/static/images/UI/UI_Battle_Button_FooterList_IconBaseEX_MiniIcon.webp', '', 'kr-shot-ic') }}
+          <span class="kr-shot-mult">×2</span>
+        </div>
+        <div class="kr-bar-track" aria-hidden="true"><div class="kr-bar-fill"></div></div>
+        <div class="kr-ladder-val">362k</div>
+      </li>
+    </ol>
+    <ul class="kr-checks">
+      <li>Turn 2 is 131k because Unit Skill ATK +10% is once per battle; Heavy Boost Critical (Critical Rate +75% + weapon Critical Rate 25%) still lands Guaranteed Critical.</li>
+    </ul>
+  </section>
+
+  <section class="kr-section" aria-labelledby="krHpTitle">
+    <div class="kr-section-head">
+      <h2 id="krHpTitle">{{ kr_img('/static/images/UI/Sprite/UI_Common_Icon_MapWeapon_Mp.webp', '', 'kr-ic kr-ic--lg') }} HP cost · revive · vs high-HP peak Units</h2>
+      <span class="kr-axis">HADES EX · Cond: HP &amp; Vigor</span>
+    </div>
+    <article class="kr-sheet">
+      <ul class="kr-breakdown">
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/UI/UI_Battle_Button_FooterList_IconBaseEX_MiniIcon.webp', 'EX', 'kr-ic kr-ic--lg') }} EX HP 10%</span>
+          <span class="kr-bd-val">HADES EX consumes 10% HP per use · Chance Step doubles that pressure in one turn</span>
+        </li>
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/Trait/thum/thum_g0290c00601.webp', 'Chloe', 'kr-ic kr-ic--thum', 44, 44) }} Chloe ≤50% HP</span>
+          <span class="kr-bd-val">Weapon HP consumption −10% · EX cost cancels while piloting Todesritter (EX)</span>
+        </li>
+        <li>
+          <span class="kr-bd-label">{{ kr_img('/static/images/Trait/thum/thum_g5010u02250.webp', 'Calibarn', 'kr-ic kr-ic--thum', 44, 44) }} vs Calibarn-style peak</span>
+          <span class="kr-bd-val">Those Units peak while HP is high · Todesritter’s EX Critical Damage does not scale with remaining HP</span>
+        </li>
+      </ul>
+      <ul class="kr-checks">
+        <li>Once Chloe’s ≤50% HP cancel is up, HADES EX no longer costs HP.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="kr-section" aria-labelledby="krFormTitle">
+    <div class="kr-section-head">
+      <h2 id="krFormTitle">{{ kr_img('/static/images/UI/Sprite/UI_Common_Label_Tag_Text.webp', 'TAG', 'kr-ic kr-ic--lg') }} Formation</h2>
+      <span class="kr-axis">Tags · Attack Type · Guaranteed Critical</span>
+    </div>
+
+    <h3 class="kr-sheet-kicker">Tags on Todesritter</h3>
+    <article class="kr-sheet">
+      <div class="kr-tag-pills" aria-label="Tags">
+        {{ kr_tag_chip('One-Shot Killer') }}
+        {{ kr_tag_chip('Psycommu') }}
+        {{ kr_tag_chip('Test Type') }}
+        {{ kr_tag_chip('Neo Zeon') }}
+        {{ kr_tag_chip('Heavy Hitter') }}
+      </div>
+      <ul class="kr-breakdown">
+        <li>
+          <span class="kr-bd-label">{{ kr_tag_chip('One-Shot Killer') }}</span>
+          <span class="kr-bd-val">Attack Type slot when you lack other One-Shot Killer Attack Types · Guaranteed Critical for that Tag</span>
+        </li>
+        <li>
+          <span class="kr-bd-label">
+            <span class="kr-tag-chip-row">
+              {{ kr_tag_chip('Psycommu') }}
+              {{ kr_tag_chip('Test Type') }}
+            </span>
+          </span>
+          <span class="kr-bd-val">Guaranteed Critical after setup on multi Chance Step Formations</span>
+        </li>
+        <li>
+          <span class="kr-bd-label">
+            <span class="kr-tag-chip-row">
+              {{ kr_tag_chip('Neo Zeon') }}
+              <span class="kr-tag-join" aria-hidden="true">+</span>
+              {{ kr_img('/static/images/Trait/thum/thum_g0950u02550.webp', 'Qubeley', 'kr-ic kr-ic--xl') }}
+            </span>
+          </span>
+          <span class="kr-bd-val">Attack Type on Neo Zeon Tag Formations · with Qubeley (ZZ)</span>
+        </li>
+        <li>
+          <span class="kr-bd-label">{{ kr_tag_chip('Heavy Hitter') }}</span>
+          <span class="kr-bd-val">Chance Step openers · partners clear with MAP · Todesritter Guaranteed Critical on the boss</span>
+        </li>
+      </ul>
+      <ul class="kr-checks">
+        <li>Use Tags Todesritter already has — do not invent another Tag path.</li>
+      </ul>
+    </article>
+  </section>
+
+</div>
+<script src="{{ url_for('static', filename='js/kit_review.js') }}" defer></script>
+</body>
+</html>

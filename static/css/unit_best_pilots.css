@@ -1023,9 +1023,16 @@
   text-overflow: ellipsis;
 }
 
-.unit-best-pilot-panel .msy-pilot-sub,
+.unit-best-pilot-panel .msy-pilot-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
 .unit-best-pilot-panel .msy-pilot-formula-stat {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--text-muted);
   margin-top: 2px;
 }
