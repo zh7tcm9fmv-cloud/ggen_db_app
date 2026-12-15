@@ -67,6 +67,7 @@
     try {
       document.documentElement.classList.add('ny2027-dismissed');
       document.documentElement.classList.add('ny2027-skip');
+      document.documentElement.classList.remove('ny2027-gate');
     } catch (_e) {}
   }
 
@@ -131,7 +132,7 @@
     }
     markDismissed();
     if (root) {
-      var v = root.querySelector('video');
+      var v = root.querySelector('video.ny27-video');
       if (v) {
         try {
           v.pause();
@@ -151,18 +152,30 @@
     try {
       document.documentElement.classList.remove('ny2027-dismissed');
       document.documentElement.classList.remove('ny2027-skip');
+      document.documentElement.classList.add('ny2027-gate');
     } catch (_e) {}
     var root = document.getElementById(ROOT_ID);
     if (!root) return;
     root.setAttribute('aria-hidden', 'false');
-    var v = root.querySelector('video');
-    if (v) {
-      try {
-        v.muted = true;
-        var p = v.play();
-        if (p && typeof p.catch === 'function') p.catch(function () {});
-      } catch (_e2) {}
+    armVideo(root);
+  }
+
+  function armVideo(root) {
+    var v = root && root.querySelector('video.ny27-video');
+    if (!v) return;
+    var mark = function () {
+      v.classList.add('is-ready');
+    };
+    if (v.readyState >= 2) mark();
+    else {
+      v.addEventListener('loadeddata', mark, { once: true });
+      v.addEventListener('playing', mark, { once: true });
     }
+    try {
+      v.muted = true;
+      var p = v.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    } catch (_e) {}
   }
 
   function bind() {

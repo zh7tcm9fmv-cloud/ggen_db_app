@@ -1,6 +1,6 @@
 {# NY2027 Roadmap Live countdown — top hero only. Target: 2026-12-22 20:00 JST.
-   Images: IMAGE_CDN when game_images_use_cdn (else local /static/images — no Railway in prod with CDN on).
-   Video: VIDEO_CDN /newyear2027 first; official host as fallback until repo push propagates. #}
+   Images: IMAGE_CDN when game_images_use_cdn (else local /static/images).
+   Video bg: VIDEO_CDN first, official host fallback. No poster/static still — dark plate until video plays. #}
 {% if game_images_use_cdn and image_cdn %}
 {% set ny27_img = image_cdn ~ '/images/newyear2027' %}
 {% else %}
@@ -12,8 +12,7 @@
 {% set ny27_vid_off_mp4 = 'https://gget.ggame.jp/assets/newyear2027/video/f77be9a9e0d5.mp4' %}
 <div id="ny2027Landing" class="ny27-landing" role="dialog" aria-modal="true" aria-labelledby="ny27Title" aria-hidden="false">
   <div class="ny27-bg" aria-hidden="true">
-    <img class="ny27-poster" src="{{ ny27_img }}/29f65143604e.webp" alt="" width="1520" height="860" decoding="async" fetchpriority="high">
-    <video class="ny27-video" autoplay muted loop playsinline poster="{{ ny27_img }}/29f65143604e.webp" oncontextmenu="return false;">
+    <video class="ny27-video" autoplay muted loop playsinline preload="auto" oncontextmenu="return false;">
       {% if ny27_vid_cdn_webm %}<source src="{{ ny27_vid_cdn_webm }}" type="video/webm">{% endif %}
       {% if ny27_vid_cdn_mp4 %}<source src="{{ ny27_vid_cdn_mp4 }}" type="video/mp4">{% endif %}
       <source src="{{ ny27_vid_off_webm }}" type="video/webm">

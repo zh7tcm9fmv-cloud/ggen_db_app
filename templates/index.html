@@ -18,6 +18,31 @@
   }catch(_){}
 })();
 </script>
+<!-- NY2027 gate: hide app chrome before first paint so browse/header never flash under the landing. -->
+<style id="ny27GateCritical">
+html.ny2027-gate{background:#05070d!important}
+html.ny2027-gate,html.ny2027-gate body{overflow:hidden!important;height:100%!important;overscroll-behavior:none;background:#05070d!important}
+html.ny2027-gate body>*:not(#ny2027Landing){display:none!important;visibility:hidden!important;pointer-events:none!important}
+html.ny2027-gate #ny2027Landing{display:flex!important;visibility:visible!important;pointer-events:auto!important;background:#05070d!important}
+html.ny2027-skip #ny2027Landing,html.ny2027-dismissed #ny2027Landing{display:none!important;visibility:hidden!important;pointer-events:none!important}
+</style>
+<script>
+(function(){
+  try{
+    var SKIP_KEY='ggen_ny2027_skip';
+    var path=(location.pathname||'/').replace(/\/+$/,'')||'/';
+    var q=location.search||'';
+    var force=path==='/newyear2027'||/(?:\?|&)ny2027=1(?:&|$)/.test(q)||(location.hash||'')==='#ny2027';
+    var skip=false;
+    try{skip=localStorage.getItem(SKIP_KEY)==='1'}catch(_){}
+    if(!force&&(skip||path!=='/')){
+      document.documentElement.classList.add('ny2027-skip');
+    }else{
+      document.documentElement.classList.add('ny2027-gate');
+    }
+  }catch(_){}
+})();
+</script>
 <!-- Cap concurrent /api/* fetches (1 worker / GIL). Queues extras — same responses, less spike.
      Entity detail (/c /u /s dossiers) bypasses the gate so openDetail never waits on prefetch. -->
 <script>
@@ -279,20 +304,6 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/ggen_15.css') }}?v={{ app_js_version }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/ny2027_countdown.css') }}?v={{ app_js_version }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/dossier_film.css') }}?v={{ app_js_version }}">
-<script>
-/* NY2027 countdown landing — skip class before first paint (home only unless forced). */
-(function(){
-  try{
-    var SKIP_KEY='ggen_ny2027_skip';
-    var path=(location.pathname||'/').replace(/\/+$/,'')||'/';
-    var q=location.search||'';
-    var force=path==='/newyear2027'||/(?:\?|&)ny2027=1(?:&|$)/.test(q)||(location.hash||'')==='#ny2027';
-    var skip=false;
-    try{skip=localStorage.getItem(SKIP_KEY)==='1'}catch(_){}
-    if(!force&&(skip||path!=='/'))document.documentElement.classList.add('ny2027-skip');
-  }catch(_){}
-})();
-</script>
 <script>
 /* 1.5 Special Design — early class + inline Teko faces (swap) so mobile does not wait on ggen_teko.css RTT. */
 (function(){
