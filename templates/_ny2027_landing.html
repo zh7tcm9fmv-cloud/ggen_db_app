@@ -1,20 +1,21 @@
 {# NY2027 Roadmap Live countdown — top hero only. Target: 2026-12-22 20:00 JST.
    Images: IMAGE_CDN when game_images_use_cdn (else local /static/images).
-   Video bg: VIDEO_CDN first, official host fallback. No poster/static still — dark plate until video plays. #}
+   Video: prefer jsDelivr (video/mp4 MIME) — raw.githubusercontent serves
+   application/octet-stream and iOS Safari often fails → blank bg. Official host last.
+   No HTML poster (refresh flash); dark plate until video .is-ready; still only as JS/CSS fallback. #}
 {% if game_images_use_cdn and image_cdn %}
 {% set ny27_img = image_cdn ~ '/images/newyear2027' %}
 {% else %}
 {% set ny27_img = '/static/images/newyear2027' %}
 {% endif %}
-{% set ny27_vid_cdn_webm = (video_cdn ~ '/newyear2027/b85bc5add139.webm') if video_cdn else '' %}
-{% set ny27_vid_cdn_mp4 = (video_cdn ~ '/newyear2027/f77be9a9e0d5.mp4') if video_cdn else '' %}
+{% set ny27_vid_jsd = 'https://cdn.jsdelivr.net/gh/zh7tcm9fmv-cloud/ggen_db_videos@main/newyear2027' %}
 {% set ny27_vid_off_webm = 'https://gget.ggame.jp/assets/newyear2027/video/b85bc5add139.webm' %}
 {% set ny27_vid_off_mp4 = 'https://gget.ggame.jp/assets/newyear2027/video/f77be9a9e0d5.mp4' %}
-<div id="ny2027Landing" class="ny27-landing" role="dialog" aria-modal="true" aria-labelledby="ny27Title" aria-hidden="false">
-  <div class="ny27-bg" aria-hidden="true">
-    <video class="ny27-video" autoplay muted loop playsinline preload="auto" oncontextmenu="return false;">
-      {% if ny27_vid_cdn_webm %}<source src="{{ ny27_vid_cdn_webm }}" type="video/webm">{% endif %}
-      {% if ny27_vid_cdn_mp4 %}<source src="{{ ny27_vid_cdn_mp4 }}" type="video/mp4">{% endif %}
+<div id="ny2027Landing" class="ny27-landing" role="dialog" aria-modal="true" aria-labelledby="ny27Title" aria-hidden="false" data-ny27-still="{{ ny27_img }}/29f65143604e.webp">
+  <div class="ny27-bg" aria-hidden="true" style="--ny27-still:url('{{ ny27_img }}/29f65143604e.webp')">
+    <video class="ny27-video" autoplay muted loop playsinline webkit-playsinline preload="auto" oncontextmenu="return false;">
+      <source src="{{ ny27_vid_jsd }}/b85bc5add139.webm" type="video/webm">
+      <source src="{{ ny27_vid_jsd }}/f77be9a9e0d5.mp4" type="video/mp4">
       <source src="{{ ny27_vid_off_webm }}" type="video/webm">
       <source src="{{ ny27_vid_off_mp4 }}" type="video/mp4">
     </video>

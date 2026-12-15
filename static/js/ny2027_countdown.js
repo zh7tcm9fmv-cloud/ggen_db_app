@@ -163,19 +163,77 @@
   function armVideo(root) {
     var v = root && root.querySelector('video.ny27-video');
     if (!v) return;
+    var bg = root.querySelector('.ny27-bg');
+    var marked = false;
     var mark = function () {
+      if (marked) return;
+      marked = true;
       v.classList.add('is-ready');
+      if (bg) bg.classList.remove('is-still');
     };
-    if (v.readyState >= 2) mark();
-    else {
-      v.addEventListener('loadeddata', mark, { once: true });
-      v.addEventListener('playing', mark, { once: true });
-    }
+    var showStill = function () {
+      if (marked) return;
+      if (bg) bg.classList.add('is-still');
+    };
     try {
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
       v.muted = true;
+      v.defaultMuted = true;
+      v.setAttribute('muted', '');
+    } catch (_a) {}
+    v.addEventListener('loadeddata', mark, { once: true });
+    v.addEventListener('canplay', mark, { once: true });
+    v.addEventListener('playing', mark, { once: true });
+    v.addEventListener(
+      'error',
+      function () {
+        /* iOS often rejects raw.githubusercontent octet-stream; force official mp4. */
+        try {
+          if (v.dataset.ny27OffTried === '1') {
+            showStill();
+            return;
+          }
+          v.dataset.ny27OffTried = '1';
+          v.removeAttribute('src');
+          while (v.firstChild) v.removeChild(v.firstChild);
+          v.src = 'https://gget.ggame.jp/assets/newyear2027/video/f77be9a9e0d5.mp4';
+          v.load();
+          var p2 = v.play();
+          if (p2 && typeof p2.catch === 'function') {
+            p2.catch(function () {
+              showStill();
+            });
+          }
+        } catch (_e2) {
+          showStill();
+        }
+      },
+      { once: true }
+    );
+    if (v.readyState >= 2) mark();
+    try {
       var p = v.play();
-      if (p && typeof p.catch === 'function') p.catch(function () {});
-    } catch (_e) {}
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () {
+          /* Autoplay blocked (Low Power Mode etc.) — keep trying frames, else still. */
+          setTimeout(function () {
+            if (!marked) {
+              if (v.readyState >= 2) mark();
+              else showStill();
+            }
+          }, 1800);
+        });
+      }
+    } catch (_e) {
+      showStill();
+    }
+    setTimeout(function () {
+      if (!marked) {
+        if (v.readyState >= 2) mark();
+        else showStill();
+      }
+    }, 3200);
   }
 
   function bind() {
