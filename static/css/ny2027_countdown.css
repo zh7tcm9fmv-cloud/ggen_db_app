@@ -43,21 +43,14 @@ html.ny2027-gate body > *:not(#ny2027Landing){
   isolation:isolate;
 }
 
-/* Dark plate until video paints — no HTML poster (avoids refresh still flash).
-   Still image only when .is-still / reduced-motion (mobile autoplay fail path). */
+/* Dark plate until video paints — no HTML poster / no CSS still (those freeze phones on a static collage). */
 .ny27-bg{
   position:absolute;
   inset:0;
   z-index:0;
   overflow:hidden;
   pointer-events:none;
-  background-color:#05070d;
-  background-image:none;
-  background-size:cover;
-  background-position:center;
-}
-.ny27-bg.is-still{
-  background-image:var(--ny27-still);
+  background:#05070d;
 }
 .ny27-bg .ny27-video{
   position:absolute;
@@ -334,12 +327,10 @@ html.ny2027-gate body > *:not(#ny2027Landing){
   flex:0 0 0.55em;
 }
 
+/* Keep muted loop bg even under Reduce Motion — matching official landing; still = broken look on iPhone. */
 @media (prefers-reduced-motion:reduce){
-  .ny27-bg{
-    background-image:var(--ny27-still);
-  }
   .ny27-bg .ny27-video{
-    display:none !important;
+    transition:none;
   }
 }
 

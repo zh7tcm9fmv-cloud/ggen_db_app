@@ -163,17 +163,20 @@
   function armVideo(root) {
     var v = root && root.querySelector('video.ny27-video');
     if (!v) return;
-    var bg = root.querySelector('.ny27-bg');
     var marked = false;
     var mark = function () {
       if (marked) return;
       marked = true;
       v.classList.add('is-ready');
-      if (bg) bg.classList.remove('is-still');
     };
-    var showStill = function () {
-      if (marked) return;
-      if (bg) bg.classList.add('is-still');
+    var kick = function () {
+      try {
+        v.muted = true;
+        v.defaultMuted = true;
+        v.setAttribute('muted', '');
+        var p = v.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      } catch (_e) {}
     };
     try {
       v.setAttribute('playsinline', '');
@@ -188,52 +191,32 @@
     v.addEventListener(
       'error',
       function () {
-        /* iOS often rejects raw.githubusercontent octet-stream; force official mp4. */
+        /* All <source> failed — pin official mp4 (iOS may not fall through mirrors). */
         try {
-          if (v.dataset.ny27OffTried === '1') {
-            showStill();
-            return;
-          }
+          if (v.dataset.ny27OffTried === '1') return;
           v.dataset.ny27OffTried = '1';
-          v.removeAttribute('src');
           while (v.firstChild) v.removeChild(v.firstChild);
+          v.removeAttribute('src');
           v.src = 'https://gget.ggame.jp/assets/newyear2027/video/f77be9a9e0d5.mp4';
           v.load();
-          var p2 = v.play();
-          if (p2 && typeof p2.catch === 'function') {
-            p2.catch(function () {
-              showStill();
-            });
-          }
-        } catch (_e2) {
-          showStill();
-        }
+          kick();
+        } catch (_e2) {}
       },
       { once: true }
     );
     if (v.readyState >= 2) mark();
-    try {
-      var p = v.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(function () {
-          /* Autoplay blocked (Low Power Mode etc.) — keep trying frames, else still. */
-          setTimeout(function () {
-            if (!marked) {
-              if (v.readyState >= 2) mark();
-              else showStill();
-            }
-          }, 1800);
-        });
-      }
-    } catch (_e) {
-      showStill();
-    }
+    kick();
+    /* Retry play after iOS Low Power / first-gesture quirks — never swap to a static collage. */
     setTimeout(function () {
       if (!marked) {
         if (v.readyState >= 2) mark();
-        else showStill();
+        kick();
       }
-    }, 3200);
+    }, 1500);
+    setTimeout(function () {
+      if (!marked && v.readyState >= 2) mark();
+      else if (!marked) kick();
+    }, 4000);
   }
 
   function bind() {
