@@ -7,8 +7,10 @@
 {% from '_kit_review_img.html' import kr_img, kr_char_list_thumb, kr_tag_chip %}
 <link rel="icon" type="image/webp" href="{% if image_cdn %}{{ image_cdn }}/images/UI/UI_Gallery_Comics_Logo_Eternalbase.webp{% else %}/static/images/UI/UI_Gallery_Comics_Logo_Eternalbase.webp{% endif %}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/kit_review.css') }}">
+{% include '_gtm.html' %}
 </head>
 <body class="kit-review-page">
+{% include '_gtm_noscript.html' %}
 <div class="kr-shell">
   <nav class="kr-nav" aria-label="Review">
     <a class="kr-back" href="/">← Back</a>
