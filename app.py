@@ -5405,6 +5405,57 @@ def _weapon_row_has_shockwave_attack(trait_texts, weapon_trait_ids=None):
     return _weapon_trait_ids_indicate_shockwave(weapon_trait_ids)
 
 
+def _splash_damage_stats_from_weapon_trait_ids(weapon_trait_ids):
+    """Best SplashDamage (TraitType 120) among PassiveTrait weapon-trait ids.
+
+    Rate = m_trait.TraitValue (%), Range = m_trait.TraitValue2 (cells).
+    Picks the highest rate when several splash traits are present.
+    """
+    ids = [normalize_id(x) for x in (weapon_trait_ids or []) if normalize_id(x) != '0']
+    if not ids:
+        return None
+    splash_wts = _shockwave_weapon_trait_id_set()
+    if not splash_wts:
+        return None
+    tdm = globals().get('trait_data_map') or {}
+    best = None
+    for item in extract_data_list(globals().get('weapon_trait_base_data') or []):
+        if not isinstance(item, dict):
+            continue
+        wid = normalize_id(item.get('Id') or item.get('id'))
+        if wid not in ids or wid not in splash_wts:
+            continue
+        tv = normalize_id(item.get('TargetValue') or item.get('targetValue'))
+        td = tdm.get(tv) or {}
+        if safe_int(td.get('trait_type_index'), 0) != TRAIT_TYPE_SPLASH_DAMAGE:
+            continue
+        rate = safe_int(td.get('trait_value'), 0)
+        rng = safe_int(td.get('trait_value_2'), 0)
+        if rate <= 0:
+            continue
+        if best is None or rate > best['rate']:
+            best = {'rate': rate, 'range': max(0, rng)}
+    return best
+
+
+def _weapon_trait_ids_for_status_level(trait_set_id, level=5):
+    """WeaponTrait ids for a trait-change pattern set at the given weapon level."""
+    sid = normalize_id(trait_set_id or '0')
+    if sid == '0':
+        return []
+    wtcm = globals().get('weapon_trait_change_map') or {}
+    by_lv = wtcm.get(sid) or {}
+    lv = max(1, min(5, safe_int(level, 5)))
+    ids = list(by_lv.get(lv) or [])
+    if ids:
+        return ids
+    for try_lv in range(5, 0, -1):
+        ids = list(by_lv.get(try_lv) or [])
+        if ids:
+            return ids
+    return []
+
+
 def _strip_custom_core_trait_prefix_for_dc(text):
     if not text:
         return ''
@@ -9410,7 +9461,7 @@ def jsonify_preserialized(data, cache_key, *, public=True, max_age=3600, private
 
 
 _DETAIL_SHARD_DIR = os.path.join(app_dir, 'data', 'published', 'detail_shards')
-_DETAIL_SHARD_TAG = 'd1'  # bump when default dossier cache-key shape changes
+_DETAIL_SHARD_TAG = 'd3'  # bump when default dossier cache-key shape changes (d3: weapon splash_damage rate+range)
 
 
 def _detail_shard_path(kind, entity_id, lang):
@@ -10313,6 +10364,8 @@ def create_trait_data_map(d):
             'trait_type_key': game_enums.enum_key('TraitType', tti),
             'trait_type_label': game_enums.enum_label('TraitType', tti),
             'trait_value': safe_int(item.get('TraitValue') or item.get('traitValue'), 0),
+            # SplashDamage (120): TraitValue = Rate %, TraitValue2 = Range (cells).
+            'trait_value_2': safe_int(item.get('TraitValue2') or item.get('traitValue2'), 0),
             'range_min': safe_int(item.get('RangeMin') or item.get('rangeMin'), 0),
             'range_max': safe_int(item.get('RangeMax') or item.get('rangeMax'), 0),
         }
@@ -10930,8 +10983,10 @@ def create_supporter_leader_skill_map(d):
         lookup[k].sort(key=lambda x: (x['tier'], x['sort']))
     return lookup
 
-def create_supporter_active_skill_map(d):
+def create_supporter_active_skill_map(d, trait_kind_by_set=None):
+    """Supporter active skills + ML auto-usage. trait_kind_by_set: contentSetId → 'heal'|'en'|'hybrid'|''."""
     lookup = {}
+    kind_by_set = trait_kind_by_set or {}
     for item in extract_data_list(d):
         if not isinstance(item, dict): continue
         sp = str(item.get('SupporterId') or item.get('supporterId') or str(item.get('Id') or item.get('id') or '')[:10])
@@ -10939,16 +10994,76 @@ def create_supporter_active_skill_map(d):
         rng_max = 0
         for _a, _b in re.findall(r'\((-?\d+),(-?\d+)\)', rng_raw):
             rng_max = max(rng_max, abs(int(_a)) + abs(int(_b)))
+        set_id = normalize_id(
+            item.get('SupporterActiveSkillTraitContentSetId')
+            or item.get('supporterActiveSkillTraitContentSetId')
+        )
         lookup.setdefault(sp, []).append({
             'name_lang_id': normalize_id(item.get('NameLanguageId') or item.get('nameLanguageId')),
             'desc_lang_id': normalize_id(item.get('DescriptionLanguageId') or item.get('descriptionLanguageId')),
             'resource_id': str(item.get('ResourceId') or item.get('resourceId') or ''),
             'effect_range_max': rng_max,
+            'is_auto_usage': bool(
+                item.get('IsAutoUsage') if item.get('IsAutoUsage') is not None
+                else item.get('isAutoUsage', True)
+            ),
             'ml_passed_turn': safe_int(item.get('MasterLeagueAutoUsagePassedTurn'), 1),
             'ml_threshold': safe_int(item.get('MasterLeagueAutoUsageThreshold'), 1),
             'ml_hp_tier': safe_int(item.get('MasterLeagueAutoUsageTargetThreshold'), 2),
+            'ml_priority': safe_int(item.get('MasterLeagueAutoUsagePriority'), 1),
+            'skill_kind': kind_by_set.get(set_id, ''),
         })
     return lookup
+
+
+def create_supporter_active_skill_kind_by_set(trait_d, content_d, content_set_d):
+    """Map SupporterActiveSkillTraitContentSetId → heal|en|hybrid from TraitTypeIndex (3=HP, 4=EN)."""
+    trait_type = {}
+    for item in extract_data_list(trait_d or []):
+        if not isinstance(item, dict):
+            continue
+        tid = normalize_id(item.get('Id') or item.get('id'))
+        if tid == '0':
+            continue
+        trait_type[tid] = safe_int(item.get('TraitTypeIndex') or item.get('traitTypeIndex'), 0)
+    content_to_trait = {}
+    for item in extract_data_list(content_d or []):
+        if not isinstance(item, dict):
+            continue
+        cid = normalize_id(item.get('Id') or item.get('id'))
+        tid = normalize_id(item.get('SupporterActiveSkillTraitId') or item.get('supporterActiveSkillTraitId'))
+        if cid != '0' and tid != '0':
+            content_to_trait[cid] = tid
+    set_types = {}
+    for item in extract_data_list(content_set_d or []):
+        if not isinstance(item, dict):
+            continue
+        sid = normalize_id(
+            item.get('SupporterActiveSkillTraitContentSetId')
+            or item.get('supporterActiveSkillTraitContentSetId')
+        )
+        cid = normalize_id(
+            item.get('SupporterActiveSkillTraitContentId')
+            or item.get('supporterActiveSkillTraitContentId')
+        )
+        if sid == '0' or cid == '0':
+            continue
+        tti = trait_type.get(content_to_trait.get(cid, ''), 0)
+        if tti:
+            set_types.setdefault(sid, set()).add(tti)
+    out = {}
+    for sid, types in set_types.items():
+        has_hp = 3 in types
+        has_en = 4 in types
+        if has_hp and has_en:
+            out[sid] = 'hybrid'
+        elif has_hp:
+            out[sid] = 'heal'
+        elif has_en:
+            out[sid] = 'en'
+        else:
+            out[sid] = ''
+    return out
 
 
 # Supporter active-skill recovery buckets (collections HUD). TraitTypeIndex from
@@ -12877,12 +12992,39 @@ def _apply_map_npc_weapon_row_stats(levels, row, base_levels):
     apply_key('hit_rate', 'accuracy')
     apply_key('critical_rate', 'critical')
 
-def create_char_skill_info_map(d):
+def create_char_skill_trait_types_by_set(trait_set_d, trait_d):
+    """CharacterSkillTraitSetId → [CharacterSkillTraitType / TraitTypeIndex, …]."""
+    trait_type = {}
+    for item in extract_data_list(trait_d or []):
+        if not isinstance(item, dict):
+            continue
+        tid = normalize_id(item.get('Id') or item.get('id'))
+        if tid == '0':
+            continue
+        trait_type[tid] = safe_int(item.get('TraitTypeIndex') or item.get('traitTypeIndex'), 0)
+    out = {}
+    for item in extract_data_list(trait_set_d or []):
+        if not isinstance(item, dict):
+            continue
+        sid = normalize_id(item.get('Id') or item.get('id'))
+        tid = normalize_id(item.get('CharacterSkillTraitId') or item.get('characterSkillTraitId'))
+        tti = trait_type.get(tid, 0)
+        if sid == '0' or not tti:
+            continue
+        out.setdefault(sid, []).append(tti)
+    return out
+
+
+def create_char_skill_info_map(d, trait_types_by_set=None):
     lk = {}
+    types_by_set = trait_types_by_set or {}
     for item in extract_data_list(d):
         if isinstance(item, dict):
             s = normalize_id(item.get('Id') or item.get('id'))
             if s != '0':
+                set_id = normalize_id(
+                    item.get('CharacterSkillTraitSetId') or item.get('characterSkillTraitSetId')
+                )
                 lk[s] = {
                     'name_lang_id': normalize_id(item.get('NameLanguageId') or item.get('nameLanguageId')),
                     'desc_lang_id': normalize_id(item.get('DescriptionLanguageId') or item.get('descriptionLanguageId')),
@@ -12903,6 +13045,8 @@ def create_char_skill_info_map(d):
                     'effect_range_max': safe_int(item.get('EffectRangeMax') or item.get('effectRangeMax'), 0),
                     'duration': safe_int(item.get('Duration') or item.get('duration'), 0),
                     'usage_limit': safe_int(item.get('UsageLimit') or item.get('usageLimit'), 0),
+                    'trait_set_id': set_id,
+                    'trait_type_indexes': list(types_by_set.get(set_id, [])),
                 }
     return lk
 
@@ -14696,6 +14840,7 @@ weapon_trait_change_data = load_json(os.path.join(BASE_DIR, "m_weapon_trait_chan
 weapon_trait_base_data = load_json(os.path.join(BASE_DIR, "m_weapon_trait.json"))
 mech_master = load_json(os.path.join(BASE_DIR, "m_mechanism.json"))
 skill_trait_base = load_json(os.path.join(BASE_DIR, "m_character_skill_trait.json"))
+skill_trait_set_data = load_json(os.path.join(BASE_DIR, "m_character_skill_trait_set.json"))
 supporter_master = load_json(os.path.join(BASE_DIR, "m_supporter.json"))
 supporter_growth_data = load_json(os.path.join(BASE_DIR, "m_supporter_growth.json"))
 supporter_leader_data = load_json(os.path.join(BASE_DIR, "m_supporter_leader_skill_content.json"))
@@ -14879,7 +15024,15 @@ char_lin_map = create_char_lineage_link_map(char_lineage_data)
 supporter_info_map = create_supporter_info_map(supporter_master) if supporter_master else {}
 supporter_growth_map = create_supporter_growth_map(supporter_growth_data) if supporter_growth_data else {}
 supporter_leader_map = create_supporter_leader_skill_map(supporter_leader_data) if supporter_leader_data else {}
-supporter_active_map = create_supporter_active_skill_map(supporter_active_data) if supporter_active_data else {}
+_supporter_active_skill_kind_by_set = create_supporter_active_skill_kind_by_set(
+    supporter_active_trait_data,
+    supporter_active_trait_content_data,
+    supporter_active_trait_content_set_data,
+) if (supporter_active_trait_data or supporter_active_trait_content_data) else {}
+supporter_active_map = (
+    create_supporter_active_skill_map(supporter_active_data, _supporter_active_skill_kind_by_set)
+    if supporter_active_data else {}
+)
 supporter_active_recovery_map = (
     create_supporter_active_recovery_lookup(
         supporter_active_data,
@@ -15157,7 +15310,14 @@ if map_stage_group_initial_placement_data:
         msid = normalize_id(item.get('MapStageId') or item.get('mapStageId'))
         if msid == '0': continue
         map_stage_group_initial_placement_lookup.setdefault(msid, []).append({'battle_side_type': normalize_id(item.get('BattleSidePlacedTypeIndex') or item.get('battleSidePlacedTypeIndex')), 'x': safe_int(item.get('X'), 0), 'y': safe_int(item.get('Y'), 0), 'direction': normalize_id(item.get('DirectionTypeIndex') or item.get('directionTypeIndex'))})
-char_skill_info_map = create_char_skill_info_map(char_skill_base_data) if char_skill_base_data else {}
+_char_skill_trait_types_by_set = (
+    create_char_skill_trait_types_by_set(skill_trait_set_data, skill_trait_base)
+    if (skill_trait_set_data or skill_trait_base) else {}
+)
+char_skill_info_map = (
+    create_char_skill_info_map(char_skill_base_data, _char_skill_trait_types_by_set)
+    if char_skill_base_data else {}
+)
 
 
 def create_unit_skill_info_map(d):
@@ -20888,6 +21048,9 @@ def resolve_char_skill(sid, ld, sv, isp):
         'effect_range_max': safe_int(info.get('effect_range_max'), 0),
         'duration': safe_int(info.get('duration'), 0),
         'usage_limit': safe_int(info.get('usage_limit'), 0),
+        'trait_type_indexes': [
+            safe_int(x, 0) for x in (info.get('trait_type_indexes') or []) if safe_int(x, 0)
+        ],
     }
 
 def resolve_unit_skill(usid, ld, sv):
@@ -21236,7 +21399,7 @@ def resolve_npc_unit_weapons(wsid, uid, ubr, lc, extra_ex_icon_candidates=None):
                 lev['ammo'] = oa
         min_r = ws.get('range_min', 0) if w.get('range_min') is None else safe_int(w.get('range_min'), 0)
         max_r = ws.get('range_max', 0) if w.get('range_max') is None else safe_int(w.get('range_max'), 0)
-        lv5t = levels[4]['traits'] if len(levels) > 4 else (levels[-1].get('traits', []) if levels else []); ip = any(_trait_text_indicates_preemptive_strike(tr) for tr in lv5t); isw_atk = _weapon_row_has_shockwave_attack(lv5t); icc = eval_icon_color(lv5t, wt)
+        lv5t = levels[4]['traits'] if len(levels) > 4 else (levels[-1].get('traits', []) if levels else []); ip = any(_trait_text_indicates_preemptive_strike(tr) for tr in lv5t); isw_atk = _weapon_row_has_shockwave_attack(lv5t); _splash = None; icc = eval_icon_color(lv5t, wt)
         oer = (w.get('override_effect_range') or '').strip()
         osr = (w.get('override_shooting_range') or '').strip()
         mc = _parse_map_weapon_override_coords(oer) if oer else [dict(c) for c in (ws.get('map_coords') or [])]
@@ -21287,7 +21450,9 @@ def resolve_npc_unit_weapons(wsid, uid, ubr, lc, extra_ex_icon_candidates=None):
             'map_trait_category': wm.get('map_trait_category', '0'),
             'is_ssp_weapon': False, 'ssp_icon': '', 'ssp_power_bonus': 0,
             'ssp_ammo_bonus': 0, 'ssp_range_bonus': 0, 'ssp_traits': [], 'is_preemptive': ip,
-            'is_shockwave_attack': bool(isw_atk),
+            'is_shockwave_attack': bool(isw_atk or _splash),
+            'splash_damage_rate': int((_splash or {}).get('rate') or 0),
+            'splash_damage_range': int((_splash or {}).get('range') or 0),
         })
     weapons.sort(key=lambda x: (0 if x['weapon_type'] == '3' else 1, x['sort']))
     return weapons
@@ -43496,9 +43661,12 @@ def build_supporter_detail_dict(supporter_id, lc, level=None, lb_tier=3, for_uid
         asks.append({
             'name': an, 'desc': ad, 'icon': f"/static/images/Trait/{icf}" if icf else '',
             'effect_range_max': safe_int(a.get('effect_range_max'), 0),
+            'is_auto_usage': bool(a.get('is_auto_usage', True)),
             'ml_passed_turn': safe_int(a.get('ml_passed_turn'), 1),
             'ml_threshold': safe_int(a.get('ml_threshold'), 1),
             'ml_hp_tier': safe_int(a.get('ml_hp_tier'), 2),
+            'ml_priority': safe_int(a.get('ml_priority'), 1),
+            'skill_kind': str(a.get('skill_kind') or ''),
         })
     portrait = find_supporter_full_portrait(info.get('resource_id')) or find_supporter_portrait(info.get('resource_id'), supporter_id)
     acq = info.get('acquisition_route', '0')
@@ -44801,7 +44969,8 @@ def get_character(char_id):
         # r27: empty-text ActiveCondition siblings attach to specified-tags prose, not next SAC ATK line (Argi EX).
         # r28: is_sd_linked + linked_unit_id for exclusive SD pilot gating (TB/MLS/Max CP).
         # r29: pilot dossier parses \"decrease own DEF by N%\" (was early-returned as MS DEF).
-        ck = f"c_{char_id}_{lc}_r29_{1 if view_ranking else 0}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+        # r30: skills[].trait_type_indexes for MLS CharacterSkillTraitType → skill key.
+        ck = f"c_{char_id}_{lc}_r30_{1 if view_ranking else 0}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
         _cc = _detail_http_cache_kwargs()
         # Published gzip shards (anonymous default) — serve-bytes, no dossier assemble.
         if (
@@ -45547,7 +45716,7 @@ def get_unit(unit_id):
         if stat_mode_arg not in ('normal', 'sp', 'ssp'):
             stat_mode_arg = 'normal'
         cond_for_ranking = request.args.get('cond', '').strip().lower() in ('1', 'true', 'yes')
-        ck = f"u_{unit_id}_{lc}_ssp20_ult8_cpwr1_usk5_{stat_mode_arg}_{1 if cond_for_ranking else 0}_{1 if view_ranking else 0}_bp5sw_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+        ck = f"u_{unit_id}_{lc}_ssp20_ult8_cpwr1_usk5_{stat_mode_arg}_{1 if cond_for_ranking else 0}_{1 if view_ranking else 0}_bp5sw2_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
         _cc = _detail_http_cache_kwargs()
         # Published gzip shards for default anonymous dossiers (normal / not ranking).
         if (
@@ -45885,18 +46054,28 @@ def get_unit(unit_id):
                 lv5t = trl
                 ip = any(_trait_text_indicates_preemptive_strike(tr) for tr in lv5t + sat)
                 # Collect Lv5 / pattern weapon-trait ids for TraitType 120 (Splash / Shockwave).
-                _sw_ids = []
                 _tsi = normalize_id((weapon_status_map.get(normalize_id(wid)) or {}).get('trait_correction_id') or '0')
                 if _tsi == '0':
                     _tsi = normalize_id((weapon_status_map.get(normalize_id(wm.get('main_weapon_id') or '0')) or {}).get('trait_correction_id') or '0')
-                if _tsi != '0':
-                    _sw_ids = list((weapon_trait_change_map.get(_tsi) or {}).get(5) or [])
-                    if not _sw_ids:
-                        for _lv in range(5, 0, -1):
-                            _sw_ids = list((weapon_trait_change_map.get(_tsi) or {}).get(_lv) or [])
-                            if _sw_ids:
-                                break
+                _sw_ids = _weapon_trait_ids_for_status_level(_tsi, 5)
                 isw_atk = _weapon_row_has_shockwave_attack(lv5t + sat, _sw_ids)
+                _splash = _splash_damage_stats_from_weapon_trait_ids(_sw_ids)
+                # Per-level Rate/Range so the weapon LV switch updates the chip.
+                if isinstance(levels, list) and _tsi != '0':
+                    for _lev in levels:
+                        if not isinstance(_lev, dict):
+                            continue
+                        _lv_n = safe_int(_lev.get('level'), 5)
+                        _lv_ids = _weapon_trait_ids_for_status_level(_tsi, _lv_n)
+                        _lv_sp = _splash_damage_stats_from_weapon_trait_ids(_lv_ids)
+                        if _lv_sp:
+                            _lev['splash_damage_rate'] = _lv_sp['rate']
+                            _lev['splash_damage_range'] = _lv_sp['range']
+                            if not _splash or _lv_sp['rate'] >= _splash['rate']:
+                                _splash = _lv_sp
+                        else:
+                            _lev['splash_damage_rate'] = 0
+                            _lev['splash_damage_range'] = 0
                 icc = eval_icon_color(lv5t, wt); sicc = eval_icon_color(lv5t + sat, wt)
                 isw = wid.endswith('90') or wid.endswith('80')
                 siu = ''
@@ -45943,7 +46122,9 @@ def get_unit(unit_id):
                     'is_ssp_weapon': isw, 'is_ult_weapon': is_ult_wpn, 'ssp_icon': siu,
                     'ssp_power_bonus': ssp_power, 'ssp_ammo_bonus': ssp_ammo,
                     'ssp_range_bonus': ssp_range, 'ssp_traits': sat, 'is_preemptive': ip,
-                    'is_shockwave_attack': bool(isw_atk),
+                    'is_shockwave_attack': bool(isw_atk or _splash),
+                    'splash_damage_rate': int((_splash or {}).get('rate') or 0),
+                    'splash_damage_range': int((_splash or {}).get('range') or 0),
                 })
             weapons.sort(key=lambda w: (0 if w['weapon_type']=='3' else 1, w['sort']))
         sicons = []

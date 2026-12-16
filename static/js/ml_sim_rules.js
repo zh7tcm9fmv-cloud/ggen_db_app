@@ -15,22 +15,87 @@
   }
 
   /*
-   * m_ingame_coefficient_config Master League floors (Dec-2026 MD).
+   * m_ingame_coefficient_config Master League floors (Dec-2026 / 2.9 MD).
+   * 41–44 ML supporter HP/EN/SP/MP AI floors,
    * 45 CounterAndSupportAttackEnThreshold, 48 MaxCharacterSkillUseCountPerTurn,
    * 49 MapWeaponAvailableTurnCount, 53 MapWeaponHpRecoveryAIThresholdRate,
-   * 55 MapWeaponMpRecoveryAIThresholdValue.
+   * 54 MapWeaponEnRecovery (absent in MD → mirror 53), 55 MapWeaponMpRecovery.
    */
   var ML_SA_EN_THRESHOLD_PCT = 90;
   var ML_MAX_CHARACTER_SKILLS_PER_TURN = 1;
   var ML_MAP_AVAILABLE_TURN = 1;
   var ML_MAP_HEAL_HP_THRESHOLD_PCT = 70;
+  var ML_MAP_EN_RECOVERY_THRESHOLD_PCT = 70; /* coeff 54 missing in MD — mirror HP floor */
   var ML_MAP_MP_RECOVERY_THRESHOLD = 11;
+  var ML_SUPP_HP_THRESHOLD_PCT = 50; /* coeff 41 */
+  var ML_SUPP_EN_THRESHOLD_PCT = 50; /* coeff 42 */
+  var ML_SUPP_MP_THRESHOLD = 11; /* coeff 44 */
   /*
    * Bahamut ML MAP “situation 0” (community): when engage HP is tiny vs EX power,
    * force single even if multi-MAP would beat overkill-capped EX damage (steel-ball).
    * Exact live ratio unknown — overkill ≥4× engage HP is the working gate.
    */
   var ML_MAP_SITUATION0_OVERKILL = 4;
+
+  /**
+   * CharacterSkillTraitType → MLS skill key (MasterLeagueAvailableCharacterSkillService).
+   * Name match still wins when present; traits cover renamed / new LANG skills.
+   */
+  var CHAR_SKILL_TRAIT_TO_KEY = {
+    1: 'repair',
+    2: 'en_charge',
+    3: 'range_boost',
+    4: 'mp_up',
+    5: 'acc_eva',
+    6: 'acc_eva',
+    7: 'high_speed',
+    8: 'attack_burst',
+    9: 'shooting_boost',
+    10: 'melee_boost',
+    11: 'awaken_boost',
+    12: 'crit_boost',
+    13: 'lock_on',
+    14: 'sway',
+    15: 'save_en',
+    16: 'save_en',
+    17: 'force_guard',
+    18: 'force_guard',
+    19: 'attack_burst',
+    20: 'attack_burst',
+    21: 'attack_burst',
+    22: 'sa_plus',
+    23: 'sd_plus',
+    24: 'chance_step_plus',
+    25: 'chance_step_plus',
+    26: 'sa_plus',
+    27: 'sd_plus',
+    28: 'en_charge',
+    29: 'en_free',
+    30: 'en_free'
+  };
+
+  /** Live skill phases: BeforeMove / BeforeAttack / BeforeUseMapWeapon. */
+  var SKILL_PHASES = {
+    high_speed: ['move'],
+    range_boost: ['move'],
+    repair: ['move'],
+    en_charge: ['move'],
+    force_guard: ['move', 'attack'],
+    mp_up: ['move', 'attack', 'map'],
+    attack_burst: ['attack', 'map'],
+    melee_boost: ['attack', 'map'],
+    shooting_boost: ['attack', 'map'],
+    awaken_boost: ['attack', 'map'],
+    sway: ['attack'],
+    en_free: ['move', 'attack', 'map'],
+    sd_plus: ['move', 'attack'],
+    sa_plus: ['move', 'attack'],
+    chance_step_plus: ['move', 'attack'],
+    crit_boost: ['attack', 'map'],
+    lock_on: ['attack', 'map'],
+    acc_eva: ['attack', 'map'],
+    save_en: ['move', 'attack', 'map']
+  };
 
   function unitSize(u) {
     if (!u) return 1;
@@ -1033,6 +1098,32 @@
     return '';
   }
 
+  /** Prefer SureHit / Movement / Repair traits when several are present. */
+  function skillKeyFromTraitTypes(types) {
+    var i, t, key;
+    var prefer = [13, 14, 1, 7, 3, 8, 9, 10, 11, 12, 4, 2, 28, 17, 18, 22, 26, 23, 27, 24, 25, 29, 30, 15, 16, 5, 6, 19, 20, 21];
+    var seen = {};
+    (types || []).forEach(function (x) { seen[x | 0] = 1; });
+    for (i = 0; i < prefer.length; i++) {
+      t = prefer[i];
+      if (!seen[t]) continue;
+      key = CHAR_SKILL_TRAIT_TO_KEY[t];
+      if (key) return key;
+    }
+    return '';
+  }
+
+  function skillPhasesForKey(key) {
+    return SKILL_PHASES[key] || ['move', 'attack', 'map'];
+  }
+
+  function skillAllowedInPhase(key, phase) {
+    var phases;
+    if (!phase || phase === 'any') return true;
+    phases = skillPhasesForKey(key);
+    return phases.indexOf(phase) >= 0;
+  }
+
   function buildPilotSkillKit(charData) {
     var list = [];
     var spMax = 0;
@@ -1043,6 +1134,8 @@
       var cost = s && s.sp != null ? (s.sp | 0) : 0;
       var effect;
       var mlPri;
+      var traitTypes = (s && s.trait_type_indexes) || [];
+      if (!key) key = skillKeyFromTraitTypes(traitTypes);
       if (!key) return;
       effect = Array.isArray(s.details)
         ? s.details.map(function (d) {
@@ -1073,7 +1166,9 @@
           ? (s.effect_range_min | 0) : 0,
         effect_range_max: s && s.effect_range_max != null
           ? (s.effect_range_max | 0) : 0,
-        usage_limit: s && s.usage_limit != null ? (s.usage_limit | 0) : 0
+        usage_limit: s && s.usage_limit != null ? (s.usage_limit | 0) : 0,
+        trait_type_indexes: traitTypes.slice(),
+        phases: skillPhasesForKey(key)
       });
       if (cost > spMax) spMax = cost;
       if (key === 'attack_burst') burstCost = Math.max(burstCost, cost);
@@ -1313,13 +1408,15 @@
    * MLS / MasterLeagueAvailableCharacterSkillService:
    * Pick at most one skill (coeff 48). Sort by MasterLeagueAutoUsagePriority (higher first).
    * Threshold gates from MasterLeagueAutoUsageThreshold (HP%/EN%/hit%/enemy-count class).
+   * phase: 'move' | 'attack' | 'map' | 'any' — mirrors BeforeMove / BeforeAttack / BeforeUseMapWeapon.
    * Fallback hardcoded order when the payload has no ML priority fields.
    * Optional allies[] enables ImpactRange (ally AoE) TargetThreshold gates.
    */
-  function pickSkill(unit, enemies, allies) {
+  function pickSkill(unit, enemies, allies, phase) {
     var kit, i, sk, canHit, maxHp, hp, sp, order, oi, key, used;
     var list, eligible, best, hasMlPri, thr, enPct, hpPct, foeCount, hitPct;
     var nearest, nearWpn, wpns, friends, needy;
+    var phaseKey = phase || 'any';
     if (!unit) return null;
     kit = unit.pilotSkills || { list: [] };
     list = kit.list || [];
@@ -1358,6 +1455,7 @@
       var k;
       if (!s || used[s.key] || !afford(s)) return false;
       if (s.is_auto === false) return false;
+      if (!skillAllowedInPhase(s.key, phaseKey)) return false;
       if (s.usage_limit > 0 && unit.usedBattleSkillIds && unit.usedBattleSkillIds[s.id]) return false;
       k = s.key;
       thr = s.ml_threshold | 0;
@@ -1409,8 +1507,8 @@
       return mlGate(s) ? s : null;
     }
 
-    /* Tension/MP-gated weapon locked → force MP Up ahead of priority sort. */
-    if (weaponsNeedMoreMp(unit)) {
+    /* Tension/MP-gated weapon locked → force MP Up ahead of priority sort (attack/map phases). */
+    if (weaponsNeedMoreMp(unit) && skillAllowedInPhase('mp_up', phaseKey)) {
       sk = tryKey('mp_up');
       if (sk) return sk;
     }
@@ -2411,12 +2509,46 @@
    * large units so the overlay starts on the drawn body (e.g. Neue Ziel EX → cells
    * beside the portrait, not one tile above).
    */
-  function mapWeaponWorldCells(actor, weapon) {
+  /** MapWeaponRangeTypeIndex from weapon / raw. */
+  function mapRangeTypeIndex(w) {
+    var raw = w && w.raw ? w.raw : w;
+    var mrt = (w && w.map_range_type != null) ? w.map_range_type
+      : (raw && raw.map_range_type != null ? raw.map_range_type : '0');
+    return parseInt(mrt, 10) || 0;
+  }
+
+  /** 1 AroundMyself — self-relative AoE (same cell transform as generic MAP). */
+  function isAroundSelfMapWeapon(w) { return mapRangeTypeIndex(w) === 1; }
+  /** 5 WholeMap — board-wide (empty effect → all foe anchors). */
+  function isWholeMapWeapon(w) { return mapRangeTypeIndex(w) === 5; }
+  /** 6 FixedPosition — map_coords are absolute world cells, not facing-relative. */
+  function isFixedPositionMapWeapon(w) { return mapRangeTypeIndex(w) === 6; }
+  /** 3 SpecifyDirection — facing-relative cone/line (default transform). */
+  function isDirectionalMapWeapon(w) { return mapRangeTypeIndex(w) === 3; }
+
+  function mapWeaponWorldCells(actor, weapon, bounds) {
     var dir = actor.direction != null ? (actor.direction | 0) : (actor.side === 'ally' ? 3 : 1);
     var ax = actor.x | 0;
     var ay = actor.y | 0;
     var large = unitSize(actor) > 1;
     var coords = (weapon.map_coords || (weapon.raw && weapon.raw.map_coords) || []);
+    var out, x, y, minX, maxX, minY, maxY;
+    /* Type 6 FixedPosition: MD coords are absolute board cells. */
+    if (isFixedPositionMapWeapon(weapon)) {
+      return coords.map(function (c) {
+        return { x: c.x | 0, y: c.y | 0 };
+      });
+    }
+    /* Type 5 WholeMap with empty shape → fill bounds (caller may also use all foes). */
+    if (isWholeMapWeapon(weapon) && !coords.length && bounds) {
+      out = [];
+      minX = bounds.minX | 0; maxX = bounds.maxX | 0;
+      minY = bounds.minY | 0; maxY = bounds.maxY | 0;
+      for (y = minY; y <= maxY; y++) {
+        for (x = minX; x <= maxX; x++) out.push({ x: x, y: y });
+      }
+      return out;
+    }
     return coords.map(function (c) {
       var lx = c.x | 0;
       var ly = c.y | 0;
@@ -2969,7 +3101,7 @@
   }
 
   /**
-   * ML Recovery MAP (coeff 53 HP≤70% / 55 MP≤11). Targets allies in map_coords.
+   * ML Recovery MAP (coeff 53 HP≤70% / 54 EN≤70% / 55 MP≤11). Targets allies in map_coords.
    * Rank by needy count → total missing resource.
    */
   function evaluateSupportMapWeapon(actor, friends, allUnits, bounds, turn) {
@@ -2992,9 +3124,14 @@
       canFire = ((wpn.ammo | 0) > 0 && (actor.currentEn | 0) >= cost) || free;
       if (!canFire) continue;
       if (isMoveBeforeOnly(wpn) && actorHasMoved(actor)) continue;
-      cells = mapWeaponWorldCells(actor, wpn);
-      if (!cells.length) continue;
-      inArea = allies.filter(function (a) { return unitAnchorInCells(a, cells); });
+      cells = mapWeaponWorldCells(actor, wpn, bounds);
+      if (isWholeMapWeapon(wpn) && !cells.length) {
+        inArea = allies.slice();
+        cells = allies.map(function (a) { return { x: a.x | 0, y: a.y | 0 }; });
+      } else {
+        if (!cells.length) continue;
+        inArea = allies.filter(function (a) { return unitAnchorInCells(a, cells); });
+      }
       if (!inArea.length) continue;
       kind = supportMapKind(wpn);
       rates = parseMapSupplyRates(wpn);
@@ -3004,7 +3141,7 @@
         });
       } else if (kind === 'en') {
         needy = inArea.filter(function (a) {
-          return actorEnPct(a) <= ML_MAP_HEAL_HP_THRESHOLD_PCT;
+          return actorEnPct(a) <= ML_MAP_EN_RECOVERY_THRESHOLD_PCT;
         });
       } else {
         needy = inArea.filter(function (a) {
@@ -3089,7 +3226,9 @@
       afterMoveOk = mapWeaponCanUseAfterMove(wpn);
       dashTo = null;
       rawDist = distance(actor, target);
-      needMove = !isDash && (rawDist > mx || rawDist < mn);
+      /* WholeMap / FixedPosition fire from the current tile (shape is absolute / board-wide). */
+      needMove = !isDash && !isWholeMapWeapon(wpn) && !isFixedPositionMapWeapon(wpn) &&
+        (rawDist > mx || rawDist < mn);
       if (isMoveBeforeOnly(wpn) && needMove) continue;
       /* Dash MAP: only from start-of-action tile (same class as move-before-only). */
       if (isDash && actorHasMoved(actor)) continue;
@@ -3100,7 +3239,7 @@
        * After-move impact (Altron / Strike Noir): walk to maximize foes in
        * minR..maxR (even for single-spot / ML threshold 1).
        */
-      if (isDash) {
+      if (isDash || isWholeMapWeapon(wpn) || isFixedPositionMapWeapon(wpn)) {
         needMove = false;
       } else if (impactMode && afterMoveOk) {
         dest = getBestImpactMapDestination(actor, target, foes, actor.move | 0, mn, mx, allUnits, bounds);
@@ -3126,7 +3265,8 @@
         simPos.y = dest.y;
         needMove = !!(dest.moved);
       }
-      if (!isDash && (distance(simPos, target) < mn || distance(simPos, target) > mx)) continue;
+      if (!isDash && !isWholeMapWeapon(wpn) && !isFixedPositionMapWeapon(wpn) &&
+          (distance(simPos, target) < mn || distance(simPos, target) > mx)) continue;
 
       if (impactMode) {
         /*
@@ -3152,15 +3292,26 @@
           }
         }
       } else {
-        cells = mapWeaponWorldCells(simPos, wpn);
-        if (!cells.length) {
-          /* No master map_coords → skip (do not fake a full min–max range blast). */
-          continue;
+        /* Type 5 WholeMap with empty shape → every living foe (engage must be included). */
+        if (isWholeMapWeapon(wpn)) {
+          cells = mapWeaponWorldCells(simPos, wpn, bounds);
+          inArea = alive(foes).slice();
+          if (!cells.length) {
+            cells = inArea.map(function (e) { return { x: e.x | 0, y: e.y | 0 }; });
+          } else {
+            inArea = inArea.filter(function (e) { return unitAnchorInCells(e, cells); });
+          }
+        } else {
+          cells = mapWeaponWorldCells(simPos, wpn, bounds);
+          if (!cells.length) {
+            /* No master map_coords → skip (do not fake a full min–max range blast). */
+            continue;
+          }
+          /* Large units: only the anchor cell (unit.x/y) counts — corner-graze on a 2×2 must not pull them in. */
+          inArea = alive(foes).filter(function (e) {
+            return unitAnchorInCells(e, cells);
+          });
         }
-        /* Large units: only the anchor cell (unit.x/y) counts — corner-graze on a 2×2 must not pull them in. */
-        inArea = alive(foes).filter(function (e) {
-          return unitAnchorInCells(e, cells);
-        });
         if (!inArea.some(function (e) { return e === target; })) continue;
 
         if (maxSel > 0) {
@@ -3949,10 +4100,21 @@
     mlMaxCharacterSkillsPerTurn: ML_MAX_CHARACTER_SKILLS_PER_TURN,
     mlMapAvailableTurn: ML_MAP_AVAILABLE_TURN,
     mlMapHealHpThresholdPct: ML_MAP_HEAL_HP_THRESHOLD_PCT,
+    mlMapEnRecoveryThresholdPct: ML_MAP_EN_RECOVERY_THRESHOLD_PCT,
     mlMapMpRecoveryThreshold: ML_MAP_MP_RECOVERY_THRESHOLD,
+    mlSuppHpThresholdPct: ML_SUPP_HP_THRESHOLD_PCT,
+    mlSuppEnThresholdPct: ML_SUPP_EN_THRESHOLD_PCT,
+    mlSuppMpThreshold: ML_SUPP_MP_THRESHOLD,
     mlMapSituation0Overkill: ML_MAP_SITUATION0_OVERKILL,
     isSniperMapWeapon: isSniperMapWeapon,
+    isAroundSelfMapWeapon: isAroundSelfMapWeapon,
+    isWholeMapWeapon: isWholeMapWeapon,
+    isFixedPositionMapWeapon: isFixedPositionMapWeapon,
+    isDirectionalMapWeapon: isDirectionalMapWeapon,
+    mapRangeTypeIndex: mapRangeTypeIndex,
     mapOpenMinTargets: mapOpenMinTargets,
+    skillKeyFromTraitTypes: skillKeyFromTraitTypes,
+    skillAllowedInPhase: skillAllowedInPhase,
     planUnitSkill: planUnitSkill,
     enemyCanCounter: enemyCanCounter,
     chanceStepLimit: chanceStepLimit,

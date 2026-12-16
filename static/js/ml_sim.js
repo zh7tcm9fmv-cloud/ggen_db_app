@@ -11102,45 +11102,61 @@
 
     /**
      * MLS evaluateSupportSkill: once per side. HP or EN recovery when allies in
-     * EffectRange meet the ML auto threshold (tier 2 = 50%). Not at battle start.
+     * EffectRange meet the ML auto threshold. Not at battle start.
+     * Prefers MD skill_kind + MasterLeagueAutoUsagePriority; floors from coeffs 41/42/44.
      * Playback paints MAP-style range: green = heal, yellow = EN restore.
      */
     function evaluateSupportSkill(actor, friends) {
       var sup, skills, skill, kind, maxR, pct, inRange, needy, restorePct, i, ally, amt, text;
       var hm, cells, aoeKind, floatCls, logVerb, kindLbl, effectLbl, chipLbl, skillIcon;
+      var candidates, ci, sk, skKind, hpFloor, enFloor;
       if (!actor || supportUsed[actor.side]) return;
       if ((turn | 0) < 1) return;
       sup = sideSupportData[actor.side] || actor.supporter;
       if (!sup) return;
-      skills = sup.active_skills || [];
+      skills = (sup.active_skills || []).slice();
       skill = null;
       kind = '';
+      hpFloor = ((R.mlSuppHpThresholdPct | 0) > 0 ? (R.mlSuppHpThresholdPct | 0) : 50) / 100;
+      enFloor = ((R.mlSuppEnThresholdPct | 0) > 0 ? (R.mlSuppEnThresholdPct | 0) : 50) / 100;
+      function inferKind(s) {
+        var k = String((s && s.skill_kind) || '');
+        var blob;
+        if (k === 'heal' || k === 'en' || k === 'hybrid') return k === 'hybrid' ? 'heal' : k;
+        blob = String((s && s.desc || '') + ' ' + (s && s.name || ''));
+        if (/Restore\s+HP\s+and\s+EN|HP(?:と|及|和)EN|HP and EN/i.test(blob)) return 'heal';
+        if (/Restore\s+HP|HPを?\d|HPが.*回復|回復.*HP|Restore\s+own\s+HP/i.test(blob) &&
+            !/Restore\s+EN|ENを|EN回復|EN恢復/i.test(blob)) return 'heal';
+        if (/Restore\s+EN|ENを?\d|ENが.*回復|回復.*EN|EN Restoration|EN回復|EN恢復/i.test(blob)) return 'en';
+        return '';
+      }
+      candidates = [];
       for (i = 0; i < skills.length; i++) {
-        text = String((skills[i].desc || '') + ' ' + (skills[i].name || ''));
-        if (/Restore\s+HP|HPを?\d|HPが.*回復|回復.*HP|Restore\s+own\s+HP/i.test(text) &&
-            !/Restore\s+EN|ENを|EN回復|EN恢復/i.test(text)) {
-          skill = skills[i];
-          kind = 'heal';
-          break;
-        }
-        if (/Restore\s+EN|ENを?\d|ENが.*回復|回復.*EN|EN Restoration|EN回復|EN恢復/i.test(text)) {
-          skill = skills[i];
-          kind = 'en';
-          break;
-        }
-        /* Hybrid "HP and EN" → heal paint (HP is the primary MAP-like beat). */
-        if (/Restore\s+HP\s+and\s+EN|HP(?:と|及|和)EN|HP and EN/i.test(text)) {
-          skill = skills[i];
-          kind = 'heal';
-          break;
-        }
+        sk = skills[i];
+        if (sk && sk.is_auto_usage === false) continue;
+        skKind = inferKind(sk);
+        if (!skKind) continue;
+        candidates.push({ skill: sk, kind: skKind, pri: sk.ml_priority | 0 });
+      }
+      candidates.sort(function (a, b) {
+        var dp = (b.pri | 0) - (a.pri | 0);
+        if (dp) return dp;
+        return 0;
+      });
+      for (ci = 0; ci < candidates.length; ci++) {
+        if ((candidates[ci].skill.ml_passed_turn | 0) > (turn | 0)) continue;
+        skill = candidates[ci].skill;
+        kind = candidates[ci].kind;
+        break;
       }
       if (!skill || !kind) return;
       if ((skill.ml_passed_turn | 0) > (turn | 0)) return;
       maxR = (skill.effect_range_max | 0) > 0 ? (skill.effect_range_max | 0) : 4;
-      pct = 0.5;
+      /* MD TargetThreshold tier (1/2/3 → 25/50/75) with coeff 41/42 floors as defaults. */
+      pct = kind === 'en' ? enFloor : hpFloor;
       if ((skill.ml_hp_tier | 0) >= 3) pct = 0.75;
-      else if ((skill.ml_hp_tier | 0) <= 1) pct = 0.25;
+      else if ((skill.ml_hp_tier | 0) === 1) pct = 0.25;
+      else if ((skill.ml_hp_tier | 0) === 2) pct = kind === 'en' ? enFloor : hpFloor;
       inRange = (friends || []).filter(function (a) {
         return a && a.hp > 0 && R.distance(actor, a) <= maxR;
       });
@@ -11845,22 +11861,25 @@
         applyPlannedUnitSkill(u, 'move', friends, turn, snapshotLine);
 
         /*
-         * Pilot skills before move/attack.
-         * ML coeff 48: MasterLeagueMaxCharacterSkillUseCountPerTurn = 1
-         * (PvE help allows multiple; ML auto uses one, highest ML Priority).
+         * Pilot skills — phased like live MasterLeagueAvailableCharacterSkillService:
+         * BeforeMove → BeforeUseMapWeapon → BeforeAttack. Coeff 48 = at most one / turn.
          * Repair still ends the action.
          */
         u.usedSkillKeys = u.usedSkillKeys || {};
         u.usedBattleSkillIds = u.usedBattleSkillIds || {};
         var repairedThisAction = false;
-        (function applyPilotSkillsChain() {
+        var pilotSkillsUsedThisTurn = 0;
+        function applyPilotSkillsChain(phase) {
           var guard = 0;
           var healPct, healM, spct, mpGain, enGain, maxSkills;
           maxSkills = (R.mlMaxCharacterSkillsPerTurn | 0) > 0
             ? (R.mlMaxCharacterSkillsPerTurn | 0) : 1;
+          if ((pilotSkillsUsedThisTurn | 0) >= maxSkills) return;
           while (guard++ < maxSkills) {
-            skill = R.pickSkill(u, foes, friends);
+            if ((pilotSkillsUsedThisTurn | 0) >= maxSkills) break;
+            skill = R.pickSkill(u, foes, friends, phase || 'move');
             if (!skill) break;
+            pilotSkillsUsedThisTurn++;
             u.currentSp = Math.max(0, (u.currentSp | 0) - (skill.sp | 0));
             u.usedSkillThisTurn = true;
             u.skillUsed = true;
@@ -12021,7 +12040,8 @@
             );
             if (repairedThisAction) break;
           }
-        })();
+        }
+        applyPilotSkillsChain('move');
         if (repairedThisAction) return;
 
         u.chanceStepsLeft = chanceStepLimit(u);
@@ -12068,6 +12088,10 @@
 
           /* MLS: first-strike unit skill fires when combat starts, after the move. */
           applyPlannedUnitSkill(u, 'combat', friends, turn, snapshotLine);
+
+          /* BeforeUseMapWeapon — same phase gate as live ML AvailableCharacterSkillService. */
+          applyPilotSkillsChain('map');
+          if (repairedThisAction) break;
 
           /* MLS MAP interrupt before normal engage (whitelist → our is_map + map_coords). */
           u._battleTurn = turn | 0;
@@ -12282,6 +12306,10 @@
             }
             break;
           }
+
+          /* BeforeAttack — pilot skill after MAP declined / unavailable. */
+          applyPilotSkillsChain('attack');
+          if (repairedThisAction) break;
 
           dist = R.distance(u, target);
           if (dist > engage.maxR || dist < engage.minR) {
