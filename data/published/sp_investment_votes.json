@@ -20805,7 +20805,16 @@
     "ip_a13c9cea1b9fb0a9453b6e186039f1e7:unit:1013001200:sp": "up",
     "ip_a13c9cea1b9fb0a9453b6e186039f1e7:unit:1501003310:sp": "up",
     "ip_a13c9cea1b9fb0a9453b6e186039f1e7:unit:1705002900:sp": "up",
-    "ip_a13c9cea1b9fb0a9453b6e186039f1e7:unit:1009000500:sp": "up"
+    "ip_a13c9cea1b9fb0a9453b6e186039f1e7:unit:1009000500:sp": "up",
+    "ip_a13c9cea1b9fb0a9453b6e186039f1e7:unit:1430004110:sp": "down",
+    "ip_a13c9cea1b9fb0a9453b6e186039f1e7:unit:1044000410:sp": "down",
+    "ip_a13c9cea1b9fb0a9453b6e186039f1e7:unit:1098000610:sp": "down",
+    "ip_a13c9cea1b9fb0a9453b6e186039f1e7:unit:1009000210:sp": "down",
+    "ip_a13c9cea1b9fb0a9453b6e186039f1e7:unit:1240001110:sp": "down",
+    "ip_a13c9cea1b9fb0a9453b6e186039f1e7:unit:1600000110:sp": "down",
+    "ip_a13c9cea1b9fb0a9453b6e186039f1e7:unit:1430001110:sp": "down",
+    "ip_a13c9cea1b9fb0a9453b6e186039f1e7:unit:1375000410:sp": "down",
+    "ip_a13c9cea1b9fb0a9453b6e186039f1e7:unit:1060002110:sp": "down"
   },
   "targets": {
     "unit:1155000700:sp": {
@@ -22574,7 +22583,7 @@
     },
     "unit:1060002110:sp": {
       "up": 2,
-      "down": 3
+      "down": 4
     },
     "unit:1133000301:sp": {
       "up": 3,
@@ -25822,7 +25831,7 @@
     },
     "unit:1375000410:sp": {
       "up": 1,
-      "down": 2
+      "down": 3
     },
     "unit:1370010300:sp": {
       "up": 2,
@@ -26218,11 +26227,11 @@
     },
     "unit:1098000610:sp": {
       "up": 0,
-      "down": 2
+      "down": 3
     },
     "unit:1044000410:sp": {
       "up": 0,
-      "down": 2
+      "down": 3
     },
     "unit:1300000870:sp": {
       "up": 1,
@@ -26230,15 +26239,15 @@
     },
     "unit:1430001110:sp": {
       "up": 0,
-      "down": 2
+      "down": 3
     },
     "unit:1600000110:sp": {
       "up": 0,
-      "down": 2
+      "down": 3
     },
     "unit:1430004110:sp": {
       "up": 0,
-      "down": 3
+      "down": 4
     },
     "unit:1021000110:sp": {
       "up": 0,
@@ -26246,11 +26255,11 @@
     },
     "unit:1240001110:sp": {
       "up": 0,
-      "down": 2
+      "down": 3
     },
     "unit:1009000210:sp": {
       "up": 0,
-      "down": 2
+      "down": 3
     },
     "unit:1433000100:sp": {
       "up": 1,
