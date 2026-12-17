@@ -16356,6 +16356,127 @@ for _opid, _acq_rows in (option_parts_acquisition_by_id or {}).items():
         if _ben_uid != '0':
             option_part_benefit_unit_by_op[normalize_id(_opid)] = _ben_uid
         break
+
+# Option parts have ScheduleId 0 on m_option_parts — derive release_ms from acquisition /
+# reward schedules (invasion / story event / GTower / missions) for /op date filter.
+_event_schedule_by_id = {}
+for _ev in extract_data_list(event_master_data or []):
+    if not isinstance(_ev, dict):
+        continue
+    _eid = normalize_id(_ev.get('Id') or _ev.get('id'))
+    if _eid == '0':
+        continue
+    _event_schedule_by_id[_eid] = normalize_id(_ev.get('ScheduleId') or _ev.get('scheduleId'), '0')
+_tower_group_event_schedule = {}
+for _tev in (tower_event_map or {}).values():
+    if not isinstance(_tev, dict):
+        continue
+    _tgid = normalize_id(_tev.get('tower_event_stage_group_id'))
+    _teid = normalize_id(_tev.get('event_id'))
+    if _tgid == '0' or _teid == '0':
+        continue
+    _tsid = _event_schedule_by_id.get(_teid, '0')
+    if _tsid != '0' and _tgid not in _tower_group_event_schedule:
+        _tower_group_event_schedule[_tgid] = _tsid
+_mission_group_by_id = {}
+for _mgr in extract_data_list(mission_group_data or []):
+    if not isinstance(_mgr, dict):
+        continue
+    _mgid = normalize_id(_mgr.get('Id') or _mgr.get('id'))
+    if _mgid != '0':
+        _mission_group_by_id[_mgid] = _mgr
+_invasion_reward_set_schedule = {}
+for _igid, _lvrows in (_invasion_extend_levels_by_group or {}).items():
+    _g = invasion_event_group_map.get(_igid) or {}
+    _gsid = normalize_id(_g.get('schedule_id'), '0')
+    if _gsid == '0':
+        continue
+    for _lv in _lvrows or []:
+        _frs = normalize_id((_lv or {}).get('first_clear_reward_set_id'))
+        if _frs != '0' and _frs not in _invasion_reward_set_schedule:
+            _invasion_reward_set_schedule[_frs] = _gsid
+_story_event_sched_by_series = {}
+for _se in (story_event_map or {}).values():
+    if not isinstance(_se, dict):
+        continue
+    _ser = normalize_id(_se.get('scenario_stage_series_id') or _se.get('ScenarioStageSeriesId') or '0')
+    _seid = normalize_id(_se.get('event_id') or _se.get('EventId') or '0')
+    if _ser != '0' and _seid != '0' and _ser not in _story_event_sched_by_series:
+        _story_event_sched_by_series[_ser] = _event_schedule_by_id.get(_seid, '0')
+
+
+def _op_release_ms_from_schedule_id(schedule_id):
+    sched = normalize_id(schedule_id or '0')
+    if sched in ('0', '9999990001'):
+        return 0
+    try:
+        return int((schedule_start_ms_by_id or {}).get(sched, 0) or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+option_part_release_ms_by_id = {}
+for _op in extract_data_list(option_parts_data or []):
+    if not isinstance(_op, dict):
+        continue
+    _oid = normalize_id(_op.get('Id') or _op.get('id'))
+    if _oid == '0':
+        continue
+    _cands = []
+
+    def _op_add_sched(_sid, _bucket=_cands):
+        _ms = _op_release_ms_from_schedule_id(_sid)
+        if _ms > 0:
+            _bucket.append(_ms)
+
+    for _arow in option_parts_acquisition_by_id.get(_oid) or []:
+        if not isinstance(_arow, dict):
+            continue
+        _atyp = normalize_id(_arow.get('AcquisitionMethodTypeIndex') or _arow.get('acquisitionMethodTypeIndex'))
+        _atid = normalize_id(_arow.get('TargetId') or _arow.get('targetId'))
+        if _atyp == '22':
+            _gid = _invasion_stage_group_by_extend_id.get(_atid, '0')
+            _g = invasion_event_group_map.get(_gid) or {}
+            _op_add_sched(_g.get('schedule_id'))
+        elif _atyp == '19':
+            _op_add_sched(_event_schedule_by_id.get(_atid, '0'))
+        elif _atyp == '21':
+            _tes = (tower_event_stage_map or {}).get(_atid) or {}
+            _tgid = normalize_id(_tes.get('tower_event_stage_group_id'))
+            _op_add_sched(_tower_group_event_schedule.get(_tgid, '0'))
+        elif _atyp == '16':
+            _ss = (scenario_stage_map or {}).get(_atid) or {}
+            _op_add_sched(_ss.get('schedule_id') if isinstance(_ss, dict) else '0')
+            _ser = normalize_id((_ss or {}).get('scenario_stage_series_id') or '0')
+            if _ser != '0':
+                _op_add_sched(_story_event_sched_by_series.get(_ser, '0'))
+    for _rsid in option_part_reward_set_ids_by_op.get(_oid) or []:
+        _rsn = normalize_id(_rsid)
+        _ssid = (scenario_stage_id_by_first_clear_set or {}).get(_rsid) or (scenario_stage_id_by_first_clear_set or {}).get(_rsn)
+        if _ssid:
+            _ss = (scenario_stage_map or {}).get(normalize_id(_ssid)) or {}
+            _op_add_sched(_ss.get('schedule_id') if isinstance(_ss, dict) else '0')
+            _ser = normalize_id((_ss or {}).get('scenario_stage_series_id') or '0')
+            if _ser != '0':
+                _op_add_sched(_story_event_sched_by_series.get(_ser, '0'))
+        _mstage = (stage_id_by_first_clear_set or {}).get(_rsid) or (stage_id_by_first_clear_set or {}).get(_rsn)
+        if _mstage:
+            _st = (stage_map or {}).get(normalize_id(_mstage)) or {}
+            _op_add_sched(_st.get('schedule_id') if isinstance(_st, dict) else '0')
+        for _mrow in mission_rows_by_reward_set.get(_rsid) or mission_rows_by_reward_set.get(_rsn) or []:
+            if not isinstance(_mrow, dict):
+                continue
+            _op_add_sched(_mrow.get('AvailableScheduleId') or _mrow.get('availableScheduleId'))
+            _mgid = normalize_id(_mrow.get('MissionGroupId') or _mrow.get('missionGroupId'))
+            _mgr = _mission_group_by_id.get(_mgid) if _mgid != '0' else None
+            if _mgr:
+                _op_add_sched(_mgr.get('AvailableScheduleId') or _mgr.get('availableScheduleId'))
+                _meid = normalize_id(_mgr.get('EventId') or _mgr.get('eventId'))
+                if _meid != '0':
+                    _op_add_sched(_event_schedule_by_id.get(_meid, '0'))
+        _op_add_sched(_invasion_reward_set_schedule.get(_rsn, '0'))
+    option_part_release_ms_by_id[_oid] = min(_cands) if _cands else 0
+
 binder_map = {}
 for _brow in extract_data_list(binder_data or []):
     if not isinstance(_brow, dict):
@@ -23424,6 +23545,18 @@ def sort_option_part_rows(rows, sort_by, sort_dir, valid_sorts=None):
             rows.sort(key=lambda r: _str_key(r, False))
         else:
             rows.sort(key=lambda r: _str_key(r, True))
+    elif sort_by == 'release':
+        def _rel_key(r, newest_first):
+            try:
+                ms = int(r.get('release_ms') or 0)
+            except (TypeError, ValueError):
+                ms = 0
+            undated = 0 if ms > 0 else 1
+            return (undated, -ms if newest_first else ms, r.get('rarity_sort', 4), tie(r))
+        if sort_dir == 'desc':
+            rows.sort(key=lambda r: _rel_key(r, True))
+        else:
+            rows.sort(key=lambda r: _rel_key(r, False))
     return rows
 
 def list_rows_stat_bounds(rows, sort_by):
@@ -23463,6 +23596,19 @@ def sort_rows(rows, sort_by, sort_dir, valid_sorts, default_sort='rarity', sort_
             return (r['rarity_sort'], tuple(-ord(c) for c in s) if rev else s, _list_row_id_tiebreak(r))
         if sort_dir == 'asc': rows.sort(key=lambda r: _str_key(r, False))
         else: rows.sort(key=lambda r: _str_key(r, True))
+    elif sort_by == 'release':
+        # Unknown release_ms (0) always sorts after dated rows (asc and desc).
+        def _rel_key(r, newest_first):
+            try:
+                ms = int(r.get('release_ms') or 0)
+            except (TypeError, ValueError):
+                ms = 0
+            undated = 0 if ms > 0 else 1
+            return (undated, -ms if newest_first else ms, r.get('rarity_sort', 4), _list_row_id_tiebreak(r))
+        if sort_dir == 'desc':
+            rows.sort(key=lambda r: _rel_key(r, True))
+        else:
+            rows.sort(key=lambda r: _rel_key(r, False))
     else:
         if sort_dir == 'desc': rows.sort(key=lambda r: (r['rarity_sort'], -r.get(sort_by, 0), _list_row_id_tiebreak(r)))
         else: rows.sort(key=lambda r: (r['rarity_sort'], r.get(sort_by, 0), _list_row_id_tiebreak(r)))
@@ -33039,6 +33185,78 @@ def _jst_today_date():
     return (datetime.now(timezone.utc) + timedelta(hours=9)).date()
 
 
+def entity_release_ms_from_schedule(schedule_id):
+    """ScheduleId → m_schedule StartDatetime (epoch ms). 0 / shell / missing → 0."""
+    sched = normalize_id(schedule_id or '0')
+    if sched in ('0', '9999990001'):
+        return 0
+    try:
+        return int((schedule_start_ms_by_id or {}).get(sched, 0) or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def parse_release_ymd(raw):
+    """Parse YYYY-MM-DD → datetime.date, or None."""
+    s = (raw or '').strip()
+    if not s:
+        return None
+    try:
+        y_s, m_s, d_s = s.split('-', 2)
+        return date(int(y_s), int(m_s), int(d_s))
+    except Exception:
+        return None
+
+
+def parse_release_range_args(from_raw, to_raw):
+    """Inclusive JST calendar bounds; auto-swap if from > to. Either may be None."""
+    a = parse_release_ymd(from_raw)
+    b = parse_release_ymd(to_raw)
+    if a and b and a > b:
+        a, b = b, a
+    return a, b
+
+
+def release_range_cache_fragment(from_d, to_d):
+    if not from_d and not to_d:
+        return 'rf0'
+    fs = from_d.isoformat() if from_d else '-'
+    ts = to_d.isoformat() if to_d else '-'
+    return f'rf{fs}_{ts}'
+
+
+def release_ms_matches_range(release_ms, from_d, to_d):
+    """When either bound is set, unknown release_ms (≤0) never matches."""
+    if not from_d and not to_d:
+        return True
+    try:
+        ms = int(release_ms or 0)
+    except (TypeError, ValueError):
+        ms = 0
+    if ms <= 0:
+        return False
+    day = _jst_calendar_date_from_epoch_ms(ms)
+    if day is None:
+        return False
+    if from_d and day < from_d:
+        return False
+    if to_d and day > to_d:
+        return False
+    return True
+
+
+def release_jst_short(ms):
+    """YYYY-MM-DD in JST for browse labels, or ''."""
+    try:
+        ms_i = int(ms or 0)
+    except (TypeError, ValueError):
+        return ''
+    if ms_i <= 0:
+        return ''
+    day = _jst_calendar_date_from_epoch_ms(ms_i)
+    return day.isoformat() if day else ''
+
+
 def _schedule_starts_on_jst_day(schedule_id, day):
     """True when m_schedule.StartDatetime falls on the given JST calendar day."""
     sched = normalize_id(schedule_id, '0')
@@ -37525,7 +37743,7 @@ def list_characters():
     else:
         pp = request_list_per_page(default=50, lo=10, hi=100)
     sb = request.args.get('sort', 'rarity'); sd = request.args.get('dir', 'desc')
-    _char_valid_sorts = {'name', 'role', 'rarity', 'Ranged', 'Melee', 'Awaken', 'Defense', 'Reaction', 'CP'}
+    _char_valid_sorts = {'name', 'role', 'rarity', 'Ranged', 'Melee', 'Awaken', 'Defense', 'Reaction', 'CP', 'release'}
     sort_chain = _parse_list_sort_chain(request.args.get('sort_chain', ''), _char_valid_sorts)
     sort_chain_ck = ','.join(sort_chain) if sort_chain else '-'
     sq = request.args.get('q', '').strip().lower()
@@ -37546,6 +37764,10 @@ def list_characters():
     skill_filter = parse_list_ability_filter(skill_arg)
     ability_arg = request.args.get('ability_id', '').strip()
     ability_filter = parse_list_ability_filter(ability_arg)
+    release_from_arg = request.args.get('release_from', '').strip()
+    release_to_arg = request.args.get('release_to', '').strip()
+    release_from_d, release_to_d = parse_release_range_args(release_from_arg, release_to_arg)
+    release_ck = release_range_cache_fragment(release_from_d, release_to_d)
     _cbc = browse_combo_from_character_args(dict(request.args))
     lineage_ck = lineage_filter_cache_fragment(lineage_filter)
     series_ck = series_filter_cache_fragment(series_filter)
@@ -37559,7 +37781,8 @@ def list_characters():
     # cl42: browse/ranking CP (Combat Power) column.
     # cl43: published browse_cp_v1 catalog prefer (Phase 3).
     # cl44: CP in LIST_STAT_SORT_PRIMARY (true CP order, not rarity-then-CP).
-    ck = f"cl44_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_sp{1 if sp_list else 0}_c{1 if cond_list else 0}_{source_ck}_{lineage_ck}_{series_ck}_{skill_ck}_{ability_ck}_lop{_cbc['lineage_combine']}_sop{_cbc['series_combine']}_skop{_cbc['skill_combine']}_abop{_cbc['trait_combine']}_gs{1 if grid_skills else 0}_{sb_ck}_{rb_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+    # cl45: release_ms + release_from/release_to JST day filter + sort=release.
+    ck = f"cl45_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_sp{1 if sp_list else 0}_c{1 if cond_list else 0}_{source_ck}_{lineage_ck}_{series_ck}_{skill_ck}_{ability_ck}_lop{_cbc['lineage_combine']}_sop{_cbc['series_combine']}_skop{_cbc['skill_combine']}_abop{_cbc['trait_combine']}_gs{1 if grid_skills else 0}_{sb_ck}_{rb_ck}_{release_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
     # Warm gzip first — avoid rebuild when api_cache was trimmed but body cache lived.
     early = try_serve_preserialized(ck, public=True, max_age=3600)
     if early is not None:
@@ -37586,6 +37809,7 @@ def list_characters():
             lineage_filter, series_filter, skill_filter, ability_filter, _cbc,
             grid_skills, want_stat_bounds, ranking_bulk,
             role_arg, rav, source_arg, lineage_arg, series_arg, skill_arg,
+            release_from_d, release_to_d,
         )
     finally:
         if is_leader:
@@ -37598,8 +37822,9 @@ def _list_characters_build_response(
     lineage_filter, series_filter, skill_filter, ability_filter, _cbc,
     grid_skills, want_stat_bounds, ranking_bulk,
     role_arg, rav, source_arg, lineage_arg, series_arg, skill_arg,
+    release_from_d=None, release_to_d=None,
 ):
-    _char_valid_sorts = {'name', 'role', 'rarity', 'Ranged', 'Melee', 'Awaken', 'Defense', 'Reaction', 'CP'}
+    _char_valid_sorts = {'name', 'role', 'rarity', 'Ranged', 'Melee', 'Awaken', 'Defense', 'Reaction', 'CP', 'release'}
     ld = get_lang_data(lc); ldc = get_calc_lang_data(); rows = []
     for cid, info in char_info_map.items():
         if entity_hidden_by_lr_schedule_lock(info.get('schedule_id', '0')):
@@ -37641,6 +37866,10 @@ def _list_characters_build_response(
                 continue
         if ability_filter is not None:
             if not (id_seek or npc123_list) and not entity_matches_char_abilities(cid, ability_filter, _cbc['trait_combine']):
+                continue
+        rel_ms = entity_release_ms_from_schedule(info.get('schedule_id', '0'))
+        if (release_from_d or release_to_d) and not (id_seek or npc123_list):
+            if not release_ms_matches_range(rel_ms, release_from_d, release_to_d):
                 continue
         lid = ld['char_id_map'].get(cid, ''); name = ld['char_text_map'].get(lid, '') if lid else ''
         if not name: name = f"Unknown ({cid})"
@@ -37703,7 +37932,10 @@ def _list_characters_build_response(
         # recommend_unit_id: MLS Collections sync — hide pilots whose kit unit is unowned.
         _rec_uid = resolve_character_recommend_unit_id(cid)
         _linked_uid = LINKED_CHARACTER_UNIT_MAP.get(normalize_id(cid)) or ''
-        row = {'id': cid, 'name': name, 'role': resolve_role_label(role_id, lc), 'role_id': role_id, 'role_sort': ROLE_SORT.get(role_id,3), 'role_icon': ROLE_ICON_MAP.get(role_id,''), 'rarity': RARITY_MAP.get(ri,'N'), 'rarity_id': ri, 'rarity_sort': RARITY_SORT.get(ri,4), 'thum': thum or '', 'acquisition_icon': acq_icon or '', 'is_limited_time': cid in LIMITED_TIME_CHARACTER_IDS, 'is_schedule_shell': entity_is_nonplayable_schedule_shell(info.get('schedule_id', '0'), info.get('acquisition_route', '0'), 'character'), 'tag_ids': lineage_tag_ids_for_browse_row(char_lin_map, cid), 'recommend_unit_id': _rec_uid if _rec_uid and _rec_uid != '0' else '', 'is_sd_linked': bool(_linked_uid), 'linked_unit_id': _linked_uid if _linked_uid else '', 'Ranged': totals.get('Ranged', 0), 'Melee': totals.get('Melee', 0), 'Awaken': totals.get('Awaken', 0), 'Defense': totals.get('Defense', 0), 'Reaction': totals.get('Reaction', 0), 'Ranged_base': base_src.get('Ranged', 0), 'Melee_base': base_src.get('Melee', 0), 'Awaken_base': base_src.get('Awaken', 0), 'Defense_base': base_src.get('Defense', 0), 'Reaction_base': base_src.get('Reaction', 0), 'CP': _browse_list_panel_cp_char(cid)}
+        row = {'id': cid, 'name': name, 'role': resolve_role_label(role_id, lc), 'role_id': role_id, 'role_sort': ROLE_SORT.get(role_id,3), 'role_icon': ROLE_ICON_MAP.get(role_id,''), 'rarity': RARITY_MAP.get(ri,'N'), 'rarity_id': ri, 'rarity_sort': RARITY_SORT.get(ri,4), 'thum': thum or '', 'acquisition_icon': acq_icon or '', 'is_limited_time': cid in LIMITED_TIME_CHARACTER_IDS, 'is_schedule_shell': entity_is_nonplayable_schedule_shell(info.get('schedule_id', '0'), info.get('acquisition_route', '0'), 'character'), 'tag_ids': lineage_tag_ids_for_browse_row(char_lin_map, cid), 'recommend_unit_id': _rec_uid if _rec_uid and _rec_uid != '0' else '', 'is_sd_linked': bool(_linked_uid), 'linked_unit_id': _linked_uid if _linked_uid else '', 'Ranged': totals.get('Ranged', 0), 'Melee': totals.get('Melee', 0), 'Awaken': totals.get('Awaken', 0), 'Defense': totals.get('Defense', 0), 'Reaction': totals.get('Reaction', 0), 'Ranged_base': base_src.get('Ranged', 0), 'Melee_base': base_src.get('Melee', 0), 'Awaken_base': base_src.get('Awaken', 0), 'Defense_base': base_src.get('Defense', 0), 'Reaction_base': base_src.get('Reaction', 0), 'CP': _browse_list_panel_cp_char(cid), 'release_ms': int(rel_ms or 0)}
+        _rel_jst = release_jst_short(rel_ms)
+        if _rel_jst:
+            row['release_jst'] = _rel_jst
         if ranking_bulk:
             row['ib'] = char_instant_browse_facets(cid, info, ld, lc, include_sp=bool(sp_list))
         rows.append(row)
@@ -37733,7 +37965,7 @@ def _list_characters_build_response(
 def list_units():
     lc = validate_lang_code(request.args.get('lang', DEFAULT_LANG)); page = request_list_page()
     sb = request.args.get('sort', 'rarity'); sd = request.args.get('dir', 'desc')
-    _unit_valid_sorts = {'name', 'role', 'rarity', 'ATK', 'DEF', 'MOB', 'HP', 'EN', 'MOV', 'CP'}
+    _unit_valid_sorts = {'name', 'role', 'rarity', 'ATK', 'DEF', 'MOB', 'HP', 'EN', 'MOV', 'CP', 'release'}
     sort_chain = _parse_list_sort_chain(request.args.get('sort_chain', ''), _unit_valid_sorts)
     sort_chain_ck = ','.join(sort_chain) if sort_chain else '-'
     sq = request.args.get('q', '').strip().lower()
@@ -37777,6 +38009,10 @@ def list_units():
     mechanism_arg = request.args.get('mechanism', '').strip()
     mechanism_filter = parse_unit_mechanism_filter(mechanism_arg)
     mechanism_combine = normalize_filter_combine_op(request.args.get('mechanism_op'), 'and')
+    release_from_arg = request.args.get('release_from', '').strip()
+    release_to_arg = request.args.get('release_to', '').strip()
+    release_from_d, release_to_d = parse_release_range_args(release_from_arg, release_to_arg)
+    release_ck = release_range_cache_fragment(release_from_d, release_to_d)
     _cbu = browse_combo_from_unit_args(dict(request.args))
     lineage_ck = lineage_filter_cache_fragment(lineage_filter)
     series_ck = series_filter_cache_fragment(series_filter)
@@ -37821,9 +38057,10 @@ def list_units():
     # ul81: browse/ranking CP (Combat Power) column (LB3 · list SP/SSP mode).
     # ul82: published browse_cp_v1 catalog prefer (Phase 3).
     # ul83: CP in LIST_STAT_SORT_PRIMARY (true CP order, not rarity-then-CP).
+    # ul84: release_ms + release_from/release_to JST day filter + sort=release.
     uskill_ck = 'usk1' if unit_skill_only else 'usk0'
     talt_ck = 'talt1' if transform_alt_only else 'talt0'
-    ck = f"ul83_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_{map_weapon_range_ck}_{mechanism_ck}_lop{_cbu['lineage_combine']}_sop{_cbu['series_combine']}_aop{_cbu['ability_combine']}_top{_cbu['terrain_combine']}_wop{_cbu['weapon_debuff_combine']}_waop{_cbu['weapon_attr_combine']}_wrop{_cbu['weapon_range_combine']}_wrnmop{_cbu['weapon_range_non_map_combine']}_mwrop{_cbu['map_weapon_range_combine']}_mop{mechanism_combine}_gs{1 if grid_skills_u else 0}_{tb_boost_ck}_{sbu_ck}_{rb_u_ck}_{esc_alt_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+    ck = f"ul84_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_{map_weapon_range_ck}_{mechanism_ck}_lop{_cbu['lineage_combine']}_sop{_cbu['series_combine']}_aop{_cbu['ability_combine']}_top{_cbu['terrain_combine']}_wop{_cbu['weapon_debuff_combine']}_waop{_cbu['weapon_attr_combine']}_wrop{_cbu['weapon_range_combine']}_wrnmop{_cbu['weapon_range_non_map_combine']}_mwrop{_cbu['map_weapon_range_combine']}_mop{mechanism_combine}_gs{1 if grid_skills_u else 0}_{tb_boost_ck}_{sbu_ck}_{rb_u_ck}_{esc_alt_ck}_{release_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
     early = try_serve_preserialized(ck, public=True, max_age=3600)
     if early is not None:
         return early
@@ -38001,12 +38238,20 @@ def list_units():
                 _mv = 0
             if not (direct_seek or npc123_list) and _mv not in mov_filter:
                 continue
+        rel_ms = entity_release_ms_from_schedule(info.get('schedule_id', '0'))
+        if (release_from_d or release_to_d) and not (direct_seek or npc123_list):
+            if not release_ms_matches_range(rel_ms, release_from_d, release_to_d):
+                continue
         acq = acq_route; ai = ACQUISITION_ROUTE_ICONS.get(acq,''); si = []
         if ai: si.append(ai)
         thum = find_list_thumb(info.get('resource_ids', []), uid, 'images/unit_portraits')
         # Omit series / rarity_icon / recommend_character — unused by browse/ranking/TB list UI.
         # is_limited_time is on the row so Units can filter rarity locally (Soshage-style).
-        urow = {'id': uid, 'name': name, 'role': resolve_role_label(role_id, lc), 'role_id': role_id, 'role_sort': ROLE_SORT.get(role_id,3), 'role_icon': ROLE_ICON_MAP.get(role_id,''), 'rarity': RARITY_MAP.get(ri,'N'), 'rarity_id': ri, 'rarity_sort': RARITY_SORT.get(ri,4), 'special_icons': si, 'thum': thum or '', 'acquisition_icon': ai or '', 'is_ultimate': bool(info.get('is_ultimate', False)), 'is_limited_time': uid in LIMITED_TIME_UNIT_IDS, 'is_schedule_shell': entity_is_nonplayable_schedule_shell(info.get('schedule_id', '0'), info.get('acquisition_route', '0'), 'unit'), 'is_transform_alternate': bool(transform_alt_only or _unit_is_transform_alternate(uid)), 'tag_ids': lineage_tag_ids_for_browse_row(unit_lin_map, uid), 'ATK': fs.get('Attack', fs.get('ATK', 0)), 'DEF': fs.get('Defense', fs.get('DEF', 0)), 'MOB': fs.get('Mobility', fs.get('MOB', 0)), 'HP': fs.get('HP', 0), 'EN': fs.get('EN', 0), 'MOV': fs.get('Move', fs.get('MOV', 0)), 'CP': _browse_list_panel_cp_unit(uid, stat_mode)}
+        urow = {'id': uid, 'name': name, 'role': resolve_role_label(role_id, lc), 'role_id': role_id, 'role_sort': ROLE_SORT.get(role_id,3), 'role_icon': ROLE_ICON_MAP.get(role_id,''), 'rarity': RARITY_MAP.get(ri,'N'), 'rarity_id': ri, 'rarity_sort': RARITY_SORT.get(ri,4), 'special_icons': si, 'thum': thum or '', 'acquisition_icon': ai or '', 'is_ultimate': bool(info.get('is_ultimate', False)), 'is_limited_time': uid in LIMITED_TIME_UNIT_IDS, 'is_schedule_shell': entity_is_nonplayable_schedule_shell(info.get('schedule_id', '0'), info.get('acquisition_route', '0'), 'unit'), 'is_transform_alternate': bool(transform_alt_only or _unit_is_transform_alternate(uid)), 'tag_ids': lineage_tag_ids_for_browse_row(unit_lin_map, uid), 'ATK': fs.get('Attack', fs.get('ATK', 0)), 'DEF': fs.get('Defense', fs.get('DEF', 0)), 'MOB': fs.get('Mobility', fs.get('MOB', 0)), 'HP': fs.get('HP', 0), 'EN': fs.get('EN', 0), 'MOV': fs.get('Move', fs.get('MOV', 0)), 'CP': _browse_list_panel_cp_unit(uid, stat_mode), 'release_ms': rel_ms}
+        if rel_ms > 0:
+            _rel_jst = release_jst_short(rel_ms)
+            if _rel_jst:
+                urow['release_jst'] = _rel_jst
         display_uid = uid
         # Transform-alt filter already lists the alt row — do not remap to another form.
         if not wide_seek and not transform_alt_only:
@@ -38336,6 +38581,10 @@ def list_option_parts():
         lineage_filter = parse_list_lineage_filter(request.args.get('lineage_id', '').strip())
         lineage_combine = normalize_filter_combine_op(request.args.get('lineage_op'), 'and')
         lineage_ck = lineage_filter_cache_fragment(lineage_filter)
+        release_from_arg = request.args.get('release_from', '').strip()
+        release_to_arg = request.args.get('release_to', '').strip()
+        release_from_d, release_to_d = parse_release_range_args(release_from_arg, release_to_arg)
+        release_ck = release_range_cache_fragment(release_from_d, release_to_d)
         for_unit = None
         u_arg = request.args.get('unit_id', '').strip()
         if u_arg:
@@ -38343,7 +38592,8 @@ def list_option_parts():
             if u in unit_info_map:
                 for_unit = u
         uf = f"u{for_unit}" if for_unit else 'u0'
-        ck = f"op10_{lc}_{page}_{pp}_{sb}_{sd}_{sq}_{rk}_{ef}_{lineage_ck}_{lineage_combine}_{uf}"
+        # op11: release_ms + release_from/release_to JST day filter + sort=release.
+        ck = f"op11_{lc}_{page}_{pp}_{sb}_{sd}_{sq}_{rk}_{ef}_{lineage_ck}_{lineage_combine}_{release_ck}_{uf}"
         # Per-unit pages must not occupy the shared 200-slot cache (DC/TB autofit floods it
         # and evicts /api/characters). Cache the unfiltered row list once, then filter.
         if not for_unit:
@@ -38358,7 +38608,7 @@ def list_option_parts():
                 'sort': sb, 'dir': sd, 'rarity_filter': rav, 'effect_filter': ef,
                 'effect_filter_icons': get_option_part_effect_filter_icons(lc),
             }))
-        all_ck = f"op10all_{lc}_{sb}_{sd}_{sq}_{rk}_{ef}_{lineage_ck}_{lineage_combine}"
+        all_ck = f"op11all_{lc}_{sb}_{sd}_{sq}_{rk}_{ef}_{lineage_ck}_{lineage_combine}_{release_ck}"
         rows = get_cached_response(all_ck)
         if not isinstance(rows, list):
             ld = get_lang_data(lc); op_text_map = ld.get('op_text_map', {}); ltm = ld.get('lang_text_map', {})
@@ -38379,6 +38629,12 @@ def list_option_parts():
                 if rarity_filter is not None and not (id_seek or npc123_list):
                     if not row_matches_rarity_filter(rarity_filter, letter, False, False):
                         continue
+                rel_ms = int((option_part_release_ms_by_id or {}).get(opid, 0) or 0)
+                if not rel_ms:
+                    rel_ms = entity_release_ms_from_schedule(sched)
+                if (release_from_d or release_to_d) and not (id_seek or npc123_list):
+                    if not release_ms_matches_range(rel_ms, release_from_d, release_to_d):
+                        continue
                 name_lid = normalize_id(item.get('SortNameLanguageId') or item.get('sortNameLanguageId'))
                 name = op_text_map.get(name_lid, '') if name_lid else ''
                 if not name: name = f'Option Part {opid}'
@@ -38398,6 +38654,7 @@ def list_option_parts():
                     continue
                 res_id = str(item.get('ResourceId') or item.get('resourceId') or '').strip()
                 icon = f"/static/images/Option-Part (Modification)/Sprite/{res_id}.webp" if res_id else ''
+                _rel_jst = release_jst_short(rel_ms)
                 for vid in variant_ids:
                     tags = list(base_tags)
                     vnorm = normalize_id(vid)
@@ -38422,8 +38679,11 @@ def list_option_parts():
                         if vnorm
                         else sim_effects_base
                     )
-                    rows.append({'id': opid, 'name': name, 'details': details_v, 'sim_effects': sim_effects, 'rarity': RARITY_MAP.get(ri, 'N'), 'rarity_id': ri, 'rarity_sort': RARITY_SORT.get(ri, 4), 'rarity_icon': RARITY_ICON_MAP.get(ri, ''), 'thum': icon, 'tags': tags, 'tags_join': tags_join, 'variant_tag_id': vnorm if vnorm != '0' else '', 'is_schedule_shell': is_shell})
-            rows = sort_option_part_rows(rows, sb, sd, {'name', 'rarity', 'details', 'tags'})
+                    op_row = {'id': opid, 'name': name, 'details': details_v, 'sim_effects': sim_effects, 'rarity': RARITY_MAP.get(ri, 'N'), 'rarity_id': ri, 'rarity_sort': RARITY_SORT.get(ri, 4), 'rarity_icon': RARITY_ICON_MAP.get(ri, ''), 'thum': icon, 'tags': tags, 'tags_join': tags_join, 'variant_tag_id': vnorm if vnorm != '0' else '', 'is_schedule_shell': is_shell, 'release_ms': int(rel_ms or 0)}
+                    if _rel_jst:
+                        op_row['release_jst'] = _rel_jst
+                    rows.append(op_row)
+            rows = sort_option_part_rows(rows, sb, sd, {'name', 'rarity', 'details', 'tags', 'release'})
             set_cached_response(all_ck, rows)
         if for_unit:
             rows = [r for r in rows if option_part_matches_unit(str(r.get('id') or ''), for_unit, lc)]
@@ -40301,6 +40561,10 @@ def list_supporters():
         skill_arg = request.args.get('supp_skill', '').strip()
         skill_filter = parse_list_supp_skill_filter(skill_arg)
         skill_ck = supp_skill_filter_cache_fragment(skill_filter)
+        release_from_arg = request.args.get('release_from', '').strip()
+        release_to_arg = request.args.get('release_to', '').strip()
+        release_from_d, release_to_d = parse_release_range_args(release_from_arg, release_to_arg)
+        release_ck = release_range_cache_fragment(release_from_d, release_to_d)
         uids = []
         cids = []
         u_bulk = (request.args.get('unit_ids') or '').strip()
@@ -40338,7 +40602,8 @@ def list_supporters():
         else:
             uf = f"u{for_unit}" if for_unit else 'u0'
             cf = f"c{for_char}" if for_char else 'c0'
-        ck = f"sl11_{lc}_{page}_{pp}_{sb}_{sd}_{sq}_{rk}_{lineage_ck}_lc{lineage_combine_supp}_{skill_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}_{uf}_{cf}"
+        # sl12: release_ms + release_from/release_to JST day filter + sort=release
+        ck = f"sl12_{lc}_{page}_{pp}_{sb}_{sd}_{sq}_{rk}_{lineage_ck}_lc{lineage_combine_supp}_{skill_ck}_{release_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}_{uf}_{cf}"
         cached = get_cached_response(ck)
         if cached:
             return jsonify_preserialized(cached, ck, public=True, max_age=3600, convert_images=False)
@@ -40398,6 +40663,10 @@ def list_supporters():
                         continue
             if sq and not sq_matches:
                 continue
+            rel_ms = entity_release_ms_from_schedule(info.get('schedule_id', '0'))
+            if (release_from_d or release_to_d) and not (id_seek or npc123_list):
+                if not release_ms_matches_range(rel_ms, release_from_d, release_to_d):
+                    continue
             thum = find_supporter_portrait(info.get('resource_id'), sid)
             aic = ''
             ask = supporter_active_map.get(sid, [])
@@ -40408,8 +40677,13 @@ def list_supporters():
             acq = info.get('acquisition_route', '0')
             acq_icon = ACQUISITION_ROUTE_ICONS.get(acq, '')
             ask_kinds = sorted(supporter_official_skill_kinds_by_id.get(nsid, frozenset()))
-            rows.append({'id': sid, 'name': name, 'rarity': RARITY_MAP.get(ri, 'N'), 'rarity_id': ri, 'rarity_sort': RARITY_SORT.get(ri, 4), 'rarity_icon': RARITY_ICON_MAP.get(ri, ''), 'thum': thum or '', 'skill_tag_data': std, 'series_tag': sts, 'boost': cb, 'active_icon': aic, 'active_skill_kinds': ask_kinds, 'is_limited_time': lim, 'acquisition_route': acq, 'acquisition_icon': acq_icon or '', 'is_schedule_shell': entity_is_nonplayable_schedule_shell(info.get('schedule_id', '0'), info.get('acquisition_route', '0'), 'supporter')})
-        rows = sort_rows(rows, sb, sd, {'name', 'rarity', 'series_tag', 'boost'})
+            srow = {'id': sid, 'name': name, 'rarity': RARITY_MAP.get(ri, 'N'), 'rarity_id': ri, 'rarity_sort': RARITY_SORT.get(ri, 4), 'rarity_icon': RARITY_ICON_MAP.get(ri, ''), 'thum': thum or '', 'skill_tag_data': std, 'series_tag': sts, 'boost': cb, 'active_icon': aic, 'active_skill_kinds': ask_kinds, 'is_limited_time': lim, 'acquisition_route': acq, 'acquisition_icon': acq_icon or '', 'is_schedule_shell': entity_is_nonplayable_schedule_shell(info.get('schedule_id', '0'), info.get('acquisition_route', '0'), 'supporter'), 'release_ms': rel_ms}
+            if rel_ms > 0:
+                _rel_jst = release_jst_short(rel_ms)
+                if _rel_jst:
+                    srow['release_jst'] = _rel_jst
+            rows.append(srow)
+        rows = sort_rows(rows, sb, sd, {'name', 'rarity', 'series_tag', 'boost', 'release'})
         total = len(rows); tp = max(1, math.ceil(total / pp)); page = min(page, tp)
         start = (page - 1) * pp; pr = rows[start:start + pp]
         result = {'rows': pr, 'total': total, 'page': page, 'per_page': pp, 'total_pages': tp, 'sort': sb, 'dir': sd, 'rarity_filter': rav, 'supp_skill_filter': skill_arg}
