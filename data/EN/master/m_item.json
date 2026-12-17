@@ -24710,6 +24710,20 @@
     "IsPrecious": false
   },
   {
+    "Id": 240211171119,
+    "ResourceId": "spm_0004",
+    "ItemTypeIndex": 23,
+    "RarityTypeIndex": 5,
+    "NameLanguageId": 150100240211171119,
+    "DescriptionLanguageId": 150200240211171119,
+    "MaxCapacity": 9999,
+    "ScheduleId": 2026121712,
+    "EffectValue": 0,
+    "IsHiddenIfEmpty": false,
+    "SortOrder": 120021117,
+    "IsPrecious": false
+  },
+  {
     "Id": 241003000200,
     "ResourceId": "",
     "ItemTypeIndex": 23,

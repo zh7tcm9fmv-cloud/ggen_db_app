@@ -5,5 +5,12 @@
     "AddTargetTypeIndex": 1,
     "TargetValue": "shiro",
     "SortOrder": 1
+  },
+  {
+    "Id": 902000040601,
+    "EnemyOverrideSetId": 902000040601,
+    "AddTargetTypeIndex": 1,
+    "TargetValue": "heine",
+    "SortOrder": 1
   }
 ]

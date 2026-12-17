@@ -84,8 +84,8 @@
     "EventId": 0,
     "MissionResetTypeIndex": 2,
     "SortOrder": 1,
-    "AvailableScheduleId": 2611201502,
-    "ReceivableScheduleId": 2611201503,
+    "AvailableScheduleId": 2612201502,
+    "ReceivableScheduleId": 2612201503,
     "TransitionId": 37000000000000,
     "MissionGroupCategoryTypeIndex": 1
   },
@@ -6504,8 +6504,8 @@
     "EventId": 120001,
     "MissionResetTypeIndex": 1,
     "SortOrder": 2,
-    "AvailableScheduleId": 2610503501,
-    "ReceivableScheduleId": 2610503502,
+    "AvailableScheduleId": 2610503503,
+    "ReceivableScheduleId": 2610503503,
     "TransitionId": 59000090240001,
     "MissionGroupCategoryTypeIndex": 0
   },
@@ -7128,6 +7128,86 @@
     "ReceivableScheduleId": 2612103002,
     "TransitionId": 12000000240003,
     "MissionGroupCategoryTypeIndex": 2
+  },
+  {
+    "Id": 2612201301,
+    "EventId": 120002,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 2,
+    "AvailableScheduleId": 2612203503,
+    "ReceivableScheduleId": 2612203503,
+    "TransitionId": 34000090200002,
+    "MissionGroupCategoryTypeIndex": 0
+  },
+  {
+    "Id": 2612201302,
+    "EventId": 120002,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 1,
+    "AvailableScheduleId": 2612203501,
+    "ReceivableScheduleId": 2612203502,
+    "TransitionId": 34000090200002,
+    "MissionGroupCategoryTypeIndex": 0
+  },
+  {
+    "Id": 2612201303,
+    "EventId": 100003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 31,
+    "AvailableScheduleId": 2612203501,
+    "ReceivableScheduleId": 2612203502,
+    "TransitionId": 34000090200004,
+    "MissionGroupCategoryTypeIndex": 0
+  },
+  {
+    "Id": 2612201304,
+    "EventId": 100003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 34,
+    "AvailableScheduleId": 2612203501,
+    "ReceivableScheduleId": 2612203502,
+    "TransitionId": 34000090200004,
+    "MissionGroupCategoryTypeIndex": 0
+  },
+  {
+    "Id": 2612201305,
+    "EventId": 100003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 32,
+    "AvailableScheduleId": 2612203501,
+    "ReceivableScheduleId": 2612203502,
+    "TransitionId": 34000090200004,
+    "MissionGroupCategoryTypeIndex": 0
+  },
+  {
+    "Id": 2612201306,
+    "EventId": 100003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 35,
+    "AvailableScheduleId": 2612203501,
+    "ReceivableScheduleId": 2612203502,
+    "TransitionId": 34000090200004,
+    "MissionGroupCategoryTypeIndex": 0
+  },
+  {
+    "Id": 2612201307,
+    "EventId": 100003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 33,
+    "AvailableScheduleId": 2612203501,
+    "ReceivableScheduleId": 2612203502,
+    "TransitionId": 34000090200004,
+    "MissionGroupCategoryTypeIndex": 0
+  },
+  {
+    "Id": 2612201308,
+    "EventId": 100003,
+    "MissionResetTypeIndex": 1,
+    "SortOrder": 36,
+    "AvailableScheduleId": 2612203501,
+    "ReceivableScheduleId": 2612203502,
+    "TransitionId": 34000090200004,
+    "MissionGroupCategoryTypeIndex": 0
   },
   {
     "Id": 3000102001,

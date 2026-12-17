@@ -8560,6 +8560,10 @@
     "value": "Your forces will lose when {kill_count} of your units are defeated.\nLimit: {turn_limit} turns."
   },
   {
+    "id": 130300009024000401,
+    "value": "Defeat Destiny Impulse."
+  },
+  {
     "id": 130300009030010101,
     "value": "Defeat all enemy units."
   },

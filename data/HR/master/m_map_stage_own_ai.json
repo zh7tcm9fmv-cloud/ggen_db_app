@@ -14144,6 +14144,22 @@
     "AiSupportActionRuleParameterTypeIndex": 0
   },
   {
+    "MapStageId": 902400000402000000,
+    "MapNpcAiTypeIndex": 1,
+    "MapNpcAiPresetId": 0,
+    "AiAttackConditionTypeIndex": 0,
+    "AiAttackConditionParameterValue": "0",
+    "AiAttackRuleTypeIndex": 1,
+    "AiAttackRuleParameterTypeIndex": 0,
+    "AiAttackRuleParameterValue": "",
+    "AiCounterRuleTypeIndex": 1,
+    "AiSupportActionRuleTypeIndex": 0,
+    "AiSupportActionRuleParameterValue": "",
+    "AiUseSkillTypeIndex": 1,
+    "AiAttackDecisionTypeIndex": 0,
+    "AiSupportActionRuleParameterTypeIndex": 0
+  },
+  {
     "MapStageId": 903000100102000000,
     "MapNpcAiTypeIndex": 1,
     "MapNpcAiPresetId": 0,

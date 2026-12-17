@@ -15246,6 +15246,20 @@
     "UnitId": 0
   },
   {
+    "StageBattleConditionSetId": 90240004,
+    "CategoryTypeIndex": 1,
+    "SortOrder": 1,
+    "TextLanguageId": 130300009024000401,
+    "UnitId": 1333000100
+  },
+  {
+    "StageBattleConditionSetId": 90240004,
+    "CategoryTypeIndex": 3,
+    "SortOrder": 2,
+    "TextLanguageId": 130300009024000104,
+    "UnitId": 0
+  },
+  {
     "StageBattleConditionSetId": 90300101,
     "CategoryTypeIndex": 1,
     "SortOrder": 1,

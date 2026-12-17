@@ -501,7 +501,7 @@
   },
   {
     "id": 300100000111009001,
-    "value": "BEYOND THE TIME ～Over the Moebius skies～"
+    "value": "BEYOND THE TIME 〜Over the Moebius skies〜"
   },
   {
     "id": 300100000111009002,
@@ -905,7 +905,7 @@
   },
   {
     "id": 300100000123009004,
-    "value": "Boku ga New Type da"
+    "value": "\"Boku ga New Type da\""
   },
   {
     "id": 300100000123009005,
@@ -1656,6 +1656,42 @@
     "value": "코드 피닉스 전용 전투 BGM"
   },
   {
+    "id": 300200000100109001,
+    "value": "Yushi Matsuyama"
+  },
+  {
+    "id": 300200000100109002,
+    "value": "Yushi Matsuyama"
+  },
+  {
+    "id": 300200000100109003,
+    "value": "Yushi Matsuyama"
+  },
+  {
+    "id": 300200000100109004,
+    "value": "Takeo Watanabe"
+  },
+  {
+    "id": 300200000100109005,
+    "value": "Yushi Matsuyama"
+  },
+  {
+    "id": 300200000100109006,
+    "value": "Takeo Watanabe"
+  },
+  {
+    "id": 300200000100109007,
+    "value": "Takeo Watanabe"
+  },
+  {
+    "id": 300200000100109008,
+    "value": "Yushi Matsuyama"
+  },
+  {
+    "id": 300200000100109009,
+    "value": "Yushi Matsuyama"
+  },
+  {
     "id": 300200000100109010,
     "value": "Kou Ikeda"
   },
@@ -1686,6 +1722,42 @@
   {
     "id": 300200000100309001,
     "value": "Takayuki Hattori Presents GUNDAM THE ORIGIN featuring AYA"
+  },
+  {
+    "id": 300200000100909001,
+    "value": "Megumi Ohashi"
+  },
+  {
+    "id": 300200000100909002,
+    "value": "Megumi Ohashi"
+  },
+  {
+    "id": 300200000100909003,
+    "value": "Megumi Ohashi"
+  },
+  {
+    "id": 300200000100909004,
+    "value": "Megumi Ohashi"
+  },
+  {
+    "id": 300200000100909005,
+    "value": "Taja"
+  },
+  {
+    "id": 300200000100909006,
+    "value": "Taja"
+  },
+  {
+    "id": 300200000101209001,
+    "value": "Megumi Ohashi"
+  },
+  {
+    "id": 300200000101209002,
+    "value": "Megumi Ohashi"
+  },
+  {
+    "id": 300200000101209003,
+    "value": "Megumi Ohashi"
   },
   {
     "id": 300200000101309001,
@@ -1720,12 +1792,32 @@
     "value": "Chihiro Yonekura"
   },
   {
+    "id": 300200000101709001,
+    "value": "Tetsuro Kashibuchi"
+  },
+  {
+    "id": 300200000101709002,
+    "value": "Tetsuro Kashibuchi"
+  },
+  {
+    "id": 300200000101709003,
+    "value": "Tetsuro Kashibuchi"
+  },
+  {
     "id": 300200000101709004,
     "value": "Megumi Shiina"
   },
   {
     "id": 300200000101709005,
     "value": "Megumi Shiina"
+  },
+  {
+    "id": 300200000103209001,
+    "value": "Naruyoshi Kikuchi"
+  },
+  {
+    "id": 300200000103209002,
+    "value": "Naruyoshi Kikuchi"
   },
   {
     "id": 300200000103209003,
@@ -1768,8 +1860,48 @@
     "value": "Naruyoshi Kikuchi"
   },
   {
+    "id": 300200000105509001,
+    "value": "Yoshimasa Terui"
+  },
+  {
+    "id": 300200000105509002,
+    "value": "Masayuki Hasuo"
+  },
+  {
+    "id": 300200000105509003,
+    "value": "Yoshimasa Terui"
+  },
+  {
+    "id": 300200000105509004,
+    "value": "Yoshimasa Terui"
+  },
+  {
     "id": 300200000105509005,
     "value": "Kenshi Yonezu"
+  },
+  {
+    "id": 300200000106009001,
+    "value": "Mitsuo Hagita"
+  },
+  {
+    "id": 300200000106009002,
+    "value": "Mitsuo Hagita"
+  },
+  {
+    "id": 300200000106009003,
+    "value": "Mitsuo Hagita"
+  },
+  {
+    "id": 300200000106009004,
+    "value": "Mitsuo Hagita"
+  },
+  {
+    "id": 300200000106009005,
+    "value": "Mitsuo Hagita"
+  },
+  {
+    "id": 300200000106009006,
+    "value": "Mitsuo Hagita"
   },
   {
     "id": 300200000106009007,
@@ -1788,8 +1920,44 @@
     "value": "MIQ"
   },
   {
+    "id": 300200000108009001,
+    "value": "Shigeaki Saegusa"
+  },
+  {
+    "id": 300200000108009002,
+    "value": "Shigeaki Saegusa"
+  },
+  {
+    "id": 300200000108009003,
+    "value": "Shigeaki Saegusa"
+  },
+  {
+    "id": 300200000108009004,
+    "value": "Shigeaki Saegusa"
+  },
+  {
+    "id": 300200000108009005,
+    "value": "Shigeaki Saegusa"
+  },
+  {
     "id": 300200000108009006,
     "value": "Hiroko Moriguchi"
+  },
+  {
+    "id": 300200000108109001,
+    "value": "Shigeaki Saegusa"
+  },
+  {
+    "id": 300200000108109002,
+    "value": "Shigeaki Saegusa"
+  },
+  {
+    "id": 300200000108109003,
+    "value": "Shigeaki Saegusa"
+  },
+  {
+    "id": 300200000108109004,
+    "value": "Shigeaki Saegusa"
   },
   {
     "id": 300200000108109005,
@@ -1806,6 +1974,26 @@
   {
     "id": 300200000108109008,
     "value": "GACKT"
+  },
+  {
+    "id": 300200000109509001,
+    "value": "Shigeaki Saegusa"
+  },
+  {
+    "id": 300200000109509002,
+    "value": "Shigeaki Saegusa"
+  },
+  {
+    "id": 300200000109509003,
+    "value": "Shigeaki Saegusa"
+  },
+  {
+    "id": 300200000109509004,
+    "value": "Shigeaki Saegusa"
+  },
+  {
+    "id": 300200000109509005,
+    "value": "Shigeaki Saegusa"
   },
   {
     "id": 300200000109509006,
@@ -1826,6 +2014,30 @@
   {
     "id": 300200000111009001,
     "value": "TM NETWORK"
+  },
+  {
+    "id": 300200000111009002,
+    "value": "SHIGEAKI SAEGUSA"
+  },
+  {
+    "id": 300200000111009003,
+    "value": "SHIGEAKI SAEGUSA"
+  },
+  {
+    "id": 300200000111009004,
+    "value": "SHIGEAKI SAEGUSA"
+  },
+  {
+    "id": 300200000111009005,
+    "value": "SHIGEAKI SAEGUSA"
+  },
+  {
+    "id": 300200000111009006,
+    "value": "SHIGEAKI SAEGUSA"
+  },
+  {
+    "id": 300200000111009007,
+    "value": "SHIGEAKI SAEGUSA"
   },
   {
     "id": 300200000112509001,
@@ -1854,6 +2066,42 @@
   {
     "id": 300200000112509007,
     "value": "Aimer"
+  },
+  {
+    "id": 300200000112509008,
+    "value": "Hiroyuki Sawano"
+  },
+  {
+    "id": 300200000112509009,
+    "value": "Hiroyuki Sawano"
+  },
+  {
+    "id": 300200000112509010,
+    "value": "Hiroyuki Sawano"
+  },
+  {
+    "id": 300200000112509011,
+    "value": "Hiroyuki Sawano"
+  },
+  {
+    "id": 300200000112509012,
+    "value": "Hiroyuki Sawano"
+  },
+  {
+    "id": 300200000112509013,
+    "value": "Hiroyuki Sawano"
+  },
+  {
+    "id": 300200000112509014,
+    "value": "Hiroyuki Sawano"
+  },
+  {
+    "id": 300200000112509015,
+    "value": "Hiroyuki Sawano"
+  },
+  {
+    "id": 300200000112509016,
+    "value": "Hiroyuki Sawano"
   },
   {
     "id": 300200000112609001,
@@ -1900,6 +2148,18 @@
     "value": "[Alexandros]"
   },
   {
+    "id": 300200000115009002,
+    "value": "Hiroyuki Sawano"
+  },
+  {
+    "id": 300200000115009003,
+    "value": "Hiroyuki Sawano"
+  },
+  {
+    "id": 300200000115009004,
+    "value": "Hiroyuki Sawano"
+  },
+  {
     "id": 300200000115009005,
     "value": "Hiroyuki Sawano"
   },
@@ -1908,8 +2168,56 @@
     "value": "Hiroyuki Sawano"
   },
   {
+    "id": 300200000115009007,
+    "value": "Hiroyuki Sawano"
+  },
+  {
+    "id": 300200000115009008,
+    "value": "Hiroyuki Sawano"
+  },
+  {
     "id": 300200000116209001,
     "value": "Hiroko Moriguchi"
+  },
+  {
+    "id": 300200000120009001,
+    "value": "Kohei Tanaka"
+  },
+  {
+    "id": 300200000120009002,
+    "value": "Kohei Tanaka"
+  },
+  {
+    "id": 300200000120009003,
+    "value": "Kohei Tanaka"
+  },
+  {
+    "id": 300200000120009004,
+    "value": "Kohei Tanaka"
+  },
+  {
+    "id": 300200000120009005,
+    "value": "Kohei Tanaka"
+  },
+  {
+    "id": 300200000120009006,
+    "value": "Kohei Tanaka"
+  },
+  {
+    "id": 300200000120009007,
+    "value": "Kohei Tanaka"
+  },
+  {
+    "id": 300200000120009008,
+    "value": "Kohei Tanaka"
+  },
+  {
+    "id": 300200000120009009,
+    "value": "Kohei Tanaka"
+  },
+  {
+    "id": 300200000120009010,
+    "value": "Kohei Tanaka"
   },
   {
     "id": 300200000120009011,
@@ -1936,6 +2244,54 @@
     "value": "Yip Fu Sang"
   },
   {
+    "id": 300200000121009001,
+    "value": "Kow Otani"
+  },
+  {
+    "id": 300200000121009002,
+    "value": "Kow Otani"
+  },
+  {
+    "id": 300200000121009003,
+    "value": "Kow Otani"
+  },
+  {
+    "id": 300200000121009004,
+    "value": "Kow Otani"
+  },
+  {
+    "id": 300200000121009005,
+    "value": "Kow Otani"
+  },
+  {
+    "id": 300200000121009006,
+    "value": "Kow Otani"
+  },
+  {
+    "id": 300200000121009007,
+    "value": "Kow Otani"
+  },
+  {
+    "id": 300200000121009008,
+    "value": "Kow Otani"
+  },
+  {
+    "id": 300200000121009009,
+    "value": "Kow Otani"
+  },
+  {
+    "id": 300200000121009010,
+    "value": "Kow Otani"
+  },
+  {
+    "id": 300200000121009011,
+    "value": "Kow Otani"
+  },
+  {
+    "id": 300200000121009012,
+    "value": "Kow Otani"
+  },
+  {
     "id": 300200000121009013,
     "value": "TWO-MIX"
   },
@@ -1953,23 +2309,23 @@
   },
   {
     "id": 300200000121909002,
-    "value": "\tKow Otani"
+    "value": "Kow Otani"
   },
   {
     "id": 300200000121909003,
-    "value": "\tKow Otani"
+    "value": "Kow Otani"
   },
   {
     "id": 300200000121909004,
-    "value": "\tKow Otani"
+    "value": "Kow Otani"
   },
   {
     "id": 300200000121909005,
-    "value": "\tKow Otani"
+    "value": "Kow Otani"
   },
   {
     "id": 300200000121909006,
-    "value": "\tKow Otani"
+    "value": "Kow Otani"
   },
   {
     "id": 300200000121909007,
@@ -1988,6 +2344,38 @@
     "value": "TWO-MIX"
   },
   {
+    "id": 300200000123009001,
+    "value": "Yasuo Higuchi"
+  },
+  {
+    "id": 300200000123009002,
+    "value": "Yasuo Higuchi"
+  },
+  {
+    "id": 300200000123009003,
+    "value": "Yasuo Higuchi"
+  },
+  {
+    "id": 300200000123009004,
+    "value": "Yasuo Higuchi"
+  },
+  {
+    "id": 300200000123009005,
+    "value": "Yasuo Higuchi"
+  },
+  {
+    "id": 300200000123009006,
+    "value": "Yasuo Higuchi"
+  },
+  {
+    "id": 300200000123009007,
+    "value": "Yasuo Higuchi"
+  },
+  {
+    "id": 300200000123009008,
+    "value": "Yasuo Higuchi"
+  },
+  {
     "id": 300200000123009009,
     "value": "ROMANTIC MODE"
   },
@@ -2002,6 +2390,38 @@
   {
     "id": 300200000123009012,
     "value": "Satomi Nakase"
+  },
+  {
+    "id": 300200000130009001,
+    "value": "Toshihiko Sahashi"
+  },
+  {
+    "id": 300200000130009002,
+    "value": "Toshihiko Sahashi"
+  },
+  {
+    "id": 300200000130009003,
+    "value": "Toshihiko Sahashi"
+  },
+  {
+    "id": 300200000130009004,
+    "value": "Toshihiko Sahashi"
+  },
+  {
+    "id": 300200000130009005,
+    "value": "Toshihiko Sahashi"
+  },
+  {
+    "id": 300200000130009006,
+    "value": "Toshihiko Sahashi"
+  },
+  {
+    "id": 300200000130009007,
+    "value": "Toshihiko Sahashi"
+  },
+  {
+    "id": 300200000130009008,
+    "value": "Toshihiko Sahashi"
   },
   {
     "id": 300200000130009009,
@@ -2038,6 +2458,42 @@
   {
     "id": 300200000130009017,
     "value": "T.M.Revolution"
+  },
+  {
+    "id": 300200000133009001,
+    "value": "Toshihiko Sahashi"
+  },
+  {
+    "id": 300200000133009002,
+    "value": "Toshihiko Sahashi"
+  },
+  {
+    "id": 300200000133009003,
+    "value": "Toshihiko Sahashi"
+  },
+  {
+    "id": 300200000133009004,
+    "value": "Toshihiko Sahashi"
+  },
+  {
+    "id": 300200000133009005,
+    "value": "Toshihiko Sahashi"
+  },
+  {
+    "id": 300200000133009006,
+    "value": "Toshihiko Sahashi"
+  },
+  {
+    "id": 300200000133009007,
+    "value": "Toshihiko Sahashi"
+  },
+  {
+    "id": 300200000133009008,
+    "value": "Toshihiko Sahashi"
+  },
+  {
+    "id": 300200000133009009,
+    "value": "Toshihiko Sahashi"
   },
   {
     "id": 300200000133009010,
@@ -2086,6 +2542,70 @@
   {
     "id": 300200000133609004,
     "value": "Satori Negishi"
+  },
+  {
+    "id": 300200000137009001,
+    "value": "Kenji Kawai"
+  },
+  {
+    "id": 300200000137009002,
+    "value": "Kenji Kawai"
+  },
+  {
+    "id": 300200000137009003,
+    "value": "Kenji Kawai"
+  },
+  {
+    "id": 300200000137009004,
+    "value": "Kenji Kawai"
+  },
+  {
+    "id": 300200000137009005,
+    "value": "Kenji Kawai"
+  },
+  {
+    "id": 300200000137009006,
+    "value": "Kenji Kawai"
+  },
+  {
+    "id": 300200000137009007,
+    "value": "Kenji Kawai"
+  },
+  {
+    "id": 300200000137009008,
+    "value": "Kenji Kawai"
+  },
+  {
+    "id": 300200000137009009,
+    "value": "Kenji Kawai"
+  },
+  {
+    "id": 300200000137009010,
+    "value": "Kenji Kawai"
+  },
+  {
+    "id": 300200000137009011,
+    "value": "Kenji Kawai"
+  },
+  {
+    "id": 300200000137009012,
+    "value": "Kenji Kawai"
+  },
+  {
+    "id": 300200000137009013,
+    "value": "Kenji Kawai"
+  },
+  {
+    "id": 300200000137009014,
+    "value": "Kenji Kawai"
+  },
+  {
+    "id": 300200000137009015,
+    "value": "Kenji Kawai"
+  },
+  {
+    "id": 300200000137009016,
+    "value": "Kenji Kawai"
   },
   {
     "id": 300200000137009017,
@@ -2189,7 +2709,7 @@
   },
   {
     "id": 300200000140009009,
-    "value": "\tKei Yoshikawa"
+    "value": "Kei Yoshikawa"
   },
   {
     "id": 300200000140009010,
@@ -2218,6 +2738,38 @@
   {
     "id": 300200000140109001,
     "value": "Aira Yuuki"
+  },
+  {
+    "id": 300200000143009001,
+    "value": "Masaru Yokoyama"
+  },
+  {
+    "id": 300200000143009002,
+    "value": "Masaru Yokoyama"
+  },
+  {
+    "id": 300200000143009003,
+    "value": "Masaru Yokoyama"
+  },
+  {
+    "id": 300200000143009004,
+    "value": "Masaru Yokoyama"
+  },
+  {
+    "id": 300200000143009005,
+    "value": "Masaru Yokoyama"
+  },
+  {
+    "id": 300200000143009006,
+    "value": "Masaru Yokoyama"
+  },
+  {
+    "id": 300200000143009007,
+    "value": "Masaru Yokoyama"
+  },
+  {
+    "id": 300200000143009008,
+    "value": "Masaru Yokoyama"
   },
   {
     "id": 300200000143009009,
@@ -2252,8 +2804,60 @@
     "value": "Uru"
   },
   {
+    "id": 300200000150109001,
+    "value": "Takashi Ohmama"
+  },
+  {
+    "id": 300200000150109002,
+    "value": "Takashi Ohmama"
+  },
+  {
+    "id": 300200000150109003,
+    "value": "Takashi Ohmama"
+  },
+  {
+    "id": 300200000150109004,
+    "value": "Takashi Ohmama"
+  },
+  {
+    "id": 300200000150109005,
+    "value": "Takashi Ohmama"
+  },
+  {
+    "id": 300200000150109006,
+    "value": "Takashi Ohmama"
+  },
+  {
+    "id": 300200000150109007,
+    "value": "Takashi Ohmama"
+  },
+  {
+    "id": 300200000150109008,
+    "value": "Takashi Ohmama"
+  },
+  {
     "id": 300200000150109009,
     "value": "YOASOBI"
+  },
+  {
+    "id": 300200000150109010,
+    "value": "Takashi Ohmama"
+  },
+  {
+    "id": 300200000150109011,
+    "value": "Takashi Ohmama"
+  },
+  {
+    "id": 300200000150109012,
+    "value": "Takashi Ohmama"
+  },
+  {
+    "id": 300200000150109013,
+    "value": "Takashi Ohmama"
+  },
+  {
+    "id": 300200000150109014,
+    "value": "yama"
   },
   {
     "id": 300200000150109015,
@@ -2266,5 +2870,13 @@
   {
     "id": 300200000160409001,
     "value": "BACK-ON"
+  },
+  {
+    "id": 300200000170509001,
+    "value": "Toru Okada"
+  },
+  {
+    "id": 300200000172509001,
+    "value": "SWANKY DANK"
   }
 ]

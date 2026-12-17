@@ -362,5 +362,355 @@
     "Level": 1,
     "TextLanguageId": 252900902000012302,
     "Score": 200
+  },
+  {
+    "Id": 902000040101,
+    "InvasionRestrictionEventRestrictionId": 9020000401,
+    "Level": 1,
+    "TextLanguageId": 252900902000040101,
+    "Score": 2000
+  },
+  {
+    "Id": 902000040201,
+    "InvasionRestrictionEventRestrictionId": 9020000402,
+    "Level": 1,
+    "TextLanguageId": 252900902000040201,
+    "Score": 200
+  },
+  {
+    "Id": 902000040202,
+    "InvasionRestrictionEventRestrictionId": 9020000402,
+    "Level": 2,
+    "TextLanguageId": 252900902000040202,
+    "Score": 400
+  },
+  {
+    "Id": 902000040203,
+    "InvasionRestrictionEventRestrictionId": 9020000402,
+    "Level": 3,
+    "TextLanguageId": 252900902000040203,
+    "Score": 600
+  },
+  {
+    "Id": 902000040301,
+    "InvasionRestrictionEventRestrictionId": 9020000403,
+    "Level": 1,
+    "TextLanguageId": 252900902000040301,
+    "Score": 200
+  },
+  {
+    "Id": 902000040302,
+    "InvasionRestrictionEventRestrictionId": 9020000403,
+    "Level": 2,
+    "TextLanguageId": 252900902000040302,
+    "Score": 400
+  },
+  {
+    "Id": 902000040303,
+    "InvasionRestrictionEventRestrictionId": 9020000403,
+    "Level": 3,
+    "TextLanguageId": 252900902000040303,
+    "Score": 600
+  },
+  {
+    "Id": 902000040401,
+    "InvasionRestrictionEventRestrictionId": 9020000404,
+    "Level": 1,
+    "TextLanguageId": 252900902000040401,
+    "Score": 100
+  },
+  {
+    "Id": 902000040402,
+    "InvasionRestrictionEventRestrictionId": 9020000404,
+    "Level": 2,
+    "TextLanguageId": 252900902000040402,
+    "Score": 300
+  },
+  {
+    "Id": 902000040403,
+    "InvasionRestrictionEventRestrictionId": 9020000404,
+    "Level": 3,
+    "TextLanguageId": 252900902000040403,
+    "Score": 600
+  },
+  {
+    "Id": 902000040501,
+    "InvasionRestrictionEventRestrictionId": 9020000405,
+    "Level": 1,
+    "TextLanguageId": 252900902000040501,
+    "Score": 100
+  },
+  {
+    "Id": 902000040502,
+    "InvasionRestrictionEventRestrictionId": 9020000405,
+    "Level": 2,
+    "TextLanguageId": 252900902000040502,
+    "Score": 300
+  },
+  {
+    "Id": 902000040503,
+    "InvasionRestrictionEventRestrictionId": 9020000405,
+    "Level": 3,
+    "TextLanguageId": 252900902000040503,
+    "Score": 600
+  },
+  {
+    "Id": 902000040601,
+    "InvasionRestrictionEventRestrictionId": 9020000406,
+    "Level": 1,
+    "TextLanguageId": 252900902000040601,
+    "Score": 100
+  },
+  {
+    "Id": 902000040602,
+    "InvasionRestrictionEventRestrictionId": 9020000406,
+    "Level": 2,
+    "TextLanguageId": 252900902000040602,
+    "Score": 300
+  },
+  {
+    "Id": 902000040603,
+    "InvasionRestrictionEventRestrictionId": 9020000406,
+    "Level": 3,
+    "TextLanguageId": 252900902000040603,
+    "Score": 600
+  },
+  {
+    "Id": 902000040701,
+    "InvasionRestrictionEventRestrictionId": 9020000407,
+    "Level": 1,
+    "TextLanguageId": 252900902000040701,
+    "Score": 600
+  },
+  {
+    "Id": 902000040801,
+    "InvasionRestrictionEventRestrictionId": 9020000408,
+    "Level": 1,
+    "TextLanguageId": 252900902000040801,
+    "Score": 300
+  },
+  {
+    "Id": 902000040802,
+    "InvasionRestrictionEventRestrictionId": 9020000408,
+    "Level": 2,
+    "TextLanguageId": 252900902000040802,
+    "Score": 600
+  },
+  {
+    "Id": 902000040901,
+    "InvasionRestrictionEventRestrictionId": 9020000409,
+    "Level": 1,
+    "TextLanguageId": 252900902000040901,
+    "Score": 300
+  },
+  {
+    "Id": 902000040902,
+    "InvasionRestrictionEventRestrictionId": 9020000409,
+    "Level": 2,
+    "TextLanguageId": 252900902000040902,
+    "Score": 600
+  },
+  {
+    "Id": 902000041001,
+    "InvasionRestrictionEventRestrictionId": 9020000410,
+    "Level": 1,
+    "TextLanguageId": 252900902000041001,
+    "Score": 500
+  },
+  {
+    "Id": 902000041002,
+    "InvasionRestrictionEventRestrictionId": 9020000410,
+    "Level": 2,
+    "TextLanguageId": 252900902000041002,
+    "Score": 1000
+  },
+  {
+    "Id": 902000041101,
+    "InvasionRestrictionEventRestrictionId": 9020000411,
+    "Level": 1,
+    "TextLanguageId": 252900902000041101,
+    "Score": 200
+  },
+  {
+    "Id": 902000041102,
+    "InvasionRestrictionEventRestrictionId": 9020000411,
+    "Level": 2,
+    "TextLanguageId": 252900902000041102,
+    "Score": 400
+  },
+  {
+    "Id": 902000041103,
+    "InvasionRestrictionEventRestrictionId": 9020000411,
+    "Level": 3,
+    "TextLanguageId": 252900902000041103,
+    "Score": 800
+  },
+  {
+    "Id": 902000041201,
+    "InvasionRestrictionEventRestrictionId": 9020000412,
+    "Level": 1,
+    "TextLanguageId": 252900902000041201,
+    "Score": 250
+  },
+  {
+    "Id": 902000041202,
+    "InvasionRestrictionEventRestrictionId": 9020000412,
+    "Level": 2,
+    "TextLanguageId": 252900902000041202,
+    "Score": 500
+  },
+  {
+    "Id": 902000041203,
+    "InvasionRestrictionEventRestrictionId": 9020000412,
+    "Level": 3,
+    "TextLanguageId": 252900902000041203,
+    "Score": 1000
+  },
+  {
+    "Id": 902000041301,
+    "InvasionRestrictionEventRestrictionId": 9020000413,
+    "Level": 1,
+    "TextLanguageId": 252900902000041301,
+    "Score": 250
+  },
+  {
+    "Id": 902000041302,
+    "InvasionRestrictionEventRestrictionId": 9020000413,
+    "Level": 2,
+    "TextLanguageId": 252900902000041302,
+    "Score": 500
+  },
+  {
+    "Id": 902000041303,
+    "InvasionRestrictionEventRestrictionId": 9020000413,
+    "Level": 3,
+    "TextLanguageId": 252900902000041303,
+    "Score": 1000
+  },
+  {
+    "Id": 902000041501,
+    "InvasionRestrictionEventRestrictionId": 9020000415,
+    "Level": 1,
+    "TextLanguageId": 252900902000041501,
+    "Score": 300
+  },
+  {
+    "Id": 902000041502,
+    "InvasionRestrictionEventRestrictionId": 9020000415,
+    "Level": 2,
+    "TextLanguageId": 252900902000041502,
+    "Score": 700
+  },
+  {
+    "Id": 902000041503,
+    "InvasionRestrictionEventRestrictionId": 9020000415,
+    "Level": 3,
+    "TextLanguageId": 252900902000041503,
+    "Score": 1400
+  },
+  {
+    "Id": 902000041601,
+    "InvasionRestrictionEventRestrictionId": 9020000416,
+    "Level": 1,
+    "TextLanguageId": 252900902000041601,
+    "Score": 300
+  },
+  {
+    "Id": 902000041602,
+    "InvasionRestrictionEventRestrictionId": 9020000416,
+    "Level": 2,
+    "TextLanguageId": 252900902000041602,
+    "Score": 700
+  },
+  {
+    "Id": 902000041603,
+    "InvasionRestrictionEventRestrictionId": 9020000416,
+    "Level": 3,
+    "TextLanguageId": 252900902000041603,
+    "Score": 1400
+  },
+  {
+    "Id": 902000041701,
+    "InvasionRestrictionEventRestrictionId": 9020000417,
+    "Level": 1,
+    "TextLanguageId": 252900902000041701,
+    "Score": 100
+  },
+  {
+    "Id": 902000041702,
+    "InvasionRestrictionEventRestrictionId": 9020000417,
+    "Level": 2,
+    "TextLanguageId": 252900902000041702,
+    "Score": 300
+  },
+  {
+    "Id": 902000041703,
+    "InvasionRestrictionEventRestrictionId": 9020000417,
+    "Level": 3,
+    "TextLanguageId": 252900902000041703,
+    "Score": 500
+  },
+  {
+    "Id": 902000041801,
+    "InvasionRestrictionEventRestrictionId": 9020000418,
+    "Level": 1,
+    "TextLanguageId": 252900902000041801,
+    "Score": 250
+  },
+  {
+    "Id": 902000041802,
+    "InvasionRestrictionEventRestrictionId": 9020000418,
+    "Level": 2,
+    "TextLanguageId": 252900902000041802,
+    "Score": 500
+  },
+  {
+    "Id": 902000041803,
+    "InvasionRestrictionEventRestrictionId": 9020000418,
+    "Level": 3,
+    "TextLanguageId": 252900902000041803,
+    "Score": 1000
+  },
+  {
+    "Id": 902000041901,
+    "InvasionRestrictionEventRestrictionId": 9020000419,
+    "Level": 1,
+    "TextLanguageId": 252900902000041901,
+    "Score": 200
+  },
+  {
+    "Id": 902000041902,
+    "InvasionRestrictionEventRestrictionId": 9020000419,
+    "Level": 2,
+    "TextLanguageId": 252900902000041902,
+    "Score": 400
+  },
+  {
+    "Id": 902000041903,
+    "InvasionRestrictionEventRestrictionId": 9020000419,
+    "Level": 3,
+    "TextLanguageId": 252900902000041903,
+    "Score": 800
+  },
+  {
+    "Id": 902000042001,
+    "InvasionRestrictionEventRestrictionId": 9020000420,
+    "Level": 1,
+    "TextLanguageId": 252900902000042001,
+    "Score": 800
+  },
+  {
+    "Id": 902000042101,
+    "InvasionRestrictionEventRestrictionId": 9020000421,
+    "Level": 1,
+    "TextLanguageId": 252900902000042101,
+    "Score": 400
+  },
+  {
+    "Id": 902000042301,
+    "InvasionRestrictionEventRestrictionId": 9020000423,
+    "Level": 1,
+    "TextLanguageId": 252900902000042301,
+    "Score": 600
   }
 ]

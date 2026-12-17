@@ -3564,6 +3564,12 @@
     "PositionNumber": 2
   },
   {
+    "Id": 1393938136,
+    "GroupFormationIdxId": 3562182878,
+    "ForceNumber": 2,
+    "PositionNumber": 1
+  },
+  {
     "Id": 1396085988,
     "GroupFormationIdxId": 3372316863,
     "ForceNumber": 2,
@@ -3660,6 +3666,12 @@
     "PositionNumber": 3
   },
   {
+    "Id": 1427493374,
+    "GroupFormationIdxId": 3562182878,
+    "ForceNumber": 2,
+    "PositionNumber": 3
+  },
+  {
     "Id": 1428734105,
     "GroupFormationIdxId": 190121956,
     "ForceNumber": 2,
@@ -3726,6 +3738,12 @@
     "PositionNumber": 4
   },
   {
+    "Id": 1444270993,
+    "GroupFormationIdxId": 3562182878,
+    "ForceNumber": 2,
+    "PositionNumber": 2
+  },
+  {
     "Id": 1445511724,
     "GroupFormationIdxId": 190121956,
     "ForceNumber": 2,
@@ -3768,6 +3786,12 @@
     "PositionNumber": 5
   },
   {
+    "Id": 1461048612,
+    "GroupFormationIdxId": 3562182878,
+    "ForceNumber": 2,
+    "PositionNumber": 5
+  },
+  {
     "Id": 1462289343,
     "GroupFormationIdxId": 190121956,
     "ForceNumber": 2,
@@ -3790,6 +3814,12 @@
     "GroupFormationIdxId": 2428964254,
     "ForceNumber": 2,
     "PositionNumber": 3
+  },
+  {
+    "Id": 1477826231,
+    "GroupFormationIdxId": 3562182878,
+    "ForceNumber": 2,
+    "PositionNumber": 4
   },
   {
     "Id": 1479066962,
@@ -8814,6 +8844,12 @@
     "PositionNumber": 5
   },
   {
+    "Id": 3621595600,
+    "GroupFormationIdxId": 3562182878,
+    "ForceNumber": 1,
+    "PositionNumber": 2
+  },
+  {
     "Id": 3624078363,
     "GroupFormationIdxId": 2787611883,
     "ForceNumber": 2,
@@ -8860,6 +8896,12 @@
     "GroupFormationIdxId": 1983958562,
     "ForceNumber": 1,
     "PositionNumber": 5
+  },
+  {
+    "Id": 3638373219,
+    "GroupFormationIdxId": 3562182878,
+    "ForceNumber": 1,
+    "PositionNumber": 3
   },
   {
     "Id": 3640855982,
@@ -8918,6 +8960,12 @@
   {
     "Id": 3664843250,
     "GroupFormationIdxId": 3275037844,
+    "ForceNumber": 1,
+    "PositionNumber": 1
+  },
+  {
+    "Id": 3671928457,
+    "GroupFormationIdxId": 3562182878,
     "ForceNumber": 1,
     "PositionNumber": 1
   },
@@ -9036,6 +9084,12 @@
     "PositionNumber": 2
   },
   {
+    "Id": 3722261314,
+    "GroupFormationIdxId": 3562182878,
+    "ForceNumber": 1,
+    "PositionNumber": 4
+  },
+  {
     "Id": 3725935355,
     "GroupFormationIdxId": 3770149501,
     "ForceNumber": 1,
@@ -9076,6 +9130,12 @@
     "GroupFormationIdxId": 3002339118,
     "ForceNumber": 1,
     "PositionNumber": 1
+  },
+  {
+    "Id": 3739038933,
+    "GroupFormationIdxId": 3562182878,
+    "ForceNumber": 1,
+    "PositionNumber": 5
   },
   {
     "Id": 3742693967,

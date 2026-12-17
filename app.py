@@ -19968,8 +19968,13 @@ def resolve_fea_stage_missions(unit_id, difficulty_code, lc):
     return _decorate_mission_rows((fea_missions_by_unit_diff or {}).get((uid, dti), []), lc)
 
 
-def resolve_special_ops_missions(event_id, lc):
-    """Missions whose MissionGroup.EventId matches Special Ops event (120001)."""
+def resolve_special_ops_missions(event_id, lc, group_id=None):
+    """Missions whose MissionGroup.EventId matches a Special Ops (InvasionRestriction) event.
+
+    When group_id is set, keep only missions whose GameEventCondition TargetValue1
+    matches that FEA InvasionEventStageGroupId (types 325/326 today). Fail-open to
+    the full event mission list if the filter would empty the set (schema drift).
+    """
     eid = safe_int(event_id, 0)
     if not eid:
         return []
@@ -19991,6 +19996,21 @@ def resolve_special_ops_missions(event_id, lc):
         mg = normalize_id(m.get('MissionGroupId') or m.get('missionGroupId'))
         if mg in group_ids:
             rows.append(m)
+    want_gid = normalize_id(group_id) if group_id is not None else '0'
+    if want_gid != '0' and rows:
+        filtered = []
+        for m in rows:
+            gec_id = normalize_id(m.get('GameEventConditionId') or m.get('gameEventConditionId'))
+            gec = (game_event_condition_map or {}).get(gec_id) if gec_id != '0' else None
+            if not isinstance(gec, dict):
+                continue
+            tv1 = normalize_id(
+                gec.get('TargetValue1') if gec.get('TargetValue1') is not None else gec.get('targetValue1')
+            )
+            if tv1 == want_gid:
+                filtered.append(m)
+        if filtered:
+            rows = filtered
     rows.sort(key=lambda m: (
         safe_int((mission_group_sort_map or {}).get(normalize_id(m.get('MissionGroupId') or m.get('missionGroupId')), 0), 0),
         safe_int(m.get('Id') or m.get('id'), 0),
@@ -19998,7 +20018,7 @@ def resolve_special_ops_missions(event_id, lc):
     return _decorate_mission_rows(rows, lc)
 
 
-def resolve_special_ops_event_rewards(event_id, lc):
+def resolve_special_ops_event_rewards(event_id, lc, group_id=None):
     """Accumulative Special Ops rewards = merge of all event mission reward sets.
 
     PickupRewardSetId on m_event is only the banner highlight (SSP / title / diamonds).
@@ -20008,7 +20028,7 @@ def resolve_special_ops_event_rewards(event_id, lc):
     eid = safe_int(event_id, 0)
     if not eid:
         return []
-    missions = resolve_special_ops_missions(eid, lc)
+    missions = resolve_special_ops_missions(eid, lc, group_id=group_id)
     all_rows = []
     for m in missions or []:
         if not isinstance(m, dict):
@@ -39746,6 +39766,83 @@ def _special_ops_haro_trophies(group_id, record_id):
     return out
 
 
+# EventType.InvasionRestrictionEvent — Special Ops / 特務モード catalog events.
+_SPECIAL_OPS_EVENT_TYPE_INDEX = 11
+
+
+def _special_ops_event_master_rows():
+    """All m_event rows with EventTypeIndex = InvasionRestrictionEvent."""
+    out = []
+    for ev in extract_data_list(event_master_data or []):
+        if not isinstance(ev, dict):
+            continue
+        if safe_int(ev.get('EventTypeIndex') or ev.get('eventTypeIndex'), 0) != _SPECIAL_OPS_EVENT_TYPE_INDEX:
+            continue
+        eid = safe_int(ev.get('Id') or ev.get('id'), 0)
+        if eid:
+            out.append(ev)
+    return out
+
+
+def _resolve_special_ops_event_row(group_id, stage_id=None):
+    """Resolve the Special Ops m_event for an FEA group (worldwide — no id hardcode).
+
+    Join order:
+      1) Mission GameEventCondition TargetValue1 == FEA group id (types 325/326 today)
+      2) MissionGroup.TransitionId embeds the SO combat StageId
+      3) Exactly one InvasionRestriction event in MD → that row (first-drop shape)
+    """
+    gid = normalize_id(group_id)
+    sid = normalize_id(stage_id) if stage_id is not None else '0'
+    so_events = _special_ops_event_master_rows()
+    if not so_events:
+        return None
+    so_by_id = {
+        safe_int(ev.get('Id') or ev.get('id'), 0): ev for ev in so_events
+    }
+    # Mission groups belonging to any Special Ops event.
+    so_mg_ids = {}
+    for g in extract_data_list(mission_group_data or []):
+        if not isinstance(g, dict):
+            continue
+        eid = safe_int(g.get('EventId') or g.get('eventId'), 0)
+        if eid not in so_by_id:
+            continue
+        mgid = normalize_id(g.get('Id') or g.get('id'))
+        if mgid == '0':
+            continue
+        so_mg_ids[mgid] = {
+            'event_id': eid,
+            'transition_id': normalize_id(g.get('TransitionId') or g.get('transitionId')),
+        }
+    if gid != '0':
+        for m in extract_data_list(mission_data or []):
+            if not isinstance(m, dict):
+                continue
+            mg = normalize_id(m.get('MissionGroupId') or m.get('missionGroupId'))
+            meta_mg = so_mg_ids.get(mg)
+            if not meta_mg:
+                continue
+            gec_id = normalize_id(m.get('GameEventConditionId') or m.get('gameEventConditionId'))
+            gec = (game_event_condition_map or {}).get(gec_id) if gec_id != '0' else None
+            if not isinstance(gec, dict):
+                continue
+            tv1 = normalize_id(
+                gec.get('TargetValue1') if gec.get('TargetValue1') is not None else gec.get('targetValue1')
+            )
+            if tv1 == gid:
+                return so_by_id.get(meta_mg['event_id'])
+    if sid != '0':
+        sid_tail = sid
+        for meta_mg in so_mg_ids.values():
+            tr = meta_mg.get('transition_id') or '0'
+            if tr != '0' and tr.endswith(sid_tail):
+                return so_by_id.get(meta_mg['event_id'])
+    if len(so_events) == 1:
+        return so_events[0]
+    return None
+
+
 def build_fea_special_ops_payload(group_id, unit_id, lc):
     """Full Special Ops (特務) catalog for an FEA group/unit, or None if unavailable."""
     gid = normalize_id(group_id)
@@ -39754,12 +39851,19 @@ def build_fea_special_ops_payload(group_id, unit_id, lc):
     if not meta:
         return None
     rest_gid = normalize_id(meta.get('group_id'))
+    so_stage_id = normalize_id(meta.get('stage_id'))
+    ev_row = _resolve_special_ops_event_row(rest_gid, so_stage_id)
+    so_event_id = safe_int((ev_row or {}).get('Id') or (ev_row or {}).get('id'), 0) if ev_row else 0
     maps = _invasion_restriction_lang_maps(lc)
     rmap = maps.get('restriction') or {}
     lmap = maps.get('level') or {}
     emap = maps.get('event') or {}
-    title_lid = '250100000000120001'
-    event_title = (emap.get(title_lid) or '').strip() or _special_ops_event_name(lc)
+    title_lid = normalize_id((ev_row or {}).get('TitleLanguageId') or (ev_row or {}).get('titleLanguageId'))
+    event_title = ''
+    if title_lid != '0':
+        event_title = (emap.get(title_lid) or '').strip()
+    if not event_title:
+        event_title = _special_ops_event_name(lc)
     levels_by_rest = {}
     for row in extract_data_list(invasion_restriction_event_restriction_level_data or []):
         if not isinstance(row, dict):
@@ -39801,16 +39905,15 @@ def build_fea_special_ops_payload(group_id, unit_id, lc):
             'levels': levels_by_rest.get(rid) or [],
         })
     restrictions.sort(key=lambda x: (x.get('sort') or 0, x.get('id') or ''))
-    so_event_id = 120001
     haro_record_id = meta.get('profile_achievement_record_id') or 0
     return {
         'available': True,
-        'event_id': so_event_id,
+        'event_id': so_event_id or None,
         'event_title': event_title,
         'short_name': _special_ops_short_name(lc),
         'group_id': rest_gid,
         'unit_id': normalize_id(meta.get('unit_id')),
-        'stage_id': normalize_id(meta.get('stage_id')),
+        'stage_id': so_stage_id,
         'release_clear_level': meta.get('release_clear_level') or 0,
         'restriction_release_score': meta.get('restriction_release_score') or 0,
         'profile_achievement_record_id': haro_record_id,
@@ -39818,8 +39921,8 @@ def build_fea_special_ops_payload(group_id, unit_id, lc):
         'logo': _special_ops_logo_url(lc),
         'bg': _special_ops_bg_url(),
         'restrictions': restrictions,
-        'missions': resolve_special_ops_missions(so_event_id, lc),
-        'event_rewards': resolve_special_ops_event_rewards(so_event_id, lc),
+        'missions': resolve_special_ops_missions(so_event_id, lc, group_id=rest_gid) if so_event_id else [],
+        'event_rewards': resolve_special_ops_event_rewards(so_event_id, lc, group_id=rest_gid) if so_event_id else [],
     }
 
 

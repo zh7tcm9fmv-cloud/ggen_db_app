@@ -7056,6 +7056,10 @@
     "value": "Mobile Suit Gundam 00 Series SP Conversion Badge"
   },
   {
+    "id": 150100240211171119,
+    "value": "Red/White-Tag SP Conversion Chips"
+  },
+  {
     "id": 150100241003000200,
     "value": "Char's Zaku II (THE ORIGIN) SP Conversion Chips"
   },
@@ -14330,6 +14334,10 @@
   {
     "id": 150200240000023700,
     "value": "Usable on non-UR characters from the specified series.\nAn SP conversion item that boosts stats and raises Max Level to 100."
+  },
+  {
+    "id": 150200240211171119,
+    "value": "Usable on non-UR units bearing the above tag.\nAn SP conversion item that boosts stats and raises Max Level to 100."
   },
   {
     "id": 150200241003000200,

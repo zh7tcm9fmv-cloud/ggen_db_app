@@ -22,5 +22,29 @@
   {
     "id": 250600000030001006,
     "value": "You clumsy fool!\nBah! You cannot possibly be satisfied with a score like that!\nCome now, show me how strong you really are!"
+  },
+  {
+    "id": 250600000030002201,
+    "value": "Silver League reached!\nGreat job! Great job!"
+  },
+  {
+    "id": 250600000030002202,
+    "value": "Gold League unlocked!\nKeep going! Keep going!"
+  },
+  {
+    "id": 250600000030002203,
+    "value": "Platinum League reached!\nAim higher! You can do it!"
+  },
+  {
+    "id": 250600000030002204,
+    "value": "Diamond League unlocked!\nYou've got this! Don't give up!"
+  },
+  {
+    "id": 250600000030002205,
+    "value": "Master League reached!\nAmazing! Amazing!"
+  },
+  {
+    "id": 250600000030002206,
+    "value": "Challenge Mode unlocked!\nGo for it! Go for it!"
   }
 ]

@@ -1044,6 +1044,24 @@
     "Threshold": 15000
   },
   {
+    "ProfileAchievementRecordId": 5,
+    "TargetId": 90200004,
+    "AchievementGradeIndex": 1,
+    "Threshold": 13000
+  },
+  {
+    "ProfileAchievementRecordId": 5,
+    "TargetId": 90200004,
+    "AchievementGradeIndex": 2,
+    "Threshold": 14000
+  },
+  {
+    "ProfileAchievementRecordId": 5,
+    "TargetId": 90200004,
+    "AchievementGradeIndex": 3,
+    "Threshold": 15000
+  },
+  {
     "ProfileAchievementRecordId": 6,
     "TargetId": 0,
     "AchievementGradeIndex": 1,

@@ -5507,5 +5507,257 @@
     "TargetScore": 16000,
     "TreasureChestRarityTypeIndex": 1,
     "RewardSetId": 34000000220105
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 1,
+    "TargetScore": 0,
+    "TreasureChestRarityTypeIndex": 6,
+    "RewardSetId": 34000000230601
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 1,
+    "TargetScore": 30000,
+    "TreasureChestRarityTypeIndex": 6,
+    "RewardSetId": 34000000230602
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 1,
+    "TargetScore": 60000,
+    "TreasureChestRarityTypeIndex": 6,
+    "RewardSetId": 34000000230603
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 1,
+    "TargetScore": 90000,
+    "TreasureChestRarityTypeIndex": 6,
+    "RewardSetId": 34000000230604
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 1,
+    "TargetScore": 120000,
+    "TreasureChestRarityTypeIndex": 6,
+    "RewardSetId": 34000000230605
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 1,
+    "TargetScore": 150000,
+    "TreasureChestRarityTypeIndex": 6,
+    "RewardSetId": 34000000230606
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 1,
+    "TargetScore": 160000,
+    "TreasureChestRarityTypeIndex": 6,
+    "RewardSetId": 34000000230607
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 1,
+    "TargetScore": 170000,
+    "TreasureChestRarityTypeIndex": 6,
+    "RewardSetId": 34000000230608
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 1,
+    "TargetScore": 180000,
+    "TreasureChestRarityTypeIndex": 6,
+    "RewardSetId": 34000000230609
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 1,
+    "TargetScore": 190000,
+    "TreasureChestRarityTypeIndex": 6,
+    "RewardSetId": 34000000230610
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 1,
+    "TargetScore": 200000,
+    "TreasureChestRarityTypeIndex": 6,
+    "RewardSetId": 34000000230611
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 2,
+    "TargetScore": 0,
+    "TreasureChestRarityTypeIndex": 5,
+    "RewardSetId": 34000000230501
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 2,
+    "TargetScore": 24000,
+    "TreasureChestRarityTypeIndex": 5,
+    "RewardSetId": 34000000230502
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 2,
+    "TargetScore": 48000,
+    "TreasureChestRarityTypeIndex": 5,
+    "RewardSetId": 34000000230503
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 2,
+    "TargetScore": 72000,
+    "TreasureChestRarityTypeIndex": 5,
+    "RewardSetId": 34000000230504
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 2,
+    "TargetScore": 96000,
+    "TreasureChestRarityTypeIndex": 5,
+    "RewardSetId": 34000000230505
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 3,
+    "TargetScore": 0,
+    "TreasureChestRarityTypeIndex": 4,
+    "RewardSetId": 34000000230401
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 3,
+    "TargetScore": 18000,
+    "TreasureChestRarityTypeIndex": 4,
+    "RewardSetId": 34000000230402
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 3,
+    "TargetScore": 36000,
+    "TreasureChestRarityTypeIndex": 4,
+    "RewardSetId": 34000000230403
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 3,
+    "TargetScore": 54000,
+    "TreasureChestRarityTypeIndex": 4,
+    "RewardSetId": 34000000230404
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 3,
+    "TargetScore": 72000,
+    "TreasureChestRarityTypeIndex": 4,
+    "RewardSetId": 34000000230405
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 4,
+    "TargetScore": 0,
+    "TreasureChestRarityTypeIndex": 3,
+    "RewardSetId": 34000000230301
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 4,
+    "TargetScore": 13000,
+    "TreasureChestRarityTypeIndex": 3,
+    "RewardSetId": 34000000230302
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 4,
+    "TargetScore": 26000,
+    "TreasureChestRarityTypeIndex": 3,
+    "RewardSetId": 34000000230303
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 4,
+    "TargetScore": 39000,
+    "TreasureChestRarityTypeIndex": 3,
+    "RewardSetId": 34000000230304
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 4,
+    "TargetScore": 52000,
+    "TreasureChestRarityTypeIndex": 3,
+    "RewardSetId": 34000000230305
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 5,
+    "TargetScore": 0,
+    "TreasureChestRarityTypeIndex": 2,
+    "RewardSetId": 34000000230201
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 5,
+    "TargetScore": 8000,
+    "TreasureChestRarityTypeIndex": 2,
+    "RewardSetId": 34000000230202
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 5,
+    "TargetScore": 16000,
+    "TreasureChestRarityTypeIndex": 2,
+    "RewardSetId": 34000000230203
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 5,
+    "TargetScore": 24000,
+    "TreasureChestRarityTypeIndex": 2,
+    "RewardSetId": 34000000230204
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 5,
+    "TargetScore": 32000,
+    "TreasureChestRarityTypeIndex": 2,
+    "RewardSetId": 34000000230205
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 6,
+    "TargetScore": 1,
+    "TreasureChestRarityTypeIndex": 1,
+    "RewardSetId": 34000000230101
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 6,
+    "TargetScore": 4000,
+    "TreasureChestRarityTypeIndex": 1,
+    "RewardSetId": 34000000230102
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 6,
+    "TargetScore": 8000,
+    "TreasureChestRarityTypeIndex": 1,
+    "RewardSetId": 34000000230103
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 6,
+    "TargetScore": 12000,
+    "TreasureChestRarityTypeIndex": 1,
+    "RewardSetId": 34000000230104
+  },
+  {
+    "LeagueSeasonRewardGroupId": 23,
+    "LeagueRankTypeIndex": 6,
+    "TargetScore": 16000,
+    "TreasureChestRarityTypeIndex": 1,
+    "RewardSetId": 34000000230105
   }
 ]

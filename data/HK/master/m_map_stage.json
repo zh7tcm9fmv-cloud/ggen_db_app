@@ -4986,6 +4986,12 @@
     "MapId": 1081010
   },
   {
+    "Id": 902400000402000000,
+    "StageId": 90240004,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1300011
+  },
+  {
     "Id": 903000100102000000,
     "StageId": 90300101,
     "StageDifficultyTypeIndex": 1,
@@ -6010,6 +6016,12 @@
     "StageId": 90600102,
     "StageDifficultyTypeIndex": 1,
     "MapId": 1200013
+  },
+  {
+    "Id": 906000100302000000,
+    "StageId": 90600103,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1906003
   },
   {
     "Id": 907000100102000000,

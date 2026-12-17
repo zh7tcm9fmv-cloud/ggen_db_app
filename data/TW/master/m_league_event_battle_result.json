@@ -262,5 +262,37 @@
     "VoiceResourceId": "vc_masterleague_0001_btl_0511",
     "QuoteLanguageId": 250400000300010042,
     "Weight": 100
+  },
+  {
+    "Id": 300022001,
+    "LeagueEventBattleResultSetId": 300022001,
+    "BromideResourceId": "ml_battle_result_cutin_bromide_300022_02",
+    "VoiceResourceId": "",
+    "QuoteLanguageId": 250400000300022001,
+    "Weight": 100
+  },
+  {
+    "Id": 300022002,
+    "LeagueEventBattleResultSetId": 300022001,
+    "BromideResourceId": "ml_battle_result_cutin_bromide_300022_01",
+    "VoiceResourceId": "",
+    "QuoteLanguageId": 250400000300022002,
+    "Weight": 100
+  },
+  {
+    "Id": 300022003,
+    "LeagueEventBattleResultSetId": 300022003,
+    "BromideResourceId": "ml_battle_result_cutin_bromide_300022_02",
+    "VoiceResourceId": "",
+    "QuoteLanguageId": 250400000300022003,
+    "Weight": 100
+  },
+  {
+    "Id": 300022004,
+    "LeagueEventBattleResultSetId": 300022003,
+    "BromideResourceId": "ml_battle_result_cutin_bromide_300022_01",
+    "VoiceResourceId": "",
+    "QuoteLanguageId": 250400000300022004,
+    "Weight": 100
   }
 ]

@@ -54,5 +54,54 @@
     "BeforeAbilityId": 0,
     "AfterAbilityId": 6124701,
     "SortOrder": 10
+  },
+  {
+    "Id": 902000040501,
+    "MapNpcId": 902400000402000019,
+    "BeforeAbilityId": 6102101,
+    "AfterAbilityId": 6102201,
+    "SortOrder": 2
+  },
+  {
+    "Id": 902000040502,
+    "MapNpcId": 902400000402000019,
+    "BeforeAbilityId": 6102101,
+    "AfterAbilityId": 6103601,
+    "SortOrder": 2
+  },
+  {
+    "Id": 902000040503,
+    "MapNpcId": 902400000402000019,
+    "BeforeAbilityId": 6102101,
+    "AfterAbilityId": 6108201,
+    "SortOrder": 2
+  },
+  {
+    "Id": 902000040504,
+    "MapNpcId": 902400000402000020,
+    "BeforeAbilityId": 6101801,
+    "AfterAbilityId": 6101901,
+    "SortOrder": 2
+  },
+  {
+    "Id": 902000040505,
+    "MapNpcId": 902400000402000020,
+    "BeforeAbilityId": 6101801,
+    "AfterAbilityId": 6103401,
+    "SortOrder": 2
+  },
+  {
+    "Id": 902000040506,
+    "MapNpcId": 902400000402000020,
+    "BeforeAbilityId": 6101801,
+    "AfterAbilityId": 6115301,
+    "SortOrder": 2
+  },
+  {
+    "Id": 902000040507,
+    "MapNpcId": 902400000402000019,
+    "BeforeAbilityId": 0,
+    "AfterAbilityId": 6133401,
+    "SortOrder": 10
   }
 ]

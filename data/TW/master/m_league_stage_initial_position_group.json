@@ -208,5 +208,145 @@
     "X": 8,
     "Y": 15,
     "InitialPositionTypeIndex": 2
+  },
+  {
+    "Id": 41,
+    "PositionNumber": 1,
+    "X": 11,
+    "Y": 11,
+    "InitialPositionTypeIndex": 1
+  },
+  {
+    "Id": 41,
+    "PositionNumber": 2,
+    "X": 11,
+    "Y": 9,
+    "InitialPositionTypeIndex": 1
+  },
+  {
+    "Id": 41,
+    "PositionNumber": 3,
+    "X": 11,
+    "Y": 13,
+    "InitialPositionTypeIndex": 1
+  },
+  {
+    "Id": 41,
+    "PositionNumber": 4,
+    "X": 11,
+    "Y": 7,
+    "InitialPositionTypeIndex": 1
+  },
+  {
+    "Id": 41,
+    "PositionNumber": 5,
+    "X": 11,
+    "Y": 15,
+    "InitialPositionTypeIndex": 1
+  },
+  {
+    "Id": 42,
+    "PositionNumber": 1,
+    "X": 7,
+    "Y": 11,
+    "InitialPositionTypeIndex": 2
+  },
+  {
+    "Id": 42,
+    "PositionNumber": 2,
+    "X": 7,
+    "Y": 9,
+    "InitialPositionTypeIndex": 2
+  },
+  {
+    "Id": 42,
+    "PositionNumber": 3,
+    "X": 7,
+    "Y": 13,
+    "InitialPositionTypeIndex": 2
+  },
+  {
+    "Id": 42,
+    "PositionNumber": 4,
+    "X": 7,
+    "Y": 7,
+    "InitialPositionTypeIndex": 2
+  },
+  {
+    "Id": 42,
+    "PositionNumber": 5,
+    "X": 7,
+    "Y": 15,
+    "InitialPositionTypeIndex": 2
+  },
+  {
+    "Id": 51,
+    "PositionNumber": 1,
+    "X": 14,
+    "Y": 9,
+    "InitialPositionTypeIndex": 1
+  },
+  {
+    "Id": 51,
+    "PositionNumber": 2,
+    "X": 13,
+    "Y": 11,
+    "InitialPositionTypeIndex": 1
+  },
+  {
+    "Id": 51,
+    "PositionNumber": 3,
+    "X": 13,
+    "Y": 7,
+    "InitialPositionTypeIndex": 1
+  },
+  {
+    "Id": 51,
+    "PositionNumber": 4,
+    "X": 14,
+    "Y": 13,
+    "InitialPositionTypeIndex": 1
+  },
+  {
+    "Id": 51,
+    "PositionNumber": 5,
+    "X": 14,
+    "Y": 5,
+    "InitialPositionTypeIndex": 1
+  },
+  {
+    "Id": 52,
+    "PositionNumber": 1,
+    "X": 6,
+    "Y": 9,
+    "InitialPositionTypeIndex": 2
+  },
+  {
+    "Id": 52,
+    "PositionNumber": 2,
+    "X": 7,
+    "Y": 11,
+    "InitialPositionTypeIndex": 2
+  },
+  {
+    "Id": 52,
+    "PositionNumber": 3,
+    "X": 7,
+    "Y": 7,
+    "InitialPositionTypeIndex": 2
+  },
+  {
+    "Id": 52,
+    "PositionNumber": 4,
+    "X": 6,
+    "Y": 13,
+    "InitialPositionTypeIndex": 2
+  },
+  {
+    "Id": 52,
+    "PositionNumber": 5,
+    "X": 6,
+    "Y": 5,
+    "InitialPositionTypeIndex": 2
   }
 ]

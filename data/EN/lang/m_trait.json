@@ -16064,6 +16064,22 @@
     "value": "Increase DEF by 12%."
   },
   {
+    "id": 141200000407540101,
+    "value": "Increase Max HP by 8600."
+  },
+  {
+    "id": 141200000407540102,
+    "value": "Increase DEF by 86."
+  },
+  {
+    "id": 141200000407550101,
+    "value": "Increase Max HP by 8600."
+  },
+  {
+    "id": 141200000407550102,
+    "value": "Increase ATK by 86."
+  },
+  {
     "id": 141200000510010101,
     "value": "Increase ATK by 10%."
   },
@@ -17928,6 +17944,18 @@
     "value": "Restore squad EN by 10% at the start of every turn."
   },
   {
+    "id": 141200000511770101,
+    "value": "Increase Max EN by 50%."
+  },
+  {
+    "id": 141200000511770201,
+    "value": "Increase Max EN by 100%."
+  },
+  {
+    "id": 141200000511770301,
+    "value": "Increase Max EN by 200%."
+  },
+  {
     "id": 141200000511780101,
     "value": "When HP is 50% or below,\nincrease own ATK by 100%."
   },
@@ -19026,6 +19054,10 @@
   {
     "id": 141200000610290201,
     "value": "When HP is 25% or below ,\nincrease damage dealt to enemies by 150%."
+  },
+  {
+    "id": 141200000610340101,
+    "value": "Support Defense +4 time(s)"
   },
   {
     "id": 141200000610350101,
@@ -20974,6 +21006,10 @@
   {
     "id": 141200000613330103,
     "value": "Support Defense +2 time(s)."
+  },
+  {
+    "id": 141200000613340101,
+    "value": "When Rey Za Burrel in your squad is defeated, Increase own DEF by 100%."
   },
   {
     "id": 141200000699000101,

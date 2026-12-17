@@ -1108,5 +1108,15 @@
     "SortOrder": 9,
     "IsShowTag": false,
     "TagPositionAdjustValueY": 0
+  },
+  {
+    "Id": 3000220201,
+    "LeagueEventPictureStoryGroupId": 30002202,
+    "SceneShotResourceId": "ml_picture_story_300023_00",
+    "VoiceResourceId": "",
+    "SubtitleLanguageId": 0,
+    "SortOrder": 1,
+    "IsShowTag": true,
+    "TagPositionAdjustValueY": 236
   }
 ]

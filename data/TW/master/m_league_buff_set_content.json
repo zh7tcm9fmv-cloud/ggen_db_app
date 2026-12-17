@@ -1,0 +1,26 @@
+[
+  {
+    "LeagueBuffSetId": 300022,
+    "LeagueBuffCategoryTypeIndex": 1,
+    "TraitConditionSetId": 3000221,
+    "BuffRatePercent": 50
+  },
+  {
+    "LeagueBuffSetId": 300022,
+    "LeagueBuffCategoryTypeIndex": 1,
+    "TraitConditionSetId": 3000222,
+    "BuffRatePercent": 50
+  },
+  {
+    "LeagueBuffSetId": 300022,
+    "LeagueBuffCategoryTypeIndex": 2,
+    "TraitConditionSetId": 3000223,
+    "BuffRatePercent": 20
+  },
+  {
+    "LeagueBuffSetId": 300022,
+    "LeagueBuffCategoryTypeIndex": 2,
+    "TraitConditionSetId": 3000224,
+    "BuffRatePercent": 20
+  }
+]

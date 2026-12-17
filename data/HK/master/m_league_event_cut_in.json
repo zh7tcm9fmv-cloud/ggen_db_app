@@ -302,5 +302,69 @@
     "VoiceResourceId": "vc_masterleague_0001_btl_0028",
     "QuoteLanguageId": 2504000003000100210,
     "Weight": 0
+  },
+  {
+    "Id": 3000220101,
+    "LeagueEventCutInSetId": 30002201,
+    "CutInResourceId": "ml_cutin_04",
+    "VoiceResourceId": "",
+    "QuoteLanguageId": 2504000003000220101,
+    "Weight": 100
+  },
+  {
+    "Id": 3000220102,
+    "LeagueEventCutInSetId": 30002201,
+    "CutInResourceId": "ml_cutin_03",
+    "VoiceResourceId": "",
+    "QuoteLanguageId": 2504000003000220102,
+    "Weight": 100
+  },
+  {
+    "Id": 3000220201,
+    "LeagueEventCutInSetId": 30002202,
+    "CutInResourceId": "ml_cutin_04",
+    "VoiceResourceId": "",
+    "QuoteLanguageId": 2504000003000220201,
+    "Weight": 100
+  },
+  {
+    "Id": 3000220301,
+    "LeagueEventCutInSetId": 30002203,
+    "CutInResourceId": "ml_cutin_03",
+    "VoiceResourceId": "",
+    "QuoteLanguageId": 2504000003000220301,
+    "Weight": 100
+  },
+  {
+    "Id": 3000220401,
+    "LeagueEventCutInSetId": 30002204,
+    "CutInResourceId": "ml_cutin_04",
+    "VoiceResourceId": "",
+    "QuoteLanguageId": 2504000003000220401,
+    "Weight": 100
+  },
+  {
+    "Id": 3000220501,
+    "LeagueEventCutInSetId": 30002205,
+    "CutInResourceId": "ml_cutin_03",
+    "VoiceResourceId": "",
+    "QuoteLanguageId": 2504000003000220501,
+    "Weight": 100
+  },
+  {
+    "Id": 3000220601,
+    "LeagueEventCutInSetId": 30002206,
+    "CutInResourceId": "ml_cutin_04",
+    "VoiceResourceId": "",
+    "QuoteLanguageId": 2504000003000220601,
+    "Weight": 100
+  },
+  {
+    "Id": 3000220701,
+    "LeagueEventCutInSetId": 30002207,
+    "CutInResourceId": "ml_cutin_03",
+    "VoiceResourceId": "",
+    "QuoteLanguageId": 2504000003000220701,
+    "Weight": 100
   }
 ]

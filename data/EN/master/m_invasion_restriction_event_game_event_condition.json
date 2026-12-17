@@ -106,5 +106,95 @@
     "TargetValue3": 3,
     "TargetValue4": 0,
     "TargetValue5": 0
+  },
+  {
+    "Id": 902000040301,
+    "GameEventConditionTypeIndex": 1,
+    "TargetValue1": 90240004,
+    "TargetValue2": 1010,
+    "TargetValue3": 1,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 902000040302,
+    "GameEventConditionTypeIndex": 1,
+    "TargetValue1": 90240004,
+    "TargetValue2": 1010,
+    "TargetValue3": 3,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 902000040303,
+    "GameEventConditionTypeIndex": 1,
+    "TargetValue1": 90240004,
+    "TargetValue2": 1010,
+    "TargetValue3": 5,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 902000040304,
+    "GameEventConditionTypeIndex": 1,
+    "TargetValue1": 90240004,
+    "TargetValue2": 1081,
+    "TargetValue3": 1,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 902000040305,
+    "GameEventConditionTypeIndex": 1,
+    "TargetValue1": 90240004,
+    "TargetValue2": 1081,
+    "TargetValue3": 3,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 902000040306,
+    "GameEventConditionTypeIndex": 1,
+    "TargetValue1": 90240004,
+    "TargetValue2": 1081,
+    "TargetValue3": 5,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 902000040307,
+    "GameEventConditionTypeIndex": 1,
+    "TargetValue1": 90240004,
+    "TargetValue2": 1089,
+    "TargetValue3": 1,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 902000040308,
+    "GameEventConditionTypeIndex": 1,
+    "TargetValue1": 90240004,
+    "TargetValue2": 1089,
+    "TargetValue3": 3,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 902000040309,
+    "GameEventConditionTypeIndex": 1,
+    "TargetValue1": 90240004,
+    "TargetValue2": 1089,
+    "TargetValue3": 5,
+    "TargetValue4": 0,
+    "TargetValue5": 0
+  },
+  {
+    "Id": 902000040310,
+    "GameEventConditionTypeIndex": 1,
+    "TargetValue1": 90240004,
+    "TargetValue2": 1095,
+    "TargetValue3": 1,
+    "TargetValue4": 0,
+    "TargetValue5": 0
   }
 ]

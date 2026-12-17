@@ -8,5 +8,15 @@
     "ReleaseConditionClearLevel": 12,
     "ProfileAchievementRecordId": 5,
     "RestrictionReleaseConditionScore": 4500
+  },
+  {
+    "Id": 90240004,
+    "InvasionEventStageGroupId": 90200004,
+    "Priority": 200,
+    "StageId": 90240004,
+    "UnitId": 1333000100,
+    "ReleaseConditionClearLevel": 12,
+    "ProfileAchievementRecordId": 5,
+    "RestrictionReleaseConditionScore": 4500
   }
 ]

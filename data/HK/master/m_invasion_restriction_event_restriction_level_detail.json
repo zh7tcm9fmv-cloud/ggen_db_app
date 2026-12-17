@@ -422,5 +422,405 @@
     "TargetId": 902000010121,
     "TargetValue": 0,
     "SortOrder": 1
+  },
+  {
+    "Id": 90200004010101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040101,
+    "FunctionTypeIndex": 4,
+    "TargetId": 902000040201,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004020101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040201,
+    "FunctionTypeIndex": 4,
+    "TargetId": 902000040202,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004020201,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040202,
+    "FunctionTypeIndex": 4,
+    "TargetId": 902000040203,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004020301,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040203,
+    "FunctionTypeIndex": 4,
+    "TargetId": 902000040204,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004030101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040301,
+    "FunctionTypeIndex": 4,
+    "TargetId": 902000040205,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004030201,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040302,
+    "FunctionTypeIndex": 4,
+    "TargetId": 902000040206,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004030301,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040303,
+    "FunctionTypeIndex": 4,
+    "TargetId": 902000040207,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004040101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040401,
+    "FunctionTypeIndex": 8,
+    "TargetId": 902000040301,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004040201,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040402,
+    "FunctionTypeIndex": 8,
+    "TargetId": 902000040302,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004040301,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040403,
+    "FunctionTypeIndex": 8,
+    "TargetId": 902000040303,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004050101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040501,
+    "FunctionTypeIndex": 8,
+    "TargetId": 902000040304,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004050201,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040502,
+    "FunctionTypeIndex": 8,
+    "TargetId": 902000040305,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004050301,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040503,
+    "FunctionTypeIndex": 8,
+    "TargetId": 902000040306,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004060101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040601,
+    "FunctionTypeIndex": 8,
+    "TargetId": 902000040307,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004060201,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040602,
+    "FunctionTypeIndex": 8,
+    "TargetId": 902000040308,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004060301,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040603,
+    "FunctionTypeIndex": 8,
+    "TargetId": 902000040309,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004070101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040701,
+    "FunctionTypeIndex": 8,
+    "TargetId": 902000040310,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004080101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040801,
+    "FunctionTypeIndex": 3,
+    "TargetId": 1,
+    "TargetValue": 4,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004080201,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040802,
+    "FunctionTypeIndex": 3,
+    "TargetId": 1,
+    "TargetValue": 3,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004090101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040901,
+    "FunctionTypeIndex": 3,
+    "TargetId": 2,
+    "TargetValue": 4,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004090201,
+    "InvasionRestrictionEventRestrictionLevelId": 902000040902,
+    "FunctionTypeIndex": 3,
+    "TargetId": 2,
+    "TargetValue": 3,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004100101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041001,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000010110,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004100201,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041002,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000010111,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004110101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041101,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000010101,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004110201,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041102,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000010102,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004110301,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041103,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000010103,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004120101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041201,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000010104,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004120201,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041202,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000010105,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004120301,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041203,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000010106,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004130101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041301,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000010107,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004130201,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041302,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000010108,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004130301,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041303,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000010109,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004150101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041501,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000040112,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004150201,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041502,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000040113,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004150301,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041503,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000040114,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004160101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041601,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000040115,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004160201,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041602,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000040116,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004160301,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041603,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000040117,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004170101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041701,
+    "FunctionTypeIndex": 7,
+    "TargetId": 902000040501,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004170201,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041702,
+    "FunctionTypeIndex": 7,
+    "TargetId": 902000040502,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004170301,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041703,
+    "FunctionTypeIndex": 7,
+    "TargetId": 902000040503,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004180101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041801,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000040118,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004180201,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041802,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000040119,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004180301,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041803,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000040120,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004190101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041901,
+    "FunctionTypeIndex": 7,
+    "TargetId": 902000040504,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004190201,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041902,
+    "FunctionTypeIndex": 7,
+    "TargetId": 902000040505,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004190301,
+    "InvasionRestrictionEventRestrictionLevelId": 902000041903,
+    "FunctionTypeIndex": 7,
+    "TargetId": 902000040506,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004200101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000042001,
+    "FunctionTypeIndex": 10,
+    "TargetId": 902000040701,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004210101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000042101,
+    "FunctionTypeIndex": 6,
+    "TargetId": 902000040601,
+    "TargetValue": 0,
+    "SortOrder": 1
+  },
+  {
+    "Id": 90200004230101,
+    "InvasionRestrictionEventRestrictionLevelId": 902000042301,
+    "FunctionTypeIndex": 1,
+    "TargetId": 902000040121,
+    "TargetValue": 0,
+    "SortOrder": 1
   }
 ]

@@ -1,0 +1,16 @@
+[
+  {
+    "Id": 300022001,
+    "EventId": 300022,
+    "LeagueRankTypeIndex": 1,
+    "SortOrder": 1,
+    "RewardId": 3400000000002103
+  },
+  {
+    "Id": 300022002,
+    "EventId": 300022,
+    "LeagueRankTypeIndex": 1,
+    "SortOrder": 2,
+    "RewardId": 3400000000002102
+  }
+]

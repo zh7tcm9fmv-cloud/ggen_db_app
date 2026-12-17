@@ -218,5 +218,15 @@
     "LeagueBuffTargetSetId": 300022,
     "LeagueBuffTargetTypeIndex": 2,
     "TargetId": 1082
+  },
+  {
+    "LeagueBuffTargetSetId": 300023,
+    "LeagueBuffTargetTypeIndex": 2,
+    "TargetId": 1081
+  },
+  {
+    "LeagueBuffTargetSetId": 300023,
+    "LeagueBuffTargetTypeIndex": 2,
+    "TargetId": 1083
   }
 ]
