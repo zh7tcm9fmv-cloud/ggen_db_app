@@ -2110,7 +2110,7 @@ UI_LABELS = {
         'stage_recommended_cp': 'Recommended CP: {}', 'stage_no_prefix': 'No. {}', 'sortie_group': 'Squad {}',
         'restriction_applies_unit': 'Applies to Units', 'restriction_applies_both': 'Applies to Units & Characters',
         'restriction_applies_characters': 'Applies to Characters',
-        'terrain_space': 'Space', 'terrain_atmospheric': 'Atmospheric', 'terrain_ground': 'Land', 'terrain_amphibious': 'Underwater', 'terrain_unknown': 'Unknown',
+        'terrain_space': 'Space', 'terrain_atmospheric': 'Atmospheric', 'terrain_ground': 'Ground', 'terrain_amphibious': 'Underwater', 'terrain_unknown': 'Unknown',
         'victory_conditions': 'Victory Conditions', 'defeat_conditions': 'Defeat Conditions',
         'branch_victory_conditions': 'Branch Victory Conditions', 'none': 'None',
         'difficulty_normal': 'Normal', 'difficulty_hard': 'Hard', 'difficulty_expert': 'Expert',

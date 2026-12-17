@@ -481,11 +481,14 @@
   position: relative;
   z-index: 1;
   margin: 0 0 clamp(4px, calc(8 * 100cqw / 720), 8px);
-  font-size: clamp(10px, calc(14 * 100cqw / 720), 14px);
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: rgba(242, 245, 251, 0.92);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  font-family: var(--font-teko, Teko, Impact, sans-serif);
+  font-size: clamp(16px, calc(24 * 100cqw / 720), 24px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: rgba(242, 245, 251, 0.96);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
 }
 .ml-deploy-stage {
   position: relative;
@@ -547,9 +550,12 @@
   max-width: 100%;
 }
 .ml-deploy-force-name {
-  /* Desktop 20px @ ~720 deploy width — same relative size on phones */
-  font-size: clamp(10px, calc(20 * 100cqw / 720), 20px);
-  font-weight: 800;
+  /* Teko reads smaller optically — desktop ~26px @ ~720 to match prior weight */
+  font-family: var(--font-teko, Teko, Impact, sans-serif);
+  font-size: clamp(14px, calc(26 * 100cqw / 720), 26px);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.05;
   color: #fff;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
   white-space: nowrap;
@@ -562,7 +568,7 @@ html[data-ui-lang="TW"] .ml-deploy-force-name,
 html[data-ui-lang="HK"] .ml-deploy-force-name,
 html[data-ui-lang="KR"] .ml-deploy-force-name,
 html[data-ui-lang="HR"] .ml-deploy-force-name {
-  font-size: clamp(14px, calc(28 * 100cqw / 720), 28px);
+  font-size: clamp(16px, calc(30 * 100cqw / 720), 30px);
   letter-spacing: 0.08em;
   line-height: 1.05;
 }
@@ -878,6 +884,7 @@ html[data-ui-lang="HR"] .ml-deploy-force-name {
   aspect-ratio: 993 / 257;
   box-sizing: border-box;
   text-align: left;
+  font-family: var(--font-teko, Teko, Impact, sans-serif);
   background-image: var(--ml-boost-info-base);
   background-size: 100% 100%;
   background-repeat: no-repeat;
@@ -888,6 +895,16 @@ html[data-ui-lang="HR"] .ml-deploy-force-name {
   flex: 0 0 auto;
   container-type: inline-size;
   container-name: ml-boost-plate;
+}
+/* Plate copy = Teko HUD (Latin). Tag chip value text keeps its own stack. */
+.ml-boost-card--info-base .ml-boost-inner--info-base .ml-boost-info-title,
+.ml-boost-card--info-base .ml-boost-inner--info-base .ml-boost-kicker,
+.ml-boost-card--info-base .ml-boost-inner--info-base .ml-boost-heading,
+.ml-boost-card--info-base .ml-boost-inner--info-base .ml-boost-cat,
+.ml-boost-card--info-base .ml-boost-inner--info-base .ml-boost-pct,
+.ml-boost-card--info-base .ml-boost-inner--info-base .ml-boost-pct-n,
+.ml-boost-card--info-base .ml-boost-inner--info-base .ml-boost-terrain-name {
+  font-family: var(--font-teko, Teko, Impact, sans-serif);
 }
 /*
  * Dual Main|Sub: same absolute gold-cell layout as Base_02, taller plate so BR cell fits
@@ -937,7 +954,7 @@ html[data-ui-lang="HR"] .ml-deploy-force-name {
   text-overflow: ellipsis;
   max-width: 100%;
 }
-/* A — title band, horizontally centered */
+/* A — title band, horizontally centered (Teko HUD title) */
 .ml-boost-card--info-base .ml-boost-info-title {
   position: absolute;
   left: 2%;
@@ -945,19 +962,23 @@ html[data-ui-lang="HR"] .ml-deploy-force-name {
   top: 2%;
   height: 30%;
   margin: 0;
-  padding: 0;
+  padding: 0 4px;
   border: none;
   display: flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  font-size: clamp(11px, 1.4vw, 15px);
-  font-weight: 800;
+  font-family: var(--font-teko, Teko, Impact, sans-serif);
+  font-size: clamp(19px, 3.1vw, 28px);
+  font-weight: 600;
   color: #fff;
   text-align: center;
-  letter-spacing: 0.03em;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
-  line-height: 1.15;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.85);
+  line-height: 1.05;
   z-index: 1;
 }
 /* B — Stage top-left; Space centered in whole cell */
@@ -1012,10 +1033,10 @@ html[data-ui-lang="HR"] .ml-deploy-force-name {
 .ml-boost-card--info-base .ml-boost-heading {
   margin: 0;
   padding: 0;
-  font-size: clamp(13px, 1.55vw, 16px);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: 0.03em;
+  font-size: clamp(16px, 2vw, 21px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
   color: #fff;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
   text-align: left;
@@ -1034,13 +1055,22 @@ html[data-ui-lang="HR"] .ml-deploy-force-name {
 }
 .ml-boost-cat {
   flex: 0 0 auto;
-  font-size: clamp(10px, 1.15vw, 12px);
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  line-height: 1.1;
+  font-family: var(--font-teko, Teko, Impact, sans-serif);
+  font-size: clamp(14px, 1.75vw, 18px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
   color: #ffe08a;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
   text-transform: uppercase;
+}
+.ml-boost-pct-n {
+  font-family: var(--font-teko, Teko, Impact, sans-serif);
+  font-weight: 600;
+  font-size: 1.25em;
+  letter-spacing: 0.04em;
+  color: #ffe08a;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
 .ml-boost-terrain-line {
   display: flex;
@@ -1066,14 +1096,14 @@ html[data-ui-lang="HR"] .ml-deploy-force-name {
   pointer-events: auto;
 }
 .ml-boost-terrain-name {
-  font-size: clamp(15px, 2.1vw, 22px);
-  font-weight: 900;
+  font-size: clamp(19px, 2.7vw, 28px);
+  font-weight: 600;
   line-height: 1.05;
   color: #b56cff;
   text-shadow:
     0 0 10px rgba(160, 80, 255, 0.45),
     0 2px 4px rgba(0, 0, 0, 0.85);
-  letter-spacing: 0.01em;
+  letter-spacing: 0.04em;
   white-space: nowrap;
 }
 .ml-boost-card--info-base .ml-boost-terrain-ic {
@@ -1161,20 +1191,21 @@ html[data-ui-lang="HR"] .ml-deploy-force-name {
   flex: 0 1 auto;
 }
 .ml-boost-card--info-base .ml-boost-info-boost-main--dual .ml-boost-heading {
-  font-size: clamp(12px, 1.4vw, 15px);
+  font-size: clamp(15px, 1.85vw, 20px);
 }
 .ml-boost-card--info-base .ml-boost-info-boost-main--dual .ml-boost-pct {
   align-self: flex-start;
-  font-size: clamp(10px, 1.15vw, 12px);
+  font-size: clamp(13px, 1.5vw, 16px);
   line-height: 1.2;
 }
 .ml-boost-card--info-base .ml-boost-pct {
   text-align: left;
   margin-top: 0;
   align-self: flex-start;
-  font-size: clamp(12px, 1.45vw, 15px);
-  font-weight: 800;
+  font-size: clamp(15px, 1.85vw, 19px);
+  font-weight: 500;
   line-height: 1.15;
+  letter-spacing: 0.03em;
   color: #fff;
   /* Purple stroke ring — matches in-game BoostInfo text edge (#57026f) */
   text-shadow:
@@ -1371,21 +1402,28 @@ html[data-ui-lang="HR"] .ml-deploy-force-name {
  */
 @container ml-boost-plate (max-width: 559px) {
   .ml-boost-info-title {
-    font-size: max(9px, calc(15 * 100cqw / 560));
+    font-size: max(14px, calc(28 * 100cqw / 560));
+    letter-spacing: 0.05em;
+  }
+  .ml-boost-cat {
+    font-size: max(12px, calc(18 * 100cqw / 560));
+  }
+  .ml-boost-pct-n {
+    font-size: 1.2em;
   }
   .ml-boost-kicker,
   .ml-boost-heading {
-    font-size: max(9px, calc(16 * 100cqw / 560));
+    font-size: max(12px, calc(21 * 100cqw / 560));
   }
   .ml-boost-terrain-name {
-    font-size: max(10px, calc(22 * 100cqw / 560));
+    font-size: max(14px, calc(28 * 100cqw / 560));
   }
   .ml-boost-terrain-ic {
     width: max(12px, calc(18 * 100cqw / 560));
     height: max(12px, calc(18 * 100cqw / 560));
   }
   .ml-boost-pct {
-    font-size: max(9px, calc(15 * 100cqw / 560));
+    font-size: max(12px, calc(19 * 100cqw / 560));
     line-height: 1.15;
   }
   /* Keep desktop equalize grid; shrink the whole chip row to plate scale */
