@@ -576,7 +576,7 @@ dc_hp_remaining_crit:'남은 HP（크리티컬）',dc_hp_remaining_normal:'HP Re
 dc_in_range:'사정거리 안',dc_lb_tier:'한계돌파 단계',dc_mp_level:'MP 레벨',dc_normal_dmg:'통상 대미지',dc_off:'Off',dc_on:'On',dc_out_range:'사정거리 밖',
 dc_panel_attacker_heading:'ATTACKER',dc_panel_defender_heading:'디펜더（목표）',dc_pick_char:'캐릭터 선택',dc_pick_unit:'유닛 선택',dc_power:'PWR',dc_range:'Range',
 dc_range_check:'사정거리 확인',dc_score_attack_preset:'스코어 #{n}',dc_select_both:'공격 측과 방어 측을 선택하세요',dc_select_npc:'-- NPC 선택 --',
-dc_sheet_buff_hint:'+50% / +100% apply to unit sheet stats (HP, EN, ATK, DEF, Mobility) in the same order as options; leader % follows skill text (often except EN). Move is never sheet-buffed.',
+dc_sheet_buff_hint:'+50% / +20% / +100% apply to unit sheet stats (HP, EN, ATK, DEF, Mobility) in the same order as options; leader % follows skill text (often except EN). Move is never sheet-buffed.',
 dc_shield:'Shield',dc_squad_buff_applied:'Applied',dc_squad_buff_applied_split:'%atk +%a% · %def +%d%',dc_squad_buff_atk_def_pct:'%atk & %def +%n%',
 dc_squad_buff_atk_pct:'%atk +%n%',dc_squad_buff_def_pct:'%def +%n%',dc_squad_buff_ex_atk_pct:'EX %atk +%n%',dc_squad_buff_ex_squad_label:'EX 분대 공격력 %',
 dc_squad_buff_from_ally:'다른 공격측',dc_squad_buff_from_ex_squad:'EX 분대 공격력',dc_squad_buff_from_self:'이 공격측',dc_squad_buff_from_squad:'소대 aura',
@@ -591,7 +591,7 @@ dc_support_counter_tip:'Pilot (and MS) Support Attack/Counter MS ATK %. Many lin
 dc_support_counter_tip_disabled:'No Support Attack/Counter MS ATK % applies for this pilot + MS (ability conditions not met).',
 dc_support_counter_tip_enabled:'MS ATK % while executing 지원 공격/반격 (ability conditions for this pilot + MS). Off by default. Turn On to include the bonus.',
 dc_support_counter_title:'지원 공격/반격 — MS 공격력 %',dc_terrain:'지형 %',dc_title:'대미지 시뮬레이터',dc_toggle_grand_offensive:'대규모 공략전 보정 +100%',
-dc_toggle_master_league:'마스터 리그 보정 +50%',dc_unit_stats:'유닛 Stats',dc_vigor_dmg_bonus_sub:'+{pct}%（{label}·위 줄과 대미지에 포함）',dc_vigor_high:'강기',dc_vigor_max:'초강기',
+dc_toggle_master_league:'마스터 리그 보정 +50%',dc_toggle_ml_main:'메인 부스트 +50%',dc_toggle_ml_sub:'서브 부스트 +20%',dc_unit_stats:'유닛 Stats',dc_vigor_dmg_bonus_sub:'+{pct}%（{label}·위 줄과 대미지에 포함）',dc_vigor_high:'강기',dc_vigor_max:'초강기',
 dc_vigor_medium:'보통',dc_vigor_prefix:'텐션',dc_vigor_super:'초일격',dc_weapon:'무장',dc_wpn_level:'무장 Lv',dc_wpn_trait_custom_core:'커스텀 코어（SSP）',
 dc_wpn_trait_dist:'거리 보정',dc_wpn_trait_effects:'무장 위력（효과 가산）',dc_wpn_trait_en:'EN 보정',dc_wpn_trait_hp:'HP 보정',dc_wpn_trait_lines:'Trait:',
 dc_wpn_trait_max_applied:'max, applied automatically in 대미지',dc_wpn_trait_mp:'MP / 전투 시작 보정',
@@ -763,13 +763,13 @@ Object.assign(T.EN,{supp_combat_power:'Combat Power',supp_gacha_quote:'Obtained 
 Object.assign(T.TW,{supp_combat_power:'戰力',supp_gacha_quote:'獲得台詞'});
 Object.assign(T.HK,{supp_combat_power:'戰力',supp_gacha_quote:'獲得台詞'});
 Object.assign(T.JA,{supp_combat_power:'戦力',supp_gacha_quote:'獲得セリフ'});
-Object.assign(T.EN,{stage_map_spawn_order_toggle:'Spawn order',stage_map_spawn_order_label:'Spawn order',stage_map_reinf_wave:'Wave {n}',npc_unit_cond_targets:'Conditional Passive — buffed squad units',npc_unit_cond_target_short:'Buffed unit',feedback_title:'How was your experience on our website?',feedback_intro:'Rate each area from 1 (lowest) to 5 (highest). Your answers help us improve GGen Eternal Database.',feedback_q1_title:'Overall Experience',feedback_q1_prompt:'How would you rate your overall experience on our website?',feedback_q1_lo:'Very Poor',feedback_q1_hi:'Excellent',feedback_q2_title:'Ease of Navigation',feedback_q2_prompt:'How easy was it to find what you were looking for?',feedback_q2_lo:'Very Difficult',feedback_q2_hi:'Very Easy',feedback_q3_title:'Visual Design',feedback_q3_prompt:'How would you rate the visual design and layout of the website?',feedback_q3_lo:'Poor',feedback_q3_hi:'Excellent',feedback_q4_title:'Content Quality',feedback_q4_prompt:'How useful, clear, and relevant was the information on the website?',feedback_q4_lo:'Not Useful',feedback_q4_hi:'Extremely Useful',feedback_q5_title:'Page Loading Speed',feedback_q5_prompt:'How fast did the pages load?',feedback_q5_lo:'Very Slow',feedback_q5_hi:'Very Fast',feedback_q6_title:'Mobile Experience',feedback_q6_prompt:'How well did the website work on your mobile/tablet?',feedback_q6_lo:'Poor',feedback_q6_hi:'Excellent',feedback_q7_title:'Functionality & Reliability',feedback_q7_prompt:'Did you encounter any bugs, broken links, or technical issues?',feedback_q7_lo:'Many issues',feedback_q7_hi:'No issues at all',feedback_q8_section_title:'Tool usage',feedback_q8_damage_title:'Damage Simulator',feedback_q8_damage_prompt:'How often do you use the Damage Simulator?',feedback_q8_team_title:'Team Builder',feedback_q8_team_prompt:'How often do you use the Team Builder?',feedback_q8_lo:'Never',feedback_q8_hi:'Very often',feedback_device_label:'I visited on',feedback_device_desktop:'Desktop',feedback_device_mobile:'Mobile',feedback_device_tablet:'Tablet',feedback_liked_label:'What did you like most about the website?',feedback_improve_label:'What new features would you like to see implemented?',feedback_submit:'Submit feedback',feedback_submitting:'Sending…',feedback_success:'Thank you — your feedback was submitted.',feedback_err_required:'Please rate every question from 1 to 5.',feedback_err_submit:'Could not submit feedback. Please try again later.',feedback_err_rate_limit:'You already submitted feedback recently. Please try again later.',feedback_privacy_note:'Anonymous feedback only — no account required.',feedback_close:'Close',tb_front_deploy:'Front Deployment',tb_rear_deploy:'Rear Deployment',tb_squad1:'Squad 1',tb_squad2:'Squad 2',tb_op_label:'OP',tb_option_part:'Option Part',tb_op_swap:'Change option part',tb_op_clear:'Clear',tb_pick_pilot_unit:'Choose pilot for this unit',tb_stat_normal:'Normal',tb_stat_sp:'SP',tb_stat_ssp:'SSP',tb_change_unit:'Change unit',tb_supp_level_adjust:'Adjust',tb_supp_level_slider:'Supporter level from 1 to 100 (drag to match your game)',tb_copy_link:'Copy code',tb_link_copied:'Copied!',tb_code_empty:'Add a unit or supporter first.',tb_code_fail:'That code did not load a formation.',tb_screenshot:'Save screenshot',tb_screenshot_fail:'Could not save screenshot',tb_formation_modal_title:'Formation',tb_option_parts_used:'Option parts in use',tb_squad_name_ph:'Squad name (optional)',tb_clear_supporter:'Clear supporter',tb_clear_squad:'Clear squad (units & pilots)',tb_clear_formation_slot:'Clear',tb_formation_name_placeholder:'Name, or paste a code',tb_master_league:'Master League Buff +50%',tb_grand_offensive:'Grand Offensive Buff +100%',dc_toggle_master_league:'Master League Buff +50%',dc_toggle_grand_offensive:'Grand Offensive Buff +100%',dc_sheet_buff_hint:'+50% / +100% apply to unit sheet stats (HP, EN, ATK, DEF, Mobility) in the same order as options; leader % follows skill text (often except EN). Move is never sheet-buffed.',dc_squad_buff_section:'Squad buff',dc_squad_cond_label:'Squad conditions',dc_squad_cond_tip:'Manual % for EX / unit passives that scale with allies in the same squad (including yourself). Team Builder applies this automatically from tags. Default on pick is the maximum the ability allows.',dc_squad_cond_manual_tip:'No auto binding for this pilot+unit pair: enter a % to model squad bonuses (ATK-only, max 1000%).',dc_squad_cond_flat_ad_chk:'Apply +%n% MS ATK & DEF',dc_squad_cond_flat_ad_tip:'Flat MS ATK/DEF % in the same bucket as Squad conditions — on when this unit meets the passive receiver tags (e.g. NT-D).',dc_def_npc_squad_buff:'NPC squad buff',dc_def_npc_squad_buff_tip:'When off, strips MS bonuses from other map NPCs’ squad-wide / all-units passives only. This unit’s own abilities stay (including “squad” lines on this MS or pilot). Applies to HP, EN, ATK, DEF, Mobility, and Move in the panel and in damage / hit rate. Pilot stat cards use this pilot’s passives only.',
+Object.assign(T.EN,{stage_map_spawn_order_toggle:'Spawn order',stage_map_spawn_order_label:'Spawn order',stage_map_reinf_wave:'Wave {n}',npc_unit_cond_targets:'Conditional Passive — buffed squad units',npc_unit_cond_target_short:'Buffed unit',feedback_title:'How was your experience on our website?',feedback_intro:'Rate each area from 1 (lowest) to 5 (highest). Your answers help us improve GGen Eternal Database.',feedback_q1_title:'Overall Experience',feedback_q1_prompt:'How would you rate your overall experience on our website?',feedback_q1_lo:'Very Poor',feedback_q1_hi:'Excellent',feedback_q2_title:'Ease of Navigation',feedback_q2_prompt:'How easy was it to find what you were looking for?',feedback_q2_lo:'Very Difficult',feedback_q2_hi:'Very Easy',feedback_q3_title:'Visual Design',feedback_q3_prompt:'How would you rate the visual design and layout of the website?',feedback_q3_lo:'Poor',feedback_q3_hi:'Excellent',feedback_q4_title:'Content Quality',feedback_q4_prompt:'How useful, clear, and relevant was the information on the website?',feedback_q4_lo:'Not Useful',feedback_q4_hi:'Extremely Useful',feedback_q5_title:'Page Loading Speed',feedback_q5_prompt:'How fast did the pages load?',feedback_q5_lo:'Very Slow',feedback_q5_hi:'Very Fast',feedback_q6_title:'Mobile Experience',feedback_q6_prompt:'How well did the website work on your mobile/tablet?',feedback_q6_lo:'Poor',feedback_q6_hi:'Excellent',feedback_q7_title:'Functionality & Reliability',feedback_q7_prompt:'Did you encounter any bugs, broken links, or technical issues?',feedback_q7_lo:'Many issues',feedback_q7_hi:'No issues at all',feedback_q8_section_title:'Tool usage',feedback_q8_damage_title:'Damage Simulator',feedback_q8_damage_prompt:'How often do you use the Damage Simulator?',feedback_q8_team_title:'Team Builder',feedback_q8_team_prompt:'How often do you use the Team Builder?',feedback_q8_lo:'Never',feedback_q8_hi:'Very often',feedback_device_label:'I visited on',feedback_device_desktop:'Desktop',feedback_device_mobile:'Mobile',feedback_device_tablet:'Tablet',feedback_liked_label:'What did you like most about the website?',feedback_improve_label:'What new features would you like to see implemented?',feedback_submit:'Submit feedback',feedback_submitting:'Sending…',feedback_success:'Thank you — your feedback was submitted.',feedback_err_required:'Please rate every question from 1 to 5.',feedback_err_submit:'Could not submit feedback. Please try again later.',feedback_err_rate_limit:'You already submitted feedback recently. Please try again later.',feedback_privacy_note:'Anonymous feedback only — no account required.',feedback_close:'Close',tb_front_deploy:'Front Deployment',tb_rear_deploy:'Rear Deployment',tb_squad1:'Squad 1',tb_squad2:'Squad 2',tb_op_label:'OP',tb_option_part:'Option Part',tb_op_swap:'Change option part',tb_op_clear:'Clear',tb_pick_pilot_unit:'Choose pilot for this unit',tb_stat_normal:'Normal',tb_stat_sp:'SP',tb_stat_ssp:'SSP',tb_change_unit:'Change unit',tb_supp_level_adjust:'Adjust',tb_supp_level_slider:'Supporter level from 1 to 100 (drag to match your game)',tb_copy_link:'Copy code',tb_link_copied:'Copied!',tb_code_empty:'Add a unit or supporter first.',tb_code_fail:'That code did not load a formation.',tb_screenshot:'Save screenshot',tb_screenshot_fail:'Could not save screenshot',tb_formation_modal_title:'Formation',tb_option_parts_used:'Option parts in use',tb_squad_name_ph:'Squad name (optional)',tb_clear_supporter:'Clear supporter',tb_clear_squad:'Clear squad (units & pilots)',tb_clear_formation_slot:'Clear',tb_formation_name_placeholder:'Name, or paste a code',tb_master_league:'Master League Buff +50%',tb_grand_offensive:'Grand Offensive Buff +100%',dc_toggle_master_league:'Master League Buff +50%',dc_toggle_ml_main:'ML main buffs +50%',dc_toggle_ml_sub:'ML sub buff +20%',dc_toggle_grand_offensive:'Grand Offensive Buff +100%',dc_sheet_buff_hint:'+50% / +20% / +100% apply to unit sheet stats (HP, EN, ATK, DEF, Mobility) in the same order as options; leader % follows skill text (often except EN). Move is never sheet-buffed.',dc_squad_buff_section:'Squad buff',dc_squad_cond_label:'Squad conditions',dc_squad_cond_tip:'Manual % for EX / unit passives that scale with allies in the same squad (including yourself). Team Builder applies this automatically from tags. Default on pick is the maximum the ability allows.',dc_squad_cond_manual_tip:'No auto binding for this pilot+unit pair: enter a % to model squad bonuses (ATK-only, max 1000%).',dc_squad_cond_flat_ad_chk:'Apply +%n% MS ATK & DEF',dc_squad_cond_flat_ad_tip:'Flat MS ATK/DEF % in the same bucket as Squad conditions — on when this unit meets the passive receiver tags (e.g. NT-D).',dc_def_npc_squad_buff:'NPC squad buff',dc_def_npc_squad_buff_tip:'When off, strips MS bonuses from other map NPCs’ squad-wide / all-units passives only. This unit’s own abilities stay (including “squad” lines on this MS or pilot). Applies to HP, EN, ATK, DEF, Mobility, and Move in the panel and in damage / hit rate. Pilot stat cards use this pilot’s passives only.',
 dc_def_npc_map_bonuses:'NPC squad buff',dc_def_npc_map_bonuses_tip:'When off, strips MS bonuses from other map NPCs’ squad-wide / all-units passives only. This unit’s own abilities stay (including “squad” lines on this MS or pilot). Applies to HP, EN, ATK, DEF, Mobility, and Move in the panel and in damage / hit rate. Pilot stat cards use this pilot’s passives only.',tb_stats_hint_squad:' Squad tag passives (ATK stack or ATK+DEF) are applied from your formation when tags match.',dc_wpn_trait_effects:'Weapon power from effects',dc_wpn_trait_dist:'Distance scaling',dc_wpn_trait_custom_core:'Custom Core (SSP)',dc_wpn_trait_hp:'HP scaling',dc_wpn_trait_mp:'MP / battle-start scaling',dc_wpn_trait_en:'EN scaling',dc_wpn_trait_max_applied:'max, applied automatically in damage',dc_wpn_trait_ssp_hint:'Turn on SSP (unit mode) to apply Custom Core weapon effect lines.',dc_wpn_trait_lines:'Trait:',dc_wpn_trait_override_note:'Final weapon power override is on; breakdown below is the auto trait math (not used for damage).',unit_filter_weapon_range_nm_ssp_ex_only:'SSP/EX Only',unit_filter_weapon_range_nm_ssp_ex_all:'SSP/EX Only All Ranges',unit_filter_map_weapon_range:'MAP Weapon',unit_filter_map_weapon_range_all:'All MAP Weapon',unit_filter_map_weapon_range_multi:'{n} MAP Weapon',unit_filter_mwrt_none:'All',unit_filter_mwrt_around_myself:'Self-Type',unit_filter_mwrt_impact_range:'Target-Type',unit_filter_mwrt_specify_direction:'Direction-Type',unit_filter_mwrt_moving_attack:'Dir. Mob.-Type',unit_filter_mwrt_whole_map:'Whole Map',unit_filter_mwrt_fixed_position:'Fixed Position'});
-Object.assign(T.TW,{stage_map_spawn_order_toggle:'出生順序',stage_map_spawn_order_label:'出生順序',stage_map_reinf_wave:'增援 {n}',tb_front_deploy:'前衛配置',tb_rear_deploy:'後衛部署',tb_squad1:'小隊 1',tb_squad2:'小隊 2',tb_op_label:'OP',tb_option_part:'選擇性零件',tb_op_swap:'更換選擇性零件',tb_op_clear:'移除',tb_pick_pilot_unit:'選擇此單位的駕駛員',tb_stat_normal:'一般',tb_stat_sp:'SP',tb_stat_ssp:'SSP',tb_change_unit:'更換單位',tb_supp_level_adjust:'調整',tb_supp_level_slider:'支援人員等級 1–100（拖曳以配合遊戲內等級）',tb_copy_link:'複製代碼',tb_link_copied:'已複製！',tb_code_empty:'請先配置單位或支援人員。',tb_code_fail:'這個代碼無法讀取編成。',tb_screenshot:'儲存截圖',tb_screenshot_fail:'無法儲存截圖',tb_formation_modal_title:'編成',tb_option_parts_used:'使用的選擇性零件',tb_squad_name_ph:'小隊名稱（選填）',tb_clear_supporter:'清除支援人員',tb_clear_squad:'清除小隊（單位與駕駛員）',tb_clear_formation_slot:'清除',tb_formation_name_placeholder:'編成名稱，或貼上代碼',tb_master_league:'大師聯盟補正 +50%',tb_grand_offensive:'大規模攻略戰補正 +100%',dc_toggle_master_league:'大師聯盟補正 +50%',dc_toggle_grand_offensive:'大規模攻略戰補正 +100%',dc_sheet_buff_hint:'+50%／+100% 套用於單位面板數值（HP、EN、攻擊力、守備力、機動力），計算順序與改造相同；隊長％依技能文（常不含 EN）。移動力不套用面板補正。',dc_squad_buff_section:'小隊加成',dc_squad_cond_label:'小隊條件',dc_squad_cond_tip:'因應「同小隊」條件而變動的 EX／單位被動加成（含自身）。編隊頁會依標籤自動計算。選擇單位後預設為該能力允許的最大值。',dc_squad_cond_manual_tip:'此駕駛員＋單位無法自動套用：請手動輸入 %（僅攻擊，最高 1000%）。',dc_squad_cond_flat_ad_chk:'套用 +%n% 單位攻防',dc_squad_cond_flat_ad_tip:'與「小隊條件」％相同計算；依被動接收標籤（例 NT‑D）套用。',dc_def_npc_squad_buff:'NPC 小隊加成',dc_def_npc_squad_buff_tip:'關閉時只移除「其他地圖敵方」的小隊／己方全體類被動帶來的 MS 加成；此單位與其駕駛員自己的被動保留（含此單位上的「小隊」敘述）。影響 HP、EN、攻擊力、守備力、機動力、移動力的顯示與損傷／命中。駕駛員面板仍僅依該駕駛員被動。',
+Object.assign(T.TW,{stage_map_spawn_order_toggle:'出生順序',stage_map_spawn_order_label:'出生順序',stage_map_reinf_wave:'增援 {n}',tb_front_deploy:'前衛配置',tb_rear_deploy:'後衛部署',tb_squad1:'小隊 1',tb_squad2:'小隊 2',tb_op_label:'OP',tb_option_part:'選擇性零件',tb_op_swap:'更換選擇性零件',tb_op_clear:'移除',tb_pick_pilot_unit:'選擇此單位的駕駛員',tb_stat_normal:'一般',tb_stat_sp:'SP',tb_stat_ssp:'SSP',tb_change_unit:'更換單位',tb_supp_level_adjust:'調整',tb_supp_level_slider:'支援人員等級 1–100（拖曳以配合遊戲內等級）',tb_copy_link:'複製代碼',tb_link_copied:'已複製！',tb_code_empty:'請先配置單位或支援人員。',tb_code_fail:'這個代碼無法讀取編成。',tb_screenshot:'儲存截圖',tb_screenshot_fail:'無法儲存截圖',tb_formation_modal_title:'編成',tb_option_parts_used:'使用的選擇性零件',tb_squad_name_ph:'小隊名稱（選填）',tb_clear_supporter:'清除支援人員',tb_clear_squad:'清除小隊（單位與駕駛員）',tb_clear_formation_slot:'清除',tb_formation_name_placeholder:'編成名稱，或貼上代碼',tb_master_league:'大師聯盟補正 +50%',tb_grand_offensive:'大規模攻略戰補正 +100%',dc_toggle_master_league:'大師聯盟補正 +50%',dc_toggle_ml_main:'主要增幅 +50%',dc_toggle_ml_sub:'次要增幅 +20%',dc_toggle_grand_offensive:'大規模攻略戰補正 +100%',dc_sheet_buff_hint:'+50%／+20%／+100% 套用於單位面板數值（HP、EN、攻擊力、守備力、機動力），計算順序與改造相同；隊長％依技能文（常不含 EN）。移動力不套用面板補正。',dc_squad_buff_section:'小隊加成',dc_squad_cond_label:'小隊條件',dc_squad_cond_tip:'因應「同小隊」條件而變動的 EX／單位被動加成（含自身）。編隊頁會依標籤自動計算。選擇單位後預設為該能力允許的最大值。',dc_squad_cond_manual_tip:'此駕駛員＋單位無法自動套用：請手動輸入 %（僅攻擊，最高 1000%）。',dc_squad_cond_flat_ad_chk:'套用 +%n% 單位攻防',dc_squad_cond_flat_ad_tip:'與「小隊條件」％相同計算；依被動接收標籤（例 NT‑D）套用。',dc_def_npc_squad_buff:'NPC 小隊加成',dc_def_npc_squad_buff_tip:'關閉時只移除「其他地圖敵方」的小隊／己方全體類被動帶來的 MS 加成；此單位與其駕駛員自己的被動保留（含此單位上的「小隊」敘述）。影響 HP、EN、攻擊力、守備力、機動力、移動力的顯示與損傷／命中。駕駛員面板仍僅依該駕駛員被動。',
 dc_def_npc_map_bonuses:'NPC 小隊加成',dc_def_npc_map_bonuses_tip:'關閉時只移除「其他地圖敵方」的小隊／己方全體類被動帶來的 MS 加成；此單位與其駕駛員自己的被動保留（含此單位上的「小隊」敘述）。影響 HP、EN、攻擊力、守備力、機動力、移動力的顯示與損傷／命中。駕駛員面板仍僅依該駕駛員被動。',tb_stats_hint_squad:' 符合標籤的小隊被動（攻擊力堆疊或攻擊力+守備力）會依編隊自動套用。',dc_wpn_trait_effects:'武裝威力（效果加成）',dc_wpn_trait_dist:'距離加成',dc_wpn_trait_custom_core:'自訂核心（SSP）',dc_wpn_trait_hp:'依剩餘 HP',dc_wpn_trait_mp:'依 MP／戰鬥開始',dc_wpn_trait_en:'依剩餘 EN',dc_wpn_trait_max_applied:'已套用上限（損傷計算）',dc_wpn_trait_ssp_hint:'請在上方將單位模式切換為 SSP，以套用自訂核心武裝效果。',dc_wpn_trait_lines:'特性：',dc_wpn_trait_override_note:'已設定最終武裝威力；下列為自動解析的效果加總（損傷計算未使用）。',unit_filter_weapon_range_nm_ssp_ex_only:'僅 SSP/EX',unit_filter_weapon_range_nm_ssp_ex_all:'僅 SSP/EX 全部射程',unit_filter_map_weapon_range:'MAP兵器',unit_filter_map_weapon_range_all:'全部MAP兵器',unit_filter_map_weapon_range_multi:'MAP兵器 {n}種',unit_filter_mwrt_none:'全部',unit_filter_mwrt_around_myself:'自機中心型',unit_filter_mwrt_impact_range:'指定彈著點型',unit_filter_mwrt_specify_direction:'指定方向型',unit_filter_mwrt_moving_attack:'指定方向移動型',unit_filter_mwrt_whole_map:'全地圖',unit_filter_mwrt_fixed_position:'固定位置'});
-Object.assign(T.HK,{stage_map_reinf_wave:'增援 {n}',tb_front_deploy:'前衛配置',tb_rear_deploy:'後衛配置',tb_squad1:'小隊 1',tb_squad2:'小隊 2',tb_op_label:'OP',tb_option_part:'選擇性零件',tb_op_swap:'更換選擇性零件',tb_op_clear:'移除',tb_pick_pilot_unit:'選擇此單位的駕駛員',tb_stat_normal:'一般',tb_stat_sp:'SP',tb_stat_ssp:'SSP',tb_change_unit:'更換單位',tb_supp_level_adjust:'調整',tb_supp_level_slider:'支援人員等級 1–100（拖曳以配合遊戲內等級）',tb_copy_link:'複製代碼',tb_link_copied:'已複製！',tb_code_empty:'請先配置單位或支援人員。',tb_code_fail:'這個代碼無法讀取編成。',tb_screenshot:'儲存截圖',tb_screenshot_fail:'無法儲存截圖',tb_formation_modal_title:'編成',tb_option_parts_used:'使用的選擇性零件',tb_squad_name_ph:'小隊名稱（選填）',tb_clear_supporter:'清除支援人員',tb_clear_squad:'清除小隊（單位與駕駛員）',tb_clear_formation_slot:'清除',tb_formation_name_placeholder:'編成名稱，或貼上代碼',tb_master_league:'大師聯盟補正 +50%',tb_grand_offensive:'大規模攻略戰補正 +100%',dc_toggle_master_league:'大師聯盟補正 +50%',dc_toggle_grand_offensive:'大規模攻略戰補正 +100%',dc_sheet_buff_hint:'+50%／+100% 套用於單位面板數值（HP、EN、攻擊力、守備力、機動力），計算順序與改造相同；隊長％依技能文（常不含 EN）。移動力不套用面板補正。',dc_squad_buff_section:'小隊加成',dc_squad_cond_label:'小隊條件',dc_squad_cond_tip:'因應「同小隊」條件而變動的 EX／單位被動加成（含自身）。編隊頁會依標籤自動計算。選擇單位後預設為該能力允許的最大值。',dc_squad_cond_manual_tip:'此駕駛員＋單位無法自動套用：請手動輸入 %（僅攻擊，最高 1000%）。',dc_squad_cond_flat_ad_chk:'套用 +%n% 單位攻防',dc_squad_cond_flat_ad_tip:'與「小隊條件」％相同計算；依被動接收標籤（例 NT‑D）套用。',dc_def_npc_squad_buff:'NPC 小隊加成',dc_def_npc_squad_buff_tip:'關閉時只移除「其他地圖敵方」的小隊／己方全體類被動帶來的 MS 加成；此單位與其駕駛員自己的被動保留（含此單位上的「小隊」敘述）。影響 HP、EN、攻擊力、守備力、機動力、移動力的顯示與損傷／命中。駕駛員面板仍僅依該駕駛員被動。',
+Object.assign(T.HK,{stage_map_reinf_wave:'增援 {n}',tb_front_deploy:'前衛配置',tb_rear_deploy:'後衛配置',tb_squad1:'小隊 1',tb_squad2:'小隊 2',tb_op_label:'OP',tb_option_part:'選擇性零件',tb_op_swap:'更換選擇性零件',tb_op_clear:'移除',tb_pick_pilot_unit:'選擇此單位的駕駛員',tb_stat_normal:'一般',tb_stat_sp:'SP',tb_stat_ssp:'SSP',tb_change_unit:'更換單位',tb_supp_level_adjust:'調整',tb_supp_level_slider:'支援人員等級 1–100（拖曳以配合遊戲內等級）',tb_copy_link:'複製代碼',tb_link_copied:'已複製！',tb_code_empty:'請先配置單位或支援人員。',tb_code_fail:'這個代碼無法讀取編成。',tb_screenshot:'儲存截圖',tb_screenshot_fail:'無法儲存截圖',tb_formation_modal_title:'編成',tb_option_parts_used:'使用的選擇性零件',tb_squad_name_ph:'小隊名稱（選填）',tb_clear_supporter:'清除支援人員',tb_clear_squad:'清除小隊（單位與駕駛員）',tb_clear_formation_slot:'清除',tb_formation_name_placeholder:'編成名稱，或貼上代碼',tb_master_league:'大師聯盟補正 +50%',tb_grand_offensive:'大規模攻略戰補正 +100%',dc_toggle_master_league:'大師聯盟補正 +50%',dc_toggle_ml_main:'主要增幅 +50%',dc_toggle_ml_sub:'次要增幅 +20%',dc_toggle_grand_offensive:'大規模攻略戰補正 +100%',dc_sheet_buff_hint:'+50%／+20%／+100% 套用於單位面板數值（HP、EN、攻擊力、守備力、機動力），計算順序與改造相同；隊長％依技能文（常不含 EN）。移動力不套用面板補正。',dc_squad_buff_section:'小隊加成',dc_squad_cond_label:'小隊條件',dc_squad_cond_tip:'因應「同小隊」條件而變動的 EX／單位被動加成（含自身）。編隊頁會依標籤自動計算。選擇單位後預設為該能力允許的最大值。',dc_squad_cond_manual_tip:'此駕駛員＋單位無法自動套用：請手動輸入 %（僅攻擊，最高 1000%）。',dc_squad_cond_flat_ad_chk:'套用 +%n% 單位攻防',dc_squad_cond_flat_ad_tip:'與「小隊條件」％相同計算；依被動接收標籤（例 NT‑D）套用。',dc_def_npc_squad_buff:'NPC 小隊加成',dc_def_npc_squad_buff_tip:'關閉時只移除「其他地圖敵方」的小隊／己方全體類被動帶來的 MS 加成；此單位與其駕駛員自己的被動保留（含此單位上的「小隊」敘述）。影響 HP、EN、攻擊力、守備力、機動力、移動力的顯示與損傷／命中。駕駛員面板仍僅依該駕駛員被動。',
 dc_def_npc_map_bonuses:'NPC 小隊加成',dc_def_npc_map_bonuses_tip:'關閉時只移除「其他地圖敵方」的小隊／己方全體類被動帶來的 MS 加成；此單位與其駕駛員自己的被動保留（含此單位上的「小隊」敘述）。影響 HP、EN、攻擊力、守備力、機動力、移動力的顯示與損傷／命中。駕駛員面板仍僅依該駕駛員被動。',tb_stats_hint_squad:' 符合標籤的小隊被動（攻擊力堆疊或攻擊力+守備力）會依編隊自動套用。',dc_wpn_trait_effects:'武裝威力（效果加成）',dc_wpn_trait_dist:'距離加成',dc_wpn_trait_custom_core:'自訂核心（SSP）',dc_wpn_trait_hp:'依剩餘 HP',dc_wpn_trait_mp:'依 MP／戰鬥開始',dc_wpn_trait_en:'依剩餘 EN',dc_wpn_trait_max_applied:'已套用上限（損傷計算）',dc_wpn_trait_ssp_hint:'請在上方將單位模式切換為 SSP，以套用自訂核心武裝效果。',dc_wpn_trait_lines:'特性：',dc_wpn_trait_override_note:'已設定最終武裝威力；下列為自動解析的效果加總（損傷計算未使用）。',unit_filter_weapon_range_nm_ssp_ex_only:'僅 SSP/EX',unit_filter_weapon_range_nm_ssp_ex_all:'僅 SSP/EX 全部射程',unit_filter_map_weapon_range:'MAP兵器',unit_filter_map_weapon_range_all:'全部MAP兵器',unit_filter_map_weapon_range_multi:'MAP兵器 {n}種',unit_filter_mwrt_none:'全部',unit_filter_mwrt_around_myself:'自機中心型',unit_filter_mwrt_impact_range:'指定彈著點型',unit_filter_mwrt_specify_direction:'指定方向型',unit_filter_mwrt_moving_attack:'指定方向移動型',unit_filter_mwrt_whole_map:'全地圖',unit_filter_mwrt_fixed_position:'固定位置'});
-Object.assign(T.JA,{tb_front_deploy:'前衛配置',tb_rear_deploy:'後衛配置',tb_squad1:'分隊1',tb_squad2:'分隊2',tb_op_label:'OP',tb_option_part:'オプションパーツ',tb_op_swap:'オプションパーツを変更',tb_op_clear:'解除',tb_pick_pilot_unit:'このユニットのパイロットを選択',tb_stat_normal:'通常',tb_stat_sp:'SP',tb_stat_ssp:'SSP',tb_change_unit:'ユニット変更',tb_supp_level_adjust:'変更',tb_supp_level_slider:'サポーターのレベルを 1～100 で変更（ゲームに合わせて調整）',tb_copy_link:'コードをコピー',tb_link_copied:'コピーしました',tb_code_empty:'ユニットかサポーターを配置してください。',tb_code_fail:'このコードでは編成を読み込めませんでした。',tb_screenshot:'画像を保存',tb_screenshot_fail:'スクリーンショットに失敗しました',tb_formation_modal_title:'編成',tb_option_parts_used:'使用中のオプションパーツ',tb_squad_name_ph:'分隊名（任意）',tb_clear_supporter:'サポーターを解除',tb_clear_squad:'分隊を空にする（ユニット・パイロット）',tb_clear_formation_slot:'クリア',tb_formation_name_placeholder:'編成名、またはコード',tb_master_league:'マスターリーグ補正 +50%',tb_grand_offensive:'グランド攻勢補正 +100%',dc_toggle_master_league:'マスターリーグ補正 +50%',dc_toggle_grand_offensive:'グランド攻勢補正 +100%',dc_sheet_buff_hint:'+50%／+100%はユニットの基礎ステータス（HP・EN・攻撃力・防御力・機動力）に適用（OPと同じ計算順）。リーダー％はスキル文に従い（EN除外が多い）。移動力には適用されません。',dc_squad_buff_section:'分隊補正',dc_squad_cond_label:'分隊条件',dc_squad_cond_tip:'同部隊の味方（自身を含む）のタグで変動するEX／ユニット被動の%を手動入力します。チーム編成ではタグ一致で自動計算。選択直後は能力の上限が既定値です。',dc_squad_cond_manual_tip:'自動判定できない組み合わせ：分隊補正を手動で入力（攻撃力のみ、最大1000%）。',dc_squad_cond_flat_ad_chk:'ユニット攻撃力・防御力 +%n%',dc_squad_cond_flat_ad_tip:'「分隊条件」と同じ枠での扁平補正。受動の付与標準（NT-D など）を満たす機体のみ。',dc_def_npc_squad_buff:'NPC分隊バフ',dc_def_npc_squad_buff_tip:'オフにすると、マップ上の「他の敵NPC」が付与する分隊／味方全体系のMS%加算だけを外します。この機体・搭乗パイロット自身のパッシブ（この機体側の「分隊」表現を含む）は残ります。HP・EN・攻撃力・防御力・機動力・移動力の表示とダメージ／命中に反映。パイロット欄は従来どおり当該パイロットのパッシブのみ。',
+Object.assign(T.JA,{tb_front_deploy:'前衛配置',tb_rear_deploy:'後衛配置',tb_squad1:'分隊1',tb_squad2:'分隊2',tb_op_label:'OP',tb_option_part:'オプションパーツ',tb_op_swap:'オプションパーツを変更',tb_op_clear:'解除',tb_pick_pilot_unit:'このユニットのパイロットを選択',tb_stat_normal:'通常',tb_stat_sp:'SP',tb_stat_ssp:'SSP',tb_change_unit:'ユニット変更',tb_supp_level_adjust:'変更',tb_supp_level_slider:'サポーターのレベルを 1～100 で変更（ゲームに合わせて調整）',tb_copy_link:'コードをコピー',tb_link_copied:'コピーしました',tb_code_empty:'ユニットかサポーターを配置してください。',tb_code_fail:'このコードでは編成を読み込めませんでした。',tb_screenshot:'画像を保存',tb_screenshot_fail:'スクリーンショットに失敗しました',tb_formation_modal_title:'編成',tb_option_parts_used:'使用中のオプションパーツ',tb_squad_name_ph:'分隊名（任意）',tb_clear_supporter:'サポーターを解除',tb_clear_squad:'分隊を空にする（ユニット・パイロット）',tb_clear_formation_slot:'クリア',tb_formation_name_placeholder:'編成名、またはコード',tb_master_league:'マスターリーグ補正 +50%',tb_grand_offensive:'グランド攻勢補正 +100%',dc_toggle_master_league:'マスターリーグ補正 +50%',dc_toggle_ml_main:'Main Boost +50%',dc_toggle_ml_sub:'Sub Boost +20%',dc_toggle_grand_offensive:'グランド攻勢補正 +100%',dc_sheet_buff_hint:'+50%／+20%／+100%はユニットの基礎ステータス（HP・EN・攻撃力・防御力・機動力）に適用（OPと同じ計算順）。リーダー％はスキル文に従い（EN除外が多い）。移動力には適用されません。',dc_squad_buff_section:'分隊補正',dc_squad_cond_label:'分隊条件',dc_squad_cond_tip:'同部隊の味方（自身を含む）のタグで変動するEX／ユニット被動の%を手動入力します。チーム編成ではタグ一致で自動計算。選択直後は能力の上限が既定値です。',dc_squad_cond_manual_tip:'自動判定できない組み合わせ：分隊補正を手動で入力（攻撃力のみ、最大1000%）。',dc_squad_cond_flat_ad_chk:'ユニット攻撃力・防御力 +%n%',dc_squad_cond_flat_ad_tip:'「分隊条件」と同じ枠での扁平補正。受動の付与標準（NT-D など）を満たす機体のみ。',dc_def_npc_squad_buff:'NPC分隊バフ',dc_def_npc_squad_buff_tip:'オフにすると、マップ上の「他の敵NPC」が付与する分隊／味方全体系のMS%加算だけを外します。この機体・搭乗パイロット自身のパッシブ（この機体側の「分隊」表現を含む）は残ります。HP・EN・攻撃力・防御力・機動力・移動力の表示とダメージ／命中に反映。パイロット欄は従来どおり当該パイロットのパッシブのみ。',
 dc_def_npc_map_bonuses:'NPC分隊バフ',dc_def_npc_map_bonuses_tip:'オフにすると、マップ上の「他の敵NPC」が付与する分隊／味方全体系のMS%加算だけを外します。この機体・搭乗パイロット自身のパッシブ（この機体側の「分隊」表現を含む）は残ります。HP・EN・攻撃力・防御力・機動力・移動力の表示とダメージ／命中に反映。パイロット欄は従来どおり当該パイロットのパッシブのみ。',tb_stats_hint_squad:' タグが一致する分隊被動（攻撃力の積み上げまたは攻撃力＋防御力）は編成から自動反映されます。',dc_wpn_trait_effects:'武装威力（効果による加算）',dc_wpn_trait_dist:'距離による加算',dc_wpn_trait_custom_core:'カスタムコア（SSP）',dc_wpn_trait_hp:'残りHPによる加算',dc_wpn_trait_mp:'MP／戦闘開始時による加算',dc_wpn_trait_en:'残りENによる加算',dc_wpn_trait_max_applied:'上限まで自動反映（ダメージ計算）',dc_wpn_trait_ssp_hint:'カスタムコアの武装効果を反映するには、上の機体モードをSSPにしてください。',dc_wpn_trait_lines:'特性：',dc_wpn_trait_override_note:'最終武装威力を上書き中です。以下は自動計算の特効内訳（ダメージには反映されません）。',unit_filter_weapon_range_nm_ssp_ex_only:'SSP/EXのみ',unit_filter_weapon_range_nm_ssp_ex_all:'SSP/EXのみ 全射程',unit_filter_map_weapon_range:'MAP兵器',unit_filter_map_weapon_range_all:'全てのMAP兵器',unit_filter_map_weapon_range_multi:'MAP兵器 {n}種類',unit_filter_mwrt_none:'すべて',unit_filter_mwrt_around_myself:'自機中心型',unit_filter_mwrt_impact_range:'着弾指定型',unit_filter_mwrt_specify_direction:'方向指定型',unit_filter_mwrt_moving_attack:'方向指定移動型',unit_filter_mwrt_whole_map:'マップ全体',unit_filter_mwrt_fixed_position:'固定位置'});
 Object.assign(T.TW,{npc_unit_cond_targets:'條件被動 — 加成對象單位',npc_unit_cond_target_short:'加成單位',schedule_shell_flag:'NPC／未排程'});
 Object.assign(T.HK,{npc_unit_cond_targets:'條件被動 — 加成對象單位',npc_unit_cond_target_short:'加成單位',schedule_shell_flag:'NPC／未排程'});
@@ -987,7 +987,7 @@ if(T.JA)Object.assign(T.JA,{bh_title:'ユニット/キャラクター調整',bh_
 Object.assign(T.KR,{bh_title:'유닛/캐릭터 조정',bh_filter_all:'전체',bh_filter_units:'유닛',bh_filter_chars:'캐릭터',bh_filter_supps:'서포터',bh_empty:'성능 조정 기록이 아직 없습니다.',bh_select_date:'날짜 선택',bh_note:'성능 조정만 표시합니다（신규 캐릭터/유닛·새 무장 슬롯 제외）.',bh_caution_title:'주의 사항',bh_caution_ur:'각 UR 유닛의 스테이터스는 최대 한계 돌파/LV 최대치 상태의 스테이터스입니다.',bh_caution_ssr:'각 SSR 이하 유닛의 스테이터스는 최대 한계 돌파/LV 최대치(SP화) 상태의 스테이터스입니다.',bh_stats:'스테이터스',bh_abilities:'어빌리티',bh_weapons:'무장',bh_weapon_status:'무장 수치',bh_tags:'태그',bh_skills:'스킬',bh_weapon_move_after:'사용 후 이동 가능',bh_map_effect_range:'MAP 효과 범위',bh_map_cells:'{n}칸',bh_weapon_attr:'무장 속성',bh_weapon_attack_type:'무장 타입',bh_global_rules:'전투 규칙',bh_previous:'조정 전',bh_adjusted:'조정 후',});
 T.HR=T.KR;
 
-const S={lang:'EN',languages:[],currentTab:'characters',listView:{characters:'grid',units:'grid',supporters:'grid',stages:'grid',modifications:'grid'},characters:{page:1,sort:'rarity',dir:'desc',q:'',sortPriority:[]},units:{page:1,sort:'rarity',dir:'desc',q:'',sortPriority:[]},supporters:{page:1,sort:'rarity',dir:'desc',q:''},stages:{page:1,q:'',difficultyFilter:'ALL',sort:'stage_number',dir:'asc',source:'eternal',challengeSeries:'ALL'},modifications:{page:1,sort:'rarity',dir:'desc',q:'',effectFilter:'ALL'},_modEffectFilterIcons:null,ft:null,currentDetailData:null,currentDetailType:null,conditionalPassiveActive:false,pilotConditionalPassiveActive:false,pilotCondCharData:null,_pilotCondCharFetchId:null,_pilotCondCharInflight:null,pilotCondStackCount:0,unitCondStackCount:0,unitHpAtkTierIndex:0,unitDamageTakenDefStacks:0,charSuperchargedExTier:0,spActive:false,sspActive:false,ultAltActive:false,panelSspRf:10,_tagRarityFilter:'ALL',_tagAcqFilter:'ALL',_tagTargetType:'unit',_tagModalMode:'tags',_seriesModalSid:'',_seriesModalName:'',_currentTagStr:'',_currentTagOp:'and',currentLbTier:3,currentWeaponLevels:{},stageMapExpanded:false,stageMapZoom:1,stageMapAutoFit:true,stageMapReinforcementOnly:false,stageMapSpawnOrderVisible:false,stageMapBuffAreasVisible:true,compareList:[],compareData:[],compareType:'unit',_cmpPickerCache:[],cmpSpActive:false,cmpSspActive:false,cmpCpActive:false,cmpPepActive:false,cmpPepCharById:{},cmpLbByUnit:{},cmpMobilePickMode:false,listCharSp:false,listUnitSp:false,listUnitSsp:false,listUnitSkill:false,listUnitTransformAlt:false,listCharCond:false,listUnitCond:false,listUnitPilotCond:false,listSelectedUnitId:null,listCharSource:'ALL',listUnitSource:'ALL',listMsyUnitSource:'ALL',listCharLineage:[],listCharSeries:[],listCharSkills:[],listCharAbilities:[],listUnitLineage:[],listUnitSeries:[],listUnitAbilities:[],listUnitAbilityEffect:[],listMsyUnitSeries:[],listMsyUnitLineage:[],listUnitTerrain:[],listUnitMov:[],listRankUnitMov:[],listUnitWeaponDebuff:[],listUnitWeaponAttrSet:[],listUnitWeaponRange:[],listUnitWeaponRangeNonMap:[],listUnitWeaponRangeNonMapSspExOnly:false,listUnitMapWeapon:false,listUnitMapWeaponRange:[],listUnitMechanism:[],listSuppLineage:[],listSuppSkills:[],listUnitReleaseFrom:'',listUnitReleaseTo:'',listSuppReleaseFrom:'',listSuppReleaseTo:'',listCharReleaseFrom:'',listCharReleaseTo:'',listModReleaseFrom:'',listModReleaseTo:'',browseReleaseFilterLinked:true,_browseReleaseFilterLastEdited:'',listModLineage:[],browseCombCharLineage:'and',browseCombUnitLineage:'and',browseCombSuppLineage:'and',browseCombModLineage:'and',browseCombCharSeries:'or',browseCombUnitSeries:'or',browseCombMsyUnitSeries:'or',browseCombMsyUnitLineage:'and',browseCombCharSkill:'and',browseCombUnitAbil:'and',browseCombCharTrait:'and',browseCombTerrain:'and',browseCombWb:'and',browseCombAe:'and',browseCombRankAe:'and',browseCombWa:'and',browseCombWr:'and',browseCombWrNm:'and',browseCombMapWr:'and',browseCombMech:'and',listGridVariant:{characters:2,units:2},weaponDebuffPresentKeys:null,terrainPresentTokens:null,weaponRangeSspExPresent:null,weaponRangeNonMapPresent:null,mechanismPresentRows:null,lrCacheKey:null,lrCacheData:null,btCacheKey:null,btCacheData:null,btBannerSortDir:'desc',_browsePrimed:{},dc:{atkUnit:null,atkChar:null,atkUnitData:null,atkCharData:null,defNpc:null,defUnitData:null,defCharData:null,defLbTier:3,npcList:[],wpnIdx:0,wpnLv:0,wpnTraitPowPct:null,lbTier:3,distance:1,terrain:0,mpLevel:'medium',defending:false,shield:false,optionParts:[],supporters:[],debuffs:[],unitStatMode:'normal',charStatMode:'normal',unitCondPassive:false,charCondPassive:false,dcSuperchargedExTier:0,masterLeagueBuff:false,grandOffensiveBuff:false,squadCondPct:0,squadCondAtkPct:0,squadCondDefPct:0,bigRangZeonSquadBuff:false,defNpcMapBonusesOn:true,_applicableOptionRows:null,_applicableSupporterRows:null},tb:null,_dcPickerType:null,_dcPickerCache:[],_searchRecallObs:null,_suspendRarityItemChange:false,ranking:{mode:'units',viewMode:'list',sortChar:'Ranged',sortUnit:'HP',dirChar:'desc',dirUnit:'desc',pageChar:1,pageUnit:1},listRankCharSource:'ALL',listRankUnitSource:'ALL',listRankCharLineage:[],listRankCharSeries:[],listRankCharSkills:[],listRankCharAbilities:[],listRankUnitLineage:[],listRankUnitSeries:[],listRankUnitAbilities:[],listRankUnitAbilityEffect:[],listRankUnitTerrain:[],listRankUnitWeaponDebuff:[],listRankUnitWeaponAttrSet:[],listRankUnitWeaponRange:[],listRankUnitWeaponRangeNonMap:[],listRankUnitWeaponRangeNonMapSspExOnly:false,listRankUnitMapWeapon:false,listRankUnitMapWeaponRange:[],listRankUnitMechanism:[],listRankCharSp:false,listRankCharCond:false,listRankUnitSp:false,listRankUnitSsp:false,listRankUnitSkill:false,listRankUnitCond:false,listRankUnitPilotCond:false,browseCombRankCharLineage:'and',browseCombRankUnitLineage:'and',browseCombRankCharSeries:'or',browseCombRankUnitSeries:'or',browseCombRankCharSkill:'and',browseCombRankUnitAbil:'and',browseCombRankCharTrait:'and',browseCombRankTerrain:'and',browseCombRankWb:'and',browseCombRankWa:'and',browseCombRankWr:'and',browseCombRankWrNm:'and',browseCombRankMapWr:'and',browseCombRankMech:'and'};
+const S={lang:'EN',languages:[],currentTab:'characters',listView:{characters:'grid',units:'grid',supporters:'grid',stages:'grid',modifications:'grid'},characters:{page:1,sort:'rarity',dir:'desc',q:'',sortPriority:[]},units:{page:1,sort:'rarity',dir:'desc',q:'',sortPriority:[]},supporters:{page:1,sort:'rarity',dir:'desc',q:''},stages:{page:1,q:'',difficultyFilter:'ALL',sort:'stage_number',dir:'asc',source:'eternal',challengeSeries:'ALL'},modifications:{page:1,sort:'rarity',dir:'desc',q:'',effectFilter:'ALL'},_modEffectFilterIcons:null,ft:null,currentDetailData:null,currentDetailType:null,conditionalPassiveActive:false,pilotConditionalPassiveActive:false,pilotCondCharData:null,_pilotCondCharFetchId:null,_pilotCondCharInflight:null,pilotCondStackCount:0,unitCondStackCount:0,unitHpAtkTierIndex:0,unitDamageTakenDefStacks:0,charSuperchargedExTier:0,spActive:false,sspActive:false,ultAltActive:false,panelSspRf:10,_tagRarityFilter:'ALL',_tagAcqFilter:'ALL',_tagTargetType:'unit',_tagModalMode:'tags',_seriesModalSid:'',_seriesModalName:'',_currentTagStr:'',_currentTagOp:'and',currentLbTier:3,currentWeaponLevels:{},stageMapExpanded:false,stageMapZoom:1,stageMapAutoFit:true,stageMapReinforcementOnly:false,stageMapSpawnOrderVisible:false,stageMapBuffAreasVisible:true,compareList:[],compareData:[],compareType:'unit',_cmpPickerCache:[],cmpSpActive:false,cmpSspActive:false,cmpCpActive:false,cmpPepActive:false,cmpPepCharById:{},cmpLbByUnit:{},cmpMobilePickMode:false,listCharSp:false,listUnitSp:false,listUnitSsp:false,listUnitSkill:false,listUnitTransformAlt:false,listCharCond:false,listUnitCond:false,listUnitPilotCond:false,listSelectedUnitId:null,listCharSource:'ALL',listUnitSource:'ALL',listMsyUnitSource:'ALL',listCharLineage:[],listCharSeries:[],listCharSkills:[],listCharAbilities:[],listUnitLineage:[],listUnitSeries:[],listUnitAbilities:[],listUnitAbilityEffect:[],listMsyUnitSeries:[],listMsyUnitLineage:[],listUnitTerrain:[],listUnitMov:[],listRankUnitMov:[],listUnitWeaponDebuff:[],listUnitWeaponAttrSet:[],listUnitWeaponRange:[],listUnitWeaponRangeNonMap:[],listUnitWeaponRangeNonMapSspExOnly:false,listUnitMapWeapon:false,listUnitMapWeaponRange:[],listUnitMechanism:[],listSuppLineage:[],listSuppSkills:[],listUnitReleaseFrom:'',listUnitReleaseTo:'',listSuppReleaseFrom:'',listSuppReleaseTo:'',listCharReleaseFrom:'',listCharReleaseTo:'',listModReleaseFrom:'',listModReleaseTo:'',browseReleaseFilterLinked:true,_browseReleaseFilterLastEdited:'',listModLineage:[],browseCombCharLineage:'and',browseCombUnitLineage:'and',browseCombSuppLineage:'and',browseCombModLineage:'and',browseCombCharSeries:'or',browseCombUnitSeries:'or',browseCombMsyUnitSeries:'or',browseCombMsyUnitLineage:'and',browseCombCharSkill:'and',browseCombUnitAbil:'and',browseCombCharTrait:'and',browseCombTerrain:'and',browseCombWb:'and',browseCombAe:'and',browseCombRankAe:'and',browseCombWa:'and',browseCombWr:'and',browseCombWrNm:'and',browseCombMapWr:'and',browseCombMech:'and',listGridVariant:{characters:2,units:2},weaponDebuffPresentKeys:null,terrainPresentTokens:null,weaponRangeSspExPresent:null,weaponRangeNonMapPresent:null,mechanismPresentRows:null,lrCacheKey:null,lrCacheData:null,btCacheKey:null,btCacheData:null,btBannerSortDir:'desc',_browsePrimed:{},dc:{atkUnit:null,atkChar:null,atkUnitData:null,atkCharData:null,defNpc:null,defUnitData:null,defCharData:null,defLbTier:3,npcList:[],wpnIdx:0,wpnLv:0,wpnTraitPowPct:null,lbTier:3,distance:1,terrain:0,mpLevel:'medium',defending:false,shield:false,optionParts:[],supporters:[],debuffs:[],unitStatMode:'normal',charStatMode:'normal',unitCondPassive:false,charCondPassive:false,dcSuperchargedExTier:0,masterLeagueBuff:false,masterLeagueBuffSub:false,grandOffensiveBuff:false,squadCondPct:0,squadCondAtkPct:0,squadCondDefPct:0,bigRangZeonSquadBuff:false,defNpcMapBonusesOn:true,_applicableOptionRows:null,_applicableSupporterRows:null},tb:null,_dcPickerType:null,_dcPickerCache:[],_searchRecallObs:null,_suspendRarityItemChange:false,ranking:{mode:'units',viewMode:'list',sortChar:'Ranged',sortUnit:'HP',dirChar:'desc',dirUnit:'desc',pageChar:1,pageUnit:1},listRankCharSource:'ALL',listRankUnitSource:'ALL',listRankCharLineage:[],listRankCharSeries:[],listRankCharSkills:[],listRankCharAbilities:[],listRankUnitLineage:[],listRankUnitSeries:[],listRankUnitAbilities:[],listRankUnitAbilityEffect:[],listRankUnitTerrain:[],listRankUnitWeaponDebuff:[],listRankUnitWeaponAttrSet:[],listRankUnitWeaponRange:[],listRankUnitWeaponRangeNonMap:[],listRankUnitWeaponRangeNonMapSspExOnly:false,listRankUnitMapWeapon:false,listRankUnitMapWeaponRange:[],listRankUnitMechanism:[],listRankCharSp:false,listRankCharCond:false,listRankUnitSp:false,listRankUnitSsp:false,listRankUnitSkill:false,listRankUnitCond:false,listRankUnitPilotCond:false,browseCombRankCharLineage:'and',browseCombRankUnitLineage:'and',browseCombRankCharSeries:'or',browseCombRankUnitSeries:'or',browseCombRankCharSkill:'and',browseCombRankUnitAbil:'and',browseCombRankCharTrait:'and',browseCombRankTerrain:'and',browseCombRankWb:'and',browseCombRankWa:'and',browseCombRankWr:'and',browseCombRankWrNm:'and',browseCombRankMapWr:'and',browseCombRankMech:'and'};
 window.S=S;
 function primeBrowseTabIfNeeded(tab){reloadBrowseTab(tab)}
 function browseTabLooksEmpty(tab){
@@ -16234,7 +16234,7 @@ _activeSkills:{},
 mpLevel:'medium',
 terrainMode:'normal',terrain:0,
 finalWpnPow:0,dmgIncrease:0,critDmgUp:0,exSquadAtkPct:0,exSquadAtkPctExplicitZero:false,squadCondPct:0,atkCounterOwnAtk:false,supportCounterAtk:false,_supportCounterAtkPct:0,supportCntPairSnap:null,applyAdvantageEnemyTag:true,applyZeonEnemyTag:true,
-unitTurnBuffAtk:false,unitTurnBuffDef:false,masterLeagueBuff:false,grandOffensiveBuff:false,bigRangZeonSquadBuff:false
+unitTurnBuffAtk:false,unitTurnBuffDef:false,masterLeagueBuff:false,masterLeagueBuffSub:false,grandOffensiveBuff:false,bigRangZeonSquadBuff:false
 }));
 }
 function _dcReadAttackerFromDc(){
@@ -16258,6 +16258,7 @@ terrainMode:S.dc.terrainMode||'normal',terrain:S.dc.terrain||0,
 finalWpnPow:S.dc.finalWpnPow||0,dmgIncrease:S.dc.dmgIncrease||0,critDmgUp:S.dc.critDmgUp||0,exSquadAtkPct:S.dc.exSquadAtkPct||0,exSquadAtkPctExplicitZero:!!S.dc.exSquadAtkPctExplicitZero,squadCondPct:S.dc.squadCondPct||0,atkCounterOwnAtk:!!S.dc.atkCounterOwnAtk,supportCounterAtk:!!S.dc.supportCounterAtk,_supportCounterAtkPct:S.dc._supportCounterAtkPct|0,supportCntPairSnap:(function(){const m=S.dc._supportCntAtkPairSnapBySlot;if(!m)return null;const i=Math.min(Math.max(S.dc.atkSlotIndex|0,0),DC_ATK_SLOT_COUNT-1);const v=m[i];return v?String(v):null})(),applyAdvantageEnemyTag:S.dc.applyAdvantageEnemyTag!==false,applyZeonEnemyTag:S.dc.applyZeonEnemyTag!==false,
 unitTurnBuffAtk:!!(S.dc.unitTurnBuffAtk||S.dc.unitTurnBuffDef),unitTurnBuffDef:!!(S.dc.unitTurnBuffAtk||S.dc.unitTurnBuffDef),
 masterLeagueBuff:!!S.dc.masterLeagueBuff,
+masterLeagueBuffSub:!!S.dc.masterLeagueBuffSub,
 grandOffensiveBuff:!!S.dc.grandOffensiveBuff,
 bigRangZeonSquadBuff:!!S.dc.bigRangZeonSquadBuff,
 _pilotDmgCritExplicit:!!S.dc._pilotDmgCritExplicit,
@@ -16291,8 +16292,8 @@ S.dc.applyZeonEnemyTag=slot.applyZeonEnemyTag!==false;
 {const _ut=!!(slot.unitTurnBuffAtk||slot.unitTurnBuffDef);S.dc.unitTurnBuffAtk=_ut;S.dc.unitTurnBuffDef=_ut}
 /* ML/GO are per-slot, linked while combos match. Load filled slot → panel; empty slots inherit panel (stay linked). */
 {const _filled=!!(slot.atkUnitData&&slot.atkCharData);
-if(_filled){S.dc.masterLeagueBuff=!!slot.masterLeagueBuff;S.dc.grandOffensiveBuff=!!slot.grandOffensiveBuff}
-else{slot.masterLeagueBuff=!!S.dc.masterLeagueBuff;slot.grandOffensiveBuff=!!S.dc.grandOffensiveBuff}}
+if(_filled){S.dc.masterLeagueBuff=!!slot.masterLeagueBuff;S.dc.masterLeagueBuffSub=!!slot.masterLeagueBuffSub;S.dc.grandOffensiveBuff=!!slot.grandOffensiveBuff}
+else{slot.masterLeagueBuff=!!S.dc.masterLeagueBuff;slot.masterLeagueBuffSub=!!S.dc.masterLeagueBuffSub;slot.grandOffensiveBuff=!!S.dc.grandOffensiveBuff}}
 S.dc.bigRangZeonSquadBuff=!!slot.bigRangZeonSquadBuff;
 S.dc._pilotDmgCritExplicit=!!slot._pilotDmgCritExplicit;
 _dcSyncSquadCondEffectiveFromState();
@@ -16478,7 +16479,7 @@ if(_dcSlotNeedsAutoFit(S.dc.atkSlots[S.dc.atkSlotIndex|0]))_dcScheduleAutoFitOpt
 function initDmgCalc(){
 S._dcAtkPresetBackup=null;S._dcAtkManualPackBackup=null;S._dcDefPresetNpcBackup=null;S._dcDefDbBackup=null;S._dcDefCustomPackBackup=null;
 S.dc.atkUnit=null;S.dc.atkChar=null;S.dc.atkUnitData=null;S.dc.atkCharData=null;S.dc.lbTier=3;
-S.dc.defNpc=null;S.dc.defTargetMode='preset';S.dc.defUnitData=null;S.dc.defCharData=null;S.dc.defLbTier=3;S.dc.defUnitCondPassive=false;S.dc.defCharCondPassive=false;S.dc.defUnitSkillActive=false;S.dc.defUltAltActive=false;S.dc.npcList=[];S.dc.wpnIdx=0;S.dc.wpnLv=0;S.dc.wpnTraitPowPct=null;S.dc.terrain=0;S.dc.mpLevel='medium';S.dc.defending=false;S.dc.shield=false;S.dc.finalWpnPow=0;S.dc.dmgIncrease=0;S.dc.critDmgUp=0;S.dc.exSquadAtkPct=0;S.dc.exSquadAtkPctExplicitZero=false;S.dc.squadCondPct=0;S.dc.squadCondAtkPct=0;S.dc.squadCondDefPct=0;S.dc.bigRangZeonSquadBuff=false;S.dc.defNpcMapBonusesOn=true;S.dc.atkCounterOwnAtk=false;S.dc.supportCounterAtk=false;S.dc._supportCounterAtkPct=0;S.dc.applyAdvantageEnemyTag=true;S.dc.applyZeonEnemyTag=true;S.dc.dmgTakenDownPilot=0;S.dc.dmgTakenDownUnit=0;S.dc.unitStatMode='normal';S.dc.charStatMode='normal';S.dc.ultAltActive=false;S.dc.unitCondPassive=false;S.dc.charCondPassive=false;S.dc.unitCondStackCount=0;S.dc.unitHpAtkTierIndex=0;S.dc.unitDamageTakenDefStacks=0;S.dc.dcSuperchargedExTier=0;S.dc._dcSuperchargedExManual=false;S.dc._unitWhenAttackingCombatCpUserOff=false;S.dc.optionParts=[];S.dc.supporters=[];S.dc.defOptionParts=[];S.dc.defSupporters=[];S.dc._wpnTraitDistPow=0;S.dc._wpnTraitHpPow=0;S.dc._wpnTraits={};S.dc._wpnCritDmgUp=0;S.dc._integratedWpnCritDmgUp=0;S.dc._vigorCondThreshold=null;S.dc._activeSkills={};S.dc.unitTurnBuffAtk=false;S.dc.unitTurnBuffDef=false;S.dc.masterLeagueBuff=false;S.dc.grandOffensiveBuff=false;S.dc._dcSheetBuffSoloArmed=false;S.dc.multiPctCompare=false;S.dc._dcAutoFitGen=0;S.dc._supportCntAtkPairSnapBySlot={};
+S.dc.defNpc=null;S.dc.defTargetMode='preset';S.dc.defUnitData=null;S.dc.defCharData=null;S.dc.defLbTier=3;S.dc.defUnitCondPassive=false;S.dc.defCharCondPassive=false;S.dc.defUnitSkillActive=false;S.dc.defUltAltActive=false;S.dc.npcList=[];S.dc.wpnIdx=0;S.dc.wpnLv=0;S.dc.wpnTraitPowPct=null;S.dc.terrain=0;S.dc.mpLevel='medium';S.dc.defending=false;S.dc.shield=false;S.dc.finalWpnPow=0;S.dc.dmgIncrease=0;S.dc.critDmgUp=0;S.dc.exSquadAtkPct=0;S.dc.exSquadAtkPctExplicitZero=false;S.dc.squadCondPct=0;S.dc.squadCondAtkPct=0;S.dc.squadCondDefPct=0;S.dc.bigRangZeonSquadBuff=false;S.dc.defNpcMapBonusesOn=true;S.dc.atkCounterOwnAtk=false;S.dc.supportCounterAtk=false;S.dc._supportCounterAtkPct=0;S.dc.applyAdvantageEnemyTag=true;S.dc.applyZeonEnemyTag=true;S.dc.dmgTakenDownPilot=0;S.dc.dmgTakenDownUnit=0;S.dc.unitStatMode='normal';S.dc.charStatMode='normal';S.dc.ultAltActive=false;S.dc.unitCondPassive=false;S.dc.charCondPassive=false;S.dc.unitCondStackCount=0;S.dc.unitHpAtkTierIndex=0;S.dc.unitDamageTakenDefStacks=0;S.dc.dcSuperchargedExTier=0;S.dc._dcSuperchargedExManual=false;S.dc._unitWhenAttackingCombatCpUserOff=false;S.dc.optionParts=[];S.dc.supporters=[];S.dc.defOptionParts=[];S.dc.defSupporters=[];S.dc._wpnTraitDistPow=0;S.dc._wpnTraitHpPow=0;S.dc._wpnTraits={};S.dc._wpnCritDmgUp=0;S.dc._integratedWpnCritDmgUp=0;S.dc._vigorCondThreshold=null;S.dc._activeSkills={};S.dc.unitTurnBuffAtk=false;S.dc.unitTurnBuffDef=false;S.dc.masterLeagueBuff=false;S.dc.masterLeagueBuffSub=false;S.dc.grandOffensiveBuff=false;S.dc._dcSheetBuffSoloArmed=false;S.dc.multiPctCompare=false;S.dc._dcAutoFitGen=0;S.dc._supportCntAtkPairSnapBySlot={};
 renderDcDefDbPicks();
 const _drp=document.getElementById('dcDefModePreset'),_drc=document.getElementById('dcDefModeCustom'),_ddb=document.getElementById('dcDefModeDatabase'),_dpw=document.getElementById('dcDefPresetWrap'),_dcw=document.getElementById('dcDefCustomWrap'),_ddbw=document.getElementById('dcDefDatabaseWrap');
 if(_drp)_drp.checked=true;if(_drc)_drc.checked=false;if(_ddb)_ddb.checked=false;if(_dpw)_dpw.style.display='';if(_dcw)_dcw.style.display='none';if(_ddbw)_ddbw.style.display='none';
@@ -17135,6 +17136,7 @@ if(sl.supportCounterAtk)o.sac=1;
 if(sl.unitTurnBuffAtk)o.uta=1;
 if(sl.unitTurnBuffDef)o.utd=1;
 if(sl.masterLeagueBuff)o.mlb=1;
+if(sl.masterLeagueBuffSub)o.mlbs=1;
 if(sl.grandOffensiveBuff)o.ogb=1;
 if(sl.bigRangZeonSquadBuff)o.brz=1;
 if(sl.applyAdvantageEnemyTag===false)o.ae=0;
@@ -17292,6 +17294,7 @@ slot.supportCntPairSnap=_dcSupportCntEligiblePairSnap(slot.atkCharData,slot.atkU
 /* Unit skill (1 turn) is one skill — either packed flag arms both. */
 if(o.uta||o.utd){slot.unitTurnBuffAtk=true;slot.unitTurnBuffDef=true}
 if(o.mlb)slot.masterLeagueBuff=true;
+if(o.mlbs)slot.masterLeagueBuffSub=true;
 if(o.ogb)slot.grandOffensiveBuff=true;
 if(o.brz)slot.bigRangZeonSquadBuff=true;
 if(o.ae===0)slot.applyAdvantageEnemyTag=false;
@@ -18663,10 +18666,41 @@ if(tags==null)return true;
 if(!tags.length)return false;
 return _tbUnitMatchesMlBoostTags(ud,tags);
 }
-function _tbMasterLeagueBuffPct(){
-if(typeof S==='undefined'||!S.tb||!S.tb.masterLeague)return 0;
+function _tbMasterLeagueBuffPctFallback(){
+if(typeof S==='undefined'||!S.tb)return 50;
 if(S.tb.masterLeagueBuffPct!=null&&S.tb.masterLeagueBuffPct!=='')return S.tb.masterLeagueBuffPct|0;
 return 50;
+}
+/**
+ * Per-unit ML sheet %. With season boost_tags (MLS/S19+), max rate per category stacks
+ * (Main + Sub → e.g. 50+20). Legacy / blanket TB toggle: single buff_percent.
+ */
+function _tbMasterLeagueBuffPctForUnit(ud){
+if(typeof S==='undefined'||!S.tb||!S.tb.masterLeague)return 0;
+const tags=S.tb.masterLeagueBoostTags;
+const fb=_tbMasterLeagueBuffPctFallback();
+if(tags==null)return fb;
+if(!tags.length||!ud)return 0;
+const byCat=Object.create(null);
+let matched=false;
+for(let i=0;i<tags.length;i++){
+const tg=tags[i];
+if(!tg||!_tbUnitMatchesMlBoostTags(ud,[tg]))continue;
+matched=true;
+const cat=String(tg.category||'main');
+let rate=tg.rate_percent!=null?(tg.rate_percent|0):0;
+if(rate<=0)rate=fb;
+if(!byCat[cat]||rate>byCat[cat])byCat[cat]=rate;
+}
+if(!matched)return 0;
+let sum=0;
+Object.keys(byCat).forEach(k=>{sum+=byCat[k]|0});
+return sum||fb;
+}
+function _tbMasterLeagueBuffPct(ud){
+if(arguments.length>=1)return _tbMasterLeagueBuffPctForUnit(ud);
+if(typeof S==='undefined'||!S.tb||!S.tb.masterLeague)return 0;
+return _tbMasterLeagueBuffPctFallback();
 }
 function _tbStatTotalsWithFullCtx(sl,side,optionParts,supForSlot){
 if(!sl||!sl.unitData)return null;
@@ -18683,7 +18717,7 @@ else supporters=[supEnt.data];
 }
 const sqP=_tbComputeSquadConditionSheetPcts(sl,side);
 const mlOn=_tbUnitGetsMasterLeagueBuff(ud);
-const fullCtx={masterLeagueBuff:mlOn,masterLeagueBuffPct:mlOn?_tbMasterLeagueBuffPct():0,grandOffensiveBuff:!!S.tb.grandOffensive,optionParts:optionParts||[],supporters,unitTurnBuffAtk:!!sl.unitTurnBuffAtk,atkUnitData:ud,atkCharData:sl.charData||null,charCondPassive:!!sl.charCondPassive,exSquadAtkPct:_tbEffectiveExSquadAtkPctForTb(sl,side),squadCondAtkPct:sqP.atk|0,squadCondDefPct:sqP.def|0,ultAltActive:_tbUnitUltAltActive(ud)};
+const fullCtx={masterLeagueBuff:mlOn,masterLeagueBuffPct:mlOn?_tbMasterLeagueBuffPctForUnit(ud):0,grandOffensiveBuff:!!S.tb.grandOffensive,optionParts:optionParts||[],supporters,unitTurnBuffAtk:!!sl.unitTurnBuffAtk,atkUnitData:ud,atkCharData:sl.charData||null,charCondPassive:!!sl.charCondPassive,exSquadAtkPct:_tbEffectiveExSquadAtkPctForTb(sl,side),squadCondAtkPct:sqP.atk|0,squadCondDefPct:sqP.def|0,ultAltActive:_tbUnitUltAltActive(ud)};
 const f=_dcGetModifiedAttackerUnitStatsFromCtx(fullCtx,stats,true);
 let fatk=f.unitAtk,fdef=f.unitDefVal;
 const prf=_tbPilotPairUnitAtkDef(sl.charData,ud,!!sl.charCondPassive,fatk,fdef);
@@ -18777,7 +18811,7 @@ const td=(lb&&lb[tier])||(ud.stats&&{stats_no_cond:ud.stats});
 const stats=td?td[statKey]||td.stats_no_cond:[];
 let supporters=[];
 if(supporterObj&&!supporterObj.error)supporters=[supporterObj];
-const fullCtx={masterLeagueBuff:!!S.dc.masterLeagueBuff,grandOffensiveBuff:!!S.dc.grandOffensiveBuff,optionParts:optionParts||[],supporters,unitTurnBuffAtk:!!sl.unitTurnBuffAtk,atkUnitData:ud,atkCharData:sl.charData||null,charCondPassive:!!sl.charCondPassive,exSquadAtkPct:_dcEffectiveExSquadAtkPct(),squadCondAtkPct:S.dc.squadCondAtkPct|0,squadCondDefPct:S.dc.squadCondDefPct|0};
+const fullCtx={masterLeagueBuff:!!S.dc.masterLeagueBuff,masterLeagueBuffSub:!!S.dc.masterLeagueBuffSub,masterLeagueBuffPct:_dcResolveMlSheetBuffPct(S.dc),grandOffensiveBuff:!!S.dc.grandOffensiveBuff,optionParts:optionParts||[],supporters,unitTurnBuffAtk:!!sl.unitTurnBuffAtk,atkUnitData:ud,atkCharData:sl.charData||null,charCondPassive:!!sl.charCondPassive,exSquadAtkPct:_dcEffectiveExSquadAtkPct(),squadCondAtkPct:S.dc.squadCondAtkPct|0,squadCondDefPct:S.dc.squadCondDefPct|0};
 const f=_dcGetModifiedAttackerUnitStatsFromCtx(fullCtx,stats,true);
 let fatk=f.unitAtk,fdef=f.unitDefVal;
 const prf=_tbPilotPairUnitAtkDef(sl.charData,ud,!!sl.charCondPassive,fatk,fdef);
@@ -18975,7 +19009,7 @@ else supporters=[supEnt.data];
 const sqP=_tbComputeSquadConditionSheetPcts(sl,side);
 const mlOn=_tbUnitGetsMasterLeagueBuff(ud);
 const ultOn=_tbUnitUltAltActive(ud);
-const fullCtx={masterLeagueBuff:mlOn,masterLeagueBuffPct:mlOn?_tbMasterLeagueBuffPct():0,grandOffensiveBuff:!!S.tb.grandOffensive,optionParts:sl.optionParts||[],supporters,unitTurnBuffAtk:!!sl.unitTurnBuffAtk,atkUnitData:ud,atkCharData:sl.charData||null,charCondPassive:!!sl.charCondPassive,exSquadAtkPct:_tbEffectiveExSquadAtkPctForTb(sl,side),squadCondAtkPct:sqP.atk|0,squadCondDefPct:sqP.def|0,ultAltActive:ultOn};
+const fullCtx={masterLeagueBuff:mlOn,masterLeagueBuffPct:mlOn?_tbMasterLeagueBuffPctForUnit(ud):0,grandOffensiveBuff:!!S.tb.grandOffensive,optionParts:sl.optionParts||[],supporters,unitTurnBuffAtk:!!sl.unitTurnBuffAtk,atkUnitData:ud,atkCharData:sl.charData||null,charCondPassive:!!sl.charCondPassive,exSquadAtkPct:_tbEffectiveExSquadAtkPctForTb(sl,side),squadCondAtkPct:sqP.atk|0,squadCondDefPct:sqP.def|0,ultAltActive:ultOn};
 const baseCtx={masterLeagueBuff:false,grandOffensiveBuff:false,optionParts:[],supporters:[],unitTurnBuffAtk:false,atkUnitData:ud,atkCharData:sl.charData||null,charCondPassive:false,exSquadAtkPct:0,squadCondAtkPct:0,squadCondDefPct:0,ultAltActive:false};
 const b=_dcGetModifiedAttackerUnitStatsFromCtx(baseCtx,stats,true);
 const f=_dcGetModifiedAttackerUnitStatsFromCtx(fullCtx,stats,true);
@@ -22825,7 +22859,7 @@ function _uCpCell(nm){if(!uCp)return'';const a=Math.round(_dcFindStat(statsNoCp,
 function _uCpValBuff(nm){if(!uCp)return'';const a=Math.round(_dcFindStat(statsNoCp,nm)||0),b=Math.round(_dcFindStat(stats,nm)||0);if(a===b)return'';return b>a?'dc-stat-val--buffed':'dc-stat-val--penalized'}
 function _uCpBonusHtml(nm){if(!uCp)return'';const a=Math.round(_dcFindStat(statsNoCp,nm)||0),b=Math.round(_dcFindStat(stats,nm)||0);const d=b-a;if(d===0)return'';const tipUp='Conditional passive — extra growth stat vs off (LB row; main number may include modifiers).';const tipDn='Conditional passive — stat change vs off (LB row; main number may include modifiers).';const ico=_dcStatBonusSrcIconHtml('cp');if(d>0)return`<div class="stat-card-bonus" style="margin-top:2px" title="${escAttr(tipUp)}">${ico}(+${fmtN(d)})</div>`;return`<div class="stat-card-bonus stat-card-penalty" style="margin-top:2px" title="${escAttr(tipDn)}">${ico}(${fmtN(d)})</div>`}
 const hHp=_uCpValBuff('HP'),hAtk=_uCpValBuff('Attack'),hDef=_uCpValBuff('Defense'),hMob=_uCpValBuff('Mobility');
-const sheetBuffOn=!!S.dc.masterLeagueBuff||!!S.dc.grandOffensiveBuff;
+const sheetBuffOn=_dcMlSheetBuffOn(S.dc)||!!S.dc.grandOffensiveBuff;
 const leaderOn=(uEff.leaderPct|0)>0;
 const hpSupportOn=(uEff.hpSupport|0)>0;
 const atkSupportOn=(uEff.atkSupport|0)>0;
@@ -22996,7 +23030,7 @@ const pairOn=atkAfterPair!==atkS;
 const counterOn=atkAfterCounter!==atkAfterPair;
 const supOn=(_dcEffectiveSupportCounterAtkPct()|0)>0;
 const advOn=(advAtkPct|0)>0&&S.dc.applyAdvantageEnemyTag!==false&&atkMid!==atkAfterCounter;
-const sheetBuffMlGo=!!S.dc.masterLeagueBuff||!!S.dc.grandOffensiveBuff;
+const sheetBuffMlGo=_dcMlSheetBuffOn(S.dc)||!!S.dc.grandOffensiveBuff;
 const otherBuff=sheetBuffMlGo||leaderOn||pairOn||counterOn||supOn||advOn||unitTurnAtkOn||atkBonusRe>0;
 const cpAtkPos=uCp&&b>a;
 const keepBuff=otherBuff||cpAtkPos;
@@ -23068,22 +23102,43 @@ S.dc.unitTurnBuffDef=v;
 }
 function setDcUnitTurnBuffAtk(on){_dcLinkUnitTurnBuffFlags(on);renderDcAtkUnit();renderDcAtkChar();if((_dcAccumMpBonusFromUnitSkills(S.dc.atkUnitData)|0)>0)_dcAutoSetVigor();else onDcParamChange()}
 function setDcUnitTurnBuffDef(on){_dcLinkUnitTurnBuffFlags(on);renderDcAtkUnit();renderDcAtkChar();if((_dcAccumMpBonusFromUnitSkills(S.dc.atkUnitData)|0)>0)_dcAutoSetVigor();else onDcParamChange()}
+/** ML sheet %: /cal Main+Sub stack; MLS/TB may pass stacked masterLeagueBuffPct with main flag only. */
+function _dcResolveMlSheetBuffPct(c){
+c=c||{};
+const mainOn=!!c.masterLeagueBuff;
+const subOn=!!c.masterLeagueBuffSub;
+if(!mainOn&&!subOn)return 0;
+if(mainOn&&!subOn&&c.masterLeagueBuffPct!=null&&c.masterLeagueBuffPct!=='')return c.masterLeagueBuffPct|0;
+let pct=0;
+if(mainOn){const m=c.masterLeagueBuffMainPct!=null&&c.masterLeagueBuffMainPct!==''?(c.masterLeagueBuffMainPct|0):50;pct+=m>0?m:50}
+if(subOn){const s=c.masterLeagueBuffSubPct!=null&&c.masterLeagueBuffSubPct!==''?(c.masterLeagueBuffSubPct|0):20;pct+=s>0?s:20}
+return pct;
+}
+function _dcMlSheetBuffOn(c){c=c||S.dc;return!!(c&&(c.masterLeagueBuff||c.masterLeagueBuffSub))}
 function _dcHtmlSheetBuffToggles(){
-const ml=!!S.dc.masterLeagueBuff,go=!!S.dc.grandOffensiveBuff;
+const ml=!!S.dc.masterLeagueBuff,mlSub=!!S.dc.masterLeagueBuffSub,go=!!S.dc.grandOffensiveBuff;
 const kdMl='if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleDcMasterLeagueBuff();}';
+const kdMlSub='if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleDcMasterLeagueBuffSub();}';
 const kdGo='if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleDcGrandOffensiveBuff();}';
+const mlMainLab=t('dc_toggle_ml_main')||t('dc_toggle_master_league')||'ML main buffs +50%';
+const mlSubLab=t('dc_toggle_ml_sub')||'ML sub buff +20%';
 return`<div class="dc-sheet-buff-wrap" style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
-<div class="conditional-toggle dc-dc-cond-toggle" style="font-size:12px;font-weight:500"><div class="toggle-clickable${ml?' active':''}" role="button" tabindex="0" onclick="toggleDcMasterLeagueBuff()" onkeydown="${kdMl}"><span class="toggle-switch"></span><span class="toggle-label">${esc(t('dc_toggle_master_league'))}</span></div></div>
+<div class="conditional-toggle dc-dc-cond-toggle" style="font-size:12px;font-weight:500"><div class="toggle-clickable${ml?' active':''}" role="button" tabindex="0" onclick="toggleDcMasterLeagueBuff()" onkeydown="${kdMl}"><span class="toggle-switch"></span><span class="toggle-label">${esc(mlMainLab)}</span></div></div>
+<div class="conditional-toggle dc-dc-cond-toggle" style="font-size:12px;font-weight:500"><div class="toggle-clickable${mlSub?' active':''}" role="button" tabindex="0" onclick="toggleDcMasterLeagueBuffSub()" onkeydown="${kdMlSub}"><span class="toggle-switch"></span><span class="toggle-label">${esc(mlSubLab)}</span></div></div>
 <div class="conditional-toggle dc-dc-cond-toggle" style="font-size:12px;font-weight:500"><div class="toggle-clickable${go?' active':''}" role="button" tabindex="0" onclick="toggleDcGrandOffensiveBuff()" onkeydown="${kdGo}"><span class="toggle-switch"></span><span class="toggle-label">${esc(t('dc_toggle_grand_offensive'))}</span></div></div>
 <div style="font-size:10px;color:var(--text-muted);line-height:1.35">${esc(t('dc_sheet_buff_hint'))}</div>
 </div>`;
 }
 /** Defender Database only — same Master League sheet flag as attacker (no Grand Offensive on DEF). */
 function _dcHtmlDefMasterLeagueToggle(){
-const ml=!!S.dc.masterLeagueBuff;
+const ml=!!S.dc.masterLeagueBuff,mlSub=!!S.dc.masterLeagueBuffSub;
 const kdMl='if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleDcMasterLeagueBuff();}';
+const kdMlSub='if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleDcMasterLeagueBuffSub();}';
+const mlMainLab=t('dc_toggle_ml_main')||t('dc_toggle_master_league')||'ML main buffs +50%';
+const mlSubLab=t('dc_toggle_ml_sub')||'ML sub buff +20%';
 return`<div class="dc-sheet-buff-wrap" style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
-<div class="conditional-toggle dc-dc-cond-toggle" style="font-size:12px;font-weight:500"><div class="toggle-clickable${ml?' active':''}" role="button" tabindex="0" onclick="toggleDcMasterLeagueBuff()" onkeydown="${kdMl}"><span class="toggle-switch"></span><span class="toggle-label">${esc(t('dc_toggle_master_league'))}</span></div></div>
+<div class="conditional-toggle dc-dc-cond-toggle" style="font-size:12px;font-weight:500"><div class="toggle-clickable${ml?' active':''}" role="button" tabindex="0" onclick="toggleDcMasterLeagueBuff()" onkeydown="${kdMl}"><span class="toggle-switch"></span><span class="toggle-label">${esc(mlMainLab)}</span></div></div>
+<div class="conditional-toggle dc-dc-cond-toggle" style="font-size:12px;font-weight:500"><div class="toggle-clickable${mlSub?' active':''}" role="button" tabindex="0" onclick="toggleDcMasterLeagueBuffSub()" onkeydown="${kdMlSub}"><span class="toggle-switch"></span><span class="toggle-label">${esc(mlSubLab)}</span></div></div>
 <div style="font-size:10px;color:var(--text-muted);line-height:1.35">${esc(t('dc_sheet_buff_hint'))}</div>
 </div>`;
 }
@@ -23131,44 +23186,58 @@ el.innerHTML=_dcHtmlDefMasterLeagueToggle()+_dcHtmlDefUnitSkillToggle();
  * Toggle updates current + peers that still match the previous combo.
  * After switching attacker pills, the next toggle is solo (this entry unlinks).
  */
-function _dcApplySheetBuffFlagsToLinkedAtkSlots(prevMl,prevGo,nextMl,nextGo,solo){
+function _dcApplySheetBuffFlagsToLinkedAtkSlots(prevMl,prevSub,prevGo,nextMl,nextSub,nextGo,solo){
 const slots=S.dc.atkSlots;
 if(!slots||!slots.length)return;
 const cur=Math.min(Math.max(S.dc.atkSlotIndex|0,0),DC_ATK_SLOT_COUNT-1);
-const nMl=!!nextMl,nGo=!!nextGo,pMl=!!prevMl,pGo=!!prevGo;
+const nMl=!!nextMl,nSub=!!nextSub,nGo=!!nextGo,pMl=!!prevMl,pSub=!!prevSub,pGo=!!prevGo;
 for(let i=0;i<slots.length;i++){
 const sl=slots[i];
 if(!sl)continue;
-if(i===cur){sl.masterLeagueBuff=nMl;sl.grandOffensiveBuff=nGo;continue}
+if(i===cur){sl.masterLeagueBuff=nMl;sl.masterLeagueBuffSub=nSub;sl.grandOffensiveBuff=nGo;continue}
 if(solo)continue;
-if(!!sl.masterLeagueBuff===pMl&&!!sl.grandOffensiveBuff===pGo){sl.masterLeagueBuff=nMl;sl.grandOffensiveBuff=nGo}
+if(!!sl.masterLeagueBuff===pMl&&!!sl.masterLeagueBuffSub===pSub&&!!sl.grandOffensiveBuff===pGo){sl.masterLeagueBuff=nMl;sl.masterLeagueBuffSub=nSub;sl.grandOffensiveBuff=nGo}
 }
 }
 function _dcPropagateSheetBuffFlagsToAllAtkSlots(){
-_dcApplySheetBuffFlagsToLinkedAtkSlots(S.dc.masterLeagueBuff,S.dc.grandOffensiveBuff,S.dc.masterLeagueBuff,S.dc.grandOffensiveBuff,false);
+_dcApplySheetBuffFlagsToLinkedAtkSlots(S.dc.masterLeagueBuff,S.dc.masterLeagueBuffSub,S.dc.grandOffensiveBuff,S.dc.masterLeagueBuff,S.dc.masterLeagueBuffSub,S.dc.grandOffensiveBuff,false);
 }
 function setDcMasterLeagueBuff(on){
-const prevMl=!!S.dc.masterLeagueBuff,prevGo=!!S.dc.grandOffensiveBuff;
-const nextMl=!!on,nextGo=prevGo;
+const prevMl=!!S.dc.masterLeagueBuff,prevSub=!!S.dc.masterLeagueBuffSub,prevGo=!!S.dc.grandOffensiveBuff;
+const nextMl=!!on,nextSub=prevSub,nextGo=prevGo;
 const solo=!!S.dc._dcSheetBuffSoloArmed;
 S.dc._dcSheetBuffSoloArmed=false;
 S.dc.masterLeagueBuff=nextMl;
-_dcApplySheetBuffFlagsToLinkedAtkSlots(prevMl,prevGo,nextMl,nextGo,solo);
+S.dc.masterLeagueBuffPct=null;S.dc.defMasterLeagueBuff=null;S.dc.defMasterLeagueBuffPct=null;
+_dcApplySheetBuffFlagsToLinkedAtkSlots(prevMl,prevSub,prevGo,nextMl,nextSub,nextGo,solo);
+renderDcAtkUnit();renderDcAtkChar();
+if((S.dc.defTargetMode||'preset')==='database'){renderDcDefSheetBuffToggles();renderDcDefStats()}
+onDcParamChange();
+}
+function setDcMasterLeagueBuffSub(on){
+const prevMl=!!S.dc.masterLeagueBuff,prevSub=!!S.dc.masterLeagueBuffSub,prevGo=!!S.dc.grandOffensiveBuff;
+const nextMl=prevMl,nextSub=!!on,nextGo=prevGo;
+const solo=!!S.dc._dcSheetBuffSoloArmed;
+S.dc._dcSheetBuffSoloArmed=false;
+S.dc.masterLeagueBuffSub=nextSub;
+S.dc.masterLeagueBuffPct=null;S.dc.defMasterLeagueBuff=null;S.dc.defMasterLeagueBuffPct=null;
+_dcApplySheetBuffFlagsToLinkedAtkSlots(prevMl,prevSub,prevGo,nextMl,nextSub,nextGo,solo);
 renderDcAtkUnit();renderDcAtkChar();
 if((S.dc.defTargetMode||'preset')==='database'){renderDcDefSheetBuffToggles();renderDcDefStats()}
 onDcParamChange();
 }
 function setDcGrandOffensiveBuff(on){
-const prevMl=!!S.dc.masterLeagueBuff,prevGo=!!S.dc.grandOffensiveBuff;
-const nextMl=prevMl,nextGo=!!on;
+const prevMl=!!S.dc.masterLeagueBuff,prevSub=!!S.dc.masterLeagueBuffSub,prevGo=!!S.dc.grandOffensiveBuff;
+const nextMl=prevMl,nextSub=prevSub,nextGo=!!on;
 const solo=!!S.dc._dcSheetBuffSoloArmed;
 S.dc._dcSheetBuffSoloArmed=false;
 S.dc.grandOffensiveBuff=nextGo;
-_dcApplySheetBuffFlagsToLinkedAtkSlots(prevMl,prevGo,nextMl,nextGo,solo);
+_dcApplySheetBuffFlagsToLinkedAtkSlots(prevMl,prevSub,prevGo,nextMl,nextSub,nextGo,solo);
 renderDcAtkUnit();renderDcAtkChar();
 onDcParamChange();
 }
 function toggleDcMasterLeagueBuff(){setDcMasterLeagueBuff(!S.dc.masterLeagueBuff)}
+function toggleDcMasterLeagueBuffSub(){setDcMasterLeagueBuffSub(!S.dc.masterLeagueBuffSub)}
 function toggleDcGrandOffensiveBuff(){setDcGrandOffensiveBuff(!S.dc.grandOffensiveBuff)}
 function setDcCharCondPassive(on){S.dc.charCondPassive=!!on;S.dc._dcCharCondPassiveManual=true;if(!on){S.dc.dcSuperchargedExTier=0;S.dc._dcSuperchargedExManual=false}else{S.dc._dcSuperchargedExManual=false;_dcSyncSuperchargedExTierForVigor(true)}_dcRenderAtkPanels();if(S.dc.atkCharData&&!S.dc.atkCharData._manual){_dcAutoEnableMaxDamageSkills();_dcRecalcPilotBonuses(true)}const autoV=S.dc.atkCharData&&_dcShouldAutoSuperchargedVigorOnCharCp(S.dc.atkCharData);if(on&&autoV)setDcMp('super');else if(!on&&autoV)_dcAutoSetVigor();else onDcParamChange()}
 function setDcSuperchargedExTier(i){const cd=S.dc.atkCharData,arr=cd&&cd.ex_supercharged_tiers;if(!arr||arr.length<2)return;const n=arr.length;S.dc.dcSuperchargedExTier=Math.max(0,Math.min(Number(i)||0,n-1));S.dc._dcSuperchargedExManual=true;renderDcAtkUnit();renderDcAtkChar();if(S.dc.atkCharData&&!S.dc.atkCharData._manual){_dcAutoEnableMaxDamageSkills();_dcRecalcPilotBonuses(true)}else onDcParamChange()}
@@ -24803,7 +24872,7 @@ const _pair=_dcDefNpcUnitMapStatsPair(u);
 const us=Object.assign({},_pair.stats||{});
 const ub=Object.assign({},_pair.bonuses||{});
 const _defSheetMod=_dcDefModifiedUnitStatsFromMods();
-const sheetBuffOn=!!S.dc.masterLeagueBuff&&dbMode;
+const sheetBuffOn=_dcMlSheetBuffOn(S.dc)&&dbMode;
 if(_defSheetMod){
 /* OP / supporter / Master League sheet mods — match damage-calc path for database defenders. */
 if(_defSheetMod.unitHp!=null)us.HP=Math.max(0,_defSheetMod.unitHp|0);
@@ -25167,9 +25236,11 @@ const usk=_dcGetDetectedUnitTurnBuffPercents(ud);
 const uskOn=!!S.dc.defUnitSkillActive&&((usk.atkPct|0)>0||(usk.mobPct|0)>0||(usk.defPct|0)>0);
 /* Always run sheet formula for database defenders (ML / OP / supporter). forPanel skips attacker-only support-counter.
  * MLS / multi-slot fight: optional defSquadCond* so same-squad ATK/DEF auras apply on the defender sheet too. */
-/* MLS may set defMasterLeagueBuff per defender tags; /cal uses shared masterLeagueBuff. */
+/* MLS may set defMasterLeagueBuff / defMasterLeagueBuffPct per defender tags; /cal shares Main+Sub toggles. */
 const defMl=S.dc.defMasterLeagueBuff!=null?!!S.dc.defMasterLeagueBuff:!!S.dc.masterLeagueBuff;
-const ctx={optionParts:S.dc.defOptionParts||[],supporters:S.dc.defSupporters||[],atkUnitData:ud,atkCharData:S.dc.defCharData||null,charCondPassive:!!S.dc.defCharCondPassive,masterLeagueBuff:defMl,masterLeagueBuffPct:defMl?(S.dc.masterLeagueBuffPct!=null&&S.dc.masterLeagueBuffPct!==''?(S.dc.masterLeagueBuffPct|0):50):0,grandOffensiveBuff:false,unitTurnBuffAtk:uskOn,squadCondAtkPct:S.dc.defSquadCondAtkPct|0,squadCondDefPct:S.dc.defSquadCondDefPct|0,exSquadAtkPct:0,ultAltActive:!!S.dc.defUltAltActive};
+const defMlSub=S.dc.defMasterLeagueBuff!=null?false:!!S.dc.masterLeagueBuffSub;
+const defMlCtx={masterLeagueBuff:defMl,masterLeagueBuffSub:defMlSub,masterLeagueBuffPct:S.dc.defMasterLeagueBuffPct!=null&&S.dc.defMasterLeagueBuffPct!==''?(S.dc.defMasterLeagueBuffPct|0):(S.dc.masterLeagueBuffPct!=null&&S.dc.masterLeagueBuffPct!==''?(S.dc.masterLeagueBuffPct|0):null)};
+const ctx={optionParts:S.dc.defOptionParts||[],supporters:S.dc.defSupporters||[],atkUnitData:ud,atkCharData:S.dc.defCharData||null,charCondPassive:!!S.dc.defCharCondPassive,masterLeagueBuff:defMl,masterLeagueBuffSub:defMlSub,masterLeagueBuffPct:_dcResolveMlSheetBuffPct(defMlCtx),grandOffensiveBuff:false,unitTurnBuffAtk:uskOn,squadCondAtkPct:S.dc.defSquadCondAtkPct|0,squadCondDefPct:S.dc.defSquadCondDefPct|0,exSquadAtkPct:0,ultAltActive:!!S.dc.defUltAltActive};
 return _dcGetModifiedAttackerUnitStatsFromCtx(ctx,defUnitStats,true);
 }
 
@@ -26983,9 +27054,7 @@ return`<img class="dc-stat-bonus-ico${opCls}" src="${imgUrl(p)}" alt="" width="1
 function _dcMsStatEnhancementLinesHtml(ctx,atkUnitStats){
 const F=Math.floor;
 const c=ctx||{};
-const mlPct=c.masterLeagueBuff
-  ?(c.masterLeagueBuffPct!=null&&c.masterLeagueBuffPct!==''?(c.masterLeagueBuffPct|0):50)
-  :0;
+const mlPct=_dcResolveMlSheetBuffPct(c);
 const goPct=c.grandOffensiveBuff?100:0;
 const sheetBuffPct=mlPct+goPct;
 const opAcc=_dcAccumulateOptionPartSheetBonuses(c.optionParts,c.atkUnitData);
@@ -27049,9 +27118,7 @@ const scAtk=c.squadCondAtkPct|0;
 const scDef=c.squadCondDefPct|0;
 /* Include Support Attack/Counter % in panel ATK when the toggle is on (same as damage ⑧). */
 const supCnt=_dcEffectiveSupportCounterAtkPctFromCtx(c);
-const mlPct=c.masterLeagueBuff
-  ?(c.masterLeagueBuffPct!=null&&c.masterLeagueBuffPct!==''?(c.masterLeagueBuffPct|0):50)
-  :0;
+const mlPct=_dcResolveMlSheetBuffPct(c);
 const goPct=c.grandOffensiveBuff?100:0;
 const sheetBuffPct=mlPct+goPct;
 const opAcc=_dcAccumulateOptionPartSheetBonuses(c.optionParts,c.atkUnitData);
@@ -27803,7 +27870,8 @@ h=_dcAppendWeaponTraitBattleStats(h,r);
 h+=_dcBattleStatsRow(t('dc_bs_dmg_dealt_total')||'Damage Dealt % Total',`${dmgPool}% (${r.userDmgIncreasePct|0}% passive + ${r.vigorDmgBonusPct|0}% vigor)`+_dcBattleStatsDeltaBadge(dmgPool,baseDmgPool),_dcBattleStatsDeltaRowClass(dmgPool,baseDmgPool));
 h+=_dcBattleStatsRow(t('dc_bs_crit_rate_wpn')||'Crit rate (weapon %)',String(r.critical)+'%');
 h+=_dcBattleStatsRow(t('dc_bs_vigor_state')||'Vigor state',esc(vigLbl));
-h+=_dcBattleStatsRow('Master League',sl.masterLeagueBuff?'On (+50% unit sheet for attacker + database defender; not EN/Move; pilot unchanged)':'Off');
+h+=_dcBattleStatsRow('ML main buffs',sl.masterLeagueBuff?'On (+50% unit sheet for attacker + database defender; not EN/Move; pilot unchanged)':'Off');
+h+=_dcBattleStatsRow('ML sub buff',sl.masterLeagueBuffSub?'On (+20% unit sheet for attacker + database defender; not EN/Move; pilot unchanged)':'Off');
 h+=_dcBattleStatsRow('Grand Offensive (attacker)',sl.grandOffensiveBuff?'On (+100% unit sheet; not EN/Move; pilot unchanged)':'Off');
 h+=_dcFormatBattleStatsOptionParts(sl.optionParts||[]);
 h+=_dcFormatBattleStatsSupporters(sl.supporters||[]);

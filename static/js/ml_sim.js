@@ -5629,7 +5629,7 @@
     }
     S.tb.masterLeague = true;
     S.tb.grandOffensive = false;
-    /* Season Boost: Tag list + % — sheet applies only when the unit matches ≥1 tag (no stack). */
+    /* Season Boost: Tag list + main buff_percent fallback. Per-unit Main+Sub stack via _tbMasterLeagueBuffPctForUnit. */
     S.tb.masterLeagueBuffPct = seasonMeta && seasonMeta.buff_percent != null
       ? (seasonMeta.buff_percent | 0)
       : 50;
@@ -7127,7 +7127,7 @@
     dc = global.S.dc;
     keys = [
       'atkUnitData', 'atkCharData', 'defUnitData', 'defCharData', 'defNpc', 'defTargetMode',
-      'lbTier', 'defLbTier', 'wpnIdx', 'wpnLv', 'masterLeagueBuff', 'masterLeagueBuffPct', 'defMasterLeagueBuff', 'mpLevel', 'defending', 'shield',
+      'lbTier', 'defLbTier', 'wpnIdx', 'wpnLv', 'masterLeagueBuff', 'masterLeagueBuffSub', 'masterLeagueBuffPct', 'defMasterLeagueBuff', 'defMasterLeagueBuffPct', 'mpLevel', 'defending', 'shield',
       'optionParts', 'defOptionParts', 'supporters', 'defSupporters', 'terrain', 'finalWpnPow', 'unitStatMode',
       'defUnitSkillActive', 'defCharCondPassive', 'defUnitCondPassive', 'unitCondPassive', 'charCondPassive',
       'unitHpAtkTierIndex', 'unitCondStackCount', 'unitDamageTakenDefStacks', 'dcSuperchargedExTier',
@@ -7151,12 +7151,12 @@
       dc.defTargetMode = 'database';
       dc.lbTier = attacker.lb | 0;
       dc.defLbTier = defender.lb | 0;
-      /* Per-kit Boost: Tag (attacker vs defender may differ). */
+      /* Per-kit Boost: Tag — Main+Sub rates stacked (Red/White Sub = +20% on active dual season). */
       dc.masterLeagueBuff = unitGetsSeasonMlBuff(attacker.unit);
+      dc.masterLeagueBuffSub = false;
+      dc.masterLeagueBuffPct = seasonMlBuffPctForUnit(attacker.unit);
       dc.defMasterLeagueBuff = unitGetsSeasonMlBuff(defender.unit);
-      dc.masterLeagueBuffPct = seasonMeta && seasonMeta.buff_percent != null
-        ? (seasonMeta.buff_percent | 0)
-        : 50;
+      dc.defMasterLeagueBuffPct = seasonMlBuffPctForUnit(defender.unit);
       dc.grandOffensiveBuff = false;
       /* ULT Alteration at chosen Alt LV (scaled flats on actor.unit + ult weapons). */
       dc.ultAltActive = unitUltAltActive(attacker.unit, attacker.ultAltLv);
@@ -8632,7 +8632,7 @@
         }
       }
       ctx = {
-        /* Only if this kit holds a season Boost: Tag (OR, no stack). */
+        /* Season Boost: Tag — Main+Sub rates stack when both match. */
         masterLeagueBuff: mlOn,
         masterLeagueBuffPct: mlPct,
         grandOffensiveBuff: false,
