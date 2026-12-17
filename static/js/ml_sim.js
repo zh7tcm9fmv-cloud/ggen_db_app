@@ -2644,18 +2644,57 @@
   /**
    * Same axes as Master League deploy board (`mlDeployFootprintCells` in app.js):
    * — Y: always north (+y) from MD spawn (LINE slot 5 → cells y,y+1 e.g. 15+16)
-   * — lateral: behind facing; standard slots 2 & 3 toward midfield
-   * Owner cells (standard):
+   * — lateral: behind facing; classic standard 2 & 3 (rear of #1) toward midfield
+   * — set 5 / SEASON 20: 2 & 3 already forward of #1 → keep behind (no midfield poke)
+   * Classic set 1 (toward):
    *   ally 2 @ (14,9)  → (13,9)(14,9)(13,10)(14,10)
-   *   ally 3 @ (14,13) → (13,13)(14,13)(13,14)(14,14)
    *   enemy 2 @ (6,9)  → (6,9)(7,9)(6,10)(7,10)
-   *   enemy 3 @ (6,13) → (6,13)(7,13)(6,14)(7,14)
+   * Set 5 (behind):
+   *   ally 2 @ (13,11) → (13,11)(14,11)(13,12)(14,12)
+   *   enemy 2 @ (7,11) → (6,11)(7,11)(6,12)(7,12)
    */
-  function mlsFootprintAxes(side, direction, slotN) {
+  function mlsSlot1AnchorX(side) {
+    var cells = side === 'ally' ? allyCells() : (side === 'enemy' ? enemyCells() : []);
+    var i, c;
+    for (i = 0; i < cells.length; i++) {
+      c = cells[i];
+      if (c && (c.n | 0) === 1) return c.x | 0;
+    }
+    return null;
+  }
+  function mlsIsForwardOfAnchor(side, slotX, anchorX) {
+    if (anchorX == null || !isFinite(anchorX)) return false;
+    slotX |= 0;
+    anchorX |= 0;
+    if (side === 'enemy') return slotX > anchorX;
+    if (side === 'ally') return slotX < anchorX;
+    return false;
+  }
+  function mlsFootprintAxes(side, direction, slotN, slotX) {
     var dx = footprintDx(side, direction);
     var isLine = mlsIsLineFormation();
     var n = slotN | 0;
-    if (!isLine && (n === 2 || n === 3)) dx = -dx;
+    var anchorX;
+    var forward;
+    if (!isLine && (n === 2 || n === 3)) {
+      anchorX = mlsSlot1AnchorX(side);
+      if (slotX == null || !isFinite(slotX)) {
+        /* Fall back: resolve spawn X for this slot number when caller has no x. */
+        (function () {
+          var cells = side === 'ally' ? allyCells() : (side === 'enemy' ? enemyCells() : []);
+          var i, c;
+          for (i = 0; i < cells.length; i++) {
+            c = cells[i];
+            if (c && (c.n | 0) === n) {
+              slotX = c.x | 0;
+              break;
+            }
+          }
+        })();
+      }
+      forward = mlsIsForwardOfAnchor(side, slotX, anchorX);
+      if (!forward) dx = -dx; /* rear wing → toward midfield */
+    }
     return { dx: dx, dy: 1 };
   }
 
@@ -2693,8 +2732,10 @@
 
   function stampUnitFootprintAxes(u) {
     var axes;
+    var slotN;
     if (!u) return;
-    axes = mlsFootprintAxes(u.side, u.direction, mlsFootprintSlotN(u));
+    slotN = mlsFootprintSlotN(u);
+    axes = mlsFootprintAxes(u.side, u.direction, slotN, u.x != null ? (u.x | 0) : (u.homeX | 0));
     u.fpDx = axes.dx;
     u.fpDy = axes.dy;
     /* Rules engine uses this when fpDx is missing on a probe. */
@@ -3141,9 +3182,9 @@
   /** True when (x,y) is one of this side’s board spawn origins (LINE / standard / whatever the season ships). */
   /** Four cells a 2×2 occupies when its spawn origin is this MD square. */
   function mlsSpawnFootprintOf(side, cell) {
-    var axes = mlsFootprintAxes(side, sideFacing(side), cell.n);
     var x = cell.x | 0;
     var y = cell.y | 0;
+    var axes = mlsFootprintAxes(side, sideFacing(side), cell.n, x);
     return [
       { x: x, y: y },
       { x: x + axes.dx, y: y },
@@ -8290,7 +8331,7 @@
     var axes;
     if (!u.isLarge) return [{ x: x, y: y }];
     /* Always recompute from the spawn square under the unit (standard 2/3 flip). */
-    axes = mlsFootprintAxes(u.side, u.direction, mlsFootprintSlotN(u));
+    axes = mlsFootprintAxes(u.side, u.direction, mlsFootprintSlotN(u), x);
     dx = axes.dx;
     dy = axes.dy;
     u.fpDx = dx;
@@ -9034,7 +9075,7 @@
         cells.push(c);
         if (!force) return;
         /* Pre-reserve 2×2 for every slot (same axes as footprintCells). */
-        axes = mlsFootprintAxes(force, dir, c.n);
+        axes = mlsFootprintAxes(force, dir, c.n, x);
         cells.push({ x: x + axes.dx, y: y });
         cells.push({ x: x, y: y + axes.dy });
         cells.push({ x: x + axes.dx, y: y + axes.dy });

@@ -1,0 +1,2448 @@
+{
+  "info": "From: ChineseTraditionalLocalization11.6.txt\n\n        To:    ChineseTraditionalLocalization12.17.txt\n\n        Generated: 2026-12-17 10:55:04",
+  "kinds": {
+    "changed": 5,
+    "added": 239,
+    "removed": 6
+  },
+  "n_rows": 250,
+  "focus_n": 159,
+  "focus": [
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4607",
+        "common.game_function.domination,壓制戰"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4607",
+      "new": "common.game_function.domination,壓制戰"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4608",
+        "domination_top.title,壓制戰"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4608",
+      "new": "domination_top.title,壓制戰"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4609",
+        "domination_stage_select.title,壓制戰"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4609",
+      "new": "domination_stage_select.title,壓制戰"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4624",
+        "domination_citadel_battle.supporter_target_select_description,請選擇欲恢復的單位。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4624",
+      "new": "domination_citadel_battle.supporter_target_select_description,請選擇欲恢復的單位。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4625",
+        "dialog.invasion_restriction_event.restriction.target.title,特務目標"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4625",
+      "new": "dialog.invasion_restriction_event.restriction.target.title,特務目標"
+    },
+    {
+      "kind": "changed",
+      "cells": [
+        "4625",
+        "dialog.invasion_restriction_event.restriction.target.title,特務目標",
+        "4630",
+        "common.group_formation_change,替換編制"
+      ],
+      "old_line": "4625",
+      "old": "dialog.invasion_restriction_event.restriction.target.title,特務目標",
+      "new_line": "4630",
+      "new": "common.group_formation_change,替換編制"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4635",
+        "domination_group_formation.tab_group_name,部隊"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4635",
+      "new": "domination_group_formation.tab_group_name,部隊"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4636",
+        "domination.common.reserve,替補"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4636",
+      "new": "domination.common.reserve,替補"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4637",
+        "domination.common.other_group_formation,編制其他據點"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4637",
+      "new": "domination.common.other_group_formation,編制其他據點"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4638",
+        "domination.common.main_supporter,主要支援人員"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4638",
+      "new": "domination.common.main_supporter,主要支援人員"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4639",
+        "domination.common.sub_supporter,次要支援人員"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4639",
+      "new": "domination.common.sub_supporter,次要支援人員"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4641",
+        "domination_group_formation.sub_supporter_description,僅能在補給回合使用支援技能。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4641",
+      "new": "domination_group_formation.sub_supporter_description,僅能在補給回合使用支援技能。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4642",
+        "domination_group_formation.tab_group1_name,部隊1"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4642",
+      "new": "domination_group_formation.tab_group1_name,部隊1"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4643",
+        "domination_group_formation.tab_group2_name,部隊2"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4643",
+      "new": "domination_group_formation.tab_group2_name,部隊2"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4682",
+        "domination.common.other_group_formation_warning,已編制至其他據點，無法選擇。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4682",
+      "new": "domination.common.other_group_formation_warning,已編制至其他據點，無法選擇。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4683",
+        "domination.common.reserve_bulk_group_formation,一鍵編制替補"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4683",
+      "new": "domination.common.reserve_bulk_group_formation,一鍵編制替補"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4690",
+        "master_league.main_boost,主要增幅"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4690",
+      "new": "master_league.main_boost,主要增幅"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4691",
+        "master_league.sub_boost,次要增幅"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4691",
+      "new": "master_league.sub_boost,次要增幅"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4692",
+        "master_league.boost_description.main_all,適用對象為符合以下所有條件的單位。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4692",
+      "new": "master_league.boost_description.main_all,適用對象為符合以下所有條件的單位。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4693",
+        "master_league.boost_description.main_all_color,適用對象為符合以下<color=#{0}>所有條件</color>的單位。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4693",
+      "new": "master_league.boost_description.main_all_color,適用對象為符合以下<color=#{0}>所有條件</color>的單位。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4694",
+        "master_league.boost_description.main_any,適用對象為符合以下任一條件的單位。\\n若符合多項條件，則會套用最大值。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4694",
+      "new": "master_league.boost_description.main_any,適用對象為符合以下任一條件的單位。\\n若符合多項條件，則會套用最大值。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4695",
+        "master_league.boost_description.main_any_color,適用對象為符合以下<color=#{0}>任一條件</color>的單位。\\n若符合多項條件，則會套用<color=#{0}>最大值</color>。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4695",
+      "new": "master_league.boost_description.main_any_color,適用對象為符合以下<color=#{0}>任一條件</color>的單位。\\n若符合多項條件，則會套用<color=#{0}>最大值</color>。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4696",
+        "master_league.boost_description.sub,若該單位為主要增幅的對象，且符合以下任一條件，\\n則會額外獲得增幅。若符合多項條件，則會套用最大值。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4696",
+      "new": "master_league.boost_description.sub,若該單位為主要增幅的對象，且符合以下任一條件，\\n則會額外獲得增幅。若符合多項條件，則會套用最大值。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4697",
+        "master_league.boost_description.sub_color,若該單位為<color=#{0}>主要增幅的對象</color>，且符合以下<color=#{0}>任一條件</color>，\\n則會<color=#{0}>額外獲得</color>增幅。若符合多項條件，則會套用<color=#{0}>最大值</color>。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4697",
+      "new": "master_league.boost_description.sub_color,若該單位為<color=#{0}>主要增幅的對象</color>，且符合以下<color=#{0}>任一條件</color>，\\n則會<color=#{0}>額外獲得</color>增幅。若符合多項條件，則會套用<color=#{0}>最大值</color>。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4698",
+        "dialog.domination_all_group_formation_status.title,編制一覽"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4698",
+      "new": "dialog.domination_all_group_formation_status.title,編制一覽"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4699",
+        "dialog.domination_all_group_formation_status.toggle_by_unit,依單位"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4699",
+      "new": "dialog.domination_all_group_formation_status.toggle_by_unit,依單位"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4700",
+        "dialog.domination_all_group_formation_status.toggle_by_stage,依關卡"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4700",
+      "new": "dialog.domination_all_group_formation_status.toggle_by_stage,依關卡"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4701",
+        "dialog.domination_all_group_formation_status.evaluation_reset_button,重置評價"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4701",
+      "new": "dialog.domination_all_group_formation_status.evaluation_reset_button,重置評價"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4702",
+        "dialog.domination_all_group_formation_status.challenge_button,挑戰"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4702",
+      "new": "dialog.domination_all_group_formation_status.challenge_button,挑戰"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4703",
+        "dialog.domination_all_group_formation_status.sub_supporter_caution,※次要支援人員僅能在補給回合使用支援技能。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4703",
+      "new": "dialog.domination_all_group_formation_status.sub_supporter_caution,※次要支援人員僅能在補給回合使用支援技能。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4704",
+        "domination.common.outpost_battle,據點壓制戰"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4704",
+      "new": "domination.common.outpost_battle,據點壓制戰"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4705",
+        "domination.common.citadel_battle,總部戰"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4705",
+      "new": "domination.common.citadel_battle,總部戰"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4706",
+        "domination.stage_select.title_used_group_formation,使用的編制"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4706",
+      "new": "domination.stage_select.title_used_group_formation,使用的編制"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4707",
+        "domination.stage_select.notice_lock_group_formation,※再次過關後即可更換編制。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4707",
+      "new": "domination.stage_select.notice_lock_group_formation,※再次過關後即可更換編制。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4708",
+        "domination.stage_select.title_total_score,TOTAL SCORE"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4708",
+      "new": "domination.stage_select.title_total_score,TOTAL SCORE"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4709",
+        "domination.stage_select.evaluation_reward_title,評價報酬"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4709",
+      "new": "domination.stage_select.evaluation_reward_title,評價報酬"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4710",
+        "domination.stage_select.evaluation_reward_message,依照<sprite name=\"RewardIcon\">的數量獲得"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4710",
+      "new": "domination.stage_select.evaluation_reward_message,依照<sprite name=\"RewardIcon\">的數量獲得"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4713",
+        "master_league.battle_position_and_stage_info,戰鬥配屬／關卡情報"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4713",
+      "new": "master_league.battle_position_and_stage_info,戰鬥配屬／關卡情報"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4714",
+        "master_league.boost_description.main_any_same,適用對象為符合以下任一條件的單位。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4714",
+      "new": "master_league.boost_description.main_any_same,適用對象為符合以下任一條件的單位。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4715",
+        "master_league.boost_description.sub_all,若該單位為主要增幅的對象，且符合以下所有條件，\\n則會額外獲得增幅。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4715",
+      "new": "master_league.boost_description.sub_all,若該單位為主要增幅的對象，且符合以下所有條件，\\n則會額外獲得增幅。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4716",
+        "master_league.boost_description.sub_any_same,若該單位為主要增幅的對象，且符合以下任一條件，\\n則會額外獲得增幅。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4716",
+      "new": "master_league.boost_description.sub_any_same,若該單位為主要增幅的對象，且符合以下任一條件，\\n則會額外獲得增幅。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4717",
+        "master_league.boost_description.main_any_same_color,適用對象為符合以下<color=#{0}>任一條件</color>的單位。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4717",
+      "new": "master_league.boost_description.main_any_same_color,適用對象為符合以下<color=#{0}>任一條件</color>的單位。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4718",
+        "master_league.boost_description.sub_all_color,若該單位為<color=#{0}>主要增幅的對象</color>，且符合以下<color=#{0}>所有條件</color>，\\n則會<color=#{0}>額外獲得</color>增幅。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4718",
+      "new": "master_league.boost_description.sub_all_color,若該單位為<color=#{0}>主要增幅的對象</color>，且符合以下<color=#{0}>所有條件</color>，\\n則會<color=#{0}>額外獲得</color>增幅。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4719",
+        "master_league.boost_description.sub_any_same_color,若該單位為<color=#{0}>主要增幅的對象</color>，且符合以下<color=#{0}>任一條件</color>，\\n則會<color=#{0}>額外獲得</color>增幅。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4719",
+      "new": "master_league.boost_description.sub_any_same_color,若該單位為<color=#{0}>主要增幅的對象</color>，且符合以下<color=#{0}>任一條件</color>，\\n則會<color=#{0}>額外獲得</color>增幅。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4721",
+        "ingame.label.distance_to_destination,距離目標地點"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4721",
+      "new": "ingame.label.distance_to_destination,距離目標地點"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4723",
+        "domination.stage_select.deco_label,// DOMINATION BATTLE"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4723",
+      "new": "domination.stage_select.deco_label,// DOMINATION BATTLE"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4724",
+        "stage.stage_select.lock_message_expert,完成「{0}」後即解放"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4724",
+      "new": "stage.stage_select.lock_message_expert,完成「{0}」後即解放"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4730",
+        "domination.result.own_survivor_count,我軍存活數"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4730",
+      "new": "domination.result.own_survivor_count,我軍存活數"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4731",
+        "domination.result.target_area_distance,距離目的地"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4731",
+      "new": "domination.result.target_area_distance,距離目的地"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4732",
+        "domination.result.target_area_arrived,抵達目的地"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4732",
+      "new": "domination.result.target_area_arrived,抵達目的地"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4733",
+        "domination.result.target_area_remaining_value,還有{0}格"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4733",
+      "new": "domination.result.target_area_remaining_value,還有{0}格"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4734",
+        "domination.result.distance_value,{0}格"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4734",
+      "new": "domination.result.distance_value,{0}格"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4735",
+        "domination.result.turn_progress_value,{0}/{1}回合"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4735",
+      "new": "domination.result.turn_progress_value,{0}/{1}回合"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4736",
+        "domination.result.unit_progress_value,{0}/{1}架"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4736",
+      "new": "domination.result.unit_progress_value,{0}/{1}架"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4737",
+        "domination.result.attack_damage_title,攻擊&反擊造成的損傷"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4737",
+      "new": "domination.result.attack_damage_title,攻擊&反擊造成的損傷"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4755",
+        "domination.stage_select.citadel_release_condition_message,完成所有據點即可出擊"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4755",
+      "new": "domination.stage_select.citadel_release_condition_message,完成所有據點即可出擊"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4757",
+        "dialog.domination_battle_lock_reset_confirm.message,要重置完成進度並重新編制嗎？\\n原先使用的單位、角色及支援人員\\n將可在其他關卡使用。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4757",
+      "new": "dialog.domination_battle_lock_reset_confirm.message,要重置完成進度並重新編制嗎？\\n原先使用的單位、角色及支援人員\\n將可在其他關卡使用。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4758",
+        "dialog.domination_battle_lock_reset_confirm.final_message,確定要重置嗎？"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4758",
+      "new": "dialog.domination_battle_lock_reset_confirm.final_message,確定要重置嗎？"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4759",
+        "dialog.domination_battle_lock_reset_confirm.caution_message,確定後將重置評價。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4759",
+      "new": "dialog.domination_battle_lock_reset_confirm.caution_message,確定後將重置評價。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4761",
+        "domination.common.label_lock_reset,捨棄完成進度"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4761",
+      "new": "domination.common.label_lock_reset,捨棄完成進度"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4763",
+        "domination.result.area_evaluation_reward_title,壓制評價報酬"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4763",
+      "new": "domination.result.area_evaluation_reward_title,壓制評價報酬"
+    },
+    {
+      "kind": "changed",
+      "cells": [
+        "4668",
+        "dialog.how_to_get.main_stage_hard_skip_great_success,HARD略過超成功",
+        "4766",
+        "dialog.domination_event_bonus.message,編制符合條件的單位後，能力值將會提升。\\n將不會反映客座軍單位的事件獎勵。"
+      ],
+      "old_line": "4668",
+      "old": "dialog.how_to_get.main_stage_hard_skip_great_success,HARD略過超成功",
+      "new_line": "4766",
+      "new": "dialog.domination_event_bonus.message,編制符合條件的單位後，能力值將會提升。\\n將不會反映客座軍單位的事件獎勵。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4767",
+        "domination_group_formation.sortie_confirm_title,出擊前確認"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4767",
+      "new": "domination_group_formation.sortie_confirm_title,出擊前確認"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4768",
+        "domination_group_formation.sortie_confirm_message,要以此編制出擊總部戰嗎？"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4768",
+      "new": "domination_group_formation.sortie_confirm_message,要以此編制出擊總部戰嗎？"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4769",
+        "domination_group_formation.reserve_description,※替補的戰力不會計入。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4769",
+      "new": "domination_group_formation.reserve_description,※替補的戰力不會計入。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4770",
+        "domination_group_formation.sortie_warning.other_group_formation,部分已使用於其他據點。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4770",
+      "new": "domination_group_formation.sortie_warning.other_group_formation,部分已使用於其他據點。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4771",
+        "dialog.how_to_get.main_stage_hard_skip_great_success,HARD略過超成功"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4771",
+      "new": "dialog.how_to_get.main_stage_hard_skip_great_success,HARD略過超成功"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4776",
+        "dialog.domination_area_evaluation_reward.tab.area_evaluation,區域評價報酬"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4776",
+      "new": "dialog.domination_area_evaluation_reward.tab.area_evaluation,區域評價報酬"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4777",
+        "dialog.domination_area_evaluation_reward.tab.season_evaluation,賽季報酬"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4777",
+      "new": "dialog.domination_area_evaluation_reward.tab.season_evaluation,賽季報酬"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4778",
+        "dialog.domination_area_evaluation_reward.title,壓制戰報酬詳情"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4778",
+      "new": "dialog.domination_area_evaluation_reward.title,壓制戰報酬詳情"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4779",
+        "dialog.domination_area_evaluation_reward.area_evaluation_label,此難度的區域評價"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4779",
+      "new": "dialog.domination_area_evaluation_reward.area_evaluation_label,此難度的區域評價"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4780",
+        "dialog.domination_area_evaluation_reward.message,可根據完成總部戰時的區域評價獲得報酬。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4780",
+      "new": "dialog.domination_area_evaluation_reward.message,可根據完成總部戰時的區域評價獲得報酬。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4781",
+        "dialog.domination_area_evaluation_reward.area_evaluation_description,區域內的戰鬥評價總計值即為「區域評價」。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4781",
+      "new": "dialog.domination_area_evaluation_reward.area_evaluation_description,區域內的戰鬥評價總計值即為「區域評價」。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4782",
+        "dialog.domination_area_evaluation_reward.citadel_clear_label,完成總部戰時即可獲得"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4782",
+      "new": "dialog.domination_area_evaluation_reward.citadel_clear_label,完成總部戰時即可獲得"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4783",
+        "dialog.domination_area_evaluation_reward.season.message,於賽季結束時，可根據已完成的難度獲得報酬。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4783",
+      "new": "dialog.domination_area_evaluation_reward.season.message,於賽季結束時，可根據已完成的難度獲得報酬。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4784",
+        "dialog.domination_area_evaluation_reward.season_clear_value,完成{0}"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4784",
+      "new": "dialog.domination_area_evaluation_reward.season_clear_value,完成{0}"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4785",
+        "master_league.boost_effect.all_color,所有能力值<color=#{0}>{1}%</color> UP"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4785",
+      "new": "master_league.boost_effect.all_color,所有能力值<color=#{0}>{1}%</color> UP"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4786",
+        "domination_top.reward_confirm_button,確認報酬"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4786",
+      "new": "domination_top.reward_confirm_button,確認報酬"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4787",
+        "domination_difficulty.hard,HARD"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4787",
+      "new": "domination_difficulty.hard,HARD"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4788",
+        "domination_difficulty.expert,EXPERT"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4788",
+      "new": "domination_difficulty.expert,EXPERT"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4789",
+        "domination_difficulty.hell,HELL"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4789",
+      "new": "domination_difficulty.hell,HELL"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4791",
+        "dialog.stage_skip_kill_bonus.guide_message,略過時的獎勵報酬出現率，\\n將按正常通關時的最大值(上限為{0}%)計算。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4791",
+      "new": "dialog.stage_skip_kill_bonus.guide_message,略過時的獎勵報酬出現率，\\n將按正常通關時的最大值(上限為{0}%)計算。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4796",
+        "story_event.unit_boost.release_condition.challenge_mode,透過CHALLENGE模式解放"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4796",
+      "new": "story_event.unit_boost.release_condition.challenge_mode,透過CHALLENGE模式解放"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4798",
+        "domination.stage_select.boss_unlocked,BOSS UNLOCKED"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4798",
+      "new": "domination.stage_select.boss_unlocked,BOSS UNLOCKED"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4800",
+        "domination.stage_select.list_open_label,顯示列表"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4800",
+      "new": "domination.stage_select.list_open_label,顯示列表"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4801",
+        "domination_group_formation.sortie_warning.empty,必須填滿所有編制欄位。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4801",
+      "new": "domination_group_formation.sortie_warning.empty,必須填滿所有編制欄位。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4802",
+        "story_event.unit_boost.toggle_mode.on_description,將套用對應的戰力強化效果。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4802",
+      "new": "story_event.unit_boost.toggle_mode.on_description,將套用對應的戰力強化效果。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4803",
+        "story_event.unit_boost.toggle_mode.off_description,將停用對應的戰力強化效果。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4803",
+      "new": "story_event.unit_boost.toggle_mode.off_description,將停用對應的戰力強化效果。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4804",
+        "story_event.unit_boost.toggle_mode.all_off_button,全部OFF"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4804",
+      "new": "story_event.unit_boost.toggle_mode.all_off_button,全部OFF"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4805",
+        "story_event.unit_boost.toggle_mode.all_on_button,全部ON"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4805",
+      "new": "story_event.unit_boost.toggle_mode.all_on_button,全部ON"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4806",
+        "story_event.unit_boost.toggle_mode.button,強化ON/OFF"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4806",
+      "new": "story_event.unit_boost.toggle_mode.button,強化ON/OFF"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4807",
+        "domination.common.leader_skill_target_filter_no_main_supporter,尚未編制支援人員，無法使用。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4807",
+      "new": "domination.common.leader_skill_target_filter_no_main_supporter,尚未編制支援人員，無法使用。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4810",
+        "domination.stage_select.receive_reward_label,領取報酬"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4810",
+      "new": "domination.stage_select.receive_reward_label,領取報酬"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4811",
+        "domination.stage_select.receive_reward_title,已領取區域評價報酬。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4811",
+      "new": "domination.stage_select.receive_reward_title,已領取區域評價報酬。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4812",
+        "domination_group_formation.sortie_warning.citadel_battle_locked,必須完成所有據點壓制戰。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4812",
+      "new": "domination_group_formation.sortie_warning.citadel_battle_locked,必須完成所有據點壓制戰。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4813",
+        "domination_group_formation.wave_preview_button,確認WAVE"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4813",
+      "new": "domination_group_formation.wave_preview_button,確認WAVE"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4814",
+        "domination_group_formation.wave_preview_title,確認WAVE"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4814",
+      "new": "domination_group_formation.wave_preview_title,確認WAVE"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4815",
+        "domination_group_formation.wave_preview_warning,由於正在確認WAVE內容，無法替換編制。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4815",
+      "new": "domination_group_formation.wave_preview_warning,由於正在確認WAVE內容，無法替換編制。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4816",
+        "domination.common.cp_recovery_message,再過{0}回復{1}"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4816",
+      "new": "domination.common.cp_recovery_message,再過{0}回復{1}"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4817",
+        "domination.cp_recovered.title,回復CP"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4817",
+      "new": "domination.cp_recovered.title,回復CP"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4818",
+        "domination.cp_recovered.item_select_text,請選擇CP的回復方法。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4818",
+      "new": "domination.cp_recovered.item_select_text,請選擇CP的回復方法。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4819",
+        "domination.cp_recovered.over_cp,將超過CP上限，無法回復。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4819",
+      "new": "domination.cp_recovered.over_cp,將超過CP上限，無法回復。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4820",
+        "domination.cp_recovered.value,回復CP{0}"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4820",
+      "new": "domination.cp_recovered.value,回復CP{0}"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4821",
+        "domination.cp_recovered.description,確定要使用{0}回復CP嗎？"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4821",
+      "new": "domination.cp_recovered.description,確定要使用{0}回復CP嗎？"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4822",
+        "domination.cp_recovered.lost_text,CP會在事件結束時消失。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4822",
+      "new": "domination.cp_recovered.lost_text,CP會在事件結束時消失。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4824",
+        "domination.cp_recovered.confirm,確認回復CP"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4824",
+      "new": "domination.cp_recovered.confirm,確認回復CP"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4825",
+        "domination.cp_recovered.confirm_explanation,已回復CP。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4825",
+      "new": "domination.cp_recovered.confirm_explanation,已回復CP。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4826",
+        "domination.common.locked_group_formation,已使用"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4826",
+      "new": "domination.common.locked_group_formation,已使用"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4827",
+        "domination_citadel_battle.supply_select_message,請選擇欲返回至何處。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4827",
+      "new": "domination_citadel_battle.supply_select_message,請選擇欲返回至何處。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4828",
+        "domination_citadel_battle.supply_select_card,WAVE{0} 補給回合"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4828",
+      "new": "domination_citadel_battle.supply_select_card,WAVE{0} 補給回合"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4829",
+        "domination_citadel_battle.supply_select_note,不會消耗CP。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4829",
+      "new": "domination_citadel_battle.supply_select_note,不會消耗CP。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4830",
+        "domination_citadel_battle.result_reformation_retry,重新編制"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4830",
+      "new": "domination_citadel_battle.result_reformation_retry,重新編制"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4831",
+        "domination_citadel_battle.supply_redo_button,重置補給"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4831",
+      "new": "domination_citadel_battle.supply_redo_button,重置補給"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4832",
+        "domination_citadel_battle.supply_redo_confirm_message,可以重新進行回復及替換編隊等操作。\\n要重置補給回合嗎？"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4832",
+      "new": "domination_citadel_battle.supply_redo_confirm_message,可以重新進行回復及替換編隊等操作。\\n要重置補給回合嗎？"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4833",
+        "domination_citadel_battle.supply_redo_no_change_warning,由於尚未變更，無法重置。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4833",
+      "new": "domination_citadel_battle.supply_redo_no_change_warning,由於尚未變更，無法重置。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4834",
+        "domination_group_formation.recommended_power_warning,戰力大幅超出"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4834",
+      "new": "domination_group_formation.recommended_power_warning,戰力大幅超出"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4840",
+        "domination_citadel_battle.wave_ready_end_confirm_message,即將結束補給回合並出擊。\\n\\n確定要出擊嗎？\\n\\n\\n<color=#FF0000FF>出擊後，在下次補給前將無法進行回復或編制。</color>"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4840",
+      "new": "domination_citadel_battle.wave_ready_end_confirm_message,即將結束補給回合並出擊。\\n\\n確定要出擊嗎？\\n\\n\\n<color=#FF0000FF>出擊後，在下次補給前將無法進行回復或編制。</color>"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4845",
+        "domination_top.difficulty.release_condition,完成{0}即解放"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4845",
+      "new": "domination_top.difficulty.release_condition,完成{0}即解放"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4846",
+        "domination_difficulty.normal,NORMAL"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4846",
+      "new": "domination_difficulty.normal,NORMAL"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4847",
+        "domination_event_bonus.status_up_label,能力值提升"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4847",
+      "new": "domination_event_bonus.status_up_label,能力值提升"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4848",
+        "domination.direction.message_difficulty_clear,此難度已通關！"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4848",
+      "new": "domination.direction.message_difficulty_clear,此難度已通關！"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4849",
+        "domination.direction.message_season_reward,獲得賽季結束報酬"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4849",
+      "new": "domination.direction.message_season_reward,獲得賽季結束報酬"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4850",
+        "domination.direction.message_citadel_unlocked,BOSS UNLOCKED"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4850",
+      "new": "domination.direction.message_citadel_unlocked,BOSS UNLOCKED"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4855",
+        "story_event.unit_boost.target_unit_title,強化指定單位"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4855",
+      "new": "story_event.unit_boost.target_unit_title,強化指定單位"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4856",
+        "dialog.domination_ai_attack_rule.title,行動方針"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4856",
+      "new": "dialog.domination_ai_attack_rule.title,行動方針"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4857",
+        "dialog.domination_ai_attack_rule.message,各部隊的單位皆設有行動方針，\\n自動戰鬥時將依據行動方針決定行動。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4857",
+      "new": "dialog.domination_ai_attack_rule.message,各部隊的單位皆設有行動方針，\\n自動戰鬥時將依據行動方針決定行動。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4858",
+        "domination_citadel_battle.feel_good_formation_message,將自動進行以下編制。\\n確定要繼續嗎？"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4858",
+      "new": "domination_citadel_battle.feel_good_formation_message,將自動進行以下編制。\\n確定要繼續嗎？"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4859",
+        "master_league.promotion_reward_get,晉級即可獲得！"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4859",
+      "new": "master_league.promotion_reward_get,晉級即可獲得！"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4860",
+        "domination.cp_exchange.label,CP轉換"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4860",
+      "new": "domination.cp_exchange.label,CP轉換"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4862",
+        "domination.stage_top.new_season_start,新賽季登場"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4862",
+      "new": "domination.stage_top.new_season_start,新賽季登場"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4863",
+        "field_story_event.challenge_mode.unlock_animation_message,- 解放挑戰模式 -"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4863",
+      "new": "field_story_event.challenge_mode.unlock_animation_message,- 解放挑戰模式 -"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4864",
+        "profile.event_achievement_page.domination_best_difficulty,最高達成難度"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4864",
+      "new": "profile.event_achievement_page.domination_best_difficulty,最高達成難度"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4865",
+        "profile.event_achievement_page.domination_target_tag,指定標籤"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4865",
+      "new": "profile.event_achievement_page.domination_target_tag,指定標籤"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4866",
+        "dialog.domination_event_bonus.target_tag_unit,含指定標籤的單位"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4866",
+      "new": "dialog.domination_event_bonus.target_tag_unit,含指定標籤的單位"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4867",
+        "dialog.resume_battle.message.domination_battle,進行中的戰鬥目前處於中斷狀態。\\n要回到戰鬥途中，再次出擊嗎？\\n\\n※退出關卡不會消耗CP。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4867",
+      "new": "dialog.resume_battle.message.domination_battle,進行中的戰鬥目前處於中斷狀態。\\n要回到戰鬥途中，再次出擊嗎？\\n\\n※退出關卡不會消耗CP。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4868",
+        "ingame.retry.domination_battle,確定要重試這場戰鬥嗎？\\n\\n重試戰鬥不會消耗CP。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4868",
+      "new": "ingame.retry.domination_battle,確定要重試這場戰鬥嗎？\\n\\n重試戰鬥不會消耗CP。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4869",
+        "ingame.give_up.domination_battle,確定要放棄這場戰鬥嗎？\\n\\n放棄戰鬥不會消耗CP。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4869",
+      "new": "ingame.give_up.domination_battle,確定要放棄這場戰鬥嗎？\\n\\n放棄戰鬥不會消耗CP。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4870",
+        "field_story_event.challenge_mode.transition_lock.start_date,{0}即解放"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4870",
+      "new": "field_story_event.challenge_mode.transition_lock.start_date,{0}即解放"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4871",
+        "field_story_event.challenge_mode.transition_lock.start_date_and_stage_clear,{0}後&完成「{1}」即解放"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4871",
+      "new": "field_story_event.challenge_mode.transition_lock.start_date_and_stage_clear,{0}後&完成「{1}」即解放"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4872",
+        "ingame.reformation.domination_battle,確定要結束戰鬥，返回編制畫面嗎？\\n\\n※此操作不會消耗CP。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4872",
+      "new": "ingame.reformation.domination_battle,確定要結束戰鬥，返回編制畫面嗎？\\n\\n※此操作不會消耗CP。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4878",
+        "point_exchange.domination.description,每1CP可依下列比例進行交換。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4878",
+      "new": "point_exchange.domination.description,每1CP可依下列比例進行交換。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4879",
+        "point_exchange.domination.notice,※交換比例會隨完成進度提升。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4879",
+      "new": "point_exchange.domination.notice,※交換比例會隨完成進度提升。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4880",
+        "point_exchange.domination.title,交換比例"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4880",
+      "new": "point_exchange.domination.title,交換比例"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4881",
+        "point_exchange.domination.difficulty_title,完成難度"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4881",
+      "new": "point_exchange.domination.difficulty_title,完成難度"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4882",
+        "point_exchange.domination.exchange_rate,交換比例"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4882",
+      "new": "point_exchange.domination.exchange_rate,交換比例"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4883",
+        "point_exchange.domination.none_difficulty,未完成任何難度"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4883",
+      "new": "point_exchange.domination.none_difficulty,未完成任何難度"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4884",
+        "point_exchange.domination.difficulty_clear,完成{0}"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4884",
+      "new": "point_exchange.domination.difficulty_clear,完成{0}"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4885",
+        "point_exchange.domination.current_rate,目前比例"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4885",
+      "new": "point_exchange.domination.current_rate,目前比例"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4886",
+        "point_exchange.domination.current_exchange_rate,目前交換比例"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4886",
+      "new": "point_exchange.domination.current_exchange_rate,目前交換比例"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4890",
+        "domination.recommend.all_clear,已完成所有難度！"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4890",
+      "new": "domination.recommend.all_clear,已完成所有難度！"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4891",
+        "dialog.present_type.domination_shop_point,壓制獎章"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4891",
+      "new": "dialog.present_type.domination_shop_point,壓制獎章"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4892",
+        "dialog.present_type.domination_challenge_point_recovery_item,CP包"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4892",
+      "new": "dialog.present_type.domination_challenge_point_recovery_item,CP包"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4893",
+        "reward_reason_type.domination_challenge_point_recover,此為超過持有上限的{0}。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4893",
+      "new": "reward_reason_type.domination_challenge_point_recover,此為超過持有上限的{0}。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4894",
+        "reward_reason_type.domination_citadel_battle_first_clear_reward,在關卡報酬獲得的{0}。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4894",
+      "new": "reward_reason_type.domination_citadel_battle_first_clear_reward,在關卡報酬獲得的{0}。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4895",
+        "reward_reason_type.domination_area_evaluation_reward,在壓制戰的區域評價報酬獲得的{0}。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4895",
+      "new": "reward_reason_type.domination_area_evaluation_reward,在壓制戰的區域評價報酬獲得的{0}。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4896",
+        "reward_reason_type.domination_challenge_point_exchange,在壓制戰透過CP交換獲得的{0}。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4896",
+      "new": "reward_reason_type.domination_challenge_point_exchange,在壓制戰透過CP交換獲得的{0}。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4897",
+        "reward_reason_type.domination_season_reward,在壓制戰的賽季報酬獲得的{0}。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4897",
+      "new": "reward_reason_type.domination_season_reward,在壓制戰的賽季報酬獲得的{0}。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4898",
+        "domination.stage_select.boss_unlocked.notice,已可出擊總部戰。"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4898",
+      "new": "domination.stage_select.boss_unlocked.notice,已可出擊總部戰。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4899",
+        "point_exchange.domination.confirm,用CP交換壓制獎章"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4899",
+      "new": "point_exchange.domination.confirm,用CP交換壓制獎章"
+    }
+  ],
+  "added": [
+    "common.game_function.domination,壓制戰",
+    "domination_top.title,壓制戰",
+    "domination_stage_select.title,壓制戰",
+    "ult_custom.statusup.material_exp,EXP {0}",
+    "domination_citadel_battle.supporter_target_select_description,請選擇欲恢復的單位。",
+    "dialog.invasion_restriction_event.restriction.target.title,特務目標",
+    "unit_skill.release_condition.specialize,透過SP化解放",
+    "domination_group_formation.tab_group_name,部隊",
+    "domination.common.reserve,替補",
+    "domination.common.other_group_formation,編制其他據點",
+    "domination.common.main_supporter,主要支援人員",
+    "domination.common.sub_supporter,次要支援人員",
+    "dialog.group_formation_supporter_change.sub_slot_description,僅能在補給回合使用支援技能。",
+    "domination_group_formation.sub_supporter_description,僅能在補給回合使用支援技能。",
+    "domination_group_formation.tab_group1_name,部隊1",
+    "domination_group_formation.tab_group2_name,部隊2",
+    "common.wave_value,WAVE {0}",
+    "ingame.achieved_condition.wave_clear,- 達成WAVE過關條件 -",
+    "ingame.common.clear_value,{0} CLEAR",
+    "stage.reward.label.once_clear,僅限1次",
+    "common.once_reward,僅限1次的首次報酬",
+    "dialog.stage_detail.receive_once_reward_caution,※獲得僅限1次的首次報酬後，第2次起將無法再次獲得。",
+    "ult_custom.warning.gashaunit,選擇了從機體補給獲得的單位。",
+    "dialog.achievement_threshold_detail.development_unit_count.title,開發單位數",
+    "dialog.achievement_threshold_detail.development_unit_max_level_count.title,LV MAX開發單位數",
+    "dialog.achievement_threshold_detail.development_unit_max_limit_break_count.title,突破界限達到上限開發單位數",
+    "ult_custom.top.promotion,單位達到LV100\\n 即可進行ULT改造",
+    "ingame.common.wave_ready_phase,補給回合",
+    "dialog.supporter_enhance_detail.description,可確認支援技能在各LV的變化，以及隊長技能在每次突破界限後的變化。",
+    "dialog.supporter_enhance_detail.tab.level,透過LV強化",
+    "dialog.supporter_enhance_detail.tab.limit_break,透過突破界限強化",
+    "supporter.support_skill.range_enhanced,效果範圍擴大",
+    "common.tag.enhanced_effective_area,強化後增加的範圍",
+    "supporter_level_up.after_support_skill,強化後的支援技能",
+    "domination.common.other_group_formation_warning,已編制至其他據點，無法選擇。",
+    "domination.common.reserve_bulk_group_formation,一鍵編制替補",
+    "noren.message.support_skill_enhanced_value,{0}的支援技能已獲得強化。",
+    "mypage.shop.conditions.purchase,購買{0}後\\n即解放",
+    "mypage.shop.conditions.purchase_not_met_warning,未滿足購買條件，無法購買。",
+    "master_league.main_boost,主要增幅",
+    "master_league.sub_boost,次要增幅",
+    "master_league.boost_description.main_all,適用對象為符合以下所有條件的單位。",
+    "master_league.boost_description.main_all_color,適用對象為符合以下<color=#{0}>所有條件</color>的單位。",
+    "master_league.boost_description.main_any,適用對象為符合以下任一條件的單位。\\n若符合多項條件，則會套用最大值。",
+    "master_league.boost_description.main_any_color,適用對象為符合以下<color=#{0}>任一條件</color>的單位。\\n若符合多項條件，則會套用<color=#{0}>最大值</color>。",
+    "master_league.boost_description.sub,若該單位為主要增幅的對象，且符合以下任一條件，\\n則會額外獲得增幅。若符合多項條件，則會套用最大值。",
+    "master_league.boost_description.sub_color,若該單位為<color=#{0}>主要增幅的對象</color>，且符合以下<color=#{0}>任一條件</color>，\\n則會<color=#{0}>額外獲得</color>增幅。若符合多項條件，則會套用<color=#{0}>最大值</color>。",
+    "dialog.domination_all_group_formation_status.title,編制一覽",
+    "dialog.domination_all_group_formation_status.toggle_by_unit,依單位",
+    "dialog.domination_all_group_formation_status.toggle_by_stage,依關卡",
+    "dialog.domination_all_group_formation_status.evaluation_reset_button,重置評價",
+    "dialog.domination_all_group_formation_status.challenge_button,挑戰",
+    "dialog.domination_all_group_formation_status.sub_supporter_caution,※次要支援人員僅能在補給回合使用支援技能。",
+    "domination.common.outpost_battle,據點壓制戰",
+    "domination.common.citadel_battle,總部戰",
+    "domination.stage_select.title_used_group_formation,使用的編制",
+    "domination.stage_select.notice_lock_group_formation,※再次過關後即可更換編制。",
+    "domination.stage_select.title_total_score,TOTAL SCORE",
+    "domination.stage_select.evaluation_reward_title,評價報酬",
+    "domination.stage_select.evaluation_reward_message,依照<sprite name=\"RewardIcon\">的數量獲得",
+    "stage.scenario_select.stage_text_expert,EXPERT {0}",
+    "scenario_stage.release_description_expert,- 解放EXPERT關卡 -",
+    "master_league.battle_position_and_stage_info,戰鬥配屬／關卡情報",
+    "master_league.boost_description.main_any_same,適用對象為符合以下任一條件的單位。",
+    "master_league.boost_description.sub_all,若該單位為主要增幅的對象，且符合以下所有條件，\\n則會額外獲得增幅。",
+    "master_league.boost_description.sub_any_same,若該單位為主要增幅的對象，且符合以下任一條件，\\n則會額外獲得增幅。",
+    "master_league.boost_description.main_any_same_color,適用對象為符合以下<color=#{0}>任一條件</color>的單位。",
+    "master_league.boost_description.sub_all_color,若該單位為<color=#{0}>主要增幅的對象</color>，且符合以下<color=#{0}>所有條件</color>，\\n則會<color=#{0}>額外獲得</color>增幅。",
+    "master_league.boost_description.sub_any_same_color,若該單位為<color=#{0}>主要增幅的對象</color>，且符合以下<color=#{0}>任一條件</color>，\\n則會<color=#{0}>額外獲得</color>增幅。",
+    "ingame.label.battle_situation_display,顯示戰況",
+    "ingame.label.distance_to_destination,距離目標地點",
+    "ingame.label.target_destroy,破壞數",
+    "domination.stage_select.deco_label,// DOMINATION BATTLE",
+    "stage.stage_select.lock_message_expert,完成「{0}」後即解放",
+    "common.label.ai_type_attack,作戰：全面進攻",
+    "common.label.ai_type_target_area,作戰：進攻目標區域",
+    "common.label.ai_type_target_attack,作戰：擊敗目標",
+    "common.label.ai_type_approach,作戰：護衛",
+    "common.label.ai_type_standby,作戰：待機",
+    "domination.result.own_survivor_count,我軍存活數",
+    "domination.result.target_area_distance,距離目的地",
+    "domination.result.target_area_arrived,抵達目的地",
+    "domination.result.target_area_remaining_value,還有{0}格",
+    "domination.result.distance_value,{0}格",
+    "domination.result.turn_progress_value,{0}/{1}回合",
+    "domination.result.unit_progress_value,{0}/{1}架",
+    "domination.result.attack_damage_title,攻擊&反擊造成的損傷",
+    "ingame.label.remaining_turn,剩餘回合數",
+    "common.badge.next,NEXT",
+    "dialog.feel_good_group_formation.unit_filter_label,單位詳細設定",
+    "dialog.feel_good_group_formation.character_filter_label,角色詳細設定",
+    "dialog.feel_good_group_formation.filter_label,自動編制詳細設定",
+    "bulk_development.other_diagram_not_released_message,由於包含開發路線圖中未解放的單位，無法進行全部開發。",
+    "bulk_development.other_diagram_unit_route,其他路線圖的材料單位用路線",
+    "ingame.label.kill_bonus_rate,獎勵報酬\\n出現率",
+    "domination.stage_select.citadel_release_condition_message,完成所有據點即可出擊",
+    "supporter_level_up.support_skill_enhanced,強化支援技能",
+    "dialog.domination_battle_lock_reset_confirm.message,要重置完成進度並重新編制嗎？\\n原先使用的單位、角色及支援人員\\n將可在其他關卡使用。",
+    "dialog.domination_battle_lock_reset_confirm.final_message,確定要重置嗎？",
+    "dialog.domination_battle_lock_reset_confirm.caution_message,確定後將重置評價。",
+    "dialog.sort_and_filter.title.season_target_tag,本賽季的指定標籤",
+    "domination.common.label_lock_reset,捨棄完成進度",
+    "domination.result.area_evaluation_reward_title,壓制評價報酬",
+    "stage.reward.label.area_evaluation,區域評價",
+    "domination_group_formation.sortie_confirm_title,出擊前確認",
+    "domination_group_formation.sortie_confirm_message,要以此編制出擊總部戰嗎？",
+    "domination_group_formation.reserve_description,※替補的戰力不會計入。",
+    "domination_group_formation.sortie_warning.other_group_formation,部分已使用於其他據點。",
+    "dialog.how_to_get.main_stage_hard_skip_great_success,HARD略過超成功",
+    "event_mission.weekly,每週",
+    "promotion_code.receive_present_title,獲得特別福利",
+    "promotion_code.receive_present_description,輸入代碼獲得的特別福利，現已發送至禮物。",
+    "dialog.promotion_code.is_limit_exceeded,此帳號已領取過所輸入代碼的特別福利，\\n因此無法再次領取。",
+    "dialog.domination_area_evaluation_reward.tab.area_evaluation,區域評價報酬",
+    "dialog.domination_area_evaluation_reward.tab.season_evaluation,賽季報酬",
+    "dialog.domination_area_evaluation_reward.title,壓制戰報酬詳情",
+    "dialog.domination_area_evaluation_reward.area_evaluation_label,此難度的區域評價",
+    "dialog.domination_area_evaluation_reward.message,可根據完成總部戰時的區域評價獲得報酬。",
+    "dialog.domination_area_evaluation_reward.area_evaluation_description,區域內的戰鬥評價總計值即為「區域評價」。",
+    "dialog.domination_area_evaluation_reward.citadel_clear_label,完成總部戰時即可獲得",
+    "dialog.domination_area_evaluation_reward.season.message,於賽季結束時，可根據已完成的難度獲得報酬。",
+    "dialog.domination_area_evaluation_reward.season_clear_value,完成{0}",
+    "master_league.boost_effect.all_color,所有能力值<color=#{0}>{1}%</color> UP",
+    "domination_top.reward_confirm_button,確認報酬",
+    "domination_difficulty.hard,HARD",
+    "domination_difficulty.expert,EXPERT",
+    "domination_difficulty.hell,HELL",
+    "dialog.stage_skip_kill_bonus.rate_label,獎勵報酬出現率",
+    "dialog.stage_skip_kill_bonus.guide_message,略過時的獎勵報酬出現率，\\n將按正常通關時的最大值(上限為{0}%)計算。",
+    "field_story_event.release_after_days,{0}天後解放",
+    "field_story_event.challenge_mode.title,CHALLENGE模式",
+    "field_story_event.challenge_mode.release_condition,解放條件：完成關卡{0}",
+    "story_event_top.challenge_mode_released_label,CHALLENGE模式解放中",
+    "story_event.unit_boost.release_condition.challenge_mode,透過CHALLENGE模式解放",
+    "dialog.stage_detail.kill_bonus_possible_rewards,可獲得的獎勵報酬",
+    "domination.stage_select.boss_unlocked,BOSS UNLOCKED",
+    "unit_development_diagram.other_diagram_button,其他路線圖",
+    "domination.stage_select.list_open_label,顯示列表",
+    "domination_group_formation.sortie_warning.empty,必須填滿所有編制欄位。",
+    "story_event.unit_boost.toggle_mode.on_description,將套用對應的戰力強化效果。",
+    "story_event.unit_boost.toggle_mode.off_description,將停用對應的戰力強化效果。",
+    "story_event.unit_boost.toggle_mode.all_off_button,全部OFF",
+    "story_event.unit_boost.toggle_mode.all_on_button,全部ON",
+    "story_event.unit_boost.toggle_mode.button,強化ON/OFF",
+    "domination.common.leader_skill_target_filter_no_main_supporter,尚未編制支援人員，無法使用。",
+    "dialog.present_type.field_story_event_buff_material,道具",
+    "home_menu.code_input,輸入代碼",
+    "domination.stage_select.receive_reward_label,領取報酬",
+    "domination.stage_select.receive_reward_title,已領取區域評價報酬。",
+    "domination_group_formation.sortie_warning.citadel_battle_locked,必須完成所有據點壓制戰。",
+    "domination_group_formation.wave_preview_button,確認WAVE",
+    "domination_group_formation.wave_preview_title,確認WAVE",
+    "domination_group_formation.wave_preview_warning,由於正在確認WAVE內容，無法替換編制。",
+    "domination.common.cp_recovery_message,再過{0}回復{1}",
+    "domination.cp_recovered.title,回復CP",
+    "domination.cp_recovered.item_select_text,請選擇CP的回復方法。",
+    "domination.cp_recovered.over_cp,將超過CP上限，無法回復。",
+    "domination.cp_recovered.value,回復CP{0}",
+    "domination.cp_recovered.description,確定要使用{0}回復CP嗎？",
+    "domination.cp_recovered.lost_text,CP會在事件結束時消失。",
+    "common.cp,CP",
+    "domination.cp_recovered.confirm,確認回復CP",
+    "domination.cp_recovered.confirm_explanation,已回復CP。",
+    "domination.common.locked_group_formation,已使用",
+    "domination_citadel_battle.supply_select_message,請選擇欲返回至何處。",
+    "domination_citadel_battle.supply_select_card,WAVE{0} 補給回合",
+    "domination_citadel_battle.supply_select_note,不會消耗CP。",
+    "domination_citadel_battle.result_reformation_retry,重新編制",
+    "domination_citadel_battle.supply_redo_button,重置補給",
+    "domination_citadel_battle.supply_redo_confirm_message,可以重新進行回復及替換編隊等操作。\\n要重置補給回合嗎？",
+    "domination_citadel_battle.supply_redo_no_change_warning,由於尚未變更，無法重置。",
+    "domination_group_formation.recommended_power_warning,戰力大幅超出",
+    "point_exchange.confirm_exchange,確認交換",
+    "point_exchange.exchange_value,交換數量",
+    "point_exchange.complete_exchange,交換完成",
+    "point_exchange.confirm_message,將用{0}交換{1}。\\n確定要繼續嗎？",
+    "point_exchange.warning_message,沒有能夠交換的{0}。",
+    "domination_citadel_battle.wave_ready_end_confirm_message,即將結束補給回合並出擊。\\n\\n確定要出擊嗎？\\n\\n\\n<color=#FF0000FF>出擊後，在下次補給前將無法進行回復或編制。</color>",
+    "dialog.achievement_threshold_detail.reached_max_badge_count,戰績Pt上限",
+    "dialog.achievement_threshold_detail.coming_soon,預計於日後更新時追加。",
+    "dialog.config.panel.notification.cp_recovery,CP回復通知",
+    "notification.cp_full_recovery.message,CP已完全回復。繼續推進壓制戰吧！",
+    "domination_top.difficulty.release_condition,完成{0}即解放",
+    "domination_difficulty.normal,NORMAL",
+    "domination_event_bonus.status_up_label,能力值提升",
+    "domination.direction.message_difficulty_clear,此難度已通關！",
+    "domination.direction.message_season_reward,獲得賽季結束報酬",
+    "domination.direction.message_citadel_unlocked,BOSS UNLOCKED",
+    "field_story_event.challenge_mode.banner,強化戰力，為CHALLENGE模式做好準備吧！",
+    "field_story_event.challenge_mode.held,現正登場",
+    "field_story_event.challenge_mode.second_half_start,{0} 後半段開始！",
+    "story_event.development_material_appeal.message,可於獲得「開發材料」後<color=#D2BF4A>進行開發！</color>",
+    "story_event.unit_boost.target_unit_title,強化指定單位",
+    "dialog.domination_ai_attack_rule.title,行動方針",
+    "dialog.domination_ai_attack_rule.message,各部隊的單位皆設有行動方針，\\n自動戰鬥時將依據行動方針決定行動。",
+    "domination_citadel_battle.feel_good_formation_message,將自動進行以下編制。\\n確定要繼續嗎？",
+    "master_league.promotion_reward_get,晉級即可獲得！",
+    "domination.cp_exchange.label,CP轉換",
+    "dialog.stage_detail.receive_once_reward_caution_line_break,※獲得僅限1次的首次報酬後，\\n第2次起將無法再次獲得。",
+    "domination.stage_top.new_season_start,新賽季登場",
+    "field_story_event.challenge_mode.unlock_animation_message,- 解放挑戰模式 -",
+    "profile.event_achievement_page.domination_best_difficulty,最高達成難度",
+    "profile.event_achievement_page.domination_target_tag,指定標籤",
+    "dialog.domination_event_bonus.target_tag_unit,含指定標籤的單位",
+    "dialog.resume_battle.message.domination_battle,進行中的戰鬥目前處於中斷狀態。\\n要回到戰鬥途中，再次出擊嗎？\\n\\n※退出關卡不會消耗CP。",
+    "ingame.retry.domination_battle,確定要重試這場戰鬥嗎？\\n\\n重試戰鬥不會消耗CP。",
+    "ingame.give_up.domination_battle,確定要放棄這場戰鬥嗎？\\n\\n放棄戰鬥不會消耗CP。",
+    "field_story_event.challenge_mode.transition_lock.start_date,{0}即解放",
+    "field_story_event.challenge_mode.transition_lock.start_date_and_stage_clear,{0}後&完成「{1}」即解放",
+    "ingame.reformation.domination_battle,確定要結束戰鬥，返回編制畫面嗎？\\n\\n※此操作不會消耗CP。",
+    "dialog.present_type.other_shop_point,道具",
+    "battle_diorama_edit.warning.map_not_acquired_unknown_route,目前無法獲得此戰鬥地圖。",
+    "dialog.achievement_threshold_detail.target_difficulty_label,目標難度",
+    "dialog.achievement_threshold_detail.target_area_evaluation_label,目標區域評價",
+    "dialog.achievement_threshold_detail.difficulty_clear,完成{0}",
+    "point_exchange.domination.description,每1CP可依下列比例進行交換。",
+    "point_exchange.domination.notice,※交換比例會隨完成進度提升。",
+    "point_exchange.domination.title,交換比例",
+    "point_exchange.domination.difficulty_title,完成難度",
+    "point_exchange.domination.exchange_rate,交換比例",
+    "point_exchange.domination.none_difficulty,未完成任何難度",
+    "point_exchange.domination.difficulty_clear,完成{0}",
+    "point_exchange.domination.current_rate,目前比例",
+    "point_exchange.domination.current_exchange_rate,目前交換比例",
+    "dialog.feel_good_group_formation.tentative_formation_exclusion,編制中的單位、角色及支援人員除外",
+    "dialog.feel_good_group_formation.supporter_fix_toggle_label,固定{0}",
+    "dialog.feel_good_group_formation.force_not_selected,尚未選擇部隊。",
+    "domination.recommend.all_clear,已完成所有難度！",
+    "dialog.present_type.domination_shop_point,壓制獎章",
+    "dialog.present_type.domination_challenge_point_recovery_item,CP包",
+    "reward_reason_type.domination_challenge_point_recover,此為超過持有上限的{0}。",
+    "reward_reason_type.domination_citadel_battle_first_clear_reward,在關卡報酬獲得的{0}。",
+    "reward_reason_type.domination_area_evaluation_reward,在壓制戰的區域評價報酬獲得的{0}。",
+    "reward_reason_type.domination_challenge_point_exchange,在壓制戰透過CP交換獲得的{0}。",
+    "reward_reason_type.domination_season_reward,在壓制戰的賽季報酬獲得的{0}。",
+    "domination.stage_select.boss_unlocked.notice,已可出擊總部戰。",
+    "point_exchange.domination.confirm,用CP交換壓制獎章",
+    "dialog.config.starting_lineup_priority.notice,※「我的最愛排序」不影響解體。",
+    "dialog.sort_and_filter.item_type.cp_item,CP包"
+  ],
+  "changed": [
+    {
+      "old": "dialog.dmm_error.app_close,結尾",
+      "new": "dialog.dmm_error.app_close,關閉"
+    },
+    {
+      "old": "story_event.boss_battle.no_rare_boss_appearance_message,※本次Boss戰鬥中不會出現「稀有Boss」。",
+      "new": "story_event.boss_battle.no_rare_boss_appearance_message,本次Boss戰鬥中不會出現「稀有Boss」。"
+    },
+    {
+      "old": "dialog.special_mission.not_released_step_warning_message,將於{0} (JST)解放。",
+      "new": "dialog.special_mission.not_released_step_warning_message,將於{0}解放。"
+    },
+    {
+      "old": "dialog.invasion_restriction_event.restriction.target.title,特務目標",
+      "new": "common.group_formation_change,替換編制"
+    },
+    {
+      "old": "dialog.how_to_get.main_stage_hard_skip_great_success,HARD略過超成功",
+      "new": "dialog.domination_event_bonus.message,編制符合條件的單位後，能力值將會提升。\\n將不會反映客座軍單位的事件獎勵。"
+    }
+  ],
+  "sample_first_8": [
+    {
+      "kind": "changed",
+      "cells": [
+        "4075",
+        "dialog.dmm_error.app_close,結尾",
+        "4075",
+        "dialog.dmm_error.app_close,關閉"
+      ],
+      "old_line": "4075",
+      "old": "dialog.dmm_error.app_close,結尾",
+      "new_line": "4075",
+      "new": "dialog.dmm_error.app_close,關閉"
+    },
+    {
+      "kind": "changed",
+      "cells": [
+        "4286",
+        "story_event.boss_battle.no_rare_boss_appearance_message,※本次Boss戰鬥中不會出現「稀有Boss」。",
+        "4286",
+        "story_event.boss_battle.no_rare_boss_appearance_message,本次Boss戰鬥中不會出現「稀有Boss」。"
+      ],
+      "old_line": "4286",
+      "old": "story_event.boss_battle.no_rare_boss_appearance_message,※本次Boss戰鬥中不會出現「稀有Boss」。",
+      "new_line": "4286",
+      "new": "story_event.boss_battle.no_rare_boss_appearance_message,本次Boss戰鬥中不會出現「稀有Boss」。"
+    },
+    {
+      "kind": "changed",
+      "cells": [
+        "4311",
+        "dialog.special_mission.not_released_step_warning_message,將於{0} (JST)解放。",
+        "4311",
+        "dialog.special_mission.not_released_step_warning_message,將於{0}解放。"
+      ],
+      "old_line": "4311",
+      "old": "dialog.special_mission.not_released_step_warning_message,將於{0} (JST)解放。",
+      "new_line": "4311",
+      "new": "dialog.special_mission.not_released_step_warning_message,將於{0}解放。"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4607",
+        "common.game_function.domination,壓制戰"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4607",
+      "new": "common.game_function.domination,壓制戰"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4608",
+        "domination_top.title,壓制戰"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4608",
+      "new": "domination_top.title,壓制戰"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4609",
+        "domination_stage_select.title,壓制戰"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4609",
+      "new": "domination_stage_select.title,壓制戰"
+    },
+    {
+      "kind": "added",
+      "cells": [
+        "",
+        "",
+        "4610",
+        "ult_custom.statusup.material_exp,EXP {0}"
+      ],
+      "old_line": "",
+      "old": "",
+      "new_line": "4610",
+      "new": "ult_custom.statusup.material_exp,EXP {0}"
+    },
+    {
+      "kind": "removed",
+      "cells": [
+        "4611",
+        "ult_custom.statusup.material_exp,EXP {0}",
+        "",
+        ""
+      ],
+      "old_line": "4611",
+      "old": "ult_custom.statusup.material_exp,EXP {0}",
+      "new_line": "",
+      "new": ""
+    }
+  ]
+}

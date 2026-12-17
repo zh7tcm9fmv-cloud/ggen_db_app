@@ -1,0 +1,1008 @@
+{
+  "en_added_n": 239,
+  "tw_added_n": 239,
+  "glossary_n": 152,
+  "glossary": [
+    {
+      "key": "common.game_function.domination",
+      "EN": "Domination",
+      "TW": "壓制戰"
+    },
+    {
+      "key": "dialog.domination_ai_attack_rule.message",
+      "EN": "\"Units in each squad are given rules of engagement,\\nwhich they use to determine actions during auto battles.\"",
+      "TW": "各部隊的單位皆設有行動方針，\\n自動戰鬥時將依據行動方針決定行動。"
+    },
+    {
+      "key": "dialog.domination_ai_attack_rule.title",
+      "EN": "Rules of Engagement",
+      "TW": "行動方針"
+    },
+    {
+      "key": "dialog.domination_all_group_formation_status.challenge_button",
+      "EN": "Attempt",
+      "TW": "挑戰"
+    },
+    {
+      "key": "dialog.domination_all_group_formation_status.evaluation_reset_button",
+      "EN": "Reset Score",
+      "TW": "重置評價"
+    },
+    {
+      "key": "dialog.domination_all_group_formation_status.sub_supporter_caution",
+      "EN": "\"During the supply phase, sub supporters can only use support skills.\"",
+      "TW": "※次要支援人員僅能在補給回合使用支援技能。"
+    },
+    {
+      "key": "dialog.domination_all_group_formation_status.title",
+      "EN": "Formation List",
+      "TW": "編制一覽"
+    },
+    {
+      "key": "dialog.domination_all_group_formation_status.toggle_by_stage",
+      "EN": "Per Stage",
+      "TW": "依關卡"
+    },
+    {
+      "key": "dialog.domination_all_group_formation_status.toggle_by_unit",
+      "EN": "Per Unit",
+      "TW": "依單位"
+    },
+    {
+      "key": "dialog.domination_area_evaluation_reward.area_evaluation_description",
+      "EN": "Area Score is the total battle score within an area.",
+      "TW": "區域內的戰鬥評價總計值即為「區域評價」。"
+    },
+    {
+      "key": "dialog.domination_area_evaluation_reward.area_evaluation_label",
+      "EN": "Area Score at This Difficulty",
+      "TW": "此難度的區域評價"
+    },
+    {
+      "key": "dialog.domination_area_evaluation_reward.citadel_clear_label",
+      "EN": "Obtainable when clearing HQ Battle",
+      "TW": "完成總部戰時即可獲得"
+    },
+    {
+      "key": "dialog.domination_area_evaluation_reward.message",
+      "EN": "You can earn rewards based on your Area Score at the time of clearing an HQ Battle.",
+      "TW": "可根據完成總部戰時的區域評價獲得報酬。"
+    },
+    {
+      "key": "dialog.domination_area_evaluation_reward.season.message",
+      "EN": "Can be obtained based on your cleared difficulty level at the end of the season.",
+      "TW": "於賽季結束時，可根據已完成的難度獲得報酬。"
+    },
+    {
+      "key": "dialog.domination_area_evaluation_reward.season_clear_value",
+      "EN": "{0} Clear",
+      "TW": "完成{0}"
+    },
+    {
+      "key": "dialog.domination_area_evaluation_reward.tab.area_evaluation",
+      "EN": "Area-Score Reward",
+      "TW": "區域評價報酬"
+    },
+    {
+      "key": "dialog.domination_area_evaluation_reward.tab.season_evaluation",
+      "EN": "Season Rewards",
+      "TW": "賽季報酬"
+    },
+    {
+      "key": "dialog.domination_area_evaluation_reward.title",
+      "EN": "Domination Reward Details",
+      "TW": "壓制戰報酬詳情"
+    },
+    {
+      "key": "dialog.domination_battle_lock_reset_confirm.caution_message",
+      "EN": "Your score conditions will be reset upon confirming.",
+      "TW": "確定後將重置評價。"
+    },
+    {
+      "key": "dialog.domination_battle_lock_reset_confirm.final_message",
+      "EN": "Are you sure you want to reset?",
+      "TW": "確定要重置嗎？"
+    },
+    {
+      "key": "dialog.domination_battle_lock_reset_confirm.message",
+      "EN": "\"Reset cleared conditions and reorganize?\\nUsed units, characters, and supporters\\nwill become available for other stages.\"",
+      "TW": "要重置完成進度並重新編制嗎？\\n原先使用的單位、角色及支援人員\\n將可在其他關卡使用。"
+    },
+    {
+      "key": "dialog.domination_event_bonus.target_tag_unit",
+      "EN": "Units with Applicable Tags",
+      "TW": "含指定標籤的單位"
+    },
+    {
+      "key": "dialog.feel_good_group_formation.character_filter_label",
+      "EN": "Character Details Settings",
+      "TW": "角色詳細設定"
+    },
+    {
+      "key": "dialog.feel_good_group_formation.filter_label",
+      "EN": "Auto Details Settings",
+      "TW": "自動編制詳細設定"
+    },
+    {
+      "key": "dialog.feel_good_group_formation.force_not_selected",
+      "EN": "No squad is selected.",
+      "TW": "尚未選擇部隊。"
+    },
+    {
+      "key": "dialog.feel_good_group_formation.supporter_fix_toggle_label",
+      "EN": "Fixed {0}",
+      "TW": "固定{0}"
+    },
+    {
+      "key": "dialog.feel_good_group_formation.tentative_formation_exclusion",
+      "EN": "\"Excludes units, characters, and supporters currently in formation.\"",
+      "TW": "編制中的單位、角色及支援人員除外"
+    },
+    {
+      "key": "dialog.feel_good_group_formation.unit_filter_label",
+      "EN": "Unit Details Settings",
+      "TW": "單位詳細設定"
+    },
+    {
+      "key": "dialog.group_formation_supporter_change.sub_slot_description",
+      "EN": "Support skills can only\\nbe used during the\\nsupply phase.",
+      "TW": "僅能在補給回合使用支援技能。"
+    },
+    {
+      "key": "dialog.invasion_restriction_event.restriction.target.title",
+      "EN": "Special Ops Target",
+      "TW": "特務目標"
+    },
+    {
+      "key": "dialog.present_type.domination_challenge_point_recovery_item",
+      "EN": "CP Pack",
+      "TW": "CP包"
+    },
+    {
+      "key": "dialog.present_type.domination_shop_point",
+      "EN": "Domination Medal",
+      "TW": "壓制獎章"
+    },
+    {
+      "key": "dialog.resume_battle.message.domination_battle",
+      "EN": "There is a suspended battle in progress.\\nRe-sortie from the middle of battle?\\n\\n*Retiring will not consume CP.",
+      "TW": "進行中的戰鬥目前處於中斷狀態。\\n要回到戰鬥途中，再次出擊嗎？\\n\\n※退出關卡不會消耗CP。"
+    },
+    {
+      "key": "domination.common.citadel_battle",
+      "EN": "HQ Battle",
+      "TW": "總部戰"
+    },
+    {
+      "key": "domination.common.cp_recovery_message",
+      "EN": "{1} CP will be restored in {0}",
+      "TW": "再過{0}回復{1}"
+    },
+    {
+      "key": "domination.common.label_lock_reset",
+      "EN": "Reset Cleared Conditions",
+      "TW": "捨棄完成進度"
+    },
+    {
+      "key": "domination.common.leader_skill_target_filter_no_main_supporter",
+      "EN": "Cannot be used because there are no supporters in your formation.",
+      "TW": "尚未編制支援人員，無法使用。"
+    },
+    {
+      "key": "domination.common.locked_group_formation",
+      "EN": "Used",
+      "TW": "已使用"
+    },
+    {
+      "key": "domination.common.main_supporter",
+      "EN": "Main Supporter",
+      "TW": "主要支援人員"
+    },
+    {
+      "key": "domination.common.other_group_formation",
+      "EN": "Other Base Formation",
+      "TW": "編制其他據點"
+    },
+    {
+      "key": "domination.common.other_group_formation_warning",
+      "EN": "Cannot be selected while in formation at another base.",
+      "TW": "已編制至其他據點，無法選擇。"
+    },
+    {
+      "key": "domination.common.outpost_battle",
+      "EN": "Base Domination",
+      "TW": "據點壓制戰"
+    },
+    {
+      "key": "domination.common.reserve",
+      "EN": "Reserve",
+      "TW": "替補"
+    },
+    {
+      "key": "domination.common.reserve_bulk_group_formation",
+      "EN": "Reserve Batch Formation",
+      "TW": "一鍵編制替補"
+    },
+    {
+      "key": "domination.common.sub_supporter",
+      "EN": "Sub Supporter",
+      "TW": "次要支援人員"
+    },
+    {
+      "key": "domination.cp_exchange.label",
+      "EN": "CP Conversion",
+      "TW": "CP轉換"
+    },
+    {
+      "key": "domination.cp_recovered.confirm",
+      "EN": "Confirm CP Restoration",
+      "TW": "確認回復CP"
+    },
+    {
+      "key": "domination.cp_recovered.confirm_explanation",
+      "EN": "CP restored.",
+      "TW": "已回復CP。"
+    },
+    {
+      "key": "domination.cp_recovered.description",
+      "EN": "Use {0} to restore CP?",
+      "TW": "確定要使用{0}回復CP嗎？"
+    },
+    {
+      "key": "domination.cp_recovered.item_select_text",
+      "EN": "Please choose a method to restore CP.",
+      "TW": "請選擇CP的回復方法。"
+    },
+    {
+      "key": "domination.cp_recovered.lost_text",
+      "EN": "CP will be lost at the end of the event.",
+      "TW": "CP會在事件結束時消失。"
+    },
+    {
+      "key": "domination.cp_recovered.over_cp",
+      "EN": "CP cannot be restored due to reaching the limit.",
+      "TW": "將超過CP上限，無法回復。"
+    },
+    {
+      "key": "domination.cp_recovered.title",
+      "EN": "CP Restoration",
+      "TW": "回復CP"
+    },
+    {
+      "key": "domination.cp_recovered.value",
+      "EN": "Restore {0} CP",
+      "TW": "回復CP{0}"
+    },
+    {
+      "key": "domination.direction.message_citadel_unlocked",
+      "EN": "Boss Unlocked",
+      "TW": "BOSS UNLOCKED"
+    },
+    {
+      "key": "domination.direction.message_difficulty_clear",
+      "EN": "Difficulty cleared!",
+      "TW": "此難度已通關！"
+    },
+    {
+      "key": "domination.direction.message_season_reward",
+      "EN": "End of Season Rewards Acquired",
+      "TW": "獲得賽季結束報酬"
+    },
+    {
+      "key": "domination.recommend.all_clear",
+      "EN": "All difficulties cleared!",
+      "TW": "已完成所有難度！"
+    },
+    {
+      "key": "domination.result.area_evaluation_reward_title",
+      "EN": "Domination-Score Reward",
+      "TW": "壓制評價報酬"
+    },
+    {
+      "key": "domination.result.attack_damage_title",
+      "EN": "Attack & Counter Damage Dealt",
+      "TW": "攻擊&反擊造成的損傷"
+    },
+    {
+      "key": "domination.result.distance_value",
+      "EN": "{0} space(s)",
+      "TW": "{0}格"
+    },
+    {
+      "key": "domination.result.own_survivor_count",
+      "EN": "Own Forces' Survivor Count",
+      "TW": "我軍存活數"
+    },
+    {
+      "key": "domination.result.target_area_arrived",
+      "EN": "Destination Reached",
+      "TW": "抵達目的地"
+    },
+    {
+      "key": "domination.result.target_area_distance",
+      "EN": "Distance to Destination",
+      "TW": "距離目的地"
+    },
+    {
+      "key": "domination.result.target_area_remaining_value",
+      "EN": "{0} space(s) left",
+      "TW": "還有{0}格"
+    },
+    {
+      "key": "domination.result.turn_progress_value",
+      "EN": "Turn {0}/{1}",
+      "TW": "{0}/{1}回合"
+    },
+    {
+      "key": "domination.result.unit_progress_value",
+      "EN": "{0}/{1} Unit(s)",
+      "TW": "{0}/{1}架"
+    },
+    {
+      "key": "domination.stage_select.boss_unlocked",
+      "EN": "Boss Unlocked",
+      "TW": "BOSS UNLOCKED"
+    },
+    {
+      "key": "domination.stage_select.boss_unlocked.notice",
+      "EN": "You can now sortie into HQ Battles.",
+      "TW": "已可出擊總部戰。"
+    },
+    {
+      "key": "domination.stage_select.citadel_release_condition_message",
+      "EN": "Sortie unlocked after clearing all bases.",
+      "TW": "完成所有據點即可出擊"
+    },
+    {
+      "key": "domination.stage_select.deco_label",
+      "EN": "// DOMINATION BATTLE",
+      "TW": "// DOMINATION BATTLE"
+    },
+    {
+      "key": "domination.stage_select.evaluation_reward_message",
+      "EN": "Acquired based on the number of <sprite name=\"RewardIcon\">.",
+      "TW": "依照<sprite name=\"RewardIcon\">的數量獲得"
+    },
+    {
+      "key": "domination.stage_select.evaluation_reward_title",
+      "EN": "Score Reward",
+      "TW": "評價報酬"
+    },
+    {
+      "key": "domination.stage_select.list_open_label",
+      "EN": "Display List",
+      "TW": "顯示列表"
+    },
+    {
+      "key": "domination.stage_select.notice_lock_group_formation",
+      "EN": "*Formation can be swapped upon next clear.",
+      "TW": "※再次過關後即可更換編制。"
+    },
+    {
+      "key": "domination.stage_select.receive_reward_label",
+      "EN": "Claim Reward",
+      "TW": "領取報酬"
+    },
+    {
+      "key": "domination.stage_select.receive_reward_title",
+      "EN": "You have claimed the Area-Score reward.",
+      "TW": "已領取區域評價報酬。"
+    },
+    {
+      "key": "domination.stage_select.title_total_score",
+      "EN": "Total Score",
+      "TW": "TOTAL SCORE"
+    },
+    {
+      "key": "domination.stage_select.title_used_group_formation",
+      "EN": "Used Formation",
+      "TW": "使用的編制"
+    },
+    {
+      "key": "domination.stage_top.new_season_start",
+      "EN": "New Season Underway",
+      "TW": "新賽季登場"
+    },
+    {
+      "key": "domination_citadel_battle.feel_good_formation_message",
+      "EN": "Creating formation below automatically.\\nProceed?",
+      "TW": "將自動進行以下編制。\\n確定要繼續嗎？"
+    },
+    {
+      "key": "domination_citadel_battle.result_reformation_retry",
+      "EN": "Re-Formation",
+      "TW": "重新編制"
+    },
+    {
+      "key": "domination_citadel_battle.supply_redo_button",
+      "EN": "Reset Supply",
+      "TW": "重置補給"
+    },
+    {
+      "key": "domination_citadel_battle.supply_redo_confirm_message",
+      "EN": "Start the phase over and restore units and Formation Swap.\\nReset the supply phase?",
+      "TW": "可以重新進行回復及替換編隊等操作。\\n要重置補給回合嗎？"
+    },
+    {
+      "key": "domination_citadel_battle.supply_redo_no_change_warning",
+      "EN": "Unable to reset due to no changes detected.",
+      "TW": "由於尚未變更，無法重置。"
+    },
+    {
+      "key": "domination_citadel_battle.supply_select_card",
+      "EN": "WAVE {0} Supply Phase",
+      "TW": "WAVE{0} 補給回合"
+    },
+    {
+      "key": "domination_citadel_battle.supply_select_message",
+      "EN": "Select where to return.",
+      "TW": "請選擇欲返回至何處。"
+    },
+    {
+      "key": "domination_citadel_battle.supply_select_note",
+      "EN": "CP will not be consumed.",
+      "TW": "不會消耗CP。"
+    },
+    {
+      "key": "domination_citadel_battle.supporter_target_select_description",
+      "EN": "Select a unit to restore.",
+      "TW": "請選擇欲恢復的單位。"
+    },
+    {
+      "key": "domination_citadel_battle.wave_ready_end_confirm_message",
+      "EN": "\"End supply phase and sortie?\\n\\n\\n<color=#FF0000FF>Once you sortie, you cannot restore nor edit formation until the next supply.</color>\"",
+      "TW": "即將結束補給回合並出擊。\\n\\n確定要出擊嗎？\\n\\n\\n<color=#FF0000FF>出擊後，在下次補給前將無法進行回復或編制。</color>"
+    },
+    {
+      "key": "domination_difficulty.expert",
+      "EN": "EXPERT",
+      "TW": "EXPERT"
+    },
+    {
+      "key": "domination_difficulty.hard",
+      "EN": "HARD",
+      "TW": "HARD"
+    },
+    {
+      "key": "domination_difficulty.hell",
+      "EN": "Hell",
+      "TW": "HELL"
+    },
+    {
+      "key": "domination_difficulty.normal",
+      "EN": "NORMAL",
+      "TW": "NORMAL"
+    },
+    {
+      "key": "domination_event_bonus.status_up_label",
+      "EN": "Stats Up",
+      "TW": "能力值提升"
+    },
+    {
+      "key": "domination_group_formation.recommended_power_warning",
+      "EN": "Combat Power greatly exceeded.",
+      "TW": "戰力大幅超出"
+    },
+    {
+      "key": "domination_group_formation.reserve_description",
+      "EN": "*Reserve Combat Power is not shown.",
+      "TW": "※替補的戰力不會計入。"
+    },
+    {
+      "key": "domination_group_formation.sortie_confirm_message",
+      "EN": "Sortie this formation to the HQ Battle?",
+      "TW": "要以此編制出擊總部戰嗎？"
+    },
+    {
+      "key": "domination_group_formation.sortie_confirm_title",
+      "EN": "Pre-Sortie Confirmation",
+      "TW": "出擊前確認"
+    },
+    {
+      "key": "domination_group_formation.sortie_warning.citadel_battle_locked",
+      "EN": "All Base Dominations must be cleared.",
+      "TW": "必須完成所有據點壓制戰。"
+    },
+    {
+      "key": "domination_group_formation.sortie_warning.empty",
+      "EN": "All formation slots must be filled in.",
+      "TW": "必須填滿所有編制欄位。"
+    },
+    {
+      "key": "domination_group_formation.sortie_warning.other_group_formation",
+      "EN": "\"Some units, characters, or supporters have already been used at other bases.\"",
+      "TW": "部分已使用於其他據點。"
+    },
+    {
+      "key": "domination_group_formation.sub_supporter_description",
+      "EN": "Support skills can only\\nbe used during the\\nsupply phase.",
+      "TW": "僅能在補給回合使用支援技能。"
+    },
+    {
+      "key": "domination_group_formation.tab_group1_name",
+      "EN": "Squad 1",
+      "TW": "部隊1"
+    },
+    {
+      "key": "domination_group_formation.tab_group2_name",
+      "EN": "Squad 2",
+      "TW": "部隊2"
+    },
+    {
+      "key": "domination_group_formation.tab_group_name",
+      "EN": "Squad",
+      "TW": "部隊"
+    },
+    {
+      "key": "domination_group_formation.wave_preview_button",
+      "EN": "Checking WAVE",
+      "TW": "確認WAVE"
+    },
+    {
+      "key": "domination_group_formation.wave_preview_title",
+      "EN": "Checking WAVE",
+      "TW": "確認WAVE"
+    },
+    {
+      "key": "domination_group_formation.wave_preview_warning",
+      "EN": "Cannot swap formations while checking WAVE details.",
+      "TW": "由於正在確認WAVE內容，無法替換編制。"
+    },
+    {
+      "key": "domination_stage_select.title",
+      "EN": "Domination",
+      "TW": "壓制戰"
+    },
+    {
+      "key": "domination_top.difficulty.release_condition",
+      "EN": "Clear {0} to unlock.",
+      "TW": "完成{0}即解放"
+    },
+    {
+      "key": "domination_top.reward_confirm_button",
+      "EN": "Reward Confirmation",
+      "TW": "確認報酬"
+    },
+    {
+      "key": "domination_top.title",
+      "EN": "Domination",
+      "TW": "壓制戰"
+    },
+    {
+      "key": "ingame.common.wave_ready_phase",
+      "EN": "Supply Phase",
+      "TW": "補給回合"
+    },
+    {
+      "key": "ingame.give_up.domination_battle",
+      "EN": "Give up on this battle?\\n\\nCP will not be consumed.",
+      "TW": "確定要放棄這場戰鬥嗎？\\n\\n放棄戰鬥不會消耗CP。"
+    },
+    {
+      "key": "ingame.reformation.domination_battle",
+      "EN": "End battle and return to the Formation screen?\\n\\nCP will not be consumed.",
+      "TW": "確定要結束戰鬥，返回編制畫面嗎？\\n\\n※此操作不會消耗CP。"
+    },
+    {
+      "key": "ingame.retry.domination_battle",
+      "EN": "Retry this battle?\\n\\nCP will not be consumed.",
+      "TW": "確定要重試這場戰鬥嗎？\\n\\n重試戰鬥不會消耗CP。"
+    },
+    {
+      "key": "master_league.battle_position_and_stage_info",
+      "EN": "Battle Deployment / Stage Info",
+      "TW": "戰鬥配屬／關卡情報"
+    },
+    {
+      "key": "master_league.boost_description.main_all",
+      "EN": "Applicable to units with all of the following.",
+      "TW": "適用對象為符合以下所有條件的單位。"
+    },
+    {
+      "key": "master_league.boost_description.main_all_color",
+      "EN": "Applicable to units with <color=#{0}>all</color> of the following.",
+      "TW": "適用對象為符合以下<color=#{0}>所有條件</color>的單位。"
+    },
+    {
+      "key": "master_league.boost_description.main_any",
+      "EN": "Applicable to units with any of the following.\\nThe maximum value is applied in case of multiple matches.",
+      "TW": "適用對象為符合以下任一條件的單位。\\n若符合多項條件，則會套用最大值。"
+    },
+    {
+      "key": "master_league.boost_description.main_any_color",
+      "EN": "Applicable to units with <color=#{0}>any</color> of the following.\\nThe <color=#{0}>maximum value</color> is applied in case of multiple matches.",
+      "TW": "適用對象為符合以下<color=#{0}>任一條件</color>的單位。\\n若符合多項條件，則會套用<color=#{0}>最大值</color>。"
+    },
+    {
+      "key": "master_league.boost_description.main_any_same",
+      "EN": "Applicable to units with any of the following.",
+      "TW": "適用對象為符合以下任一條件的單位。"
+    },
+    {
+      "key": "master_league.boost_description.main_any_same_color",
+      "EN": "Applicable to units with <color=#{0}>any</color> of the following.",
+      "TW": "適用對象為符合以下<color=#{0}>任一條件</color>的單位。"
+    },
+    {
+      "key": "master_league.boost_description.sub",
+      "EN": "Units with any of the following and compatible with main boosts will be boosted.\\nThe maximum value is applied in case of multiple matches.",
+      "TW": "若該單位為主要增幅的對象，且符合以下任一條件，\\n則會額外獲得增幅。若符合多項條件，則會套用最大值。"
+    },
+    {
+      "key": "master_league.boost_description.sub_all",
+      "EN": "Units with all of the following and compatible with main boosts\\nwill be boosted.",
+      "TW": "若該單位為主要增幅的對象，且符合以下所有條件，\\n則會額外獲得增幅。"
+    },
+    {
+      "key": "master_league.boost_description.sub_all_color",
+      "EN": "Units with <color=#{0}>all</color> of the following and compatible with <color=#{0}>main boosts</color> will be <color=#{0}>boosted</color>.",
+      "TW": "若該單位為<color=#{0}>主要增幅的對象</color>，且符合以下<color=#{0}>所有條件</color>，\\n則會<color=#{0}>額外獲得</color>增幅。"
+    },
+    {
+      "key": "master_league.boost_description.sub_any_same",
+      "EN": "Units with any of the following and compatible with main boosts\\nwill be boosted.",
+      "TW": "若該單位為主要增幅的對象，且符合以下任一條件，\\n則會額外獲得增幅。"
+    },
+    {
+      "key": "master_league.boost_description.sub_any_same_color",
+      "EN": "Units with <color=#{0}>any</color> of the following and compatible with <color=#{0}>main boosts</color>\\nwill be <color=#{0}>boosted</color>.",
+      "TW": "若該單位為<color=#{0}>主要增幅的對象</color>，且符合以下<color=#{0}>任一條件</color>，\\n則會<color=#{0}>額外獲得</color>增幅。"
+    },
+    {
+      "key": "master_league.boost_description.sub_color",
+      "EN": "Units with <color=#{0}>any</color> of the following and compatible with <color=#{0}>main boosts</color> will be <color=#{0}>boosted</color>.\\nThe <color=#{0}>maximum value</color> is applied in case of multiple matches.",
+      "TW": "若該單位為<color=#{0}>主要增幅的對象</color>，且符合以下<color=#{0}>任一條件</color>，\\n則會<color=#{0}>額外獲得</color>增幅。若符合多項條件，則會套用<color=#{0}>最大值</color>。"
+    },
+    {
+      "key": "master_league.boost_effect.all_color",
+      "EN": "Increase all Stats by <color=#{0}>{1}%</color>",
+      "TW": "所有能力值<color=#{0}>{1}%</color> UP"
+    },
+    {
+      "key": "master_league.main_boost",
+      "EN": "Main Boost",
+      "TW": "主要增幅"
+    },
+    {
+      "key": "master_league.promotion_reward_get",
+      "EN": "Get promotion rewards!",
+      "TW": "晉級即可獲得！"
+    },
+    {
+      "key": "master_league.sub_boost",
+      "EN": "Sub Boost",
+      "TW": "次要增幅"
+    },
+    {
+      "key": "point_exchange.domination.confirm",
+      "EN": "Exchange CP to Domination Medals.",
+      "TW": "用CP交換壓制獎章"
+    },
+    {
+      "key": "point_exchange.domination.current_exchange_rate",
+      "EN": "Current Exchange Rate",
+      "TW": "目前交換比例"
+    },
+    {
+      "key": "point_exchange.domination.current_rate",
+      "EN": "Current Rate",
+      "TW": "目前比例"
+    },
+    {
+      "key": "point_exchange.domination.description",
+      "EN": "1 CP can be exchanged at the following rate.",
+      "TW": "每1CP可依下列比例進行交換。"
+    },
+    {
+      "key": "point_exchange.domination.difficulty_clear",
+      "EN": "{0} Clear",
+      "TW": "完成{0}"
+    },
+    {
+      "key": "point_exchange.domination.difficulty_title",
+      "EN": "Clear Difficulty",
+      "TW": "完成難度"
+    },
+    {
+      "key": "point_exchange.domination.exchange_rate",
+      "EN": "Exchange Rate",
+      "TW": "交換比例"
+    },
+    {
+      "key": "point_exchange.domination.none_difficulty",
+      "EN": "No Difficulties Cleared",
+      "TW": "未完成任何難度"
+    },
+    {
+      "key": "point_exchange.domination.notice",
+      "EN": "*The exchange rate increases based on your clear progress.",
+      "TW": "※交換比例會隨完成進度提升。"
+    },
+    {
+      "key": "point_exchange.domination.title",
+      "EN": "Exchange Rate",
+      "TW": "交換比例"
+    },
+    {
+      "key": "profile.event_achievement_page.domination_best_difficulty",
+      "EN": "Highest Difficulty Reached",
+      "TW": "最高達成難度"
+    },
+    {
+      "key": "profile.event_achievement_page.domination_target_tag",
+      "EN": "Applicable Tags",
+      "TW": "指定標籤"
+    },
+    {
+      "key": "reward_reason_type.domination_area_evaluation_reward",
+      "EN": "{0} obtained as an Area-Score Reward.",
+      "TW": "在壓制戰的區域評價報酬獲得的{0}。"
+    },
+    {
+      "key": "reward_reason_type.domination_challenge_point_exchange",
+      "EN": "{0} obtained from the Domination CP Exchange.",
+      "TW": "在壓制戰透過CP交換獲得的{0}。"
+    },
+    {
+      "key": "reward_reason_type.domination_challenge_point_recover",
+      "EN": "Exceeded number of owned {0}.",
+      "TW": "此為超過持有上限的{0}。"
+    },
+    {
+      "key": "reward_reason_type.domination_citadel_battle_first_clear_reward",
+      "EN": "{0} was obtained through Stage Rewards.",
+      "TW": "在關卡報酬獲得的{0}。"
+    },
+    {
+      "key": "reward_reason_type.domination_season_reward",
+      "EN": "{0} obtained as a Season Reward.",
+      "TW": "在壓制戰的賽季報酬獲得的{0}。"
+    },
+    {
+      "key": "unit_skill.release_condition.specialize",
+      "EN": "Unlocked by SP conversion",
+      "TW": "透過SP化解放"
+    }
+  ],
+  "en_all_added_keys": [
+    "battle_diorama_edit.warning.map_not_acquired_unknown_route",
+    "bulk_development.other_diagram_not_released_message",
+    "bulk_development.other_diagram_unit_route",
+    "common.badge.next",
+    "common.cp",
+    "common.game_function.domination",
+    "common.label.ai_type_approach",
+    "common.label.ai_type_attack",
+    "common.label.ai_type_standby",
+    "common.label.ai_type_target_area",
+    "common.label.ai_type_target_attack",
+    "common.once_reward",
+    "common.tag.enhanced_effective_area",
+    "common.wave_value",
+    "dialog.achievement_threshold_detail.coming_soon",
+    "dialog.achievement_threshold_detail.development_unit_count.title",
+    "dialog.achievement_threshold_detail.development_unit_max_level_count.title",
+    "dialog.achievement_threshold_detail.development_unit_max_limit_break_count.title",
+    "dialog.achievement_threshold_detail.difficulty_clear",
+    "dialog.achievement_threshold_detail.reached_max_badge_count",
+    "dialog.achievement_threshold_detail.target_area_evaluation_label",
+    "dialog.achievement_threshold_detail.target_difficulty_label",
+    "dialog.config.panel.notification.cp_recovery",
+    "dialog.config.starting_lineup_priority.notice",
+    "dialog.domination_ai_attack_rule.message",
+    "dialog.domination_ai_attack_rule.title",
+    "dialog.domination_all_group_formation_status.challenge_button",
+    "dialog.domination_all_group_formation_status.evaluation_reset_button",
+    "dialog.domination_all_group_formation_status.sub_supporter_caution",
+    "dialog.domination_all_group_formation_status.title",
+    "dialog.domination_all_group_formation_status.toggle_by_stage",
+    "dialog.domination_all_group_formation_status.toggle_by_unit",
+    "dialog.domination_area_evaluation_reward.area_evaluation_description",
+    "dialog.domination_area_evaluation_reward.area_evaluation_label",
+    "dialog.domination_area_evaluation_reward.citadel_clear_label",
+    "dialog.domination_area_evaluation_reward.message",
+    "dialog.domination_area_evaluation_reward.season.message",
+    "dialog.domination_area_evaluation_reward.season_clear_value",
+    "dialog.domination_area_evaluation_reward.tab.area_evaluation",
+    "dialog.domination_area_evaluation_reward.tab.season_evaluation",
+    "dialog.domination_area_evaluation_reward.title",
+    "dialog.domination_battle_lock_reset_confirm.caution_message",
+    "dialog.domination_battle_lock_reset_confirm.final_message",
+    "dialog.domination_battle_lock_reset_confirm.message",
+    "dialog.domination_event_bonus.target_tag_unit",
+    "dialog.feel_good_group_formation.character_filter_label",
+    "dialog.feel_good_group_formation.filter_label",
+    "dialog.feel_good_group_formation.force_not_selected",
+    "dialog.feel_good_group_formation.supporter_fix_toggle_label",
+    "dialog.feel_good_group_formation.tentative_formation_exclusion",
+    "dialog.feel_good_group_formation.unit_filter_label",
+    "dialog.group_formation_supporter_change.sub_slot_description",
+    "dialog.how_to_get.main_stage_hard_skip_great_success",
+    "dialog.invasion_restriction_event.restriction.target.title",
+    "dialog.present_type.domination_challenge_point_recovery_item",
+    "dialog.present_type.domination_shop_point",
+    "dialog.present_type.field_story_event_buff_material",
+    "dialog.present_type.other_shop_point",
+    "dialog.promotion_code.is_limit_exceeded",
+    "dialog.resume_battle.message.domination_battle",
+    "dialog.sort_and_filter.item_type.cp_item",
+    "dialog.sort_and_filter.title.season_target_tag",
+    "dialog.stage_detail.kill_bonus_possible_rewards",
+    "dialog.stage_detail.receive_once_reward_caution",
+    "dialog.stage_detail.receive_once_reward_caution_line_break",
+    "dialog.stage_skip_kill_bonus.guide_message",
+    "dialog.stage_skip_kill_bonus.rate_label",
+    "dialog.supporter_enhance_detail.description",
+    "dialog.supporter_enhance_detail.tab.level",
+    "dialog.supporter_enhance_detail.tab.limit_break",
+    "domination.common.citadel_battle",
+    "domination.common.cp_recovery_message",
+    "domination.common.label_lock_reset",
+    "domination.common.leader_skill_target_filter_no_main_supporter",
+    "domination.common.locked_group_formation",
+    "domination.common.main_supporter",
+    "domination.common.other_group_formation",
+    "domination.common.other_group_formation_warning",
+    "domination.common.outpost_battle",
+    "domination.common.reserve",
+    "domination.common.reserve_bulk_group_formation",
+    "domination.common.sub_supporter",
+    "domination.cp_exchange.label",
+    "domination.cp_recovered.confirm",
+    "domination.cp_recovered.confirm_explanation",
+    "domination.cp_recovered.description",
+    "domination.cp_recovered.item_select_text",
+    "domination.cp_recovered.lost_text",
+    "domination.cp_recovered.over_cp",
+    "domination.cp_recovered.title",
+    "domination.cp_recovered.value",
+    "domination.direction.message_citadel_unlocked",
+    "domination.direction.message_difficulty_clear",
+    "domination.direction.message_season_reward",
+    "domination.recommend.all_clear",
+    "domination.result.area_evaluation_reward_title",
+    "domination.result.attack_damage_title",
+    "domination.result.distance_value",
+    "domination.result.own_survivor_count",
+    "domination.result.target_area_arrived",
+    "domination.result.target_area_distance",
+    "domination.result.target_area_remaining_value",
+    "domination.result.turn_progress_value",
+    "domination.result.unit_progress_value",
+    "domination.stage_select.boss_unlocked",
+    "domination.stage_select.boss_unlocked.notice",
+    "domination.stage_select.citadel_release_condition_message",
+    "domination.stage_select.deco_label",
+    "domination.stage_select.evaluation_reward_message",
+    "domination.stage_select.evaluation_reward_title",
+    "domination.stage_select.list_open_label",
+    "domination.stage_select.notice_lock_group_formation",
+    "domination.stage_select.receive_reward_label",
+    "domination.stage_select.receive_reward_title",
+    "domination.stage_select.title_total_score",
+    "domination.stage_select.title_used_group_formation",
+    "domination.stage_top.new_season_start",
+    "domination_citadel_battle.feel_good_formation_message",
+    "domination_citadel_battle.result_reformation_retry",
+    "domination_citadel_battle.supply_redo_button",
+    "domination_citadel_battle.supply_redo_confirm_message",
+    "domination_citadel_battle.supply_redo_no_change_warning",
+    "domination_citadel_battle.supply_select_card",
+    "domination_citadel_battle.supply_select_message",
+    "domination_citadel_battle.supply_select_note",
+    "domination_citadel_battle.supporter_target_select_description",
+    "domination_citadel_battle.wave_ready_end_confirm_message",
+    "domination_difficulty.expert",
+    "domination_difficulty.hard",
+    "domination_difficulty.hell",
+    "domination_difficulty.normal",
+    "domination_event_bonus.status_up_label",
+    "domination_group_formation.recommended_power_warning",
+    "domination_group_formation.reserve_description",
+    "domination_group_formation.sortie_confirm_message",
+    "domination_group_formation.sortie_confirm_title",
+    "domination_group_formation.sortie_warning.citadel_battle_locked",
+    "domination_group_formation.sortie_warning.empty",
+    "domination_group_formation.sortie_warning.other_group_formation",
+    "domination_group_formation.sub_supporter_description",
+    "domination_group_formation.tab_group1_name",
+    "domination_group_formation.tab_group2_name",
+    "domination_group_formation.tab_group_name",
+    "domination_group_formation.wave_preview_button",
+    "domination_group_formation.wave_preview_title",
+    "domination_group_formation.wave_preview_warning",
+    "domination_stage_select.title",
+    "domination_top.difficulty.release_condition",
+    "domination_top.reward_confirm_button",
+    "domination_top.title",
+    "event_mission.weekly",
+    "field_story_event.challenge_mode.banner",
+    "field_story_event.challenge_mode.held",
+    "field_story_event.challenge_mode.release_condition",
+    "field_story_event.challenge_mode.second_half_start",
+    "field_story_event.challenge_mode.title",
+    "field_story_event.challenge_mode.transition_lock.start_date",
+    "field_story_event.challenge_mode.transition_lock.start_date_and_stage_clear",
+    "field_story_event.challenge_mode.unlock_animation_message",
+    "field_story_event.release_after_days",
+    "home_menu.code_input",
+    "ingame.achieved_condition.wave_clear",
+    "ingame.common.clear_value",
+    "ingame.common.wave_ready_phase",
+    "ingame.give_up.domination_battle",
+    "ingame.label.battle_situation_display",
+    "ingame.label.distance_to_destination",
+    "ingame.label.kill_bonus_rate",
+    "ingame.label.remaining_turn",
+    "ingame.label.target_destroy",
+    "ingame.reformation.domination_battle",
+    "ingame.retry.domination_battle",
+    "master_league.battle_position_and_stage_info",
+    "master_league.boost_description.main_all",
+    "master_league.boost_description.main_all_color",
+    "master_league.boost_description.main_any",
+    "master_league.boost_description.main_any_color",
+    "master_league.boost_description.main_any_same",
+    "master_league.boost_description.main_any_same_color",
+    "master_league.boost_description.sub",
+    "master_league.boost_description.sub_all",
+    "master_league.boost_description.sub_all_color",
+    "master_league.boost_description.sub_any_same",
+    "master_league.boost_description.sub_any_same_color",
+    "master_league.boost_description.sub_color",
+    "master_league.boost_effect.all_color",
+    "master_league.main_boost",
+    "master_league.promotion_reward_get",
+    "master_league.sub_boost",
+    "mypage.shop.conditions.purchase",
+    "mypage.shop.conditions.purchase_not_met_warning",
+    "noren.message.support_skill_enhanced_value",
+    "notification.cp_full_recovery.message",
+    "point_exchange.complete_exchange",
+    "point_exchange.confirm_exchange",
+    "point_exchange.confirm_message",
+    "point_exchange.domination.confirm",
+    "point_exchange.domination.current_exchange_rate",
+    "point_exchange.domination.current_rate",
+    "point_exchange.domination.description",
+    "point_exchange.domination.difficulty_clear",
+    "point_exchange.domination.difficulty_title",
+    "point_exchange.domination.exchange_rate",
+    "point_exchange.domination.none_difficulty",
+    "point_exchange.domination.notice",
+    "point_exchange.domination.title",
+    "point_exchange.exchange_value",
+    "point_exchange.warning_message",
+    "profile.event_achievement_page.domination_best_difficulty",
+    "profile.event_achievement_page.domination_target_tag",
+    "promotion_code.receive_present_description",
+    "promotion_code.receive_present_title",
+    "reward_reason_type.domination_area_evaluation_reward",
+    "reward_reason_type.domination_challenge_point_exchange",
+    "reward_reason_type.domination_challenge_point_recover",
+    "reward_reason_type.domination_citadel_battle_first_clear_reward",
+    "reward_reason_type.domination_season_reward",
+    "scenario_stage.release_description_expert",
+    "stage.reward.label.area_evaluation",
+    "stage.reward.label.once_clear",
+    "stage.scenario_select.stage_text_expert",
+    "stage.stage_select.lock_message_expert",
+    "story_event.development_material_appeal.message",
+    "story_event.unit_boost.release_condition.challenge_mode",
+    "story_event.unit_boost.target_unit_title",
+    "story_event.unit_boost.toggle_mode.all_off_button",
+    "story_event.unit_boost.toggle_mode.all_on_button",
+    "story_event.unit_boost.toggle_mode.button",
+    "story_event.unit_boost.toggle_mode.off_description",
+    "story_event.unit_boost.toggle_mode.on_description",
+    "story_event_top.challenge_mode_released_label",
+    "supporter.support_skill.range_enhanced",
+    "supporter_level_up.after_support_skill",
+    "supporter_level_up.support_skill_enhanced",
+    "ult_custom.statusup.material_exp",
+    "ult_custom.top.promotion",
+    "ult_custom.warning.gashaunit",
+    "unit_development_diagram.other_diagram_button",
+    "unit_skill.release_condition.specialize"
+  ]
+}

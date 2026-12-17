@@ -1,0 +1,969 @@
+{
+  "path": "C:\\Users\\Mikew0911\\Desktop\\TextAsset\\Diff English 11.6 to 12.17.html",
+  "size": 98280,
+  "n_rows": 310,
+  "n_blocks": 0,
+  "n_sections": 1,
+  "sample_rows": [
+    [
+      "#",
+      "EnglishLocalization11.6.txt",
+      "#",
+      "EnglishLocalization12.17.txt"
+    ],
+    [
+      "1",
+      "KEY,English",
+      "1",
+      "KEY,English"
+    ],
+    [
+      "2",
+      "adv.button.skip,Skip",
+      "2",
+      "adv.button.skip,Skip"
+    ],
+    [
+      "",
+      "... 4070 unchanged lines ...",
+      "",
+      ""
+    ],
+    [
+      "4073",
+      "chronicle.diagram.detail.branch_label,Branch",
+      "4073",
+      "chronicle.diagram.detail.branch_label,Branch"
+    ],
+    [
+      "4074",
+      "dialog.dmm_error.message,Please restart the game from DMM GAMES PLAYER.",
+      "4074",
+      "dialog.dmm_error.message,Please restart the game from DMM GAMES PLAYER."
+    ],
+    [
+      "4075",
+      "dialog.dmm_error.app_close,End",
+      "4075",
+      "dialog.dmm_error.app_close,Quit"
+    ],
+    [
+      "4076",
+      "dialog.purchase.age_registration_limit.dmm,",
+      "4076",
+      "dialog.purchase.age_registration_limit.dmm,"
+    ],
+    [
+      "4077",
+      "dialog.purchase.age_registration_limit_short.dmm,",
+      "4077",
+      "dialog.purchase.age_registration_limit_short.dmm,"
+    ],
+    [
+      "",
+      "... 206 unchanged lines ...",
+      "",
+      ""
+    ],
+    [
+      "4284",
+      "invasion_restriction_event_top.mission,Reissued Missions Available!",
+      "4284",
+      "invasion_restriction_event_top.mission,Reissued Missions Available!"
+    ],
+    [
+      "4285",
+      "dialog.has_not_equip_option_parts.warning,There is no modification that can be auto-equipped.",
+      "4285",
+      "dialog.has_not_equip_option_parts.warning,There is no modification that can be auto-equipped."
+    ],
+    [
+      "4286",
+      "story_event.boss_battle.no_rare_boss_appearance_message,*No rare bosses will appear in this Boss Battle.",
+      "4286",
+      "story_event.boss_battle.no_rare_boss_appearance_message,No rare bosses will appear in this Boss Battle."
+    ],
+    [
+      "4287",
+      "story_event.boss_battle.no_rare_boss_appearance_confirm,*No rare bosses will appear in this Boss Battle.\\nProceed?",
+      "4287",
+      "story_event.boss_battle.no_rare_boss_appearance_confirm,*No rare bosses will appear in this Boss Battle.\\nProceed?"
+    ],
+    [
+      "4288",
+      "dialog.mission_target.warning_title,Stage sortie restrictions are not reflected in this list.",
+      "4288",
+      "dialog.mission_target.warning_title,Stage sortie restrictions are not reflected in this list."
+    ],
+    [
+      "",
+      "... 316 unchanged lines ...",
+      "",
+      ""
+    ],
+    [
+      "4605",
+      "dialog.achievement_threshold_detail.target_level_floor,Floor Objective",
+      "4605",
+      "dialog.achievement_threshold_detail.target_level_floor,Floor Objective"
+    ],
+    [
+      "4606",
+      "dialog.achievement_threshold_remain_point_value,Until Battle Result Pts earned:",
+      "4606",
+      "dialog.achievement_threshold_remain_point_value,Until Battle Result Pts earned:"
+    ],
+    [
+      "",
+      "",
+      "4607",
+      "common.game_function.domination,Domination"
+    ],
+    [
+      "",
+      "",
+      "4608",
+      "domination_top.title,Domination"
+    ],
+    [
+      "",
+      "",
+      "4609",
+      "domination_stage_select.title,Domination"
+    ],
+    [
+      "",
+      "",
+      "4610",
+      "ult_custom.statusup.material_exp,EXP {0}"
+    ],
+    [
+      "4607",
+      "master_league.stage_boost_info_button_label,Stage\\nBoost Info",
+      "4611",
+      "master_league.stage_boost_info_button_label,Stage\\nBoost Info"
+    ],
+    [
+      "4608",
+      "master_league.stage_boost_info_own,Your Forces",
+      "4612",
+      "master_league.stage_boost_info_own,Your Forces"
+    ],
+    [
+      "4609",
+      "master_league.stage_boost_info_enemy,Enemy Forces",
+      "4613",
+      "master_league.stage_boost_info_enemy,Enemy Forces"
+    ],
+    [
+      "4610",
+      "master_league.stage_boost_info_battle_position,Battle Deployment",
+      "4614",
+      "master_league.stage_boost_info_battle_position,Battle Deployment"
+    ],
+    [
+      "4611",
+      "ult_custom.statusup.material_exp,EXP {0}",
+      "",
+      ""
+    ],
+    [
+      "4612",
+      "ult_custom.mission.warning_item_shortage,\"Not enough materials. You can obtain more from certain Eternal Road first-clear rewards on Hard difficulty,\\nas well as by achieving Great Success when skipping Main Stages on Hard difficulty.\"",
+      "4615",
+      "ult_custom.mission.warning_item_shortage,\"Not enough materials. You can obtain more from certain Eternal Road first-clear rewards on Hard difficulty,\\nas well as by achieving Great Success when skipping Main Stages on Hard difficulty.\""
+    ],
+    [
+      "4613",
+      "common.splash,Collateral",
+      "4616",
+      "common.splash,Collateral"
+    ],
+    [
+      "",
+      "... 5 unchanged lines ...",
+      "",
+      ""
+    ],
+    [
+      "4619",
+      "map_event.area_boss.banner_supporter_get_text,Get Supporter",
+      "4622",
+      "map_event.area_boss.banner_supporter_get_text,Get Supporter"
+    ],
+    [
+      "4620",
+      "map_event.area_boss.banner_rarity_up_and_supporter_get_text,Raise Ally Rarity & Get Supporter",
+      "4623",
+      "map_event.area_boss.banner_rarity_up_and_supporter_get_text,Raise Ally Rarity & Get Supporter"
+    ],
+    [
+      "",
+      "",
+      "4624",
+      "domination_citadel_battle.supporter_target_select_description,Select a unit to restore."
+    ],
+    [
+      "",
+      "",
+      "4625",
+      "dialog.invasion_restriction_event.restriction.target.title,Special Ops Target"
+    ],
+    [
+      "4621",
+      "dialog.sort_and_filter.item.weapon_effect_high_power,High-Power Type",
+      "4626",
+      "dialog.sort_and_filter.item.weapon_effect_high_power,High-Power Type"
+    ],
+    [
+      "4622",
+      "dialog.sort_and_filter.item.weapon_effect_weakening,Debuff Type",
+      "4627",
+      "dialog.sort_and_filter.item.weapon_effect_weakening,Debuff Type"
+    ],
+    [
+      "4623",
+      "dialog.sort_and_filter.item.weapon_effect_disturbance,Disruption Type",
+      "4628",
+      "dialog.sort_and_filter.item.weapon_effect_disturbance,Disruption Type"
+    ],
+    [
+      "4624",
+      "dialog.sort_and_filter.item.weapon_effect_special,Special Type",
+      "4629",
+      "dialog.sort_and_filter.item.weapon_effect_special,Special Type"
+    ],
+    [
+      "4625",
+      "dialog.invasion_restriction_event.restriction.target.title,Special Ops Target",
+      "4630",
+      "common.group_formation_change,Formation Swap"
+    ],
+    [
+      "4626",
+      "warning.story_event.stage_clear.line_break,Unlock by clearing story event\\n\"{0}\"",
+      "4631",
+      "warning.story_event.stage_clear.line_break,Unlock by clearing story event\\n\"{0}\""
+    ]
+  ],
+  "sample_blocks": [],
+  "section_titles": [
+    "Localization Diff Report"
+  ],
+  "head_raw": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Diff Report: 11.6 → 12.17</title>\n    <style>\n        body {\n            font-family: 'Segoe UI', system-ui, sans-serif;\n            margin: 0;\n            padding: 24px;\n            background: #1e1e1e;\n            color: #d4d4d4;\n        }\n        h1 {\n            margin: 0 0 8px 0;\n            font-size: 22px;\n            color: #fff;\n        }\n        .info {\n            background: #2d2d2d;\n            padding: 12px 16px;\n            border-radius: 8px;\n            margin-bottom: 16px;\n            font-size: 14px;\n            line-height: 1.5;\n        }\n        .legend {\n            margin-bottom: 16px;\n            font-size: 13px;\n        }\n        .legend span {\n            display: inline-block;\n            padding: 4px 10px;\n            margin-right: 8px;\n            border-radius: 4px;\n        }\n        table {\n            width: 100%;\n            border-collapse: collapse;\n            table-layout: fixed;\n            font-size: 13px;\n            background: #252526;\n            border-radius: 8px;\n            overflow: hidden;\n        }\n        th {\n            background: #007acc;\n            color: white;\n            padding: 10px 12px;\n            text-align: left;\n        }\n        td {\n            padding: 5px 12px;\n            vertical-align: top;\n            border-bottom: 1px solid #333;\n            word-wrap: break-word;\n            white-space: pre-wrap;\n        }\n        .lineno {\n            width: 50px;\n            text-align: right;\n            color: #888;\n            background: #2a2a2a;\n            user-select: none;\n        }\n        .content {\n            width: 45%;\n        }\n        tr.added td.content:last-child {\n            background: #1b4332;\n        }\n        tr.removed td.content:first-of-type {\n            background: #4a1c1c;\n        }\n        .highlight {\n            background: #ffd166;\n            color: #1a1a1a;\n            border-radius: 2px;\n            padding: 0 2px;\n            font-weight: 500;\n        }\n        tr.skip td {\n            background: #2a2a2a;\n            color: #888;\n            text-align: center;\n            font-style: italic;\n        }\n        tr.equal td {\n            color: #999;\n        }\n    </style>\n</head>\n<body>\n    <h1>Localization Diff Report</h1>\n\n    <div class=\"info\">\n        <strong>From:</strong> EnglishLocalization11.6.txt<br>\n        <strong>To:</strong> &nbsp;&nbsp;&nbsp;EnglishLocalization12.1",
+  "focus_hits_n": 178,
+  "focus_hits": [
+    {
+      "line": 181,
+      "text": "invasion_restriction_event_top.mission,Reissued Missions Available!"
+    },
+    {
+      "line": 183,
+      "text": "invasion_restriction_event_top.mission,Reissued Missions Available!"
+    },
+    {
+      "line": 230,
+      "text": "dialog.achievement_threshold_remain_point_value,Until Battle Result Pts earned:"
+    },
+    {
+      "line": 232,
+      "text": "dialog.achievement_threshold_remain_point_value,Until Battle Result Pts earned:"
+    },
+    {
+      "line": 239,
+      "text": "common.game_function.domination,Domination"
+    },
+    {
+      "line": 246,
+      "text": "domination_top.title,Domination"
+    },
+    {
+      "line": 253,
+      "text": "domination_stage_select.title,Domination"
+    },
+    {
+      "line": 265,
+      "text": "master_league.stage_boost_info_button_label,Stage\\nBoost Info"
+    },
+    {
+      "line": 267,
+      "text": "master_league.stage_boost_info_button_label,Stage\\nBoost Info"
+    },
+    {
+      "line": 272,
+      "text": "master_league.stage_boost_info_own,Your Forces"
+    },
+    {
+      "line": 274,
+      "text": "master_league.stage_boost_info_own,Your Forces"
+    },
+    {
+      "line": 279,
+      "text": "master_league.stage_boost_info_enemy,Enemy Forces"
+    },
+    {
+      "line": 281,
+      "text": "master_league.stage_boost_info_enemy,Enemy Forces"
+    },
+    {
+      "line": 286,
+      "text": "master_league.stage_boost_info_battle_position,Battle Deployment"
+    },
+    {
+      "line": 288,
+      "text": "master_league.stage_boost_info_battle_position,Battle Deployment"
+    },
+    {
+      "line": 300,
+      "text": "ult_custom.mission.warning_item_shortage,\"Not enough materials. You can obtain more from certain Eternal Road first-clear rewards on Hard difficulty,\\nas well as by achieving Great Success when skipping Main Stages on Hard difficulty.\""
+    },
+    {
+      "line": 302,
+      "text": "ult_custom.mission.warning_item_shortage,\"Not enough materials. You can obtain more from certain Eternal Road first-clear rewards on Hard difficulty,\\nas well as by achieving Great Success when skipping Main Stages on Hard difficulty.\""
+    },
+    {
+      "line": 307,
+      "text": "common.splash,Collateral"
+    },
+    {
+      "line": 309,
+      "text": "common.splash,Collateral"
+    },
+    {
+      "line": 337,
+      "text": "domination_citadel_battle.supporter_target_select_description,Select a unit to restore."
+    },
+    {
+      "line": 344,
+      "text": "dialog.invasion_restriction_event.restriction.target.title,Special Ops Target"
+    },
+    {
+      "line": 377,
+      "text": "dialog.invasion_restriction_event.restriction.target.title,Special Ops Target"
+    },
+    {
+      "line": 414,
+      "text": "domination_group_formation.tab_group_name,Squad"
+    },
+    {
+      "line": 421,
+      "text": "domination.common.reserve,Reserve"
+    },
+    {
+      "line": 428,
+      "text": "domination.common.other_group_formation,Other Base Formation"
+    },
+    {
+      "line": 435,
+      "text": "domination.common.main_supporter,Main Supporter"
+    },
+    {
+      "line": 442,
+      "text": "domination.common.sub_supporter,Sub Supporter"
+    },
+    {
+      "line": 449,
+      "text": "dialog.group_formation_supporter_change.sub_slot_description,Support skills can only\\nbe used during the\\nsupply phase."
+    },
+    {
+      "line": 456,
+      "text": "domination_group_formation.sub_supporter_description,Support skills can only\\nbe used during the\\nsupply phase."
+    },
+    {
+      "line": 463,
+      "text": "domination_group_formation.tab_group1_name,Squad 1"
+    },
+    {
+      "line": 470,
+      "text": "domination_group_formation.tab_group2_name,Squad 2"
+    },
+    {
+      "line": 743,
+      "text": "domination.common.other_group_formation_warning,Cannot be selected while in formation at another base."
+    },
+    {
+      "line": 750,
+      "text": "domination.common.reserve_bulk_group_formation,Reserve Batch Formation"
+    },
+    {
+      "line": 799,
+      "text": "master_league.main_boost,Main Boost"
+    },
+    {
+      "line": 806,
+      "text": "master_league.sub_boost,Sub Boost"
+    },
+    {
+      "line": 813,
+      "text": "master_league.boost_description.main_all,Applicable to units with all of the following."
+    },
+    {
+      "line": 820,
+      "text": "master_league.boost_description.main_all_color,Applicable to units with <color=#{0}>all</color> of the following."
+    },
+    {
+      "line": 827,
+      "text": "master_league.boost_description.main_any,Applicable to units with any of the following.\\nThe maximum value is applied in case of multiple matches."
+    },
+    {
+      "line": 834,
+      "text": "master_league.boost_description.main_any_color,Applicable to units with <color=#{0}>any</color> of the following.\\nThe <color=#{0}>maximum value</color> is applied in case of multiple matches."
+    },
+    {
+      "line": 841,
+      "text": "master_league.boost_description.sub,Units with any of the following and compatible with main boosts will be boosted.\\nThe maximum value is applied in case of multiple matches."
+    },
+    {
+      "line": 848,
+      "text": "master_league.boost_description.sub_color,Units with <color=#{0}>any</color> of the following and compatible with <color=#{0}>main boosts</color> will be <color=#{0}>boosted</color>.\\nThe <color=#{0}>maximum value</color> is applied in case of multiple matches."
+    },
+    {
+      "line": 855,
+      "text": "dialog.domination_all_group_formation_status.title,Formation List"
+    },
+    {
+      "line": 862,
+      "text": "dialog.domination_all_group_formation_status.toggle_by_unit,Per Unit"
+    },
+    {
+      "line": 869,
+      "text": "dialog.domination_all_group_formation_status.toggle_by_stage,Per Stage"
+    },
+    {
+      "line": 876,
+      "text": "dialog.domination_all_group_formation_status.evaluation_reset_button,Reset Score"
+    },
+    {
+      "line": 883,
+      "text": "dialog.domination_all_group_formation_status.challenge_button,Attempt"
+    },
+    {
+      "line": 890,
+      "text": "dialog.domination_all_group_formation_status.sub_supporter_caution,\"During the supply phase, sub supporters can only use support skills.\""
+    },
+    {
+      "line": 897,
+      "text": "domination.common.outpost_battle,Base Domination"
+    },
+    {
+      "line": 904,
+      "text": "domination.common.citadel_battle,HQ Battle"
+    },
+    {
+      "line": 911,
+      "text": "domination.stage_select.title_used_group_formation,Used Formation"
+    },
+    {
+      "line": 918,
+      "text": "domination.stage_select.notice_lock_group_formation,*Formation can be swapped upon next clear."
+    },
+    {
+      "line": 925,
+      "text": "domination.stage_select.title_total_score,Total Score"
+    },
+    {
+      "line": 932,
+      "text": "domination.stage_select.evaluation_reward_title,Score Reward"
+    },
+    {
+      "line": 939,
+      "text": "domination.stage_select.evaluation_reward_message,Acquired based on the number of <sprite name=\"RewardIcon\">."
+    },
+    {
+      "line": 960,
+      "text": "master_league.battle_position_and_stage_info,Battle Deployment / Stage Info"
+    },
+    {
+      "line": 967,
+      "text": "master_league.boost_description.main_any_same,Applicable to units with any of the following."
+    },
+    {
+      "line": 974,
+      "text": "master_league.boost_description.sub_all,Units with all of the following and compatible with main boosts\\nwill be boosted."
+    },
+    {
+      "line": 981,
+      "text": "master_league.boost_description.sub_any_same,Units with any of the following and compatible with main boosts\\nwill be boosted."
+    },
+    {
+      "line": 988,
+      "text": "master_league.boost_description.main_any_same_color,Applicable to units with <color=#{0}>any</color> of the following."
+    },
+    {
+      "line": 995,
+      "text": "master_league.boost_description.sub_all_color,Units with <color=#{0}>all</color> of the following and compatible with <color=#{0}>main boosts</color> will be <color=#{0}>boosted</color>."
+    },
+    {
+      "line": 1002,
+      "text": "master_league.boost_description.sub_any_same_color,Units with <color=#{0}>any</color> of the following and compatible with <color=#{0}>main boosts</color>\\nwill be <color=#{0}>boosted</color>."
+    },
+    {
+      "line": 1030,
+      "text": "domination.stage_select.deco_label,// DOMINATION BATTLE"
+    },
+    {
+      "line": 1079,
+      "text": "domination.result.own_survivor_count,Own Forces' Survivor Count"
+    },
+    {
+      "line": 1086,
+      "text": "domination.result.target_area_distance,Distance to Destination"
+    },
+    {
+      "line": 1093,
+      "text": "domination.result.target_area_arrived,Destination Reached"
+    },
+    {
+      "line": 1100,
+      "text": "domination.result.target_area_remaining_value,{0} space(s) left"
+    },
+    {
+      "line": 1107,
+      "text": "domination.result.distance_value,{0} space(s)"
+    },
+    {
+      "line": 1114,
+      "text": "domination.result.turn_progress_value,Turn {0}/{1}"
+    },
+    {
+      "line": 1121,
+      "text": "domination.result.unit_progress_value,{0}/{1} Unit(s)"
+    },
+    {
+      "line": 1128,
+      "text": "domination.result.attack_damage_title,Attack & Counter Damage Dealt"
+    },
+    {
+      "line": 1135,
+      "text": "ingame.label.remaining_turn,Remaining\\nTurns"
+    },
+    {
+      "line": 1154,
+      "text": "dialog.invasion_restriction_event.formation_description,Check the number of eligible units and characters in formation\\nfor designated Special Ops."
+    },
+    {
+      "line": 1156,
+      "text": "dialog.invasion_restriction_event.formation_description,Check the number of eligible units and characters in formation\\nfor designated Special Ops."
+    },
+    {
+      "line": 1254,
+      "text": "domination.stage_select.citadel_release_condition_message,Sortie unlocked after clearing all bases."
+    },
+    {
+      "line": 1268,
+      "text": "dialog.domination_battle_lock_reset_confirm.message,\"Reset cleared conditions and reorganize?\\nUsed units, characters, and supporters\\nwill become available for other stages.\""
+    },
+    {
+      "line": 1275,
+      "text": "dialog.domination_battle_lock_reset_confirm.final_message,Are you sure you want to reset?"
+    },
+    {
+      "line": 1282,
+      "text": "dialog.domination_battle_lock_reset_confirm.caution_message,Your score conditions will be reset upon confirming."
+    },
+    {
+      "line": 1296,
+      "text": "domination.common.label_lock_reset,Reset Cleared Conditions"
+    },
+    {
+      "line": 1310,
+      "text": "domination.result.area_evaluation_reward_title,Domination-Score Reward"
+    },
+    {
+      "line": 1329,
+      "text": "dialog.how_to_get.main_stage_hard_skip_great_success,Hard Difficulty Skip: Great Success"
+    },
+    {
+      "line": 1331,
+      "text": "dialog.domination_event_bonus.message,Stats are increased when applicable units are in formation.\\nEvent bonuses do not apply to guest force units."
+    },
+    {
+      "line": 1338,
+      "text": "domination_group_formation.sortie_confirm_title,Pre-Sortie Confirmation"
+    },
+    {
+      "line": 1345,
+      "text": "domination_group_formation.sortie_confirm_message,Sortie this formation to the HQ Battle?"
+    },
+    {
+      "line": 1352,
+      "text": "domination_group_formation.reserve_description,*Reserve Combat Power is not shown."
+    },
+    {
+      "line": 1359,
+      "text": "domination_group_formation.sortie_warning.other_group_formation,\"Some units, characters, or supporters have already been used at other bases.\""
+    },
+    {
+      "line": 1366,
+      "text": "dialog.how_to_get.main_stage_hard_skip_great_success,Hard Difficulty Skip: Great Success"
+    },
+    {
+      "line": 1401,
+      "text": "dialog.domination_area_evaluation_reward.tab.area_evaluation,Area-Score Reward"
+    },
+    {
+      "line": 1408,
+      "text": "dialog.domination_area_evaluation_reward.tab.season_evaluation,Season Rewards"
+    },
+    {
+      "line": 1415,
+      "text": "dialog.domination_area_evaluation_reward.title,Domination Reward Details"
+    },
+    {
+      "line": 1422,
+      "text": "dialog.domination_area_evaluation_reward.area_evaluation_label,Area Score at This Difficulty"
+    },
+    {
+      "line": 1429,
+      "text": "dialog.domination_area_evaluation_reward.message,You can earn rewards based on your Area Score at the time of clearing an HQ Battle."
+    },
+    {
+      "line": 1436,
+      "text": "dialog.domination_area_evaluation_reward.area_evaluation_description,Area Score is the total battle score within an area."
+    },
+    {
+      "line": 1443,
+      "text": "dialog.domination_area_evaluation_reward.citadel_clear_label,Obtainable when clearing HQ Battle"
+    },
+    {
+      "line": 1450,
+      "text": "dialog.domination_area_evaluation_reward.season.message,Can be obtained based on your cleared difficulty level at the end of the season."
+    },
+    {
+      "line": 1457,
+      "text": "dialog.domination_area_evaluation_reward.season_clear_value,{0} Clear"
+    },
+    {
+      "line": 1464,
+      "text": "master_league.boost_effect.all_color,Increase all Stats by <color=#{0}>{1}%</color>"
+    },
+    {
+      "line": 1471,
+      "text": "domination_top.reward_confirm_button,Reward Confirmation"
+    },
+    {
+      "line": 1478,
+      "text": "domination_difficulty.hard,HARD"
+    },
+    {
+      "line": 1485,
+      "text": "domination_difficulty.expert,EXPERT"
+    },
+    {
+      "line": 1492,
+      "text": "domination_difficulty.hell,Hell"
+    },
+    {
+      "line": 1520,
+      "text": "field_story_event.challenge_mode.title,Challenge Mode"
+    },
+    {
+      "line": 1527,
+      "text": "field_story_event.challenge_mode.release_condition,Unlock Requirements: Clear Stage {0}."
+    },
+    {
+      "line": 1534,
+      "text": "story_event_top.challenge_mode_released_label,Challenge Mode Unlocked"
+    },
+    {
+      "line": 1541,
+      "text": "story_event.unit_boost.release_condition.challenge_mode,Unlocked in Challenge Mode"
+    },
+    {
+      "line": 1555,
+      "text": "domination.stage_select.boss_unlocked,Boss Unlocked"
+    },
+    {
+      "line": 1569,
+      "text": "domination.stage_select.list_open_label,Display List"
+    },
+    {
+      "line": 1576,
+      "text": "domination_group_formation.sortie_warning.empty,All formation slots must be filled in."
+    },
+    {
+      "line": 1618,
+      "text": "domination.common.leader_skill_target_filter_no_main_supporter,Cannot be used because there are no supporters in your formation."
+    },
+    {
+      "line": 1639,
+      "text": "domination.stage_select.receive_reward_label,Claim Reward"
+    },
+    {
+      "line": 1646,
+      "text": "domination.stage_select.receive_reward_title,You have claimed the Area-Score reward."
+    },
+    {
+      "line": 1653,
+      "text": "domination_group_formation.sortie_warning.citadel_battle_locked,All Base Dominations must be cleared."
+    },
+    {
+      "line": 1660,
+      "text": "domination_group_formation.wave_preview_button,Checking WAVE"
+    },
+    {
+      "line": 1667,
+      "text": "domination_group_formation.wave_preview_title,Checking WAVE"
+    },
+    {
+      "line": 1674,
+      "text": "domination_group_formation.wave_preview_warning,Cannot swap formations while checking WAVE details."
+    },
+    {
+      "line": 1681,
+      "text": "domination.common.cp_recovery_message,{1} CP will be restored in {0}"
+    },
+    {
+      "line": 1688,
+      "text": "domination.cp_recovered.title,CP Restoration"
+    },
+    {
+      "line": 1695,
+      "text": "domination.cp_recovered.item_select_text,Please choose a method to restore CP."
+    },
+    {
+      "line": 1702,
+      "text": "domination.cp_recovered.over_cp,CP cannot be restored due to reaching the limit."
+    },
+    {
+      "line": 1709,
+      "text": "domination.cp_recovered.value,Restore {0} CP"
+    },
+    {
+      "line": 1716,
+      "text": "domination.cp_recovered.description,Use {0} to restore CP?"
+    },
+    {
+      "line": 1723,
+      "text": "domination.cp_recovered.lost_text,CP will be lost at the end of the event."
+    },
+    {
+      "line": 1737,
+      "text": "domination.cp_recovered.confirm,Confirm CP Restoration"
+    },
+    {
+      "line": 1744,
+      "text": "domination.cp_recovered.confirm_explanation,CP restored."
+    },
+    {
+      "line": 1751,
+      "text": "domination.common.locked_group_formation,Used"
+    },
+    {
+      "line": 1758,
+      "text": "domination_citadel_battle.supply_select_message,Select where to return."
+    },
+    {
+      "line": 1765,
+      "text": "domination_citadel_battle.supply_select_card,WAVE {0} Supply Phase"
+    },
+    {
+      "line": 1772,
+      "text": "domination_citadel_battle.supply_select_note,CP will not be consumed."
+    },
+    {
+      "line": 1779,
+      "text": "domination_citadel_battle.result_reformation_retry,Re-Formation"
+    },
+    {
+      "line": 1786,
+      "text": "domination_citadel_battle.supply_redo_button,Reset Supply"
+    },
+    {
+      "line": 1793,
+      "text": "domination_citadel_battle.supply_redo_confirm_message,Start the phase over and restore units and Formation Swap.\\nReset the supply phase?"
+    },
+    {
+      "line": 1800,
+      "text": "domination_citadel_battle.supply_redo_no_change_warning,Unable to reset due to no changes detected."
+    },
+    {
+      "line": 1807,
+      "text": "domination_group_formation.recommended_power_warning,Combat Power greatly exceeded."
+    },
+    {
+      "line": 1849,
+      "text": "domination_citadel_battle.wave_ready_end_confirm_message,\"End supply phase and sortie?\\n\\n\\n<color=#FF0000FF>Once you sortie, you cannot restore nor edit formation until the next supply.</color>\""
+    },
+    {
+      "line": 1877,
+      "text": "notification.cp_full_recovery.message,CP fully restored. Time to progress through Domination!"
+    },
+    {
+      "line": 1884,
+      "text": "domination_top.difficulty.release_condition,Clear {0} to unlock."
+    },
+    {
+      "line": 1891,
+      "text": "domination_difficulty.normal,NORMAL"
+    },
+    {
+      "line": 1898,
+      "text": "domination_event_bonus.status_up_label,Stats Up"
+    },
+    {
+      "line": 1905,
+      "text": "domination.direction.message_difficulty_clear,Difficulty cleared!"
+    },
+    {
+      "line": 1912,
+      "text": "domination.direction.message_season_reward,End of Season Rewards Acquired"
+    },
+    {
+      "line": 1919,
+      "text": "domination.direction.message_citadel_unlocked,Boss Unlocked"
+    },
+    {
+      "line": 1926,
+      "text": "field_story_event.challenge_mode.banner,Upgrade your Combat Power to prepare for Challenge Mode!"
+    },
+    {
+      "line": 1933,
+      "text": "field_story_event.challenge_mode.held,Now Available"
+    },
+    {
+      "line": 1940,
+      "text": "field_story_event.challenge_mode.second_half_start,Part 2 starts on {0}!"
+    },
+    {
+      "line": 1961,
+      "text": "dialog.domination_ai_attack_rule.title,Rules of Engagement"
+    },
+    {
+      "line": 1968,
+      "text": "dialog.domination_ai_attack_rule.message,\"Units in each squad are given rules of engagement,\\nwhich they use to determine actions during auto battles.\""
+    },
+    {
+      "line": 1975,
+      "text": "domination_citadel_battle.feel_good_formation_message,Creating formation below automatically.\\nProceed?"
+    },
+    {
+      "line": 1982,
+      "text": "master_league.promotion_reward_get,Get promotion rewards!"
+    },
+    {
+      "line": 1989,
+      "text": "domination.cp_exchange.label,CP Conversion"
+    },
+    {
+      "line": 2003,
+      "text": "domination.stage_top.new_season_start,New Season Underway"
+    },
+    {
+      "line": 2010,
+      "text": "field_story_event.challenge_mode.unlock_animation_message,Challenge Mode Unlocked"
+    },
+    {
+      "line": 2017,
+      "text": "profile.event_achievement_page.domination_best_difficulty,Highest Difficulty Reached"
+    },
+    {
+      "line": 2024,
+      "text": "profile.event_achievement_page.domination_target_tag,Applicable Tags"
+    },
+    {
+      "line": 2031,
+      "text": "dialog.domination_event_bonus.target_tag_unit,Units with Applicable Tags"
+    },
+    {
+      "line": 2038,
+      "text": "dialog.resume_battle.message.domination_battle,There is a suspended battle in progress.\\nRe-sortie from the middle of battle?\\n\\n*Retiring will not consume CP."
+    },
+    {
+      "line": 2045,
+      "text": "ingame.retry.domination_battle,Retry this battle?\\n\\nCP will not be consumed."
+    },
+    {
+      "line": 2052,
+      "text": "ingame.give_up.domination_battle,Give up on this battle?\\n\\nCP will not be consumed."
+    },
+    {
+      "line": 2059,
+      "text": "field_story_event.challenge_mode.transition_lock.start_date,Unlock conditions: {0}"
+    },
+    {
+      "line": 2066,
+      "text": "field_story_event.challenge_mode.transition_lock.start_date_and_stage_clear,Unlocks on {0} after clearing {1}."
+    },
+    {
+      "line": 2073,
+      "text": "ingame.reformation.domination_battle,End battle and return to the Formation screen?\\n\\nCP will not be consumed."
+    },
+    {
+      "line": 2115,
+      "text": "point_exchange.domination.description,1 CP can be exchanged at the following rate."
+    },
+    {
+      "line": 2122,
+      "text": "point_exchange.domination.notice,*The exchange rate increases based on your clear progress."
+    },
+    {
+      "line": 2129,
+      "text": "point_exchange.domination.title,Exchange Rate"
+    },
+    {
+      "line": 2136,
+      "text": "point_exchange.domination.difficulty_title,Clear Difficulty"
+    },
+    {
+      "line": 2143,
+      "text": "point_exchange.domination.exchange_rate,Exchange Rate"
+    },
+    {
+      "line": 2150,
+      "text": "point_exchange.domination.none_difficulty,No Difficulties Cleared"
+    },
+    {
+      "line": 2157,
+      "text": "point_exchange.domination.difficulty_clear,{0} Clear"
+    },
+    {
+      "line": 2164,
+      "text": "point_exchange.domination.current_rate,Current Rate"
+    },
+    {
+      "line": 2171,
+      "text": "point_exchange.domination.current_exchange_rate,Current Exchange Rate"
+    },
+    {
+      "line": 2199,
+      "text": "domination.recommend.all_clear,All difficulties cleared!"
+    },
+    {
+      "line": 2206,
+      "text": "dialog.present_type.domination_shop_point,Domination Medal"
+    },
+    {
+      "line": 2213,
+      "text": "dialog.present_type.domination_challenge_point_recovery_item,CP Pack"
+    },
+    {
+      "line": 2220,
+      "text": "reward_reason_type.domination_challenge_point_recover,Exceeded number of owned {0}."
+    },
+    {
+      "line": 2227,
+      "text": "reward_reason_type.domination_citadel_battle_first_clear_reward,{0} was obtained through Stage Rewards."
+    },
+    {
+      "line": 2234,
+      "text": "reward_reason_type.domination_area_evaluation_reward,{0} obtained as an Area-Score Reward."
+    },
+    {
+      "line": 2241,
+      "text": "reward_reason_type.domination_challenge_point_exchange,{0} obtained from the Domination CP Exchange."
+    },
+    {
+      "line": 2248,
+      "text": "reward_reason_type.domination_season_reward,{0} obtained as a Season Reward."
+    },
+    {
+      "line": 2255,
+      "text": "domination.stage_select.boss_unlocked.notice,You can now sortie into HQ Battles."
+    },
+    {
+      "line": 2262,
+      "text": "point_exchange.domination.confirm,Exchange CP to Domination Medals."
+    }
+  ]
+}
