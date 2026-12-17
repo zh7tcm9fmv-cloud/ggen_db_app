@@ -208,5 +208,215 @@
     "SortOrder": 21,
     "IconResourceId": "trait_restriction_unit_tag_all",
     "IsScoreReleaseRequired": true
+  },
+  {
+    "Id": 9020000401,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 1,
+    "NameLanguageId": 251800009020000401,
+    "DescriptionLanguageId": 251900009020000401,
+    "SortOrder": 1,
+    "IconResourceId": "trait_restriction_success_condition_change",
+    "IsScoreReleaseRequired": true
+  },
+  {
+    "Id": 9020000402,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 1,
+    "NameLanguageId": 251800009020000402,
+    "DescriptionLanguageId": 251900009020000402,
+    "SortOrder": 2,
+    "IconResourceId": "trait_restriction_failure_turn",
+    "IsScoreReleaseRequired": true
+  },
+  {
+    "Id": 9020000403,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 2,
+    "NameLanguageId": 251800009020000403,
+    "DescriptionLanguageId": 251900009020000403,
+    "SortOrder": 3,
+    "IconResourceId": "trait_restriction_failure_turn",
+    "IsScoreReleaseRequired": true
+  },
+  {
+    "Id": 9020000404,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 2,
+    "NameLanguageId": 251800009020000404,
+    "DescriptionLanguageId": 251900009020000404,
+    "SortOrder": 4,
+    "IconResourceId": "trait_restriction_unit_tag",
+    "IsScoreReleaseRequired": true
+  },
+  {
+    "Id": 9020000405,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 2,
+    "NameLanguageId": 251800009020000405,
+    "DescriptionLanguageId": 251900009020000405,
+    "SortOrder": 5,
+    "IconResourceId": "trait_restriction_unit_tag",
+    "IsScoreReleaseRequired": true
+  },
+  {
+    "Id": 9020000406,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 2,
+    "NameLanguageId": 251800009020000406,
+    "DescriptionLanguageId": 251900009020000406,
+    "SortOrder": 6,
+    "IconResourceId": "trait_restriction_unit_tag",
+    "IsScoreReleaseRequired": false
+  },
+  {
+    "Id": 9020000407,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 2,
+    "NameLanguageId": 251800009020000407,
+    "DescriptionLanguageId": 251900009020000407,
+    "SortOrder": 7,
+    "IconResourceId": "trait_restriction_unit_tag",
+    "IsScoreReleaseRequired": false
+  },
+  {
+    "Id": 9020000408,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 2,
+    "NameLanguageId": 251800009020000408,
+    "DescriptionLanguageId": 251900009020000408,
+    "SortOrder": 8,
+    "IconResourceId": "trait_restriction_sortie_decrease",
+    "IsScoreReleaseRequired": true
+  },
+  {
+    "Id": 9020000409,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 2,
+    "NameLanguageId": 251800009020000409,
+    "DescriptionLanguageId": 251900009020000409,
+    "SortOrder": 9,
+    "IconResourceId": "trait_restriction_sortie_decrease",
+    "IsScoreReleaseRequired": true
+  },
+  {
+    "Id": 9020000410,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 2,
+    "NameLanguageId": 251800009020000410,
+    "DescriptionLanguageId": 251900009020000410,
+    "SortOrder": 10,
+    "IconResourceId": "trait_restriction_status_mob",
+    "IsScoreReleaseRequired": true
+  },
+  {
+    "Id": 9020000411,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 3,
+    "NameLanguageId": 251800009020000411,
+    "DescriptionLanguageId": 251900009020000411,
+    "SortOrder": 11,
+    "IconResourceId": "trait_restriction_status_attack",
+    "IsScoreReleaseRequired": false
+  },
+  {
+    "Id": 9020000412,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 3,
+    "NameLanguageId": 251800009020000412,
+    "DescriptionLanguageId": 251900009020000412,
+    "SortOrder": 12,
+    "IconResourceId": "trait_restriction_status_defend",
+    "IsScoreReleaseRequired": false
+  },
+  {
+    "Id": 9020000413,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 3,
+    "NameLanguageId": 251800009020000413,
+    "DescriptionLanguageId": 251900009020000413,
+    "SortOrder": 13,
+    "IconResourceId": "trait_restriction_status_hp",
+    "IsScoreReleaseRequired": false
+  },
+  {
+    "Id": 9020000415,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 3,
+    "NameLanguageId": 251800009020000415,
+    "DescriptionLanguageId": 251900009020000415,
+    "SortOrder": 14,
+    "IconResourceId": "trait_restriction_g3330u00100",
+    "IsScoreReleaseRequired": false
+  },
+  {
+    "Id": 9020000416,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 3,
+    "NameLanguageId": 251800009020000416,
+    "DescriptionLanguageId": 251900009020000416,
+    "SortOrder": 15,
+    "IconResourceId": "trait_restriction_g3330u00100",
+    "IsScoreReleaseRequired": false
+  },
+  {
+    "Id": 9020000417,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 3,
+    "NameLanguageId": 251800009020000417,
+    "DescriptionLanguageId": 251900009020000417,
+    "SortOrder": 16,
+    "IconResourceId": "trait_restriction_g3330u00100",
+    "IsScoreReleaseRequired": true
+  },
+  {
+    "Id": 9020000418,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 3,
+    "NameLanguageId": 251800009020000418,
+    "DescriptionLanguageId": 251900009020000418,
+    "SortOrder": 17,
+    "IconResourceId": "trait_restriction_g3300u03600",
+    "IsScoreReleaseRequired": true
+  },
+  {
+    "Id": 9020000419,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 3,
+    "NameLanguageId": 251800009020000419,
+    "DescriptionLanguageId": 251900009020000419,
+    "SortOrder": 18,
+    "IconResourceId": "trait_restriction_g3300u03200",
+    "IsScoreReleaseRequired": false
+  },
+  {
+    "Id": 9020000420,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 3,
+    "NameLanguageId": 251800009020000420,
+    "DescriptionLanguageId": 251900009020000420,
+    "SortOrder": 19,
+    "IconResourceId": "trait_restriction_g3330u00100",
+    "IsScoreReleaseRequired": true
+  },
+  {
+    "Id": 9020000421,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 3,
+    "NameLanguageId": 251800009020000421,
+    "DescriptionLanguageId": 251900009020000421,
+    "SortOrder": 20,
+    "IconResourceId": "trait_restriction_g3300u05300",
+    "IsScoreReleaseRequired": true
+  },
+  {
+    "Id": 9020000423,
+    "InvasionEventStageGroupId": 90200004,
+    "CategoryTypeIndex": 4,
+    "NameLanguageId": 251800009020000423,
+    "DescriptionLanguageId": 251900009020000423,
+    "SortOrder": 21,
+    "IconResourceId": "trait_restriction_unit_tag_all",
+    "IsScoreReleaseRequired": true
   }
 ]

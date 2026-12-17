@@ -8830,5 +8830,29 @@
     "SeriesId": 800,
     "SortOrder": 0,
     "UnitId": 0
+  },
+  {
+    "Id": 400110,
+    "ResourceId": "op_000000072",
+    "RarityTypeIndex": 4,
+    "TraitSetId": 407540100,
+    "ScheduleId": 0,
+    "SortNameLanguageId": 270100000000400110,
+    "SearchWordGroupId": 0,
+    "SeriesId": 0,
+    "SortOrder": 0,
+    "UnitId": 0
+  },
+  {
+    "Id": 400111,
+    "ResourceId": "op_000000071",
+    "RarityTypeIndex": 4,
+    "TraitSetId": 407550100,
+    "ScheduleId": 0,
+    "SortNameLanguageId": 270100000000400111,
+    "SearchWordGroupId": 0,
+    "SeriesId": 0,
+    "SortOrder": 0,
+    "UnitId": 0
   }
 ]

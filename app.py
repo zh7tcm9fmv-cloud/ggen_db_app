@@ -41848,6 +41848,99 @@ def _ml_resolve_buff_target_name(target_type, target_id, lineage_lookup, series_
     return lineage_lookup.get(tid, lineage_lookup.get(tid.lstrip('0'), ''))
 
 
+def _ml_parse_condition_id_list(raw):
+    """UnitTags / UnitSeries CSV (or list) from m_trait_condition → normalized id list."""
+    if raw is None:
+        return []
+    if isinstance(raw, (list, tuple)):
+        vals = raw
+    else:
+        s = str(raw).strip()
+        if not s:
+            return []
+        vals = re.split(r'[,|;\s]+', s)
+    out = []
+    seen = set()
+    for v in vals:
+        tid = normalize_id(v)
+        if tid == '0' or tid in seen:
+            continue
+        seen.add(tid)
+        out.append(tid)
+    return out
+
+
+def _ml_boost_tags_from_buff_set(
+    buff_set_id,
+    buff_set_rows_by_id,
+    trait_conds_by_set,
+    lineage_lookup,
+    series_id_to_name,
+):
+    """S19+ Master/Sub Boost from m_league_buff_set_content + trait conditions.
+
+    Category 1 = Main, 2 = Sub (MasterLeagueBuffCategoryType). Each row carries
+    BuffRatePercent applied to matching UnitTags / UnitSeries.
+    """
+    bsid = normalize_id(buff_set_id)
+    if bsid == '0':
+        return []
+    rows = buff_set_rows_by_id.get(bsid) or []
+    if not rows:
+        return []
+    out = []
+    seen = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        cat = safe_int(
+            row.get('LeagueBuffCategoryTypeIndex') or row.get('leagueBuffCategoryTypeIndex'), 0
+        )
+        rate = safe_int(row.get('BuffRatePercent') or row.get('buffRatePercent'), 0)
+        tcs = normalize_id(row.get('TraitConditionSetId') or row.get('traitConditionSetId'))
+        if tcs == '0':
+            continue
+        cat_key = 'main' if cat == 1 else ('sub' if cat == 2 else 'none')
+        for cond in trait_conds_by_set.get(tcs) or []:
+            if not isinstance(cond, dict):
+                continue
+            for tid in _ml_parse_condition_id_list(cond.get('UnitTags') or cond.get('unitTags')):
+                key = ('lineage', tid, cat_key, rate)
+                if key in seen:
+                    continue
+                seen.add(key)
+                out.append({
+                    'type_index': 2,
+                    'target_id': tid,
+                    'name': lineage_lookup.get(tid, lineage_lookup.get(tid.lstrip('0'), '')),
+                    'tag_type': 'lineage',
+                    'category': cat_key,
+                    'category_index': cat,
+                    'rate_percent': rate,
+                })
+            for tid in _ml_parse_condition_id_list(cond.get('UnitSeries') or cond.get('unitSeries')):
+                key = ('series', tid, cat_key, rate)
+                if key in seen:
+                    continue
+                seen.add(key)
+                out.append({
+                    'type_index': 1,
+                    'target_id': tid,
+                    'name': series_id_to_name.get(tid, ''),
+                    'tag_type': 'series',
+                    'category': cat_key,
+                    'category_index': cat,
+                    'rate_percent': rate,
+                })
+    # Main first, then Sub; stable by target id within category.
+    out.sort(key=lambda t: (
+        0 if t.get('category') == 'main' else (1 if t.get('category') == 'sub' else 2),
+        -(safe_int(t.get('rate_percent'), 0)),
+        t.get('target_id') or '',
+    ))
+    return out
+
+
 @app.route('/api/master_league/sim_board')
 def api_master_league_sim_board():
     """Spawn cells for the ML simulator. Season 18 (event 300021) is set 3: groups 31 + 32 (LINE)."""
@@ -41924,7 +42017,7 @@ def api_master_league():
     force_event_id = normalize_id(request.args.get('event_id') or '')
     if force_event_id == '0':
         force_event_id = ''
-    ck = f'master_league_v31_{lc}'
+    ck = f'master_league_v32_{lc}'
     if force_event_id:
         ck_detail = f'{ck}_ev_{force_event_id}'
         early = try_serve_preserialized(ck_detail, public=True, max_age=3600)
@@ -41976,6 +42069,8 @@ def api_master_league():
     m_event = load_json(_ml_master_file(lc, 'm_event.json'))
     m_stage = load_json(_ml_master_file(lc, 'm_stage.json'))
     m_buff_target = load_json(_ml_master_file(lc, 'm_league_buff_target.json'))
+    m_buff_set_content = load_json(_ml_master_file(lc, 'm_league_buff_set_content.json'))
+    m_trait_condition_ml = load_json(_ml_master_file(lc, 'm_trait_condition.json'))
     m_status_buff = load_json(_ml_master_file(lc, 'm_stage_status_buff.json'))
     m_rank_content = load_json(_ml_master_file(lc, 'm_league_rank_group_content.json'))
     m_season_reward = load_json(_ml_master_file(lc, 'm_league_season_reward_group_content.json'))
@@ -42027,7 +42122,28 @@ def api_master_league():
             'target_id': tid,
             'name': name,
             'tag_type': 'series' if ttype == 1 else 'lineage',
+            'category': 'main',
+            'category_index': 1,
+            'rate_percent': None,
         })
+
+    buff_set_rows_by_id = {}
+    for row in extract_data_list(m_buff_set_content):
+        if not isinstance(row, dict):
+            continue
+        bsid = normalize_id(row.get('LeagueBuffSetId') or row.get('leagueBuffSetId'))
+        if bsid == '0':
+            continue
+        buff_set_rows_by_id.setdefault(bsid, []).append(row)
+
+    trait_conds_by_set = {}
+    for row in extract_data_list(m_trait_condition_ml):
+        if not isinstance(row, dict):
+            continue
+        tcs = normalize_id(row.get('TraitConditionSetId') or row.get('traitConditionSetId'))
+        if tcs == '0':
+            continue
+        trait_conds_by_set.setdefault(tcs, []).append(row)
 
     rank_by_group = {}
     for row in extract_data_list(m_rank_content):
@@ -42155,10 +42271,46 @@ def api_master_league():
         buff_id = normalize_id(lx.get('BuffId') or lx.get('buffId') or '0')
         buff_pct = buff_pct_by_id.get(buff_id, 0)
         bset = normalize_id(lx.get('LeagueBuffTargetSetId') or lx.get('leagueBuffTargetSetId') or '0')
-        boost_tags = buff_targets_by_set.get(bset, [])
+        buff_set_id = normalize_id(lx.get('LeagueBuffSetId') or lx.get('leagueBuffSetId') or '0')
+        # S19+: LeagueBuffSetId (Main/Sub + rate). Legacy seasons: LeagueBuffTargetSetId + BuffId %.
+        boost_tags = _ml_boost_tags_from_buff_set(
+            buff_set_id,
+            buff_set_rows_by_id,
+            trait_conds_by_set,
+            lineage_lookup,
+            series_id_to_name,
+        )
+        if not boost_tags:
+            boost_tags = list(buff_targets_by_set.get(bset, []))
+        if buff_pct <= 0 and boost_tags:
+            # Legacy single-line %: prefer Main category rate when BuffId unset.
+            main_rates = [
+                safe_int(t.get('rate_percent'), 0)
+                for t in boost_tags
+                if t.get('category') == 'main' and safe_int(t.get('rate_percent'), 0) > 0
+            ]
+            if main_rates:
+                buff_pct = max(main_rates)
+            else:
+                any_rates = [
+                    safe_int(t.get('rate_percent'), 0)
+                    for t in boost_tags
+                    if safe_int(t.get('rate_percent'), 0) > 0
+                ]
+                if any_rates:
+                    buff_pct = max(any_rates)
+        # Fill missing rate_percent on legacy target-only tags from season buff_pct.
+        if buff_pct > 0:
+            for t in boost_tags:
+                if t.get('rate_percent') is None:
+                    t['rate_percent'] = buff_pct
         spark_banner = _ml_season_uses_spark_banner(season_num, status)
         boost_portraits = (
-            _ml_resolve_boost_portraits(boost_tags, lc, series_set_by_series_id)
+            _ml_resolve_boost_portraits(
+                [t for t in boost_tags if t.get('category') != 'sub'] or boost_tags,
+                lc,
+                series_set_by_series_id,
+            )
             if spark_banner else []
         )
 
@@ -42232,6 +42384,7 @@ def api_master_league():
             'challenge_end_label': format_start_datetime_jst(chall_end_ms) if chall_end_ms else '-',
             'buff_id': buff_id,
             'buff_percent': buff_pct,
+            'league_buff_set_id': buff_set_id if buff_set_id != '0' else None,
             'boost_tags': boost_tags,
             'boost_portraits': boost_portraits,
             'stage_id': stage_id,

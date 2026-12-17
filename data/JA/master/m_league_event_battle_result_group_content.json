@@ -142,5 +142,29 @@
     "EnemyKilledCount": 0,
     "AllyKilledCount": 0,
     "AllyOneUnitKillCount": 0
+  },
+  {
+    "Id": 300022001,
+    "LeagueEventBattleResultGroupId": 300022,
+    "PlayTimingTypeIndex": 1,
+    "PlayPriority": 11,
+    "LeagueEventBattleResultSetId": 300022001,
+    "ReachLeagueRankIndex": 6,
+    "ReachMaxScore": 0,
+    "EnemyKilledCount": 0,
+    "AllyKilledCount": 0,
+    "AllyOneUnitKillCount": 0
+  },
+  {
+    "Id": 300022003,
+    "LeagueEventBattleResultGroupId": 300022,
+    "PlayTimingTypeIndex": 2,
+    "PlayPriority": 21,
+    "LeagueEventBattleResultSetId": 300022003,
+    "ReachLeagueRankIndex": 6,
+    "ReachMaxScore": 0,
+    "EnemyKilledCount": 0,
+    "AllyKilledCount": 0,
+    "AllyOneUnitKillCount": 0
   }
 ]

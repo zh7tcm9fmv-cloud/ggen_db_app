@@ -11808,6 +11808,12 @@
     "AbilityFrameTypeIndex": 1
   },
   {
+    "Id": 6103401,
+    "ResourceId": "trait_10210100",
+    "TraitSetId": 610340101,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
     "Id": 6103501,
     "ResourceId": "trait_10230102",
     "TraitSetId": 610350101,
@@ -11847,6 +11853,12 @@
     "Id": 6103511,
     "ResourceId": "trait_10230102",
     "TraitSetId": 610351100,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 6103601,
+    "ResourceId": "trait_10200102",
+    "TraitSetId": 610360100,
     "AbilityFrameTypeIndex": 1
   },
   {
@@ -13767,6 +13779,12 @@
     "Id": 6133301,
     "ResourceId": "trait_10010102",
     "TraitSetId": 613330101,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 6133401,
+    "ResourceId": "trait_11140100",
+    "TraitSetId": 613340101,
     "AbilityFrameTypeIndex": 1
   },
   {

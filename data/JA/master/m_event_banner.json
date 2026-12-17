@@ -162,6 +162,12 @@
     "TransitionId": 58000000000000
   },
   {
+    "Id": 120002,
+    "EventId": 120002,
+    "Priority": 26122001,
+    "TransitionId": 58000000120002
+  },
+  {
     "Id": 200001,
     "EventId": 200001,
     "Priority": 25071001,

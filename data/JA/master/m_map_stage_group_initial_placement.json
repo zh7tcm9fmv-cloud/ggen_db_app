@@ -12584,6 +12584,22 @@
     "MapStageFormationOffsetSetId": 0
   },
   {
+    "MapStageId": 902400000402000000,
+    "BattleSidePlacedTypeIndex": 1,
+    "X": 12,
+    "Y": 4,
+    "DirectionTypeIndex": 2,
+    "MapStageFormationOffsetSetId": 0
+  },
+  {
+    "MapStageId": 902400000402000000,
+    "BattleSidePlacedTypeIndex": 2,
+    "X": 6,
+    "Y": 4,
+    "DirectionTypeIndex": 2,
+    "MapStageFormationOffsetSetId": 0
+  },
+  {
     "MapStageId": 903000100102000000,
     "BattleSidePlacedTypeIndex": 1,
     "X": 6,

@@ -34,5 +34,41 @@
     "LeagueEventOutgameCharacterCutInGroupId": 300010,
     "PlayTimingTypeIndex": 6,
     "OutgameCharacterCutInId": 30001006
+  },
+  {
+    "Id": 30002201,
+    "LeagueEventOutgameCharacterCutInGroupId": 300022,
+    "PlayTimingTypeIndex": 1,
+    "OutgameCharacterCutInId": 30002201
+  },
+  {
+    "Id": 30002202,
+    "LeagueEventOutgameCharacterCutInGroupId": 300022,
+    "PlayTimingTypeIndex": 2,
+    "OutgameCharacterCutInId": 30002202
+  },
+  {
+    "Id": 30002203,
+    "LeagueEventOutgameCharacterCutInGroupId": 300022,
+    "PlayTimingTypeIndex": 3,
+    "OutgameCharacterCutInId": 30002203
+  },
+  {
+    "Id": 30002204,
+    "LeagueEventOutgameCharacterCutInGroupId": 300022,
+    "PlayTimingTypeIndex": 4,
+    "OutgameCharacterCutInId": 30002204
+  },
+  {
+    "Id": 30002205,
+    "LeagueEventOutgameCharacterCutInGroupId": 300022,
+    "PlayTimingTypeIndex": 5,
+    "OutgameCharacterCutInId": 30002205
+  },
+  {
+    "Id": 30002206,
+    "LeagueEventOutgameCharacterCutInGroupId": 300022,
+    "PlayTimingTypeIndex": 6,
+    "OutgameCharacterCutInId": 30002206
   }
 ]

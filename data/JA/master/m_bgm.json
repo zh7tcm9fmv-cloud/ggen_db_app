@@ -250,7 +250,7 @@
     "SeriesId": 10,
     "HasLyrics": false,
     "SortOrder": 1001000010,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000100109001
   },
   {
     "Id": 100109002,
@@ -261,7 +261,7 @@
     "SeriesId": 10,
     "HasLyrics": false,
     "SortOrder": 1001000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000100109002
   },
   {
     "Id": 100109003,
@@ -272,7 +272,7 @@
     "SeriesId": 10,
     "HasLyrics": false,
     "SortOrder": 1001000030,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000100109003
   },
   {
     "Id": 100109004,
@@ -283,7 +283,7 @@
     "SeriesId": 10,
     "HasLyrics": false,
     "SortOrder": 1001000040,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000100109004
   },
   {
     "Id": 100109005,
@@ -294,7 +294,7 @@
     "SeriesId": 10,
     "HasLyrics": false,
     "SortOrder": 1001000050,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000100109005
   },
   {
     "Id": 100109006,
@@ -305,7 +305,7 @@
     "SeriesId": 10,
     "HasLyrics": false,
     "SortOrder": 1001000060,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000100109006
   },
   {
     "Id": 100109007,
@@ -316,7 +316,7 @@
     "SeriesId": 10,
     "HasLyrics": false,
     "SortOrder": 1001000070,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000100109007
   },
   {
     "Id": 100109008,
@@ -327,7 +327,7 @@
     "SeriesId": 10,
     "HasLyrics": false,
     "SortOrder": 1001000080,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000100109008
   },
   {
     "Id": 100109009,
@@ -338,7 +338,7 @@
     "SeriesId": 10,
     "HasLyrics": false,
     "SortOrder": 1001000090,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000100109009
   },
   {
     "Id": 100109010,
@@ -547,7 +547,7 @@
     "SeriesId": 90,
     "HasLyrics": false,
     "SortOrder": 1009000010,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000100909001
   },
   {
     "Id": 100909002,
@@ -558,7 +558,7 @@
     "SeriesId": 90,
     "HasLyrics": false,
     "SortOrder": 1009000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000100909002
   },
   {
     "Id": 100909003,
@@ -569,7 +569,7 @@
     "SeriesId": 90,
     "HasLyrics": false,
     "SortOrder": 1009000030,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000100909003
   },
   {
     "Id": 100909004,
@@ -580,7 +580,7 @@
     "SeriesId": 90,
     "HasLyrics": false,
     "SortOrder": 1009000040,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000100909004
   },
   {
     "Id": 100909005,
@@ -591,7 +591,7 @@
     "SeriesId": 90,
     "HasLyrics": true,
     "SortOrder": 1009000050,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000100909005
   },
   {
     "Id": 100909006,
@@ -602,7 +602,7 @@
     "SeriesId": 90,
     "HasLyrics": true,
     "SortOrder": 1009000060,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000100909006
   },
   {
     "Id": 101209001,
@@ -613,7 +613,7 @@
     "SeriesId": 120,
     "HasLyrics": false,
     "SortOrder": 1012000010,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000101209001
   },
   {
     "Id": 101209002,
@@ -624,7 +624,7 @@
     "SeriesId": 120,
     "HasLyrics": false,
     "SortOrder": 1012000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000101209002
   },
   {
     "Id": 101209003,
@@ -635,7 +635,7 @@
     "SeriesId": 120,
     "HasLyrics": false,
     "SortOrder": 1012000030,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000101209003
   },
   {
     "Id": 101300001,
@@ -899,7 +899,7 @@
     "SeriesId": 170,
     "HasLyrics": false,
     "SortOrder": 1017000010,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000101709001
   },
   {
     "Id": 101709002,
@@ -910,7 +910,7 @@
     "SeriesId": 170,
     "HasLyrics": false,
     "SortOrder": 1017000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000101709002
   },
   {
     "Id": 101709003,
@@ -921,7 +921,7 @@
     "SeriesId": 170,
     "HasLyrics": false,
     "SortOrder": 1017000030,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000101709003
   },
   {
     "Id": 101709004,
@@ -1394,7 +1394,7 @@
     "SeriesId": 310,
     "HasLyrics": false,
     "SortOrder": 1032000010,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000103209001
   },
   {
     "Id": 103209002,
@@ -1405,7 +1405,7 @@
     "SeriesId": 310,
     "HasLyrics": false,
     "SortOrder": 1032000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000103209002
   },
   {
     "Id": 103209003,
@@ -1603,7 +1603,7 @@
     "SeriesId": 550,
     "HasLyrics": false,
     "SortOrder": 1055000010,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000105509001
   },
   {
     "Id": 105509002,
@@ -1614,7 +1614,7 @@
     "SeriesId": 550,
     "HasLyrics": false,
     "SortOrder": 1055000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000105509002
   },
   {
     "Id": 105509003,
@@ -1625,7 +1625,7 @@
     "SeriesId": 550,
     "HasLyrics": false,
     "SortOrder": 1055000030,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000105509003
   },
   {
     "Id": 105509004,
@@ -1636,7 +1636,7 @@
     "SeriesId": 550,
     "HasLyrics": false,
     "SortOrder": 1055000040,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000105509004
   },
   {
     "Id": 105509005,
@@ -1746,7 +1746,7 @@
     "SeriesId": 600,
     "HasLyrics": false,
     "SortOrder": 1060000010,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000106009001
   },
   {
     "Id": 106009002,
@@ -1757,7 +1757,7 @@
     "SeriesId": 600,
     "HasLyrics": false,
     "SortOrder": 1060000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000106009002
   },
   {
     "Id": 106009003,
@@ -1768,7 +1768,7 @@
     "SeriesId": 600,
     "HasLyrics": false,
     "SortOrder": 1060000030,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000106009003
   },
   {
     "Id": 106009004,
@@ -1779,7 +1779,7 @@
     "SeriesId": 600,
     "HasLyrics": false,
     "SortOrder": 1060000040,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000106009004
   },
   {
     "Id": 106009005,
@@ -1790,7 +1790,7 @@
     "SeriesId": 600,
     "HasLyrics": false,
     "SortOrder": 1060000050,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000106009005
   },
   {
     "Id": 106009006,
@@ -1801,7 +1801,7 @@
     "SeriesId": 600,
     "HasLyrics": false,
     "SortOrder": 1060000060,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000106009006
   },
   {
     "Id": 106009007,
@@ -1966,7 +1966,7 @@
     "SeriesId": 800,
     "HasLyrics": false,
     "SortOrder": 1080000010,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000108009001
   },
   {
     "Id": 108009002,
@@ -1977,7 +1977,7 @@
     "SeriesId": 800,
     "HasLyrics": false,
     "SortOrder": 1080000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000108009002
   },
   {
     "Id": 108009003,
@@ -1988,7 +1988,7 @@
     "SeriesId": 800,
     "HasLyrics": false,
     "SortOrder": 1080000030,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000108009003
   },
   {
     "Id": 108009004,
@@ -1999,7 +1999,7 @@
     "SeriesId": 800,
     "HasLyrics": false,
     "SortOrder": 1080000040,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000108009004
   },
   {
     "Id": 108009005,
@@ -2010,7 +2010,7 @@
     "SeriesId": 800,
     "HasLyrics": false,
     "SortOrder": 1080000050,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000108009005
   },
   {
     "Id": 108009006,
@@ -2032,7 +2032,7 @@
     "SeriesId": 810,
     "HasLyrics": false,
     "SortOrder": 1081000010,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000108109001
   },
   {
     "Id": 108109002,
@@ -2043,7 +2043,7 @@
     "SeriesId": 810,
     "HasLyrics": false,
     "SortOrder": 1081000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000108109002
   },
   {
     "Id": 108109003,
@@ -2054,7 +2054,7 @@
     "SeriesId": 810,
     "HasLyrics": false,
     "SortOrder": 1081000030,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000108109003
   },
   {
     "Id": 108109004,
@@ -2065,7 +2065,7 @@
     "SeriesId": 810,
     "HasLyrics": false,
     "SortOrder": 1081000040,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000108109004
   },
   {
     "Id": 108109005,
@@ -2131,7 +2131,7 @@
     "SeriesId": 950,
     "HasLyrics": false,
     "SortOrder": 1095000010,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000109509001
   },
   {
     "Id": 109509002,
@@ -2142,7 +2142,7 @@
     "SeriesId": 950,
     "HasLyrics": false,
     "SortOrder": 1095000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000109509002
   },
   {
     "Id": 109509003,
@@ -2153,7 +2153,7 @@
     "SeriesId": 950,
     "HasLyrics": false,
     "SortOrder": 1095000030,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000109509003
   },
   {
     "Id": 109509004,
@@ -2164,7 +2164,7 @@
     "SeriesId": 950,
     "HasLyrics": false,
     "SortOrder": 1095000040,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000109509004
   },
   {
     "Id": 109509005,
@@ -2175,7 +2175,7 @@
     "SeriesId": 950,
     "HasLyrics": false,
     "SortOrder": 1095000050,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000109509005
   },
   {
     "Id": 109509006,
@@ -2263,7 +2263,7 @@
     "SeriesId": 1100,
     "HasLyrics": false,
     "SortOrder": 1110000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000111009002
   },
   {
     "Id": 111009003,
@@ -2274,7 +2274,7 @@
     "SeriesId": 1100,
     "HasLyrics": false,
     "SortOrder": 1110000030,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000111009003
   },
   {
     "Id": 111009004,
@@ -2285,7 +2285,7 @@
     "SeriesId": 1100,
     "HasLyrics": false,
     "SortOrder": 1110000040,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000111009004
   },
   {
     "Id": 111009005,
@@ -2296,7 +2296,7 @@
     "SeriesId": 1100,
     "HasLyrics": false,
     "SortOrder": 1110000050,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000111009005
   },
   {
     "Id": 111009006,
@@ -2307,7 +2307,7 @@
     "SeriesId": 1100,
     "HasLyrics": false,
     "SortOrder": 1110000060,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000111009006
   },
   {
     "Id": 111009007,
@@ -2318,7 +2318,7 @@
     "SeriesId": 1100,
     "HasLyrics": false,
     "SortOrder": 1110000070,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000111009007
   },
   {
     "Id": 112500001,
@@ -2483,7 +2483,7 @@
     "SeriesId": 1250,
     "HasLyrics": false,
     "SortOrder": 1125000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000112509008
   },
   {
     "Id": 112509009,
@@ -2494,7 +2494,7 @@
     "SeriesId": 1250,
     "HasLyrics": false,
     "SortOrder": 1125000030,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000112509009
   },
   {
     "Id": 112509010,
@@ -2505,7 +2505,7 @@
     "SeriesId": 1250,
     "HasLyrics": false,
     "SortOrder": 1125000040,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000112509010
   },
   {
     "Id": 112509011,
@@ -2516,7 +2516,7 @@
     "SeriesId": 1250,
     "HasLyrics": false,
     "SortOrder": 1125000050,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000112509011
   },
   {
     "Id": 112509012,
@@ -2527,7 +2527,7 @@
     "SeriesId": 1250,
     "HasLyrics": false,
     "SortOrder": 1125000060,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000112509012
   },
   {
     "Id": 112509013,
@@ -2538,7 +2538,7 @@
     "SeriesId": 1250,
     "HasLyrics": false,
     "SortOrder": 1125000070,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000112509013
   },
   {
     "Id": 112509014,
@@ -2549,7 +2549,7 @@
     "SeriesId": 1250,
     "HasLyrics": false,
     "SortOrder": 1125000080,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000112509014
   },
   {
     "Id": 112509015,
@@ -2560,7 +2560,7 @@
     "SeriesId": 1250,
     "HasLyrics": false,
     "SortOrder": 1125000090,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000112509015
   },
   {
     "Id": 112509016,
@@ -2571,7 +2571,7 @@
     "SeriesId": 1250,
     "HasLyrics": false,
     "SortOrder": 1125000100,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000112509016
   },
   {
     "Id": 112609001,
@@ -2835,7 +2835,7 @@
     "SeriesId": 1500,
     "HasLyrics": false,
     "SortOrder": 1150000010,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000115009002
   },
   {
     "Id": 115009003,
@@ -2846,7 +2846,7 @@
     "SeriesId": 1500,
     "HasLyrics": false,
     "SortOrder": 1150000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000115009003
   },
   {
     "Id": 115009004,
@@ -2857,7 +2857,7 @@
     "SeriesId": 1500,
     "HasLyrics": false,
     "SortOrder": 1150000030,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000115009004
   },
   {
     "Id": 115009005,
@@ -2890,7 +2890,7 @@
     "SeriesId": 1500,
     "HasLyrics": false,
     "SortOrder": 1150000040,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000115009007
   },
   {
     "Id": 115009008,
@@ -2901,7 +2901,7 @@
     "SeriesId": 1500,
     "HasLyrics": false,
     "SortOrder": 1150000050,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000115009008
   },
   {
     "Id": 115500001,
@@ -3275,7 +3275,7 @@
     "SeriesId": 2000,
     "HasLyrics": false,
     "SortOrder": 1200000010,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000120009001
   },
   {
     "Id": 120009002,
@@ -3286,7 +3286,7 @@
     "SeriesId": 2000,
     "HasLyrics": false,
     "SortOrder": 1200000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000120009002
   },
   {
     "Id": 120009003,
@@ -3297,7 +3297,7 @@
     "SeriesId": 2000,
     "HasLyrics": false,
     "SortOrder": 1200000030,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000120009003
   },
   {
     "Id": 120009004,
@@ -3308,7 +3308,7 @@
     "SeriesId": 2000,
     "HasLyrics": false,
     "SortOrder": 1200000040,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000120009004
   },
   {
     "Id": 120009005,
@@ -3319,7 +3319,7 @@
     "SeriesId": 2000,
     "HasLyrics": false,
     "SortOrder": 1200000050,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000120009005
   },
   {
     "Id": 120009006,
@@ -3330,7 +3330,7 @@
     "SeriesId": 2000,
     "HasLyrics": false,
     "SortOrder": 1200000060,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000120009006
   },
   {
     "Id": 120009007,
@@ -3341,7 +3341,7 @@
     "SeriesId": 2000,
     "HasLyrics": false,
     "SortOrder": 1200000070,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000120009007
   },
   {
     "Id": 120009008,
@@ -3352,7 +3352,7 @@
     "SeriesId": 2000,
     "HasLyrics": false,
     "SortOrder": 1200000080,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000120009008
   },
   {
     "Id": 120009009,
@@ -3363,7 +3363,7 @@
     "SeriesId": 2000,
     "HasLyrics": false,
     "SortOrder": 1200000090,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000120009009
   },
   {
     "Id": 120009010,
@@ -3374,7 +3374,7 @@
     "SeriesId": 2000,
     "HasLyrics": false,
     "SortOrder": 1200000100,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000120009010
   },
   {
     "Id": 120009011,
@@ -3451,7 +3451,7 @@
     "SeriesId": 2100,
     "HasLyrics": false,
     "SortOrder": 1210000010,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000121009001
   },
   {
     "Id": 121009002,
@@ -3462,7 +3462,7 @@
     "SeriesId": 2100,
     "HasLyrics": false,
     "SortOrder": 1210000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000121009002
   },
   {
     "Id": 121009003,
@@ -3473,7 +3473,7 @@
     "SeriesId": 2100,
     "HasLyrics": false,
     "SortOrder": 1210000030,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000121009003
   },
   {
     "Id": 121009004,
@@ -3484,7 +3484,7 @@
     "SeriesId": 2100,
     "HasLyrics": false,
     "SortOrder": 1210000040,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000121009004
   },
   {
     "Id": 121009005,
@@ -3495,7 +3495,7 @@
     "SeriesId": 2100,
     "HasLyrics": false,
     "SortOrder": 1210000050,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000121009005
   },
   {
     "Id": 121009006,
@@ -3506,7 +3506,7 @@
     "SeriesId": 2100,
     "HasLyrics": false,
     "SortOrder": 1210000060,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000121009006
   },
   {
     "Id": 121009007,
@@ -3517,7 +3517,7 @@
     "SeriesId": 2100,
     "HasLyrics": false,
     "SortOrder": 1210000070,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000121009007
   },
   {
     "Id": 121009008,
@@ -3528,7 +3528,7 @@
     "SeriesId": 2100,
     "HasLyrics": false,
     "SortOrder": 1210000080,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000121009008
   },
   {
     "Id": 121009009,
@@ -3539,7 +3539,7 @@
     "SeriesId": 2100,
     "HasLyrics": false,
     "SortOrder": 1210000090,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000121009009
   },
   {
     "Id": 121009010,
@@ -3550,7 +3550,7 @@
     "SeriesId": 2100,
     "HasLyrics": false,
     "SortOrder": 1210000100,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000121009010
   },
   {
     "Id": 121009011,
@@ -3561,7 +3561,7 @@
     "SeriesId": 2100,
     "HasLyrics": false,
     "SortOrder": 1210000110,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000121009011
   },
   {
     "Id": 121009012,
@@ -3572,7 +3572,7 @@
     "SeriesId": 2100,
     "HasLyrics": false,
     "SortOrder": 1210000120,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000121009012
   },
   {
     "Id": 121009013,
@@ -3990,7 +3990,7 @@
     "SeriesId": 2300,
     "HasLyrics": false,
     "SortOrder": 1230000010,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000123009001
   },
   {
     "Id": 123009002,
@@ -4001,7 +4001,7 @@
     "SeriesId": 2300,
     "HasLyrics": false,
     "SortOrder": 1230000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000123009002
   },
   {
     "Id": 123009003,
@@ -4012,7 +4012,7 @@
     "SeriesId": 2300,
     "HasLyrics": false,
     "SortOrder": 1230000030,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000123009003
   },
   {
     "Id": 123009004,
@@ -4023,7 +4023,7 @@
     "SeriesId": 2300,
     "HasLyrics": false,
     "SortOrder": 1230000040,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000123009004
   },
   {
     "Id": 123009005,
@@ -4034,7 +4034,7 @@
     "SeriesId": 2300,
     "HasLyrics": false,
     "SortOrder": 1230000050,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000123009005
   },
   {
     "Id": 123009006,
@@ -4045,7 +4045,7 @@
     "SeriesId": 2300,
     "HasLyrics": false,
     "SortOrder": 1230000060,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000123009006
   },
   {
     "Id": 123009007,
@@ -4056,7 +4056,7 @@
     "SeriesId": 2300,
     "HasLyrics": false,
     "SortOrder": 1230000070,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000123009007
   },
   {
     "Id": 123009008,
@@ -4067,7 +4067,7 @@
     "SeriesId": 2300,
     "HasLyrics": false,
     "SortOrder": 1230000080,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000123009008
   },
   {
     "Id": 123009009,
@@ -4122,7 +4122,7 @@
     "SeriesId": 3000,
     "HasLyrics": false,
     "SortOrder": 1300000010,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000130009001
   },
   {
     "Id": 130009002,
@@ -4133,7 +4133,7 @@
     "SeriesId": 3000,
     "HasLyrics": false,
     "SortOrder": 1300000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000130009002
   },
   {
     "Id": 130009003,
@@ -4144,7 +4144,7 @@
     "SeriesId": 3000,
     "HasLyrics": false,
     "SortOrder": 1300000030,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000130009003
   },
   {
     "Id": 130009004,
@@ -4155,7 +4155,7 @@
     "SeriesId": 3000,
     "HasLyrics": false,
     "SortOrder": 1300000040,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000130009004
   },
   {
     "Id": 130009005,
@@ -4166,7 +4166,7 @@
     "SeriesId": 3000,
     "HasLyrics": false,
     "SortOrder": 1300000050,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000130009005
   },
   {
     "Id": 130009006,
@@ -4177,7 +4177,7 @@
     "SeriesId": 3000,
     "HasLyrics": false,
     "SortOrder": 1300000060,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000130009006
   },
   {
     "Id": 130009007,
@@ -4188,7 +4188,7 @@
     "SeriesId": 3000,
     "HasLyrics": false,
     "SortOrder": 1300000070,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000130009007
   },
   {
     "Id": 130009008,
@@ -4199,7 +4199,7 @@
     "SeriesId": 3000,
     "HasLyrics": false,
     "SortOrder": 1300000080,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000130009008
   },
   {
     "Id": 130009009,
@@ -4617,7 +4617,7 @@
     "SeriesId": 3300,
     "HasLyrics": false,
     "SortOrder": 1330000010,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000133009001
   },
   {
     "Id": 133009002,
@@ -4628,7 +4628,7 @@
     "SeriesId": 3300,
     "HasLyrics": false,
     "SortOrder": 1330000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000133009002
   },
   {
     "Id": 133009003,
@@ -4639,7 +4639,7 @@
     "SeriesId": 3300,
     "HasLyrics": false,
     "SortOrder": 1330000030,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000133009003
   },
   {
     "Id": 133009004,
@@ -4650,7 +4650,7 @@
     "SeriesId": 3300,
     "HasLyrics": false,
     "SortOrder": 1330000040,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000133009004
   },
   {
     "Id": 133009005,
@@ -4661,7 +4661,7 @@
     "SeriesId": 3300,
     "HasLyrics": false,
     "SortOrder": 1330000050,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000133009005
   },
   {
     "Id": 133009006,
@@ -4672,7 +4672,7 @@
     "SeriesId": 3300,
     "HasLyrics": false,
     "SortOrder": 1330000060,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000133009006
   },
   {
     "Id": 133009007,
@@ -4683,7 +4683,7 @@
     "SeriesId": 3300,
     "HasLyrics": false,
     "SortOrder": 1330000070,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000133009007
   },
   {
     "Id": 133009008,
@@ -4694,7 +4694,7 @@
     "SeriesId": 3300,
     "HasLyrics": false,
     "SortOrder": 1330000080,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000133009008
   },
   {
     "Id": 133009009,
@@ -4705,7 +4705,7 @@
     "SeriesId": 3300,
     "HasLyrics": false,
     "SortOrder": 1330000090,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000133009009
   },
   {
     "Id": 133009010,
@@ -5090,7 +5090,7 @@
     "SeriesId": 3700,
     "HasLyrics": false,
     "SortOrder": 1370000010,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000137009001
   },
   {
     "Id": 137009002,
@@ -5101,7 +5101,7 @@
     "SeriesId": 3700,
     "HasLyrics": false,
     "SortOrder": 1370000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000137009002
   },
   {
     "Id": 137009003,
@@ -5112,7 +5112,7 @@
     "SeriesId": 3700,
     "HasLyrics": false,
     "SortOrder": 1370000030,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000137009003
   },
   {
     "Id": 137009004,
@@ -5123,7 +5123,7 @@
     "SeriesId": 3700,
     "HasLyrics": false,
     "SortOrder": 1370000040,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000137009004
   },
   {
     "Id": 137009005,
@@ -5134,7 +5134,7 @@
     "SeriesId": 3700,
     "HasLyrics": false,
     "SortOrder": 1370000050,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000137009005
   },
   {
     "Id": 137009006,
@@ -5145,7 +5145,7 @@
     "SeriesId": 3700,
     "HasLyrics": false,
     "SortOrder": 1370000060,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000137009006
   },
   {
     "Id": 137009007,
@@ -5156,7 +5156,7 @@
     "SeriesId": 3700,
     "HasLyrics": false,
     "SortOrder": 1370000070,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000137009007
   },
   {
     "Id": 137009008,
@@ -5167,7 +5167,7 @@
     "SeriesId": 3700,
     "HasLyrics": false,
     "SortOrder": 1370000080,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000137009008
   },
   {
     "Id": 137009009,
@@ -5178,7 +5178,7 @@
     "SeriesId": 3700,
     "HasLyrics": false,
     "SortOrder": 1370000090,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000137009009
   },
   {
     "Id": 137009010,
@@ -5189,7 +5189,7 @@
     "SeriesId": 3700,
     "HasLyrics": false,
     "SortOrder": 1370000100,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000137009010
   },
   {
     "Id": 137009011,
@@ -5200,7 +5200,7 @@
     "SeriesId": 3700,
     "HasLyrics": false,
     "SortOrder": 1370000110,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000137009011
   },
   {
     "Id": 137009012,
@@ -5211,7 +5211,7 @@
     "SeriesId": 3700,
     "HasLyrics": false,
     "SortOrder": 1370000120,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000137009012
   },
   {
     "Id": 137009013,
@@ -5222,7 +5222,7 @@
     "SeriesId": 3700,
     "HasLyrics": false,
     "SortOrder": 1370000130,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000137009013
   },
   {
     "Id": 137009014,
@@ -5233,7 +5233,7 @@
     "SeriesId": 3700,
     "HasLyrics": false,
     "SortOrder": 1370000140,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000137009014
   },
   {
     "Id": 137009015,
@@ -5244,7 +5244,7 @@
     "SeriesId": 3700,
     "HasLyrics": false,
     "SortOrder": 1370000150,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000137009015
   },
   {
     "Id": 137009016,
@@ -5255,7 +5255,7 @@
     "SeriesId": 3700,
     "HasLyrics": false,
     "SortOrder": 1370000160,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000137009016
   },
   {
     "Id": 137009017,
@@ -6058,7 +6058,7 @@
     "SeriesId": 4300,
     "HasLyrics": false,
     "SortOrder": 1430000010,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000143009001
   },
   {
     "Id": 143009002,
@@ -6069,7 +6069,7 @@
     "SeriesId": 4300,
     "HasLyrics": false,
     "SortOrder": 1430000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000143009002
   },
   {
     "Id": 143009003,
@@ -6080,7 +6080,7 @@
     "SeriesId": 4300,
     "HasLyrics": false,
     "SortOrder": 1430000030,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000143009003
   },
   {
     "Id": 143009004,
@@ -6091,7 +6091,7 @@
     "SeriesId": 4300,
     "HasLyrics": false,
     "SortOrder": 1430000040,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000143009004
   },
   {
     "Id": 143009005,
@@ -6102,7 +6102,7 @@
     "SeriesId": 4300,
     "HasLyrics": false,
     "SortOrder": 1430000050,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000143009005
   },
   {
     "Id": 143009006,
@@ -6113,7 +6113,7 @@
     "SeriesId": 4300,
     "HasLyrics": false,
     "SortOrder": 1430000060,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000143009006
   },
   {
     "Id": 143009007,
@@ -6124,7 +6124,7 @@
     "SeriesId": 4300,
     "HasLyrics": false,
     "SortOrder": 1430000070,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000143009007
   },
   {
     "Id": 143009008,
@@ -6135,7 +6135,7 @@
     "SeriesId": 4300,
     "HasLyrics": false,
     "SortOrder": 1430000080,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000143009008
   },
   {
     "Id": 143009009,
@@ -6410,7 +6410,7 @@
     "SeriesId": 5010,
     "HasLyrics": false,
     "SortOrder": 1501000010,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000150109001
   },
   {
     "Id": 150109002,
@@ -6421,7 +6421,7 @@
     "SeriesId": 5010,
     "HasLyrics": false,
     "SortOrder": 1501000020,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000150109002
   },
   {
     "Id": 150109003,
@@ -6432,7 +6432,7 @@
     "SeriesId": 5010,
     "HasLyrics": false,
     "SortOrder": 1501000030,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000150109003
   },
   {
     "Id": 150109004,
@@ -6443,7 +6443,7 @@
     "SeriesId": 5010,
     "HasLyrics": false,
     "SortOrder": 1501000040,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000150109004
   },
   {
     "Id": 150109005,
@@ -6454,7 +6454,7 @@
     "SeriesId": 5010,
     "HasLyrics": false,
     "SortOrder": 1501000050,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000150109005
   },
   {
     "Id": 150109006,
@@ -6465,7 +6465,7 @@
     "SeriesId": 5010,
     "HasLyrics": false,
     "SortOrder": 1501000060,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000150109006
   },
   {
     "Id": 150109007,
@@ -6476,7 +6476,7 @@
     "SeriesId": 5010,
     "HasLyrics": false,
     "SortOrder": 1501000070,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000150109007
   },
   {
     "Id": 150109008,
@@ -6487,7 +6487,7 @@
     "SeriesId": 5010,
     "HasLyrics": false,
     "SortOrder": 1501000080,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000150109008
   },
   {
     "Id": 150109009,
@@ -6509,7 +6509,7 @@
     "SeriesId": 5010,
     "HasLyrics": false,
     "SortOrder": 1501000100,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000150109010
   },
   {
     "Id": 150109011,
@@ -6520,7 +6520,7 @@
     "SeriesId": 5010,
     "HasLyrics": false,
     "SortOrder": 1501000110,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000150109011
   },
   {
     "Id": 150109012,
@@ -6531,7 +6531,7 @@
     "SeriesId": 5010,
     "HasLyrics": false,
     "SortOrder": 1501000120,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000150109012
   },
   {
     "Id": 150109013,
@@ -6542,7 +6542,7 @@
     "SeriesId": 5010,
     "HasLyrics": false,
     "SortOrder": 1501000130,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000150109013
   },
   {
     "Id": 150109014,
@@ -6553,7 +6553,7 @@
     "SeriesId": 5010,
     "HasLyrics": true,
     "SortOrder": 1501000140,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000150109014
   },
   {
     "Id": 150109015,
@@ -6685,7 +6685,7 @@
     "SeriesId": 7050,
     "HasLyrics": false,
     "SortOrder": 1705000060,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000170509001
   },
   {
     "Id": 172509001,
@@ -6696,7 +6696,7 @@
     "SeriesId": 7250,
     "HasLyrics": true,
     "SortOrder": 1725000010,
-    "ArtistNameLanguageId": 0
+    "ArtistNameLanguageId": 300200000172509001
   },
   {
     "Id": 173000001,

@@ -40,5 +40,33 @@
     "ForceNumber": 1,
     "DirectionTypeIndex": 1,
     "LeagueStageInitialPositionGroupId": 32
+  },
+  {
+    "Id": 4,
+    "PlayerSideTypeIndex": 1,
+    "ForceNumber": 1,
+    "DirectionTypeIndex": 3,
+    "LeagueStageInitialPositionGroupId": 41
+  },
+  {
+    "Id": 4,
+    "PlayerSideTypeIndex": 2,
+    "ForceNumber": 1,
+    "DirectionTypeIndex": 1,
+    "LeagueStageInitialPositionGroupId": 42
+  },
+  {
+    "Id": 5,
+    "PlayerSideTypeIndex": 1,
+    "ForceNumber": 1,
+    "DirectionTypeIndex": 3,
+    "LeagueStageInitialPositionGroupId": 51
+  },
+  {
+    "Id": 5,
+    "PlayerSideTypeIndex": 2,
+    "ForceNumber": 1,
+    "DirectionTypeIndex": 1,
+    "LeagueStageInitialPositionGroupId": 52
   }
 ]

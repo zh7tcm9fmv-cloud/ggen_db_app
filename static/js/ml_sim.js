@@ -8495,21 +8495,37 @@
   }
 
   /**
-   * Season Boost: Tag gate (MD m_league_buff_target). Unit needs ≥1 matching
-   * lineage/series — e.g. S18 Unstoppable + Red. Multiple tags do not stack %.
+   * Season Boost: Tag gate (legacy m_league_buff_target or S19+ buff_set Main/Sub).
+   * Matching tags use their rate_percent; Main+Sub rates stack when both match.
    */
   function unitGetsSeasonMlBuff(ud) {
-    var tags = seasonMeta && seasonMeta.boost_tags;
-    if (!ud || !tags || !tags.length) return false;
-    if (typeof global._tbUnitMatchesMlBoostTags === 'function') {
-      try { return !!global._tbUnitMatchesMlBoostTags(ud, tags); } catch (_) { return false; }
-    }
-    return false;
+    return seasonMlBuffPctForUnit(ud) > 0;
   }
 
   function seasonMlBuffPctForUnit(ud) {
-    if (!unitGetsSeasonMlBuff(ud)) return 0;
-    return seasonMeta && seasonMeta.buff_percent != null ? (seasonMeta.buff_percent | 0) : 50;
+    var tags = seasonMeta && seasonMeta.boost_tags;
+    if (!ud || !tags || !tags.length) return 0;
+    var matchFn = typeof global._tbUnitMatchesMlBoostTags === 'function'
+      ? global._tbUnitMatchesMlBoostTags
+      : null;
+    if (!matchFn) return 0;
+    var byCat = Object.create(null);
+    var i, tg, cat, rate, legacy;
+    for (i = 0; i < tags.length; i++) {
+      tg = tags[i];
+      if (!tg) continue;
+      try {
+        if (!matchFn(ud, [tg])) continue;
+      } catch (_) { continue; }
+      cat = String(tg.category || 'main');
+      rate = tg.rate_percent != null ? (tg.rate_percent | 0) : 0;
+      if (rate <= 0 && seasonMeta.buff_percent != null) rate = seasonMeta.buff_percent | 0;
+      if (rate <= 0) rate = 50;
+      if (!byCat[cat] || rate > byCat[cat]) byCat[cat] = rate;
+    }
+    legacy = 0;
+    Object.keys(byCat).forEach(function (k) { legacy += byCat[k] | 0; });
+    return legacy;
   }
 
   /**

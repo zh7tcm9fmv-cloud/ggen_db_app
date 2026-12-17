@@ -40,5 +40,47 @@
     "VoiceCueSheetName": "vc_masterleague_0001",
     "VoiceResourceId": "vc_masterleague_0001_btl_0501",
     "QuoteLanguageId": 250600000030001006
+  },
+  {
+    "Id": 30002201,
+    "CutInResourceId": "outgame_character_cutin_05",
+    "VoiceCueSheetName": "",
+    "VoiceResourceId": "",
+    "QuoteLanguageId": 250600000030002201
+  },
+  {
+    "Id": 30002202,
+    "CutInResourceId": "outgame_character_cutin_04",
+    "VoiceCueSheetName": "",
+    "VoiceResourceId": "",
+    "QuoteLanguageId": 250600000030002202
+  },
+  {
+    "Id": 30002203,
+    "CutInResourceId": "outgame_character_cutin_05",
+    "VoiceCueSheetName": "",
+    "VoiceResourceId": "",
+    "QuoteLanguageId": 250600000030002203
+  },
+  {
+    "Id": 30002204,
+    "CutInResourceId": "outgame_character_cutin_04",
+    "VoiceCueSheetName": "",
+    "VoiceResourceId": "",
+    "QuoteLanguageId": 250600000030002204
+  },
+  {
+    "Id": 30002205,
+    "CutInResourceId": "outgame_character_cutin_05",
+    "VoiceCueSheetName": "",
+    "VoiceResourceId": "",
+    "QuoteLanguageId": 250600000030002205
+  },
+  {
+    "Id": 30002206,
+    "CutInResourceId": "outgame_character_cutin_04",
+    "VoiceCueSheetName": "",
+    "VoiceResourceId": "",
+    "QuoteLanguageId": 250600000030002206
   }
 ]

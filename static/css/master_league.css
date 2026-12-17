@@ -889,6 +889,13 @@ html[data-ui-lang="HR"] .ml-deploy-force-name {
   container-type: inline-size;
   container-name: ml-boost-plate;
 }
+/*
+ * Dual Main|Sub: same absolute gold-cell layout as Base_02, taller plate so BR cell fits
+ * heading + Main|Sub columns + pct (bg stretches via background-size: 100% 100%).
+ */
+.ml-boost-card--info-base .ml-boost-inner--info-base-dual {
+  aspect-ratio: 993 / 340;
+}
 /* Schedule matches plate width, centered under it */
 .ml-boost-schedule {
   display: flex;
@@ -967,7 +974,7 @@ html[data-ui-lang="HR"] .ml-deploy-force-name {
   text-align: left;
   z-index: 1;
 }
-/* C — heading top; tags + pct fill remaining height */
+/* C — Boost: Tag + optional Main | Sub dual row */
 .ml-boost-card--info-base .ml-boost-info-boost-main {
   position: absolute;
   left: 26%;
@@ -975,16 +982,21 @@ html[data-ui-lang="HR"] .ml-deploy-force-name {
   top: 36%;
   bottom: 4%;
   margin: 0;
-  padding: 4px 6px 6px;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  align-items: start;
-  justify-items: start;
-  gap: 0;
+  padding: 4px 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 4px;
   box-sizing: border-box;
   overflow: hidden;
   text-align: left;
   z-index: 1;
+}
+.ml-boost-card--info-base .ml-boost-info-boost-main--dual {
+  gap: 3px;
+  justify-content: flex-start;
+  overflow: hidden;
 }
 .ml-boost-kicker {
   font-size: clamp(10px, 1.2vw, 12px);
@@ -1018,6 +1030,17 @@ html[data-ui-lang="HR"] .ml-deploy-force-name {
 }
 .ml-boost-card--info-base .ml-boost-heading {
   align-self: start;
+  flex: 0 0 auto;
+}
+.ml-boost-cat {
+  flex: 0 0 auto;
+  font-size: clamp(10px, 1.15vw, 12px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  color: #ffe08a;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  text-transform: uppercase;
 }
 .ml-boost-terrain-line {
   display: flex;
@@ -1059,7 +1082,7 @@ html[data-ui-lang="HR"] .ml-deploy-force-name {
 }
 .ml-boost-card--info-base .ml-boost-tags {
   justify-content: flex-start;
-  align-self: center;
+  align-self: flex-start;
   flex-wrap: wrap;
   gap: 4px;
   max-height: none;
@@ -1069,10 +1092,86 @@ html[data-ui-lang="HR"] .ml-deploy-force-name {
 .ml-boost-card--info-base .ml-boost-tags .tag-composite {
   transform: none;
 }
+.ml-boost-tag-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+.ml-boost-tag-group--sub {
+  margin-top: 0;
+}
+.ml-boost-card--info-base .ml-boost-tag-group--main,
+.ml-boost-card--info-base .ml-boost-tag-group--sub {
+  align-self: stretch;
+}
+/* Dual: Main left | divider | Sub right */
+.ml-boost-dual {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.ml-boost-dual-divider {
+  flex: 0 0 1px;
+  align-self: stretch;
+  width: 1px;
+  margin: 2px 8px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 224, 138, 0.55) 18%,
+    rgba(255, 224, 138, 0.85) 50%,
+    rgba(255, 224, 138, 0.55) 82%,
+    transparent 100%
+  );
+  box-shadow: 0 0 6px rgba(255, 224, 138, 0.25);
+}
+.ml-boost-dual > .ml-boost-tag-group {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  gap: 3px;
+  justify-content: flex-start;
+}
+.ml-boost-card--info-base .ml-boost-info-boost-main--dual .ml-boost-tags,
+.ml-boost-card--info-base .ml-boost-info-boost-main--dual .ml-boost-tags:not(:has(> :not(.tag-composite))):has(> .tag-composite:nth-child(2)),
+.ml-boost-card--info-base .ml-boost-info-boost-main--dual .ml-boost-tags:not(:has(> :not(.tag-composite))):has(> .tag-composite:nth-child(2)):not(:has(> .tag-composite:nth-child(4))) {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 100%;
+  gap: 3px 6px;
+}
+.ml-boost-card--info-base .ml-boost-info-boost-main--dual .ml-boost-tags > .tag-composite {
+  width: auto;
+  max-width: 100%;
+  flex: 0 1 auto;
+}
+.ml-boost-card--info-base .ml-boost-info-boost-main--dual .ml-boost-heading {
+  font-size: clamp(12px, 1.4vw, 15px);
+}
+.ml-boost-card--info-base .ml-boost-info-boost-main--dual .ml-boost-pct {
+  align-self: flex-start;
+  font-size: clamp(10px, 1.15vw, 12px);
+  line-height: 1.2;
+}
 .ml-boost-card--info-base .ml-boost-pct {
   text-align: left;
   margin-top: 0;
-  align-self: end;
+  align-self: flex-start;
   font-size: clamp(12px, 1.45vw, 15px);
   font-weight: 800;
   line-height: 1.15;
@@ -1261,7 +1360,7 @@ html[data-ui-lang="HR"] .ml-deploy-force-name {
   flex-shrink: 0;
   filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.65));
 }
-/* Clip tag equalize overflow inside the gold Boost cell (desktop layout unchanged). */
+/* Clip tag equalize overflow inside the gold Boost cell. */
 .ml-boost-card--info-base .ml-boost-info-boost-main {
   min-width: 0;
   overflow: hidden;

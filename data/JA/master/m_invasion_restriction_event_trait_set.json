@@ -103,5 +103,55 @@
     "Id": 902000010121,
     "TraitSetId": 511460101,
     "OverrideTargetConditionSetId": 1000716
+  },
+  {
+    "Id": 902000040112,
+    "TraitSetId": 511440101,
+    "OverrideTargetConditionSetId": 1000755
+  },
+  {
+    "Id": 902000040113,
+    "TraitSetId": 511440201,
+    "OverrideTargetConditionSetId": 1000755
+  },
+  {
+    "Id": 902000040114,
+    "TraitSetId": 511440401,
+    "OverrideTargetConditionSetId": 1000755
+  },
+  {
+    "Id": 902000040115,
+    "TraitSetId": 511770101,
+    "OverrideTargetConditionSetId": 1000755
+  },
+  {
+    "Id": 902000040116,
+    "TraitSetId": 511770201,
+    "OverrideTargetConditionSetId": 1000755
+  },
+  {
+    "Id": 902000040117,
+    "TraitSetId": 511770301,
+    "OverrideTargetConditionSetId": 1000755
+  },
+  {
+    "Id": 902000040118,
+    "TraitSetId": 511440101,
+    "OverrideTargetConditionSetId": 1000756
+  },
+  {
+    "Id": 902000040119,
+    "TraitSetId": 511440201,
+    "OverrideTargetConditionSetId": 1000756
+  },
+  {
+    "Id": 902000040120,
+    "TraitSetId": 511440401,
+    "OverrideTargetConditionSetId": 1000756
+  },
+  {
+    "Id": 902000040121,
+    "TraitSetId": 511460101,
+    "OverrideTargetConditionSetId": 1000757
   }
 ]
