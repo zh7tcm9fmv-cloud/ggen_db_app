@@ -15018,6 +15018,11 @@ try:
     print(f"ms_panel.bind ok source={ms_panel_load_source()}", flush=True)
 except Exception as _ms_panel_bind_err:
     print(f"WARNING: ms_panel.bind failed: {type(_ms_panel_bind_err).__name__}: {_ms_panel_bind_err}", flush=True)
+try:
+    from maxcp_sidecar_ctl import ensure_started as _maxcp_sidecar_ensure_boot
+    _maxcp_sidecar_ensure_boot()
+except Exception as _maxcp_sidecar_boot_err:
+    print(f"WARNING: maxcp sidecar start skipped: {_maxcp_sidecar_boot_err}", flush=True)
 twc_weapon_attr_keys_map = create_twc_weapon_attr_keys_map(trait_twc_weapon_data) if trait_twc_weapon_data else {}
 twc_attack_type_keys_map = create_twc_attack_type_keys_map(trait_twc_weapon_data) if trait_twc_weapon_data else {}
 trait_condition_weapon_filter_map = create_trait_condition_weapon_filter_map(trait_cond_data_r) if trait_cond_data_r else {}
@@ -23794,6 +23799,11 @@ def health_check():
         mem['maxcp'] = _maxcp_status()
     except Exception:
         pass
+    try:
+        from maxcp_sidecar_ctl import sidecar_status as _maxcp_sidecar_status
+        mem['maxcp_sidecar'] = _maxcp_sidecar_status()
+    except Exception:
+        pass
     # Body-cache + worker counts must always run (were wrongly indented under the
     # maxcp `except`, so they only appeared when _maxcp_status raised — Dec 2026).
     # Matrix decoded-board eviction stays in pressure_trim_aux_caches (adaptive tick),
@@ -23820,7 +23830,7 @@ def health_check():
     except Exception:
         pass
     # Perf bar / watchdog: configured gunicorn workers (Procfile sets GGEN_GUNICORN_WORKERS).
-    # /health RSS is per-worker; estimated container RSS ≈ workers × rss_mb.
+    # /health RSS is per-worker; container est ≈ workers × rss_mb + Max CP sidecar.
     try:
         _gw = int(os.environ.get('GGEN_GUNICORN_WORKERS') or '0')
     except (TypeError, ValueError):
@@ -23834,7 +23844,12 @@ def health_check():
     except (TypeError, ValueError):
         _rss = 0.0
     if _rss > 0 and _gw > 0:
-        mem['rss_container_est_mb'] = round(_rss * _gw, 1)
+        _side_rss = 0.0
+        try:
+            _side_rss = float((mem.get('maxcp_sidecar') or {}).get('rss_mb') or 0)
+        except (TypeError, ValueError):
+            _side_rss = 0.0
+        mem['rss_container_est_mb'] = round((_rss * _gw) + max(0.0, _side_rss), 1)
     payload = {
         'ok': True,
         'booting': False,
@@ -46108,6 +46123,12 @@ def api_panel_maxcp():
             or 'text/event-stream' in accept
             or flag in (True, 1, '1', 'true', 'yes')
         )
+        try:
+            from maxcp_sidecar_ctl import ensure_started as _maxcp_sidecar_ensure
+            _maxcp_sidecar_ensure()
+        except Exception:
+            pass
+
         # Cache hits skip the gate — identical bags must not block the site.
         if cached is not None:
             _maxcp_note('cache_hits')
@@ -46177,6 +46198,14 @@ def api_panel_maxcp():
                     return
                 t0 = time.perf_counter()
                 _maxcp_note('started')
+                job = {
+                    'units': units,
+                    'supporters': supporters,
+                    'squads': n,
+                    'catalog_ssp': catalog_ssp,
+                    'exclude_durability': exclude_durability,
+                    'progress': True,
+                }
                 try:
                     yield (
                         json.dumps(
@@ -46185,14 +46214,41 @@ def api_panel_maxcp():
                         )
                         + '\n'
                     ).encode('utf-8')
-                    yield from iter_ndjson(
-                        ms_panel,
-                        units,
-                        supporters,
-                        squads=n,
-                        catalog_ssp=catalog_ssp,
-                        exclude_durability=exclude_durability,
-                    )
+                    used_sidecar = False
+                    sidecar_streamed = False
+                    try:
+                        from maxcp_sidecar_ctl import iter_build_ndjson, sidecar_ready
+                        if sidecar_ready(wait_s=2.0):
+                            for chunk in iter_build_ndjson(job):
+                                sidecar_streamed = True
+                                yield chunk
+                                try:
+                                    row = json.loads(chunk.decode('utf-8'))
+                                except Exception:
+                                    row = None
+                                if (
+                                    isinstance(row, dict)
+                                    and row.get('type') == 'result'
+                                    and isinstance(row.get('data'), dict)
+                                ):
+                                    from maxcp_fast import cache_put
+                                    cache_put(fp, row['data'])
+                            if not sidecar_streamed:
+                                raise RuntimeError('sidecar_empty')
+                            used_sidecar = True
+                    except Exception as _side_err:
+                        if sidecar_streamed:
+                            raise
+                        print(f'maxcp sidecar stream fallback: {_side_err}', flush=True)
+                    if not used_sidecar:
+                        yield from iter_ndjson(
+                            ms_panel,
+                            units,
+                            supporters,
+                            squads=n,
+                            catalog_ssp=catalog_ssp,
+                            exclude_durability=exclude_durability,
+                        )
                     _maxcp_note(
                         'finished',
                         last_duration_ms=int(round((time.perf_counter() - t0) * 1000)),
@@ -46224,15 +46280,33 @@ def api_panel_maxcp():
         t0 = time.perf_counter()
         _maxcp_note('started')
         try:
-            result = build_with_progress(
-                ms_panel,
-                units,
-                supporters,
-                squads=n,
-                catalog_ssp=catalog_ssp,
-                exclude_durability=exclude_durability,
-                fingerprint=fp,
-            )
+            result = None
+            try:
+                from maxcp_sidecar_ctl import build_json, sidecar_ready
+                if sidecar_ready(wait_s=2.0):
+                    result = build_json({
+                        'units': units,
+                        'supporters': supporters,
+                        'squads': n,
+                        'catalog_ssp': catalog_ssp,
+                        'exclude_durability': exclude_durability,
+                    })
+                    if isinstance(result, dict) and result.get('squads') is not None:
+                        from maxcp_fast import cache_put
+                        cache_put(fp, result)
+            except Exception as _side_err:
+                print(f'maxcp sidecar fallback: {_side_err}', flush=True)
+                result = None
+            if result is None:
+                result = build_with_progress(
+                    ms_panel,
+                    units,
+                    supporters,
+                    squads=n,
+                    catalog_ssp=catalog_ssp,
+                    exclude_durability=exclude_durability,
+                    fingerprint=fp,
+                )
             _maxcp_note(
                 'finished',
                 last_duration_ms=int(round((time.perf_counter() - t0) * 1000)),

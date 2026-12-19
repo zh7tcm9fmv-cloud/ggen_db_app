@@ -9,5 +9,7 @@ healthcheckTimeout = 300
 # MSY_ADAPTIVE_RSS_MID/PRESSURE to 2600/3200 — that left ~3GB workers "calm" while dead.
 # threads=4: A/B Oct 2026 (4 vs 6 vs 8) — keep 4.
 # Max CP: concurrency 2 only when calm; mid/pressure → 1. Do not raise threads for Max CP.
+# Max CP solver runs in a localhost sidecar (panel tables only). Keep gunicorn workers=1.
+# Do not add worker #2 to isolate Max CP — that reloads the full catalog.
 # Do NOT use --max-requests here — recycling workers forces a full DB reload per worker.
 startCommand = "GGEN_GUNICORN_WORKERS=1 gunicorn wsgi:application --bind 0.0.0.0:$PORT --timeout 120 --graceful-timeout 20 --workers 1 --worker-class gthread --threads 4"

@@ -235,6 +235,13 @@ class BootDispatcher:
 
 application = BootDispatcher()
 application.start_background_load()
+# Max CP solver lives in a panel-only sidecar so browse keeps its own GIL.
+# Spawn is non-blocking; /api/panel/maxcp falls back in-process until ready.
+try:
+    from maxcp_sidecar_ctl import ensure_started as _maxcp_sidecar_start
+    _maxcp_sidecar_start()
+except Exception as _maxcp_sidecar_boot_err:
+    print(f'wsgi: maxcp sidecar start skipped: {_maxcp_sidecar_boot_err}', flush=True)
 
 # Local convenience: `python wsgi.py` (production uses gunicorn wsgi:application)
 if __name__ == '__main__':
