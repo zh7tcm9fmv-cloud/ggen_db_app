@@ -295,7 +295,8 @@
   .list-toolbar-left--browse > .ability-filter-wrap,
   .list-toolbar-left--browse > .terrain-filter-wrap,
   .list-toolbar-left--browse > .debuff-filter-wrap,
-  .list-toolbar-left--browse > .mechanism-filter-wrap {
+  .list-toolbar-left--browse > .mechanism-filter-wrap,
+  .list-toolbar-left--browse > .release-filter-wrap {
     grid-column: span 2;
     width: auto;
     min-width: 0;
@@ -381,6 +382,61 @@
     min-width: 0;
     max-width: 100%;
     overflow: visible;
+    box-sizing: border-box;
+  }
+
+  /*
+   * Supporters mobile: 4 filters used to auto-place into 1-of-4 cells (~78px)
+   * while triggers stayed ~100–160px (max-width min(180px,44vw)). Labels then
+   * painted over All Releases / Rarity. Same 2-up span as /c /u.
+   */
+  #panel-supporters .list-toolbar > .list-toolbar-left > .rarity-filter-wrap,
+  #panel-supporters .list-toolbar > .list-toolbar-left > .lineage-filter-wrap,
+  #panel-supporters .list-toolbar > .list-toolbar-left > .skill-filter-wrap,
+  #panel-supporters .list-toolbar > .list-toolbar-left > .release-filter-wrap {
+    grid-column: span 2;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    justify-self: stretch;
+    overflow: visible;
+    position: relative;
+    box-sizing: border-box;
+  }
+
+  #panel-supporters .list-toolbar > .list-toolbar-left > .rarity-filter-wrap > .rarity-filter-btn,
+  #panel-modifications .list-toolbar > .list-toolbar-left > .release-filter-wrap > .rarity-filter-btn,
+  #panel-modifications .list-toolbar > .list-toolbar-left > #modRarityWrap > .rarity-filter-btn {
+    width: 100%;
+    max-width: 100% !important;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  /* Keep the Support Skills icons; wrap the label inside the cell instead of clipping. */
+  #panel-supporters #suppSkillFilterBtn .skill-filter-toolbar-label,
+  #panel-supporters #suppSkillFilterBtn .source-filter-btn-plain {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow: hidden;
+  }
+  #panel-supporters #suppSkillFilterBtn {
+    flex-wrap: wrap;
+    height: auto;
+    max-height: none;
+  }
+
+  /* Mods: Release was added after Tags/Effect full-width rows; keep Release + Rarity 2-up. */
+  #panel-modifications .list-toolbar > .list-toolbar-left > .release-filter-wrap,
+  #panel-modifications .list-toolbar > .list-toolbar-left > #modRarityWrap {
+    grid-column: span 2;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: visible;
+    position: relative;
     box-sizing: border-box;
   }
 

@@ -6825,10 +6825,14 @@ display:flex;flex-direction:column;gap:12px;align-items:stretch;width:100%;min-w
   .list-toolbar-left--browse>.terrain-filter-wrap,
   .list-toolbar-left--browse>.debuff-filter-wrap,
   .list-toolbar-left--browse>.mechanism-filter-wrap,
+  .list-toolbar-left--browse>.release-filter-wrap,
   #panel-supporters .list-toolbar>.list-toolbar-left>.rarity-filter-wrap,
   #panel-supporters .list-toolbar>.list-toolbar-left>.lineage-filter-wrap,
   #panel-supporters .list-toolbar>.list-toolbar-left>.skill-filter-wrap,
+  #panel-supporters .list-toolbar>.list-toolbar-left>.release-filter-wrap,
   #panel-modifications .list-toolbar>.list-toolbar-left>.lineage-filter-wrap,
+  #panel-modifications .list-toolbar>.list-toolbar-left>.release-filter-wrap,
+  #panel-modifications .list-toolbar>.list-toolbar-left>#modRarityWrap,
   #panel-modifications .list-toolbar>.list-toolbar-left>.mod-effect-wrap,
   #panel-stages .list-toolbar>.list-toolbar-left>.rarity-filter-wrap,
   #panel-stages #stageDiffWrap,
@@ -6842,7 +6846,8 @@ display:flex;flex-direction:column;gap:12px;align-items:stretch;width:100%;min-w
   .list-toolbar-left--browse>.source-filter-wrap:has(.filter-dropdown-panel),
   .list-toolbar-left--browse>.skill-filter-wrap:has(.filter-dropdown-panel),
   #panel-supporters .list-toolbar>.list-toolbar-left>.rarity-filter-wrap:has(.filter-dropdown-panel),
-  #panel-supporters .list-toolbar>.list-toolbar-left>.skill-filter-wrap:has(.filter-dropdown-panel){
+  #panel-supporters .list-toolbar>.list-toolbar-left>.skill-filter-wrap:has(.filter-dropdown-panel),
+  #panel-supporters .list-toolbar>.list-toolbar-left>.release-filter-wrap:has(.filter-dropdown-panel){
     width:max-content;
     max-width:100%;
     justify-self:start;

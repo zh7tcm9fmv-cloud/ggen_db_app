@@ -30,6 +30,18 @@ function _imageCdnBaseForRel(relUnderImages){
 function _rewriteGithubIoSimulatorToJsdelivr(url){
     return String(url || '');
 }
+/**
+ * Absolute github.io …/images/UI/* → jsDelivr. Pages often 404s brand-new UI icons
+ * for minutes/hours after a ggen_db_images push; jsDelivr @main is already warm
+ * (same class as relative /static/images/UI via _imageCdnBaseForRel).
+ */
+function _rewriteGithubIoUiToJsdelivr(url){
+    const s = String(url || '');
+    if (!IMAGE_CDN_JSDELIVR || !s) return s;
+    const m = s.match(/^(https?:\/\/[^/]*github\.io\/ggen_db_images\/)(images\/UI\/.+)$/i);
+    if (!m) return s;
+    return IMAGE_CDN_JSDELIVR + '/' + m[2];
+}
 const VIDEO_CDN = (function(){
     const raw = String(window.__GGEN_VIDEO_CDN__ || '').replace(/\/+$/, '');
     if (!raw) return '';
@@ -80,7 +92,7 @@ function imgUrl(path) {
     if (hit !== undefined) return hit;
     let out;
     if (path.startsWith('http://') || path.startsWith('https://')) {
-        out = _rewriteGithubIoSimulatorToJsdelivr(path);
+        out = _rewriteGithubIoUiToJsdelivr(_rewriteGithubIoSimulatorToJsdelivr(path));
     } else if (!path.startsWith('/static/images/')) {
         out = path.startsWith('/') ? path : '';
     } else {

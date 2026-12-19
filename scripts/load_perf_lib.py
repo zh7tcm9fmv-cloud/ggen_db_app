@@ -704,9 +704,9 @@ def probe_live_pulse(
     except (TypeError, ValueError):
         workers = 0
     if workers <= 0:
-        # Interim: live Procfile is workers=2; /health field ships on next deploy.
+        # Interim: railway.toml is workers=1; /health field ships on next deploy.
         host = (base or "").lower()
-        workers = 2 if ("railway.app" in host or "ggendb" in host) else 1
+        workers = 1 if ("railway.app" in host or "ggendb" in host) else 1
     workers = max(1, workers)
     rss = health.get("rss_mb")
     c_rss = health.get("rss_container_est_mb")

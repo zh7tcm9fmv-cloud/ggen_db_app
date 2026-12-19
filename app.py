@@ -1821,17 +1821,29 @@ def _prefer_webp_game_path(path):
     return re.sub(r'\.(png|jpe?g)(?=($|[?#]))', '.webp', path, flags=re.I)
 
 
+_JSDELIVR_IMAGE_CDN = 'https://cdn.jsdelivr.net/gh/zh7tcm9fmv-cloud/ggen_db_images@main'
+
+
 def _image_cdn_base_for_rel(rel_under_images: str) -> str:
     """Pick CDN host for a path under images/.
 
-    Use configured ``IMAGE_CDN`` as-is. Do not force ``Master League/Simulator`` onto
-    jsDelivr — that mirror 403s some koma plates that github.io still serves, which
-    made live ``/mls`` fall back to Trait/thum boxes. Client ``onKomaImgError`` retries
-    the alternate host when one side fails.
+    Use configured ``IMAGE_CDN`` as-is for most assets. Do not force
+    ``Master League/Simulator`` onto jsDelivr — that mirror 403s some koma plates
+    that github.io still serves (``/mls`` Trait/thum boxes).
+
+    ``UI/`` chrome is the exception: when ``IMAGE_CDN`` is github.io, prefer
+    jsDelivr — Pages often 404s brand-new UI icons for a long time after push
+    (Special Ops trait_restriction_* ), while jsDelivr ``@main`` is already warm.
     """
     base = (IMAGE_CDN or '').rstrip('/')
     if not base:
         return ''
+    rel = (rel_under_images or '').lstrip('/')
+    if (
+        rel.lower().startswith('ui/')
+        and 'github.io/ggen_db_images' in base.lower()
+    ):
+        return _JSDELIVR_IMAGE_CDN
     return base
 
 
@@ -23814,8 +23826,8 @@ def health_check():
     except (TypeError, ValueError):
         _gw = 0
     if _gw <= 0:
-        # Match Procfile/railway.toml default (workers 2) on Railway when env not yet set.
-        _gw = 2 if os.environ.get('RAILWAY_ENVIRONMENT') else 1
+        # Match railway.toml default (workers 1) on Railway when env not yet set.
+        _gw = 1
     mem['gunicorn_workers'] = _gw
     try:
         _rss = float(mem.get('rss_mb') or 0)
