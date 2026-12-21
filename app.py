@@ -2550,6 +2550,7 @@ UNIT_SEARCH_HAYSTACK_EXTRA_BY_ID = {
     '1110000150': ' nu',
     '1114000100': ' nu',
     '1114000150': ' nu',
+    '1114000400': ' nu',
     '1114000450': ' nu',
     '1115000100': ' nu',
     '1115000200': ' nu',
@@ -2563,7 +2564,7 @@ UNIT_SEARCH_SHORTHAND_00_UNIT_IDS = frozenset({'1370006200', '1370005700', '1370
 # ν Gundam family (exact token "nu") — locale-agnostic; excludes accidental EN hits like Nuclear / Nutter.
 UNIT_SEARCH_NU_GUNDAM_UNIT_IDS = frozenset({
     '1110000100', '1110000150',
-    '1114000100', '1114000150', '1114000450',
+    '1114000100', '1114000150', '1114000400', '1114000450',
     '1115000100', '1115000200',
     '1705005400',
 })
@@ -16616,14 +16617,44 @@ if ssp_weap_effect_data:
         tid = normalize_id(item.get('WeaponTraitId') or item.get('weaponTraitId'))
         if wid != '0' and tid != '0': unit_ssp_weapon_effect_map.setdefault(wid, []).append(tid)
 
+# Ability-change Id matches the Custom Core Id. ScheduleId 9999990001 means that core is not released yet.
+_ssp_custom_core_schedule_by_id = {}
+if ssp_custom_core_data:
+    for item in extract_data_list(ssp_custom_core_data):
+        if not isinstance(item, dict):
+            continue
+        _core_id = normalize_id(item.get('Id') or item.get('id'))
+        if _core_id != '0':
+            _ssp_custom_core_schedule_by_id[_core_id] = normalize_id(item.get('ScheduleId') or item.get('scheduleId'))
+
+# Owner 2026-12-21: live game currently grants no SSP ability on Nu Gundam (Double Fin Funnels).
+# Master row 111400040003 would replace Fin Funnel Barrier & Psycho-Frame LV 2 with Increased MOB LV 1.
+# That core's ScheduleId is 2511209901, not 9999990001, but the grant is not live, so the dossier keeps the base ability.
+_SSP_ABILITY_CHANGE_NOT_LIVE = frozenset({'111400040003'})
+
+
+def _ssp_ability_change_is_released(change_id):
+    """False when the Custom Core is unreleased (ScheduleId 9999990001) or the grant is not live in-game."""
+    cid = normalize_id(change_id)
+    if cid in _SSP_ABILITY_CHANGE_NOT_LIVE:
+        return False
+    sched = _ssp_custom_core_schedule_by_id.get(cid)
+    if sched == SCHEDULE_ID_NONPLAYABLE_SHELL:
+        return False
+    return True
+
+
 unit_ssp_abil_replace_map = {}
 unit_ssp_abil_gain_list = {}
 if ssp_abil_replace_data:
     for item in extract_data_list(ssp_abil_replace_data):
         if not isinstance(item, dict): continue
+        change_id = normalize_id(item.get('Id') or item.get('id'))
+        if not _ssp_ability_change_is_released(change_id):
+            continue
         uid = normalize_id(item.get('UnitId') or item.get('unitId'))
         if uid == '0':
-            uid_raw = str(normalize_id(item.get('Id') or item.get('id')) or '')
+            uid_raw = str(change_id or '')
             uid = uid_raw[:-2] if len(uid_raw) > 2 else '0'
         b_id = normalize_id(item.get('BeforeAbilityId') or item.get('beforeAbilityId')); a_id = normalize_id(item.get('AfterAbilityId') or item.get('afterAbilityId'))
         if uid != '0' and b_id != '0' and a_id != '0':
@@ -22658,7 +22689,7 @@ def _prewarm_hot_detail_bodies(*, unit_n=24, char_n=16):
             try:
                 with app.test_request_context(f'/api/unit/{uid}?lang={lc}'):
                     ck = (
-                        f"u_{uid}_{lc}_ssp20_ult8_cpwr1_usk5_normal_0_0_bp4_"
+                        f"u_{uid}_{lc}_ssp21_ult8_cpwr1_usk5_normal_0_0_bp4_"
                         f"{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
                     )
                     if _http_json_body_cache_get(ck) is not None or get_cached_response(ck):
@@ -46332,7 +46363,7 @@ def get_unit(unit_id):
         if stat_mode_arg not in ('normal', 'sp', 'ssp'):
             stat_mode_arg = 'normal'
         cond_for_ranking = request.args.get('cond', '').strip().lower() in ('1', 'true', 'yes')
-        ck = f"u_{unit_id}_{lc}_ssp20_ult8_cpwr1_usk5_{stat_mode_arg}_{1 if cond_for_ranking else 0}_{1 if view_ranking else 0}_bp5sw2_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+        ck = f"u_{unit_id}_{lc}_ssp21_ult8_cpwr1_usk5_{stat_mode_arg}_{1 if cond_for_ranking else 0}_{1 if view_ranking else 0}_bp5sw2_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
         _cc = _detail_http_cache_kwargs()
         # Published gzip shards for default anonymous dossiers (normal / not ranking).
         if (
