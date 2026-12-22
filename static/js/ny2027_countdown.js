@@ -115,16 +115,25 @@
     var stage = root.querySelector('#ny27LiveStage');
     var frame = root.querySelector('#ny27LiveFrame');
     if (stage) stage.hidden = true;
-    if (frame) {
+    if (frame && frame.getAttribute('src') && frame.getAttribute('src') !== 'about:blank') {
       frame.removeAttribute('data-live-id');
       frame.src = 'about:blank';
+    } else if (frame) {
+      frame.removeAttribute('data-live-id');
     }
+  }
+
+  function landingIsOpen(root) {
+    if (!root) return false;
+    var html = document.documentElement;
+    if (html.classList.contains('ny2027-dismissed') || html.classList.contains('ny2027-skip')) return false;
+    return root.getAttribute('aria-hidden') !== 'true';
   }
 
   function syncLive(root, ended) {
     if (!root) return;
-    if (!ended) {
-      if (root.classList.contains('is-live')) stopLive(root);
+    if (!ended || !landingIsOpen(root)) {
+      stopLive(root);
       return;
     }
     var stage = root.querySelector('#ny27LiveStage');
@@ -200,6 +209,8 @@
     if (!root) return;
     root.setAttribute('aria-hidden', 'false');
     armVideo(root);
+    var targetMs = Date.parse(TARGET_ISO);
+    syncLive(root, !Number.isNaN(targetMs) && Date.now() >= targetMs);
   }
 
   function armVideo(root) {
@@ -269,6 +280,7 @@
       if (shouldSkipBoot()) {
         markSkipClass(true);
         root.setAttribute('aria-hidden', 'true');
+        stopLive(root);
       } else {
         showLanding();
       }
@@ -285,7 +297,7 @@
       setInterval(function () {
         if (root) {
           ended = tickLanding(root, targetMs);
-          syncLive(root, ended);
+          syncLive(root, ended && landingIsOpen(root));
         }
         tickHeader(targetMs);
       }, 1000);
@@ -313,7 +325,7 @@
       var obs = new MutationObserver(function () {
         syncOfficialLinks();
         var liveRoot = document.getElementById(ROOT_ID);
-        if (liveRoot && liveRoot.classList.contains('is-live')) syncLive(liveRoot, true);
+        if (liveRoot && landingIsOpen(liveRoot) && liveRoot.classList.contains('is-live')) syncLive(liveRoot, true);
       });
       obs.observe(document.documentElement, {
         attributes: true,
