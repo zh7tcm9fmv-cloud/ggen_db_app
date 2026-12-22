@@ -162,7 +162,7 @@ KEY_KR: dict[str, str] = {
     "stage_release_date": "기간（JST）",
     "supp_combat_power": "전력",
     "supp_gacha_quote": "획득 대사",
-    "roadmap_calendar_title": "1.5주년 캘린더",
+    "roadmap_calendar_title": "Happy Holidays Period Calendar",
     "kofi_wall_rank1": "1위",
     "kofi_wall_rank2": "2위",
     "kofi_wall_rank3": "3위",

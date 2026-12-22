@@ -1,12 +1,14 @@
-{# NY2027 Roadmap Live countdown — top hero only. Target: 2026-12-22 20:00 JST.
-   Images: IMAGE_CDN when game_images_use_cdn (else local /static/images).
+{# NY2027 landing — Event Preview Roadmap in place of the live embed.
+   Background loop stays. Roadmap art: IMAGE_CDN holiday slides, local /roadmap/assets fallback.
    Video: official host FIRST (same URLs as gget.ggame.jp — correct MIME, works on iOS).
    jsDelivr mirror next. Never raw.githubusercontent (octet-stream breaks iPhone).
    No HTML poster; dark plate until video .is-ready. #}
-{% if game_images_use_cdn and image_cdn %}
+{% if image_cdn %}
 {% set ny27_img = image_cdn ~ '/images/newyear2027' %}
+{% set ny27_road = image_cdn ~ '/images/UI/holiday%2026-27' %}
 {% else %}
 {% set ny27_img = '/static/images/newyear2027' %}
+{% set ny27_road = '/roadmap/assets' %}
 {% endif %}
 {% set ny27_vid_jsd = 'https://cdn.jsdelivr.net/gh/zh7tcm9fmv-cloud/ggen_db_videos@main/newyear2027' %}
 {% set ny27_vid_off_webm = 'https://gget.ggame.jp/assets/newyear2027/video/b85bc5add139.webm' %}
@@ -22,29 +24,12 @@
   </div>
   <div class="ny27-inner">
     <img class="ny27-logo" src="{{ ny27_img }}/88909acc0a0f.webp" alt="SD Gundam G Generation ETERNAL" width="1250" height="640" decoding="async" fetchpriority="high">
-    <img class="ny27-year" id="ny27Title" src="{{ ny27_img }}/28afc815007c.webp" alt="2026 → 2027" width="391" height="200" decoding="async">
-    <p class="ny27-cd-head">COUNT DOWN <span class="ny27-to">to</span><span class="ny27-live">ROADMAP LIVE</span></p>
-    <div class="ny27-live-stage" id="ny27LiveStage" hidden>
-      <iframe id="ny27LiveFrame" title="Roadmap Live" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    </div>
-    <ul class="ny27-units" aria-label="Countdown">
-      <li class="ny27-unit">
-        <span class="ny27-unit-label">DAYS</span>
-        <span class="ny27-unit-num" data-countdown="day"><span class="digit">-</span><span class="digit">-</span></span>
-      </li>
-      <li class="ny27-unit">
-        <span class="ny27-unit-label">HOURS</span>
-        <span class="ny27-unit-num" data-countdown="hour"><span class="digit">-</span><span class="digit">-</span></span>
-      </li>
-      <li class="ny27-unit">
-        <span class="ny27-unit-label">MIN</span>
-        <span class="ny27-unit-num" data-countdown="minute"><span class="digit">-</span><span class="digit">-</span></span>
-      </li>
-      <li class="ny27-unit">
-        <span class="ny27-unit-label">SEC</span>
-        <span class="ny27-unit-num" data-countdown="second"><span class="digit">-</span><span class="digit">-</span></span>
-      </li>
-    </ul>
+    <button type="button" class="ny27-year-btn" id="ny27Title" data-ny27-calendar title="Happy Holidays Period Calendar" aria-label="Happy Holidays Period Calendar">
+      <img class="ny27-year" src="{{ ny27_img }}/28afc815007c.webp" alt="2026 → 2027" width="391" height="200" decoding="async">
+    </button>
+    <figure class="ny27-roadmap">
+      <img id="ny27RoadmapImg" src="{{ ny27_road }}/697331eda4dbcb8a60cc190699b26df468e57c05.webp" alt="Event Preview Roadmap" width="1920" height="1080" decoding="async" fetchpriority="high" data-road-en="697331eda4dbcb8a60cc190699b26df468e57c05.webp" data-road-tw="3254a5c4a8995c5e570d3406876f6db68cbfce73.webp" data-road-hk="61fe91f4fba926a1fc90445b21e21b40a25a43bd.webp" data-road-jp="b5177932d29847e8b5c5284e7a6672fd6af184d4.webp" data-road-cdn="{{ ny27_road }}" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='/roadmap/assets/'+(this.getAttribute('src')||'').split('/').pop().split('?')[0]}">
+    </figure>
     <div class="ny27-actions">
       <button type="button" class="ny27-btn" data-ny27-enter>Enter Database</button>
     </div>

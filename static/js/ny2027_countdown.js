@@ -100,29 +100,6 @@
     };
   }
 
-  function liveVideoId() {
-    var lang = uiLang();
-    if (lang === 'JA' || lang === 'JP') return '1vZxysaNo98';
-    if (lang === 'HK') return 'fdGp5SYJfTc';
-    if (lang === 'TW') return 'ui1HoLTHspU';
-    if (lang === 'KR' || lang === 'HR') return '7xc79SCW2uU';
-    return '36eEuEp3FQ4';
-  }
-
-  function stopLive(root) {
-    if (!root) return;
-    root.classList.remove('is-live');
-    var stage = root.querySelector('#ny27LiveStage');
-    var frame = root.querySelector('#ny27LiveFrame');
-    if (stage) stage.hidden = true;
-    if (frame && frame.getAttribute('src') && frame.getAttribute('src') !== 'about:blank') {
-      frame.removeAttribute('data-live-id');
-      frame.src = 'about:blank';
-    } else if (frame) {
-      frame.removeAttribute('data-live-id');
-    }
-  }
-
   function landingIsOpen(root) {
     if (!root) return false;
     var html = document.documentElement;
@@ -130,24 +107,93 @@
     return root.getAttribute('aria-hidden') !== 'true';
   }
 
-  function syncLive(root, ended) {
-    if (!root) return;
-    if (!ended || !landingIsOpen(root)) {
-      stopLive(root);
-      return;
+  function roadLocaleKey() {
+    var lang = uiLang();
+    if (lang === 'JA' || lang === 'JP') return 'jp';
+    if (lang === 'TW') return 'tw';
+    if (lang === 'HK') return 'hk';
+    return 'en';
+  }
+
+  function roadTitle(key) {
+    if (key === 'tw' || key === 'hk') return '今日預告的更新藍圖';
+    if (key === 'jp') return '本日の予告ロードマップ';
+    return 'Event Preview Roadmap';
+  }
+
+  function calendarTitle() {
+    try {
+      if (typeof t === 'function') {
+        var labeled = t('roadmap_calendar_title');
+        if (labeled && labeled !== 'roadmap_calendar_title') return labeled;
+      }
+    } catch (_e) {}
+    var lang = uiLang();
+    if (lang === 'TW' || lang === 'HK') return '年末年初期間日曆表';
+    if (lang === 'JA' || lang === 'JP') return '年末年始期間カレンダー';
+    return 'Happy Holidays Period Calendar';
+  }
+
+  function localHolidayHost() {
+    try {
+      var h = String(location.hostname || '');
+      return h === '127.0.0.1' || h === 'localhost' || h === '::1';
+    } catch (_e) {
+      return false;
     }
-    var stage = root.querySelector('#ny27LiveStage');
-    var frame = root.querySelector('#ny27LiveFrame');
-    if (!stage || !frame) return;
-    root.classList.add('is-live');
-    stage.hidden = false;
-    var id = liveVideoId();
-    if (frame.getAttribute('data-live-id') === id) return;
-    frame.setAttribute('data-live-id', id);
-    frame.src =
-      'https://www.youtube.com/embed/' +
-      id +
-      '?autoplay=1&rel=0&playsinline=1';
+  }
+
+  function syncRoadmapArt() {
+    var img = document.getElementById('ny27RoadmapImg');
+    if (!img) return;
+    var key = roadLocaleKey();
+    var file = img.getAttribute('data-road-' + key) || img.getAttribute('data-road-en') || '';
+    if (!file) return;
+    var useLocal = localHolidayHost() || img.dataset.fb === '1';
+    var base = useLocal ? '/roadmap/assets' : String(img.getAttribute('data-road-cdn') || '/roadmap/assets').replace(/\/$/, '');
+    var next = base + '/' + file;
+    img.alt = roadTitle(key);
+    if ((img.getAttribute('src') || '') !== next) {
+      if (!useLocal) img.dataset.fb = '';
+      img.src = next;
+    }
+    var cal = document.querySelector('[data-ny27-calendar]');
+    if (cal) {
+      var title = calendarTitle();
+      cal.setAttribute('title', title);
+      cal.setAttribute('aria-label', title);
+    }
+  }
+
+  function setCalendarOpen(on) {
+    try {
+      document.documentElement.classList.toggle('ny27-cal-open', !!on);
+    } catch (_e) {}
+  }
+
+  function openLandingCalendar() {
+    setCalendarOpen(true);
+    try {
+      if (typeof openRoadmapCalendar === 'function') {
+        openRoadmapCalendar();
+        return;
+      }
+    } catch (_e) {}
+    location.href = '/roadmap';
+  }
+
+  function syncCalendarOpenClass() {
+    var modal = document.getElementById('detailModal');
+    var root = document.getElementById(ROOT_ID);
+    var open = !!(
+      modal &&
+      modal.classList.contains('active') &&
+      landingIsOpen(root)
+    );
+    try {
+      if (open && window.S && S.currentDetailType && S.currentDetailType !== 'roadmap_calendar') open = false;
+    } catch (_e) {}
+    setCalendarOpen(open);
   }
 
   function tickLanding(root, targetMs) {
@@ -181,6 +227,7 @@
       } catch (_e) {}
     }
     markDismissed();
+    setCalendarOpen(false);
     if (root) {
       var v = root.querySelector('video.ny27-video');
       if (v) {
@@ -188,7 +235,6 @@
           v.pause();
         } catch (_e2) {}
       }
-      stopLive(root);
       root.setAttribute('aria-hidden', 'true');
     }
     try {
@@ -209,8 +255,7 @@
     if (!root) return;
     root.setAttribute('aria-hidden', 'false');
     armVideo(root);
-    var targetMs = Date.parse(TARGET_ISO);
-    syncLive(root, !Number.isNaN(targetMs) && Date.now() >= targetMs);
+    syncRoadmapArt();
   }
 
   function armVideo(root) {
@@ -280,37 +325,54 @@
       if (shouldSkipBoot()) {
         markSkipClass(true);
         root.setAttribute('aria-hidden', 'true');
-        stopLive(root);
+        var skipVid = root.querySelector('video.ny27-video');
+        if (skipVid) {
+          try {
+            skipVid.pause();
+          } catch (_eSkip) {}
+        }
       } else {
         showLanding();
       }
+      syncRoadmapArt();
     }
 
     var targetMs = Date.parse(TARGET_ISO);
     if (!Number.isNaN(targetMs)) {
-      var ended = false;
-      if (root) {
-        ended = tickLanding(root, targetMs);
-        syncLive(root, ended);
-      }
+      if (root) tickLanding(root, targetMs);
       tickHeader(targetMs);
       setInterval(function () {
-        if (root) {
-          ended = tickLanding(root, targetMs);
-          syncLive(root, ended && landingIsOpen(root));
-        }
+        if (root) tickLanding(root, targetMs);
         tickHeader(targetMs);
       }, 1000);
     }
 
     if (root) {
       var enterBtn = root.querySelector('[data-ny27-enter]');
+      var calBtn = root.querySelector('[data-ny27-calendar]');
       var pref = root.querySelector('#ny27SkipPref');
 
       if (enterBtn) {
         enterBtn.addEventListener('click', function () {
           dismiss(!!(pref && pref.checked));
         });
+      }
+      if (calBtn) {
+        calBtn.addEventListener('click', function () {
+          openLandingCalendar();
+        });
+        calBtn.addEventListener('pointerenter', function () {
+          try {
+            if (typeof prefetchRoadmapCalendar === 'function') prefetchRoadmapCalendar();
+          } catch (_e) {}
+        }, { passive: true });
+      }
+      var modal = document.getElementById('detailModal');
+      if (modal) {
+        try {
+          var modalObs = new MutationObserver(syncCalendarOpenClass);
+          modalObs.observe(modal, { attributes: true, attributeFilter: ['class'] });
+        } catch (_eModal) {}
       }
     }
 
@@ -324,8 +386,7 @@
     try {
       var obs = new MutationObserver(function () {
         syncOfficialLinks();
-        var liveRoot = document.getElementById(ROOT_ID);
-        if (liveRoot && landingIsOpen(liveRoot) && liveRoot.classList.contains('is-live')) syncLive(liveRoot, true);
+        syncRoadmapArt();
       });
       obs.observe(document.documentElement, {
         attributes: true,

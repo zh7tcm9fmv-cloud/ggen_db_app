@@ -26,6 +26,12 @@ html.ny2027-gate body > *:not(#ny2027Landing){
   visibility:hidden !important;
   pointer-events:none !important;
 }
+html.ny2027-gate body > #detailModal.modal-overlay.active{
+  display:flex !important;
+  visibility:visible !important;
+  pointer-events:auto !important;
+  z-index:10050 !important;
+}
 
 #ny2027Landing{
   position:fixed;
@@ -35,9 +41,10 @@ html.ny2027-gate body > *:not(#ny2027Landing){
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  overflow:hidden;
-  overscroll-behavior:none;
-  touch-action:none;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  touch-action:pan-y;
   background:#05070d;
   color:#fff;
   isolation:isolate;
@@ -82,8 +89,6 @@ html.ny2027-gate body > *:not(#ny2027Landing){
   position:relative;
   z-index:1;
   width:min(920px,94vw);
-  max-height:100dvh;
-  max-height:100%;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -92,27 +97,59 @@ html.ny2027-gate body > *:not(#ny2027Landing){
   text-align:center;
   padding:max(12px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));
   box-sizing:border-box;
-  overflow:hidden;
-  overscroll-behavior:none;
-  touch-action:none;
+  overflow:visible;
+  overscroll-behavior:contain;
+  touch-action:pan-y;
 }
 
 .ny27-logo{
-  width:min(360px,62vw);
-  max-height:22vh;
+  width:min(280px,54vw);
+  max-height:14vh;
   height:auto;
   object-fit:contain;
   display:block;
   flex:0 1 auto;
 }
+.ny27-year-btn{
+  appearance:none;
+  display:block;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  line-height:0;
+  flex:0 1 auto;
+}
+.ny27-year-btn:focus-visible{
+  outline:2px solid rgba(0,212,255,.55);
+  outline-offset:3px;
+}
 .ny27-year{
-  width:min(440px,78vw);
-  max-height:16vh;
+  width:min(320px,62vw);
+  max-height:12vh;
   height:auto;
   object-fit:contain;
   display:block;
   margin-top:-2px;
+}
+.ny27-roadmap{
+  margin:0;
+  width:min(920px,94vw);
   flex:0 1 auto;
+  display:flex;
+  justify-content:center;
+}
+.ny27-roadmap img{
+  display:block;
+  width:auto;
+  max-width:100%;
+  height:auto;
+  max-height:min(52dvh,52vh);
+  object-fit:contain;
+  border:0;
+  box-shadow:none;
+  background:transparent;
 }
 
 .ny27-cd-head{
@@ -283,6 +320,21 @@ html.ny2027-gate body > *:not(#ny2027Landing){
   outline:2px solid rgba(0,212,255,.55);
   outline-offset:3px;
 }
+html.ny2027-gate #detailModal.modal-overlay.active{
+  display:flex !important;
+  visibility:visible !important;
+  pointer-events:auto !important;
+  z-index:10050 !important;
+  touch-action:pan-y;
+}
+html.ny2027-gate.ny27-cal-open,
+html.ny2027-gate.ny27-cal-open body{
+  touch-action:auto;
+}
+html.ny2027-gate.ny27-cal-open #ny2027Landing{
+  visibility:hidden;
+  pointer-events:none;
+}
 .ny27-pref{
   display:flex;
   align-items:center;
@@ -365,6 +417,12 @@ html.ny2027-gate body > *:not(#ny2027Landing){
   text-align:center;
   opacity:.55;
   flex:0 0 0.55em;
+}
+
+@media (max-width:720px){
+  .ny27-logo{width:min(220px,52vw);max-height:12vh}
+  .ny27-year{width:min(220px,54vw);max-height:9vh}
+  .ny27-roadmap img{max-height:min(42dvh,42vh)}
 }
 
 /* Keep muted loop bg even under Reduce Motion — matching official landing; still = broken look on iPhone. */

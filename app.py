@@ -23989,7 +23989,7 @@ def banner_timeline_page():
 
 @app.route('/roadmap')
 def roadmap_calendar_page():
-    """1.5 anniversary calendar — SPA shell; modal opens via client history."""
+    """Holiday calendar — SPA shell; modal opens via client history."""
     return _serve_index()
 
 
@@ -24000,18 +24000,17 @@ def newyear2027_countdown_page():
 
 
 def _roadmap_local_asset_dirs():
-    """Local checkout folders that hold 1.5 calendar WebPs (dev only).
+    """Local checkout folders that hold holiday calendar WebPs (dev only).
 
     Never treat Railway ``static/images`` as the calendar asset root — that forces
     ``/roadmap/assets`` / ``/roadmap/ui`` through the app instead of IMAGE_CDN.
     """
     out = []
     candidates = [
-        Path(r'C:\Users\Mikew0911\Desktop\ggen_db_images\images\UI\1.5 update'),
-        Path(r'C:\Users\Mikew0911\Desktop\1.5 update'),
+        Path(r'C:\Users\Mikew0911\Desktop\ggen_db_images\images\UI\holiday 26-27'),
     ]
     if IS_LOCAL:
-        candidates.append(Path(app.static_folder) / 'images' / 'UI' / '1.5 update')
+        candidates.append(Path(app.static_folder) / 'images' / 'UI' / 'holiday 26-27')
     for p in candidates:
         try:
             if p.is_dir():
@@ -24027,8 +24026,6 @@ def _roadmap_local_ui_dirs():
     candidates = [
         Path(r'C:\Users\Mikew0911\Desktop\ggen_db_images\images\UI'),
     ]
-    if IS_LOCAL:
-        candidates.append(Path(app.static_folder) / 'images' / 'UI')
     for p in candidates:
         try:
             if p.is_dir():
@@ -24134,7 +24131,7 @@ def roadmap_calendar_frame():
         asset_base = '/roadmap/assets'
     else:
         root = _roadmap_cdn_root()
-        asset_base = (root + '/images/UI/1.5%20update') if root else ''
+        asset_base = (root + '/images/UI/holiday%2026-27') if root else ''
     # Chart preload — same lang the iframe will paint (skip cold wait on first bytes).
     lang = (request.args.get('lang') or 'EN').strip().upper()
     if lang == 'JA':
@@ -24142,10 +24139,10 @@ def roadmap_calendar_frame():
     if lang not in ('EN', 'TW', 'HK', 'JP'):
         lang = 'EN'
     charts = {
-        'EN': '926aa02f327014dfd930d19027352ebb224f22b9.webp',
-        'TW': '7350a0af86d1fbe2b5d261181c158fcc41bbcfe9.webp',
-        'HK': '5e620a7a5b99a88d7bc1c8eb0603d8c7bb83f50f.webp',
-        'JP': '64f8d6a742abfcea07bf40638a2f7c889eea29d6.webp',
+        'EN': '63bd905ad5bbe728bd6e1ab1a5b5b332b4c25e13.webp',
+        'TW': '3a0e62e55fcfca1d08f4513adc2023e98556797c.webp',
+        'HK': 'da0f982368851dbe4a75921c70930beeec0b6e59.webp',
+        'JP': '6a59567d56153c3022c6424c90aada46927e2fa6.webp',
     }
     chart_name = charts.get(lang) or charts['EN']
     chart_preload = ''
@@ -24157,6 +24154,8 @@ def roadmap_calendar_frame():
         roadmap_ui_base=_roadmap_ui_asset_base(),
         roadmap_embed=True,
         roadmap_chart_preload=chart_preload,
+        roadmap_dot_tile=game_image_public_url('/static/images/UI/gasha_ui_bg_dot_tile.webp')
+        or '/static/images/UI/gasha_ui_bg_dot_tile.webp',
     ))
     # Stable after ship — short browser cache beats no-store on every modal open.
     # Bust with deploy via ASSET_VERSION query from the SPA when needed.
