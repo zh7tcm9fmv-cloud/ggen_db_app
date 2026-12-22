@@ -100,6 +100,23 @@ if (minMtime < jsMtime - 1000) {
   fail('app.min.js older than app.js — run: node scripts/minify_app_js.mjs');
 }
 
+// Dec 2026: detail click shield must not swallow Annotate hosts mounted on <html>.
+const SHIELD_FLAG = '__ggenDetailClickShield';
+const SHIELD_EXEMPT = '!document.body.contains(';
+for (const [label, text] of [
+  ['app.js', src],
+  ['app.min.js', minSrc],
+]) {
+  if (!text.includes(SHIELD_FLAG)) {
+    fail(`${label} missing detail click shield`);
+  }
+  if (!text.includes(SHIELD_EXEMPT)) {
+    fail(
+      `${label} detail shield must let targets outside <body> through so Annotate works on unit/character detail`,
+    );
+  }
+}
+
 console.log(
   `verify_app_js_bundle: OK (${REQUIRED_FUNCTIONS.length} functions, ${REQUIRED_CONSTS.length} consts)`,
 );

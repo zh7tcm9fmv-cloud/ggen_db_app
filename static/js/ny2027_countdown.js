@@ -100,6 +100,47 @@
     };
   }
 
+  function liveVideoId() {
+    var lang = uiLang();
+    if (lang === 'JA' || lang === 'JP') return '1vZxysaNo98';
+    if (lang === 'HK') return 'fdGp5SYJfTc';
+    if (lang === 'TW') return 'ui1HoLTHspU';
+    if (lang === 'KR' || lang === 'HR') return '7xc79SCW2uU';
+    return '36eEuEp3FQ4';
+  }
+
+  function stopLive(root) {
+    if (!root) return;
+    root.classList.remove('is-live');
+    var stage = root.querySelector('#ny27LiveStage');
+    var frame = root.querySelector('#ny27LiveFrame');
+    if (stage) stage.hidden = true;
+    if (frame) {
+      frame.removeAttribute('data-live-id');
+      frame.src = 'about:blank';
+    }
+  }
+
+  function syncLive(root, ended) {
+    if (!root) return;
+    if (!ended) {
+      if (root.classList.contains('is-live')) stopLive(root);
+      return;
+    }
+    var stage = root.querySelector('#ny27LiveStage');
+    var frame = root.querySelector('#ny27LiveFrame');
+    if (!stage || !frame) return;
+    root.classList.add('is-live');
+    stage.hidden = false;
+    var id = liveVideoId();
+    if (frame.getAttribute('data-live-id') === id) return;
+    frame.setAttribute('data-live-id', id);
+    frame.src =
+      'https://www.youtube.com/embed/' +
+      id +
+      '?autoplay=1&rel=0&playsinline=1';
+  }
+
   function tickLanding(root, targetMs) {
     var p = partsLeft(targetMs);
     setDigits(root.querySelector('[data-countdown="day"]'), p.days);
@@ -138,6 +179,7 @@
           v.pause();
         } catch (_e2) {}
       }
+      stopLive(root);
       root.setAttribute('aria-hidden', 'true');
     }
     try {
@@ -234,10 +276,17 @@
 
     var targetMs = Date.parse(TARGET_ISO);
     if (!Number.isNaN(targetMs)) {
-      if (root) tickLanding(root, targetMs);
+      var ended = false;
+      if (root) {
+        ended = tickLanding(root, targetMs);
+        syncLive(root, ended);
+      }
       tickHeader(targetMs);
       setInterval(function () {
-        if (root) tickLanding(root, targetMs);
+        if (root) {
+          ended = tickLanding(root, targetMs);
+          syncLive(root, ended);
+        }
         tickHeader(targetMs);
       }, 1000);
     }
@@ -263,6 +312,8 @@
     try {
       var obs = new MutationObserver(function () {
         syncOfficialLinks();
+        var liveRoot = document.getElementById(ROOT_ID);
+        if (liveRoot && liveRoot.classList.contains('is-live')) syncLive(liveRoot, true);
       });
       obs.observe(document.documentElement, {
         attributes: true,

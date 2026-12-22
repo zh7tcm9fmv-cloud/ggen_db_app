@@ -25,6 +25,7 @@ If any step fails: **stop**. Do not tell the owner to deploy. Do not say the sit
 - Critical **function declarations** still exist (`renderUnitT`, `renderCharT`, `renderSuppT`, `renderModT`, `openDetail`, `applyLang`, `tbApplyLangStatic`, unit grid helpers, etc.)
 - `TB_TRASH_ICON` const still declared (late-init cascade symptom when bundle aborts mid-file)
 - `app.min.js` exists, is **newer than** `app.js`, and still contains key symbols (production serves min bundle)
+- Detail click shield still lets Annotate hosts outside `<body>` receive clicks (`annotate-detail-click-shield.mdc`)
 
 Extend `REQUIRED_FUNCTIONS` in the script when adding new top-level browse/boot entrypoints — not ad-hoc one-offs in agent replies.
 

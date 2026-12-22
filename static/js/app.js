@@ -8803,6 +8803,9 @@ const m=document.getElementById('detailModal');
 if(!m||!m.classList.contains('active'))return false;
 if(m.contains(t))return false;
 if(t.closest('#skillModal.active,#tagModal.active,#whatsNewOverlay.active,#balanceHistoryOverlay.active,#siteFeedbackOverlay.active,#alipayhkOverlay.active,#tbPickerOverlay.active,#tbFormationOverlay.active,#tbRearrangeOverlay.active,.media-video-overlay.active,.search-spotlight-overlay.active,#unitCharReviewOverlay.active'))return false;
+/* Annotate mounts its picker on <html>, outside <body>. Blocking that host
+   swallows Design Mode clicks on unit/character detail. */
+if(t!==document.body&&!document.body.contains(t))return false;
 return true;
 }
 function _detailShieldEvent(e){

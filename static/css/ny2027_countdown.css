@@ -136,6 +136,46 @@ html.ny2027-gate body > *:not(#ny2027Landing){
   letter-spacing:.12em;
 }
 
+.ny27-live-stage{
+  display:none;
+  width:min(960px,94vw);
+  aspect-ratio:16/9;
+  max-height:min(62dvh,62vh);
+  background:#000;
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 18px 48px rgba(0,0,0,.45);
+  flex:0 1 auto;
+}
+.ny27-live-stage iframe{
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+  background:#000;
+}
+#ny2027Landing.is-live{
+  touch-action:manipulation;
+}
+#ny2027Landing.is-live .ny27-bg::after{
+  background:rgba(0,0,0,.74);
+}
+#ny2027Landing.is-live .ny27-inner{
+  touch-action:manipulation;
+  width:min(980px,96vw);
+}
+#ny2027Landing.is-live .ny27-logo{
+  width:min(200px,40vw);
+  max-height:9vh;
+}
+#ny2027Landing.is-live .ny27-year,
+#ny2027Landing.is-live .ny27-cd-head,
+#ny2027Landing.is-live .ny27-units{
+  display:none;
+}
+#ny2027Landing.is-live .ny27-live-stage{
+  display:block;
+}
+
 .ny27-units{
   list-style:none;
   margin:0;

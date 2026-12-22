@@ -1,0 +1,34 @@
+---
+description: Keep local Annotate working on unit/character detail; never let the click shield swallow it
+alwaysApply: true
+---
+
+# Local Annotate must keep working
+
+Owner lesson (**Dec 2026**): Annotate worked on browse and failed on unit/character detail. The owner uses local Annotate to point at UI. A click shield that treats every target outside `#detailModal` as a stray browse click also eats Grok Build’s picker.
+
+## Hard rule
+
+1. Grok Build Annotate mounts a closed-shadow host on `<html>`, **outside `<body>`**. Its layer is `position:fixed; inset:0`.
+2. `_detailShieldShouldBlock` in `static/js/app.js` may block browse/header clicks while detail is open. It **must not** block a target that is not inside `<body>` (`t!==document.body && !document.body.contains(t)`).
+3. Do **not** add another document-capture `pointerdown`/`click` shield that `stopImmediatePropagation`s every target outside a modal, spotlight, or overlay. That same class breaks Annotate.
+4. Keep the shield’s original job: while `#detailModal` is open, header/browse must not receive clicks.
+5. After any edit to that shield, detail open/close, or a new capture click blocker, rebuild `app.min.js` and run:
+
+```text
+python scripts/smoke_annotate_detail.py
+```
+
+Local Flask must be up. The smoke clicks a fake Annotate host on `/`, one unit detail, and one character detail. Picker hits must be ≥1, detail must stay open, and header clicks must still be blocked.
+
+6. `node scripts/verify_app_js_bundle.mjs` also fails if `app.js` or `app.min.js` drops the shield exemption.
+
+## Forbidden
+
+| Pattern | Why |
+|---|---|
+| `if (!modal.contains(t)) block` with no outside-`<body>` exemption | Swallows Annotate on `/u` and `/c` |
+| New capture shield copied from the old detail shield | Same failure on the next overlay |
+| Checking only browse, or only `node --check` | Browse never turns the detail shield on |
+
+Honest status: a shield fix is local until deploy. The owner annotates **local** pages.
