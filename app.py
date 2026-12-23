@@ -10998,36 +10998,92 @@ def create_supporter_leader_skill_map(d):
         lookup[k].sort(key=lambda x: (x['tier'], x['sort']))
     return lookup
 
-def create_supporter_active_skill_map(d, trait_kind_by_set=None):
-    """Supporter active skills + ML auto-usage. trait_kind_by_set: contentSetId → 'heal'|'en'|'hybrid'|''."""
-    lookup = {}
+def _supporter_active_skill_entry(item, kind_by_set):
+    """One m_supporter_active_skill row → detail/browse fields."""
+    rng_raw = str(item.get('EffectRange') or item.get('effectRange') or '')
+    rng_max = 0
+    for _a, _b in re.findall(r'\((-?\d+),(-?\d+)\)', rng_raw):
+        rng_max = max(rng_max, abs(int(_a)) + abs(int(_b)))
+    set_id = normalize_id(
+        item.get('SupporterActiveSkillTraitContentSetId')
+        or item.get('supporterActiveSkillTraitContentSetId')
+    )
+    return {
+        'name_lang_id': normalize_id(item.get('NameLanguageId') or item.get('nameLanguageId')),
+        'desc_lang_id': normalize_id(item.get('DescriptionLanguageId') or item.get('descriptionLanguageId')),
+        'resource_id': str(item.get('ResourceId') or item.get('resourceId') or ''),
+        'effect_range_max': rng_max,
+        'is_auto_usage': bool(
+            item.get('IsAutoUsage') if item.get('IsAutoUsage') is not None
+            else item.get('isAutoUsage', True)
+        ),
+        'ml_passed_turn': safe_int(item.get('MasterLeagueAutoUsagePassedTurn'), 1),
+        'ml_threshold': safe_int(item.get('MasterLeagueAutoUsageThreshold'), 1),
+        'ml_hp_tier': safe_int(item.get('MasterLeagueAutoUsageTargetThreshold'), 2),
+        'ml_priority': safe_int(item.get('MasterLeagueAutoUsagePriority'), 1),
+        'skill_kind': (kind_by_set or {}).get(set_id, ''),
+        'required_level': 0,
+    }
+
+
+def create_supporter_active_skill_map(d, trait_kind_by_set=None, skill_set_data=None):
+    """Supporter active skills grouped by m_supporter_active_skill_set RequiredLevel.
+
+    Legacy rows whose Id is the supporter id itself duplicate the LV1 skill and are
+    omitted when the skill set is present. Fallback keeps prefix grouping, dropping
+    that 10-digit duplicate when longer skill ids exist.
+    """
     kind_by_set = trait_kind_by_set or {}
+    by_id = {}
+    prefix_lookup = {}
     for item in extract_data_list(d):
-        if not isinstance(item, dict): continue
-        sp = str(item.get('SupporterId') or item.get('supporterId') or str(item.get('Id') or item.get('id') or '')[:10])
-        rng_raw = str(item.get('EffectRange') or item.get('effectRange') or '')
-        rng_max = 0
-        for _a, _b in re.findall(r'\((-?\d+),(-?\d+)\)', rng_raw):
-            rng_max = max(rng_max, abs(int(_a)) + abs(int(_b)))
-        set_id = normalize_id(
-            item.get('SupporterActiveSkillTraitContentSetId')
-            or item.get('supporterActiveSkillTraitContentSetId')
-        )
-        lookup.setdefault(sp, []).append({
-            'name_lang_id': normalize_id(item.get('NameLanguageId') or item.get('nameLanguageId')),
-            'desc_lang_id': normalize_id(item.get('DescriptionLanguageId') or item.get('descriptionLanguageId')),
-            'resource_id': str(item.get('ResourceId') or item.get('resourceId') or ''),
-            'effect_range_max': rng_max,
-            'is_auto_usage': bool(
-                item.get('IsAutoUsage') if item.get('IsAutoUsage') is not None
-                else item.get('isAutoUsage', True)
-            ),
-            'ml_passed_turn': safe_int(item.get('MasterLeagueAutoUsagePassedTurn'), 1),
-            'ml_threshold': safe_int(item.get('MasterLeagueAutoUsageThreshold'), 1),
-            'ml_hp_tier': safe_int(item.get('MasterLeagueAutoUsageTargetThreshold'), 2),
-            'ml_priority': safe_int(item.get('MasterLeagueAutoUsagePriority'), 1),
-            'skill_kind': kind_by_set.get(set_id, ''),
-        })
+        if not isinstance(item, dict):
+            continue
+        skill_id = normalize_id(item.get('Id') or item.get('id'))
+        if skill_id == '0':
+            continue
+        entry = _supporter_active_skill_entry(item, kind_by_set)
+        by_id[skill_id] = entry
+        sp = str(item.get('SupporterId') or item.get('supporterId') or skill_id[:10])
+        prefix_lookup.setdefault(sp, []).append((skill_id, entry))
+
+    set_rows = {}
+    for item in extract_data_list(skill_set_data):
+        if not isinstance(item, dict):
+            continue
+        sid = normalize_id(item.get('SupporterId') or item.get('supporterId'))
+        skill_id = normalize_id(item.get('SupporterActiveSkillId') or item.get('supporterActiveSkillId'))
+        req = safe_int(item.get('RequiredLevel') or item.get('requiredLevel'), 0)
+        if sid == '0' or skill_id == '0' or req <= 0:
+            continue
+        set_rows.setdefault(sid, []).append((req, skill_id))
+
+    if set_rows:
+        lookup = {}
+        for sid, rows in set_rows.items():
+            rows.sort(key=lambda pair: (pair[0], pair[1]))
+            built = []
+            seen = set()
+            for req, skill_id in rows:
+                if skill_id in seen:
+                    continue
+                base = by_id.get(skill_id)
+                if not base:
+                    continue
+                seen.add(skill_id)
+                entry = dict(base)
+                entry['required_level'] = req
+                built.append(entry)
+            if built:
+                lookup[sid] = built
+        if lookup:
+            return lookup
+
+    lookup = {}
+    for sid, pairs in prefix_lookup.items():
+        longer = [entry for skill_id, entry in pairs if skill_id != sid]
+        chosen = longer or [entry for _skill_id, entry in pairs]
+        lookup[sid] = chosen
     return lookup
 
 
@@ -14904,6 +14960,9 @@ supporter_active_trait_content_data = load_json(
 supporter_active_trait_content_set_data = load_json(
     os.path.join(BASE_DIR, "m_supporter_active_skill_trait_content_set.json")
 )
+supporter_active_skill_set_data = load_json(
+    os.path.join(BASE_DIR, "m_supporter_active_skill_set.json")
+)
 supporter_skill_search_filter_generate_data = load_json(
     os.path.join(BASE_DIR, "m_supporter_skill_search_filter_generate.json")
 )
@@ -15024,6 +15083,7 @@ unit_acquisition_method_data = load_json(os.path.join(BASE_DIR, "m_unit_acquisit
 character_acquisition_method_data = load_json(os.path.join(BASE_DIR, "m_character_acquisition_method.json"))
 item_acquisition_method_data = load_json(os.path.join(BASE_DIR, "m_item_acquisition_method.json"))
 unit_development_diagram_data = load_json(os.path.join(BASE_DIR, "m_unit_development_diagram.json"))
+domination_season_data = load_json(os.path.join(BASE_DIR, "m_domination_season.json"))
 gasha_master_data = load_json(os.path.join(BASE_DIR, "m_gasha.json"))
 gasha_pity_system_data = load_json(os.path.join(BASE_DIR, "m_gasha_pity_system_setting.json"))
 gasha_point_exchange_data = load_json(os.path.join(BASE_DIR, "m_gasha_point_exchange.json"))
@@ -15087,7 +15147,11 @@ _supporter_active_skill_kind_by_set = create_supporter_active_skill_kind_by_set(
     supporter_active_trait_content_set_data,
 ) if (supporter_active_trait_data or supporter_active_trait_content_data) else {}
 supporter_active_map = (
-    create_supporter_active_skill_map(supporter_active_data, _supporter_active_skill_kind_by_set)
+    create_supporter_active_skill_map(
+        supporter_active_data,
+        _supporter_active_skill_kind_by_set,
+        supporter_active_skill_set_data,
+    )
     if supporter_active_data else {}
 )
 supporter_active_recovery_map = (
@@ -27991,15 +28055,136 @@ def _dev_series_display_name(sid, lc, series_row=None):
                 alt_name = _dev_series_display_name(alt, lc, None)
                 if alt_name:
                     return alt_name
+    if not name:
+        name = _dev_domination_series_title(sid, lc)
+    if not name:
+        name = _dev_series_diagram_fallback_name(sid, lc)
     return name
 
 
-def _dev_series_banner(sid):
+_DEV_DOMINATION_HELP_LANG_ID = '170200000001113011'
+
+
+def _dev_locale_lang_map(lc, filename):
+    lc_norm = str(lc or 'EN').strip().upper()
+    if lc_norm == 'JP':
+        lc_norm = 'JA'
+    if lc_norm == 'KR':
+        lc_norm = 'HR'
+    _base, lang_dir = get_lang_paths(lc_norm)
+    found = _lang_text_map_from_file(lang_dir, filename)
+    if found or lc_norm == 'EN':
+        return found
+    _eb, en_dir = get_lang_paths('EN')
+    return _lang_text_map_from_file(en_dir, filename)
+
+
+def _dev_domination_season_title(mode, season, lc):
+    """Join official Domination mode name and season name the way profile titles do."""
+    mode = str(mode or '').strip()
+    season = str(season or '').strip()
+    if not mode:
+        return season
+    if not season:
+        return mode
+    lc_norm = str(lc or 'EN').strip().upper()
+    if lc_norm in ('JA', 'JP', 'TW', 'HK'):
+        return f'{mode}「{season}」'
+    if lc_norm in ('HR', 'KR'):
+        return f"{mode} '{season}'"
+    return f'{mode} {season}'
+
+
+def _dev_domination_series_title(sid, lc):
+    """Name a develop tree from m_domination_season when the series has no m_series title.
+
+    Series 9000 is the Domination diagram and has an empty LogoResourceId / SeriesId,
+    so the usual series LANG lookup falls through to the raw id.
+    """
+    sid = normalize_id(sid)
+    diagram_ids = set()
+    for drow in (_dev_tree_index().get('diagrams_by_series') or {}).get(sid) or []:
+        did = normalize_id(drow.get('Id') or drow.get('id'))
+        if did != '0':
+            diagram_ids.add(did)
+    if not diagram_ids:
+        return ''
+    seasons = []
+    for row in extract_data_list(domination_season_data or []):
+        if not isinstance(row, dict):
+            continue
+        did = normalize_id(row.get('UnitDevelopmentDiagramId') or row.get('unitDevelopmentDiagramId'))
+        if did in diagram_ids:
+            seasons.append(row)
+    if not seasons:
+        return ''
+    help_map = _dev_locale_lang_map(lc, 'm_help.json')
+    mode = str(help_map.get(_DEV_DOMINATION_HELP_LANG_ID) or help_map.get(int(_DEV_DOMINATION_HELP_LANG_ID)) or '').strip()
+    season_map = _dev_locale_lang_map(lc, 'm_domination_season.json')
+    season_names = []
+    for row in sorted(seasons, key=lambda r: safe_int(r.get('SeasonNumber') or r.get('seasonNumber'), 0)):
+        lid = normalize_id(row.get('SeasonNameLanguageId') or row.get('seasonNameLanguageId'))
+        season = str(season_map.get(lid) or '').strip()
+        if season and season not in season_names:
+            season_names.append(season)
+    if len(season_names) == 1:
+        return _dev_domination_season_title(mode, season_names[0], lc)
+    return mode
+
+
+def _dev_series_diagram_fallback_name(sid, lc):
+    """If a nameless series has one diagram title, use that LANG instead of the raw id."""
+    rows = (_dev_tree_index().get('diagrams_by_series') or {}).get(normalize_id(sid)) or []
+    if len(rows) != 1:
+        return ''
+    did = normalize_id(rows[0].get('Id') or rows[0].get('id'))
+    raw = _resolve_development_diagram_name(did, lc)
+    return ' '.join(str(raw or '').split())
+
+
+_DEV_DOMINATION_LOGO_LOCALE = {
+    'EN': 'en',
+    'JA': 'ja',
+    'JP': 'ja',
+    'TW': 'tw',
+    'HK': 'hk',
+    'HR': 'hr',
+    'KR': 'hr',
+    'SC': 'sc',
+}
+
+
+def _dev_domination_series_banner(lc):
+    """Series 9000 has no LogoResourceId; use the locale Domination title plate."""
+    loc = _DEV_DOMINATION_LOGO_LOCALE.get(str(lc or 'EN').strip().upper(), 'en')
+    filename = f'domination_development_top_logo_{loc}.webp'
+    rel = f'/static/images/Stages/Domination/{filename}'
+    if not (_image_path_servable(rel) or _static_images_path_on_disk(rel)):
+        if loc != 'en':
+            rel = '/static/images/Stages/Domination/domination_development_top_logo_en.webp'
+            if not (_image_path_servable(rel) or _static_images_path_on_disk(rel)):
+                return ''
+        else:
+            return ''
+    return game_image_public_url(rel) or rel
+
+
+def _dev_series_banner(sid, lc='EN'):
     """Series picker art: prefer story-event full banner when present, else composite plate."""
     pad = _dev_series_pad(sid)
     logo = find_series_icon(sid) or ''
     if logo:
         logo = game_image_public_url(logo)
+    if normalize_id(sid) == '9000':
+        domination = _dev_domination_series_banner(lc)
+        if domination:
+            return {
+                'kind': 'story',
+                'banner': domination,
+                'base': '',
+                'unit_art': '',
+                'logo': '',
+            }
     base = _dev_development_asset('UI_Develop_ListImage_Series_Base.webp')
     unit_art = _dev_development_asset(f'development_banner_c_{pad}.webp') if pad else ''
     story = _dev_development_asset(f'story_event_development_banner_c_{pad}.webp') if pad else ''
@@ -28153,7 +28338,7 @@ def _dev_series_list(lc):
         n_diag = len((idx['diagrams_by_series'] or {}).get(sid) or [])
         if n_diag <= 0:
             continue
-        banner = _dev_series_banner(sid)
+        banner = _dev_series_banner(sid, lc)
         sched = safe_int(row.get('ScheduleId') or row.get('scheduleId'), 0)
         out.append({
             'id': sid,
@@ -28248,7 +28433,7 @@ def api_develop_series():
     }
     return jsonify_cacheable(
         payload,
-        f'dev_series_{lc}_banners6_i18n',
+        f'dev_series_{lc}_banners8_domination_name',
         public=True,
         max_age=3600,
         convert_images=True,
@@ -28265,7 +28450,7 @@ def api_develop_series_map(series_id):
     payload['lang'] = lc
     return jsonify_cacheable(
         payload,
-        f'dev_map_{sid}_{lc}_ui21_progress_i18n',
+        f'dev_map_{sid}_{lc}_ui22_domination_name',
         public=True,
         max_age=3600,
         convert_images=True,
@@ -44280,7 +44465,20 @@ def build_supporter_detail_dict(supporter_id, lc, level=None, lb_tier=3, for_uid
     if for_uid_q and for_uid_key != '0':
         _resolve_supporter_leader_skill_applies(ls)
     asks = []
-    for a in supporter_active_map.get(supporter_id, []):
+    skill_rows = list(supporter_active_map.get(supporter_id, []) or [])
+    for idx, a in enumerate(skill_rows):
+        req = safe_int(a.get('required_level'), 0)
+        if req > max_level:
+            continue
+        next_req = 0
+        for nxt in skill_rows[idx + 1:]:
+            cand = safe_int(nxt.get('required_level'), 0)
+            if cand > req:
+                next_req = cand
+                break
+        level_to = (next_req - 1) if next_req else max_level
+        if req and level_to < req:
+            level_to = req
         an = ld.get('supporter_active_text_map', {}).get(a.get('name_lang_id', ''), '')
         ad = ld.get('supporter_active_text_map', {}).get(a.get('desc_lang_id', ''), '')
         icf = find_trait_icon(a.get('resource_id', ''))
@@ -44293,6 +44491,8 @@ def build_supporter_detail_dict(supporter_id, lc, level=None, lb_tier=3, for_uid
             'ml_hp_tier': safe_int(a.get('ml_hp_tier'), 2),
             'ml_priority': safe_int(a.get('ml_priority'), 1),
             'skill_kind': str(a.get('skill_kind') or ''),
+            'required_level': req,
+            'level_to': level_to if req else 0,
         })
     portrait = find_supporter_full_portrait(info.get('resource_id')) or find_supporter_portrait(info.get('resource_id'), supporter_id)
     acq = info.get('acquisition_route', '0')
@@ -44338,7 +44538,7 @@ def get_supporter(supporter_id):
         ri = info.get('rarity', '1')
         max_level = supporter_max_level_for_rarity(ri)
         level = min(max_level, max(1, int(request.args.get('level', max_level))))
-        ck = f"s9_{supporter_id}_{lc}_{level}_{lb_tier}_{for_uid_key}_{for_cid_key}_{lr_schedule_cache_key_fragment()}"
+        ck = f"s10_{supporter_id}_{lc}_{level}_{lb_tier}_{for_uid_key}_{for_cid_key}_{lr_schedule_cache_key_fragment()}"
         _cc = _detail_http_cache_kwargs()
         early = try_serve_preserialized(ck, **_cc)
         if early is not None:
@@ -44384,7 +44584,7 @@ def dc_autofit_supporters():
         uf = f"u{for_unit}"
         cf = f"c{for_char}" if for_char else 'c0'
         lv_key = str(level if level is not None else 'max')
-        ck = f"dc_af_sup_v1_{lc}_{lv_key}_{lb_tier}_{uf}_{cf}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+        ck = f"dc_af_sup_v2_{lc}_{lv_key}_{lb_tier}_{uf}_{cf}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
         cached = get_cached_response(ck)
         if cached:
             return jsonify_cacheable(cached, ck, private=True, max_age=3600, convert_images=True)

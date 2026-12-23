@@ -4110,6 +4110,9 @@ html[data-ui-lang="HR"] .stat-card-label{font-family:var(--font-body);padding-to
 .ult-alt-skill-frame{position:absolute;inset:0;width:44px;height:44px;object-fit:contain;pointer-events:none}
 .ult-alt-skill-glyph{position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;object-fit:contain;border-radius:50%}
 .ability-icon-placeholder{width:60px;height:60px;border-radius:0;background:transparent;border:none;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:25px}.ability-info{flex:1;min-width:0}.ability-name{font-size:18px;font-weight:700;color:var(--text-primary);margin-bottom:6px}.ability-detail{font-size:16px;color:var(--text-secondary);line-height:1.6;margin-bottom:6px;white-space:pre-wrap}
+.ability-list--supp-skills{gap:10px}
+.supp-skill-step{display:flex;flex-direction:column;gap:6px;min-width:0}
+.supp-skill-band{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--accent-cyan);padding:0 2px}
 .ability-detail--supporter-leader{display:flex;align-items:flex-start;gap:0;white-space:normal;margin:0}
 .ability-detail-leader-ic{width:22px;height:22px;object-fit:contain;flex-shrink:0;margin:2px 0 0 0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
 /* leader icon↔text and text↔tags: no gaps */
@@ -8033,6 +8036,7 @@ display:flex;flex-direction:column;gap:12px;align-items:stretch;width:100%;min-w
 .tb-supp-na{color:var(--text-muted);font-size:11px;margin-left:4px}
 .tb-supp-act-item{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;font-size:12px}
 .tb-supp-act-ic{width:28px;height:28px;object-fit:contain;flex-shrink:0}
+.tb-supp-act-band{font-size:11px;font-weight:700;color:var(--accent-cyan);margin-bottom:2px}
 .tb-supp-act-name{font-weight:600}
 .tb-supp-act-desc{color:var(--text-muted);font-size:11px;margin-top:2px;white-space:pre-wrap}
 .tb-op-box{margin-top:14px;padding-top:12px;border-top:1px solid var(--border-color)}

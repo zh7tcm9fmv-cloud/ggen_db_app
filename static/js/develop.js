@@ -76,7 +76,7 @@
   function $(id) { return document.getElementById(id); }
 
   /* Bump when ogk_scale / payload shape changes — also keyed into mapCache. */
-  var DEV_API_SV = 'dev41';
+  var DEV_API_SV = 'dev43';
   /* Match app._ogk_compute_board_scale_from_disk — client remeasure so live
      never depends on stale/missing data/published/ogk_board_scales.json. */
   var OGK_ALPHA_THR = 24;
