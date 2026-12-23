@@ -20,10 +20,39 @@ main.main-content.domination-bg-on{
 .dom-hero{position:relative;overflow:hidden;width:min(100%,630px);margin:0 auto 14px;border:1px solid var(--border-color);border-radius:var(--radius-md);background:rgba(8,14,28,.42)}
 .dom-hero-banner{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0;image-rendering:auto}
 .dom-hero-body{display:flex;gap:12px;align-items:center;justify-content:center;padding:10px 14px;text-align:center}
-.dom-hero-body > div{text-align:left}
-.dom-hero-logo{height:48px;width:auto;max-width:180px;object-fit:contain}
+.dom-hero-body > div{text-align:center}
 .dom-hero-title{margin:0;font-size:1.15rem;color:var(--text-primary)}
 .dom-hero-sub{margin:4px 0 0;color:var(--text-secondary);font-size:.9rem}
+.dom-hero-title--season,.dom-hero-sub--season{font-family:Teko,var(--font-body);font-weight:600;letter-spacing:.04em;line-height:1}
+.dom-hero-title--season{font-size:28px;color:var(--text-primary)}
+.dom-hero-sub--season{margin-top:2px;font-size:20px;color:var(--text-secondary)}
+html[data-ui-lang="JA"] .dom-hero-title--season,
+html[data-ui-lang="JP"] .dom-hero-title--season,
+html[data-ui-lang="TW"] .dom-hero-title--season,
+html[data-ui-lang="HK"] .dom-hero-title--season,
+html[data-ui-lang="KR"] .dom-hero-title--season,
+html[data-ui-lang="HR"] .dom-hero-title--season,
+html[data-ui-lang="JA"] .dom-hero-sub--season,
+html[data-ui-lang="JP"] .dom-hero-sub--season,
+html[data-ui-lang="TW"] .dom-hero-sub--season,
+html[data-ui-lang="HK"] .dom-hero-sub--season,
+html[data-ui-lang="KR"] .dom-hero-sub--season,
+html[data-ui-lang="HR"] .dom-hero-sub--season{font-family:var(--font-body);font-weight:600;letter-spacing:0}
+html[data-ui-lang="JA"] .dom-hero-title--season,
+html[data-ui-lang="JP"] .dom-hero-title--season,
+html[data-ui-lang="TW"] .dom-hero-title--season,
+html[data-ui-lang="HK"] .dom-hero-title--season,
+html[data-ui-lang="KR"] .dom-hero-title--season,
+html[data-ui-lang="HR"] .dom-hero-title--season{font-size:1.15rem;line-height:1.25}
+html[data-ui-lang="JA"] .dom-hero-sub--season,
+html[data-ui-lang="JP"] .dom-hero-sub--season,
+html[data-ui-lang="TW"] .dom-hero-sub--season,
+html[data-ui-lang="HK"] .dom-hero-sub--season,
+html[data-ui-lang="KR"] .dom-hero-sub--season,
+html[data-ui-lang="HR"] .dom-hero-sub--season{font-size:.9rem;line-height:1.3}
+#dominationRoot{position:relative;display:flex;flex-direction:column}
+#domRewardOpen{align-self:flex-end;margin:0 0 8px}
+.dom-reward-open-icon{width:20px;height:20px;object-fit:contain;display:block;flex:0 0 auto}
 .dom-diff-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px;margin:8px 0 18px}
 .dom-diff-cards--compact{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;margin-bottom:12px}
 .dom-diff-card{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 4px 8px;border:0;background:transparent;color:inherit;cursor:pointer}
@@ -57,7 +86,7 @@ main.main-content.domination-bg-on{
 .dom-detail-head{display:flex;gap:12px;align-items:flex-start}
 .dom-detail-thumb{width:180px;max-width:40%;border-radius:var(--radius-sm);object-fit:cover}
 .dom-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;border:1px solid var(--border-color);background:rgba(8,14,28,.72);color:var(--text-primary);border-radius:var(--radius-sm);padding:6px 12px 6px 8px;cursor:pointer}
-#panel-stages.domination-active .list-toolbar-right--stages{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;margin-left:auto;width:100%}
+#panel-stages.domination-active .list-toolbar-right--stages{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;margin-left:0;width:auto}
 #panel-stages.domination-active .list-toolbar-right--stages .dom-back{margin:0}
 .dom-back-icon{width:22px;height:22px;object-fit:contain;display:block}
 .dom-back:hover,.dom-back:focus-visible{border-color:var(--accent-cyan);color:var(--accent-cyan);outline:none}
@@ -103,7 +132,7 @@ html[data-ui-lang="TW"] .dom-glance-cp-label,
 html[data-ui-lang="HK"] .dom-glance-cp-label,
 html[data-ui-lang="KR"] .dom-glance-cp-label,
 html[data-ui-lang="HR"] .dom-glance-cp-label{font-family:var(--font-body);font-size:.78rem;font-weight:600;letter-spacing:0;text-transform:none;padding-top:0}
-.dom-share-open,.dom-share-file{display:inline-flex;align-items:center;gap:8px;margin:8px 0;border:1px solid var(--accent-cyan);background:transparent;color:var(--accent-cyan);border-radius:var(--radius-sm);padding:7px 12px;cursor:pointer}
+.dom-share-open,.dom-share-file{display:inline-flex;align-items:center;gap:8px;margin:8px 0;border:1px solid var(--accent-cyan);background:rgba(8,14,28,.72);color:var(--accent-cyan);border-radius:var(--radius-sm);padding:7px 12px;cursor:pointer}
 .dom-browse-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .dom-browse-actions .dom-share-open{margin:8px 0}
 .dom-rewards{margin-top:4px}

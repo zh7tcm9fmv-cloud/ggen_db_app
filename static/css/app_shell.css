@@ -1712,6 +1712,35 @@ html.cmp-bar-open.search-recall-open .scroll-top-fab,html.cmp-bar-open.search-re
 .list-stat-toggle-wrap:has(>.browse-share-btn),
 .list-view-toggle:has(>.browse-share-btn){flex-wrap:wrap;max-width:100%}
 .list-toolbar-right--stages{display:inline-flex;align-items:center;margin-left:auto;flex-shrink:0}
+/* Keep Share / Domination Back on the search row. The chip row is wide, so a
+   wrapping toolbar otherwise drops these controls onto an empty line below. */
+#panel-stages .list-toolbar{
+  display:flex;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  align-items:flex-start;
+  gap:12px;
+}
+#panel-stages .list-toolbar-left{
+  flex:1 1 auto;
+  min-width:0;
+  width:auto;
+  max-width:none;
+}
+#panel-stages .list-toolbar-right--stages{
+  flex:0 0 auto;
+  align-self:flex-start;
+  margin-left:0;
+  min-height:43px;
+  width:auto;
+}
+#panel-stages .list-toolbar-left > *{
+  max-width:100%;
+  min-width:0;
+}
+#panel-stages #stageSourceToggleWrap{
+  width:100%;
+}
 .browse-share-toast{
   position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));
   transform:translateX(-50%) translateY(8px);
@@ -5503,9 +5532,10 @@ max-width:none;
 }
 }
 @media(max-width:768px){
-#panel-stages .list-toolbar{display:flex!important;flex-wrap:wrap!important;align-items:stretch!important;gap:12px!important}
-#panel-stages .list-toolbar-left{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;max-width:100%!important;min-width:0!important;gap:10px!important;justify-content:flex-start!important;box-sizing:border-box!important}
+#panel-stages .list-toolbar{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-start!important;gap:12px!important}
+#panel-stages .list-toolbar-left{display:flex!important;flex-direction:column!important;align-items:stretch!important;flex:1 1 auto!important;width:auto!important;max-width:none!important;min-width:0!important;gap:10px!important;justify-content:flex-start!important;box-sizing:border-box!important}
 #panel-stages .browse-toolbar-leading{width:100%!important;max-width:100%!important;min-width:0!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;box-sizing:border-box!important}
+#panel-stages .list-toolbar-right--stages{flex:0 0 auto!important;align-self:flex-start!important;margin-left:0!important;width:auto!important;min-height:43px}
 #panel-stages #stageSourceToggleWrap{display:flex!important;flex-flow:row wrap!important;width:100%!important;max-width:100%!important;min-width:0!important;flex-shrink:1!important;box-sizing:border-box!important;justify-content:flex-start!important;gap:6px!important}
 }
 @media(max-width:480px){

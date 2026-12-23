@@ -86,6 +86,14 @@
       '<span>' + esc(backLabel()) + '</span></button>';
   }
 
+  function rewardOpenHtml() {
+    var icon = imgUrl('/static/images/UI/UI_Home_Menu_Icon_Present.webp');
+    var label = (state.data && state.data.labels && state.data.labels.reward_title) || 'Domination Reward Details';
+    return '<button type="button" class="dom-share-open" id="domRewardOpen">' +
+      (icon ? '<img class="dom-reward-open-icon" src="' + esc(icon) + '" alt="" decoding="async">' : '') +
+      '<span>' + esc(label) + '</span></button>';
+  }
+
   function stagesShareCluster() {
     return document.querySelector('#panel-stages .list-toolbar-right--stages');
   }
@@ -716,21 +724,19 @@
       return;
     }
     var diff = currentDiff();
-    var html = '';
+    var html = rewardOpenHtml();
     html += '<div class="dom-hero">';
     if (season.banner) {
       html += thumbHtml(season.banner, season.title).replace('<img ', '<img class="dom-hero-banner" width="630" height="240" ');
     }
     html += '<div class="dom-hero-body">';
-    if (season.logo) html += thumbHtml(season.logo, season.title).replace('<img ', '<img class="dom-hero-logo" ');
-    html += '<div><h2 class="dom-hero-title">' + esc(season.title || state.data.mode_name) + '</h2>';
-    html += '<p class="dom-hero-sub">' + esc(state.data.base_name) + ' · ' + esc(state.data.hq_name) + '</p></div></div></div>';
+    html += '<div><h2 class="dom-hero-title dom-hero-title--season">' + esc(season.title || state.data.mode_name) + '</h2>';
+    html += '<p class="dom-hero-sub dom-hero-sub--season">' + esc(state.data.base_name) + ' · ' + esc(state.data.hq_name) + '</p></div></div></div>';
     if (!diff) {
       applySceneBg(season.bg);
       html += '<div class="dom-diff-cards">';
       (season.difficulties || []).forEach(function (d) { html += diffCardHtml(d); });
       html += '</div>';
-      html += '<button type="button" class="dom-share-open" id="domRewardOpen"><span>' + esc((state.data.labels && state.data.labels.reward_title) || 'Domination Reward Details') + '</span></button>';
       root.innerHTML = html;
       var rewardOpenTop = document.getElementById('domRewardOpen');
       if (rewardOpenTop) rewardOpenTop.addEventListener('click', function () { openRewards(); });
@@ -760,7 +766,6 @@
     });
     html += '</div>';
     html += '<div class="dom-browse-actions">';
-    html += '<button type="button" class="dom-share-open" id="domRewardOpen"><span>' + esc((state.data.labels && state.data.labels.reward_title) || 'Domination Reward Details') + '</span></button>';
     html += '<button type="button" class="dom-share-open" id="domShareOpen"><span>' + esc(formationLabel()) + '</span></button>';
     html += '</div>';
     var outposts = stages.filter(function (s) { return s.kind !== 'hq'; });
