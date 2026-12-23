@@ -14561,6 +14561,25 @@ def build_ability_entry(ab_id, abil_name_map, abil_link_map, trait_set_traits_ma
             out.extend(s)
         return out
 
+    def collect_forward_placeholder_boost_sets(from_idx):
+        """Empty-text sibling traits can hold the next [Condition N] tag on TraitBoostConditionSetId.
+
+        Example: squad Max HP line carries both [Condition 1] and [Condition 2], while the
+        ATK effect row has empty text and its own boost tag (Unicorn Crystallized 1019401–1019403).
+        """
+        sets = []
+        seen = set()
+        for j in range(from_idx + 1, _next_prose_trait_idx(from_idx)):
+            bj = list(trait_info[j].get('boost_conditions') or [])
+            if not bj:
+                continue
+            sig = tuple(sorted((str(c.get('id') or ''), str(c.get('type') or '')) for c in bj))
+            if not sig or sig in seen:
+                continue
+            seen.add(sig)
+            sets.append(bj)
+        return sets
+
     # Prose row says "specified/above tags" but TargetConditionSetId is structural (e.g. Owner/1000001),
     # while empty-text sibling grant rows hold the real SameGroup tag scope (e.g. Lorelei EX Orb on 202230102/103).
     for idx, info in enumerate(trait_info):
@@ -14659,6 +14678,21 @@ def build_ability_entry(ab_id, abil_name_map, abil_link_map, trait_set_traits_ma
                             break
                     if not conds_for_n and own_tgt and n == 2 and 1 not in nums:
                         conds_for_n = list(own_tgt)
+                    # Condition 2+ tag may live on the next empty-text sibling's boost set,
+                    # not on TargetConditionSetId (Owner/1000001) and not on this row's boost.
+                    if not conds_for_n:
+                        already = set()
+                        for g in groups:
+                            for c in g.get('conditions') or []:
+                                already.add((str(c.get('id') or ''), str(c.get('type') or '')))
+                        for fs in collect_forward_placeholder_boost_sets(idx):
+                            sig = tuple(sorted(
+                                (str(c.get('id') or ''), str(c.get('type') or ''))
+                                for c in fs
+                            ))
+                            if sig and not set(sig).issubset(already):
+                                conds_for_n = list(fs)
+                                break
                 if not conds_for_n:
                     conds_for_n = take_active_for_line(idx)
                 if (not conds_for_n) and boost_conds and (not boost_used):
@@ -14666,6 +14700,9 @@ def build_ability_entry(ab_id, abil_name_map, abil_link_map, trait_set_traits_ma
                     boost_used = True
                 if conds_for_n:
                     groups.append({'label': f"Condition {n}", 'conditions': conds_for_n})
+                    for c in conds_for_n:
+                        if c not in info['conditions']:
+                            info['conditions'].append(c)
             if boost_conds and (not boost_used):
                 carry_boost_for_next = list(boost_conds)
         else:
@@ -46364,7 +46401,7 @@ def get_unit(unit_id):
         if stat_mode_arg not in ('normal', 'sp', 'ssp'):
             stat_mode_arg = 'normal'
         cond_for_ranking = request.args.get('cond', '').strip().lower() in ('1', 'true', 'yes')
-        ck = f"u_{unit_id}_{lc}_ssp21_ult8_cpwr1_usk5_{stat_mode_arg}_{1 if cond_for_ranking else 0}_{1 if view_ranking else 0}_bp5sw2_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+        ck = f"u_{unit_id}_{lc}_ssp22_ult8_cpwr1_usk5_{stat_mode_arg}_{1 if cond_for_ranking else 0}_{1 if view_ranking else 0}_bp5sw2_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
         _cc = _detail_http_cache_kwargs()
         # Published gzip shards for default anonymous dossiers (normal / not ranking).
         if (

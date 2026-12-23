@@ -18,7 +18,7 @@
     'ggen_kofi_promo_snooze_until',
   ];
   var MARIA_IMG = '/static/images/UI/UI_TacticalTraining_Logo_maria.webp';
-        /**
+          /**
    * Weighted featured set (60%): latest Popup batch (win_g3300) + pinned win_g8500n00100_02.webp.
    * Must also exist in PROMO_POPUP_FILES. Sync script rewrites pool + featured.
    */
@@ -373,6 +373,9 @@
     'win_g2170n00800_02.webp',
     'win_g2170n00800_03.webp',
     'win_g3000c00802_01.webp',
+    'win_g3000c01802_01.webp',
+    'win_g3000c01802_02.webp',
+    'win_g3000c01802_03.webp',
     'win_g3000c01901_05.webp',
     'win_g3050c01400_01.webp',
     'win_g3060c00100_01.webp',
