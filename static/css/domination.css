@@ -120,6 +120,9 @@ html[data-ui-lang="HR"] .dom-hero-sub--season{font-size:.9rem;line-height:1.3}
 .dom-team .dom-glance-cp-num{font-size:22px}
 .dom-team .dom-team-note{margin:2px 0 4px}
 .dom-team-author{color:var(--accent-gold);font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dom-admin-bar{margin:10px 0 0;color:var(--text-secondary);font-size:.85rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dom-admin-bar input[type=password]{max-width:220px;background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:6px 8px}
+.dom-admin-remove{margin-left:auto;border:1px solid var(--accent-red);background:transparent;color:var(--accent-red);border-radius:var(--radius-sm);padding:2px 8px;cursor:pointer;font-size:.78rem}
 .dom-medals{display:inline-flex;align-items:center;gap:2px;vertical-align:middle}
 .dom-medals img{width:18px;height:18px;object-fit:contain;display:block}
 .dom-glance-side{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;flex:0 0 auto}
@@ -157,6 +160,10 @@ html[data-ui-lang="HR"] .dom-glance-cp-label{font-family:var(--font-body);font-s
 .dom-share label{display:block;color:var(--text-secondary);font-size:.85rem;margin:8px 0 4px}
 .dom-share input[type=text]{width:100%;max-width:420px;background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:6px 8px}
 .dom-share-row{display:block;width:100%;text-align:left;margin:0 0 8px;border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:10px;background:rgba(8,14,28,.72);color:inherit;cursor:pointer}
+.dom-panel-pin,.dom-panel-preview{display:block;width:min(100%,360px);height:auto;margin:8px 0 4px;border:1px solid var(--border-color);border-radius:var(--radius-sm);background:rgba(8,14,28,.72)}
+.dom-form #domPanelDrop{display:flex;align-items:center;max-width:420px;min-height:52px;position:relative}
+#domPanelDrop input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+#domPanelDrop.is-drag{border-color:var(--accent-gold);color:var(--accent-gold)}
 .dom-team-note{color:var(--text-secondary);margin:4px 0 8px}
 .dom-form{margin-top:12px;border-top:1px solid var(--border-color);padding-top:12px}
 .dom-form label{display:block;color:var(--text-secondary);font-size:.85rem;margin:8px 0 4px}

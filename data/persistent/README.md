@@ -124,19 +124,25 @@ Also appends full census rows to local `data/persistent/collections_census.jsonl
 
 ## Domination community teams (no Railway volume)
 
-Named Domination team posts (`/domination`) store unit/character/supporter ids, Limit Break tiers (default 3), and a credit name. Posted formations are shown as 3 medals. Formation List screenshots are read in the browser only and are never uploaded. A difficulty share posts every reviewed stage as one daily action. Same GitHub backup as banner / SPI votes (`banner-votes-data` + `GGEN_BANNER_VOTES_GITHUB_TOKEN`).
+Named Domination posts (`/domination`) store a credit name and a cropped **Used Formation** panel. The browser accepts a screenshot upload or a pasted image, crops the stage panel, and uploads only that crop. Older structured formation cards still render. Same GitHub backup as banner / SPI votes (`banner-votes-data` + `GGEN_BANNER_VOTES_GITHUB_TOKEN`). Production browsers load panel images from jsDelivr on that branch. Railway only redirects; it does not serve the image bytes.
 
 | File on votes branch | Role |
 |----------------------|------|
 | `data/published/domination_teams_v1.json` | Community team cards |
+| `data/published/domination_panels/{id}.webp` | Cropped Used Formation panels |
 
-Local working cache: `data/persistent/domination_teams_v1.json` (ephemeral on Railway). Bundled seed: `data/published/domination_teams_v1.json`.
+Local working cache: `data/persistent/domination_teams_v1.json` and `data/persistent/domination_panels/` (ephemeral on Railway). Bundled seed: `data/published/domination_teams_v1.json`.
 
 | Variable | Notes |
 |----------|--------|
 | `GGEN_BANNER_VOTES_GITHUB_TOKEN` | Same PAT as banner/SPI votes |
 | `GGEN_DOMINATION_TEAMS_SYNC_MODE` | Optional; defaults to banner sync mode (`shutdown`) |
 | `GGEN_DOMINATION_TEAMS_GITHUB_PATH` | Optional; default `data/published/domination_teams_v1.json` |
+| `GGEN_DOMINATION_ADMIN_SECRET` | Admin password for removing a bad post. If unset, the Ko-fi admin password (`GGEN_KOFI_NOTICE_SECRET`) is accepted. |
+
+On a stage page, unlock **Admin**, then **Remove** on that post. Removal deletes the board row and the GitHub panel file. Production image views stay on jsDelivr; Railway does not send the WebP bytes.
+
+Upload guard: the browser sends only the cropped panel. The server rejects bodies over 1MB, stores a WebP under 280KB, keeps at most 40 posts per stage, and allows 24 posts per IP per day.
 
 Path resolution matches SPI: volume path only if `GGEN_PERSISTENT_DIR` or `RAILWAY_VOLUME_MOUNT_PATH` is set; else `data/persistent/…`.
 

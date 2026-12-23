@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """Domination catalog + named community teams.
 
-Catalog comes from MasterData / LANG. Team posts store ids and a credit name only
-(no screenshots). Durable store is GitHub branch ``banner-votes-data`` via
+Catalog comes from MasterData / LANG. New posts store a cropped Used Formation
+panel plus a credit name. Durable store is GitHub branch ``banner-votes-data`` via
 ``GGEN_BANNER_VOTES_GITHUB_TOKEN``. Local ``data/persistent`` is an ephemeral cache.
-Never probe a bare Railway ``/data`` volume path.
+Never probe a bare Railway ``/data`` volume path. Production panel bytes are served
+from jsDelivr, not Railway.
 """
 from __future__ import annotations
 
@@ -36,7 +37,13 @@ _HYDRATED = False
 _HYDRATE_LOCK = threading.Lock()
 
 _MAX_TEAMS_PER_STAGE = 40
-_MAX_POSTS_PER_IP_DAY = 6
+_MAX_POSTS_PER_IP_DAY = 24
+_MAX_PANEL_BYTES = 280_000
+# Browser crops are ~30–90KB. 1MB still accepts a large PNG crop and rejects full screenshots.
+_MAX_PANEL_UPLOAD_BYTES = 1_000_000
+_MAX_PANEL_PIXELS = 2_400_000
+_PANEL_DIR_NAME = 'domination_panels'
+_PANEL_WORK_LOCK = threading.Lock()
 _AUTHOR_RE = re.compile(r"^[\w .'\-\u00C0-\u024F\u3040-\u30FF\u3400-\u9FFF\uAC00-\uD7AF]{2,24}$", re.UNICODE)
 _NOTE_MAX = 240
 _ID_RE = re.compile(r'^\d{6,20}$')
@@ -226,6 +233,24 @@ def _form_labels(lc: str) -> Dict[str, str]:
 _FORMATION_LIST_LABELS = {
     'EN': {'formation_list': 'Formation List', 'formation_list_by_stage': 'Per Stage'},
     'TW': {'formation_list': '編制一覽', 'formation_list_by_stage': '依關卡'},
+}
+
+# TextAsset domination.stage_select.title_used_group_formation. JA/HK/HR were not in the extract.
+# Name: TextAsset common.filter_name (EN/TW). JA help uses 名前.
+_PANEL_LABELS = {
+    'EN': {
+        'used_formation': 'Used Formation',
+        'credit_name': 'Name',
+        'panel_pick': 'Choose a screenshot or paste a copied image',
+        'panel_missing': 'Could not find the Used Formation panel in that image',
+        'panel_invalid': 'That image could not be used',
+        'panel_too_large': 'That image is too large',
+        'author_required': 'Name is required',
+    },
+    'TW': {'used_formation': '使用的編制', 'credit_name': '玩家名稱'},
+    'HK': {'used_formation': '使用的編制', 'credit_name': '玩家名稱'},
+    'JA': {'used_formation': 'Used Formation', 'credit_name': '名前'},
+    'JP': {'used_formation': 'Used Formation', 'credit_name': '名前'},
 }
 
 # TextAsset dialog.domination_area_evaluation_reward + stage.reward.label.area_evaluation.
@@ -463,6 +488,7 @@ def build_catalog(lc: str) -> Dict[str, Any]:
             'supporter': _browse_label(lc, 'supporter'),
             **form,
             **(_FORMATION_LIST_LABELS.get(str(lc or 'EN').upper()) or _FORMATION_LIST_LABELS['EN']),
+            **(_PANEL_LABELS.get(str(lc or 'EN').upper()) or _PANEL_LABELS['EN']),
             'reward_title': _reward_labels(lc).get('reward_title') or 'Domination Reward Details',
         },
         'seasons': season_out,
@@ -678,12 +704,63 @@ def _teams_file_path() -> str:
     return os.path.join(_persistent_dir(), 'domination_teams_v1.json')
 
 
+def _on_railway() -> bool:
+    return bool((os.environ.get('RAILWAY_ENVIRONMENT') or os.environ.get('RAILWAY_PROJECT_ID') or '').strip())
+
+
+def _panel_dir() -> str:
+    return os.path.join(_persistent_dir(), _PANEL_DIR_NAME)
+
+
+def _panel_path(panel_id: str) -> str:
+    safe = re.sub(r'[^a-zA-Z0-9]', '', str(panel_id or ''))
+    return os.path.join(_panel_dir(), safe + '.webp')
+
+
+def _panel_github_path(panel_id: str) -> str:
+    safe = re.sub(r'[^a-zA-Z0-9]', '', str(panel_id or ''))
+    return 'data/published/domination_panels/' + safe + '.webp'
+
+
+def _panel_cdn_url(panel_id: str) -> str:
+    cfg = _github_config()
+    repo = cfg[1] if cfg else 'zh7tcm9fmv-cloud/ggen_db_app'
+    branch = cfg[3] if cfg else 'banner-votes-data'
+    return (
+        'https://cdn.jsdelivr.net/gh/' + repo + '@' + branch + '/'
+        + _panel_github_path(panel_id)
+    )
+
+
+def _panel_public_url(panel_id: str) -> str:
+    safe = re.sub(r'[^a-zA-Z0-9]', '', str(panel_id or ''))
+    if not safe:
+        return ''
+    if _on_railway():
+        return _panel_cdn_url(safe)
+    return '/api/domination/panel/' + safe
+
+
 def _published_seed_path() -> str:
     return os.path.join(_APP_DIR, 'data', 'published', 'domination_teams_v1.json')
 
 
 def _empty_teams() -> Dict[str, Any]:
-    return {'v': 1, 'teams': {}, 'by_ip': {}}
+    return {'v': 1, 'teams': {}, 'by_ip': {}, 'removed': {}}
+
+
+def _normalize_removed(raw) -> Dict[str, str]:
+    if not isinstance(raw, dict):
+        return {}
+    clean = {}
+    for tid, stamp in raw.items():
+        safe = re.sub(r'[^a-zA-Z0-9]', '', str(tid or ''))
+        if safe:
+            clean[safe] = str(stamp or '')
+    if len(clean) > 2000:
+        keep = sorted(clean.items(), key=lambda item: item[1])[-2000:]
+        clean = dict(keep)
+    return clean
 
 
 def _normalize_teams(raw) -> Dict[str, Any]:
@@ -692,13 +769,18 @@ def _normalize_teams(raw) -> Dict[str, Any]:
         return data
     teams = raw.get('teams') if isinstance(raw.get('teams'), dict) else {}
     by_ip = raw.get('by_ip') if isinstance(raw.get('by_ip'), dict) else {}
+    removed = _normalize_removed(raw.get('removed'))
     clean = {}
     for tid, row in teams.items():
         if not isinstance(row, dict):
             continue
-        clean[str(tid)] = row
+        safe = str(tid)
+        if safe in removed:
+            continue
+        clean[safe] = row
     data['teams'] = clean
     data['by_ip'] = by_ip
+    data['removed'] = removed
     return data
 
 
@@ -790,11 +872,109 @@ def fetch_github_snapshot() -> Optional[Dict[str, Any]]:
     return None
 
 
+def _github_file_meta(path: str) -> Optional[Dict[str, Any]]:
+    cfg = _github_config()
+    if not cfg:
+        return None
+    token, repo, _json_path, branch = cfg
+    api = (
+        f'https://api.github.com/repos/{repo}/contents/'
+        f'{urllib.parse.quote(path)}?ref={urllib.parse.quote(branch)}'
+    )
+    try:
+        meta = _http_json(api, headers=_github_headers(token))
+        return meta if isinstance(meta, dict) else None
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            print(f'domination_panels: GitHub meta failed: {e}')
+    except Exception as e:
+        print(f'domination_panels: GitHub meta failed: {e}')
+    return None
+
+
+def _github_delete_file(path: str, message: str) -> bool:
+    cfg = _github_config()
+    if not cfg or _github_sync_mode() == 'off':
+        return False
+    token, repo, _json_path, branch = cfg
+    meta = _github_file_meta(path)
+    if not isinstance(meta, dict) or not meta.get('sha'):
+        return True
+    url = f'https://api.github.com/repos/{repo}/contents/{urllib.parse.quote(path)}'
+    body = {
+        'message': message,
+        'sha': str(meta['sha']),
+        'branch': branch,
+    }
+    try:
+        _http_json(
+            url,
+            headers={**_github_headers(token), 'Content-Type': 'application/json'},
+            method='DELETE',
+            data=json.dumps(body).encode('utf-8'),
+        )
+        print(f'domination_panels: GitHub delete ({path})')
+        return True
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return True
+        print(f'domination_panels: GitHub delete failed: {e}')
+        return False
+    except Exception as e:
+        print(f'domination_panels: GitHub delete failed: {e}')
+        return False
+
+
+def _github_put_bytes(path: str, raw: bytes, message: str) -> bool:
+    cfg = _github_config()
+    if not cfg or _github_sync_mode() == 'off':
+        return False
+    token, repo, _json_path, branch = cfg
+    url = f'https://api.github.com/repos/{repo}/contents/{urllib.parse.quote(path)}'
+    meta = _github_file_meta(path)
+    body = {
+        'message': message,
+        'content': base64.b64encode(raw).decode('ascii'),
+        'branch': branch,
+    }
+    if isinstance(meta, dict) and meta.get('sha'):
+        body['sha'] = str(meta['sha'])
+    try:
+        _http_json(
+            url,
+            headers={**_github_headers(token), 'Content-Type': 'application/json'},
+            method='PUT',
+            data=json.dumps(body).encode('utf-8'),
+        )
+        print(f'domination_panels: GitHub snapshot ({path})')
+        return True
+    except Exception as e:
+        print(f'domination_panels: GitHub push failed: {e}')
+        return False
+
+
+def _github_get_bytes(path: str) -> Optional[bytes]:
+    meta = _github_file_meta(path)
+    if not isinstance(meta, dict):
+        return None
+    content = meta.get('content')
+    if isinstance(content, str) and content:
+        try:
+            return base64.b64decode(content.replace('\n', ''))
+        except Exception:
+            return None
+    return None
+
+
 def _merge_snaps(*snaps) -> Dict[str, Any]:
     merged = _empty_teams()
     for snap in snaps:
         norm = _normalize_teams(snap)
+        merged['removed'].update(norm.get('removed') or {})
         merged['teams'].update(norm.get('teams') or {})
+        for tid in list(merged['teams']):
+            if tid in merged['removed']:
+                merged['teams'].pop(tid, None)
         for ip, rows in (norm.get('by_ip') or {}).items():
             prev = merged['by_ip'].get(ip)
             if not isinstance(prev, list):
@@ -1241,6 +1421,7 @@ def public_team(row, lc) -> Dict[str, Any]:
         'main_supporters': supps('main_supporters'),
         'sub_supporters': supps('sub_supporters'),
         'reserves': pairs('reserves'),
+        'panel_url': _panel_public_url(row.get('panel') or ''),
     }
 
 
@@ -1359,6 +1540,7 @@ def _store_prepared(rows: List[Dict[str, Any]], *, ip: Optional[str]) -> Tuple[O
         if today_n >= _MAX_POSTS_PER_IP_DAY:
             return None, 'rate_limited', 429
         now = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        evicted = []
         for prepared in rows:
             stage_id = prepared['stage_id']
             stage_rows = [
@@ -1368,7 +1550,12 @@ def _store_prepared(rows: List[Dict[str, Any]], *, ip: Optional[str]) -> Tuple[O
             if len(stage_rows) >= _MAX_TEAMS_PER_STAGE:
                 stage_rows.sort(key=lambda r: str(r.get('created_at') or ''))
                 oldest = stage_rows[0]
-                data['teams'].pop(str(oldest.get('id')), None)
+                old_id = str(oldest.get('id') or '')
+                data['teams'].pop(old_id, None)
+                if old_id:
+                    data.setdefault('removed', {})[old_id] = now
+                    evicted.append(oldest.get('panel') or old_id)
+                _delete_panel_file(oldest.get('panel') or oldest.get('id'))
             tid = hashlib.sha256(f"{stage_id}|{prepared['author']}|{time.time_ns()}|{len(saved)}".encode('utf-8')).hexdigest()[:16]
             row = dict(prepared)
             row['id'] = tid
@@ -1379,7 +1566,201 @@ def _store_prepared(rows: List[Dict[str, Any]], *, ip: Optional[str]) -> Tuple[O
         data.setdefault('by_ip', {})[ip_key] = stamps[-40:]
         if not _save_teams(data, sync_github=True):
             return None, 'save_failed', 500
+    for panel_id in evicted:
+        if panel_id and _github_config() and _github_sync_mode() != 'off':
+            _github_delete_file(_panel_github_path(panel_id), f'chore: drop domination panel {panel_id}')
     return saved, None, 200
+
+
+def _delete_panel_file(panel_id) -> None:
+    path = _panel_path(panel_id)
+    try:
+        if path and os.path.isfile(path):
+            os.remove(path)
+    except OSError:
+        pass
+
+
+def _normalize_panel_bytes(raw: bytes) -> Tuple[Optional[bytes], Optional[str]]:
+    if not raw or len(raw) > _MAX_PANEL_UPLOAD_BYTES:
+        return None, 'panel_too_large'
+    try:
+        from PIL import Image
+        import io
+        im = Image.open(io.BytesIO(raw))
+    except Exception:
+        return None, 'panel_invalid'
+    w, h = im.size
+    if w < 160 or h < 180 or w > 1400 or h > 1800 or (w * h) > _MAX_PANEL_PIXELS:
+        return None, 'panel_invalid'
+    ratio = w / float(h or 1)
+    if ratio < 0.45 or ratio > 1.28:
+        return None, 'panel_missing'
+    try:
+        im.load()
+    except Exception:
+        return None, 'panel_invalid'
+    if im.mode not in ('RGB', 'RGBA'):
+        im = im.convert('RGB')
+    elif im.mode == 'RGBA':
+        bg = Image.new('RGB', im.size, (8, 14, 28))
+        bg.paste(im, mask=im.split()[-1])
+        im = bg
+    if im.size[0] > 640:
+        nh = max(1, int(round(im.size[1] * 640 / float(im.size[0]))))
+        im = im.resize((640, nh), Image.Resampling.LANCZOS)
+    data = b''
+    for quality in (74, 66, 58):
+        out = io.BytesIO()
+        im.save(out, format='WEBP', quality=quality, method=4)
+        data = out.getvalue()
+        if data and len(data) <= _MAX_PANEL_BYTES:
+            return data, None
+    return None, 'panel_too_large'
+
+
+def _save_panel_file(panel_id: str, raw: bytes) -> bool:
+    path = _panel_path(panel_id)
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        tmp = path + f'.tmp.{os.getpid()}.{time.time_ns()}'
+        with open(tmp, 'wb') as f:
+            f.write(raw)
+        os.replace(tmp, path)
+        return True
+    except Exception as e:
+        print(f'domination_panels: save failed: {e}')
+        return False
+
+
+def submit_panel(stage_id, author, raw: bytes, *, ip: Optional[str], lc: str) -> Tuple[Optional[Dict[str, Any]], Optional[str], int]:
+    found = find_stage(lc, _nid(stage_id))
+    if not found:
+        return None, 'unknown_stage', 404
+    author_s = _clean_text(author, 24)
+    if not _AUTHOR_RE.match(author_s):
+        return None, 'author_required', 400
+    with _PANEL_WORK_LOCK:
+        panel, err = _normalize_panel_bytes(raw or b'')
+    if err or not panel:
+        return None, err or 'panel_invalid', 400
+    prepared = {
+        'stage_id': found['stage'].get('id') or _nid(stage_id),
+        'author': author_s,
+        'note': '',
+        'medals': 3,
+        'squad1': [],
+        'squad2': [],
+        'supporters': [],
+        'main_supporters': [],
+        'sub_supporters': [],
+        'reserves': [],
+        'panel': '',
+    }
+    saved, err, code = _store_prepared([prepared], ip=ip)
+    if err or not saved:
+        return None, err or 'save_failed', code
+    row = saved[0]
+    tid = str(row.get('id') or '')
+    row['panel'] = tid
+    if not _save_panel_file(tid, panel):
+        return None, 'save_failed', 500
+    with _TEAMS_LOCK:
+        data = _load_teams(hydrate=False)
+        if tid in (data.get('teams') or {}):
+            data['teams'][tid]['panel'] = tid
+            if not _save_teams(data, sync_github=True):
+                return None, 'save_failed', 500
+    if _github_config() and _github_sync_mode() != 'off':
+        if not _github_put_bytes(_panel_github_path(tid), panel, f'chore: domination panel {tid}'):
+            # Local file is saved. Production CDN needs the GitHub copy.
+            if _on_railway():
+                return None, 'save_failed', 500
+    return public_team(row, lc), None, 200
+
+
+def read_panel_bytes(panel_id: str) -> Optional[bytes]:
+    path = _panel_path(panel_id)
+    if os.path.isfile(path):
+        try:
+            with open(path, 'rb') as f:
+                return f.read()
+        except OSError:
+            return None
+    raw = _github_get_bytes(_panel_github_path(panel_id))
+    if raw:
+        _save_panel_file(panel_id, raw)
+    return raw
+
+
+def _admin_secret() -> str:
+    return (
+        os.environ.get('GGEN_DOMINATION_ADMIN_SECRET')
+        or os.environ.get('GGEN_KOFI_NOTICE_SECRET')
+        or os.environ.get('KOFI_PUBLISH_SECRET')
+        or ''
+    ).strip()
+
+
+def admin_configured() -> bool:
+    return bool(_admin_secret())
+
+
+def admin_session_ok() -> bool:
+    try:
+        from flask import session
+        return session.get('domination_admin_unlocked') is True
+    except Exception:
+        return False
+
+
+def admin_unlock(password: str) -> bool:
+    secret = _admin_secret()
+    raw = str(password or '').strip()
+    if not secret or not raw:
+        return False
+    try:
+        import secrets
+        ok = secrets.compare_digest(raw, secret)
+    except Exception:
+        ok = raw == secret
+    if not ok:
+        return False
+    from flask import session
+    session['domination_admin_unlocked'] = True
+    return True
+
+
+def remove_team(team_id: str) -> Tuple[bool, Optional[str], int]:
+    safe = re.sub(r'[^a-zA-Z0-9]', '', str(team_id or ''))
+    if not safe:
+        return False, 'not_found', 404
+    now = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    panel_id = ''
+    with _TEAMS_LOCK:
+        data = _load_teams()
+        row = (data.get('teams') or {}).get(safe)
+        if not isinstance(row, dict):
+            return False, 'not_found', 404
+        panel_id = str(row.get('panel') or safe)
+        previous = json.loads(json.dumps(data))
+        data['teams'].pop(safe, None)
+        data.setdefault('removed', {})[safe] = now
+        if not _save_teams(data, sync_github=False):
+            return False, 'save_failed', 500
+    _delete_panel_file(panel_id)
+    if _github_config() and _github_sync_mode() != 'off':
+        if not push_github_snapshot(reason='admin-remove', force=True):
+            with _TEAMS_LOCK:
+                _save_teams(previous, sync_github=False)
+            if panel_id:
+                raw = _github_get_bytes(_panel_github_path(panel_id))
+                if raw:
+                    _save_panel_file(panel_id, raw)
+            return False, 'save_failed', 500
+        if panel_id:
+            _github_delete_file(_panel_github_path(panel_id), f'chore: remove domination panel {panel_id}')
+    return True, None, 200
 
 
 def submit_team(payload, *, ip: Optional[str], lc: str) -> Tuple[Optional[Dict[str, Any]], Optional[str], int]:
@@ -1477,17 +1858,52 @@ def register_domination(flask_app):
         except Exception as e:
             return jsonify({'error': str(e)}), 500
 
+    @flask_app.route('/api/domination/panel/<panel_id>')
+    def api_domination_panel(panel_id):
+        from flask import redirect, send_file
+        import io
+        safe = re.sub(r'[^a-zA-Z0-9]', '', str(panel_id or ''))
+        if not safe:
+            return jsonify({'error': 'not_found'}), 404
+        if _on_railway():
+            return redirect(_panel_cdn_url(safe), code=302)
+        raw = read_panel_bytes(safe)
+        if not raw:
+            return jsonify({'error': 'not_found'}), 404
+        resp = send_file(io.BytesIO(raw), mimetype='image/webp', download_name=safe + '.webp')
+        resp.headers['Cache-Control'] = 'private, max-age=120'
+        return resp
+
     @flask_app.route('/api/domination/teams', methods=['POST'])
     def api_domination_teams_post():
         ggen = _app()
         try:
             lc = ggen.validate_lang_code(request.args.get('lang', ggen.DEFAULT_LANG))
-            payload = request.get_json(silent=True) or {}
             ip = None
             try:
                 ip = ggen._bt_vote_request_ip()
             except Exception:
                 ip = request.remote_addr
+            upload = request.files.get('panel') or request.files.get('image')
+            if upload is not None:
+                try:
+                    declared = int(request.content_length or 0)
+                except (TypeError, ValueError):
+                    declared = 0
+                if declared > (_MAX_PANEL_UPLOAD_BYTES + 64_000):
+                    return jsonify({'error': 'panel_too_large'}), 413
+                raw = upload.read(_MAX_PANEL_UPLOAD_BYTES + 1)
+                row, err, code = submit_panel(
+                    request.form.get('stage_id'),
+                    request.form.get('author'),
+                    raw,
+                    ip=ip,
+                    lc=lc,
+                )
+                if err:
+                    return jsonify({'error': err}), code
+                return jsonify({'ok': True, 'team': row})
+            payload = request.get_json(silent=True) or {}
             if isinstance(payload, dict) and isinstance(payload.get('teams'), list):
                 rows, err, code = submit_teams(payload, ip=ip, lc=lc)
                 if err:
@@ -1501,3 +1917,31 @@ def register_domination(flask_app):
             return jsonify({'ok': True, 'team': row})
         except Exception as e:
             return jsonify({'error': str(e)}), 500
+
+    @flask_app.route('/api/domination/admin/status')
+    def api_domination_admin_status():
+        resp = jsonify({
+            'configured': admin_configured(),
+            'unlocked': admin_session_ok(),
+        })
+        resp.headers['Cache-Control'] = 'no-store'
+        return resp
+
+    @flask_app.route('/api/domination/admin/unlock', methods=['POST'])
+    def api_domination_admin_unlock():
+        if not admin_configured():
+            return jsonify({'ok': False, 'error': 'not_configured'}), 503
+        payload = request.get_json(silent=True) or {}
+        if not admin_unlock(payload.get('password') or payload.get('secret') or ''):
+            return jsonify({'ok': False, 'error': 'invalid_password'}), 403
+        return jsonify({'ok': True})
+
+    @flask_app.route('/api/domination/admin/remove', methods=['POST'])
+    def api_domination_admin_remove():
+        if not admin_session_ok():
+            return jsonify({'error': 'unauthorized'}), 401
+        payload = request.get_json(silent=True) or {}
+        ok, err, code = remove_team(payload.get('id') or '')
+        if not ok:
+            return jsonify({'error': err or 'save_failed'}), code
+        return jsonify({'ok': True})

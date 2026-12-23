@@ -1304,6 +1304,7 @@ def _app_js_bundle_version_tag():
         ('js', 'profile.js'),
         ('css', 'profile.css'),
         ('js', 'domination.js'),
+        ('js', 'domination_panel.js'),
         ('js', 'domination_formation.js'),
         ('css', 'domination.css'),
     )

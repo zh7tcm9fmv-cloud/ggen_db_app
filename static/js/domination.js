@@ -1,4 +1,4 @@
-/* Domination browse + named community teams (no image uploads). */
+/* Domination browse + Used Formation panel posts (upload or paste). */
 (function (global) {
   'use strict';
 
@@ -16,6 +16,13 @@
     pending: [],
     share: null,
     shareEdit: null,
+    panelBlob: null,
+    panelUrl: null,
+    panelAuthor: '',
+    panelStatus: '',
+    adminConfigured: false,
+    adminUnlocked: false,
+    _pasteBound: false,
     rewards: null,
     rewardLang: null,
     rewardView: null,
@@ -326,6 +333,29 @@
       if (stageNumberOf(stages[i]) === Number(n)) return stages[i];
     }
     return null;
+  }
+
+  function ensurePanelReader() {
+    if (global.GgenDominationPanel) return Promise.resolve(global.GgenDominationPanel);
+    if (state._panelP) return state._panelP;
+    state._panelP = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      var cur = document.querySelector('script[src*="domination.js"]');
+      var v = '';
+      if (cur && cur.src && cur.src.indexOf('v=') >= 0) v = cur.src.slice(cur.src.indexOf('v='));
+      s.src = '/static/js/domination_panel.js' + (v ? ('?' + v) : '');
+      s.async = true;
+      s.onload = function () {
+        if (global.GgenDominationPanel) resolve(global.GgenDominationPanel);
+        else reject(new Error('panel_script'));
+      };
+      s.onerror = function () {
+        state._panelP = null;
+        reject(new Error('panel_script'));
+      };
+      document.body.appendChild(s);
+    });
+    return state._panelP;
   }
 
   function ensureFormationReader() {
@@ -765,9 +795,6 @@
       html += diffCardHtml(d).replace('dom-diff-card ', 'dom-diff-card ' + (d.id === diff.id ? 'active ' : ''));
     });
     html += '</div>';
-    html += '<div class="dom-browse-actions">';
-    html += '<button type="button" class="dom-share-open" id="domShareOpen"><span>' + esc(formationLabel()) + '</span></button>';
-    html += '</div>';
     var outposts = stages.filter(function (s) { return s.kind !== 'hq'; });
     var hqs = stages.filter(function (s) { return s.kind === 'hq'; });
     html += '<div class="dom-section-title">' + esc(state.data.base_name) + '</div><div class="dom-grid">';
@@ -803,11 +830,6 @@
     });
     var rewardOpen = document.getElementById('domRewardOpen');
     if (rewardOpen) rewardOpen.addEventListener('click', function () { openRewards(); });
-    var shareOpen = document.getElementById('domShareOpen');
-    if (shareOpen) shareOpen.addEventListener('click', function () {
-      state.share = { rows: {}, author: '', status: '', diffId: diff.id };
-      renderShare();
-    });
     var count = document.getElementById('stageToolbarCount');
     if (count) count.innerHTML = '<span class="result-count-num">' + stages.length + '</span> ' + esc(t('count_stage') || '');
   }
@@ -1168,16 +1190,25 @@
       html += '</div>';
     }
     html += '</div>';
-    html += '<div class="dom-section-title">' + esc(t('tb_formation') || 'Formation') + '</div><div class="dom-teams">';
+    html += '<div class="dom-section-title">' + esc(labels.used_formation || t('tb_formation') || 'Formation') + '</div><div class="dom-teams">';
     if (!teams.length) html += '<div class="dom-empty">—</div>';
     teams.forEach(function (team) {
-      html += '<div class="dom-team" data-dom-team="' + esc(team.id || '') + '"><div class="dom-team-author">' + esc(team.author) + '</div>';
+      html += '<div class="dom-team" data-dom-team="' + esc(team.id || '') + '"><div class="dom-team-author">' + esc(team.author);
+      if (state.adminUnlocked && team.id) {
+        html += '<button type="button" class="dom-admin-remove" data-dom-remove="' + esc(team.id) + '">Remove</button>';
+      }
+      html += '</div>';
       if (team.note) html += '<div class="dom-team-note">' + esc(team.note) + '</div>';
-      html += teamBoardHtml(team, labels);
+      if (team.panel_url) {
+        html += '<img class="dom-panel-pin" alt="' + esc(labels.used_formation || 'Used Formation') + '" src="' + esc(team.panel_url) + '" loading="lazy" decoding="async">';
+      } else {
+        html += teamBoardHtml(team, labels);
+      }
       html += '</div>';
     });
     html += '</div>';
-    html += formHtml(st, labels);
+    html += adminBarHtml();
+    html += panelFormHtml(st, labels);
     root.innerHTML = html;
     placeBackBesideShare();
     var back = document.getElementById('domBackBtn');
@@ -1201,9 +1232,81 @@
       syncPath('', true);
       renderBrowse();
     });
-    bindForm(st);
-    refreshPostedCp(teams, st);
-    refreshFormCp(st);
+    bindPanelForm(st);
+    bindAdminBar(st);
+    bindPasteOnce();
+  }
+
+  function adminBarHtml() {
+    if (!state.adminConfigured) return '';
+    if (state.adminUnlocked) {
+      return '<div class="dom-admin-bar">Admin remove is on. Use Remove on a post.</div>';
+    }
+    return '<form class="dom-admin-bar" id="domAdminForm">' +
+      '<label for="domAdminPass">Admin</label>' +
+      '<input type="password" id="domAdminPass" autocomplete="current-password">' +
+      '<button type="submit" class="dom-submit">Unlock</button>' +
+      '<span class="dom-status" id="domAdminStatus"></span>' +
+      '</form>';
+  }
+
+  function refreshAdminStatus() {
+    return fetch('/api/domination/admin/status', { credentials: 'same-origin', cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        state.adminConfigured = !!(d && d.configured);
+        state.adminUnlocked = !!(d && d.unlocked);
+      })
+      .catch(function () {
+        state.adminConfigured = false;
+        state.adminUnlocked = false;
+      });
+  }
+
+  function bindAdminBar(st) {
+    var form = document.getElementById('domAdminForm');
+    if (form) form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var pass = document.getElementById('domAdminPass');
+      var status = document.getElementById('domAdminStatus');
+      fetch('/api/domination/admin/unlock', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pass ? pass.value : '' }),
+      }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (!res.ok) {
+            if (status) status.textContent = 'Admin unlock failed';
+            return;
+          }
+          state.adminUnlocked = true;
+          renderDetail();
+        })
+        .catch(function () {
+          if (status) status.textContent = 'Admin unlock failed';
+        });
+    });
+    var buttons = document.querySelectorAll('[data-dom-remove]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function (ev) {
+        var id = ev.currentTarget.getAttribute('data-dom-remove');
+        if (!id || !window.confirm('Remove this post?')) return;
+        fetch('/api/domination/admin/remove', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: id }),
+        }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+          .then(function (res) {
+            if (!res.ok) {
+              window.alert((res.d && res.d.error) || 'Remove failed');
+              return;
+            }
+            return openStage(st.id, false);
+          });
+      });
+    }
   }
 
   function refreshPostedCp(teams, st) {
@@ -1284,6 +1387,149 @@
     if (side) html += glanceSideHtml(0, 'data-dom-form-cp');
     html += '</div>';
     return html;
+  }
+
+  function panelLabels() {
+    return (state.data && state.data.labels) || {};
+  }
+
+  function clearPanelPreview() {
+    if (state.panelUrl) {
+      try { URL.revokeObjectURL(state.panelUrl); } catch (e) {}
+    }
+    state.panelBlob = null;
+    state.panelUrl = null;
+  }
+
+  function panelFormHtml(st, labels) {
+    var html = '<form class="dom-form" id="domPanelForm">';
+    html += '<div class="dom-section-title">' + esc(labels.used_formation || 'Used Formation') + '</div>';
+    html += '<label class="dom-share-file" id="domPanelDrop" tabindex="0">';
+    html += '<input type="file" id="domPanelFile" accept="image/*">';
+    html += '<span>' + esc(labels.panel_pick || 'Choose a screenshot or paste a copied image') + '</span>';
+    html += '</label>';
+    html += '<div class="dom-status" id="domPanelStatus">' + esc(state.panelStatus || '') + '</div>';
+    if (state.panelUrl) html += '<img class="dom-panel-preview" alt="" src="' + esc(state.panelUrl) + '">';
+    html += '<label>' + esc(labels.credit_name || 'Name') + '</label>';
+    html += '<input type="text" id="domPanelAuthor" maxlength="24" value="' + esc(state.panelAuthor || '') + '" autocomplete="nickname">';
+    html += '<button type="submit" class="dom-submit">Post team</button>';
+    html += '</form>';
+    return html;
+  }
+
+  function panelStatusText(code) {
+    var labels = panelLabels();
+    var key = String(code || '');
+    if (labels[key]) return labels[key];
+    if (key === 'image' || key === 'encode' || key === 'panel_script') {
+      return labels.panel_invalid || 'That image could not be used';
+    }
+    return key;
+  }
+
+  function takePanelFile(file) {
+    if (!file || !state.stageId) return;
+    state.panelStatus = '…';
+    var status = document.getElementById('domPanelStatus');
+    if (status) status.textContent = '…';
+    ensurePanelReader().then(function (api) {
+      return api.readPanel(file);
+    }).then(function (out) {
+      clearPanelPreview();
+      state.panelBlob = out.blob;
+      state.panelUrl = URL.createObjectURL(out.blob);
+      state.panelStatus = '';
+      if (state.stageId) renderDetail();
+    }).catch(function (e) {
+      state.panelStatus = panelStatusText(e && e.message || e);
+      var el = document.getElementById('domPanelStatus');
+      if (el) el.textContent = state.panelStatus;
+    });
+  }
+
+  function bindPanelForm(st) {
+    var input = document.getElementById('domPanelFile');
+    if (input) input.addEventListener('change', function () {
+      if (input.files && input.files[0]) takePanelFile(input.files[0]);
+    });
+    var drop = document.getElementById('domPanelDrop');
+    if (drop) {
+      drop.addEventListener('dragover', function (ev) {
+        ev.preventDefault();
+        drop.classList.add('is-drag');
+      });
+      drop.addEventListener('dragleave', function () {
+        drop.classList.remove('is-drag');
+      });
+      drop.addEventListener('drop', function (ev) {
+        ev.preventDefault();
+        drop.classList.remove('is-drag');
+        var files = ev.dataTransfer && ev.dataTransfer.files;
+        if (files && files[0]) takePanelFile(files[0]);
+      });
+    }
+    var author = document.getElementById('domPanelAuthor');
+    if (author) author.addEventListener('input', function () {
+      state.panelAuthor = author.value;
+    });
+    var form = document.getElementById('domPanelForm');
+    if (!form) return;
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var status = document.getElementById('domPanelStatus');
+      var authorEl = document.getElementById('domPanelAuthor');
+      state.panelAuthor = authorEl ? authorEl.value : state.panelAuthor;
+      if (!state.panelBlob) {
+        state.panelStatus = panelStatusText('panel_missing');
+        if (status) status.textContent = state.panelStatus;
+        return;
+      }
+      var body = new FormData();
+      body.append('stage_id', st.id);
+      body.append('author', state.panelAuthor || '');
+      var ext = (state.panelBlob.type || '').indexOf('jpeg') >= 0 ? 'jpg' : 'webp';
+      body.append('panel', state.panelBlob, 'panel.' + ext);
+      if (status) status.textContent = '…';
+      fetch('/api/domination/teams?lang=' + encodeURIComponent(lang()), {
+        method: 'POST',
+        body: body,
+      }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (!res.ok) {
+            state.panelStatus = panelStatusText((res.d && res.d.error) || 'error');
+            if (status) status.textContent = state.panelStatus;
+            return;
+          }
+          clearPanelPreview();
+          state.panelStatus = '';
+          return openStage(st.id, false);
+        })
+        .catch(function (e) {
+          state.panelStatus = String(e && e.message || e);
+          if (status) status.textContent = state.panelStatus;
+        });
+    });
+  }
+
+  function bindPasteOnce() {
+    if (state._pasteBound) return;
+    state._pasteBound = true;
+    document.addEventListener('paste', function (ev) {
+      if (!state.stageId || !document.getElementById('domPanelForm')) return;
+      var items = ev.clipboardData && ev.clipboardData.items;
+      if (!items) return;
+      var i;
+      for (i = 0; i < items.length; i++) {
+        if (items[i] && items[i].type && items[i].type.indexOf('image/') === 0) {
+          var file = items[i].getAsFile();
+          if (file) {
+            ev.preventDefault();
+            takePanelFile(file);
+          }
+          return;
+        }
+      }
+    });
   }
 
   function formHtml(st, labels) {
@@ -1721,6 +1967,8 @@
     }
     if (!state.form || !found || (state.form && found && state.stageId !== (state.detail && state.detail.stage && state.detail.stage.id))) {
       if (found) state.form = emptyForm(found.stage);
+      clearPanelPreview();
+      state.panelStatus = '';
     }
     syncPath(state.stageId, !!push);
     renderDetail();
@@ -1730,8 +1978,9 @@
       : fetch('/api/domination/stage/' + encodeURIComponent(state.stageId) + '?lang=' + encodeURIComponent(lang()), { cache: 'no-store' })
         .then(function (r) { return r.json(); });
     if (boot && boot.stage) boot.stage = null;
-    return stageReq
-      .then(function (d) {
+    return Promise.all([stageReq, refreshAdminStatus()])
+      .then(function (pair) {
+        var d = pair[0];
         if (d && d.stage) {
           state.detail = d;
           renderDetail();
