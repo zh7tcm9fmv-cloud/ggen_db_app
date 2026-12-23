@@ -770,7 +770,29 @@ def _formula_char_atk_for_pair(cid, uid, lc, attack_attr, *, cp_on=True, active_
     )
 
 
+_CHAR_AC_LANG_CACHE = {}
+_CHAR_AC_LANG_CACHE_MAX = 6000
+
+
 def _build_char_ac_for_lang(cid, lc, *, skip_icons=False):
+    """Build character ability entries in the requested UI language (names/details/tags)."""
+    A = _app()
+    lc = (lc or A.CALC_LANG or 'EN').upper()
+    if lc == 'JP':
+        lc = 'JA'
+    cid = A.normalize_id(cid)
+    cache_key = (cid, lc, bool(skip_icons))
+    hit = _CHAR_AC_LANG_CACHE.get(cache_key)
+    if hit is not None:
+        return hit
+    built = _build_char_ac_for_lang_uncached(cid, lc, skip_icons=skip_icons)
+    if len(_CHAR_AC_LANG_CACHE) >= _CHAR_AC_LANG_CACHE_MAX:
+        _CHAR_AC_LANG_CACHE.clear()
+    _CHAR_AC_LANG_CACHE[cache_key] = built
+    return built
+
+
+def _build_char_ac_for_lang_uncached(cid, lc, *, skip_icons=False):
     """Build character ability entries in the requested UI language (names/details/tags)."""
     A = _app()
     lc = (lc or A.CALC_LANG or 'EN').upper()
@@ -1003,8 +1025,34 @@ def _char_totals_for_pair_no_cp(cid, uid, lc):
     return totals, pair_ok
 
 
-@lru_cache(maxsize=8192)
+_CHAR_GC_CACHE = {}
+_CHAR_SKILL_CRIT_CACHE = {}
+_SAC_ATK_PCT_CACHE = {}
+
+
 def _char_guaranteed_crit(cid, lc, *, vigor='super', cp_on=True, uid=None):
+    """Guaranteed crit: passive ability, or Supercharged EX 2 at super vigor (e.g. Shinn).
+
+    When ``uid`` is set, EX2 GC only counts if that EX detail's conditions match the unit.
+    """
+    if not cp_on or str(vigor or 'super') != 'super':
+        return False
+    cache_key = (
+        _app().normalize_id(cid),
+        lc or 'EN',
+        str(vigor or 'super'),
+        bool(cp_on),
+        _app().normalize_id(uid) if uid else '',
+    )
+    hit = _CHAR_GC_CACHE.get(cache_key)
+    if hit is not None:
+        return hit
+    out = _char_guaranteed_crit_uncached(cid, lc, vigor=vigor, cp_on=cp_on, uid=uid)
+    _CHAR_GC_CACHE[cache_key] = out
+    return out
+
+
+def _char_guaranteed_crit_uncached(cid, lc, *, vigor='super', cp_on=True, uid=None):
     """Guaranteed crit: passive ability, or Supercharged EX 2 at super vigor (e.g. Shinn).
 
     When ``uid`` is set, EX2 GC only counts if that EX detail's conditions match the unit.
@@ -1827,6 +1875,16 @@ def _pilot_affinity_weapon_crit(cid, uid, lc):
 
 @lru_cache(maxsize=8192)
 def _char_skill_crit_rate(cid, lc):
+    cache_key = (_app().normalize_id(cid), lc or 'EN')
+    hit = _CHAR_SKILL_CRIT_CACHE.get(cache_key)
+    if hit is not None:
+        return hit
+    out = _char_skill_crit_rate_uncached(cid, lc)
+    _CHAR_SKILL_CRIT_CACHE[cache_key] = out
+    return out
+
+
+def _char_skill_crit_rate_uncached(cid, lc):
     stat_mode = _msy_char_stat_mode(cid)
     rows = _msy_char_skill_rows(cid, lc)
     active_ids = _msy_auto_active_skill_ids(cid, lc)
@@ -5067,6 +5125,22 @@ def _pair_support_counter_atk_pct(uid, cid, lc):
     cid = A.normalize_id(cid)
     if not uid or not cid:
         return 0
+    cache_key = (uid, cid, lc or 'EN')
+    hit = _SAC_ATK_PCT_CACHE.get(cache_key)
+    if hit is not None:
+        return hit
+    out = _pair_support_counter_atk_pct_uncached(uid, cid, lc)
+    _SAC_ATK_PCT_CACHE[cache_key] = out
+    return out
+
+
+def _pair_support_counter_atk_pct_uncached(uid, cid, lc):
+    """Matching Support Attack/Counter MS ATK % for this unit×pilot (Support-type gates apply)."""
+    A = _app()
+    uid = A.normalize_id(uid)
+    cid = A.normalize_id(cid)
+    if not uid or not cid:
+        return 0
     total = 0
     for bab in _build_char_ac_calc(cid, lc):
         for src in _iter_char_ability_active(bab, cid):
@@ -6167,13 +6241,18 @@ def _bsp_find_ready_shard_dir(cache_key, source_path, min_rules):
             continue
         if int(manifest.get('bsp_rules_version') or 1) < int(min_rules):
             continue
+        published = os.path.normcase(shard_dir) == os.path.normcase(
+            os.path.join(_msy_app_root(), 'data', 'published', 'bsp_shards', _bsp_shard_dirname(cache_key))
+        )
+        # Published shards belong to the published monolith. A local persistent
+        # catalog can be a different size; matching that file used to skip the
+        # shipped shards and serve a stale extract instead.
+        check_path = _msy_published_path(cache_key) if published else source_path
         try:
-            st = os.stat(source_path)
+            st = os.stat(check_path)
         except OSError:
             # Published shards can still serve when the monolith is absent.
-            if os.path.normcase(shard_dir) != os.path.normcase(
-                os.path.join(_msy_app_root(), 'data', 'published', 'bsp_shards', _bsp_shard_dirname(cache_key))
-            ):
+            if not published:
                 continue
             st = None
         if st is not None:
@@ -6182,9 +6261,6 @@ def _bsp_find_ready_shard_dir(cache_key, source_path, min_rules):
             # the ~50MB monolith into a multi-GB RSS spike.
             if int(manifest.get('source_size') or 0) != int(st.st_size):
                 continue
-            published = os.path.normcase(shard_dir) == os.path.normcase(
-                os.path.join(_msy_app_root(), 'data', 'published', 'bsp_shards', _bsp_shard_dirname(cache_key))
-            )
             if not published and int(manifest.get('source_mtime_ns') or 0) != int(
                 getattr(st, 'st_mtime_ns', int(st.st_mtime * 1e9))
             ):
@@ -6993,16 +7069,27 @@ def _bsp_pilots_response(uid, pilots, *, source, def_tier, rank_mode, lc, kwargs
     mode = rank_mode or 'super_crit'
     store_n = int(_BSP_STORE_TOP_PILOTS)
     resync_cache = {}
+    # Published boards are the Top 10 source of truth. Recomputing every stored
+    # pair on the request path held the only worker for seconds and stalled
+    # /health, browse, and /domination. Keep published damages; refresh shards
+    # when the formula or MasterData moves.
+    live_resync = source != 'published_dc'
 
     def _sync_skills_on(rows):
+        copied = _bsp_copy_pilot_rows(rows)
+        if not live_resync:
+            return copied
         return _bsp_resync_pilot_rows(
-            uid, _bsp_copy_pilot_rows(rows), lc, def_tier, mode,
+            uid, copied, lc, def_tier, mode,
             active_skills=True, cache=resync_cache,
         )
 
     def _sync_skills_off(rows):
+        copied = _bsp_copy_pilot_rows(rows)
+        if not live_resync:
+            return copied
         return _bsp_resync_pilot_rows(
-            uid, _bsp_copy_pilot_rows(rows), lc, def_tier, mode,
+            uid, copied, lc, def_tier, mode,
             active_skills=False, cache=resync_cache,
         )
 
@@ -7549,56 +7636,6 @@ def unit_best_synergy_pilots_payload(unit_id, kwargs):
             pilots_support_off, _support_off_partial = [], False
             pilots_support_ur_off, _support_ur_off_partial = [], False
             pilots_support_no_ur_off, _support_no_ur_off_partial = [], False
-        # Overlay Max vs Supercharged damages from sibling metric boards (published_dc
-        # stores one vigor per board; SAC rows also skip python-lite resync).
-        _bsp_cross_fill_dmg_from_store(pilots, g_row.get('rankings') or row.get('rankings'))
-        _bsp_cross_fill_dmg_from_store(
-            pilots_no_ur, g_row.get('rankings_no_ur') or row.get('rankings_no_ur')
-        )
-        _bsp_cross_fill_dmg_from_store(
-            pilots_ur_only, g_row.get('rankings_ur_only') or row.get('rankings_ur_only')
-        )
-        _bsp_cross_fill_dmg_from_store(
-            pilots_no_shinn, g_row.get('rankings_no_shinn') or row.get('rankings_no_shinn')
-        )
-        _bsp_cross_fill_dmg_from_store(
-            pilots_same_role, g_row.get('rankings_same_role') or row.get('rankings_same_role')
-        )
-        _sac_sr_store = (
-            g_row.get('rankings_support_counter_support_role')
-            or row.get('rankings_support_counter_support_role')
-            or g_row.get('rankings_support_role')
-            or row.get('rankings_support_role')
-        )
-        _bsp_cross_fill_dmg_from_store(pilots_support_role, _sac_sr_store)
-        _bsp_cross_fill_dmg_from_store(
-            pilots_support_role_ur_only,
-            g_row.get('rankings_support_counter_support_role_ur_only')
-            or row.get('rankings_support_counter_support_role_ur_only')
-            or _sac_sr_store,
-        )
-        _bsp_cross_fill_dmg_from_store(
-            pilots_support_role_no_ur,
-            g_row.get('rankings_support_counter_support_role_no_ur')
-            or row.get('rankings_support_counter_support_role_no_ur')
-            or _sac_sr_store,
-        )
-        for _plist, _store in (
-            (pilots_support_counter, 'rankings_support_counter'),
-            (pilots_support_counter_no_ur, 'rankings_support_counter_no_ur'),
-            (pilots_support_counter_ur_only, 'rankings_support_counter_ur_only'),
-            (pilots_support_counter_same_role, 'rankings_support_counter_same_role'),
-            (pilots_support_counter_no_ur_same_role, 'rankings_support_counter_no_ur_same_role'),
-            (pilots_support_counter_ur_only_same_role, 'rankings_support_counter_ur_only_same_role'),
-            (pilots_no_active, 'rankings_no_active_skills'),
-            (pilots_support_off, 'rankings_no_active_skills_support_role'),
-            (pilots_support_ur_off, 'rankings_no_active_skills_support_role_ur_only'),
-            (pilots_support_no_ur_off, 'rankings_no_active_skills_support_role_no_ur'),
-            (pilots_same_off, 'rankings_no_active_skills_same_role'),
-        ):
-            _bsp_cross_fill_dmg_from_store(
-                _plist, g_row.get(_store) or row.get(_store)
-            )
         def_block = (g_row.get('rankings_defender') or row.get('rankings_defender') or {})
         pilots_defender = list((def_block.get('defender') or {}).get('pilots') or [])
         pilots_defender_off = list(
@@ -7608,7 +7645,10 @@ def unit_best_synergy_pilots_payload(unit_id, kwargs):
         defender_off_partial = (
             _unit_is_defense_role(uid) and len(pilots_defender_off) < _BSP_UI_DEFENDER_TOP
         )
-        return _bsp_pilots_response(
+        # Rank and clamp on this mode's own damages first. Cross-fill writes the
+        # high-vigor hit into normal_dmg; sanitizing after that used to replace a
+        # 0% crit Supercharged score with the weaker high-vigor number.
+        out = _bsp_pilots_response(
             uid, pilots, source='published_dc', def_tier=def_tier,
             rank_mode=mode, lc=lc, kwargs=kwargs,
             pilots_no_ur=pilots_no_ur,
@@ -7648,6 +7688,57 @@ def unit_best_synergy_pilots_payload(unit_id, kwargs):
             defender_partial=defender_partial,
             defender_no_skills_partial=defender_off_partial,
         )
+        # Overlay Max vs Supercharged damages from sibling metric boards after the
+        # mode score is already ranked. published_dc stores one vigor per board.
+        _sac_sr_store = (
+            g_row.get('rankings_support_counter_support_role')
+            or row.get('rankings_support_counter_support_role')
+            or g_row.get('rankings_support_role')
+            or row.get('rankings_support_role')
+        )
+        _bsp_cross_fill_dmg_from_store(out.get('pilots'), g_row.get('rankings') or row.get('rankings'))
+        _bsp_cross_fill_dmg_from_store(
+            out.get('pilots_no_ur'), g_row.get('rankings_no_ur') or row.get('rankings_no_ur')
+        )
+        _bsp_cross_fill_dmg_from_store(
+            out.get('pilots_ur_only'), g_row.get('rankings_ur_only') or row.get('rankings_ur_only')
+        )
+        _bsp_cross_fill_dmg_from_store(
+            out.get('pilots_no_shinn'), g_row.get('rankings_no_shinn') or row.get('rankings_no_shinn')
+        )
+        _bsp_cross_fill_dmg_from_store(
+            out.get('pilots_same_role'), g_row.get('rankings_same_role') or row.get('rankings_same_role')
+        )
+        _bsp_cross_fill_dmg_from_store(out.get('pilots_support_role'), _sac_sr_store)
+        _bsp_cross_fill_dmg_from_store(
+            out.get('pilots_support_role_ur_only'),
+            g_row.get('rankings_support_counter_support_role_ur_only')
+            or row.get('rankings_support_counter_support_role_ur_only')
+            or _sac_sr_store,
+        )
+        _bsp_cross_fill_dmg_from_store(
+            out.get('pilots_support_role_no_ur'),
+            g_row.get('rankings_support_counter_support_role_no_ur')
+            or row.get('rankings_support_counter_support_role_no_ur')
+            or _sac_sr_store,
+        )
+        for _key, _store in (
+            ('pilots_support_counter', 'rankings_support_counter'),
+            ('pilots_support_counter_no_ur', 'rankings_support_counter_no_ur'),
+            ('pilots_support_counter_ur_only', 'rankings_support_counter_ur_only'),
+            ('pilots_support_counter_same_role', 'rankings_support_counter_same_role'),
+            ('pilots_support_counter_no_ur_same_role', 'rankings_support_counter_no_ur_same_role'),
+            ('pilots_support_counter_ur_only_same_role', 'rankings_support_counter_ur_only_same_role'),
+            ('pilots_no_active_skills', 'rankings_no_active_skills'),
+            ('pilots_support_role_no_active_skills', 'rankings_no_active_skills_support_role'),
+            ('pilots_support_role_ur_only_no_active_skills', 'rankings_no_active_skills_support_role_ur_only'),
+            ('pilots_support_role_no_ur_no_active_skills', 'rankings_no_active_skills_support_role_no_ur'),
+            ('pilots_same_role_no_active_skills', 'rankings_no_active_skills_same_role'),
+        ):
+            _bsp_cross_fill_dmg_from_store(
+                out.get(_key), g_row.get(_store) or row.get(_store)
+            )
+        return out
 
     # Prefer published /cal BSP cache for the MAIN list (real calculator).
     # v15 rankings_no_ur / rankings_no_shinn were polluted by python-lite — reject those.
@@ -7942,14 +8033,22 @@ def _entity_brief_unit(uid, lc, role_filter=None):
     }
 
 
+_BSP_CHAR_BRIEF_CACHE = {}
+_BSP_CHAR_BRIEF_CACHE_MAX = 8000
+
+
 def _entity_brief_char(cid, lc):
     A = _app()
     cid = A.normalize_id(cid)
+    key = (cid, lc or 'EN')
+    hit = _BSP_CHAR_BRIEF_CACHE.get(key)
+    if hit is not None:
+        return dict(hit)
     info = A.char_info_map.get(cid) or {}
     ri = str(info.get('rarity', '1'))
     portrait = A.find_portrait(info.get('resource_ids', []), cid, 'images/portraits')
     thum = A.find_list_thumb(info.get('resource_ids', []), cid, 'images/portraits') or portrait
-    return {
+    brief = {
         'id': cid,
         'name': _resolve_char_name(cid, lc),
         'thum': thum or '',
@@ -7961,6 +8060,10 @@ def _entity_brief_char(cid, lc):
         'role_id': str(info.get('role', '0')),
         'role_icon': A.ROLE_ICON_MAP.get(str(info.get('role', '0')), ''),
     }
+    if len(_BSP_CHAR_BRIEF_CACHE) >= _BSP_CHAR_BRIEF_CACHE_MAX:
+        _BSP_CHAR_BRIEF_CACHE.clear()
+    _BSP_CHAR_BRIEF_CACHE[key] = brief
+    return dict(brief)
 
 
 def _weapon_elem_label(uid, lc):

@@ -1685,6 +1685,11 @@
     var gc = !!(pilot.guaranteed_crit || cr >= 100);
     var canCrit = gc || cr > 0;
     if ((mode === 'super_crit' || mode === 'crit') && !canCrit) {
+      // Published boards store this vigor's non-crit hit in the mode field.
+      // Cross-fill then writes the high-vigor board into normal_dmg, so ranking
+      // a 0% crit Supercharged row by normal_dmg drops the Supercharged score.
+      var modeDmg = parseFloat(pilot[field] != null ? pilot[field] : 0) || 0;
+      if (modeDmg > 0) return modeDmg;
       return pilot.normal_dmg || pilot.score || 0;
     }
     return pilot[field] || pilot.peak_dmg || pilot.score || pilot.max_damage || 0;
