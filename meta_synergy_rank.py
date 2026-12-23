@@ -6170,11 +6170,25 @@ def _bsp_find_ready_shard_dir(cache_key, source_path, min_rules):
         try:
             st = os.stat(source_path)
         except OSError:
-            continue
-        if int(manifest.get('source_mtime_ns') or 0) != int(getattr(st, 'st_mtime_ns', int(st.st_mtime * 1e9))):
-            continue
-        if int(manifest.get('source_size') or 0) != int(st.st_size):
-            continue
+            # Published shards can still serve when the monolith is absent.
+            if os.path.normcase(shard_dir) != os.path.normcase(
+                os.path.join(_msy_app_root(), 'data', 'published', 'bsp_shards', _bsp_shard_dirname(cache_key))
+            ):
+                continue
+            st = None
+        if st is not None:
+            # Size is stable across deploy checkouts. mtime is not: Railway/git
+            # rewrite timestamps, which used to reject shipped shards and reload
+            # the ~50MB monolith into a multi-GB RSS spike.
+            if int(manifest.get('source_size') or 0) != int(st.st_size):
+                continue
+            published = os.path.normcase(shard_dir) == os.path.normcase(
+                os.path.join(_msy_app_root(), 'data', 'published', 'bsp_shards', _bsp_shard_dirname(cache_key))
+            )
+            if not published and int(manifest.get('source_mtime_ns') or 0) != int(
+                getattr(st, 'st_mtime_ns', int(st.st_mtime * 1e9))
+            ):
+                continue
         uids = manifest.get('unit_ids') or []
         if len(uids) < 100:
             continue
