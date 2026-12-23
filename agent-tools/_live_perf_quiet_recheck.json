@@ -1,0 +1,682 @@
+{
+  "at": "2026-12-24 01:50:02",
+  "quiet": false,
+  "health_wait": [
+    {
+      "ms": 332,
+      "rss_mb": 934.6,
+      "band": "mid",
+      "rpm": 143,
+      "workers": 1
+    },
+    {
+      "ms": 290,
+      "rss_mb": 935.7,
+      "band": "mid",
+      "rpm": 141,
+      "workers": 1
+    },
+    {
+      "ms": 401,
+      "rss_mb": 935.7,
+      "band": "mid",
+      "rpm": 138,
+      "workers": 1
+    },
+    {
+      "ms": 487,
+      "rss_mb": 935.7,
+      "band": "mid",
+      "rpm": 136,
+      "workers": 1
+    },
+    {
+      "ms": 416,
+      "rss_mb": 935.7,
+      "band": "mid",
+      "rpm": 132,
+      "workers": 1
+    },
+    {
+      "ms": 452,
+      "rss_mb": 937.9,
+      "band": "mid",
+      "rpm": 138,
+      "workers": 1
+    },
+    {
+      "ms": 450,
+      "rss_mb": 937.9,
+      "band": "mid",
+      "rpm": 139,
+      "workers": 1
+    },
+    {
+      "ms": 342,
+      "rss_mb": 937.9,
+      "band": "mid",
+      "rpm": 139,
+      "workers": 1
+    },
+    {
+      "ms": 499,
+      "rss_mb": 937.9,
+      "band": "mid",
+      "rpm": 141,
+      "workers": 1
+    },
+    {
+      "ms": 431,
+      "rss_mb": 937.9,
+      "band": "mid",
+      "rpm": 144,
+      "workers": 1
+    },
+    {
+      "ms": 277,
+      "rss_mb": 937.9,
+      "band": "mid",
+      "rpm": 145,
+      "workers": 1
+    },
+    {
+      "ms": 286,
+      "rss_mb": 937.9,
+      "band": "mid",
+      "rpm": 137,
+      "workers": 1
+    },
+    {
+      "ms": 262,
+      "rss_mb": 937.9,
+      "band": "mid",
+      "rpm": 125,
+      "workers": 1
+    },
+    {
+      "ms": 291,
+      "rss_mb": 937.9,
+      "band": "mid",
+      "rpm": 127,
+      "workers": 1
+    },
+    {
+      "ms": 259,
+      "rss_mb": 937.9,
+      "band": "mid",
+      "rpm": 123,
+      "workers": 1
+    },
+    {
+      "ms": 251,
+      "rss_mb": 937.9,
+      "band": "mid",
+      "rpm": 115,
+      "workers": 1
+    },
+    {
+      "ms": 273,
+      "rss_mb": 937.9,
+      "band": "mid",
+      "rpm": 124,
+      "workers": 1
+    },
+    {
+      "ms": 274,
+      "rss_mb": 937.9,
+      "band": "mid",
+      "rpm": 128,
+      "workers": 1
+    }
+  ],
+  "health": {
+    "ms": 318,
+    "rss_mb": 937.9,
+    "band": "mid",
+    "rpm": 126,
+    "workers": 1,
+    "pair_len": 0,
+    "bsp_group_lru": 34,
+    "booting": false,
+    "ok": true,
+    "commit": null
+  },
+  "first": [
+    {
+      "path": "/",
+      "ms": 315,
+      "status": 200,
+      "wire": 53594,
+      "body": 291439,
+      "cache": "private, no-store",
+      "etag": false
+    },
+    {
+      "path": "/api/characters?lang=EN",
+      "ms": 278,
+      "status": 200,
+      "wire": 4569,
+      "body": 44385,
+      "cache": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+      "etag": true
+    },
+    {
+      "path": "/api/units?lang=EN",
+      "ms": 281,
+      "status": 200,
+      "wire": 11095,
+      "body": 133750,
+      "cache": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+      "etag": true
+    },
+    {
+      "path": "/api/banner_timeline?lang=EN",
+      "ms": 279,
+      "status": 200,
+      "wire": 43570,
+      "body": 719827,
+      "cache": "public, max-age=1800, s-maxage=1800, stale-while-revalidate=86400",
+      "etag": true
+    },
+    {
+      "path": "/api/whats_new?lang=EN",
+      "ms": 353,
+      "status": 200,
+      "wire": 36838,
+      "body": 321655,
+      "cache": "public, max-age=300, s-maxage=300, stale-while-revalidate=86400",
+      "etag": true
+    },
+    {
+      "path": "/api/unit/1001000150?lang=EN",
+      "ms": 276,
+      "status": 200,
+      "wire": 3026,
+      "body": 27891,
+      "cache": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+      "etag": true
+    },
+    {
+      "path": "/api/character/1001000100?lang=EN",
+      "ms": 260,
+      "status": 200,
+      "wire": 1667,
+      "body": 8148,
+      "cache": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+      "etag": true
+    },
+    {
+      "path": "/api/unit/1013001400/best_synergy_pilots?lang=EN&lb_tier=3&def_tier=3&rank_mode=super_crit&top_pilots=10&all_modes=1",
+      "ms": 564,
+      "status": 200,
+      "wire": 89648,
+      "body": 1545460,
+      "cache": "public, max-age=0, must-revalidate",
+      "etag": true,
+      "source": "published_dc",
+      "n": 10,
+      "keys": [
+        "def_tier",
+        "defender_no_skills_partial",
+        "defender_note",
+        "defender_partial",
+        "eligible",
+        "is_defense_unit",
+        "is_support_unit",
+        "max_damage",
+        "modes",
+        "no_active_skills_partial",
+        "no_shinn_partial",
+        "no_ur_partial",
+        "pilots",
+        "pilots_defender",
+        "pilots_defender_no_skills",
+        "pilots_no_active_skills",
+        "pilots_no_shinn",
+        "pilots_no_shinn_no_active_skills",
+        "pilots_no_ur",
+        "pilots_no_ur_no_active_skills",
+        "pilots_same_role",
+        "pilots_same_role_no_active_skills",
+        "pilots_support_counter",
+        "pilots_support_counter_no_ur",
+        "pilots_support_counter_no_ur_same_role",
+        "pilots_support_counter_same_role",
+        "pilots_support_counter_ur_only",
+        "pilots_support_counter_ur_only_same_role",
+        "pilots_support_role",
+        "pilots_support_role_no_active_skills",
+        "pilots_support_role_no_ur",
+        "pilots_support_role_no_ur_no_active_skills",
+        "pilots_support_role_ur_only",
+        "pilots_support_role_ur_only_no_active_skills",
+        "pilots_ur_only",
+        "pilots_ur_only_no_active_skills",
+        "rank_mode",
+        "same_role_partial",
+        "source",
+        "support_counter_no_ur_partial",
+        "support_counter_no_ur_same_role_partial",
+        "support_counter_partial",
+        "support_counter_same_role_partial",
+        "support_counter_ur_only_partial",
+        "support_counter_ur_only_same_role_partial",
+        "support_role_no_ur_partial",
+        "support_role_partial",
+        "support_role_ur_only_partial",
+        "unit_id",
+        "ur_only_partial",
+        "weapon_info"
+      ],
+      "top_bytes": [
+        [
+          "modes",
+          1159027
+        ],
+        [
+          "pilots_ur_only",
+          25050
+        ],
+        [
+          "pilots_ur_only_no_active_skills",
+          25050
+        ],
+        [
+          "pilots_support_counter_no_ur",
+          24818
+        ],
+        [
+          "pilots_no_shinn",
+          24578
+        ],
+        [
+          "pilots_no_shinn_no_active_skills",
+          24578
+        ],
+        [
+          "pilots_support_counter",
+          24570
+        ],
+        [
+          "pilots_support_counter_ur_only",
+          24508
+        ]
+      ],
+      "mode_type": "dict"
+    },
+    {
+      "path": "/api/unit/1001000150/best_synergy_pilots?lang=EN&lb_tier=3&def_tier=3&rank_mode=super_crit&top_pilots=10&all_modes=1",
+      "ms": 297,
+      "status": 200,
+      "wire": 95265,
+      "body": 1564091,
+      "cache": "public, max-age=0, must-revalidate",
+      "etag": true,
+      "source": "published_dc",
+      "n": 10,
+      "keys": [
+        "def_tier",
+        "defender_no_skills_partial",
+        "defender_note",
+        "defender_partial",
+        "eligible",
+        "is_defense_unit",
+        "is_support_unit",
+        "max_damage",
+        "modes",
+        "no_active_skills_partial",
+        "no_shinn_partial",
+        "no_ur_partial",
+        "pilots",
+        "pilots_defender",
+        "pilots_defender_no_skills",
+        "pilots_no_active_skills",
+        "pilots_no_shinn",
+        "pilots_no_shinn_no_active_skills",
+        "pilots_no_ur",
+        "pilots_no_ur_no_active_skills",
+        "pilots_same_role",
+        "pilots_same_role_no_active_skills",
+        "pilots_support_counter",
+        "pilots_support_counter_no_ur",
+        "pilots_support_counter_no_ur_same_role",
+        "pilots_support_counter_same_role",
+        "pilots_support_counter_ur_only",
+        "pilots_support_counter_ur_only_same_role",
+        "pilots_support_role",
+        "pilots_support_role_no_active_skills",
+        "pilots_support_role_no_ur",
+        "pilots_support_role_no_ur_no_active_skills",
+        "pilots_support_role_ur_only",
+        "pilots_support_role_ur_only_no_active_skills",
+        "pilots_ur_only",
+        "pilots_ur_only_no_active_skills",
+        "rank_mode",
+        "same_role_partial",
+        "source",
+        "support_counter_no_ur_partial",
+        "support_counter_no_ur_same_role_partial",
+        "support_counter_partial",
+        "support_counter_same_role_partial",
+        "support_counter_ur_only_partial",
+        "support_counter_ur_only_same_role_partial",
+        "support_role_no_ur_partial",
+        "support_role_partial",
+        "support_role_ur_only_partial",
+        "unit_id",
+        "ur_only_partial",
+        "weapon_info"
+      ],
+      "top_bytes": [
+        [
+          "modes",
+          1170746
+        ],
+        [
+          "pilots_support_counter",
+          26156
+        ],
+        [
+          "pilots_support_counter_no_ur",
+          25866
+        ],
+        [
+          "pilots_no_shinn",
+          25575
+        ],
+        [
+          "pilots_no_shinn_no_active_skills",
+          25575
+        ],
+        [
+          "pilots_no_ur",
+          25325
+        ],
+        [
+          "pilots_no_ur_no_active_skills",
+          25325
+        ],
+        [
+          "pilots_support_counter_ur_only",
+          24113
+        ]
+      ],
+      "mode_type": "dict"
+    },
+    {
+      "path": "/api/sp_investment?lang=EN",
+      "ms": 409,
+      "status": 200,
+      "wire": 791881,
+      "body": 10823436,
+      "cache": "public, max-age=300, s-maxage=300, stale-while-revalidate=86400",
+      "etag": true
+    },
+    {
+      "path": "/api/tag_matrix?lang=EN",
+      "ms": 308,
+      "status": 200,
+      "wire": 147440,
+      "body": 1765610,
+      "cache": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+      "etag": true
+    },
+    {
+      "path": "/api/debuff_matrix?lang=EN",
+      "ms": 316,
+      "status": 200,
+      "wire": 175239,
+      "body": 2938040,
+      "cache": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+      "etag": true
+    },
+    {
+      "path": "/domination",
+      "ms": 272,
+      "status": 200,
+      "wire": 53602,
+      "body": 291519,
+      "cache": "private, no-store",
+      "etag": false
+    },
+    {
+      "path": "/api/domination?lang=EN",
+      "ms": 274,
+      "status": 200,
+      "wire": 2697,
+      "body": 49481,
+      "cache": "private, max-age=120",
+      "etag": false
+    },
+    {
+      "path": "/domination/93010304",
+      "ms": 293,
+      "status": 200,
+      "wire": 53602,
+      "body": 291591,
+      "cache": "private, no-store",
+      "etag": false
+    },
+    {
+      "path": "/api/domination/stage/93010304?lang=EN",
+      "ms": 279,
+      "status": 200,
+      "wire": 1029,
+      "body": 2367,
+      "cache": "private, max-age=15",
+      "etag": false
+    },
+    {
+      "path": "/static/js/app.min.js",
+      "ms": 481,
+      "status": 200,
+      "wire": 535625,
+      "body": 2213069,
+      "cache": "public, max-age=31536000, immutable",
+      "etag": true
+    },
+    {
+      "path": "/static/css/app_shell_bundle.min.css",
+      "ms": 333,
+      "status": 200,
+      "wire": 124072,
+      "body": 740125,
+      "cache": "public, max-age=31536000, immutable",
+      "etag": true
+    }
+  ],
+  "warm": [
+    {
+      "path": "/",
+      "ms": 272,
+      "status": 200,
+      "wire": 53594,
+      "body": 291439,
+      "cache": "private, no-store",
+      "etag": false,
+      "conditional": false
+    },
+    {
+      "path": "/api/characters?lang=EN",
+      "ms": 264,
+      "status": 304,
+      "wire": 0,
+      "body": 0,
+      "cache": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+      "etag": true,
+      "conditional": true
+    },
+    {
+      "path": "/api/units?lang=EN",
+      "ms": 252,
+      "status": 304,
+      "wire": 0,
+      "body": 0,
+      "cache": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+      "etag": true,
+      "conditional": true
+    },
+    {
+      "path": "/api/banner_timeline?lang=EN",
+      "ms": 259,
+      "status": 304,
+      "wire": 0,
+      "body": 0,
+      "cache": "public, max-age=1800, s-maxage=1800, stale-while-revalidate=86400",
+      "etag": true,
+      "conditional": true
+    },
+    {
+      "path": "/api/whats_new?lang=EN",
+      "ms": 267,
+      "status": 304,
+      "wire": 0,
+      "body": 0,
+      "cache": "public, max-age=300, s-maxage=300, stale-while-revalidate=86400",
+      "etag": true,
+      "conditional": true
+    },
+    {
+      "path": "/api/unit/1001000150?lang=EN",
+      "ms": 261,
+      "status": 304,
+      "wire": 0,
+      "body": 0,
+      "cache": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+      "etag": true,
+      "conditional": true
+    },
+    {
+      "path": "/api/character/1001000100?lang=EN",
+      "ms": 262,
+      "status": 304,
+      "wire": 0,
+      "body": 0,
+      "cache": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+      "etag": true,
+      "conditional": true
+    },
+    {
+      "path": "/api/unit/1013001400/best_synergy_pilots?lang=EN&lb_tier=3&def_tier=3&rank_mode=super_crit&top_pilots=10&all_modes=1",
+      "ms": 285,
+      "status": 304,
+      "wire": 0,
+      "body": 0,
+      "cache": "public, max-age=0, must-revalidate",
+      "etag": true,
+      "conditional": true
+    },
+    {
+      "path": "/api/unit/1001000150/best_synergy_pilots?lang=EN&lb_tier=3&def_tier=3&rank_mode=super_crit&top_pilots=10&all_modes=1",
+      "ms": 335,
+      "status": 304,
+      "wire": 0,
+      "body": 0,
+      "cache": "public, max-age=0, must-revalidate",
+      "etag": true,
+      "conditional": true
+    },
+    {
+      "path": "/api/sp_investment?lang=EN",
+      "ms": 291,
+      "status": 304,
+      "wire": 0,
+      "body": 0,
+      "cache": "public, max-age=300, s-maxage=300, stale-while-revalidate=86400",
+      "etag": true,
+      "conditional": true
+    },
+    {
+      "path": "/api/tag_matrix?lang=EN",
+      "ms": 317,
+      "status": 304,
+      "wire": 0,
+      "body": 0,
+      "cache": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+      "etag": true,
+      "conditional": true
+    },
+    {
+      "path": "/api/debuff_matrix?lang=EN",
+      "ms": 284,
+      "status": 304,
+      "wire": 0,
+      "body": 0,
+      "cache": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+      "etag": true,
+      "conditional": true
+    },
+    {
+      "path": "/domination",
+      "ms": 868,
+      "status": 200,
+      "wire": 53493,
+      "body": 291519,
+      "cache": "private, no-store",
+      "etag": false,
+      "conditional": false
+    },
+    {
+      "path": "/api/domination?lang=EN",
+      "ms": 333,
+      "status": 200,
+      "wire": 2697,
+      "body": 49481,
+      "cache": "private, max-age=120",
+      "etag": false,
+      "conditional": false
+    },
+    {
+      "path": "/domination/93010304",
+      "ms": 1375,
+      "status": 200,
+      "wire": 53611,
+      "body": 291591,
+      "cache": "private, no-store",
+      "etag": false,
+      "conditional": false
+    },
+    {
+      "path": "/api/domination/stage/93010304?lang=EN",
+      "ms": 489,
+      "status": 200,
+      "wire": 1029,
+      "body": 2367,
+      "cache": "private, max-age=15",
+      "etag": false,
+      "conditional": false
+    },
+    {
+      "path": "/static/js/app.min.js",
+      "ms": 386,
+      "status": 304,
+      "wire": 0,
+      "body": 0,
+      "cache": "public, max-age=31536000, immutable",
+      "etag": true,
+      "conditional": true
+    },
+    {
+      "path": "/static/css/app_shell_bundle.min.css",
+      "ms": 380,
+      "status": 304,
+      "wire": 0,
+      "body": 0,
+      "cache": "public, max-age=31536000, immutable",
+      "etag": true,
+      "conditional": true
+    }
+  ],
+  "health_after": {
+    "ms": 838,
+    "rss_mb": 946.5,
+    "band": "mid",
+    "rpm": 145,
+    "workers": 1,
+    "pair_len": 0,
+    "bsp_group_lru": 36,
+    "booting": false,
+    "ok": true,
+    "commit": null
+  }
+}

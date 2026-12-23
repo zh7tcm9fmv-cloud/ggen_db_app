@@ -1,0 +1,337 @@
+{
+  "first": [
+    {
+      "path": "/health",
+      "ms": 1892,
+      "status": 200,
+      "wire": 814,
+      "body": 1928,
+      "enc": "gzip",
+      "etag": false,
+      "cache": "",
+      "rss": 869.3,
+      "band": "mid",
+      "rpm": 122
+    },
+    {
+      "path": "/",
+      "ms": 3007,
+      "status": 200,
+      "wire": 53593,
+      "body": 291439,
+      "enc": "gzip",
+      "etag": false,
+      "cache": "private, no-store"
+    },
+    {
+      "path": "/api/characters?lang=EN",
+      "ms": 10608,
+      "status": 200,
+      "wire": 4569,
+      "body": 44385,
+      "enc": "gzip",
+      "etag": true,
+      "cache": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400"
+    },
+    {
+      "path": "/api/units?lang=EN",
+      "ms": 3935,
+      "status": 200,
+      "wire": 11095,
+      "body": 133750,
+      "enc": "gzip",
+      "etag": true,
+      "cache": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400"
+    },
+    {
+      "path": "/api/banner_timeline?lang=EN",
+      "ms": 1758,
+      "status": 200,
+      "wire": 43570,
+      "body": 719827,
+      "enc": "gzip",
+      "etag": true,
+      "cache": "public, max-age=1800, s-maxage=1800, stale-while-revalidate=86400"
+    },
+    {
+      "path": "/api/whats_new?lang=EN",
+      "ms": 2514,
+      "status": 200,
+      "wire": 36838,
+      "body": 321655,
+      "enc": "gzip",
+      "etag": true,
+      "cache": "public, max-age=300, s-maxage=300, stale-while-revalidate=86400"
+    },
+    {
+      "path": "/api/unit/1001000150?lang=EN",
+      "ms": 1431,
+      "status": 200,
+      "wire": 3026,
+      "body": 27891,
+      "enc": "gzip",
+      "etag": true,
+      "cache": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400"
+    },
+    {
+      "path": "/api/character/1001000100?lang=EN",
+      "ms": 2813,
+      "status": 200,
+      "wire": 1667,
+      "body": 8148,
+      "enc": "gzip",
+      "etag": true,
+      "cache": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400"
+    },
+    {
+      "path": "/api/unit/1001000150/best_synergy_pilots?lang=EN",
+      "ms": 8040,
+      "status": 200,
+      "wire": 95265,
+      "body": 1564091,
+      "enc": "gzip",
+      "etag": true,
+      "cache": "public, max-age=0, must-revalidate",
+      "source": "published_dc",
+      "n": 10
+    },
+    {
+      "path": "/api/sp_investment?lang=EN",
+      "ms": 1746,
+      "status": 200,
+      "wire": 791881,
+      "body": 10823436,
+      "enc": "gzip",
+      "etag": true,
+      "cache": "public, max-age=300, s-maxage=300, stale-while-revalidate=86400"
+    },
+    {
+      "path": "/domination",
+      "ms": 1527,
+      "status": 200,
+      "wire": 53591,
+      "body": 291519,
+      "enc": "gzip",
+      "etag": false,
+      "cache": "private, no-store"
+    },
+    {
+      "path": "/api/domination?lang=EN",
+      "ms": 1862,
+      "status": 200,
+      "wire": 2697,
+      "body": 49481,
+      "enc": "gzip",
+      "etag": false,
+      "cache": "private, max-age=120"
+    },
+    {
+      "path": "/domination/93010304",
+      "ms": 710,
+      "status": 200,
+      "wire": 53608,
+      "body": 291591,
+      "enc": "gzip",
+      "etag": false,
+      "cache": "private, no-store"
+    },
+    {
+      "path": "/api/domination/stage/93010304?lang=EN",
+      "ms": 265,
+      "status": 200,
+      "wire": 1029,
+      "body": 2367,
+      "enc": "gzip",
+      "etag": false,
+      "cache": "private, max-age=15"
+    },
+    {
+      "path": "/static/js/app.min.js",
+      "ms": 493,
+      "status": 200,
+      "wire": 535625,
+      "body": 2213069,
+      "enc": "gzip",
+      "etag": true,
+      "cache": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "/static/css/app_shell_bundle.min.css",
+      "ms": 346,
+      "status": 200,
+      "wire": 124072,
+      "body": 740125,
+      "enc": "gzip",
+      "etag": true,
+      "cache": "public, max-age=31536000, immutable"
+    }
+  ],
+  "warm": [
+    {
+      "path": "/health",
+      "ms": 256,
+      "status": 200,
+      "wire": 800,
+      "body": 1905,
+      "enc": "gzip",
+      "etag": false,
+      "cache": "",
+      "rss": 913.8,
+      "band": "mid",
+      "rpm": 144
+    },
+    {
+      "path": "/",
+      "ms": 287,
+      "status": 200,
+      "wire": 53595,
+      "body": 291439,
+      "enc": "gzip",
+      "etag": false,
+      "cache": "private, no-store"
+    },
+    {
+      "path": "/api/characters?lang=EN",
+      "ms": 266,
+      "status": 200,
+      "wire": 4569,
+      "body": 44385,
+      "enc": "gzip",
+      "etag": true,
+      "cache": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400"
+    },
+    {
+      "path": "/api/units?lang=EN",
+      "ms": 272,
+      "status": 200,
+      "wire": 11095,
+      "body": 133750,
+      "enc": "gzip",
+      "etag": true,
+      "cache": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400"
+    },
+    {
+      "path": "/api/banner_timeline?lang=EN",
+      "ms": 277,
+      "status": 200,
+      "wire": 43570,
+      "body": 719827,
+      "enc": "gzip",
+      "etag": true,
+      "cache": "public, max-age=1800, s-maxage=1800, stale-while-revalidate=86400"
+    },
+    {
+      "path": "/api/whats_new?lang=EN",
+      "ms": 281,
+      "status": 200,
+      "wire": 36838,
+      "body": 321655,
+      "enc": "gzip",
+      "etag": true,
+      "cache": "public, max-age=300, s-maxage=300, stale-while-revalidate=86400"
+    },
+    {
+      "path": "/api/unit/1001000150?lang=EN",
+      "ms": 259,
+      "status": 200,
+      "wire": 3026,
+      "body": 27891,
+      "enc": "gzip",
+      "etag": true,
+      "cache": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400"
+    },
+    {
+      "path": "/api/character/1001000100?lang=EN",
+      "ms": 287,
+      "status": 200,
+      "wire": 1667,
+      "body": 8148,
+      "enc": "gzip",
+      "etag": true,
+      "cache": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400"
+    },
+    {
+      "path": "/api/unit/1001000150/best_synergy_pilots?lang=EN",
+      "ms": 418,
+      "status": 200,
+      "wire": 95265,
+      "body": 1564091,
+      "enc": "gzip",
+      "etag": true,
+      "cache": "public, max-age=0, must-revalidate",
+      "source": "published_dc",
+      "n": 10
+    },
+    {
+      "path": "/api/sp_investment?lang=EN",
+      "ms": 405,
+      "status": 200,
+      "wire": 791881,
+      "body": 10823436,
+      "enc": "gzip",
+      "etag": true,
+      "cache": "public, max-age=300, s-maxage=300, stale-while-revalidate=86400"
+    },
+    {
+      "path": "/domination",
+      "ms": 868,
+      "status": 200,
+      "wire": 53589,
+      "body": 291519,
+      "enc": "gzip",
+      "etag": false,
+      "cache": "private, no-store"
+    },
+    {
+      "path": "/api/domination?lang=EN",
+      "ms": 344,
+      "status": 200,
+      "wire": 2697,
+      "body": 49481,
+      "enc": "gzip",
+      "etag": false,
+      "cache": "private, max-age=120"
+    },
+    {
+      "path": "/domination/93010304",
+      "ms": 858,
+      "status": 200,
+      "wire": 53601,
+      "body": 291591,
+      "enc": "gzip",
+      "etag": false,
+      "cache": "private, no-store"
+    },
+    {
+      "path": "/api/domination/stage/93010304?lang=EN",
+      "ms": 522,
+      "status": 200,
+      "wire": 1029,
+      "body": 2367,
+      "enc": "gzip",
+      "etag": false,
+      "cache": "private, max-age=15"
+    },
+    {
+      "path": "/static/js/app.min.js",
+      "ms": 11767,
+      "status": 200,
+      "wire": 535625,
+      "body": 2213069,
+      "enc": "gzip",
+      "etag": true,
+      "cache": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "/static/css/app_shell_bundle.min.css",
+      "ms": 422,
+      "status": 200,
+      "wire": 124072,
+      "body": 740125,
+      "enc": "gzip",
+      "etag": true,
+      "cache": "public, max-age=31536000, immutable"
+    }
+  ],
+  "at": "2026-12-24 01:48:53"
+}

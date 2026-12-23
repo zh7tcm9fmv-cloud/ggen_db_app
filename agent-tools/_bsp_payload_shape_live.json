@@ -1,0 +1,166 @@
+{
+  "all_modes": {
+    "ms": 7955,
+    "wire": 89648,
+    "body": 1545460,
+    "source": "published_dc",
+    "n_pilots": 10,
+    "mode_sizes": {
+      "super_crit": 386424,
+      "crit": 386048,
+      "normal": 386522
+    },
+    "top_list_bytes": {
+      "modes": 1159027,
+      "pilots_ur_only": 25050,
+      "pilots_ur_only_no_active_skills": 25050,
+      "pilots_support_counter_no_ur": 24818,
+      "pilots_no_shinn": 24578,
+      "pilots_no_shinn_no_active_skills": 24578,
+      "pilots_support_counter": 24570,
+      "pilots_support_counter_ur_only": 24508,
+      "pilots_no_ur": 24277,
+      "pilots_no_ur_no_active_skills": 24277,
+      "pilots_support_counter_same_role": 23394,
+      "pilots_same_role": 21418
+    },
+    "pilot0_keys": [
+      "active_skills",
+      "active_skills_on",
+      "char",
+      "char_atk",
+      "crit_dmg",
+      "crit_rate",
+      "dmg_dealt_passive_pct",
+      "dmg_dealt_pct",
+      "expected_dmg",
+      "formula_stat",
+      "guaranteed_crit",
+      "normal_dmg",
+      "pair_ok",
+      "peak_dmg",
+      "rank",
+      "score",
+      "super_crit_dmg",
+      "vigor",
+      "vigor_dmg_pct"
+    ],
+    "pilot_field_bytes": [
+      [
+        "char",
+        5312
+      ],
+      [
+        "active_skills",
+        3826
+      ],
+      [
+        "char.role_icon",
+        1091
+      ],
+      [
+        "char.rarity_icon",
+        940
+      ],
+      [
+        "char.thum",
+        910
+      ],
+      [
+        "char.portrait",
+        880
+      ],
+      [
+        "char.name",
+        137
+      ],
+      [
+        "char.id",
+        120
+      ]
+    ],
+    "modes_equals_top": true
+  },
+  "one_mode": {
+    "ms": 3459,
+    "wire": 89648,
+    "body": 1545460,
+    "source": "published_dc",
+    "n_pilots": 10,
+    "mode_sizes": {
+      "super_crit": 386424,
+      "crit": 386048,
+      "normal": 386522
+    },
+    "top_list_bytes": {
+      "modes": 1159027,
+      "pilots_ur_only": 25050,
+      "pilots_ur_only_no_active_skills": 25050,
+      "pilots_support_counter_no_ur": 24818,
+      "pilots_no_shinn": 24578,
+      "pilots_no_shinn_no_active_skills": 24578,
+      "pilots_support_counter": 24570,
+      "pilots_support_counter_ur_only": 24508,
+      "pilots_no_ur": 24277,
+      "pilots_no_ur_no_active_skills": 24277,
+      "pilots_support_counter_same_role": 23394,
+      "pilots_same_role": 21418
+    },
+    "pilot0_keys": [
+      "active_skills",
+      "active_skills_on",
+      "char",
+      "char_atk",
+      "crit_dmg",
+      "crit_rate",
+      "dmg_dealt_passive_pct",
+      "dmg_dealt_pct",
+      "expected_dmg",
+      "formula_stat",
+      "guaranteed_crit",
+      "normal_dmg",
+      "pair_ok",
+      "peak_dmg",
+      "rank",
+      "score",
+      "super_crit_dmg",
+      "vigor",
+      "vigor_dmg_pct"
+    ],
+    "pilot_field_bytes": [
+      [
+        "char",
+        5312
+      ],
+      [
+        "active_skills",
+        3826
+      ],
+      [
+        "char.role_icon",
+        1091
+      ],
+      [
+        "char.rarity_icon",
+        940
+      ],
+      [
+        "char.thum",
+        910
+      ],
+      [
+        "char.portrait",
+        880
+      ],
+      [
+        "char.name",
+        137
+      ],
+      [
+        "char.id",
+        120
+      ]
+    ],
+    "modes_equals_top": true
+  }
+}

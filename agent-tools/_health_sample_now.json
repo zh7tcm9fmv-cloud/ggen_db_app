@@ -1,0 +1,212 @@
+[
+  {
+    "ms": 2106,
+    "rss": 1000.6,
+    "band": "mid",
+    "rpm": 134,
+    "lru": 49,
+    "body_mb": 0.47,
+    "detail_mb": 5.81,
+    "top": [
+      {
+        "n": 19,
+        "path": "/api/client_version"
+      },
+      {
+        "n": 18,
+        "path": "/api/unit/<id>"
+      },
+      {
+        "n": 14,
+        "path": "/api/character/<id>"
+      },
+      {
+        "n": 11,
+        "path": "/api/characters"
+      },
+      {
+        "n": 9,
+        "path": "/api/languages"
+      },
+      {
+        "n": 6,
+        "path": "/api/meta_synergy_dc/bootstrap"
+      }
+    ]
+  },
+  {
+    "ms": 3587,
+    "rss": 1000.6,
+    "band": "mid",
+    "rpm": 123,
+    "lru": 49,
+    "body_mb": 0.47,
+    "detail_mb": 5.81,
+    "top": [
+      {
+        "n": 21,
+        "path": "/api/client_version"
+      },
+      {
+        "n": 13,
+        "path": "/api/character/<id>"
+      },
+      {
+        "n": 11,
+        "path": "/api/characters"
+      },
+      {
+        "n": 10,
+        "path": "/api/languages"
+      },
+      {
+        "n": 9,
+        "path": "/api/unit/<id>"
+      },
+      {
+        "n": 6,
+        "path": "/api/meta_synergy_dc/bootstrap"
+      }
+    ]
+  },
+  {
+    "ms": 3633,
+    "rss": 1000.6,
+    "band": "mid",
+    "rpm": 128,
+    "lru": 49,
+    "body_mb": 0.47,
+    "detail_mb": 5.81,
+    "top": [
+      {
+        "n": 18,
+        "path": "/api/client_version"
+      },
+      {
+        "n": 14,
+        "path": "/api/character/<id>"
+      },
+      {
+        "n": 12,
+        "path": "/api/characters"
+      },
+      {
+        "n": 10,
+        "path": "/api/languages"
+      },
+      {
+        "n": 8,
+        "path": "/api/unit/<id>"
+      },
+      {
+        "n": 6,
+        "path": "/api/meta_synergy_dc/bootstrap"
+      }
+    ]
+  },
+  {
+    "ms": 1481,
+    "rss": 1003.6,
+    "band": "mid",
+    "rpm": 134,
+    "lru": 49,
+    "body_mb": 0.47,
+    "detail_mb": 5.81,
+    "top": [
+      {
+        "n": 20,
+        "path": "/api/client_version"
+      },
+      {
+        "n": 15,
+        "path": "/api/character/<id>"
+      },
+      {
+        "n": 13,
+        "path": "/api/characters"
+      },
+      {
+        "n": 10,
+        "path": "/api/languages"
+      },
+      {
+        "n": 8,
+        "path": "/api/unit/<id>"
+      },
+      {
+        "n": 6,
+        "path": "/api/meta_synergy_dc/bootstrap"
+      }
+    ]
+  },
+  {
+    "ms": 1787,
+    "rss": 1003.6,
+    "band": "mid",
+    "rpm": 138,
+    "lru": 49,
+    "body_mb": 0.47,
+    "detail_mb": 5.82,
+    "top": [
+      {
+        "n": 20,
+        "path": "/api/client_version"
+      },
+      {
+        "n": 16,
+        "path": "/api/character/<id>"
+      },
+      {
+        "n": 13,
+        "path": "/api/characters"
+      },
+      {
+        "n": 10,
+        "path": "/api/languages"
+      },
+      {
+        "n": 8,
+        "path": "/api/unit/<id>"
+      },
+      {
+        "n": 6,
+        "path": "/api/meta_synergy_dc/bootstrap"
+      }
+    ]
+  },
+  {
+    "ms": 401,
+    "rss": 1003.6,
+    "band": "mid",
+    "rpm": 146,
+    "lru": 49,
+    "body_mb": 0.47,
+    "detail_mb": 5.83,
+    "top": [
+      {
+        "n": 21,
+        "path": "/api/client_version"
+      },
+      {
+        "n": 17,
+        "path": "/api/character/<id>"
+      },
+      {
+        "n": 14,
+        "path": "/api/characters"
+      },
+      {
+        "n": 11,
+        "path": "/api/languages"
+      },
+      {
+        "n": 8,
+        "path": "/api/unit/<id>"
+      },
+      {
+        "n": 7,
+        "path": "/api/meta_synergy_dc/bootstrap"
+      }
+    ]
+  }
+]

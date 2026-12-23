@@ -7812,7 +7812,11 @@ def unit_best_synergy_pilots_payload(unit_id, kwargs):
                 'def_tier': def_tier,
                 'defender_note': _settings_note(def_tier),
             }
-    _cache_put_bounded(_unit_best_pilot_api_cache, ck, out, _UNIT_BEST_PILOT_API_CACHE_MAX)
+    # Published all-modes boards are ~3.5 MB each as Python objects. Warm HTTP
+    # already serves the gzip body, so retaining these dicts only raises RSS
+    # after a catalog of Top 10 opens. Pending / client boards stay cached.
+    if str((out or {}).get('source') or '') != 'published_dc':
+        _cache_put_bounded(_unit_best_pilot_api_cache, ck, out, _UNIT_BEST_PILOT_API_CACHE_MAX)
     return out
 
 

@@ -8984,7 +8984,14 @@ _HTTP_JSON_DETAIL_BODY_BUDGET = max(
     min(32 * 1024 * 1024, int(os.environ.get('HTTP_JSON_DETAIL_BODY_BUDGET', '6291456') or '6291456')),
 )
 _HTTP_JSON_DETAIL_KEY_PREFIXES = (
-    'c_', 'u_', 's8_', 's_', 'op_', 'opd3_', 'item_', 'pt_', 'ubp_',
+    'c_', 'u_', 's8_', 's_', 'op_', 'opd3_', 'item_', 'pt_',
+)
+# Top 10 gzip is ~90KB. Keep it out of the dossier LRU so unit/char details stay warm.
+_HTTP_JSON_UBP_BODY_CACHE = {}
+_HTTP_JSON_UBP_BODY_CACHE_MAX = max(16, min(96, int(os.environ.get('HTTP_JSON_UBP_BODY_CACHE_MAX', '64') or '64')))
+_HTTP_JSON_UBP_BODY_BUDGET = max(
+    1 * 1024 * 1024,
+    min(12 * 1024 * 1024, int(os.environ.get('HTTP_JSON_UBP_BODY_BUDGET', '6291456') or '6291456')),
 )
 # Serve-path instrumentation — optimize from hit rate, not RSS guesswork.
 _HTTP_JSON_DETAIL_BODY_HITS = 0
@@ -8994,6 +9001,10 @@ _HTTP_JSON_DETAIL_BODY_MISSES = 0
 def _http_json_is_detail_body_key(cache_key):
     k = str(cache_key or '')
     return any(k.startswith(p) for p in _HTTP_JSON_DETAIL_KEY_PREFIXES)
+
+
+def _http_json_is_ubp_body_key(cache_key):
+    return str(cache_key or '').startswith('ubp_')
 
 
 def _http_json_detail_body_hit_record(is_hit):
@@ -9035,6 +9046,7 @@ def _http_json_body_cache_stats():
     with _HTTP_JSON_BODY_CACHE_LOCK:
         body_bytes = sum(_http_json_entry_bytes(v) for v in _HTTP_JSON_BODY_CACHE.values())
         detail_bytes = sum(_http_json_entry_bytes(v) for v in _HTTP_JSON_DETAIL_BODY_CACHE.values())
+        ubp_bytes = sum(_http_json_entry_bytes(v) for v in _HTTP_JSON_UBP_BODY_CACHE.values())
         large_raw = sum(
             1 for v in _HTTP_JSON_BODY_CACHE.values()
             if v.get('raw') is not None and len(v.get('raw') or b'') > _HTTP_JSON_BODY_RAW_KEEP_MAX
@@ -9044,6 +9056,8 @@ def _http_json_body_cache_stats():
             'body_bytes': body_bytes,
             'detail_keys': len(_HTTP_JSON_DETAIL_BODY_CACHE),
             'detail_bytes': detail_bytes,
+            'ubp_keys': len(_HTTP_JSON_UBP_BODY_CACHE),
+            'ubp_bytes': ubp_bytes,
             'body_budget': _HTTP_JSON_BODY_CACHE_BUDGET,
             'large_raw_kept': large_raw,
         }
@@ -9051,6 +9065,10 @@ def _http_json_body_cache_stats():
 
 def _http_json_body_cache_get(cache_key):
     with _HTTP_JSON_BODY_CACHE_LOCK:
+        if _http_json_is_ubp_body_key(cache_key):
+            hit = _HTTP_JSON_UBP_BODY_CACHE.get(cache_key)
+            if hit is not None:
+                return hit
         if _http_json_is_detail_body_key(cache_key):
             hit = _HTTP_JSON_DETAIL_BODY_CACHE.get(cache_key)
             if hit is not None:
@@ -9091,16 +9109,30 @@ def _http_json_body_cache_put(cache_key, raw, compressed, etag):
         keep_raw = raw if (raw is not None and raw_len <= _HTTP_JSON_BODY_RAW_KEEP_MAX) else None
         entry = {'raw': keep_raw, 'gzip': compressed, 'etag': etag}
         # Dossier prefixes stay in the small detail LRU so SPI/timeline storms do not
-        # thrash them. BSP Top 10 (`ubp_`) gzip is ~90KB but raw JSON often exceeds
-        # DETAIL_BODY_MAX_RAW — previously fell into the large-body store, got evicted
-        # under mid rpm, then paid cold shard + rebuild on the next open (same rankings).
+        # thrash them. Top 10 gzip lives in its own LRU: a 90KB board used to crowd
+        # the 6MB dossier budget and force cold unit-detail rebuilds.
+        if _http_json_is_ubp_body_key(cache_key):
+            if compressed is None or gz_len > 262144:
+                return
+            _HTTP_JSON_UBP_BODY_CACHE[cache_key] = {
+                'raw': None, 'gzip': compressed, 'etag': etag,
+            }
+            while len(_HTTP_JSON_UBP_BODY_CACHE) > _HTTP_JSON_UBP_BODY_CACHE_MAX:
+                if _http_json_body_cache_evict_oldest(
+                    _HTTP_JSON_UBP_BODY_CACHE, prefer_unpinned=False
+                ) is None:
+                    break
+            total = sum(_http_json_entry_bytes(v) for v in _HTTP_JSON_UBP_BODY_CACHE.values())
+            while total > _HTTP_JSON_UBP_BODY_BUDGET and _HTTP_JSON_UBP_BODY_CACHE:
+                gone = _http_json_body_cache_evict_oldest(
+                    _HTTP_JSON_UBP_BODY_CACHE, prefer_unpinned=False
+                )
+                if gone is None:
+                    break
+                total -= _http_json_entry_bytes(gone)
+            return
         is_detail = _http_json_is_detail_body_key(cache_key)
-        ubp_gzip_ok = (
-            str(cache_key or '').startswith('ubp_')
-            and compressed is not None
-            and gz_len <= 262144
-        )
-        if is_detail and (raw_len <= _HTTP_JSON_DETAIL_BODY_MAX_RAW or ubp_gzip_ok):
+        if is_detail and raw_len <= _HTTP_JSON_DETAIL_BODY_MAX_RAW:
             detail_raw = raw if (raw is not None and raw_len <= _HTTP_JSON_DETAIL_BODY_MAX_RAW) else None
             _HTTP_JSON_DETAIL_BODY_CACHE[cache_key] = {
                 'raw': detail_raw, 'gzip': compressed, 'etag': etag,
@@ -9142,7 +9174,7 @@ def _http_json_body_cache_drop_prefix(prefix):
         return 0
     dropped = 0
     with _HTTP_JSON_BODY_CACHE_LOCK:
-        for store in (_HTTP_JSON_BODY_CACHE, _HTTP_JSON_DETAIL_BODY_CACHE):
+        for store in (_HTTP_JSON_BODY_CACHE, _HTTP_JSON_DETAIL_BODY_CACHE, _HTTP_JSON_UBP_BODY_CACHE):
             for k in [x for x in store if str(x).startswith(pref)]:
                 store.pop(k, None)
                 dropped += 1
@@ -9365,7 +9397,7 @@ def try_serve_preserialized(cache_key, *, public=True, max_age=3600, private=Fal
     """
     if not cache_key:
         return None
-    is_detail = _http_json_is_detail_body_key(cache_key)
+    is_detail = _http_json_is_detail_body_key(cache_key) or _http_json_is_ubp_body_key(cache_key)
     etag = _api_etag_from_cache_key(cache_key) if _API_ETAG_ENABLED else None
     cc = _api_cache_control_header(
         public=public, max_age=max_age, private=private, no_store=no_store,
@@ -9417,7 +9449,9 @@ def jsonify_preserialized(data, cache_key, *, public=True, max_age=3600, private
     )
     if early is not None:
         return early
-    if cache_key and _http_json_is_detail_body_key(cache_key):
+    if cache_key and (
+        _http_json_is_detail_body_key(cache_key) or _http_json_is_ubp_body_key(cache_key)
+    ):
         _http_json_detail_body_hit_record(False)
     etag = _api_etag_from_cache_key(cache_key) if (_API_ETAG_ENABLED and cache_key) else None
     cc = _api_cache_control_header(
@@ -23954,12 +23988,17 @@ def health_check():
         with _HTTP_JSON_BODY_CACHE_LOCK:
             mem['http_json_body_cache_keys'] = len(_HTTP_JSON_BODY_CACHE)
             mem['http_json_detail_body_cache_keys'] = len(_HTTP_JSON_DETAIL_BODY_CACHE)
+            mem['http_json_ubp_body_cache_keys'] = len(_HTTP_JSON_UBP_BODY_CACHE)
         _bc = _http_json_body_cache_stats()
         mem['http_json_body_cache_mb'] = round((_bc.get('body_bytes') or 0) / (1024 * 1024), 2)
         mem['http_json_detail_body_cache_mb'] = round((_bc.get('detail_bytes') or 0) / (1024 * 1024), 2)
+        mem['http_json_ubp_body_cache_mb'] = round((_bc.get('ubp_bytes') or 0) / (1024 * 1024), 2)
         mem['http_json_body_cache_budget_mb'] = round((_bc.get('body_budget') or 0) / (1024 * 1024), 2)
         mem['http_json_detail_body_budget_mb'] = round(
             (_HTTP_JSON_DETAIL_BODY_BUDGET or 0) / (1024 * 1024), 2
+        )
+        mem['http_json_ubp_body_budget_mb'] = round(
+            (_HTTP_JSON_UBP_BODY_BUDGET or 0) / (1024 * 1024), 2
         )
         _dh = _http_json_detail_body_hit_stats()
         mem['http_json_detail_body_hits'] = _dh.get('hits')
