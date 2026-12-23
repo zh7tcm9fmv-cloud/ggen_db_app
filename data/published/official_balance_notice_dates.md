@@ -44,6 +44,7 @@ That is the start of the regular official sheet — not every prior dump.
 | **2026-09-30** | MAP after-move + ATK | [f2pggene](https://f2pggene.cloudfree.jp/2026/10/03/13113/) |
 | **2026-10-31** | Alternative series | [f2pggene](https://f2pggene.cloudfree.jp/2026/10/31/14586/) |
 | **2026-11-30** | UC + low-HP WP threshold | [f2pggene](https://f2pggene.cloudfree.jp/2026/11/30/) |
+| **2026-12-23** | SEED series units/characters | In-game notice 2026-12-23 12:00 JST（一部ユニット/キャラクターの調整） |
 
 ## Explicitly **not** official
 

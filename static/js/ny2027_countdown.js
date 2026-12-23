@@ -295,7 +295,7 @@
           v.dataset.ny27OffTried = '1';
           while (v.firstChild) v.removeChild(v.firstChild);
           v.removeAttribute('src');
-          v.src = 'https://gget.ggame.jp/assets/newyear2027/video/f77be9a9e0d5.mp4';
+          v.src = 'https://gget.ggame.jp/assets/newyear2027/video/aabfe5e10dfa.mp4';
           v.load();
           kick();
         } catch (_e2) {}

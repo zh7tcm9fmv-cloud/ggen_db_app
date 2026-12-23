@@ -1303,6 +1303,9 @@ def _app_js_bundle_version_tag():
         ('css', 'debuff_matrix_15.css'),
         ('js', 'profile.js'),
         ('css', 'profile.css'),
+        ('js', 'domination.js'),
+        ('js', 'domination_formation.js'),
+        ('css', 'domination.css'),
     )
     # Include brand fonts so long-cache ?v= busts when an OTF/TTF is replaced.
     font_assets = (
@@ -34078,6 +34081,7 @@ _BH_TRAIT_EFFECT_TMPL = {
         46: 'increase MP by {n}',
         52: 'Support Defense +{n} time(s)',
         86: 'Support Attack/Counter +{n} time(s)',
+        47: 'Reduce weapons EN consumption by {n}%',
     },
     'JA': {
         7: '自身の攻撃力が{n}%上昇',
@@ -34088,6 +34092,7 @@ _BH_TRAIT_EFFECT_TMPL = {
         46: '自身のMPが{n}上昇',
         52: '「支援防御」+{n}回',
         86: '「支援攻撃/反撃」+{n}回',
+        47: '自身の武装の消費ENが{n}%軽減',
     },
     'TW': {
         7: '自身攻擊力提升{n}%',
@@ -34098,6 +34103,7 @@ _BH_TRAIT_EFFECT_TMPL = {
         46: '自身MP提升{n}',
         52: '「支援防禦」+{n}次',
         86: '「支援攻擊／反擊」+{n}次',
+        47: '自身武裝消耗EN減輕{n}%',
     },
     'HK': {
         7: '自身攻擊力提升{n}%',
@@ -34108,6 +34114,7 @@ _BH_TRAIT_EFFECT_TMPL = {
         46: '自身MP提升{n}',
         52: '「支援防禦」+{n}次',
         86: '「支援攻擊／反擊」+{n}次',
+        47: '自身武裝消耗EN減輕{n}%',
     },
 }
 
@@ -34235,6 +34242,93 @@ def _bh_lang_is_merged_damage_blob(text):
     return has_given and has_taken
 
 
+def _bh_lang_effect_lines(text):
+    """Effect lines from a trait LANG string, dropping the condition gate."""
+    parts = [p.strip() for p in str(text or '').replace('\r', '').split('\n') if p.strip()]
+    if not parts:
+        return []
+
+    def _looks_like_gate(p):
+        pl = p.lower()
+        return (
+            p.startswith('When ')
+            or 'タグ' in p
+            or '標籤' in p
+            or 'テンションが' in p
+            or '戰意為' in p
+            or '战意为' in p
+            or '支援攻撃' in p
+            or '支援攻擊' in p
+            or '支援防御' in p
+            or '支援防禦' in p
+            or 'executing support' in pl
+            or 'vigor is' in pl
+        )
+
+    if len(parts) >= 2 and any(_looks_like_gate(p) for p in parts[:-1]):
+        start = 0
+        for i, p in enumerate(parts):
+            if _looks_like_gate(p):
+                start = i + 1
+        parts = parts[start:] if start < len(parts) else parts[-1:]
+    return parts
+
+
+def _bh_lang_is_merged_effect_blob(text):
+    """True when one LANG string covers several sibling effects after a later rewrite."""
+    if _bh_lang_is_merged_damage_blob(text):
+        return True
+    return len(_bh_lang_effect_lines(text)) >= 2
+
+
+def _bh_effect_family(text):
+    """Coarse effect key so a rewritten blob can drop clauses already shown by sibling traits."""
+    t = str(text or '')
+    tl = t.lower()
+    if 'damage dealt' in tl or '与ダメージ' in t or '造成的損傷' in t or '造成的损伤' in t:
+        return 'dealt'
+    if 'damage taken' in tl or '被ダメージ' in t or '受到的損傷' in t or '受到的损伤' in t:
+        return 'taken'
+    if 'en consumption' in tl or '消費EN' in t or '消耗EN' in t or '消费EN' in t:
+        return 'en'
+    if 'grant' in tl or '付与' in t or '賦予' in t or '赋予' in t:
+        return 'grant'
+    return ''
+
+
+def _bh_grant_trait_body(tr, ld, lc):
+    """TraitType 13 grants another trait to squad units matching TargetConditionSetId."""
+    granted_id = normalize_id(tr.get('value'))
+    granted = (globals().get('trait_data_map') or {}).get(granted_id) or {}
+    if not granted:
+        return ''
+    gtype = safe_int(granted.get('trait_type_index'), -1)
+    gval = safe_int(granted.get('trait_value'), 0)
+    loc = (lc or 'EN').upper()
+    if loc not in ('EN', 'JA', 'TW', 'HK'):
+        loc = 'EN'
+    stat = {7: 'ATK', 9: 'DEF'}.get(gtype)
+    if not stat or not gval:
+        return ''
+    tag = ''
+    target = normalize_id(tr.get('target_cond'))
+    if target and target != '0':
+        tag = str((_bh_condition_meta(target, ld, lc) or {}).get('title') or '').strip()
+    if loc == 'EN':
+        line = 'grant %s UP %s%%' % (stat, gval)
+        if tag:
+            line += ' to all units in the squad with the %s tag' % tag
+        line += ' (Permanent) (On battle start)'
+        return line
+    if loc == 'JA':
+        who = ('同部隊内の%sを持つユニットに対し、' % tag) if tag else '同部隊内のユニットに対し、'
+        label = '攻撃力' if stat == 'ATK' else '防御力'
+        return '%s%s%s%%アップを付与(永続)(バトル開始時)' % (who, label, gval)
+    who = ('賦予同部隊內持有%s標籤的單位，' % tag) if tag else '賦予同部隊內的單位，'
+    label = '攻擊力' if stat == 'ATK' else '防禦力'
+    return '%s%s提升%s%%(持續)(戰鬥開始時)' % (who, label, gval)
+
+
 def _bh_trait_effect_body(tr, ld, lc):
     """Single-effect body line (no condition header / preamble) for an archived trait row."""
     if not isinstance(tr, dict):
@@ -34244,6 +34338,8 @@ def _bh_trait_effect_body(tr, ld, lc):
     loc = (lc or 'EN').upper()
     if loc not in _BH_TRAIT_EFFECT_TMPL:
         loc = 'EN'
+    if tti == 13:
+        return _bh_grant_trait_body(tr, ld, lc)
     ltm = (ld or {}).get('lang_text_map') or {}
     en_ltm = ((LANG_DATA.get('EN') or {}).get('lang_text_map') or {}) if LANG_DATA else {}
     desc_lid = normalize_id(tr.get('desc_lid'))
@@ -34254,37 +34350,19 @@ def _bh_trait_effect_body(tr, ld, lc):
             text = _format_trait_desc_placeholders((en_ltm.get(desc_lid) or '').strip(), tv)
         # Drop multi-line preambles from LANG; group header owns the condition context.
         if text and '\n' in text:
-            parts = [p.strip() for p in text.split('\n') if p.strip()]
-
-            def _looks_like_gate(p):
-                pl = p.lower()
-                return (
-                    p.startswith('When ')
-                    or 'タグ' in p
-                    or '標籤' in p
-                    or 'テンションが' in p
-                    or '戰意為' in p
-                    or '战意为' in p
-                    or '支援攻撃' in p
-                    or '支援攻擊' in p
-                    or '支援防御' in p
-                    or '支援防禦' in p
-                    or 'executing support' in pl
-                    or 'vigor is' in pl
-                )
-
-            if len(parts) >= 2 and any(_looks_like_gate(p) for p in parts[:-1]):
-                # Keep effect lines after the gate (may be more than one).
-                start = 0
-                for i, p in enumerate(parts):
-                    if _looks_like_gate(p):
-                        start = i + 1
-                text = '\n'.join(parts[start:] if start < len(parts) else parts[-1:])
+            parts = _bh_lang_effect_lines(text)
+            if parts:
+                text = '\n'.join(parts)
     # Prefer TraitType templates when LANG is missing or was rewritten to cover sibling effects.
-    if (not text) or _bh_lang_is_merged_damage_blob(text) or tti in (9, 14, 17, 46, 86):
+    n = abs(tv) if tti == 47 else tv
+    if (not text) or _bh_lang_is_merged_effect_blob(text) or tti in (9, 14, 17, 46, 47, 86):
         tmpl = (_BH_TRAIT_EFFECT_TMPL.get(loc) or {}).get(tti) or (_BH_TRAIT_EFFECT_TMPL['EN'].get(tti) or '')
         if tmpl:
-            text = tmpl.replace('{n}', str(tv))
+            text = tmpl.replace('{n}', str(n))
+        elif _bh_lang_is_merged_effect_blob(text):
+            # Keep the rewritten blob only until sibling traits in the same group
+            # can drop the clauses they already state on their own.
+            text = '\n'.join(_bh_lang_effect_lines(text) or [text])
     text = (text or '').strip().rstrip('.')
     return text
 
@@ -34339,6 +34417,7 @@ def _bh_ability_content_lang_block(aid, traits_fp, ld, lc):
                 continue
             if body:
                 bodies.append(body)
+        bodies = _bh_drop_merged_blob_duplicates(bodies)
         if not bodies:
             continue
         if gkey[0] == '0':
@@ -34380,6 +34459,31 @@ def _bh_ability_content_lang_block(aid, traits_fp, ld, lc):
                 lines.append(b)
         blocks.append('\n'.join(lines))
     return '\n\n'.join(blocks) if blocks else '—'
+
+
+def _bh_drop_merged_blob_duplicates(bodies):
+    """When one trait LANG was rewritten to the full ability, keep only its unique clauses."""
+    cleaned = []
+    families = set()
+    for body in bodies or []:
+        if '\n' not in str(body or '') and not _bh_lang_is_merged_effect_blob(body):
+            fam = _bh_effect_family(body)
+            if fam:
+                families.add(fam)
+    for body in bodies or []:
+        text = str(body or '')
+        if '\n' in text or _bh_lang_is_merged_effect_blob(text):
+            kept = []
+            for line in _bh_lang_effect_lines(text) or [text]:
+                fam = _bh_effect_family(line)
+                if fam and fam in families:
+                    continue
+                kept.append(line.rstrip('.,，。'))
+            if kept:
+                cleaned.append('\n'.join(kept))
+            continue
+        cleaned.append(text)
+    return cleaned
 
 
 def _bh_text_same(a, b):
@@ -34591,6 +34695,13 @@ def _bh_enrich_entry(entry, lc, ld):
                 elif key == 'AttackType':
                     fr = _bh_weapon_attack_type_set_label(fr, lc)
                     to = _bh_weapon_attack_type_set_label(to, lc)
+                elif key == 'Effect':
+                    fr = _bh_weapon_effect_text(fr, ld)
+                    to = _bh_weapon_effect_text(to, ld)
+                elif key in ('Power', 'En'):
+                    # Official notices publish weapon stats at max weapon LV.
+                    fr = _bh_weapon_max_lv_value(wid, key, fr)
+                    to = _bh_weapon_max_lv_value(wid, key, to)
                 if fr == to:
                     continue
                 ch.append({'key': key, 'from': fr, 'to': to})
@@ -34711,6 +34822,31 @@ def _bh_change_kinds(entry):
     if entry.get('skills'):
         kinds.append('skills')
     return kinds
+
+
+def _bh_weapon_max_lv_value(wid, key, value):
+    """Master Power/EN → max weapon LV, matching detail and official adjustment notices."""
+    try:
+        base = int(value)
+    except (TypeError, ValueError):
+        return value
+    corr = _weapon_status_lv5_correction(wid) or {}
+    rate_key = 'power_rate' if key == 'Power' else 'en_rate'
+    rate = safe_int(corr.get(rate_key), 100) if corr else 100
+    if rate <= 0:
+        rate = 100
+    return (base * rate) // 100
+
+
+def _bh_weapon_effect_text(trait_ids, ld):
+    """Max-LV weapon effect lines from archived trait ids (official LANG)."""
+    detail = (ld or {}).get('weapon_trait_detail_map') or {}
+    lines = []
+    for tid in trait_ids or []:
+        text = str(detail.get(normalize_id(tid)) or detail.get(str(tid)) or '').strip()
+        if text and text not in lines:
+            lines.append(text)
+    return '\n'.join(lines) if lines else '—'
 
 
 def _bh_weapon_attr_set_label(set_id, lc):
@@ -34866,11 +35002,22 @@ def build_balance_history_catalog(lang_code=None):
         }
         dates.append(slot)
 
+    shipped = {'units': set(), 'characters': set(), 'supporters': set()}
+    kind_bucket = {'unit': 'units', 'character': 'characters', 'supporter': 'supporters'}
+    for slot in dates:
+        for it in slot.get('items') or []:
+            bucket = kind_bucket.get(it.get('kind'))
+            if bucket and it.get('id'):
+                shipped[bucket].add(str(it.get('id')))
     return {
         'lang': lc,
         'built_at': raw.get('built_at'),
         'patch_count': len(dates),
-        'entity_counts': raw.get('entity_counts') or {},
+        'entity_counts': {
+            'units': len(shipped['units']),
+            'characters': len(shipped['characters']),
+            'supporters': len(shipped['supporters']),
+        },
         'dates': dates,
     }
 
@@ -43804,7 +43951,13 @@ def _banner_pool_votes_register_shutdown_sync():
         sales_rank_on = _srt_boot._github_sync_mode() != 'off' and bool(_srt_boot._github_config())
     except Exception:
         sales_rank_on = False
-    if not banner_on and not spi_on and not col_on and not sales_rank_on:
+    domination_on = False
+    try:
+        import domination_mode as _dom_boot
+        domination_on = _dom_boot._github_sync_mode() != 'off' and bool(_dom_boot._github_config())
+    except Exception:
+        domination_on = False
+    if not banner_on and not spi_on and not col_on and not sales_rank_on and not domination_on:
         return
     _BANNER_VOTES_SHUTDOWN_REGISTERED = True
 
@@ -43822,6 +43975,11 @@ def _banner_pool_votes_register_shutdown_sync():
                 _srt_term.flush_github_sync(f'signal:{signum}')
             except Exception as e:
                 print(f'sales_rank_tracking: SIGTERM flush failed: {e}')
+        try:
+            import domination_mode as _dom_term
+            _dom_term.flush_github_sync(f'signal:{signum}')
+        except Exception as e:
+            print(f'domination_teams: SIGTERM flush failed: {e}')
 
     try:
         signal.signal(signal.SIGTERM, _term)
@@ -44117,6 +44275,11 @@ _banner_pool_votes_register_shutdown_sync()
 _banner_pool_votes_storage_warning()
 _spi_votes_boot()
 _collections_persistence_boot()
+try:
+    import domination_mode as _domination_boot
+    _domination_boot.hydrate_from_remote(force=True)
+except Exception as e:
+    print(f'domination_teams: boot hydrate failed: {e}')
 _cfg = _banner_pool_votes_github_config()
 print(
     'banner_pool_votes:',
@@ -47201,6 +47364,7 @@ _SPA_TAB_PATHS = frozenset({
     'gtower', 'gt', 'challenge', 'challenges', 'ch', 'go', 'score', 'score-attack', 'grand-offensive', 'special',
     'fea', 'fierce-enemy-assault',
     'collab', 'collaboration',
+    'domination',
 })
 _SPA_DETAIL_PREFIXES = frozenset({'u', 'c', 's', 'op', 'pt', 'es', 'item'})
 # /challenge/<id>, /gtower/<id>, … — disambiguate stage types whose master ids collide.
@@ -47212,6 +47376,7 @@ _SPA_STAGE_SOURCE_PREFIXES = frozenset({
     'special',
     'collab', 'collaboration',
     'fea', 'fierce-enemy-assault',
+    'domination',
 })
 _SPA_ALL_DETAIL_PREFIXES = _SPA_DETAIL_PREFIXES | _SPA_STAGE_SOURCE_PREFIXES
 _SPA_DEVELOP_SERIES_RE = re.compile(r'^\d{1,10}$')
@@ -47659,7 +47824,7 @@ _SEO_SITEMAP_LOCK = threading.Lock()
 _SEO_SITEMAP_URL_CAP = 40000
 _SEO_PAGE_PATHS = (
     '/', '/ip', '/collections', '/game-news', '/tm', '/dm', '/tracking', '/about', '/feedback', '/privacy-policy',
-    '/c', '/u', '/s', '/st', '/gtower', '/challenge', '/go', '/special', '/collab',
+    '/c', '/u', '/s', '/st', '/gtower', '/challenge', '/go', '/special', '/collab', '/domination',
     '/cal', '/tb', '/tl', '/ml', '/estscore', '/rk', '/op', '/new', '/esim', '/gacha-sim',
     '/develop',
 )
@@ -47794,6 +47959,13 @@ def seo_not_found(err):
         r.headers['X-Robots-Tag'] = 'noindex, nofollow'
         return r
     return _not_found_page()
+
+
+try:
+    import domination_mode as _domination_routes
+    _domination_routes.register_domination(app)
+except Exception as e:
+    print(f'domination: route register failed: {e}')
 
 
 @app.route('/<path:path>')

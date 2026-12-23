@@ -1,0 +1,1798 @@
+/* Domination browse + named community teams (no image uploads). */
+(function (global) {
+  'use strict';
+
+  var state = {
+    data: null,
+    lang: null,
+    diffId: null,
+    stageId: null,
+    detail: null,
+    form: null,
+    pick: null,
+    pickerUnit: null,
+    pickRun: null,
+    holdPick: false,
+    pending: [],
+    share: null,
+    shareEdit: null,
+    rewards: null,
+    rewardLang: null,
+    rewardView: null,
+  };
+
+  function t(k) {
+    return (typeof global.t === 'function' ? global.t(k) : '') || '';
+  }
+  function esc(s) {
+    return typeof global.esc === 'function' ? global.esc(s) : String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function imgUrl(path) {
+    if (typeof global.imgUrlPreferCdn === 'function') return global.imgUrlPreferCdn(path);
+    if (typeof global.imgUrl === 'function') return global.imgUrl(path);
+    return path || '';
+  }
+  function lang() {
+    return (global.S && global.S.lang) || 'EN';
+  }
+
+  function ensureDom() {
+    var panel = document.getElementById('panel-stages');
+    if (!panel) return null;
+    var wrap = document.getElementById('dominationWrap');
+    if (wrap) return wrap;
+    wrap = document.createElement('div');
+    wrap.id = 'dominationWrap';
+    wrap.innerHTML = '<div id="dominationRoot" class="dom-root"></div>';
+    var list = document.getElementById('stageListViewArea');
+    if (list && list.parentNode) list.parentNode.insertBefore(wrap, list);
+    else panel.appendChild(wrap);
+    return wrap;
+  }
+
+  function setActive(on) {
+    var panel = document.getElementById('panel-stages');
+    var wrap = ensureDom();
+    if (!on) clearToolbarBack();
+    if (panel) panel.classList.toggle('domination-active', !!on);
+    if (wrap) wrap.style.display = on ? 'block' : 'none';
+  }
+
+  function currentSeason() {
+    var seasons = (state.data && state.data.seasons) || [];
+    return seasons[0] || null;
+  }
+
+  function currentDiff() {
+    var season = currentSeason();
+    if (!season || !state.diffId) return null;
+    var diffs = season.difficulties || [];
+    var want = String(state.diffId || '');
+    for (var i = 0; i < diffs.length; i++) {
+      if (String(diffs[i].id) === want) return diffs[i];
+    }
+    return null;
+  }
+
+  function backLabel() {
+    return t('ml_calc_back') || t('gs_back') || 'Back';
+  }
+
+  function backBtnHtml() {
+    var icon = imgUrl('/static/images/UI/UI_Common_BtnIcon_Back.webp');
+    return '<button type="button" class="dom-back" id="domBackBtn">' +
+      (icon ? '<img class="dom-back-icon" src="' + esc(icon) + '" alt="" decoding="async">' : '') +
+      '<span>' + esc(backLabel()) + '</span></button>';
+  }
+
+  function stagesShareCluster() {
+    return document.querySelector('#panel-stages .list-toolbar-right--stages');
+  }
+
+  function restoreStagesShare() {
+    var cluster = stagesShareCluster();
+    var share = document.querySelector('#dominationWrap .browse-share-btn, #dominationRoot .browse-share-btn');
+    if (cluster && share && !cluster.contains(share)) cluster.appendChild(share);
+  }
+
+  function clearToolbarBack() {
+    restoreStagesShare();
+    var cluster = stagesShareCluster();
+    var stuck = cluster && cluster.querySelector('#domBackBtn');
+    if (stuck) stuck.remove();
+  }
+
+  function placeBackBesideShare() {
+    var back = document.getElementById('domBackBtn');
+    var cluster = stagesShareCluster();
+    var share = cluster && cluster.querySelector('.browse-share-btn');
+    if (!back || !cluster || !share) return;
+    cluster.insertBefore(back, share);
+  }
+
+  function applySceneBg(path) {
+    var main = document.querySelector('main.main-content');
+    if (!main) return;
+    var url = path ? imgUrl(path) : '';
+    if (!url) {
+      main.classList.remove('domination-bg-on');
+      main.style.removeProperty('--dom-scene-bg');
+      return;
+    }
+    main.style.setProperty('--dom-scene-bg', 'url("' + String(url).replace(/"/g, '') + '")');
+    main.classList.add('domination-bg-on');
+  }
+
+  function clearSceneBg() {
+    applySceneBg('');
+  }
+
+  function stageById(id) {
+    var season = currentSeason();
+    if (!season) return null;
+    id = String(id || '');
+    var diffs = season.difficulties || [];
+    for (var i = 0; i < diffs.length; i++) {
+      var stages = diffs[i].stages || [];
+      for (var j = 0; j < stages.length; j++) {
+        if (String(stages[j].id) === id) return { diff: diffs[i], stage: stages[j] };
+        var waves = stages[j].waves || [];
+        for (var w = 0; w < waves.length; w++) {
+          if (String(waves[w].stage_id) === id) return { diff: diffs[i], stage: stages[j] };
+        }
+      }
+    }
+    return null;
+  }
+
+  function cpText(n) {
+    var fmt = (state.data && state.data.labels && state.data.labels.recommended_cp) || t('recommended_cp') || '{n}';
+    var num = Number(n || 0).toLocaleString();
+    if (fmt.indexOf('{}') >= 0) return fmt.replace('{}', num);
+    return (t('recommended_cp') || 'Recommended CP') + ' ' + num;
+  }
+
+  function pathFor(stageId) {
+    return stageId ? ('/domination/' + encodeURIComponent(stageId)) : '/domination';
+  }
+
+  function syncPath(stageId, push) {
+    try {
+      var p = pathFor(stageId);
+      if (typeof global._historyPathNorm === 'function' && global._historyPathNorm(location.pathname || '/') === p) return;
+      if (push && typeof global.pushHistoryToBrowsePath === 'function') global.pushHistoryToBrowsePath(p);
+      else if (typeof global.replaceHistoryToBrowsePath === 'function') global.replaceHistoryToBrowsePath(p);
+    } catch (_) {}
+  }
+
+  function query() {
+    var el = document.getElementById('stageFilter');
+    return el ? String(el.value || '').trim().toLowerCase() : '';
+  }
+
+  function matches(stage, q) {
+    if (!q) return true;
+    var blob = [stage.id, stage.name, stage.label, stage.terrain, stage.recommended_cp].join(' ').toLowerCase();
+    return blob.indexOf(q) >= 0;
+  }
+
+  function thumbHtml(src, alt) {
+    var url = imgUrl(src);
+    if (!url) return '';
+    return '<img src="' + esc(url) + '" alt="' + esc(alt || '') + '" loading="lazy" decoding="async">';
+  }
+
+  function diffCardHtml(d) {
+    var code = String(d.code || '');
+    var html = '<button type="button" class="dom-diff-card dom-diff-card--' + esc(code) + '" data-diff="' + esc(d.id) + '">';
+    html += '<span class="dom-diff-orb">';
+    if (d.monument) html += thumbHtml(d.monument, '').replace('<img ', '<img class="dom-diff-monument" ');
+    if (d.portrait) html += thumbHtml(d.portrait, d.name).replace('<img ', '<img class="dom-diff-unit" ');
+    html += '</span><span class="dom-diff-plate">' + esc(d.name) + '</span></button>';
+    return html;
+  }
+
+  var MEDAL_SRC = '/static/images/UI/UI_Stage_Icon_BattleValuation_Normal_Enable.webp';
+
+  function medalsHtml() {
+    var src = imgUrl(MEDAL_SRC);
+    var html = '<span class="dom-medals" aria-label="3">';
+    for (var i = 0; i < 3; i++) {
+      html += '<img src="' + esc(src) + '" alt="" width="18" height="18" decoding="async">';
+    }
+    return html + '</span>';
+  }
+
+  function evalListHtml(stage) {
+    var evals = (stage && stage.evaluations) || [];
+    if (!evals.length) return '';
+    var src = imgUrl(MEDAL_SRC);
+    var html = '<ul class="dom-eval">';
+    evals.forEach(function (ev) {
+      html += '<li><img class="dom-eval-medal" src="' + esc(src) + '" alt="" width="18" height="18" decoding="async"><span>' + esc((ev && ev.text) || '') + '</span></li>';
+    });
+    return html + '</ul>';
+  }
+
+  var cpCache = {};
+
+  function cpNum(n) {
+    var v = Number(n) || 0;
+    return v > 0 ? v.toLocaleString() : '—';
+  }
+
+  function glanceSideHtml(cp, cpAttr) {
+    var label = t('panel_v_total_cp') || 'Total CP';
+    return '<div class="dom-glance-side">' + medalsHtml() +
+      '<div class="dom-glance-cp"><span class="dom-glance-cp-label">' + esc(label) + '</span>' +
+      '<span class="dom-glance-cp-num"' + (cpAttr ? ' ' + cpAttr : '') + '>' + esc(cpNum(cp)) + '</span></div></div>';
+  }
+
+  function fusedKey(uid, cid, lb, sid, slb) {
+    return [uid || '', cid || '', lb || 0, sid || '', slb || 0].join('|');
+  }
+
+  function fetchFusedCp(uid, cid, lb, sid, slb) {
+    uid = String(uid || '');
+    cid = String(cid || '');
+    if (!uid || !cid) return Promise.resolve(0);
+    lb = Math.max(0, Math.min(3, Number(lb) || 0));
+    var key = fusedKey(uid, cid, lb, sid, slb);
+    if (cpCache[key] != null) return Promise.resolve(cpCache[key]);
+    var q = 'c=' + encodeURIComponent(cid) + '&lb=' + encodeURIComponent(lb);
+    if (sid) {
+      q += '&sid=' + encodeURIComponent(sid) + '&slb=' + encodeURIComponent(Math.max(0, Math.min(3, Number(slb) || 0))) + '&slv=100';
+    }
+    return fetch('/api/panel/f/' + encodeURIComponent(uid) + '?' + q, { credentials: 'same-origin' }).then(function (r) {
+      if (!r.ok) return 0;
+      return r.json().then(function (d) {
+        var n = Number(d && d.f) || 0;
+        cpCache[key] = n;
+        return n;
+      });
+    }).catch(function () { return 0; });
+  }
+
+  function firstSupp(list) {
+    var row = list && list[0];
+    if (!row) return { id: '', lb: 3 };
+    if (row.id) return { id: String(row.id), lb: row.lb != null ? row.lb : 3 };
+    return { id: '', lb: 3 };
+  }
+
+  function addSlotJobs(jobs, slots, supp) {
+    (slots || []).forEach(function (slot) {
+      var uid = slot && (slot.unit_id || (slot.unit && slot.unit.id));
+      var cid = slot && (slot.character_id || (slot.character && slot.character.id));
+      if (!uid || !cid) return;
+      var lb = slot.unit_lb != null ? slot.unit_lb : (slot.unit && slot.unit.lb);
+      jobs.push(fetchFusedCp(uid, cid, lb, supp.id, supp.lb));
+    });
+  }
+
+  function formationCpJobs(source, hq) {
+    var jobs = [];
+    if (hq) {
+      addSlotJobs(jobs, source.squad1, firstSupp(source.main_supporters));
+      addSlotJobs(jobs, source.squad2, firstSupp(source.sub_supporters));
+    } else {
+      addSlotJobs(jobs, source.squad1, firstSupp(source.supporters));
+    }
+    return jobs;
+  }
+
+  function sumJobs(jobs) {
+    if (!jobs.length) return Promise.resolve(0);
+    return Promise.all(jobs).then(function (nums) {
+      var total = 0;
+      for (var i = 0; i < nums.length; i++) total += Number(nums[i]) || 0;
+      return total;
+    });
+  }
+
+  function paintCp(sel, total) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      el.textContent = cpNum(total);
+    });
+  }
+
+  function formationLabel() {
+    var labels = (state.data && state.data.labels) || {};
+    return labels.formation_list || 'Formation List';
+  }
+
+  function formationStageLabel() {
+    var labels = (state.data && state.data.labels) || {};
+    return labels.formation_list_by_stage || 'Per Stage';
+  }
+
+  function stageNumberOf(stage) {
+    var m = String((stage && stage.name) || '').match(/(\d{1,2})\s*$/);
+    return m ? Number(m[1]) : 0;
+  }
+
+  function outpostByNumber(diff, n) {
+    var stages = ((diff && diff.stages) || []).filter(function (st) { return st.kind !== 'hq'; });
+    for (var i = 0; i < stages.length; i++) {
+      if (stageNumberOf(stages[i]) === Number(n)) return stages[i];
+    }
+    return null;
+  }
+
+  function ensureFormationReader() {
+    if (global.GgenDominationFormation) return Promise.resolve(global.GgenDominationFormation);
+    if (state._formationP) return state._formationP;
+    state._formationP = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      var cur = document.querySelector('script[src*="domination.js"]');
+      var v = '';
+      if (cur && cur.src && cur.src.indexOf('v=') >= 0) v = cur.src.slice(cur.src.indexOf('v='));
+      s.src = '/static/js/domination_formation.js' + (v ? ('?' + v) : '');
+      s.async = true;
+      s.onload = function () {
+        if (global.GgenDominationFormation) resolve(global.GgenDominationFormation);
+        else reject(new Error('formation_missing'));
+      };
+      s.onerror = function () {
+        state._formationP = null;
+        reject(new Error('formation_script'));
+      };
+      document.body.appendChild(s);
+    });
+    return state._formationP;
+  }
+
+  function shareRowComplete(row) {
+    if (!row || !row.form) return false;
+    var slots = row.form.squad1 || [];
+    if (!slots.length) return false;
+    for (var i = 0; i < slots.length; i++) {
+      if (!slots[i].unit_id || !slots[i].character_id) return false;
+    }
+    var supp = row.form.supporters && row.form.supporters[0];
+    return !!(supp && supp.id);
+  }
+
+  function applyShareCard(card, diff) {
+    var stage = outpostByNumber(diff, card.stageNo);
+    if (!stage) return;
+    var form = emptyForm(stage);
+    form.medals = 3;
+    var i;
+    for (i = 0; i < form.squad1.length; i++) {
+      var unit = card.units && card.units[i];
+      var ch = card.chars && card.chars[i];
+      if (unit && unit.row) {
+        form.squad1[i].unit_id = String(unit.id);
+        form.squad1[i].unitData = unit.row;
+        form.squad1[i].unit_lb = clampLb(card.unitLbs && card.unitLbs[i], unitLbMax(unit.row));
+      }
+      if (ch && ch.row) {
+        form.squad1[i].character_id = String(ch.id);
+        form.squad1[i].charData = ch.row;
+      }
+    }
+    if (card.supporter) {
+      form.supporters[0] = { id: String(card.supporter.id), lb: clampLb(card.supporterLb, 3), data: card.supporter };
+    }
+    var share = state.share;
+    var prev = share.rows[stage.id];
+    if (prev && prev.form) {
+      for (i = 0; i < form.squad1.length; i++) {
+        if (!form.squad1[i].unit_id && prev.form.squad1[i] && prev.form.squad1[i].unit_id) {
+          form.squad1[i].unit_id = prev.form.squad1[i].unit_id;
+          form.squad1[i].unitData = prev.form.squad1[i].unitData;
+          form.squad1[i].unit_lb = prev.form.squad1[i].unit_lb;
+        }
+        if (!form.squad1[i].character_id && prev.form.squad1[i] && prev.form.squad1[i].character_id) {
+          form.squad1[i].character_id = prev.form.squad1[i].character_id;
+          form.squad1[i].charData = prev.form.squad1[i].charData;
+        }
+      }
+      if (!(form.supporters[0] && form.supporters[0].id) && prev.form.supporters[0] && prev.form.supporters[0].id) {
+        form.supporters[0] = prev.form.supporters[0];
+      }
+    }
+    share.rows[stage.id] = { stage: stage, form: form, medals: 3 };
+  }
+
+  function renderShare() {
+    clearToolbarBack();
+    var root = document.getElementById('dominationRoot');
+    var diff = currentDiff();
+    var season = currentSeason();
+    if (!root || !diff || !state.share) {
+      renderBrowse();
+      return;
+    }
+    applySceneBg(diff.bg || (season && season.bg));
+    var html = backBtnHtml();
+    html += '<div class="dom-share">';
+    html += '<div class="dom-section-title">' + esc(formationLabel()) + ' · ' + esc(formationStageLabel()) + '</div>';
+    html += '<label class="dom-share-file"><input type="file" id="domShareFiles" accept="image/*" multiple></label>';
+    html += '<div class="dom-status" id="domShareStatus">' + esc(state.share.status || '') + '</div>';
+    html += '<label>Name</label><input type="text" id="domShareAuthor" maxlength="24" value="' + esc(state.share.author || '') + '" autocomplete="nickname">';
+    var ids = Object.keys(state.share.rows);
+    ids.sort(function (a, b) { return stageNumberOf(state.share.rows[a].stage) - stageNumberOf(state.share.rows[b].stage); });
+    ids.forEach(function (id) {
+      var row = state.share.rows[id];
+      html += '<button type="button" class="dom-share-row" data-share-stage="' + esc(id) + '">';
+      html += '<div class="dom-team-author">' + esc(row.stage.name) + '</div>';
+      html += glanceLineFromForm(row.form, 'data-dom-share-cp="' + esc(id) + '"');
+      html += '</button>';
+    });
+    html += '<button type="button" class="dom-submit" id="domSharePost">Post team</button>';
+    html += '</div>';
+    root.innerHTML = html;
+    placeBackBesideShare();
+    var back = document.getElementById('domBackBtn');
+    if (back) back.addEventListener('click', function () {
+      state.share = null;
+      state.shareEdit = null;
+      renderBrowse();
+    });
+    var input = document.getElementById('domShareFiles');
+    if (input) input.addEventListener('change', function () {
+      readShareFiles(input.files);
+    });
+    var author = document.getElementById('domShareAuthor');
+    if (author) author.addEventListener('input', function () {
+      if (state.share) state.share.author = author.value;
+    });
+    root.querySelectorAll('[data-share-stage]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openShareStage(btn.getAttribute('data-share-stage'));
+      });
+    });
+    var post = document.getElementById('domSharePost');
+    if (post) post.addEventListener('click', submitShare);
+    refreshShareCp();
+  }
+
+  function glanceLineFromForm(form, cpAttr) {
+    var pairs = (form.squad1 || []).map(function (slot) {
+      return {
+        unit: slot.unitData,
+        character: slot.charData,
+        unit_id: slot.unit_id,
+        character_id: slot.character_id,
+        unit_lb: slot.unit_lb,
+      };
+    });
+    return glanceLineHtml(pairs, form.supporters || [], { side: true, cp: 0, cpAttr: cpAttr || '' });
+  }
+
+  function refreshShareCp() {
+    var share = state.share;
+    if (!share) return;
+    Object.keys(share.rows).forEach(function (id) {
+      var row = share.rows[id];
+      if (!row || !row.form) return;
+      sumJobs(formationCpJobs(row.form, false)).then(function (total) {
+        if (state.share !== share) return;
+        paintCp('[data-dom-share-cp="' + id + '"]', total);
+      });
+    });
+  }
+
+  function readShareFiles(files) {
+    if (!state.share || !files || !files.length) return;
+    var diff = currentDiff();
+    state.share.status = '…';
+    renderShare();
+    ensureFormationReader().then(function (api) {
+      return api.readFiles(files, {
+        lang: lang(),
+        onProgress: function (done, total) {
+          if (!state.share) return;
+          state.share.status = String(done) + '/' + String(total);
+          var el = document.getElementById('domShareStatus');
+          if (el) el.textContent = state.share.status;
+        },
+      });
+    }).then(function (cards) {
+      if (!state.share) return;
+      (cards || []).forEach(function (card) { applyShareCard(card, diff); });
+      state.share.status = String(Object.keys(state.share.rows).length);
+      renderShare();
+    }).catch(function (e) {
+      if (!state.share) return;
+      state.share.status = String(e && e.message || e);
+      renderShare();
+    });
+  }
+
+  function openShareStage(stageId) {
+    var row = state.share && state.share.rows[stageId];
+    if (!row) return;
+    state.shareEdit = String(stageId);
+    state.stageId = String(stageId);
+    state.form = row.form;
+    state.form.author = state.share.author || '';
+    state.detail = { stage: row.stage, teams: [] };
+    renderDetail();
+  }
+
+  function submitShare() {
+    var share = state.share;
+    var status = document.getElementById('domShareStatus');
+    var authorEl = document.getElementById('domShareAuthor');
+    if (!share) return;
+    share.author = authorEl ? authorEl.value : share.author;
+    var teams = [];
+    Object.keys(share.rows).forEach(function (id) {
+      var row = share.rows[id];
+      if (!shareRowComplete(row)) return;
+      teams.push({
+        stage_id: row.stage.id,
+        medals: 3,
+        squad1: (row.form.squad1 || []).map(function (s) {
+          return { unit_id: s.unit_id, character_id: s.character_id || '', unit_lb: clampLb(s.unit_lb, unitLbMax(s.unitData)) };
+        }),
+        supporters: (row.form.supporters || []).filter(function (s) { return s && s.id; }).map(function (s) {
+          return { id: s.id, lb: clampLb(s.lb, 3) };
+        }),
+      });
+    });
+    if (!teams.length) {
+      if (status) status.textContent = 'squad_required';
+      return;
+    }
+    if (status) status.textContent = '…';
+    fetch('/api/domination/teams?lang=' + encodeURIComponent(lang()), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ author: share.author, note: '', teams: teams }),
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok) {
+          if (status) status.textContent = (res.d && res.d.error) || 'error';
+          return;
+        }
+        state.share = null;
+        state.shareEdit = null;
+        renderBrowse();
+      })
+      .catch(function (e) {
+        if (status) status.textContent = String(e && e.message || e);
+      });
+  }
+
+  function rewardLabels() {
+    return (state.rewards && state.rewards.labels) || {};
+  }
+
+  function medalIconHtml() {
+    return '<img class="dom-reward-medal" src="' + esc(imgUrl(MEDAL_SRC)) + '" alt="" width="18" height="18" decoding="async">';
+  }
+
+  function catalogDiff(diffId) {
+    var season = currentSeason();
+    var diffs = (season && season.difficulties) || [];
+    for (var i = 0; i < diffs.length; i++) {
+      if (String(diffs[i].id) === String(diffId)) return diffs[i];
+    }
+    return null;
+  }
+
+  function rewardDiffCardHtml(d, active) {
+    var full = catalogDiff(d.id) || d;
+    var html = diffCardHtml(full).replace('data-diff="', 'data-reward-diff="');
+    if (active) html = html.replace('dom-diff-card ', 'dom-diff-card active ');
+    return html;
+  }
+
+  function rewardItemHtml(rows) {
+    if (!rows || !rows.length) return '<div class="dom-empty">' + esc(t('none') || '') + '</div>';
+    return '<div class="dom-reward-items">' + rows.map(function (r) {
+      var icon = r && (r.thumb || r.icon) ? imgUrl(r.thumb || r.icon) : '';
+      var qty = Number(r && r.count) || 0;
+      return '<div class="dom-reward-item">' +
+        (icon ? '<img src="' + esc(icon) + '" alt="" width="36" height="36" decoding="async">' : '') +
+        '<span class="dom-reward-name">' + esc((r && r.name) || '') + '</span>' +
+        (qty > 1 ? '<span class="dom-reward-qty">×' + esc(String(qty)) + '</span>' : '') +
+        '</div>';
+    }).join('') + '</div>';
+  }
+
+  function openRewards() {
+    var want = lang();
+    var ready = state.rewards && state.rewardLang === want
+      ? Promise.resolve(state.rewards)
+      : fetch('/api/domination/rewards?lang=' + encodeURIComponent(want)).then(function (r) { return r.json(); }).then(function (d) {
+        state.rewards = d;
+        state.rewardLang = want;
+        return d;
+      });
+    state.rewardView = { diffId: state.diffId || '', tab: 'area' };
+    return ready.then(function () { renderRewards(); }).catch(function (e) {
+      var root = document.getElementById('dominationRoot');
+      if (root) root.innerHTML = '<div class="dom-empty">' + esc(String(e && e.message || e)) + '</div>';
+    });
+  }
+
+  function renderRewards() {
+    clearToolbarBack();
+    var root = document.getElementById('dominationRoot');
+    var season = currentSeason();
+    var data = state.rewards;
+    if (!root || !season || !data || !state.rewardView) {
+      state.rewardView = null;
+      renderBrowse();
+      return;
+    }
+    var labels = rewardLabels();
+    var diffs = data.difficulties || [];
+    var diffId = state.rewardView.diffId || (diffs[0] && diffs[0].id) || '';
+    var diff = null;
+    for (var i = 0; i < diffs.length; i++) {
+      if (String(diffs[i].id) === String(diffId)) diff = diffs[i];
+    }
+    if (!diff && diffs.length) {
+      diff = diffs[0];
+      diffId = diff.id;
+    }
+    state.rewardView.diffId = diffId;
+    var tab = state.rewardView.tab === 'season' ? 'season' : 'area';
+    var scene = catalogDiff(diffId) || currentDiff();
+    applySceneBg((scene && scene.bg) || season.bg);
+    var html = backBtnHtml();
+    html += '<div class="dom-rewards">';
+    html += '<div class="dom-section-title">' + esc(labels.reward_title || '') + '</div>';
+    html += '<div class="dom-diff-cards dom-diff-cards--compact dom-reward-diffs">';
+    diffs.forEach(function (d) {
+      html += rewardDiffCardHtml(d, String(d.id) === String(diffId));
+    });
+    html += '</div>';
+    html += '<div class="dom-reward-tabs">';
+    html += '<button type="button" class="dom-diff-btn' + (tab === 'area' ? ' active' : '') + '" data-reward-tab="area">' + esc(labels.reward_tab_area || '') + '</button>';
+    html += '<button type="button" class="dom-diff-btn' + (tab === 'season' ? ' active' : '') + '" data-reward-tab="season">' + esc(labels.reward_tab_season || '') + '</button>';
+    html += '</div>';
+    if (tab === 'season') {
+      html += '<div class="dom-reward-max"><p class="dom-reward-msg">' + esc(labels.reward_season_message || '') + '</p><div class="dom-reward-tools" id="domRewardTools"></div></div>';
+      html += '<div class="dom-reward-list">';
+      (data.season || []).forEach(function (row) {
+        var clear = String(labels.reward_season_clear || '{0}').replace('{0}', row.name || '');
+        html += '<div class="dom-reward-block"><div class="dom-reward-head">' + esc(clear) + '</div>';
+        html += rewardItemHtml(row.rewards);
+        html += '</div>';
+      });
+      html += '</div>';
+      if (!(data.season || []).length) html += '<div class="dom-empty">' + esc(t('none') || '') + '</div>';
+    } else {
+      html += '<p class="dom-reward-msg">' + esc(labels.reward_area_message || '') + '</p>';
+      html += '<div class="dom-reward-max"><span>' + esc(labels.reward_area_label || '') + '</span>' + medalIconHtml() + '<strong>' + esc(String((diff && diff.max_score) || 0)) + '</strong><div class="dom-reward-tools" id="domRewardTools"></div></div>';
+      html += '<div class="dom-reward-list">';
+      ((diff && diff.area) || []).forEach(function (row) {
+        html += '<div class="dom-reward-block"><div class="dom-reward-head"><span>' + esc(labels.reward_score || '') + '</span>' + medalIconHtml() + '<strong>' + esc(String(row.score)) + '</strong></div>';
+        html += rewardItemHtml(row.rewards);
+        html += '</div>';
+      });
+      html += '</div>';
+      html += '<p class="dom-reward-note">' + esc(labels.reward_area_desc || '') + '</p>';
+    }
+    html += '<button type="button" class="dom-submit" id="domRewardClose">' + esc(t('gacha_close') || 'Close') + '</button>';
+    html += '</div>';
+    root.innerHTML = html;
+    var tools = document.getElementById('domRewardTools');
+    var backBtn = document.getElementById('domBackBtn');
+    var shareBtn = stagesShareCluster() && stagesShareCluster().querySelector('.browse-share-btn');
+    if (tools && backBtn) tools.appendChild(backBtn);
+    if (tools && shareBtn) tools.appendChild(shareBtn);
+    function closeRewards() {
+      state.rewardView = null;
+      renderBrowse();
+    }
+    var back = document.getElementById('domBackBtn');
+    if (back) back.addEventListener('click', closeRewards);
+    var closeBtn = document.getElementById('domRewardClose');
+    if (closeBtn) closeBtn.addEventListener('click', closeRewards);
+    root.querySelectorAll('[data-reward-diff]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.rewardView.diffId = btn.getAttribute('data-reward-diff');
+        renderRewards();
+      });
+    });
+    root.querySelectorAll('[data-reward-tab]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.rewardView.tab = btn.getAttribute('data-reward-tab');
+        renderRewards();
+      });
+    });
+  }
+
+  function renderBrowse() {
+    clearToolbarBack();
+    if (state.rewardView) {
+      renderRewards();
+      return;
+    }
+    var root = document.getElementById('dominationRoot');
+    var season = currentSeason();
+    if (!root || !season) {
+      if (root) root.innerHTML = '<div class="dom-empty">' + esc(t('empty_stage') || 'No stages found') + '</div>';
+      applySceneBg(season && season.bg);
+      return;
+    }
+    var diff = currentDiff();
+    var html = '';
+    html += '<div class="dom-hero">';
+    if (season.banner) {
+      html += thumbHtml(season.banner, season.title).replace('<img ', '<img class="dom-hero-banner" width="630" height="240" ');
+    }
+    html += '<div class="dom-hero-body">';
+    if (season.logo) html += thumbHtml(season.logo, season.title).replace('<img ', '<img class="dom-hero-logo" ');
+    html += '<div><h2 class="dom-hero-title">' + esc(season.title || state.data.mode_name) + '</h2>';
+    html += '<p class="dom-hero-sub">' + esc(state.data.base_name) + ' · ' + esc(state.data.hq_name) + '</p></div></div></div>';
+    if (!diff) {
+      applySceneBg(season.bg);
+      html += '<div class="dom-diff-cards">';
+      (season.difficulties || []).forEach(function (d) { html += diffCardHtml(d); });
+      html += '</div>';
+      html += '<button type="button" class="dom-share-open" id="domRewardOpen"><span>' + esc((state.data.labels && state.data.labels.reward_title) || 'Domination Reward Details') + '</span></button>';
+      root.innerHTML = html;
+      var rewardOpenTop = document.getElementById('domRewardOpen');
+      if (rewardOpenTop) rewardOpenTop.addEventListener('click', function () { openRewards(); });
+      root.querySelectorAll('[data-diff]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.diffId = btn.getAttribute('data-diff');
+          state.stageId = null;
+          syncPath('', false);
+          renderBrowse();
+        });
+      });
+      var topCount = document.getElementById('stageToolbarCount');
+      if (topCount) topCount.innerHTML = '<span class="result-count-num">' + ((season.difficulties || []).length) + '</span> ' + esc(t('col_stage_diff') || '');
+      return;
+    }
+    if (state.share) {
+      renderShare();
+      return;
+    }
+    applySceneBg(diff.bg || season.bg);
+    var q = query();
+    var stages = ((diff && diff.stages) || []).filter(function (st) { return matches(st, q); });
+    html += backBtnHtml();
+    html += '<div class="dom-diff-cards dom-diff-cards--compact">';
+    (season.difficulties || []).forEach(function (d) {
+      html += diffCardHtml(d).replace('dom-diff-card ', 'dom-diff-card ' + (d.id === diff.id ? 'active ' : ''));
+    });
+    html += '</div>';
+    html += '<div class="dom-browse-actions">';
+    html += '<button type="button" class="dom-share-open" id="domRewardOpen"><span>' + esc((state.data.labels && state.data.labels.reward_title) || 'Domination Reward Details') + '</span></button>';
+    html += '<button type="button" class="dom-share-open" id="domShareOpen"><span>' + esc(formationLabel()) + '</span></button>';
+    html += '</div>';
+    var outposts = stages.filter(function (s) { return s.kind !== 'hq'; });
+    var hqs = stages.filter(function (s) { return s.kind === 'hq'; });
+    html += '<div class="dom-section-title">' + esc(state.data.base_name) + '</div><div class="dom-grid">';
+    outposts.forEach(function (st) { html += cardHtml(st); });
+    html += '</div>';
+    if (hqs.length) {
+      html += '<div class="dom-section-title">' + esc(state.data.hq_name) + '</div><div class="dom-grid">';
+      hqs.forEach(function (st) { html += cardHtml(st); });
+      html += '</div>';
+    }
+    if (!stages.length) html += '<div class="dom-empty">' + esc(t('empty_stage') || 'No stages found') + '</div>';
+    root.innerHTML = html;
+    placeBackBesideShare();
+    var back = document.getElementById('domBackBtn');
+    if (back) back.addEventListener('click', function () {
+      state.diffId = null;
+      state.stageId = null;
+      syncPath('', false);
+      renderBrowse();
+    });
+    root.querySelectorAll('[data-diff]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.diffId = btn.getAttribute('data-diff');
+        state.stageId = null;
+        syncPath('', false);
+        renderBrowse();
+      });
+    });
+    root.querySelectorAll('[data-stage]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openStage(btn.getAttribute('data-stage'), true);
+      });
+    });
+    var rewardOpen = document.getElementById('domRewardOpen');
+    if (rewardOpen) rewardOpen.addEventListener('click', function () { openRewards(); });
+    var shareOpen = document.getElementById('domShareOpen');
+    if (shareOpen) shareOpen.addEventListener('click', function () {
+      state.share = { rows: {}, author: '', status: '', diffId: diff.id };
+      renderShare();
+    });
+    var count = document.getElementById('stageToolbarCount');
+    if (count) count.innerHTML = '<span class="result-count-num">' + stages.length + '</span> ' + esc(t('count_stage') || '');
+  }
+
+  function cardHtml(st) {
+    return '<button type="button" class="dom-card" data-stage="' + esc(st.id) + '">' +
+      thumbHtml(st.thumb, st.name) +
+      '<div class="dom-card-body"><div class="dom-card-name">' + esc(st.name) + '</div>' +
+      '<div class="dom-card-meta">' + esc(st.label || '') + '</div>' +
+      '<div class="dom-card-meta">' + esc(cpText(st.recommended_cp)) + '</div></div></button>';
+  }
+
+  var LONG_BASE = {
+    UR: '/static/images/UI/UI_Common_Tmb_Long_UR_Base.webp',
+    SSR: '/static/images/UI/UI_Common_Tmb_Long_SSR_Base.webp',
+    SR: '/static/images/UI/UI_Common_Tmb_Long_SR_Base.webp',
+    R: '/static/images/UI/UI_Common_Tmb_Long_R_Base.webp',
+    N: '/static/images/UI/UI_Common_Tmb_Long_N_Base.webp',
+  };
+
+  function emptySlot() {
+    return { unit_id: '', character_id: '', unit_lb: 3, character_lb: 3, unitData: null, charData: null };
+  }
+
+  function clampLb(val, maxT) {
+    var n = val == null || val === '' ? 3 : (val | 0);
+    if (n < 0) n = 0;
+    var cap = maxT == null ? 3 : (maxT | 0);
+    if (cap < 0) cap = 0;
+    if (n > cap) n = cap;
+    return n;
+  }
+
+  function unitLbMax(data) {
+    if (data && Array.isArray(data.lb_data) && data.lb_data.length > 1) return data.lb_data.length - 1;
+    return 3;
+  }
+
+  function lbLabel() {
+    return t('mls_limit_break') || t('supp_lb_tier') || 'LB';
+  }
+
+  function lbPips(tier) {
+    if (typeof global.cmpLbPipsAtTier === 'function' && typeof global.cmpLbPipsRow === 'function') {
+      var pip = global.cmpLbPipsAtTier(tier);
+      return global.cmpLbPipsRow(pip[0], pip[1], pip[2]);
+    }
+    return esc(String(tier));
+  }
+
+  function lbCtrlHtml(kindLabel, tier, maxT, attrs, interactive) {
+    var cap = maxT == null ? 3 : (maxT | 0);
+    var cur = clampLb(tier, cap);
+    var label = lbLabel();
+    if (!interactive) {
+      return '<div class="dom-lb" title="' + esc(label) + '"><span class="dom-lb-kind">' + esc(kindLabel) + '</span>' +
+        '<div class="cmp-lb-summary tb-slot-lb-summary">' + lbPips(cur) + '</div></div>';
+    }
+    var menu = '';
+    for (var ti = 0; ti <= cap; ti++) {
+      menu += '<button type="button" class="cmp-lb-opt' + (ti === cur ? ' is-active' : '') + '" data-dom-lb="' + esc(attrs) +
+        '" data-lb="' + ti + '" role="option" aria-selected="' + (ti === cur ? 'true' : 'false') + '" aria-label="' +
+        esc(label + ' ' + ti) + '">' + lbPips(ti) + '</button>';
+    }
+    return '<div class="dom-lb tb-slot-lb-outside"><span class="dom-lb-kind">' + esc(kindLabel) + '</span>' +
+      '<details class="cmp-lb-details tb-slot-lb-details"><summary class="cmp-lb-summary tb-slot-lb-summary" title="' +
+      esc(label) + '" aria-label="' + esc(label) + '">' + lbPips(cur) + '</summary><div class="cmp-lb-menu" role="listbox" aria-label="' +
+      esc(label) + '">' + menu + '</div></details></div>';
+  }
+
+  function emptyForm(stage) {
+    var n = Number(stage.sortie_count || 5) || 5;
+    var n2 = Number(stage.squad2_count || 0) || 0;
+    function slots(c) {
+      var arr = [];
+      for (var i = 0; i < c; i++) arr.push(emptySlot());
+      return arr;
+    }
+    function supps(c) {
+      var arr = [];
+      for (var i = 0; i < c; i++) arr.push({ id: '', lb: 3, data: null });
+      return arr;
+    }
+    return {
+      author: '',
+      note: '',
+      squad1: slots(n),
+      squad2: stage.kind === 'hq' ? slots(n2 || n) : [],
+      supporters: stage.kind === 'hq' ? [] : supps(1),
+      main_supporters: stage.kind === 'hq' ? supps(2) : [],
+      sub_supporters: stage.kind === 'hq' ? supps(2) : [],
+      reserves: stage.kind === 'hq' ? slots(5) : [],
+      medals: 3,
+    };
+  }
+
+  function raster(src, cls) {
+    if (!src) return '';
+    if (typeof global.pictureRasterHtml === 'function') {
+      return global.pictureRasterHtml(src, { cls: cls || '', webp: true, alt: '', loading: 'lazy', decoding: 'async' });
+    }
+    return '<img class="' + esc(cls || '') + '" src="' + esc(imgUrl(src)) + '" alt="" loading="lazy" decoding="async">';
+  }
+
+  function longCardHtml(slot, squad, idx, interactive) {
+    var ud = slot && slot.unitData;
+    var cd = slot && slot.charData;
+    if (!ud) {
+      return '<div class="tb-long-card tb-long-card--empty"><div class="tb-slot-add-ms"' +
+        (interactive ? ' data-dom-pick="unit" data-squad="' + esc(squad) + '" data-idx="' + idx + '"' : '') +
+        '><span class="dom-slot-plus">+</span></div></div>';
+    }
+    var rarity = String(ud.rarity || 'N');
+    var base = LONG_BASE[rarity] || LONG_BASE.N;
+    var portraitSrc = ud.portrait || ud.thum || ud.thumb || '';
+    var pilotInner = '';
+    if (cd && (cd.portrait || cd.thum || cd.thumb)) {
+      var psrc = cd.portrait || cd.thum || cd.thumb;
+      pilotInner = '<div class="tb-long-pilot-corner"><div class="tb-long-pilot' + (interactive ? ' tb-long-pilot--click' : '') + '"' +
+        (interactive ? ' data-dom-pick="character" data-squad="' + esc(squad) + '" data-idx="' + idx + '" role="button" tabindex="0" title="' + esc(t('tb_pick_pilot_unit') || t('tab_char')) + '"' : '') +
+        '>' + raster(psrc, '') + '</div></div>';
+    } else if (interactive) {
+      pilotInner = '<div class="tb-long-pilot-corner"><div class="tb-slot-add-pilot tb-slot-add-pilot--corner" data-dom-pick="character" data-squad="' + esc(squad) + '" data-idx="' + idx + '" role="button" tabindex="0" title="' + esc(t('tb_pick_pilot_unit') || t('tab_char')) + '">+</div></div>';
+    }
+    var role = ud.role_icon ? '<div class="tb-long-role">' + raster(ud.role_icon, '') + '</div>' : '';
+    return '<div class="tb-long-card"><img class="tb-long-base" src="' + esc(imgUrl(base)) + '" alt="" loading="lazy">' +
+      '<div class="tb-long-portrait-wrap">' + raster(portraitSrc, 'tb-long-portrait') + pilotInner + '</div>' + role + '</div>';
+  }
+
+  function boardSlotsHtml(slots, squad, interactive) {
+    var html = '<div class="tb-slot-row dom-tb-row">';
+    (slots || []).forEach(function (slot, idx) {
+      html += '<div class="tb-slot-col"><div class="tb-slot"' +
+        (interactive ? ' data-dom-pick="unit" data-squad="' + esc(squad) + '" data-idx="' + idx + '"' : '') +
+        '>' + longCardHtml(slot, squad, idx, interactive) + '</div>';
+      if (slot && slot.unit_id) {
+        html += lbCtrlHtml(t('tab_unit') || 'Unit', slot.unit_lb, unitLbMax(slot.unitData), 'unit|' + squad + '|' + idx, interactive);
+      }
+      html += '</div>';
+    });
+    return html + '</div>';
+  }
+
+  function suppCardHtml(entry, bag, idx, interactive) {
+    var data = entry && (entry.data || entry);
+    var filled = data && (data.id || data.portrait || data.thumb || data.name);
+    var html = '<div class="dom-supp-slot"><div class="tb-supp-card dom-supp-card"' +
+      (interactive ? ' data-dom-pick="supporter" data-supp="' + esc(bag) + '" data-idx="' + idx + '" role="button" tabindex="0"' : '') + '>';
+    if (!filled) {
+      html += '<div class="tb-supp-placeholder">' + esc(t('tb_pick_supp') || t('tab_supporter') || '') + '</div>';
+    } else {
+      var src = data.portrait || data.thum || data.thumb || '';
+      html += '<div class="tb-supp-card-stack tb-supp-card-stack--full"><div class="tb-supp-frames tb-supp-frames--left">';
+      if (typeof global.renderTbSupporterPortraitOnly === 'function') html += global.renderTbSupporterPortraitOnly(data, 96);
+      else html += '<div class="tb-supp-portrait-only" style="width:96px;height:96px">' + raster(src, 'tb-supp-portrait-only-img') + '</div>';
+      html += '</div><div class="tb-supp-card-meta-in"><strong class="tb-supp-card-name">' + esc(data.name || '') + '</strong></div></div>';
+    }
+    html += '</div>';
+    if (filled) {
+      var lb = entry && entry.lb != null ? entry.lb : (data && data.lb);
+      html += lbCtrlHtml(t('tab_supporter') || 'Supporter', lb, 3, 'supporter|' + bag + '|' + idx, interactive);
+    }
+    return html + '</div>';
+  }
+
+  function pairToSlot(pair) {
+    var unit = pair && pair.unit || null;
+    var character = pair && pair.character || null;
+    return {
+      unit_id: unit && unit.id || '',
+      character_id: character && character.id || '',
+      unit_lb: clampLb(unit && unit.lb, 3),
+      character_lb: clampLb(character && character.lb, 3),
+      unitData: unit,
+      charData: character,
+    };
+  }
+
+  var GLANCE_RARITY = {
+    UR: '/static/images/UI/UI_Common_RarityIcon_UR.webp',
+    SSR: '/static/images/UI/UI_Common_RarityIcon_SSR.webp',
+    SR: '/static/images/UI/UI_Common_RarityIcon_SR.webp',
+    R: '/static/images/UI/UI_Common_RarityIcon_R.webp',
+    N: '/static/images/UI/UI_Common_RarityIcon_N.webp',
+  };
+  var GS_SUPP_FRAME = {
+    ssr: { l: 'psd_SSR_Frame_L.webp', r: 'psd_SSR_Frame_R.webp', t: 'psd_SSR_Frame_T.webp', b: 'psd_SSR_Frame_B.webp' },
+    ur: { l: 'psd_UR_Frame_L.webp', r: 'psd_UR_Frame_R.webp', t: 'psd_UR_Frame_T.webp', b: 'psd_UR_Frame_B.webp' },
+  };
+
+  function glanceStars(tier) {
+    return '<div class="dom-glance-stars" title="' + esc(lbLabel()) + '">' + lbPips(clampLb(tier, 3)) + '</div>';
+  }
+
+  function glanceThumbHtml(row, type) {
+    if (!row || !(row.thum || row.thumb || row.portrait)) {
+      return '<div class="dom-glance-empty" aria-hidden="true"></div>';
+    }
+    var data = {
+      thum: row.thum || row.thumb || row.portrait || '',
+      rarity: row.rarity || 'N',
+      role_icon: row.role_icon || '',
+      is_ultimate: !!row.is_ultimate,
+    };
+    var thumb = typeof global.renderListThumb === 'function'
+      ? global.renderListThumb(data, type, 64)
+      : raster(data.thum, '');
+    var rar = GLANCE_RARITY[String(data.rarity || 'N').toUpperCase()] || '';
+    return '<div class="dom-glance-thumb" title="' + esc(row.name || '') + '">' + thumb +
+      (rar ? '<img class="dom-glance-rarity" src="' + esc(imgUrl(rar)) + '" alt="" decoding="async">' : '') +
+      '</div>';
+  }
+
+  function glanceRowHtml(slots, kind) {
+    var html = '<div class="dom-glance-row">';
+    (slots || []).forEach(function (slot) {
+      var row = kind === 'char' ? (slot && slot.charData) : (slot && slot.unitData);
+      html += '<div class="dom-glance-cell">' + glanceThumbHtml(row, kind === 'char' ? 'char' : 'unit');
+      if (kind !== 'char' && slot && slot.unit_id && row) html += glanceStars(slot.unit_lb);
+      html += '</div>';
+    });
+    return html + '</div>';
+  }
+
+  function gsChrome(file) {
+    return imgUrl('/static/images/UI/gasha_sim/' + file);
+  }
+
+  function glanceSuppHtml(entry, hideStars) {
+    var data = entry && (entry.data || entry) || {};
+    var rarity = String(data.rarity || 'SSR').toUpperCase();
+    var chrome = rarity === 'UR' ? 'ur' : 'ssr';
+    var frame = GS_SUPP_FRAME[chrome];
+    var art = data.art || '';
+    var thum = data.thum || data.thumb || '';
+    var artSrc = art || data.portrait || thum;
+    var html = '<div class="dom-glance-supp">';
+    html += '<div class="gc gc--' + chrome + ' gc--supp">';
+    html += '<div class="gc-supp-plate">';
+    html += '<img class="gc-base" alt="" src="' + esc(gsChrome(chrome === 'ur' ? 'psd_UR_Base.webp' : 'psd_SSR_Base.webp')) + '" decoding="async">';
+    if (artSrc) {
+      html += '<div class="gc-por-wrap"><img class="gc-por" alt="" src="' + esc(imgUrl(artSrc)) + '" decoding="async"';
+      if (thum && thum !== artSrc) {
+        html += ' onerror="this.onerror=null;this.src=\'' + String(imgUrl(thum)).replace(/'/g, '') + '\'"';
+      }
+      html += '></div>';
+    }
+    html += '<img class="gc-supp-side gc-supp-side--l" alt="" src="' + esc(gsChrome(frame.l)) + '" decoding="async">';
+    html += '<img class="gc-supp-side gc-supp-side--r" alt="" src="' + esc(gsChrome(frame.r)) + '" decoding="async">';
+    html += '<img class="gc-supp-end gc-supp-end--t" alt="" src="' + esc(gsChrome(frame.t)) + '" decoding="async">';
+    html += '<img class="gc-supp-end gc-supp-end--b" alt="" src="' + esc(gsChrome(frame.b)) + '" decoding="async">';
+    html += '</div>';
+    html += '<img class="gc-fx" alt="" src="' + esc(gsChrome(chrome === 'ur' ? 'fx_SUPP_UR_Gain.webp' : 'fx_SUPP_SSR_Gain.webp')) + '" decoding="async">';
+    html += '<div class="gc-hud"><img class="gc-rarity" alt="" src="' + esc(imgUrl(GLANCE_RARITY[rarity] || GLANCE_RARITY.SSR)) + '" decoding="async"></div>';
+    html += '</div>';
+    var skill = suppSkillIcon(data);
+    if (skill) {
+      html += '<img class="dom-glance-skill" alt="" src="' + esc(imgUrl(skill)) + '" decoding="async">';
+    }
+    if (!hideStars) html += glanceStars(entry && entry.lb != null ? entry.lb : data.lb);
+    html += '</div>';
+    return html;
+  }
+
+  function suppSkillIcon(data) {
+    if (!data) return '';
+    if (data.active_icon) return data.active_icon;
+    var icon = '';
+    (data.active_skills || []).forEach(function (sk) {
+      if (sk && sk.icon) icon = sk.icon;
+    });
+    return icon;
+  }
+
+  function glanceLineHtml(pairs, supps, side) {
+    var slots = (pairs || []).map(pairToSlot);
+    var html = '<div class="dom-glance"><div class="dom-glance-board">';
+    html += glanceRowHtml(slots, 'unit');
+    html += glanceRowHtml(slots, 'char');
+    html += '</div>';
+    if (supps && supps.length) {
+      html += '<div class="dom-glance-supps">';
+      supps.forEach(function (s) { html += glanceSuppHtml(s); });
+      html += '</div>';
+    }
+    if (side && side.side) html += glanceSideHtml(side.cp, side.cpAttr);
+    html += '</div>';
+    return html;
+  }
+
+  function teamBoardHtml(team, labels) {
+    var html = '';
+    var squadSupps = (team.supporters && team.supporters.length) ? team.supporters : (team.main_supporters || []);
+    var cp = Number(team && team.total_cp) || 0;
+    html += glanceLineHtml(team.squad1 || [], squadSupps, { side: true, cp: cp });
+    if ((team.squad2 || []).length) {
+      html += '<div class="dom-section-title">' + esc(labels.squad2 || '') + '</div>';
+      html += glanceLineHtml(team.squad2 || [], team.sub_supporters || []);
+    } else if ((team.sub_supporters || []).length) {
+      html += '<div class="dom-section-title">' + esc(labels.sub_supporters || '') + '</div>';
+      html += '<div class="dom-glance-supps">';
+      team.sub_supporters.forEach(function (s) { html += glanceSuppHtml(s); });
+      html += '</div>';
+    }
+    if ((team.reserves || []).length) {
+      html += '<div class="dom-section-title">' + esc(labels.reserves || '') + '</div>';
+      html += glanceLineHtml(team.reserves || [], []);
+    }
+    return html;
+  }
+
+  function renderDetail() {
+    rememberFields();
+    clearToolbarBack();
+    var root = document.getElementById('dominationRoot');
+    var found = stageById(state.stageId);
+    if (!root || !found) {
+      renderBrowse();
+      return;
+    }
+    var st = (state.detail && state.detail.stage) || found.stage;
+    if (!state.form) state.form = emptyForm(st);
+    var labels = (state.data && state.data.labels) || {};
+    var teams = (state.detail && state.detail.teams) || [];
+    applySceneBg(found.diff.bg || (currentSeason() && currentSeason().bg));
+    var html = backBtnHtml();
+    html += '<div class="dom-detail"><div class="dom-detail-head">';
+    if (st.thumb) html += thumbHtml(st.thumb, st.name).replace('<img ', '<img class="dom-detail-thumb" ');
+    html += '<div><h2 class="dom-hero-title">' + esc(st.name) + '</h2>';
+    html += '<p class="dom-hero-sub">' + esc(st.kind === 'hq' ? state.data.hq_name : state.data.base_name) + ' · ' + esc(found.diff.name) + '</p>';
+    if (st.label) html += '<p class="dom-hero-sub">' + esc(st.label) + '</p>';
+    html += '<div class="dom-facts"><span class="dom-chip">' + esc(cpText(st.recommended_cp)) + '</span>';
+    if (st.terrain) html += '<span class="dom-chip">' + esc(st.terrain) + '</span>';
+    html += '</div></div></div>';
+    var restr = st.restrictions || [];
+    if (restr.length) {
+      html += '<div class="dom-section-title">' + esc(t('sec_sortie_restrictions') || labels.applies_unit || '') + '</div>';
+      restr.forEach(function (r) {
+        var items = (r.restriction_items && r.restriction_items.length)
+          ? r.restriction_items
+          : (r.restriction_names || []).map(function (n) { return { name: n, restriction_type_index: '2' }; });
+        html += '<div class="dom-restrict-row">';
+        items.forEach(function (it) {
+          if (typeof global.renderStageRestrictionItem === 'function') html += global.renderStageRestrictionItem(it);
+          else if (typeof global.createTagHtml === 'function') html += global.createTagHtml({ name: it.name || '', type: 'group' });
+          else html += '<span>' + esc(it.name || '') + '</span>';
+        });
+        if (r.applies_to) html += '<span class="dom-restrict-applies">' + esc(r.applies_to) + '</span>';
+        html += '</div>';
+      });
+    }
+    html += evalListHtml(st);
+    if ((st.waves || []).length) {
+      html += '<div class="dom-facts">';
+      st.waves.forEach(function (w) {
+        html += '<span class="dom-chip">' + esc(labels.wave || 'Wave') + ' ' + esc(w.wave) + ' · ' + esc(cpText(w.recommended_cp)) + '</span>';
+      });
+      html += '</div>';
+    }
+    html += '</div>';
+    html += '<div class="dom-section-title">' + esc(t('tb_formation') || 'Formation') + '</div><div class="dom-teams">';
+    if (!teams.length) html += '<div class="dom-empty">—</div>';
+    teams.forEach(function (team) {
+      html += '<div class="dom-team" data-dom-team="' + esc(team.id || '') + '"><div class="dom-team-author">' + esc(team.author) + '</div>';
+      if (team.note) html += '<div class="dom-team-note">' + esc(team.note) + '</div>';
+      html += teamBoardHtml(team, labels);
+      html += '</div>';
+    });
+    html += '</div>';
+    html += formHtml(st, labels);
+    root.innerHTML = html;
+    placeBackBesideShare();
+    var back = document.getElementById('domBackBtn');
+    if (back) back.addEventListener('click', function () {
+      if (state.shareEdit && state.share) {
+        rememberFields();
+        var edited = state.share.rows[state.shareEdit];
+        if (edited && state.form) {
+          edited.form = state.form;
+          edited.medals = 3;
+        }
+        state.shareEdit = null;
+        state.stageId = null;
+        state.detail = null;
+        renderShare();
+        return;
+      }
+      state.stageId = null;
+      state.detail = null;
+      if (found && found.diff) state.diffId = found.diff.id;
+      syncPath('', true);
+      renderBrowse();
+    });
+    bindForm(st);
+    refreshPostedCp(teams, st);
+    refreshFormCp(st);
+  }
+
+  function refreshPostedCp(teams, st) {
+    var hq = !!(st && st.kind === 'hq');
+    (teams || []).forEach(function (team) {
+      if (Number(team && team.total_cp) > 0) return;
+      sumJobs(formationCpJobs(team, hq)).then(function (total) {
+        if (!state.detail || state.stageId !== st.id) return;
+        team.total_cp = total;
+        var card = team.id ? document.querySelector('.dom-team[data-dom-team="' + String(team.id).replace(/"/g, '') + '"]') : null;
+        var num = card && card.querySelector('.dom-glance-cp-num');
+        if (num) num.textContent = cpNum(total);
+      });
+    });
+  }
+
+  function refreshFormCp(st) {
+    var form = state.form;
+    if (!form) return;
+    sumJobs(formationCpJobs(form, !!(st && st.kind === 'hq'))).then(function (total) {
+      if (state.form !== form) return;
+      paintCp('[data-dom-form-cp]', total);
+    });
+  }
+
+  function pickTargetClass(kind, squad, idx, bag) {
+    var p = state.pick;
+    if (!p || p.kind !== kind) return '';
+    if (kind === 'supporter') return p.bag === bag && Number(p.idx) === Number(idx) ? ' is-pick-target' : '';
+    return p.squad === squad && Number(p.idx) === Number(idx) ? ' is-pick-target' : '';
+  }
+
+  function editThumbHtml(row, type, squad, idx, kind) {
+    var pick = ' data-dom-pick="' + esc(kind) + '" data-squad="' + esc(squad) + '" data-idx="' + idx + '" role="button" tabindex="0"';
+    var target = pickTargetClass(kind, squad, idx, '');
+    if (!row || !(row.thum || row.thumb || row.portrait)) {
+      return '<div class="dom-glance-add' + target + '"' + pick + '>+</div>';
+    }
+    return glanceThumbHtml(row, type).replace('<div class="dom-glance-thumb"', '<div class="dom-glance-thumb' + target + '"' + pick);
+  }
+
+  function editRowHtml(slots, kind, squad) {
+    var html = '<div class="dom-glance-row">';
+    (slots || []).forEach(function (slot, idx) {
+      var row = kind === 'char' ? (slot && slot.charData) : (slot && slot.unitData);
+      html += '<div class="dom-glance-cell">' + editThumbHtml(row, kind === 'char' ? 'char' : 'unit', squad, idx, kind === 'char' ? 'character' : 'unit');
+      if (kind !== 'char' && slot && slot.unit_id) {
+        html += lbCtrlHtml(t('tab_unit') || '', slot.unit_lb, unitLbMax(slot.unitData), 'unit|' + squad + '|' + idx, true);
+      }
+      html += '</div>';
+    });
+    return html + '</div>';
+  }
+
+  function editSuppHtml(entry, bag, idx) {
+    var data = entry && (entry.data || entry);
+    var filled = !!(entry && entry.id);
+    var pick = ' data-dom-pick="supporter" data-supp="' + esc(bag) + '" data-idx="' + idx + '" role="button" tabindex="0"';
+    var target = pickTargetClass('supporter', '', idx, bag);
+    if (!filled || !data || !(data.portrait || data.art || data.thum || data.thumb)) {
+      return '<div class="dom-glance-supp-add' + target + '"' + pick + '>' + esc(t('tb_pick_supp') || t('tab_supporter') || '') + '</div>';
+    }
+    var card = glanceSuppHtml(entry, true).replace('<div class="dom-glance-supp"', '<div class="dom-glance-supp' + target + '"' + pick);
+    return '<div class="dom-glance-supp-edit">' + card +
+      lbCtrlHtml(t('tab_supporter') || '', entry.lb, 3, 'supporter|' + bag + '|' + idx, true) + '</div>';
+  }
+
+  function editLineHtml(slots, squad, supps, bag, side) {
+    var html = '<div class="dom-glance dom-glance--edit"><div class="dom-glance-board">';
+    html += editRowHtml(slots, 'unit', squad);
+    html += editRowHtml(slots, 'char', squad);
+    html += '</div>';
+    if (supps && supps.length) {
+      html += '<div class="dom-glance-supps">';
+      supps.forEach(function (s, i) { html += editSuppHtml(s, bag, i); });
+      html += '</div>';
+    }
+    if (side) html += glanceSideHtml(0, 'data-dom-form-cp');
+    html += '</div>';
+    return html;
+  }
+
+  function formHtml(st, labels) {
+    if (!state.form) state.form = emptyForm(st);
+    var f = state.form;
+    var html = '<form class="dom-form" id="domTeamForm">';
+    html += '<label>Name</label><input type="text" id="domAuthor" maxlength="24" value="' + esc(f.author) + '" autocomplete="nickname">';
+    html += '<label>Note</label><textarea id="domNote" maxlength="240" rows="2">' + esc(f.note) + '</textarea>';
+    html += '<div class="dom-tb-board">';
+    if (st.kind === 'hq') html += '<div class="dom-section-title">' + esc(labels.squad1 || t('tb_squad1') || '') + '</div>';
+    html += editLineHtml(f.squad1, 'squad1', st.kind === 'hq' ? [] : f.supporters, 'supporters', st.kind !== 'hq');
+    if (st.kind === 'hq') {
+      html += '<div class="dom-section-title">' + esc(labels.squad2 || t('tb_squad2') || '') + '</div>';
+      html += editLineHtml(f.squad2, 'squad2', [], '');
+      html += '<div class="dom-section-title">' + esc(labels.main_supporters || '') + '</div>';
+      html += '<div class="dom-glance dom-glance--edit"><div class="dom-glance-supps">';
+      f.main_supporters.forEach(function (s, i) { html += editSuppHtml(s, 'main_supporters', i); });
+      html += '</div>' + glanceSideHtml(0, 'data-dom-form-cp') + '</div>';
+      html += '<div class="dom-section-title">' + esc(labels.sub_supporters || '') + '</div>';
+      html += '<div class="dom-glance dom-glance--edit"><div class="dom-glance-supps">';
+      f.sub_supporters.forEach(function (s, i) { html += editSuppHtml(s, 'sub_supporters', i); });
+      html += '</div></div>';
+      html += '<div class="dom-section-title">' + esc(labels.reserves || '') + '</div>';
+      html += editLineHtml(f.reserves, 'reserves', [], '');
+    }
+    html += '</div>';
+    html += '<button type="submit" class="dom-submit">Post team</button><div class="dom-status" id="domFormStatus"></div></form>';
+    return html;
+  }
+
+  function rememberFields() {
+    var f = state.form;
+    if (!f) return;
+    var author = document.getElementById('domAuthor');
+    var note = document.getElementById('domNote');
+    if (author) f.author = author.value;
+    if (note) f.note = note.value;
+    f.medals = 3;
+  }
+
+  function slotFilled(kind, meta) {
+    var f = state.form;
+    if (!f || !meta) return false;
+    if (kind === 'supporter') {
+      var bag = f[meta.bag];
+      return !!(bag && bag[meta.idx] && bag[meta.idx].id);
+    }
+    var slot = f[meta.squad] && f[meta.squad][meta.idx];
+    if (!slot) return false;
+    return kind === 'character' ? !!slot.character_id : !!slot.unit_id;
+  }
+
+  function squadSlots(squad) {
+    var f = state.form;
+    return (f && f[squad]) || [];
+  }
+
+  function nextEmptyUnit(squad, fromIdx) {
+    var slots = squadSlots(squad);
+    var n = slots.length;
+    if (!n) return null;
+    for (var step = 1; step <= n; step++) {
+      var idx = (fromIdx + step) % n;
+      if (!slots[idx].unit_id) return { kind: 'unit', squad: squad, idx: idx, run: true };
+    }
+    return null;
+  }
+
+  function nextEmptyCharacter(squad, fromIdx) {
+    var slots = squadSlots(squad);
+    var n = slots.length;
+    if (!n) return null;
+    for (var step = 0; step < n; step++) {
+      var idx = (fromIdx + step) % n;
+      if (slots[idx].unit_id && !slots[idx].character_id) {
+        return { kind: 'character', squad: squad, idx: idx, run: true };
+      }
+    }
+    return null;
+  }
+
+  function nextEmptySupporter(bag, fromIdx) {
+    var rows = (state.form && state.form[bag]) || [];
+    var n = rows.length;
+    if (!n) return null;
+    for (var step = 1; step <= n; step++) {
+      var idx = (fromIdx + step) % n;
+      if (!rows[idx].id) return { kind: 'supporter', bag: bag, idx: idx, run: true };
+    }
+    return null;
+  }
+
+  function outpostSupporterStart() {
+    var rows = (state.form && state.form.supporters) || [];
+    for (var i = 0; i < rows.length; i++) {
+      if (!rows[i].id) return { kind: 'supporter', bag: 'supporters', idx: i, run: true };
+    }
+    return null;
+  }
+
+  function nextInRun(pending) {
+    if (!pending || !pending.run) return null;
+    if (pending.kind === 'unit') {
+      return nextEmptyUnit(pending.squad, pending.idx)
+        || nextEmptyCharacter(pending.squad, 0)
+        || ((pending.squad === 'squad1') ? outpostSupporterStart() : null);
+    }
+    if (pending.kind === 'character') {
+      return nextEmptyCharacter(pending.squad, pending.idx + 1)
+        || ((pending.squad === 'squad1') ? outpostSupporterStart() : null);
+    }
+    if (pending.kind === 'supporter') return nextEmptySupporter(pending.bag, pending.idx);
+    return null;
+  }
+
+  function currentPickId() {
+    var p = state.pick;
+    var f = state.form;
+    if (!p || !f) return '';
+    if (p.kind === 'supporter') {
+      var row = f[p.bag] && f[p.bag][p.idx];
+      return row && row.id ? String(row.id) : '';
+    }
+    var slot = f[p.squad] && f[p.squad][p.idx];
+    if (!slot) return '';
+    return String(p.kind === 'character' ? (slot.character_id || '') : (slot.unit_id || ''));
+  }
+
+  function isTaken(kind, id) {
+    var sid = String(id == null ? '' : id);
+    if (!sid || !state.form) return false;
+    if (sid === currentPickId()) return false;
+    var f = state.form;
+    var hit = false;
+    function slots(arr, field) {
+      (arr || []).forEach(function (s) {
+        if (s && String(s[field] || '') === sid) hit = true;
+      });
+    }
+    function supps(arr) {
+      (arr || []).forEach(function (s) {
+        if (s && String(s.id || '') === sid) hit = true;
+      });
+    }
+    if (kind === 'unit') {
+      slots(f.squad1, 'unit_id');
+      slots(f.squad2, 'unit_id');
+      slots(f.reserves, 'unit_id');
+    } else if (kind === 'character') {
+      slots(f.squad1, 'character_id');
+      slots(f.squad2, 'character_id');
+      slots(f.reserves, 'character_id');
+    } else if (kind === 'supporter') {
+      supps(f.supporters);
+      supps(f.main_supporters);
+      supps(f.sub_supporters);
+    }
+    return hit;
+  }
+
+  function syncPickerChrome() {
+    var ov = document.getElementById('tbPickerOverlay');
+    var open = !!(ov && ov.classList.contains('active') && state.pick);
+    document.body.classList.toggle('dom-picker-open', open);
+    var head = document.querySelector('#tbPickerOverlay .tb-picker-head');
+    var hint = document.getElementById('domPickerHint');
+    if (!open || !head) {
+      if (hint) hint.remove();
+      return;
+    }
+    if (!hint) {
+      hint = document.createElement('div');
+      hint.id = 'domPickerHint';
+      hint.className = 'dom-pick-hint';
+      head.insertBefore(hint, head.firstChild);
+    }
+    var kind = state.pick.kind;
+    var label = kind === 'character' ? (t('tab_char') || t('dc_pick_char') || '')
+      : kind === 'supporter' ? (t('tab_supporter') || t('tb_pick_supp') || '')
+      : (t('tab_unit') || t('dc_pick_unit') || '');
+    hint.textContent = label + ' · ' + String((state.pick.idx | 0) + 1);
+  }
+
+  function openDomPicker(kind, meta) {
+    rememberFields();
+    state.pick = meta || null;
+    state.pickerUnit = null;
+    if (kind === 'character' && meta && meta.squad) {
+      var slot = state.form && state.form[meta.squad] && state.form[meta.squad][meta.idx];
+      state.pickerUnit = slot && slot.unitData || null;
+      if (!slot || !slot.unit_id) {
+        kind = 'unit';
+        state.pick = { kind: 'unit', squad: meta.squad, idx: meta.idx, run: !!(meta && meta.run), replaceOnly: !!(meta && meta.replaceOnly) };
+      }
+    }
+    if (typeof global.openTbPicker !== 'function') return;
+    state.holdPick = true;
+    global.openTbPicker(kind === 'character' ? 'character' : kind, null);
+    state.holdPick = false;
+    syncPickerChrome();
+    if (state.form) renderDetail();
+  }
+
+  function continuePick() {
+    var next = state.pick;
+    if (!next) return;
+    function go() {
+      if (!state.pick || state.pick.kind !== next.kind || Number(state.pick.idx) !== Number(next.idx)) return;
+      if (next.kind === 'character') {
+        var slot = state.form && state.form[next.squad] && state.form[next.squad][next.idx];
+        state.pickerUnit = slot && slot.unitData || null;
+      }
+      var ov = document.getElementById('tbPickerOverlay');
+      var curType = global.S && global.S.tb && global.S.tb.picker && global.S.tb.picker.type;
+      var want = next.kind === 'character' ? 'character' : next.kind;
+      if (ov && ov.classList.contains('active') && curType === want) {
+        var inp = document.getElementById('tbPickerSearch');
+        var hadQuery = !!(inp && String(inp.value || '').trim());
+        if (inp) inp.value = '';
+        syncPickerChrome();
+        if (hadQuery && want === 'supporter' && typeof global._tbDoSupporterPickerSearch === 'function') global._tbDoSupporterPickerSearch();
+        else if (hadQuery && typeof global._tbDoPickerSearch === 'function') global._tbDoPickerSearch();
+        else if (typeof global.filterTbPickerList === 'function') global.filterTbPickerList();
+        if (inp) setTimeout(function () { inp.focus(); }, 30);
+        if (state.form) renderDetail();
+        return;
+      }
+      openDomPicker(next.kind, next);
+    }
+    if (next.kind === 'character') {
+      var slot = state.form && state.form[next.squad] && state.form[next.squad][next.idx];
+      if (slot && slot.unit_id && !slot.unitData) {
+        Promise.all(state.pending.slice()).then(go).catch(go);
+        return;
+      }
+    }
+    go();
+  }
+
+  function bindForm(st) {
+    var form = document.getElementById('domTeamForm');
+    if (!form) return;
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      submitForm(st);
+    });
+    form.addEventListener('click', function (ev) {
+      var lbHit = ev.target.closest('[data-dom-lb]');
+      if (lbHit && form.contains(lbHit)) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        applyLbChoice(lbHit.getAttribute('data-dom-lb'), Number(lbHit.getAttribute('data-lb') || 0));
+        return;
+      }
+      var hit = ev.target.closest('[data-dom-pick]');
+      if (!hit || !form.contains(hit)) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      var kind = hit.getAttribute('data-dom-pick');
+      if (kind === 'supporter') {
+        var suppMeta = { kind: 'supporter', bag: hit.getAttribute('data-supp'), idx: Number(hit.getAttribute('data-idx') || 0) };
+        suppMeta.replaceOnly = slotFilled('supporter', suppMeta);
+        suppMeta.run = !suppMeta.replaceOnly;
+        openDomPicker('supporter', suppMeta);
+        return;
+      }
+      var slotMeta = { kind: kind, squad: hit.getAttribute('data-squad'), idx: Number(hit.getAttribute('data-idx') || 0) };
+      slotMeta.replaceOnly = slotFilled(kind, slotMeta);
+      slotMeta.run = !slotMeta.replaceOnly;
+      openDomPicker(kind, slotMeta);
+    });
+  }
+
+  function applyLbChoice(spec, tier) {
+    var parts = String(spec || '').split('|');
+    var kind = parts[0];
+    var f = state.form;
+    if (!f) return;
+    rememberFields();
+    if (kind === 'supporter') {
+      var bag = f[parts[1]];
+      var entry = bag && bag[Number(parts[2] || 0)];
+      if (!entry || !entry.id) return;
+      entry.lb = clampLb(tier, 3);
+    } else {
+      var slot = f[parts[1]] && f[parts[1]][Number(parts[2] || 0)];
+      if (!slot || kind === 'character') return;
+      slot.unit_lb = clampLb(tier, unitLbMax(slot.unitData));
+    }
+    renderDetail();
+  }
+
+  function fetchEntity(kind, id) {
+    var path = kind === 'character' ? 'character' : kind === 'supporter' ? 'supporter' : 'unit';
+    var url = '/api/' + path + '/' + encodeURIComponent(id) + '?lang=' + encodeURIComponent(lang());
+    if (typeof global.fetchDetailPayload === 'function' && kind !== 'supporter') {
+      return global.fetchDetailPayload(kind === 'character' ? 'character' : 'unit', id, {});
+    }
+    return fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); });
+  }
+
+  function takePick(id) {
+    if (!state.pick) return false;
+    var pending = state.pick;
+    var sid = String(id == null ? '' : id).trim();
+    if (!sid || !state.form) {
+      state.pick = null;
+      return true;
+    }
+    var kind = pending.kind;
+    if (kind === 'supporter') {
+      var bag = state.form[pending.bag];
+      if (bag && bag[pending.idx]) bag[pending.idx] = { id: sid, lb: 3, data: bag[pending.idx].data || null };
+    } else {
+      var squad = state.form[pending.squad];
+      var slot = squad && squad[pending.idx];
+      if (slot) {
+        if (kind === 'character') {
+          slot.character_id = sid;
+          slot.character_lb = 3;
+        } else {
+          slot.unit_id = sid;
+          slot.unit_lb = 3;
+        }
+      }
+    }
+    var req = fetchEntity(kind, sid).then(function (d) {
+      if (!d || d.error || !state.form) return;
+      if (kind === 'supporter') {
+        var bagNow = state.form[pending.bag];
+        if (bagNow && bagNow[pending.idx] && String(bagNow[pending.idx].id) === sid) {
+          bagNow[pending.idx] = { id: sid, lb: 3, data: d };
+        }
+      } else {
+        var squadNow = state.form[pending.squad];
+        var slotNow = squadNow && squadNow[pending.idx];
+        if (!slotNow) return;
+        if (kind === 'character') {
+          if (String(slotNow.character_id) !== sid) return;
+          slotNow.charData = d;
+        } else {
+          if (String(slotNow.unit_id) !== sid) return;
+          slotNow.unitData = d;
+          slotNow.unit_lb = clampLb(3, unitLbMax(d));
+          if (slotNow.charData && typeof global._tbCharAllowedOnUnit === 'function' && !global._tbCharAllowedOnUnit(slotNow.charData, d)) {
+            slotNow.character_id = '';
+            slotNow.character_lb = 3;
+            slotNow.charData = null;
+          }
+        }
+      }
+      renderDetail();
+    }).catch(function () {});
+    state.pending.push(req);
+    req.then(function () {
+      state.pending = state.pending.filter(function (p) { return p !== req; });
+    });
+    var next = pending.replaceOnly ? null : nextInRun(pending);
+    if (next) {
+      state.pick = next;
+      return 'continue';
+    }
+    state.pick = null;
+    state.pickRun = null;
+    return true;
+  }
+
+  function submitForm(st) {
+    var f = state.form || emptyForm(st);
+    var authorEl = document.getElementById('domAuthor');
+    var noteEl = document.getElementById('domNote');
+    var status = document.getElementById('domFormStatus');
+    rememberFields();
+    f.author = authorEl ? authorEl.value : f.author;
+    f.note = noteEl ? noteEl.value : f.note;
+    f.medals = 3;
+    function filled(slots) {
+      return (slots || []).filter(function (s) { return s.unit_id; }).map(function (s) {
+        return {
+          unit_id: s.unit_id,
+          character_id: s.character_id || '',
+          unit_lb: clampLb(s.unit_lb, unitLbMax(s.unitData)),
+        };
+      });
+    }
+    function suppIds(rows) {
+      return (rows || []).filter(function (s) { return s && s.id; }).map(function (s) {
+        return { id: s.id, lb: clampLb(s.lb, 3) };
+      });
+    }
+    var body = {
+      stage_id: st.id,
+      author: f.author,
+      note: f.note,
+      squad1: filled(f.squad1),
+      squad2: filled(f.squad2),
+      supporters: suppIds(f.supporters),
+      main_supporters: suppIds(f.main_supporters),
+      sub_supporters: suppIds(f.sub_supporters),
+      reserves: filled(f.reserves),
+      medals: 3,
+    };
+    if (status) status.textContent = '…';
+    fetch('/api/domination/teams?lang=' + encodeURIComponent(lang()), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok) {
+          if (status) status.textContent = (res.d && res.d.error) || 'error';
+          return;
+        }
+        if (state.shareEdit && state.share) {
+          state.shareEdit = null;
+          state.stageId = null;
+          state.detail = null;
+          renderShare();
+          return;
+        }
+        state.form = emptyForm(st);
+        return openStage(st.id, false);
+      })
+      .catch(function (e) {
+        if (status) status.textContent = String(e && e.message || e);
+      });
+  }
+
+  function openStage(stageId, push) {
+    state.stageId = String(stageId || '');
+    var found = stageById(state.stageId);
+    if (found) {
+      state.diffId = found.diff.id;
+      state.stageId = found.stage.id;
+    }
+    if (!state.form || !found || (state.form && found && state.stageId !== (state.detail && state.detail.stage && state.detail.stage.id))) {
+      if (found) state.form = emptyForm(found.stage);
+    }
+    syncPath(state.stageId, !!push);
+    renderDetail();
+    return fetch('/api/domination/stage/' + encodeURIComponent(state.stageId) + '?lang=' + encodeURIComponent(lang()), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.stage) {
+          state.detail = d;
+          renderDetail();
+        }
+      });
+  }
+
+  function load(opts) {
+    opts = opts || {};
+    setActive(true);
+    if (window.ESimulator && typeof window.ESimulator.hide === 'function') window.ESimulator.hide();
+    var wantLang = lang();
+    if (state.rewardLang && state.rewardLang !== wantLang) {
+      state.rewards = null;
+      state.rewardLang = null;
+      state.rewardView = null;
+    }
+    var stageFromPath = opts.stageId || '';
+    if (!stageFromPath) {
+      var m = String(location.pathname || '').match(/^\/domination\/(\d{6,20})\/?$/);
+      if (m) stageFromPath = m[1];
+    }
+    var ready = state.data && state.lang === wantLang
+      ? Promise.resolve(state.data)
+      : fetch('/api/domination?lang=' + encodeURIComponent(wantLang)).then(function (r) { return r.json(); }).then(function (d) {
+        state.data = d;
+        state.lang = wantLang;
+        return d;
+      });
+    return ready.then(function () {
+      if (stageFromPath) return openStage(stageFromPath, false);
+      state.stageId = null;
+      state.detail = null;
+      renderBrowse();
+    }).catch(function (e) {
+      var root = document.getElementById('dominationRoot');
+      if (root) root.innerHTML = '<div class="dom-empty">' + esc(String(e && e.message || e)) + '</div>';
+    });
+  }
+
+  function cancelPick() {
+    var had = !!state.pick;
+    state.pick = null;
+    state.pickerUnit = null;
+    state.pickRun = null;
+    state.holdPick = false;
+    document.body.classList.remove('dom-picker-open');
+    if (had && state.stageId && state.form && document.getElementById('domTeamForm')) renderDetail();
+  }
+
+  function hide() {
+    cancelPick();
+    state.share = null;
+    state.shareEdit = null;
+    state.rewardView = null;
+    state.diffId = null;
+    if (typeof global.closeTbPicker === 'function') global.closeTbPicker();
+    clearSceneBg();
+    setActive(false);
+  }
+
+  global.GgenDomination = {
+    load: load,
+    hide: hide,
+    openStage: openStage,
+    takePick: takePick,
+    cancelPick: cancelPick,
+    continuePick: continuePick,
+    isTaken: isTaken,
+    get pickerUnit() { return state.pickerUnit; },
+    get picking() { return !!state.pick; },
+    get holdPick() { return !!state.holdPick; },
+  };
+})(window);

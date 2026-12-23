@@ -122,6 +122,26 @@ Also appends full census rows to local `data/persistent/collections_census.jsonl
 
 ---
 
+## Domination community teams (no Railway volume)
+
+Named Domination team posts (`/domination`) store unit/character/supporter ids, Limit Break tiers (default 3), and a credit name. Posted formations are shown as 3 medals. Formation List screenshots are read in the browser only and are never uploaded. A difficulty share posts every reviewed stage as one daily action. Same GitHub backup as banner / SPI votes (`banner-votes-data` + `GGEN_BANNER_VOTES_GITHUB_TOKEN`).
+
+| File on votes branch | Role |
+|----------------------|------|
+| `data/published/domination_teams_v1.json` | Community team cards |
+
+Local working cache: `data/persistent/domination_teams_v1.json` (ephemeral on Railway). Bundled seed: `data/published/domination_teams_v1.json`.
+
+| Variable | Notes |
+|----------|--------|
+| `GGEN_BANNER_VOTES_GITHUB_TOKEN` | Same PAT as banner/SPI votes |
+| `GGEN_DOMINATION_TEAMS_SYNC_MODE` | Optional; defaults to banner sync mode (`shutdown`) |
+| `GGEN_DOMINATION_TEAMS_GITHUB_PATH` | Optional; default `data/published/domination_teams_v1.json` |
+
+Path resolution matches SPI: volume path only if `GGEN_PERSISTENT_DIR` or `RAILWAY_VOLUME_MOUNT_PATH` is set; else `data/persistent/…`.
+
+---
+
 ## Site feedback (no Railway volume)
 
 The in-site feedback form posts to `/api/feedback`. Without a Railway volume, local file storage is ephemeral (lost on redeploy). Forward submissions to Google Sheets instead:

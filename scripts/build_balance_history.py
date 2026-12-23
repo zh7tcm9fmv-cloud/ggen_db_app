@@ -37,6 +37,7 @@ OFFICIAL_NOTICE_DATES = frozenset({
     '2026-09-30',  # MAP after-move + broad ATK
     '2026-10-31',  # Alternative series
     '2026-11-30',  # UC + low-HP WP threshold
+    '2026-12-23',  # SEED series units/characters
 })
 
 # Source of truth: date -> kind -> frozenset of ids (or '*' for that kind).
@@ -124,6 +125,20 @@ OFFICIAL_SCOPED = {
             '1144001000', '1150000100', '1150000250',
         }),
         'characters': frozenset({'1125000200', '1150000201'}),
+        'supporters': frozenset(),
+    },
+    '2026-12-23': {
+        # In-game notice 2026-12-23 12:00 JST. Ultimate = finalized Amaterasu only.
+        # MA forms listed separately on the notice. Earlier Amaterasu stages changed
+        # in MD but were not named on the sheet.
+        'units': frozenset({
+            '1300000200', '1300000900', '1300001000', '1300001100', '1300001300',
+            '1300001600', '1300002000', '1300004000', '1300004450', '1300004600',
+            '1305000100', '1305000350', '1307000410', '1330000300', '1330000700',
+            '1330001100', '1330001500', '1330002100', '1330002600', '1330004300',
+            '1330006510', '1330006610', '1336000200', '1339000150', '1342000102',
+        }),
+        'characters': frozenset({'1300001701', '1305001400'}),
         'supporters': frozenset(),
     },
 }
@@ -488,6 +503,7 @@ def load_side(master_dir: str) -> dict[str, Any]:
 
     unit_main: dict[str, str] = {}
     unit_rarity: dict[str, str] = {}
+    unit_ult: set[str] = set()
     for item in extract_data_list(load_json(os.path.join(master_dir, 'm_unit.json'))):
         if not isinstance(item, dict):
             continue
@@ -497,6 +513,43 @@ def load_side(master_dir: str) -> dict[str, Any]:
         mid = nid(item.get('MainUnitId') or item.get('mainUnitId') or uid)
         unit_main[uid] = mid if mid and mid != '0' else uid
         unit_rarity[uid] = nid(item.get('RarityTypeIndex') or item.get('rarityTypeIndex') or '0')
+        ult_raw = item.get('IsUltimateDevelopment') or item.get('isUltimateDevelopment')
+        if ult_raw in (True, 1, '1', 'true', 'True'):
+            unit_ult.add(uid)
+
+    weapon_growth: dict[str, dict[str, str]] = {}
+    for item in extract_data_list(load_json(os.path.join(master_dir, 'm_weapon_level_growth_pattern_set.json'))):
+        if not isinstance(item, dict):
+            continue
+        sid = nid(item.get('Id') or item.get('id'))
+        if sid == '0':
+            continue
+        weapon_growth[sid] = {
+            'trait_set': nid(item.get('WeaponTraitChangePatternSetId')),
+            'status_set': nid(item.get('WeaponStatusChangePatternSetId')),
+        }
+    weapon_trait_levels: dict[str, dict[int, list[str]]] = {}
+    for item in extract_data_list(load_json(os.path.join(master_dir, 'm_weapon_trait_change_pattern.json'))):
+        if not isinstance(item, dict):
+            continue
+        sid = nid(item.get('WeaponTraitChangePatternSetId'))
+        tid = nid(item.get('WeaponTraitId'))
+        if sid == '0' or tid == '0':
+            continue
+        try:
+            lv = int(item.get('CurrentWeaponLevel') or 1)
+            slot = int(item.get('SlotNumber') or 0)
+        except (TypeError, ValueError):
+            continue
+        weapon_trait_levels.setdefault(sid, {}).setdefault(lv, []).append((slot, tid))
+    for sid, levels in weapon_trait_levels.items():
+        for lv, rows in list(levels.items()):
+            rows.sort()
+            seen = []
+            for _, tid in rows:
+                if tid not in seen:
+                    seen.append(tid)
+            levels[lv] = seen
 
     unit_tags: dict[str, list[str]] = {}
     for item in extract_data_list(load_json(os.path.join(master_dir, 'm_unit_lineage.json'))):
@@ -570,6 +623,9 @@ def load_side(master_dir: str) -> dict[str, Any]:
         'unit_wpn': unit_wpn,
         'unit_main': unit_main,
         'unit_rarity': unit_rarity,
+        'unit_ult': unit_ult,
+        'weapon_growth': weapon_growth,
+        'weapon_trait_levels': weapon_trait_levels,
         'unit_tags': unit_tags,
         'char_tags': char_tags,
         'supporters': supporters,
@@ -580,18 +636,34 @@ def load_side(master_dir: str) -> dict[str, Any]:
     }
 
 
-def _stat_diffs(old_row: dict | None, new_row: dict | None, fields, *, lb3_scale: bool = False) -> list[dict]:
+def _stat_diffs(
+    old_row: dict | None,
+    new_row: dict | None,
+    fields,
+    *,
+    lb3_scale: bool = False,
+    prefer_max: bool = False,
+) -> list[dict]:
     if not old_row or not new_row:
         return []
     out = []
     for label, sp_key, max_key in fields:
-        # Prefer SP max (official notice ATK path); fall back to Max*
+        # Units: SP max is the notice ATK path (LB3 ×1.4 applied by caller).
+        # Characters: official sheets publish LV-max (Max*), which can move while SpMax stays put.
         o_sp = old_row.get(sp_key)
         n_sp = new_row.get(sp_key)
         o_max = old_row.get(max_key)
         n_max = new_row.get(max_key)
         use_sp = o_sp is not None or n_sp is not None
-        if use_sp:
+        if prefer_max and (o_max is not None or n_max is not None):
+            ov = int(o_max or 0)
+            nv = int(n_max or 0)
+            field = max_key
+            if ov == nv and use_sp:
+                ov = int(o_sp or 0)
+                nv = int(n_sp or 0)
+                field = sp_key
+        elif use_sp:
             ov = int(o_sp or o_max or 0)
             nv = int(n_sp or n_max or 0)
             field = sp_key
@@ -749,6 +821,21 @@ def _tag_change(old_tags: list[str] | None, new_tags: list[str] | None) -> dict 
     }
 
 
+def _weapon_max_trait_ids(side: dict | None, weapon_id: str) -> list[str]:
+    """Max weapon-LV trait ids, honoring OverrideWeaponTraitChangePatternSetId."""
+    if not side or not weapon_id:
+        return []
+    ws = (side.get('weapon_status') or {}).get(weapon_id) or {}
+    override = nid(ws.get('OverrideWeaponTraitChangePatternSetId'), '0')
+    growth_id = nid(ws.get('WeaponLevelGrowthPatternSetId'), '0')
+    growth = (side.get('weapon_growth') or {}).get(growth_id) or {}
+    set_id = override if override not in ('', '0') else (growth.get('trait_set') or '0')
+    levels = (side.get('weapon_trait_levels') or {}).get(set_id) or {}
+    if not levels:
+        return []
+    return list(levels[max(levels)])
+
+
 def _weapon_payload_diffs(
     old_wids: list[str],
     new_wids: list[str],
@@ -756,6 +843,8 @@ def _weapon_payload_diffs(
     new_ws: dict,
     old_weapons: dict | None = None,
     new_weapons: dict | None = None,
+    old_side: dict | None = None,
+    new_side: dict | None = None,
 ) -> list[dict]:
     """Per-weapon status + attribute/type diffs for weapons that exist on both sides."""
     out = []
@@ -796,6 +885,10 @@ def _weapon_payload_diffs(
             os_, ns_ = nid(ov, ''), nid(nv, '')
             if os_ != ns_:
                 changes.append({'key': label, 'from': os_, 'to': ns_, 'field': field})
+        old_traits = _weapon_max_trait_ids(old_side, wid)
+        new_traits = _weapon_max_trait_ids(new_side, wid)
+        if old_traits != new_traits and (old_traits or new_traits):
+            changes.append({'key': 'Effect', 'from': old_traits, 'to': new_traits})
         if changes:
             out.append({'id': wid, 'changes': changes})
     return out
@@ -877,7 +970,9 @@ def diff_pair(old_side: dict, new_side: dict, patch_date: str, prev_date: str) -
         if orow is None:
             continue
         entry: dict[str, Any] = {}
-        stats = _stat_diffs(orow, nrow, UNIT_STAT_FIELDS, lb3_scale=True)
+        is_ult = uid in (new_side.get('unit_ult') or set())
+        # Ultimate notice stats are final-stage / max LV, not LB3 ×1.4.
+        stats = _stat_diffs(orow, nrow, UNIT_STAT_FIELDS, lb3_scale=not is_ult)
         if stats:
             entry['stats'] = stats
         ab = _id_list_change(old_side['unit_abil'].get(uid), new_side['unit_abil'].get(uid))
@@ -890,6 +985,7 @@ def diff_pair(old_side: dict, new_side: dict, patch_date: str, prev_date: str) -
             ow, nw,
             old_side['weapon_status'], new_side['weapon_status'],
             old_side.get('weapons') or {}, new_side.get('weapons') or {},
+            old_side, new_side,
         )
         if wlist or wpay:
             weapons: dict[str, Any] = {}
@@ -922,7 +1018,7 @@ def diff_pair(old_side: dict, new_side: dict, patch_date: str, prev_date: str) -
         if orow is None:
             continue
         entry = {}
-        stats = _stat_diffs(orow, nrow, CHAR_STAT_FIELDS)
+        stats = _stat_diffs(orow, nrow, CHAR_STAT_FIELDS, prefer_max=True)
         if stats:
             entry['stats'] = stats
         ab = _id_list_change(old_side['char_abil'].get(cid), new_side['char_abil'].get(cid))
