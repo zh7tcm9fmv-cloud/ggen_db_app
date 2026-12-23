@@ -1724,14 +1724,45 @@
     }
     syncPath(state.stageId, !!push);
     renderDetail();
-    return fetch('/api/domination/stage/' + encodeURIComponent(state.stageId) + '?lang=' + encodeURIComponent(lang()), { cache: 'no-store' })
-      .then(function (r) { return r.json(); })
+    var boot = global.__GGEN_DOM_BOOT__;
+    var stageReq = (boot && boot.stage && String(boot.stageId || '') === String(state.stageId) && boot.lang === lang())
+      ? boot.stage
+      : fetch('/api/domination/stage/' + encodeURIComponent(state.stageId) + '?lang=' + encodeURIComponent(lang()), { cache: 'no-store' })
+        .then(function (r) { return r.json(); });
+    if (boot && boot.stage) boot.stage = null;
+    return stageReq
       .then(function (d) {
         if (d && d.stage) {
           state.detail = d;
           renderDetail();
         }
       });
+  }
+
+  var catalogInflight = null;
+  var catalogInflightLang = '';
+
+  function catalogPromise(wantLang) {
+    if (catalogInflight && catalogInflightLang === wantLang) return catalogInflight;
+    var boot = global.__GGEN_DOM_BOOT__;
+    var req = (boot && boot.catalog && boot.lang === wantLang)
+      ? boot.catalog
+      : fetch('/api/domination?lang=' + encodeURIComponent(wantLang)).then(function (r) { return r.json(); });
+    if (boot && boot.catalog && boot.lang === wantLang) boot.catalog = null;
+    catalogInflightLang = wantLang;
+    catalogInflight = Promise.resolve(req).then(function (d) {
+      if (!d) throw new Error('domination catalog');
+      state.data = d;
+      state.lang = wantLang;
+      return d;
+    }).then(function (d) {
+      catalogInflight = null;
+      return d;
+    }, function (err) {
+      catalogInflight = null;
+      throw err;
+    });
+    return catalogInflight;
   }
 
   function load(opts) {
@@ -1751,11 +1782,7 @@
     }
     var ready = state.data && state.lang === wantLang
       ? Promise.resolve(state.data)
-      : fetch('/api/domination?lang=' + encodeURIComponent(wantLang)).then(function (r) { return r.json(); }).then(function (d) {
-        state.data = d;
-        state.lang = wantLang;
-        return d;
-      });
+      : catalogPromise(wantLang);
     return ready.then(function () {
       if (stageFromPath) return openStage(stageFromPath, false);
       state.stageId = null;

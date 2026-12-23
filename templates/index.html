@@ -195,6 +195,31 @@ html.ny2027-skip #ny2027Landing,html.ny2027-dismissed #ny2027Landing{display:non
         }).catch(function(){return{ok:false,status:0,data:null}})
       };
     }
+    /* /domination: overlap catalog + lazy assets with app.min.js download. Same class as /tl. */
+    if(/^\/domination(?:\/\d{6,20})?\/?$/i.test(path)){
+      var domVer={{ app_js_version | tojson }};
+      window.__GGEN_DOM_BOOT__={
+        lang:l,
+        catalog:fetch('/api/domination?lang='+encodeURIComponent(l),{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+      };
+      var domStage=path.match(/^\/domination\/(\d{6,20})\/?$/i);
+      if(domStage){
+        window.__GGEN_DOM_BOOT__.stageId=domStage[1];
+        window.__GGEN_DOM_BOOT__.stage=fetch('/api/domination/stage/'+encodeURIComponent(domStage[1])+'?lang='+encodeURIComponent(l),{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
+      }
+      try{
+        var domCss=document.createElement('link');
+        domCss.rel='preload';
+        domCss.as='style';
+        domCss.href='/static/css/domination.css?v='+encodeURIComponent(domVer);
+        document.head.appendChild(domCss);
+        var domJs=document.createElement('link');
+        domJs.rel='preload';
+        domJs.as='script';
+        domJs.href='/static/js/domination.js?v='+encodeURIComponent(domVer);
+        document.head.appendChild(domJs);
+      }catch(_){}
+    }
     /* /game-news: preconnect + boot URL so the official iframe starts during HTML/CSS/JS download. */
     if(/^\/game-news\/?$/i.test(path)){
       var gnUrl=(l==='JP')
