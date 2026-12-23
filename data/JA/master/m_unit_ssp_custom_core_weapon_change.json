@@ -4090,6 +4090,11 @@
     "AfterWeaponId": 130000010090
   },
   {
+    "Id": 130000016001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 130000016090
+  },
+  {
     "Id": 130000020001,
     "BeforeWeaponId": 0,
     "AfterWeaponId": 130000020090
@@ -4113,6 +4118,16 @@
     "Id": 130000060001,
     "BeforeWeaponId": 0,
     "AfterWeaponId": 130000060090
+  },
+  {
+    "Id": 130000066001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 130000066090
+  },
+  {
+    "Id": 130000066002,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 130000066080
   },
   {
     "Id": 130000070001,

@@ -298,5 +298,20 @@
     "ScheduleId": 2610202201,
     "PrefabResourceId": "llb_426102001",
     "RewardLayoutTypeIndex": 0
+  },
+  {
+    "Id": 426123001,
+    "NameLanguageId": 0,
+    "BackgroundImageResourceId": "login_bg_26123001",
+    "LogoImageResourceId": "login_bg_26123001",
+    "SortOrderInSameVisualizationType": 1,
+    "VisualizationTypeIndex": 2,
+    "NavigationCharacterId": 0,
+    "NavigationCharacterSetId": 0,
+    "IsReceiveRepeatWhenReceiveLimit": false,
+    "TargetUserTypeIndex": 1,
+    "ScheduleId": 2612302202,
+    "PrefabResourceId": "llb_426123001",
+    "RewardLayoutTypeIndex": 1
   }
 ]

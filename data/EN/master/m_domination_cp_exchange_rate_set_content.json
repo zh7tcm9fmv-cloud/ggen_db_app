@@ -1,0 +1,32 @@
+[
+  {
+    "Id": 13000101,
+    "DominationCpExchangeRateSetId": 130001,
+    "ClearedDominationDifficultyTypeIndex": 3,
+    "ExchangeRate": 600
+  },
+  {
+    "Id": 13000102,
+    "DominationCpExchangeRateSetId": 130001,
+    "ClearedDominationDifficultyTypeIndex": 2,
+    "ExchangeRate": 600
+  },
+  {
+    "Id": 13000103,
+    "DominationCpExchangeRateSetId": 130001,
+    "ClearedDominationDifficultyTypeIndex": 1,
+    "ExchangeRate": 500
+  },
+  {
+    "Id": 13000104,
+    "DominationCpExchangeRateSetId": 130001,
+    "ClearedDominationDifficultyTypeIndex": 5,
+    "ExchangeRate": 400
+  },
+  {
+    "Id": 13000105,
+    "DominationCpExchangeRateSetId": 130001,
+    "ClearedDominationDifficultyTypeIndex": 0,
+    "ExchangeRate": 100
+  }
+]

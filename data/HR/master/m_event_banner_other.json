@@ -25,5 +25,14 @@
     "DescriptionLanguageId": 221000000000000002,
     "Priority": 0,
     "ScheduleId": 0
+  },
+  {
+    "Id": 4,
+    "EventBannerOtherTypeIndex": 4,
+    "RewardId": 0,
+    "ResourceId": "de_banner_130001",
+    "DescriptionLanguageId": 221000000000000002,
+    "Priority": 26123001,
+    "ScheduleId": 2612303601
   }
 ]

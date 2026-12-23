@@ -2140,6 +2140,18 @@
     "value": "Zogok (Zeon Remnants)"
   },
   {
+    "id": 110100001125004600,
+    "value": "Unicorn Gundam (Crystallized)"
+  },
+  {
+    "id": 110100001125004601,
+    "value": "Unicorn Gundam (Crystallized)"
+  },
+  {
+    "id": 110100001125004602,
+    "value": "Unicorn Gundam (Crystallized)"
+  },
+  {
     "id": 110100001125004700,
     "value": "Full Armor Unicorn Gundam (Unicorn Mode)"
   },
@@ -3916,6 +3928,10 @@
     "value": "Strike Gundam"
   },
   {
+    "id": 110100001300000160,
+    "value": "Strike Gundam"
+  },
+  {
     "id": 110100001300000200,
     "value": "Aile Strike Gundam"
   },
@@ -3933,6 +3949,10 @@
   },
   {
     "id": 110100001300000600,
+    "value": "Aegis Gundam"
+  },
+  {
+    "id": 110100001300000660,
     "value": "Aegis Gundam"
   },
   {
@@ -9396,6 +9416,18 @@
     "value": "A specialized combat mobile suit developed by the Principality of Zeon for an attack on Jaburo, originally created as a sister model to the amphibious MS Z'Gok.\nWhen the Z'Gok was officially approved by the Zeon brass, it is said this close combat MS was then given the green light to join the Jaburo attack.\nMost of the Zogok's offensive tools are unique to this machine, such as the arm punch, which launches its square-cut four-fingered manipulator forward to penetrate enemy armor.\nIts sole ranged attack utilizes boomerang cutters, which are less versatile than the weapons of existing amphibious MS, making the machine something of an acquired taste.\nThanks to 17 years of fighting experience, the unit used by the Zeon remnants in U.C.0096 holds even more power in its fists."
   },
   {
+    "id": 110200001125004600,
+    "value": "Banagher Links, pilot of the prototype Unicorn Gundam that was secretly developed for the Federation Forces by Anaheim Electronics, awakens as a \"perfect Newtype.\"\nWhich causes the Unicorn Gundam's psycho-frame to generate mysterious crystals of light."
+  },
+  {
+    "id": 110200001125004601,
+    "value": "Banagher Links, pilot of the prototype Unicorn Gundam that was secretly developed for the Federation Forces by Anaheim Electronics, awakens as a \"perfect Newtype.\"\nWhich causes the Unicorn Gundam's psycho-frame to generate mysterious crystals of light."
+  },
+  {
+    "id": 110200001125004602,
+    "value": "Banagher Links, pilot of the prototype Unicorn Gundam that was secretly developed for the Federation Forces by Anaheim Electronics, awakens as a \"perfect Newtype.\"\nWhich causes the Unicorn Gundam's psycho-frame to generate mysterious crystals of light."
+  },
+  {
     "id": 110200001125004700,
     "value": "The prototype Unicorn Gundam that was secretly developed for the Federation Forces by Anaheim Electronics, enhanced for use in a decisive battle.\nIts additional equipment went above and beyond its own custom weaponry to include the Stark Jegan's anti-ship missile launchers, the Kshatriya's beam gatling guns, and the large boosters of the Base Jabber Type 94, just to name a few.\nThough it was meant to carry as many of the types of MS equipment remaining aboard the Nahel Argama as possible, it was ultimately a balanced and powerful machine.\nBecause it was originally assumed that the Unicorn Gundam would only be used in special circumstances, quickly unleashing its maximum power in one-on-one combat, it boasted overwhelming power but struggled as a standalone weapon due to its inability to last in extended fights.\nThe completion of the Full Armor Plan, however, succeeded in adding a level of firepower beyond what was standard for a mobile suit."
   },
@@ -10976,6 +11008,10 @@
     "value": "One of the GAT-X series Mobile Suits, the Strike Gundam was a joint development between the Atlantic Federation and Morgenroete, Inc. in the fight against the ZAFT's Mobile Suits.\nThe GAT-X series is loaded with the latest in experimental Beam Weapon tech to offer performance that puts the ZAFT's mass-produced varieties to shame.\nSpecial Phase Shift Armor offers near-total immunity to physical damage while active but shifts down once the battery's energy runs out, deactivating and returning the armor to its original gray color.\nThe suit's greatest characteristic is its ability to be fitted with multi-weapon Striker Pack units.\nThese packs can be swapped out as necessary, offering the Strike Gundam maximum flexibility on any battlefield.\nIts standard complement of weapons includes a head-mounted \"Igelstellung\" Anti-Air Autocannon and a \"Armor Schneider\" Combat Knife on its hip."
   },
   {
+    "id": 110200001300000160,
+    "value": "One of the GAT-X series Mobile Suits, the Strike Gundam was a joint development between the Atlantic Federation and Morgenroete, Inc. in the fight against the ZAFT's Mobile Suits.\nThe GAT-X series is loaded with the latest in experimental Beam Weapon tech to offer performance that puts the ZAFT's mass-produced varieties to shame.\nSpecial Phase Shift Armor offers near-total immunity to physical damage while active but shifts down once the battery's energy runs out, deactivating and returning the armor to its original gray color.\nThe suit's greatest characteristic is its ability to be fitted with multi-weapon Striker Pack units.\nThese packs can be swapped out as necessary, offering the Strike Gundam maximum flexibility on any battlefield.\nIts standard complement of weapons includes a head-mounted \"Igelstellung\" Anti-Air Autocannon and a \"Armor Schneider\" Combat Knife on its hip."
+  },
+  {
     "id": 110200001300000200,
     "value": "A Strike Gundam Striker Pack variant, the Aile Striker Pack is intended for high-speed mid-range combat.\nCombining four large thrusters with wings ensures maximum maneuverability in both zero-g environments and within the Earth's atmosphere.\nWorking as a back-mounted sheathe for its Beam Sabers, the pack offers serious offensive power when used in conjunction with the standard high-output Beam Rifle."
   },
@@ -10993,6 +11029,10 @@
   },
   {
     "id": 110200001300000600,
+    "value": "One of the GAT-X series Mobile Suits, the Aegis Gundam was a joint development between the Atlantic Federation and Morgenroete, Inc. in the fight against the ZAFT's Mobile Suits.\nThe GAT-X series is loaded with the latest in experimental Beam Weapon tech to offer performance that puts the ZAFT's mass-produced varieties to shame.\nSpecial Phase Shift Armor offers near-total immunity to physical damage while active but shifts down once the battery's energy runs out, deactivating and returning the armor to its original gray color.\nIts convertible frame, unique to the GAT-X series, allows the Aegis to transform into a Mobile Armor.\nThe suit's sparse complement of weapons including Beam Rifles and Beam Sabers keeps any hindrance to transformation minimal.\nIts increased mobility while in Mobile Armor mode allows the Aegis to get in close, striking with its claws and Large-Caliber Beam Cannon \"Scylla\" before withdrawing.\nThis is an especially effective tactic in battles against warships."
+  },
+  {
+    "id": 110200001300000660,
     "value": "One of the GAT-X series Mobile Suits, the Aegis Gundam was a joint development between the Atlantic Federation and Morgenroete, Inc. in the fight against the ZAFT's Mobile Suits.\nThe GAT-X series is loaded with the latest in experimental Beam Weapon tech to offer performance that puts the ZAFT's mass-produced varieties to shame.\nSpecial Phase Shift Armor offers near-total immunity to physical damage while active but shifts down once the battery's energy runs out, deactivating and returning the armor to its original gray color.\nIts convertible frame, unique to the GAT-X series, allows the Aegis to transform into a Mobile Armor.\nThe suit's sparse complement of weapons including Beam Rifles and Beam Sabers keeps any hindrance to transformation minimal.\nIts increased mobility while in Mobile Armor mode allows the Aegis to get in close, striking with its claws and Large-Caliber Beam Cannon \"Scylla\" before withdrawing.\nThis is an especially effective tactic in battles against warships."
   },
   {
@@ -16416,6 +16456,18 @@
     "value": "Zogok (Zeon Remnants)"
   },
   {
+    "id": 110300001125004600,
+    "value": "Unicorn Gundam (Crystallized)"
+  },
+  {
+    "id": 110300001125004601,
+    "value": "Unicorn Gundam (Crystallized)"
+  },
+  {
+    "id": 110300001125004602,
+    "value": "Unicorn Gundam (Crystallized)"
+  },
+  {
     "id": 110300001125004700,
     "value": "Full Armor Unicorn Gundam (Unicorn Mode)"
   },
@@ -18192,6 +18244,10 @@
     "value": "Strike Gundam"
   },
   {
+    "id": 110300001300000160,
+    "value": "Strike Gundam"
+  },
+  {
     "id": 110300001300000200,
     "value": "Aile Strike Gundam"
   },
@@ -18209,6 +18265,10 @@
   },
   {
     "id": 110300001300000600,
+    "value": "Aegis Gundam"
+  },
+  {
+    "id": 110300001300000660,
     "value": "Aegis Gundam"
   },
   {
@@ -23964,6 +24024,18 @@
     "value": "Zogok (Zeon Remnants)"
   },
   {
+    "id": 110400001125004600,
+    "value": "Unicorn Gundam (Crystallized)"
+  },
+  {
+    "id": 110400001125004601,
+    "value": "Unicorn Gundam (Crystallized)"
+  },
+  {
+    "id": 110400001125004602,
+    "value": "Unicorn Gundam (Crystallized)"
+  },
+  {
     "id": 110400001125004700,
     "value": "Full Armor Unicorn Gundam (Unicorn Mode)"
   },
@@ -25740,6 +25812,10 @@
     "value": "Strike Gundam"
   },
   {
+    "id": 110400001300000160,
+    "value": "Strike Gundam"
+  },
+  {
     "id": 110400001300000200,
     "value": "Aile Strike Gundam"
   },
@@ -25757,6 +25833,10 @@
   },
   {
     "id": 110400001300000600,
+    "value": "Aegis Gundam"
+  },
+  {
+    "id": 110400001300000660,
     "value": "Aegis Gundam"
   },
   {

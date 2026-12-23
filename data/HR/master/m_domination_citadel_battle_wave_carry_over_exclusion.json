@@ -1,0 +1,20 @@
+[
+  {
+    "Id": 1,
+    "DominationCitadelBattleWaveId": 9301040101,
+    "TargetTypeIndex": 3,
+    "TargetValue": "1"
+  },
+  {
+    "Id": 2,
+    "DominationCitadelBattleWaveId": 9301040102,
+    "TargetTypeIndex": 3,
+    "TargetValue": "1"
+  },
+  {
+    "Id": 3,
+    "DominationCitadelBattleWaveId": 9301040102,
+    "TargetTypeIndex": 3,
+    "TargetValue": "2"
+  }
+]

@@ -1,0 +1,1532 @@
+[
+  {
+    "SupporterId": 1001000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1001000150100
+  },
+  {
+    "SupporterId": 1001000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1001000150200
+  },
+  {
+    "SupporterId": 1001000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1001000150300
+  },
+  {
+    "SupporterId": 1001000250,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1001000250100
+  },
+  {
+    "SupporterId": 1001000250,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1001000250200
+  },
+  {
+    "SupporterId": 1001000250,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1001000250300
+  },
+  {
+    "SupporterId": 1001000450,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1001000450100
+  },
+  {
+    "SupporterId": 1001000450,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1001000450200
+  },
+  {
+    "SupporterId": 1001000450,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1001000450300
+  },
+  {
+    "SupporterId": 1001000550,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1001000550100
+  },
+  {
+    "SupporterId": 1001000550,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1001000550200
+  },
+  {
+    "SupporterId": 1001000550,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1001000550300
+  },
+  {
+    "SupporterId": 1001000650,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1001000650100
+  },
+  {
+    "SupporterId": 1001000650,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1001000650200
+  },
+  {
+    "SupporterId": 1001000650,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1001000650300
+  },
+  {
+    "SupporterId": 1001000750,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1001000750100
+  },
+  {
+    "SupporterId": 1001000750,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1001000750200
+  },
+  {
+    "SupporterId": 1001000750,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1001000750300
+  },
+  {
+    "SupporterId": 1013000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1013000150100
+  },
+  {
+    "SupporterId": 1013000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1013000150200
+  },
+  {
+    "SupporterId": 1013000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1013000150300
+  },
+  {
+    "SupporterId": 1022000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1022000150100
+  },
+  {
+    "SupporterId": 1022000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1022000150200
+  },
+  {
+    "SupporterId": 1022000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1022000150300
+  },
+  {
+    "SupporterId": 1024000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1024000150100
+  },
+  {
+    "SupporterId": 1024000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1024000150200
+  },
+  {
+    "SupporterId": 1024000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1024000150300
+  },
+  {
+    "SupporterId": 1029000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1029000150100
+  },
+  {
+    "SupporterId": 1029000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1029000150200
+  },
+  {
+    "SupporterId": 1029000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1029000150300
+  },
+  {
+    "SupporterId": 1031000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1031000150100
+  },
+  {
+    "SupporterId": 1031000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1031000150200
+  },
+  {
+    "SupporterId": 1031000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1031000150300
+  },
+  {
+    "SupporterId": 1031000250,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1031000250100
+  },
+  {
+    "SupporterId": 1031000250,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1031000250200
+  },
+  {
+    "SupporterId": 1031000250,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1031000250300
+  },
+  {
+    "SupporterId": 1055000160,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1055000160100
+  },
+  {
+    "SupporterId": 1055000160,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1055000160200
+  },
+  {
+    "SupporterId": 1055000160,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1055000160300
+  },
+  {
+    "SupporterId": 1055000260,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1055000260100
+  },
+  {
+    "SupporterId": 1055000260,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1055000260200
+  },
+  {
+    "SupporterId": 1055000260,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1055000260300
+  },
+  {
+    "SupporterId": 1055000360,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1055000360100
+  },
+  {
+    "SupporterId": 1055000360,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1055000360200
+  },
+  {
+    "SupporterId": 1055000360,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1055000360300
+  },
+  {
+    "SupporterId": 1060000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1060000150100
+  },
+  {
+    "SupporterId": 1060000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1060000150200
+  },
+  {
+    "SupporterId": 1060000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1060000150300
+  },
+  {
+    "SupporterId": 1060000250,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1060000250100
+  },
+  {
+    "SupporterId": 1060000250,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1060000250200
+  },
+  {
+    "SupporterId": 1060000250,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1060000250300
+  },
+  {
+    "SupporterId": 1080000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1080000150100
+  },
+  {
+    "SupporterId": 1080000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1080000150200
+  },
+  {
+    "SupporterId": 1080000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1080000150300
+  },
+  {
+    "SupporterId": 1080000250,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1080000250100
+  },
+  {
+    "SupporterId": 1080000250,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1080000250200
+  },
+  {
+    "SupporterId": 1080000250,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1080000250300
+  },
+  {
+    "SupporterId": 1080000360,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1080000360100
+  },
+  {
+    "SupporterId": 1080000360,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1080000360200
+  },
+  {
+    "SupporterId": 1080000360,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1080000360300
+  },
+  {
+    "SupporterId": 1080000450,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1080000450100
+  },
+  {
+    "SupporterId": 1080000450,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1080000450200
+  },
+  {
+    "SupporterId": 1080000450,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1080000450300
+  },
+  {
+    "SupporterId": 1080000550,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1080000550100
+  },
+  {
+    "SupporterId": 1080000550,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1080000550200
+  },
+  {
+    "SupporterId": 1080000550,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1080000550300
+  },
+  {
+    "SupporterId": 1080000650,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1080000650100
+  },
+  {
+    "SupporterId": 1080000650,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1080000650200
+  },
+  {
+    "SupporterId": 1080000650,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1080000650300
+  },
+  {
+    "SupporterId": 1095000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1095000150100
+  },
+  {
+    "SupporterId": 1095000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1095000150200
+  },
+  {
+    "SupporterId": 1095000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1095000150300
+  },
+  {
+    "SupporterId": 1095000250,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1095000250100
+  },
+  {
+    "SupporterId": 1095000250,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1095000250200
+  },
+  {
+    "SupporterId": 1095000250,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1095000250300
+  },
+  {
+    "SupporterId": 1095000350,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1095000350100
+  },
+  {
+    "SupporterId": 1095000350,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1095000350200
+  },
+  {
+    "SupporterId": 1095000350,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1095000350300
+  },
+  {
+    "SupporterId": 1095000450,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1095000450100
+  },
+  {
+    "SupporterId": 1095000450,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1095000450200
+  },
+  {
+    "SupporterId": 1095000450,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1095000450300
+  },
+  {
+    "SupporterId": 1095000560,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1095000560100
+  },
+  {
+    "SupporterId": 1095000560,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1095000560200
+  },
+  {
+    "SupporterId": 1095000560,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1095000560300
+  },
+  {
+    "SupporterId": 1110000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1110000150100
+  },
+  {
+    "SupporterId": 1110000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1110000150200
+  },
+  {
+    "SupporterId": 1110000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1110000150300
+  },
+  {
+    "SupporterId": 1110000250,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1110000250100
+  },
+  {
+    "SupporterId": 1110000250,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1110000250200
+  },
+  {
+    "SupporterId": 1110000250,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1110000250300
+  },
+  {
+    "SupporterId": 1110000350,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1110000350100
+  },
+  {
+    "SupporterId": 1110000350,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1110000350200
+  },
+  {
+    "SupporterId": 1110000350,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1110000350300
+  },
+  {
+    "SupporterId": 1110000450,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1110000450100
+  },
+  {
+    "SupporterId": 1110000450,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1110000450200
+  },
+  {
+    "SupporterId": 1110000450,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1110000450300
+  },
+  {
+    "SupporterId": 1125000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1125000150100
+  },
+  {
+    "SupporterId": 1125000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1125000150200
+  },
+  {
+    "SupporterId": 1125000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1125000150300
+  },
+  {
+    "SupporterId": 1125000250,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1125000250100
+  },
+  {
+    "SupporterId": 1125000250,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1125000250200
+  },
+  {
+    "SupporterId": 1125000250,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1125000250300
+  },
+  {
+    "SupporterId": 1125000350,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1125000350100
+  },
+  {
+    "SupporterId": 1125000350,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1125000350200
+  },
+  {
+    "SupporterId": 1125000350,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1125000350300
+  },
+  {
+    "SupporterId": 1125000450,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1125000450100
+  },
+  {
+    "SupporterId": 1125000450,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1125000450200
+  },
+  {
+    "SupporterId": 1125000450,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1125000450300
+  },
+  {
+    "SupporterId": 1125000550,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1125000550100
+  },
+  {
+    "SupporterId": 1125000550,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1125000550200
+  },
+  {
+    "SupporterId": 1125000550,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1125000550300
+  },
+  {
+    "SupporterId": 1144000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1144000150100
+  },
+  {
+    "SupporterId": 1144000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1144000150200
+  },
+  {
+    "SupporterId": 1144000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1144000150300
+  },
+  {
+    "SupporterId": 1144000260,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1144000260100
+  },
+  {
+    "SupporterId": 1144000260,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1144000260200
+  },
+  {
+    "SupporterId": 1144000260,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1144000260300
+  },
+  {
+    "SupporterId": 1150000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1150000150100
+  },
+  {
+    "SupporterId": 1150000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1150000150200
+  },
+  {
+    "SupporterId": 1150000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1150000150300
+  },
+  {
+    "SupporterId": 1150000260,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1150000260100
+  },
+  {
+    "SupporterId": 1150000260,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1150000260200
+  },
+  {
+    "SupporterId": 1150000260,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1150000260300
+  },
+  {
+    "SupporterId": 1150000360,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1150000360100
+  },
+  {
+    "SupporterId": 1150000360,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1150000360200
+  },
+  {
+    "SupporterId": 1150000360,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1150000360300
+  },
+  {
+    "SupporterId": 1150000460,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1150000460100
+  },
+  {
+    "SupporterId": 1150000460,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1150000460200
+  },
+  {
+    "SupporterId": 1150000460,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1150000460300
+  },
+  {
+    "SupporterId": 1162000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1162000150100
+  },
+  {
+    "SupporterId": 1162000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1162000150200
+  },
+  {
+    "SupporterId": 1162000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1162000150300
+  },
+  {
+    "SupporterId": 1162000250,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1162000250100
+  },
+  {
+    "SupporterId": 1162000250,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1162000250200
+  },
+  {
+    "SupporterId": 1162000250,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1162000250300
+  },
+  {
+    "SupporterId": 1175000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1175000150100
+  },
+  {
+    "SupporterId": 1175000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1175000150200
+  },
+  {
+    "SupporterId": 1175000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1175000150300
+  },
+  {
+    "SupporterId": 1175000250,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1175000250100
+  },
+  {
+    "SupporterId": 1175000250,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1175000250200
+  },
+  {
+    "SupporterId": 1175000250,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1175000250300
+  },
+  {
+    "SupporterId": 1200000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1200000150100
+  },
+  {
+    "SupporterId": 1200000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1200000150200
+  },
+  {
+    "SupporterId": 1200000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1200000150300
+  },
+  {
+    "SupporterId": 1200000250,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1200000250100
+  },
+  {
+    "SupporterId": 1200000250,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1200000250200
+  },
+  {
+    "SupporterId": 1200000250,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1200000250300
+  },
+  {
+    "SupporterId": 1200000350,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1200000350100
+  },
+  {
+    "SupporterId": 1200000350,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1200000350200
+  },
+  {
+    "SupporterId": 1200000350,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1200000350300
+  },
+  {
+    "SupporterId": 1210000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1210000150100
+  },
+  {
+    "SupporterId": 1210000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1210000150200
+  },
+  {
+    "SupporterId": 1210000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1210000150300
+  },
+  {
+    "SupporterId": 1210000250,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1210000250100
+  },
+  {
+    "SupporterId": 1210000250,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1210000250200
+  },
+  {
+    "SupporterId": 1210000250,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1210000250300
+  },
+  {
+    "SupporterId": 1210000350,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1210000350100
+  },
+  {
+    "SupporterId": 1210000350,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1210000350200
+  },
+  {
+    "SupporterId": 1210000350,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1210000350300
+  },
+  {
+    "SupporterId": 1210000460,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1210000460100
+  },
+  {
+    "SupporterId": 1210000460,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1210000460200
+  },
+  {
+    "SupporterId": 1210000460,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1210000460300
+  },
+  {
+    "SupporterId": 1210000550,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1210000550100
+  },
+  {
+    "SupporterId": 1210000550,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1210000550200
+  },
+  {
+    "SupporterId": 1210000550,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1210000550300
+  },
+  {
+    "SupporterId": 1217000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1217000150100
+  },
+  {
+    "SupporterId": 1217000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1217000150200
+  },
+  {
+    "SupporterId": 1217000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1217000150300
+  },
+  {
+    "SupporterId": 1230000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1230000150100
+  },
+  {
+    "SupporterId": 1230000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1230000150200
+  },
+  {
+    "SupporterId": 1230000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1230000150300
+  },
+  {
+    "SupporterId": 1230000250,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1230000250100
+  },
+  {
+    "SupporterId": 1230000250,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1230000250200
+  },
+  {
+    "SupporterId": 1230000250,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1230000250300
+  },
+  {
+    "SupporterId": 1230000350,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1230000350100
+  },
+  {
+    "SupporterId": 1230000350,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1230000350200
+  },
+  {
+    "SupporterId": 1230000350,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1230000350300
+  },
+  {
+    "SupporterId": 1230000460,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1230000460100
+  },
+  {
+    "SupporterId": 1230000460,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1230000460200
+  },
+  {
+    "SupporterId": 1230000460,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1230000460300
+  },
+  {
+    "SupporterId": 1300000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1300000150100
+  },
+  {
+    "SupporterId": 1300000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1300000150200
+  },
+  {
+    "SupporterId": 1300000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1300000150300
+  },
+  {
+    "SupporterId": 1300000250,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1300000250100
+  },
+  {
+    "SupporterId": 1300000250,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1300000250200
+  },
+  {
+    "SupporterId": 1300000250,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1300000250300
+  },
+  {
+    "SupporterId": 1300000350,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1300000350100
+  },
+  {
+    "SupporterId": 1300000350,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1300000350200
+  },
+  {
+    "SupporterId": 1300000350,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1300000350300
+  },
+  {
+    "SupporterId": 1300000450,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1300000450100
+  },
+  {
+    "SupporterId": 1300000450,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1300000450200
+  },
+  {
+    "SupporterId": 1300000450,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1300000450300
+  },
+  {
+    "SupporterId": 1300000550,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1300000550100
+  },
+  {
+    "SupporterId": 1300000550,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1300000550200
+  },
+  {
+    "SupporterId": 1300000550,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1300000550300
+  },
+  {
+    "SupporterId": 1300000650,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1300000650100
+  },
+  {
+    "SupporterId": 1300000650,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1300000650200
+  },
+  {
+    "SupporterId": 1300000650,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1300000650300
+  },
+  {
+    "SupporterId": 1300000760,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1300000760100
+  },
+  {
+    "SupporterId": 1300000760,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1300000760200
+  },
+  {
+    "SupporterId": 1300000760,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1300000760300
+  },
+  {
+    "SupporterId": 1305000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1305000150100
+  },
+  {
+    "SupporterId": 1305000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1305000150200
+  },
+  {
+    "SupporterId": 1305000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1305000150300
+  },
+  {
+    "SupporterId": 1305000250,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1305000250100
+  },
+  {
+    "SupporterId": 1305000250,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1305000250200
+  },
+  {
+    "SupporterId": 1305000250,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1305000250300
+  },
+  {
+    "SupporterId": 1305000350,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1305000350100
+  },
+  {
+    "SupporterId": 1305000350,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1305000350200
+  },
+  {
+    "SupporterId": 1305000350,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1305000350300
+  },
+  {
+    "SupporterId": 1330000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1330000150100
+  },
+  {
+    "SupporterId": 1330000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1330000150200
+  },
+  {
+    "SupporterId": 1330000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1330000150300
+  },
+  {
+    "SupporterId": 1330000250,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1330000250100
+  },
+  {
+    "SupporterId": 1330000250,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1330000250200
+  },
+  {
+    "SupporterId": 1330000250,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1330000250300
+  },
+  {
+    "SupporterId": 1330000450,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1330000450100
+  },
+  {
+    "SupporterId": 1330000450,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1330000450200
+  },
+  {
+    "SupporterId": 1330000450,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1330000450300
+  },
+  {
+    "SupporterId": 1330000550,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1330000550100
+  },
+  {
+    "SupporterId": 1330000550,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1330000550200
+  },
+  {
+    "SupporterId": 1330000550,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1330000550300
+  },
+  {
+    "SupporterId": 1336000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1336000150100
+  },
+  {
+    "SupporterId": 1336000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1336000150200
+  },
+  {
+    "SupporterId": 1336000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1336000150300
+  },
+  {
+    "SupporterId": 1370000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1370000150100
+  },
+  {
+    "SupporterId": 1370000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1370000150200
+  },
+  {
+    "SupporterId": 1370000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1370000150300
+  },
+  {
+    "SupporterId": 1370000250,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1370000250100
+  },
+  {
+    "SupporterId": 1370000250,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1370000250200
+  },
+  {
+    "SupporterId": 1370000250,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1370000250300
+  },
+  {
+    "SupporterId": 1370000450,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1370000450100
+  },
+  {
+    "SupporterId": 1370000450,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1370000450200
+  },
+  {
+    "SupporterId": 1370000450,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1370000450300
+  },
+  {
+    "SupporterId": 1370000550,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1370000550100
+  },
+  {
+    "SupporterId": 1370000550,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1370000550200
+  },
+  {
+    "SupporterId": 1370000550,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1370000550300
+  },
+  {
+    "SupporterId": 1370000660,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1370000660100
+  },
+  {
+    "SupporterId": 1370000660,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1370000660200
+  },
+  {
+    "SupporterId": 1370000660,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1370000660300
+  },
+  {
+    "SupporterId": 1370000750,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1370000750100
+  },
+  {
+    "SupporterId": 1370000750,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1370000750200
+  },
+  {
+    "SupporterId": 1370000750,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1370000750300
+  },
+  {
+    "SupporterId": 1376000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1376000150100
+  },
+  {
+    "SupporterId": 1376000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1376000150200
+  },
+  {
+    "SupporterId": 1376000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1376000150300
+  },
+  {
+    "SupporterId": 1400000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1400000150100
+  },
+  {
+    "SupporterId": 1400000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1400000150200
+  },
+  {
+    "SupporterId": 1400000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1400000150300
+  },
+  {
+    "SupporterId": 1400000250,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1400000250100
+  },
+  {
+    "SupporterId": 1400000250,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1400000250200
+  },
+  {
+    "SupporterId": 1400000250,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1400000250300
+  },
+  {
+    "SupporterId": 1430000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1430000150100
+  },
+  {
+    "SupporterId": 1430000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1430000150200
+  },
+  {
+    "SupporterId": 1430000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1430000150300
+  },
+  {
+    "SupporterId": 1430000250,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1430000250100
+  },
+  {
+    "SupporterId": 1430000250,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1430000250200
+  },
+  {
+    "SupporterId": 1430000250,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1430000250300
+  },
+  {
+    "SupporterId": 1430000350,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1430000350100
+  },
+  {
+    "SupporterId": 1430000350,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1430000350200
+  },
+  {
+    "SupporterId": 1430000350,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1430000350300
+  },
+  {
+    "SupporterId": 1430000450,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1430000450100
+  },
+  {
+    "SupporterId": 1430000450,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1430000450200
+  },
+  {
+    "SupporterId": 1430000450,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1430000450300
+  },
+  {
+    "SupporterId": 1430000550,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1430000550100
+  },
+  {
+    "SupporterId": 1430000550,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1430000550200
+  },
+  {
+    "SupporterId": 1430000550,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1430000550300
+  },
+  {
+    "SupporterId": 1431000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1431000150100
+  },
+  {
+    "SupporterId": 1431000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1431000150200
+  },
+  {
+    "SupporterId": 1431000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1431000150300
+  },
+  {
+    "SupporterId": 1501000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1501000150100
+  },
+  {
+    "SupporterId": 1501000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1501000150200
+  },
+  {
+    "SupporterId": 1501000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1501000150300
+  },
+  {
+    "SupporterId": 1501000250,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1501000250100
+  },
+  {
+    "SupporterId": 1501000250,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1501000250200
+  },
+  {
+    "SupporterId": 1501000250,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1501000250300
+  },
+  {
+    "SupporterId": 1501000450,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1501000450100
+  },
+  {
+    "SupporterId": 1501000450,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1501000450200
+  },
+  {
+    "SupporterId": 1501000450,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1501000450300
+  },
+  {
+    "SupporterId": 1501000550,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1501000550100
+  },
+  {
+    "SupporterId": 1501000550,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1501000550200
+  },
+  {
+    "SupporterId": 1501000550,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1501000550300
+  },
+  {
+    "SupporterId": 1705000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1705000150100
+  },
+  {
+    "SupporterId": 1705000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1705000150200
+  },
+  {
+    "SupporterId": 1705000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1705000150300
+  },
+  {
+    "SupporterId": 1705000260,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1705000260100
+  },
+  {
+    "SupporterId": 1705000260,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1705000260200
+  },
+  {
+    "SupporterId": 1705000260,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1705000260300
+  },
+  {
+    "SupporterId": 1705000350,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1705000350100
+  },
+  {
+    "SupporterId": 1705000350,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1705000350200
+  },
+  {
+    "SupporterId": 1705000350,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1705000350300
+  },
+  {
+    "SupporterId": 1705000460,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1705000460100
+  },
+  {
+    "SupporterId": 1705000460,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1705000460200
+  },
+  {
+    "SupporterId": 1705000460,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1705000460300
+  },
+  {
+    "SupporterId": 1850000160,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1850000160100
+  },
+  {
+    "SupporterId": 1850000160,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1850000160200
+  },
+  {
+    "SupporterId": 1850000160,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1850000160300
+  },
+  {
+    "SupporterId": 1850000260,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1850000260100
+  },
+  {
+    "SupporterId": 1850000260,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1850000260200
+  },
+  {
+    "SupporterId": 1850000260,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1850000260300
+  },
+  {
+    "SupporterId": 1850000360,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1850000360100
+  },
+  {
+    "SupporterId": 1850000360,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1850000360200
+  },
+  {
+    "SupporterId": 1850000360,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1850000360300
+  },
+  {
+    "SupporterId": 1850000460,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1850000460100
+  },
+  {
+    "SupporterId": 1850000460,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1850000460200
+  },
+  {
+    "SupporterId": 1850000460,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1850000460300
+  }
+]

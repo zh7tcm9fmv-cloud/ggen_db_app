@@ -858,6 +858,19 @@
     "EventTopDisplayPriority": 26102001
   },
   {
+    "Id": 230003,
+    "EventTypeIndex": 9,
+    "ResourceId": "lite_scenario_event_banner_230003",
+    "ScheduleId": 2612302901,
+    "ChallengeScheduleId": 2612302901,
+    "EventBonusSetId": 0,
+    "PickupRewardSetId": 36230003000000,
+    "TitleLanguageId": 250100000000230001,
+    "PointItemId": 0,
+    "ShopId": 0,
+    "EventTopDisplayPriority": 26123001
+  },
+  {
     "Id": 240001,
     "EventTypeIndex": 4,
     "ResourceId": "me_banner_240001",

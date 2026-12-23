@@ -1,0 +1,18 @@
+[
+  {
+    "id": 401000000013000101,
+    "value": "Strategy focusing on destroying enemy units at close range to clear the way for an all-out attack.\nIf there are a certain number of enemy units within range, use of MAP Weapons is prioritized."
+  },
+  {
+    "id": 401000000013000102,
+    "value": "Strategy focusing on raiding the target area while destroying enemy units along the way.\nIf there are a certain number of enemy units within range, use of MAP Weapons is prioritized.\n*A unit may choose not to attack if doing so would result in it being defeated by an enemy counterattack."
+  },
+  {
+    "id": 401000000013000103,
+    "value": "Strategy focusing on destroying a specific target enemy unit.\nClosing the distance to the target is prioritized over the use of MAP Weapons."
+  },
+  {
+    "id": 401000000013000104,
+    "value": "Strategy focusing on maneuvering to approach Guest Forces.\nIf there are a certain number of enemy units within range, use of MAP Weapons is prioritized."
+  }
+]

@@ -61,5 +61,26 @@
     "GroupId": "",
     "UnitTags": "1089",
     "UnitSeries": ""
+  },
+  {
+    "Id": 1000010,
+    "TraitBoostConditionSetId": 1000010,
+    "GroupId": "",
+    "UnitTags": "1021",
+    "UnitSeries": ""
+  },
+  {
+    "Id": 1000011,
+    "TraitBoostConditionSetId": 1000011,
+    "GroupId": "",
+    "UnitTags": "1081",
+    "UnitSeries": ""
+  },
+  {
+    "Id": 1000012,
+    "TraitBoostConditionSetId": 1000012,
+    "GroupId": "",
+    "UnitTags": "1134",
+    "UnitSeries": ""
   }
 ]

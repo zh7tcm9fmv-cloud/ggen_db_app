@@ -1,0 +1,22 @@
+[
+  {
+    "AiAttackRuleTypeIndex": 19,
+    "DescriptionLanguageId": 401000000013000101,
+    "SortOrder": 1
+  },
+  {
+    "AiAttackRuleTypeIndex": 20,
+    "DescriptionLanguageId": 401000000013000102,
+    "SortOrder": 2
+  },
+  {
+    "AiAttackRuleTypeIndex": 21,
+    "DescriptionLanguageId": 401000000013000103,
+    "SortOrder": 3
+  },
+  {
+    "AiAttackRuleTypeIndex": 22,
+    "DescriptionLanguageId": 401000000013000104,
+    "SortOrder": 4
+  }
+]

@@ -1,0 +1,626 @@
+[
+  {
+    "Id": 93010201010,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 10,
+    "RewardSetId": 46130001030012
+  },
+  {
+    "Id": 93010201011,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 11,
+    "RewardSetId": 46130001030013
+  },
+  {
+    "Id": 93010201012,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 12,
+    "RewardSetId": 46130001030014
+  },
+  {
+    "Id": 93010201013,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 13,
+    "RewardSetId": 46130001030015
+  },
+  {
+    "Id": 93010201014,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 14,
+    "RewardSetId": 46130001030016
+  },
+  {
+    "Id": 93010201015,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 15,
+    "RewardSetId": 46130001030017
+  },
+  {
+    "Id": 93010201016,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 16,
+    "RewardSetId": 46130001030018
+  },
+  {
+    "Id": 93010201017,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 17,
+    "RewardSetId": 46130001030019
+  },
+  {
+    "Id": 93010201018,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 18,
+    "RewardSetId": 46130001030020
+  },
+  {
+    "Id": 93010201019,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 19,
+    "RewardSetId": 46130001030021
+  },
+  {
+    "Id": 93010201020,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 20,
+    "RewardSetId": 46130001030022
+  },
+  {
+    "Id": 93010201021,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 21,
+    "RewardSetId": 46130001030023
+  },
+  {
+    "Id": 93010201022,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 22,
+    "RewardSetId": 46130001030024
+  },
+  {
+    "Id": 93010201023,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 23,
+    "RewardSetId": 46130001030025
+  },
+  {
+    "Id": 93010201024,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 24,
+    "RewardSetId": 46130001030026
+  },
+  {
+    "Id": 93010201025,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 25,
+    "RewardSetId": 46130001030027
+  },
+  {
+    "Id": 93010201026,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 26,
+    "RewardSetId": 46130001030028
+  },
+  {
+    "Id": 93010201027,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 27,
+    "RewardSetId": 46130001030029
+  },
+  {
+    "Id": 93010201028,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 28,
+    "RewardSetId": 46130001030030
+  },
+  {
+    "Id": 93010201029,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 29,
+    "RewardSetId": 46130001030031
+  },
+  {
+    "Id": 93010201030,
+    "DominationDifficultyId": 93010201,
+    "RequiredAreaEvaluationCount": 30,
+    "RewardSetId": 46130001030032
+  },
+  {
+    "Id": 93010401015,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 15,
+    "RewardSetId": 46130001030033
+  },
+  {
+    "Id": 93010401016,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 16,
+    "RewardSetId": 46130001030034
+  },
+  {
+    "Id": 93010401017,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 17,
+    "RewardSetId": 46130001030035
+  },
+  {
+    "Id": 93010401018,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 18,
+    "RewardSetId": 46130001030036
+  },
+  {
+    "Id": 93010401019,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 19,
+    "RewardSetId": 46130001030037
+  },
+  {
+    "Id": 93010401020,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 20,
+    "RewardSetId": 46130001030038
+  },
+  {
+    "Id": 93010401021,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 21,
+    "RewardSetId": 46130001030039
+  },
+  {
+    "Id": 93010401022,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 22,
+    "RewardSetId": 46130001030040
+  },
+  {
+    "Id": 93010401023,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 23,
+    "RewardSetId": 46130001030041
+  },
+  {
+    "Id": 93010401024,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 24,
+    "RewardSetId": 46130001030042
+  },
+  {
+    "Id": 93010401025,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 25,
+    "RewardSetId": 46130001030043
+  },
+  {
+    "Id": 93010401026,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 26,
+    "RewardSetId": 46130001030044
+  },
+  {
+    "Id": 93010401027,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 27,
+    "RewardSetId": 46130001030045
+  },
+  {
+    "Id": 93010401028,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 28,
+    "RewardSetId": 46130001030046
+  },
+  {
+    "Id": 93010401029,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 29,
+    "RewardSetId": 46130001030047
+  },
+  {
+    "Id": 93010401030,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 30,
+    "RewardSetId": 46130001030048
+  },
+  {
+    "Id": 93010401031,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 31,
+    "RewardSetId": 46130001030049
+  },
+  {
+    "Id": 93010401032,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 32,
+    "RewardSetId": 46130001030050
+  },
+  {
+    "Id": 93010401033,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 33,
+    "RewardSetId": 46130001030051
+  },
+  {
+    "Id": 93010401034,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 34,
+    "RewardSetId": 46130001030052
+  },
+  {
+    "Id": 93010401035,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 35,
+    "RewardSetId": 46130001030053
+  },
+  {
+    "Id": 93010401036,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 36,
+    "RewardSetId": 46130001030054
+  },
+  {
+    "Id": 93010401037,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 37,
+    "RewardSetId": 46130001030055
+  },
+  {
+    "Id": 93010401038,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 38,
+    "RewardSetId": 46130001030056
+  },
+  {
+    "Id": 93010401039,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 39,
+    "RewardSetId": 46130001030057
+  },
+  {
+    "Id": 93010401040,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 40,
+    "RewardSetId": 46130001030058
+  },
+  {
+    "Id": 93010401041,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 41,
+    "RewardSetId": 46130001030059
+  },
+  {
+    "Id": 93010401042,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 42,
+    "RewardSetId": 46130001030060
+  },
+  {
+    "Id": 93010401043,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 43,
+    "RewardSetId": 46130001030061
+  },
+  {
+    "Id": 93010401044,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 44,
+    "RewardSetId": 46130001030062
+  },
+  {
+    "Id": 93010401045,
+    "DominationDifficultyId": 93010401,
+    "RequiredAreaEvaluationCount": 45,
+    "RewardSetId": 46130001030063
+  },
+  {
+    "Id": 93010601020,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 20,
+    "RewardSetId": 46130001030064
+  },
+  {
+    "Id": 93010601021,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 21,
+    "RewardSetId": 46130001030065
+  },
+  {
+    "Id": 93010601022,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 22,
+    "RewardSetId": 46130001030066
+  },
+  {
+    "Id": 93010601023,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 23,
+    "RewardSetId": 46130001030067
+  },
+  {
+    "Id": 93010601024,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 24,
+    "RewardSetId": 46130001030068
+  },
+  {
+    "Id": 93010601025,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 25,
+    "RewardSetId": 46130001030069
+  },
+  {
+    "Id": 93010601026,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 26,
+    "RewardSetId": 46130001030070
+  },
+  {
+    "Id": 93010601027,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 27,
+    "RewardSetId": 46130001030071
+  },
+  {
+    "Id": 93010601028,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 28,
+    "RewardSetId": 46130001030072
+  },
+  {
+    "Id": 93010601029,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 29,
+    "RewardSetId": 46130001030073
+  },
+  {
+    "Id": 93010601030,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 30,
+    "RewardSetId": 46130001030074
+  },
+  {
+    "Id": 93010601031,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 31,
+    "RewardSetId": 46130001030075
+  },
+  {
+    "Id": 93010601032,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 32,
+    "RewardSetId": 46130001030076
+  },
+  {
+    "Id": 93010601033,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 33,
+    "RewardSetId": 46130001030077
+  },
+  {
+    "Id": 93010601034,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 34,
+    "RewardSetId": 46130001030078
+  },
+  {
+    "Id": 93010601035,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 35,
+    "RewardSetId": 46130001030079
+  },
+  {
+    "Id": 93010601036,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 36,
+    "RewardSetId": 46130001030080
+  },
+  {
+    "Id": 93010601037,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 37,
+    "RewardSetId": 46130001030081
+  },
+  {
+    "Id": 93010601038,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 38,
+    "RewardSetId": 46130001030082
+  },
+  {
+    "Id": 93010601039,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 39,
+    "RewardSetId": 46130001030083
+  },
+  {
+    "Id": 93010601040,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 40,
+    "RewardSetId": 46130001030084
+  },
+  {
+    "Id": 93010601041,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 41,
+    "RewardSetId": 46130001030085
+  },
+  {
+    "Id": 93010601042,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 42,
+    "RewardSetId": 46130001030086
+  },
+  {
+    "Id": 93010601043,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 43,
+    "RewardSetId": 46130001030087
+  },
+  {
+    "Id": 93010601044,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 44,
+    "RewardSetId": 46130001030088
+  },
+  {
+    "Id": 93010601045,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 45,
+    "RewardSetId": 46130001030089
+  },
+  {
+    "Id": 93010601046,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 46,
+    "RewardSetId": 46130001030090
+  },
+  {
+    "Id": 93010601047,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 47,
+    "RewardSetId": 46130001030091
+  },
+  {
+    "Id": 93010601048,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 48,
+    "RewardSetId": 46130001030092
+  },
+  {
+    "Id": 93010601049,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 49,
+    "RewardSetId": 46130001030093
+  },
+  {
+    "Id": 93010601050,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 50,
+    "RewardSetId": 46130001030094
+  },
+  {
+    "Id": 93010601051,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 51,
+    "RewardSetId": 46130001030095
+  },
+  {
+    "Id": 93010601052,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 52,
+    "RewardSetId": 46130001030096
+  },
+  {
+    "Id": 93010601053,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 53,
+    "RewardSetId": 46130001030097
+  },
+  {
+    "Id": 93010601054,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 54,
+    "RewardSetId": 46130001030098
+  },
+  {
+    "Id": 93010601055,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 55,
+    "RewardSetId": 46130001030099
+  },
+  {
+    "Id": 93010601056,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 56,
+    "RewardSetId": 46130001030100
+  },
+  {
+    "Id": 93010601057,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 57,
+    "RewardSetId": 46130001030101
+  },
+  {
+    "Id": 93010601058,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 58,
+    "RewardSetId": 46130001030102
+  },
+  {
+    "Id": 93010601059,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 59,
+    "RewardSetId": 46130001030103
+  },
+  {
+    "Id": 93010601060,
+    "DominationDifficultyId": 93010601,
+    "RequiredAreaEvaluationCount": 60,
+    "RewardSetId": 46130001030104
+  },
+  {
+    "Id": 93010801005,
+    "DominationDifficultyId": 93010801,
+    "RequiredAreaEvaluationCount": 5,
+    "RewardSetId": 46130001030001
+  },
+  {
+    "Id": 93010801006,
+    "DominationDifficultyId": 93010801,
+    "RequiredAreaEvaluationCount": 6,
+    "RewardSetId": 46130001030002
+  },
+  {
+    "Id": 93010801007,
+    "DominationDifficultyId": 93010801,
+    "RequiredAreaEvaluationCount": 7,
+    "RewardSetId": 46130001030003
+  },
+  {
+    "Id": 93010801008,
+    "DominationDifficultyId": 93010801,
+    "RequiredAreaEvaluationCount": 8,
+    "RewardSetId": 46130001030004
+  },
+  {
+    "Id": 93010801009,
+    "DominationDifficultyId": 93010801,
+    "RequiredAreaEvaluationCount": 9,
+    "RewardSetId": 46130001030005
+  },
+  {
+    "Id": 93010801010,
+    "DominationDifficultyId": 93010801,
+    "RequiredAreaEvaluationCount": 10,
+    "RewardSetId": 46130001030006
+  },
+  {
+    "Id": 93010801011,
+    "DominationDifficultyId": 93010801,
+    "RequiredAreaEvaluationCount": 11,
+    "RewardSetId": 46130001030007
+  },
+  {
+    "Id": 93010801012,
+    "DominationDifficultyId": 93010801,
+    "RequiredAreaEvaluationCount": 12,
+    "RewardSetId": 46130001030008
+  },
+  {
+    "Id": 93010801013,
+    "DominationDifficultyId": 93010801,
+    "RequiredAreaEvaluationCount": 13,
+    "RewardSetId": 46130001030009
+  },
+  {
+    "Id": 93010801014,
+    "DominationDifficultyId": 93010801,
+    "RequiredAreaEvaluationCount": 14,
+    "RewardSetId": 46130001030010
+  },
+  {
+    "Id": 93010801015,
+    "DominationDifficultyId": 93010801,
+    "RequiredAreaEvaluationCount": 15,
+    "RewardSetId": 46130001030011
+  }
+]

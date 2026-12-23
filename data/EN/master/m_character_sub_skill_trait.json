@@ -1,0 +1,15 @@
+[
+  {
+    "Id": 13360007000101,
+    "CharacterSubSkillId": 133600070001,
+    "NameLanguageId": 142213360007000101,
+    "DescriptionLanguageId": 142313360007000101,
+    "BuffIconImageName": "trait_10270101",
+    "TraitTypeIndex": 4,
+    "TraitValue": 1,
+    "BuffLabelColorTypeIndex": 3,
+    "TargetTraitConditionSetId": 0,
+    "TargetWeaponConditionId": 0,
+    "OverrideTraitActionTimingTypeIndex": 0
+  }
+]

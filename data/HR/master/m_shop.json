@@ -4,7 +4,7 @@
     "NameLanguageId": 190300000010000001,
     "ResourceId": "shop_01",
     "ShopTypeIndex": 2,
-    "SortOrder": 1,
+    "SortOrder": 2,
     "ScheduleId": 0,
     "LineupManualUpdateCurrencyTypeIndex": 2,
     "TargetCurrencyItemId": 0
@@ -14,7 +14,7 @@
     "NameLanguageId": 190300000011000001,
     "ResourceId": "shop_02",
     "ShopTypeIndex": 3,
-    "SortOrder": 2,
+    "SortOrder": 3,
     "ScheduleId": 0,
     "LineupManualUpdateCurrencyTypeIndex": 3,
     "TargetCurrencyItemId": 0
@@ -24,7 +24,7 @@
     "NameLanguageId": 190300000012000001,
     "ResourceId": "shop_03",
     "ShopTypeIndex": 4,
-    "SortOrder": 3,
+    "SortOrder": 1,
     "ScheduleId": 0,
     "LineupManualUpdateCurrencyTypeIndex": 4,
     "TargetCurrencyItemId": 0
@@ -118,6 +118,16 @@
     "ScheduleId": 2608101302,
     "LineupManualUpdateCurrencyTypeIndex": 1,
     "TargetCurrencyItemId": 222000040013
+  },
+  {
+    "Id": 19000001,
+    "NameLanguageId": 190300000019000001,
+    "ResourceId": "shop_01",
+    "ShopTypeIndex": 13,
+    "SortOrder": 6,
+    "ScheduleId": 2612303601,
+    "LineupManualUpdateCurrencyTypeIndex": 1,
+    "TargetCurrencyItemId": 291000130001
   },
   {
     "Id": 90000001,

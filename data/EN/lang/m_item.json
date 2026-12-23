@@ -36,6 +36,26 @@
     "value": "Mobile Suit Gundam Side Story: Missing Link Series Unit Upgrade Data SSR"
   },
   {
+    "id": 150100110126123001,
+    "value": "Rival-Tag Unit Upgrade Data SSR"
+  },
+  {
+    "id": 150100110126123002,
+    "value": "Psycommu-Tag Unit Upgrade Data SSR"
+  },
+  {
+    "id": 150100110126123003,
+    "value": "Lightning-Fast-Tag Unit Upgrade Data SSR"
+  },
+  {
+    "id": 150100110126123004,
+    "value": "Heavy Hitter-Tag Unit Upgrade Data SSR"
+  },
+  {
+    "id": 150100110126123005,
+    "value": "Commander Type-Tag Unit Upgrade Data SSR"
+  },
+  {
     "id": 150100120000000001,
     "value": "Character Upgrade Data R"
   },
@@ -3376,6 +3396,10 @@
     "value": "R Strike Gundam Limit Break Material"
   },
   {
+    "id": 150100171300000160,
+    "value": "SSR Strike Gundam Limit Break Material"
+  },
+  {
     "id": 150100171300000200,
     "value": "SR Aile Strike Gundam Limit Break Material"
   },
@@ -3394,6 +3418,10 @@
   {
     "id": 150100171300000600,
     "value": "R Aegis Gundam Limit Break Material"
+  },
+  {
+    "id": 150100171300000660,
+    "value": "SSR Aegis Gundam Limit Break Material"
   },
   {
     "id": 150100171300000800,
@@ -6212,6 +6240,18 @@
     "value": "G-Falcon DX Technical Journal"
   },
   {
+    "id": 150100181300000001,
+    "value": "Development Material (Domination)"
+  },
+  {
+    "id": 150100181300000002,
+    "value": "Domination Ultimate Development Material SSR"
+  },
+  {
+    "id": 150100181300000003,
+    "value": "Domination Ultimate Development Material UR"
+  },
+  {
     "id": 150100181300000500,
     "value": "Perfect Strike Gundam's Technical Journal"
   },
@@ -6596,6 +6636,18 @@
     "value": "[9 Million DLs] 1 SSR or Higher Unit Guaranteed Unit Assembly Ticket"
   },
   {
+    "id": 150100191300000008,
+    "value": "[2026→2027] [10% UR Rate on 10th Pull] 10-Pull Unit Assembly Ticket"
+  },
+  {
+    "id": 150100191300000009,
+    "value": "[2026→2027] [30% UR Rate on 10th Pull] 10-Pull Unit Assembly Ticket"
+  },
+  {
+    "id": 150100191300000010,
+    "value": "[Limited-Time] Domination Unit Assembly Ticket (SEASON 1)"
+  },
+  {
     "id": 150100191400000001,
     "value": "UR Unit Guaranteed Unit Assembly Ticket"
   },
@@ -6646,6 +6698,14 @@
   {
     "id": 150100191400000013,
     "value": "[1.5th Anniversary] 1 UR Supporter Guaranteed 5-Pull Unit Assembly Ticket"
+  },
+  {
+    "id": 150100191400000014,
+    "value": "[2026→2027] [UR Guaranteed on 10th Pull] 10-Pull Unit Assembly Ticket"
+  },
+  {
+    "id": 150100191400000015,
+    "value": "[Limited-Time] Domination UR Unit Guaranteed Unit Assembly Ticket (SEASON 1)"
   },
   {
     "id": 150100200000000001,
@@ -6936,6 +6996,10 @@
     "value": "Mobile Suit Gundam ZZ SP Conversion Chips"
   },
   {
+    "id": 150100240000011089,
+    "value": "SEED Series-Tag SP Conversion Chips"
+  },
+  {
     "id": 150100240000011100,
     "value": "Mobile Suit Gundam: Char's Counterattack SP Conversion Chips"
   },
@@ -7028,12 +7092,32 @@
     "value": "SD Gundam-Tag SP Conversion Chips"
   },
   {
+    "id": 150100240000021006,
+    "value": "Rival-Tag SP Conversion Chips"
+  },
+  {
+    "id": 150100240000021011,
+    "value": "Psycommu-Tag SP Conversion Chips"
+  },
+  {
     "id": 150100240000021021,
     "value": "ZAFT-Tag SP Conversion Chips"
   },
   {
+    "id": 150100240000021081,
+    "value": "Lightning-Fast-Tag SP Conversion Chips"
+  },
+  {
+    "id": 150100240000021092,
+    "value": "Commander Type-Tag SP Conversion Chips"
+  },
+  {
     "id": 150100240000021095,
     "value": "Fierce Enemy Assault-Tag SP Conversion Chips"
+  },
+  {
+    "id": 150100240000021134,
+    "value": "Heavy Hitter-Tag SP Conversion Chips"
   },
   {
     "id": 150100240000021137,
@@ -7248,8 +7332,16 @@
     "value": "Mobile Suit Gundam 00 Challenge"
   },
   {
+    "id": 150100290000130001,
+    "value": "CP Pack"
+  },
+  {
     "id": 150100290000250001,
     "value": "EP Pack"
+  },
+  {
+    "id": 150100291000130001,
+    "value": "Domination Medal"
   },
   {
     "id": 150100291000250001,
@@ -7266,6 +7358,10 @@
   {
     "id": 150100300000021095,
     "value": "Fierce Enemy Assault-Tag SSP Conversion Chips"
+  },
+  {
+    "id": 150100300000021134,
+    "value": "Heavy Hitter-Tag SSP Conversion Chips"
   },
   {
     "id": 150100990000000001,
@@ -7314,6 +7410,26 @@
   {
     "id": 150200110126114001,
     "value": "Usable on units from the series above.\nAn item that can grant a large amount of EXP to units when used to level them up."
+  },
+  {
+    "id": 150200110126123001,
+    "value": "Usable on units from the tag above.\nAn item that can grant a large amount of EXP to units when used to level them up."
+  },
+  {
+    "id": 150200110126123002,
+    "value": "Usable on units from the tag above.\nAn item that can grant a large amount of EXP to units when used to level them up."
+  },
+  {
+    "id": 150200110126123003,
+    "value": "Usable on units from the tag above.\nAn item that can grant a large amount of EXP to units when used to level them up."
+  },
+  {
+    "id": 150200110126123004,
+    "value": "Usable on units from the tag above.\nAn item that can grant a large amount of EXP to units when used to level them up."
+  },
+  {
+    "id": 150200110126123005,
+    "value": "Usable on units from the tag above.\nAn item that can grant a large amount of EXP to units when used to level them up."
   },
   {
     "id": 150200120000000001,
@@ -10656,6 +10772,10 @@
     "value": "An item used to perform Limit Break on R Strike Gundam"
   },
   {
+    "id": 150200171300000160,
+    "value": "An item used to perform Limit Break on SSR Strike Gundam"
+  },
+  {
     "id": 150200171300000200,
     "value": "An item used to perform Limit Break on SR Aile Strike Gundam"
   },
@@ -10674,6 +10794,10 @@
   {
     "id": 150200171300000600,
     "value": "An item used to perform Limit Break on R Aegis Gundam"
+  },
+  {
+    "id": 150200171300000660,
+    "value": "An item used to perform Limit Break on SSR Aegis Gundam"
   },
   {
     "id": 150200171300000800,
@@ -13492,6 +13616,18 @@
     "value": "Material required to develop G-Falcon DX appearing in the Development Diagram."
   },
   {
+    "id": 150200181300000001,
+    "value": "An item required to develop units in the Domination Ultimate Development Diagram."
+  },
+  {
+    "id": 150200181300000002,
+    "value": "An item required to develop units in the Domination Ultimate Development Diagram."
+  },
+  {
+    "id": 150200181300000003,
+    "value": "An item required to develop units in the Domination Ultimate Development Diagram."
+  },
+  {
     "id": 150200181300000500,
     "value": "Material required to develop Perfect Strike Gundam appearing in the Development Diagram."
   },
@@ -13876,6 +14012,18 @@
     "value": "A ticket that lets you use the [9 Million DLs] 1 SSR or Higher Unit Guaranteed Unit Assembly."
   },
   {
+    "id": 150200191300000008,
+    "value": "A ticket that lets you use the [2026→2027] [10% UR Rate on 10th Pull] 10-Pull Unit Assembly."
+  },
+  {
+    "id": 150200191300000009,
+    "value": "A ticket that lets you use the [2026→2027] [30% UR Rate on 10th Pull] 10-Pull Unit Assembly."
+  },
+  {
+    "id": 150200191300000010,
+    "value": "A ticket that lets you use the Domination Unit Assembly (SEASON 1)."
+  },
+  {
     "id": 150200191400000001,
     "value": "A ticket that lets you use the UR Unit Guaranteed Unit Assembly."
   },
@@ -13926,6 +14074,14 @@
   {
     "id": 150200191400000013,
     "value": "A ticket that lets you use the [1.5th Anniversary] 1 UR Supporter Guaranteed 5-Pull Unit Assembly."
+  },
+  {
+    "id": 150200191400000014,
+    "value": "A ticket that lets you use the [2026→2027] [UR Guaranteed on 10th Pull] 10-Pull Unit Assembly."
+  },
+  {
+    "id": 150200191400000015,
+    "value": "A ticket that lets you use the Domination UR Unit Guaranteed Unit Assembly (SEASON 1)."
   },
   {
     "id": 150200200000000001,
@@ -14216,6 +14372,10 @@
     "value": "Usable on non-UR units from the specified series.\nAn SP conversion item that boosts stats and raises Max Level to 100."
   },
   {
+    "id": 150200240000011089,
+    "value": "Usable on non-UR units bearing the above tag.\nAn SP conversion item that boosts stats and raises Max Level to 100."
+  },
+  {
     "id": 150200240000011100,
     "value": "Usable on non-UR units from the specified series.\nAn SP conversion item that boosts stats and raises Max Level to 100."
   },
@@ -14308,11 +14468,31 @@
     "value": "Usable on non-UR units bearing the above tag.\nAn SP conversion item that boosts stats and raises Max Level to 100."
   },
   {
+    "id": 150200240000021006,
+    "value": "Usable on non-UR units bearing the above tag.\nAn SP conversion item that boosts stats and raises Max Level to 100."
+  },
+  {
+    "id": 150200240000021011,
+    "value": "Usable on non-UR units bearing the above tag.\nAn SP conversion item that boosts stats and raises Max Level to 100."
+  },
+  {
     "id": 150200240000021021,
     "value": "Usable on non-UR units bearing the above tag.\nAn SP conversion item that boosts stats and raises Max Level to 100."
   },
   {
+    "id": 150200240000021081,
+    "value": "Usable on non-UR units bearing the above tag.\nAn SP conversion item that boosts stats and raises Max Level to 100."
+  },
+  {
+    "id": 150200240000021092,
+    "value": "Usable on non-UR units bearing the above tag.\nAn SP conversion item that boosts stats and raises Max Level to 100."
+  },
+  {
     "id": 150200240000021095,
+    "value": "Usable on non-UR units bearing the above tag.\nAn SP conversion item that boosts stats and raises Max Level to 100."
+  },
+  {
+    "id": 150200240000021134,
     "value": "Usable on non-UR units bearing the above tag.\nAn SP conversion item that boosts stats and raises Max Level to 100."
   },
   {
@@ -14528,8 +14708,16 @@
     "value": "A Home screen animation that you can acquire as a Challenge Main Stage completion reward."
   },
   {
+    "id": 150200290000130001,
+    "value": "An item that restores CP used in Domination.\n\n<color=#e03f42>*This item cannot be carried over to the next SEASON.</color>"
+  },
+  {
     "id": 150200290000250001,
     "value": "An item for restoring EP used in the E Simulator.\n\n<color=#e03f42>*This item cannot be carried over to the next E Simulator event.</color>"
+  },
+  {
+    "id": 150200291000130001,
+    "value": "A medal that can be earned in Domination.\nCan be used in the Domination Medal Shop."
   },
   {
     "id": 150200291000250001,
@@ -14545,6 +14733,10 @@
   },
   {
     "id": 150200300000021095,
+    "value": "An item for performing SSP Conversion.\nUsable on non-UR units from the above tag. Performing SSP Conversion on units unlocks their Retrofit Level and Custom Core."
+  },
+  {
+    "id": 150200300000021134,
     "value": "An item for performing SSP Conversion.\nUsable on non-UR units from the above tag. Performing SSP Conversion on units unlocks their Retrofit Level and Custom Core."
   },
   {

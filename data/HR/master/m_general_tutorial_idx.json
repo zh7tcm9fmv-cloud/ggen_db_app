@@ -438,5 +438,65 @@
     "Id": 110,
     "GeneralTutorialTypeIndex": 1,
     "TargetId": 2801
+  },
+  {
+    "Id": 112,
+    "GeneralTutorialTypeIndex": 1,
+    "TargetId": 2901
+  },
+  {
+    "Id": 113,
+    "GeneralTutorialTypeIndex": 1,
+    "TargetId": 3001
+  },
+  {
+    "Id": 114,
+    "GeneralTutorialTypeIndex": 1,
+    "TargetId": 3101
+  },
+  {
+    "Id": 115,
+    "GeneralTutorialTypeIndex": 1,
+    "TargetId": 3201
+  },
+  {
+    "Id": 116,
+    "GeneralTutorialTypeIndex": 1,
+    "TargetId": 3301
+  },
+  {
+    "Id": 117,
+    "GeneralTutorialTypeIndex": 1,
+    "TargetId": 3401
+  },
+  {
+    "Id": 118,
+    "GeneralTutorialTypeIndex": 2,
+    "TargetId": 6101
+  },
+  {
+    "Id": 119,
+    "GeneralTutorialTypeIndex": 2,
+    "TargetId": 6102
+  },
+  {
+    "Id": 120,
+    "GeneralTutorialTypeIndex": 2,
+    "TargetId": 6103
+  },
+  {
+    "Id": 121,
+    "GeneralTutorialTypeIndex": 2,
+    "TargetId": 6104
+  },
+  {
+    "Id": 122,
+    "GeneralTutorialTypeIndex": 1,
+    "TargetId": 3501
+  },
+  {
+    "Id": 123,
+    "GeneralTutorialTypeIndex": 1,
+    "TargetId": 3601
   }
 ]

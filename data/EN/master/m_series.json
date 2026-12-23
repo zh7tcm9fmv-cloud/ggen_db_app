@@ -390,7 +390,7 @@
     "NameLanguageId": 200100000000000990,
     "DescriptionLanguageId": 200200000000000990,
     "ResourceId": "series_0990",
-    "SortOrder": 8100,
+    "SortOrder": 8300,
     "ScheduleId": 0,
     "ScenarioStageSeriesId": 0,
     "FilterNameLanguageId": 200300000000000990
@@ -401,7 +401,7 @@
     "NameLanguageId": 200100000000001000,
     "DescriptionLanguageId": 200200000000001000,
     "ResourceId": "series_1000",
-    "SortOrder": 8200,
+    "SortOrder": 8100,
     "ScheduleId": 0,
     "ScenarioStageSeriesId": 0,
     "FilterNameLanguageId": 200300000000001000
@@ -412,7 +412,7 @@
     "NameLanguageId": 200100000000001010,
     "DescriptionLanguageId": 200200000000001010,
     "ResourceId": "series_1010",
-    "SortOrder": 8300,
+    "SortOrder": 8200,
     "ScheduleId": 0,
     "ScenarioStageSeriesId": 0,
     "FilterNameLanguageId": 200300000000001010

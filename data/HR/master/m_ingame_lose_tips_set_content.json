@@ -288,5 +288,25 @@
     "IngameLoseTipsSetId": 3002,
     "IngameLoseTipsId": 510004,
     "IsForceDisplayDaily": false
+  },
+  {
+    "IngameLoseTipsSetId": 3101,
+    "IngameLoseTipsId": 110103,
+    "IsForceDisplayDaily": false
+  },
+  {
+    "IngameLoseTipsSetId": 3101,
+    "IngameLoseTipsId": 250101,
+    "IsForceDisplayDaily": false
+  },
+  {
+    "IngameLoseTipsSetId": 3101,
+    "IngameLoseTipsId": 260101,
+    "IsForceDisplayDaily": false
+  },
+  {
+    "IngameLoseTipsSetId": 3101,
+    "IngameLoseTipsId": 500501,
+    "IsForceDisplayDaily": false
   }
 ]

@@ -824,6 +824,110 @@
     "value": "Allies in range:\nRestore HP by 30%"
   },
   {
+    "id": 161000000100003002,
+    "value": "HP Restoration"
+  },
+  {
+    "id": 161000000100003003,
+    "value": "HP Restoration"
+  },
+  {
+    "id": 161000000100003004,
+    "value": "HP Restoration"
+  },
+  {
+    "id": 161000000100003006,
+    "value": "HP Restoration"
+  },
+  {
+    "id": 161000000100003007,
+    "value": "HP Restoration"
+  },
+  {
+    "id": 161000000100003010,
+    "value": "HP Restoration"
+  },
+  {
+    "id": 161000000100003011,
+    "value": "HP Restoration"
+  },
+  {
+    "id": 161000000100004001,
+    "value": "EN Restoration"
+  },
+  {
+    "id": 161000000100004003,
+    "value": "EN Restoration"
+  },
+  {
+    "id": 161000000100004004,
+    "value": "EN Restoration"
+  },
+  {
+    "id": 161000000100004005,
+    "value": "EN Restoration"
+  },
+  {
+    "id": 161000000100004006,
+    "value": "EN Restoration"
+  },
+  {
+    "id": 161000000100006001,
+    "value": "Increased ACC"
+  },
+  {
+    "id": 161000000100006002,
+    "value": "Increased ACC"
+  },
+  {
+    "id": 161000000100006003,
+    "value": "Increased ACC"
+  },
+  {
+    "id": 161000000100006004,
+    "value": "Increased ACC"
+  },
+  {
+    "id": 161000000100006005,
+    "value": "Increased ACC"
+  },
+  {
+    "id": 161000000100006006,
+    "value": "Increased ACC"
+  },
+  {
+    "id": 161000000100006007,
+    "value": "Increased ACC"
+  },
+  {
+    "id": 161000000100006008,
+    "value": "Increased ACC"
+  },
+  {
+    "id": 161000000100006009,
+    "value": "Increased ACC"
+  },
+  {
+    "id": 161000000100006010,
+    "value": "Increased ACC"
+  },
+  {
+    "id": 161000000100008001,
+    "value": "Damage Reduction"
+  },
+  {
+    "id": 161000000100009001,
+    "value": "Increased MP"
+  },
+  {
+    "id": 161000000100011001,
+    "value": "Reduced Weapon EN Consumption"
+  },
+  {
+    "id": 161000000100011002,
+    "value": "Reduced Weapon EN Consumption"
+  },
+  {
     "id": 161000001175000150,
     "value": "HP Restoration"
   },
@@ -838,6 +942,110 @@
   {
     "id": 161000001370000551,
     "value": "Damage Reduced"
+  },
+  {
+    "id": 161100000100003002,
+    "value": "Restore HP by 40%."
+  },
+  {
+    "id": 161100000100003003,
+    "value": "Restore HP by 30%."
+  },
+  {
+    "id": 161100000100003004,
+    "value": "Restore HP by 20%."
+  },
+  {
+    "id": 161100000100003006,
+    "value": "Restore HP by 35%."
+  },
+  {
+    "id": 161100000100003007,
+    "value": "Restore HP by 30%."
+  },
+  {
+    "id": 161100000100003010,
+    "value": "Restore HP by 40%."
+  },
+  {
+    "id": 161100000100003011,
+    "value": "Restore HP by 20%."
+  },
+  {
+    "id": 161100000100004001,
+    "value": "Restore EN by 50%."
+  },
+  {
+    "id": 161100000100004003,
+    "value": "Restore EN by 25%."
+  },
+  {
+    "id": 161100000100004004,
+    "value": "Restore EN by 40%."
+  },
+  {
+    "id": 161100000100004005,
+    "value": "Restore EN by 35%."
+  },
+  {
+    "id": 161100000100004006,
+    "value": "Restore EN by 30%."
+  },
+  {
+    "id": 161100000100006001,
+    "value": "Increase Accuracy by 4% (1 turn(s))."
+  },
+  {
+    "id": 161100000100006002,
+    "value": "Increase Accuracy by 5% (1 turn(s))."
+  },
+  {
+    "id": 161100000100006003,
+    "value": "Increase Accuracy by 6% (1 turn(s))."
+  },
+  {
+    "id": 161100000100006004,
+    "value": "Increase Accuracy by 8% (1 turn(s))."
+  },
+  {
+    "id": 161100000100006005,
+    "value": "Increase Accuracy by 10% (1 turn(s))."
+  },
+  {
+    "id": 161100000100006006,
+    "value": "Increase Accuracy by 12% (1 turn(s))."
+  },
+  {
+    "id": 161100000100006007,
+    "value": "Increase Accuracy by 3% (1 turn(s))."
+  },
+  {
+    "id": 161100000100006008,
+    "value": "Increase Accuracy by 4% (1 turn(s))."
+  },
+  {
+    "id": 161100000100006009,
+    "value": "Increase Accuracy by 5% (1 turn(s))."
+  },
+  {
+    "id": 161100000100006010,
+    "value": "Increase Accuracy by 7% (1 turn(s))."
+  },
+  {
+    "id": 161100000100008001,
+    "value": "Reduce own damage taken by 15% (1 turn(s))."
+  },
+  {
+    "id": 161100000100009001,
+    "value": "Increase MP by 3."
+  },
+  {
+    "id": 161100000100011001,
+    "value": "Reduce own weapon EN consumption by 20% (1 time(s))."
+  },
+  {
+    "id": 161100000100011002,
+    "value": "Reduce own weapon EN consumption by 40% (1 time(s))."
   },
   {
     "id": 161100001175000150,

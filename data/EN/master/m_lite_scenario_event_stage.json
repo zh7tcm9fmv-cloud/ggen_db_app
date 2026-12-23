@@ -82,5 +82,68 @@
     "ScenarioStageId": 90800202,
     "ReleaseRewardSetId": 0,
     "AdditionalReleaseConditionStageId": 0
+  },
+  {
+    "Id": 23000301,
+    "EventId": 230003,
+    "ScenarioStageId": 90800305,
+    "ReleaseRewardSetId": 0,
+    "AdditionalReleaseConditionStageId": 0
+  },
+  {
+    "Id": 23000302,
+    "EventId": 230003,
+    "ScenarioStageId": 90800309,
+    "ReleaseRewardSetId": 0,
+    "AdditionalReleaseConditionStageId": 0
+  },
+  {
+    "Id": 23000303,
+    "EventId": 230003,
+    "ScenarioStageId": 90800313,
+    "ReleaseRewardSetId": 0,
+    "AdditionalReleaseConditionStageId": 0
+  },
+  {
+    "Id": 23000304,
+    "EventId": 230003,
+    "ScenarioStageId": 90800317,
+    "ReleaseRewardSetId": 0,
+    "AdditionalReleaseConditionStageId": 0
+  },
+  {
+    "Id": 23000305,
+    "EventId": 230003,
+    "ScenarioStageId": 90800321,
+    "ReleaseRewardSetId": 0,
+    "AdditionalReleaseConditionStageId": 0
+  },
+  {
+    "Id": 23000306,
+    "EventId": 230003,
+    "ScenarioStageId": 90800325,
+    "ReleaseRewardSetId": 0,
+    "AdditionalReleaseConditionStageId": 0
+  },
+  {
+    "Id": 23000307,
+    "EventId": 230003,
+    "ScenarioStageId": 90800327,
+    "ReleaseRewardSetId": 0,
+    "AdditionalReleaseConditionStageId": 0
+  },
+  {
+    "Id": 23000308,
+    "EventId": 230003,
+    "ScenarioStageId": 90800328,
+    "ReleaseRewardSetId": 0,
+    "AdditionalReleaseConditionStageId": 0
+  },
+  {
+    "Id": 23000309,
+    "EventId": 230003,
+    "ScenarioStageId": 90800329,
+    "ReleaseRewardSetId": 0,
+    "AdditionalReleaseConditionStageId": 0
   }
 ]

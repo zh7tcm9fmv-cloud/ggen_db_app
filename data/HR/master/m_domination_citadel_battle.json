@@ -1,0 +1,50 @@
+[
+  {
+    "Id": 93010201,
+    "DominationDifficultyId": 93010201,
+    "ConsumeChallengePointCount": 2,
+    "FieldPositionX": 0,
+    "FieldPositionY": 0,
+    "FirstClearRewardSetId": 46130001010052,
+    "FirstClearPickupRewardId": 4613000101005201,
+    "StageNameLanguageId": 400300000093010201,
+    "LabelLanguageId": 400400000093010201,
+    "ThumbnailImageResourceId": "100010101"
+  },
+  {
+    "Id": 93010401,
+    "DominationDifficultyId": 93010401,
+    "ConsumeChallengePointCount": 2,
+    "FieldPositionX": 0,
+    "FieldPositionY": 0,
+    "FirstClearRewardSetId": 46130001010053,
+    "FirstClearPickupRewardId": 4613000101005301,
+    "StageNameLanguageId": 400300000093010401,
+    "LabelLanguageId": 400400000093010401,
+    "ThumbnailImageResourceId": "100010201"
+  },
+  {
+    "Id": 93010601,
+    "DominationDifficultyId": 93010601,
+    "ConsumeChallengePointCount": 2,
+    "FieldPositionX": 0,
+    "FieldPositionY": 0,
+    "FirstClearRewardSetId": 46130001010054,
+    "FirstClearPickupRewardId": 4613000101005401,
+    "StageNameLanguageId": 400300000093010601,
+    "LabelLanguageId": 400400000093010601,
+    "ThumbnailImageResourceId": "100010301"
+  },
+  {
+    "Id": 93010801,
+    "DominationDifficultyId": 93010801,
+    "ConsumeChallengePointCount": 0,
+    "FieldPositionX": 0,
+    "FieldPositionY": 0,
+    "FirstClearRewardSetId": 46130001010051,
+    "FirstClearPickupRewardId": 4613000101005101,
+    "StageNameLanguageId": 400300000093010801,
+    "LabelLanguageId": 400400000093010801,
+    "ThumbnailImageResourceId": "100010401"
+  }
+]

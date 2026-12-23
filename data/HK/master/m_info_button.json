@@ -303,5 +303,25 @@
     "InfoButtonTypeIndex": 68,
     "FunctionTipsDetailSetId": 9103,
     "TitleLanguageId": 170800000000910301
+  },
+  {
+    "InfoButtonTypeIndex": 71,
+    "FunctionTipsDetailSetId": 6001,
+    "TitleLanguageId": 0
+  },
+  {
+    "InfoButtonTypeIndex": 72,
+    "FunctionTipsDetailSetId": 6002,
+    "TitleLanguageId": 0
+  },
+  {
+    "InfoButtonTypeIndex": 73,
+    "FunctionTipsDetailSetId": 6003,
+    "TitleLanguageId": 0
+  },
+  {
+    "InfoButtonTypeIndex": 74,
+    "FunctionTipsDetailSetId": 6004,
+    "TitleLanguageId": 0
   }
 ]

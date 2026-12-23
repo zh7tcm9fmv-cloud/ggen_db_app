@@ -90,6 +90,16 @@
     "PaymentShopItemId": 526064501
   },
   {
+    "Id": 5260645010102,
+    "SubscriptionCommonDescriptionTypeIndex": 9,
+    "SortOrder": 1,
+    "DescriptionLanguageId": 193105260645010101,
+    "Priority": 2,
+    "ScheduleId": 2612302001,
+    "HeaderDescriptionLanguageId": 193405260645010102,
+    "PaymentShopItemId": 526064501
+  },
+  {
     "Id": 5260645010201,
     "SubscriptionCommonDescriptionTypeIndex": 6,
     "SortOrder": 2,

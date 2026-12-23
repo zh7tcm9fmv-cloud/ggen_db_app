@@ -3301,5 +3301,275 @@
     "NavigationCharacterSetId": 15030080,
     "VoiceResourceId": "",
     "ImageResourceId": ""
+  },
+  {
+    "Id": 15040010,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040010,
+    "NavigationCharacterSetId": 15040010,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040020,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040020,
+    "NavigationCharacterSetId": 15040020,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040030,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040030,
+    "NavigationCharacterSetId": 15040030,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040040,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040040,
+    "NavigationCharacterSetId": 15040040,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040050,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040050,
+    "NavigationCharacterSetId": 15040050,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040060,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040060,
+    "NavigationCharacterSetId": 15040060,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040070,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040070,
+    "NavigationCharacterSetId": 15040070,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040080,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040080,
+    "NavigationCharacterSetId": 15040080,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040090,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040090,
+    "NavigationCharacterSetId": 15040090,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040100,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040100,
+    "NavigationCharacterSetId": 15040100,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040110,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040110,
+    "NavigationCharacterSetId": 15040110,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040120,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040120,
+    "NavigationCharacterSetId": 15040120,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040130,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040130,
+    "NavigationCharacterSetId": 15040130,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040140,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040140,
+    "NavigationCharacterSetId": 15040140,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040150,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040150,
+    "NavigationCharacterSetId": 15040150,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040160,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040160,
+    "NavigationCharacterSetId": 15040160,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040170,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040170,
+    "NavigationCharacterSetId": 15040170,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040180,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040180,
+    "NavigationCharacterSetId": 15040180,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040190,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040190,
+    "NavigationCharacterSetId": 15040190,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040200,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040200,
+    "NavigationCharacterSetId": 15040200,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040210,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040210,
+    "NavigationCharacterSetId": 15040210,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040220,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040220,
+    "NavigationCharacterSetId": 15040220,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040230,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040230,
+    "NavigationCharacterSetId": 15040230,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040240,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040240,
+    "NavigationCharacterSetId": 15040240,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040250,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040250,
+    "NavigationCharacterSetId": 15040250,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040260,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040260,
+    "NavigationCharacterSetId": 15040260,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040270,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040270,
+    "NavigationCharacterSetId": 15040270,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040280,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040280,
+    "NavigationCharacterSetId": 15040280,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040290,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040290,
+    "NavigationCharacterSetId": 15040290,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
+  },
+  {
+    "Id": 15040300,
+    "DisplayTypeIndex": 3,
+    "MotionTypeIndex": 8,
+    "QuoteLanguageId": 101200000015040300,
+    "NavigationCharacterSetId": 15040300,
+    "VoiceResourceId": "",
+    "ImageResourceId": ""
   }
 ]

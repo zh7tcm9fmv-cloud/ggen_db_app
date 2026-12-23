@@ -24558,6 +24558,36 @@
     "TargetId": 130000010003
   },
   {
+    "UnitSspCustomCoreReleaseFunctionSetId": 130000016001,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 5,
+    "TargetId": 130000016001
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 130000016001,
+    "SortOrder": 2,
+    "ReleaseFunctionTypeIndex": 7,
+    "TargetId": 130000016001
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 130000016002,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 1,
+    "TargetId": 130000016002
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 130000016003,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 7,
+    "TargetId": 130000016003
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 130000016003,
+    "SortOrder": 2,
+    "ReleaseFunctionTypeIndex": 1,
+    "TargetId": 130000016003
+  },
+  {
     "UnitSspCustomCoreReleaseFunctionSetId": 130000020001,
     "SortOrder": 1,
     "ReleaseFunctionTypeIndex": 5,
@@ -24712,6 +24742,42 @@
     "SortOrder": 2,
     "ReleaseFunctionTypeIndex": 1,
     "TargetId": 130000060003
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 130000066001,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 5,
+    "TargetId": 130000066001
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 130000066001,
+    "SortOrder": 2,
+    "ReleaseFunctionTypeIndex": 1,
+    "TargetId": 130000066001
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 130000066002,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 5,
+    "TargetId": 130000066002
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 130000066002,
+    "SortOrder": 2,
+    "ReleaseFunctionTypeIndex": 3,
+    "TargetId": 130000066002
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 130000066003,
+    "SortOrder": 1,
+    "ReleaseFunctionTypeIndex": 7,
+    "TargetId": 130000066003
+  },
+  {
+    "UnitSspCustomCoreReleaseFunctionSetId": 130000066003,
+    "SortOrder": 2,
+    "ReleaseFunctionTypeIndex": 1,
+    "TargetId": 130000066003
   },
   {
     "UnitSspCustomCoreReleaseFunctionSetId": 130000070001,

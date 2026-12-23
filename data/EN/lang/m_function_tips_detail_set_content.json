@@ -376,6 +376,58 @@
     "value": "Defeat: Specified Number of Allied Units Defeated"
   },
   {
+    "id": 170700000000600101,
+    "value": "Domination"
+  },
+  {
+    "id": 170700000000600102,
+    "value": "Domination"
+  },
+  {
+    "id": 170700000000600103,
+    "value": "Domination"
+  },
+  {
+    "id": 170700000000600104,
+    "value": "Domination"
+  },
+  {
+    "id": 170700000000600105,
+    "value": "ULT Unit Reward"
+  },
+  {
+    "id": 170700000000600106,
+    "value": "Domination Medal"
+  },
+  {
+    "id": 170700000000600201,
+    "value": "Base Domination"
+  },
+  {
+    "id": 170700000000600202,
+    "value": "Battle Score"
+  },
+  {
+    "id": 170700000000600203,
+    "value": "Completing Base Domination"
+  },
+  {
+    "id": 170700000000600301,
+    "value": "HQ Battle"
+  },
+  {
+    "id": 170700000000600302,
+    "value": "Supply Phase"
+  },
+  {
+    "id": 170700000000600303,
+    "value": "Area-Score Reward"
+  },
+  {
+    "id": 170700000000600401,
+    "value": "Dev. Diagram"
+  },
+  {
     "id": 170700000000900001,
     "value": "Story Events"
   },

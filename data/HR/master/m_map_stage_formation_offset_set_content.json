@@ -1,0 +1,632 @@
+[
+  {
+    "MapStageFormationOffsetSetId": 1,
+    "PositionNumber": 1,
+    "OffsetX": 4,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 3
+  },
+  {
+    "MapStageFormationOffsetSetId": 1,
+    "PositionNumber": 2,
+    "OffsetX": 2,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 3
+  },
+  {
+    "MapStageFormationOffsetSetId": 1,
+    "PositionNumber": 3,
+    "OffsetX": 0,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 3
+  },
+  {
+    "MapStageFormationOffsetSetId": 1,
+    "PositionNumber": 4,
+    "OffsetX": 0,
+    "OffsetY": 4,
+    "DirectionTypeIndex": 3
+  },
+  {
+    "MapStageFormationOffsetSetId": 1,
+    "PositionNumber": 5,
+    "OffsetX": 2,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 3
+  },
+  {
+    "MapStageFormationOffsetSetId": 2,
+    "PositionNumber": 1,
+    "OffsetX": 6,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 1
+  },
+  {
+    "MapStageFormationOffsetSetId": 2,
+    "PositionNumber": 2,
+    "OffsetX": 6,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 1
+  },
+  {
+    "MapStageFormationOffsetSetId": 2,
+    "PositionNumber": 3,
+    "OffsetX": 4,
+    "OffsetY": 3,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 2,
+    "PositionNumber": 4,
+    "OffsetX": 2,
+    "OffsetY": 3,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 2,
+    "PositionNumber": 5,
+    "OffsetX": 0,
+    "OffsetY": 3,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 3,
+    "PositionNumber": 1,
+    "OffsetX": 4,
+    "OffsetY": 4,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 3,
+    "PositionNumber": 2,
+    "OffsetX": 4,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 3,
+    "PositionNumber": 3,
+    "OffsetX": 4,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 3,
+    "PositionNumber": 4,
+    "OffsetX": 0,
+    "OffsetY": 4,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 3,
+    "PositionNumber": 5,
+    "OffsetX": 2,
+    "OffsetY": 4,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 4,
+    "PositionNumber": 1,
+    "OffsetX": 0,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 4,
+    "PositionNumber": 2,
+    "OffsetX": 0,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 4,
+    "PositionNumber": 3,
+    "OffsetX": 2,
+    "OffsetY": 3,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 4,
+    "PositionNumber": 4,
+    "OffsetX": 4,
+    "OffsetY": 3,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 4,
+    "PositionNumber": 5,
+    "OffsetX": 6,
+    "OffsetY": 3,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 5,
+    "PositionNumber": 1,
+    "OffsetX": 5,
+    "OffsetY": 1,
+    "DirectionTypeIndex": 4
+  },
+  {
+    "MapStageFormationOffsetSetId": 5,
+    "PositionNumber": 2,
+    "OffsetX": 2,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 4
+  },
+  {
+    "MapStageFormationOffsetSetId": 5,
+    "PositionNumber": 3,
+    "OffsetX": 8,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 4
+  },
+  {
+    "MapStageFormationOffsetSetId": 5,
+    "PositionNumber": 4,
+    "OffsetX": -1,
+    "OffsetY": 1,
+    "DirectionTypeIndex": 4
+  },
+  {
+    "MapStageFormationOffsetSetId": 5,
+    "PositionNumber": 5,
+    "OffsetX": 11,
+    "OffsetY": 1,
+    "DirectionTypeIndex": 4
+  },
+  {
+    "MapStageFormationOffsetSetId": 6,
+    "PositionNumber": 1,
+    "OffsetX": 0,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 6,
+    "PositionNumber": 2,
+    "OffsetX": 3,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 6,
+    "PositionNumber": 3,
+    "OffsetX": 6,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 6,
+    "PositionNumber": 4,
+    "OffsetX": 2,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 6,
+    "PositionNumber": 5,
+    "OffsetX": 4,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 9,
+    "PositionNumber": 1,
+    "OffsetX": 1,
+    "OffsetY": 3,
+    "DirectionTypeIndex": 3
+  },
+  {
+    "MapStageFormationOffsetSetId": 9,
+    "PositionNumber": 2,
+    "OffsetX": 0,
+    "OffsetY": 6,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 9,
+    "PositionNumber": 3,
+    "OffsetX": 3,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 1
+  },
+  {
+    "MapStageFormationOffsetSetId": 9,
+    "PositionNumber": 4,
+    "OffsetX": 3,
+    "OffsetY": 4,
+    "DirectionTypeIndex": 1
+  },
+  {
+    "MapStageFormationOffsetSetId": 9,
+    "PositionNumber": 5,
+    "OffsetX": 3,
+    "OffsetY": 8,
+    "DirectionTypeIndex": 1
+  },
+  {
+    "MapStageFormationOffsetSetId": 10,
+    "PositionNumber": 1,
+    "OffsetX": 0,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 4
+  },
+  {
+    "MapStageFormationOffsetSetId": 10,
+    "PositionNumber": 2,
+    "OffsetX": 2,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 4
+  },
+  {
+    "MapStageFormationOffsetSetId": 10,
+    "PositionNumber": 3,
+    "OffsetX": 4,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 4
+  },
+  {
+    "MapStageFormationOffsetSetId": 10,
+    "PositionNumber": 4,
+    "OffsetX": 0,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 4
+  },
+  {
+    "MapStageFormationOffsetSetId": 10,
+    "PositionNumber": 5,
+    "OffsetX": 2,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 4
+  },
+  {
+    "MapStageFormationOffsetSetId": 11,
+    "PositionNumber": 1,
+    "OffsetX": 6,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 4
+  },
+  {
+    "MapStageFormationOffsetSetId": 11,
+    "PositionNumber": 2,
+    "OffsetX": 4,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 4
+  },
+  {
+    "MapStageFormationOffsetSetId": 11,
+    "PositionNumber": 3,
+    "OffsetX": 3,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 4
+  },
+  {
+    "MapStageFormationOffsetSetId": 11,
+    "PositionNumber": 4,
+    "OffsetX": 0,
+    "OffsetY": 6,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 11,
+    "PositionNumber": 5,
+    "OffsetX": 2,
+    "OffsetY": 4,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 12,
+    "PositionNumber": 1,
+    "OffsetX": 0,
+    "OffsetY": 4,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 12,
+    "PositionNumber": 2,
+    "OffsetX": 3,
+    "OffsetY": 4,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 12,
+    "PositionNumber": 3,
+    "OffsetX": 6,
+    "OffsetY": 4,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 12,
+    "PositionNumber": 4,
+    "OffsetX": 1,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 3
+  },
+  {
+    "MapStageFormationOffsetSetId": 12,
+    "PositionNumber": 5,
+    "OffsetX": 6,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 1
+  },
+  {
+    "MapStageFormationOffsetSetId": 13,
+    "PositionNumber": 1,
+    "OffsetX": 1,
+    "OffsetY": 3,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 13,
+    "PositionNumber": 2,
+    "OffsetX": 3,
+    "OffsetY": 3,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 13,
+    "PositionNumber": 3,
+    "OffsetX": 0,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 4
+  },
+  {
+    "MapStageFormationOffsetSetId": 13,
+    "PositionNumber": 4,
+    "OffsetX": 2,
+    "OffsetY": 1,
+    "DirectionTypeIndex": 4
+  },
+  {
+    "MapStageFormationOffsetSetId": 13,
+    "PositionNumber": 5,
+    "OffsetX": 4,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 4
+  },
+  {
+    "MapStageFormationOffsetSetId": 14,
+    "PositionNumber": 1,
+    "OffsetX": 1,
+    "OffsetY": 4,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 14,
+    "PositionNumber": 2,
+    "OffsetX": 2,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 14,
+    "PositionNumber": 3,
+    "OffsetX": 4,
+    "OffsetY": 1,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 14,
+    "PositionNumber": 4,
+    "OffsetX": 0,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 14,
+    "PositionNumber": 5,
+    "OffsetX": 2,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 15,
+    "PositionNumber": 1,
+    "OffsetX": -2,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 3
+  },
+  {
+    "MapStageFormationOffsetSetId": 15,
+    "PositionNumber": 2,
+    "OffsetX": 0,
+    "OffsetY": -2,
+    "DirectionTypeIndex": 4
+  },
+  {
+    "MapStageFormationOffsetSetId": 15,
+    "PositionNumber": 3,
+    "OffsetX": -2,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 3
+  },
+  {
+    "MapStageFormationOffsetSetId": 15,
+    "PositionNumber": 4,
+    "OffsetX": 2,
+    "OffsetY": -2,
+    "DirectionTypeIndex": 4
+  },
+  {
+    "MapStageFormationOffsetSetId": 15,
+    "PositionNumber": 5,
+    "OffsetX": 0,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 3
+  },
+  {
+    "MapStageFormationOffsetSetId": 16,
+    "PositionNumber": 1,
+    "OffsetX": 0,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 1
+  },
+  {
+    "MapStageFormationOffsetSetId": 16,
+    "PositionNumber": 2,
+    "OffsetX": 2,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 16,
+    "PositionNumber": 3,
+    "OffsetX": 2,
+    "OffsetY": -2,
+    "DirectionTypeIndex": 1
+  },
+  {
+    "MapStageFormationOffsetSetId": 16,
+    "PositionNumber": 4,
+    "OffsetX": -2,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 16,
+    "PositionNumber": 5,
+    "OffsetX": 0,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 1
+  },
+  {
+    "MapStageFormationOffsetSetId": 17,
+    "PositionNumber": 1,
+    "OffsetX": 9,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 17,
+    "PositionNumber": 2,
+    "OffsetX": 9,
+    "OffsetY": 8,
+    "DirectionTypeIndex": 4
+  },
+  {
+    "MapStageFormationOffsetSetId": 17,
+    "PositionNumber": 3,
+    "OffsetX": 0,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 3
+  },
+  {
+    "MapStageFormationOffsetSetId": 17,
+    "PositionNumber": 4,
+    "OffsetX": 0,
+    "OffsetY": 4,
+    "DirectionTypeIndex": 3
+  },
+  {
+    "MapStageFormationOffsetSetId": 17,
+    "PositionNumber": 5,
+    "OffsetX": 0,
+    "OffsetY": 6,
+    "DirectionTypeIndex": 3
+  },
+  {
+    "MapStageFormationOffsetSetId": 18,
+    "PositionNumber": 1,
+    "OffsetX": 0,
+    "OffsetY": 5,
+    "DirectionTypeIndex": 4
+  },
+  {
+    "MapStageFormationOffsetSetId": 18,
+    "PositionNumber": 2,
+    "OffsetX": 4,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 3
+  },
+  {
+    "MapStageFormationOffsetSetId": 18,
+    "PositionNumber": 3,
+    "OffsetX": 0,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 3
+  },
+  {
+    "MapStageFormationOffsetSetId": 18,
+    "PositionNumber": 4,
+    "OffsetX": 6,
+    "OffsetY": 6,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 18,
+    "PositionNumber": 5,
+    "OffsetX": 8,
+    "OffsetY": 4,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 19,
+    "PositionNumber": 1,
+    "OffsetX": 0,
+    "OffsetY": 6,
+    "DirectionTypeIndex": 3
+  },
+  {
+    "MapStageFormationOffsetSetId": 19,
+    "PositionNumber": 2,
+    "OffsetX": 0,
+    "OffsetY": 3,
+    "DirectionTypeIndex": 3
+  },
+  {
+    "MapStageFormationOffsetSetId": 19,
+    "PositionNumber": 3,
+    "OffsetX": 0,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 3
+  },
+  {
+    "MapStageFormationOffsetSetId": 19,
+    "PositionNumber": 4,
+    "OffsetX": 2,
+    "OffsetY": 5,
+    "DirectionTypeIndex": 3
+  },
+  {
+    "MapStageFormationOffsetSetId": 19,
+    "PositionNumber": 5,
+    "OffsetX": 2,
+    "OffsetY": 1,
+    "DirectionTypeIndex": 3
+  },
+  {
+    "MapStageFormationOffsetSetId": 20,
+    "PositionNumber": 1,
+    "OffsetX": 1,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 20,
+    "PositionNumber": 2,
+    "OffsetX": 3,
+    "OffsetY": 0,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 20,
+    "PositionNumber": 3,
+    "OffsetX": 0,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 20,
+    "PositionNumber": 4,
+    "OffsetX": 2,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 2
+  },
+  {
+    "MapStageFormationOffsetSetId": 20,
+    "PositionNumber": 5,
+    "OffsetX": 4,
+    "OffsetY": 2,
+    "DirectionTypeIndex": 2
+  }
+]

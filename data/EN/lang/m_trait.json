@@ -2689,7 +2689,7 @@
   },
   {
     "id": 141200000101420101,
-    "value": "For each unit in the same squad with specified tags,\nincrease ATK by 2% (up to 10%)."
+    "value": "For each unit in the same squad with specified tags,\nincrease ATK by 2% (up to 10%) (On battle start)."
   },
   {
     "id": 141200000101430101,
@@ -2841,7 +2841,7 @@
   },
   {
     "id": 141200000101540101,
-    "value": "When piloting character is from the [Condition 1] tag and has a specified series,\nincrease own MOV by 1.\nAlso grant +5% ATK and DEF (permanent)\nto all units in the same squad with the [Condition 2] tag."
+    "value": "When piloting character is from the [Condition 1] tag and has a specified series,\nincrease own MOV by 1.\nAlso grant +5% ATK and DEF (permanent)\nto all units in the same squad with the [Condition 2] tag (On battle start)."
   },
   {
     "id": 141200000101540102,
@@ -3266,6 +3266,30 @@
   {
     "id": 141200000101880101,
     "value": "When Vigor is \"Supercharged\" or greater, \nincrease movement range for Support Defense by 1."
+  },
+  {
+    "id": 141200000101940101,
+    "value": "For each unit in the same squad with the [Condition 1] tag,\nincrease Max HP by 2% (up to 10%) (On battle start).\n\nFor each unit in the same squad with the [Condition 2] tag,\nincrease ATK by 2% (up to 10%) (On battle start)."
+  },
+  {
+    "id": 141200000101940102,
+    "value": ""
+  },
+  {
+    "id": 141200000101940201,
+    "value": "For each unit in the same squad with the [Condition 1] tag,\nincrease Max HP by 3% (up to 15%) (On battle start).\n\nFor each unit in the same squad with the [Condition 2] tag,\nincrease ATK by 3% (up to 15%) (On battle start)."
+  },
+  {
+    "id": 141200000101940202,
+    "value": ""
+  },
+  {
+    "id": 141200000101940301,
+    "value": "For each unit in the same squad with the [Condition 1] tag,\nincrease Max HP by 4% (up to 20%) (On battle start).\n\nFor each unit in the same squad with the [Condition 2] tag,\nincrease ATK by 4% (up to 20%) (On battle start)."
+  },
+  {
+    "id": 141200000101940302,
+    "value": ""
   },
   {
     "id": 141200000200010101,
@@ -7117,7 +7141,7 @@
   },
   {
     "id": 141200000201250102,
-    "value": "When piloting units with specified tags,\nincrease damage dealt to enemies by 15%\nand reduce damage taken by 15%."
+    "value": "When piloting units with the specified tags or series,\nincrease damage dealt to enemies by 15%\nand reduce damage taken by 15%."
   },
   {
     "id": 141200000201250103,
@@ -7513,7 +7537,7 @@
   },
   {
     "id": 141200000201590101,
-    "value": "For each unit in the same squad with specified tags,\nincrease ATK by 4% (up to 20%)\nwhen piloting Qubeley (ZZ) (EX)."
+    "value": "For each unit in the same squad with specified tags,\nincrease ATK by 4% (up to 20%)\nwhen piloting Qubeley (ZZ) (EX) (On battle start)."
   },
   {
     "id": 141200000201590102,
@@ -7689,7 +7713,7 @@
   },
   {
     "id": 141200000201800101,
-    "value": "For each unit in the same squad with specified tags,\nincrease ATK by 3% (up to 15%)\nwhen piloting Neue Ziel (EX)."
+    "value": "For each unit in the same squad with specified tags,\nincrease ATK by 3% (up to 15%)\nwhen piloting Neue Ziel (EX) (On battle start)."
   },
   {
     "id": 141200000201800102,
@@ -7897,7 +7921,7 @@
   },
   {
     "id": 141200000201990102,
-    "value": "When piloting Providence Gundam (EX),\nincreases ATK and DEF by 5% for units bearing the above tags in the same squad (permanent)."
+    "value": "When piloting Providence Gundam (EX),\nincreases ATK and DEF by 5% for units bearing the above tags in the same squad (permanent) (On battle start)."
   },
   {
     "id": 141200000201990103,
@@ -8093,7 +8117,7 @@
   },
   {
     "id": 141200000202140103,
-    "value": "When piloting Big-Rang (EX),\nunits in your squad with specified tags\ngain increased ATK and DEF 5% (permanent)."
+    "value": "When piloting Big-Rang (EX),\nunits in your squad with specified tags\ngain increased ATK and DEF 5% (permanent) (On battle start)."
   },
   {
     "id": 141200000202140104,
@@ -8165,7 +8189,7 @@
   },
   {
     "id": 141200000202230101,
-    "value": "When piloting Gundam Astray Gold Frame Amatsu Mina (EX),\nreduce weapon EN consumption by 15%.\nin your squad with specified tags\ngain increased ATK and DEF 5% (permanent)."
+    "value": "When piloting units with [Condition 1] tags,\nincrease damage dealt to enemies by 15%,\nreduce own damage taken by 15%,\nreduce own weapon EN consumption by 15%,\nand grant ATK and DEF UP 5%\nto all units in the squad with the [Condition 2] tag (Permanent) (On battle start)."
   },
   {
     "id": 141200000202230102,
@@ -8176,16 +8200,16 @@
     "value": ""
   },
   {
-    "id": 141200000202230104,
-    "value": "When piloting units with specified tags,\nreduce damage taken by 15%."
-  },
-  {
     "id": 141200000202230105,
     "value": "Increase ATK by 5%."
   },
   {
     "id": 141200000202230106,
     "value": "Increase DEF by 5%."
+  },
+  {
+    "id": 141200000202230107,
+    "value": ""
   },
   {
     "id": 141200000202240301,
@@ -8269,7 +8293,7 @@
   },
   {
     "id": 141200000202310101,
-    "value": "For each unit in the same squad with specified tags,\nincrease ATK by 2% (up to 10%)\nwhen piloting units from specified series."
+    "value": "For each unit in the same squad with specified tags,\nincrease ATK by 2% (up to 10%)\nwhen piloting units from specified series (On battle start)."
   },
   {
     "id": 141200000202320101,
@@ -8313,7 +8337,7 @@
   },
   {
     "id": 141200000202360101,
-    "value": "For each unit in the same squad with the [Condition 2] tag,\nincrease ATK by 3% (up to 15%)\nwhen piloting units with the [Condition 1] tag."
+    "value": "For each unit in the same squad with the [Condition 2] tag,\nincrease ATK by 3% (up to 15%)\nwhen piloting units with the [Condition 1] tag (On battle start)."
   },
   {
     "id": 141200000202360102,
@@ -8473,7 +8497,7 @@
   },
   {
     "id": 141200000202450102,
-    "value": "When piloting Tallgeese III (EX),\nincrease ATK by 5% of units in the same squad from specified series (permanent)."
+    "value": "When piloting Tallgeese III (EX),\nincrease ATK by 5% of units in the same squad from specified series (permanent) (On battle start)."
   },
   {
     "id": 141200000202450103,
@@ -8593,7 +8617,7 @@
   },
   {
     "id": 141200000202570101,
-    "value": "For each unit in the same squad with specified tags,\nincrease ATK by 3% (up to 15%)\nwhen piloting Atlas Gundam (EX)."
+    "value": "For each unit in the same squad with specified tags,\nincrease ATK by 3% (up to 15%)\nwhen piloting Atlas Gundam (EX) (On battle start)."
   },
   {
     "id": 141200000202570102,
@@ -8637,7 +8661,7 @@
   },
   {
     "id": 141200000202610102,
-    "value": "When piloting Nightingale (EX),\nincreases ATK and DEF by 7% for units bearing the above tags in the same squad (permanent)."
+    "value": "When piloting Nightingale (EX),\nincreases ATK and DEF by 7% for units bearing the above tags in the same squad (permanent) (On battle start)."
   },
   {
     "id": 141200000202610103,
@@ -8689,7 +8713,7 @@
   },
   {
     "id": 141200000202640102,
-    "value": "When piloting units with specified tags,\nincrease MP by 6\nand increase damage dealt to enemies by 15%."
+    "value": "When piloting units with the specified tags and series,\nincrease MP by 6\nand increase damage dealt to enemies by 15%."
   },
   {
     "id": 141200000202640103,
@@ -8721,7 +8745,7 @@
   },
   {
     "id": 141200000202680101,
-    "value": "Increase ATK and DEF by 3%\nto all units in the same squad from the specified series. (Permanent)"
+    "value": "Increase ATK and DEF by 3%\nto all units in the same squad from the specified series (Permanent) (On battle start)."
   },
   {
     "id": 141200000202680102,
@@ -8825,7 +8849,7 @@
   },
   {
     "id": 141200000202790101,
-    "value": "For each unit in the same squad with the [Condition 2] tag,\nincrease ATK by 2% (up to 10%)\nwhen piloting units with the [Condition 1] tag."
+    "value": "For each unit in the same squad with the [Condition 2] tag,\nincrease ATK by 2% (up to 10%)\nwhen piloting units with the [Condition 1] tag (On battle start)."
   },
   {
     "id": 141200000202800101,
@@ -8873,7 +8897,7 @@
   },
   {
     "id": 141200000202830102,
-    "value": "Increase ATK and DEF by 2% (permanent)\nfor same-squad units with the [Condition 1] tag,\nand increase ATK and DEF by 3% (permanent)\nfor same-squad units with the [Condition 2] tag."
+    "value": "Increase ATK and DEF by 2% (permanent)\nfor same-squad units with the [Condition 1] tag (On battle start),\nand increase ATK and DEF by 3% (permanent)\nfor same-squad units with the [Condition 2] tag (On battle start)."
   },
   {
     "id": 141200000202830103,
@@ -8921,7 +8945,7 @@
   },
   {
     "id": 141200000202860102,
-    "value": "When piloting Full Armor Hyaku-Shiki Kai (EX),\nincreases ATK by 5% for units bearing the above tags in the same squad (permanent)."
+    "value": "When piloting Full Armor Hyaku-Shiki Kai (EX),\nincreases ATK by 5% for units bearing the above tags in the same squad (permanent) (On battle start)."
   },
   {
     "id": 141200000202860103,
@@ -9113,7 +9137,7 @@
   },
   {
     "id": 141200000203050101,
-    "value": "When piloting units with the specified tags and series,\napply ATK and DEF Up 3%\nto all units in the same squad with the specified tags and series (Permanent)."
+    "value": "When piloting units with the specified tags and series,\napply ATK and DEF Up 3%\nto all units in the same squad with the specified tags and series (Permanent) (On battle start)."
   },
   {
     "id": 141200000203050201,
@@ -9129,7 +9153,7 @@
   },
   {
     "id": 141200000203060101,
-    "value": "For each unit in the same squad with specified series,\nincrease ATK by 2%(up to 10%)\nwhen piloting units from specified series."
+    "value": "When piloting units that have the [Condition 1] series,\nincrease own ATK by 2% (up to 10%) for each unit\nin the same squad that has the [Condition 2] tag (On battle start)."
   },
   {
     "id": 141200000203070101,
@@ -9421,7 +9445,7 @@
   },
   {
     "id": 141200000203280103,
-    "value": "When piloting the Legend Gundam (EX),\nincrease ATK by 3% (up to 15%)\nfor each unit in the same squad with specified tags."
+    "value": "When piloting the Legend Gundam (EX),\nincrease ATK by 3% (up to 15%)\nfor each unit in the same squad with specified tags (On battle start)."
   },
   {
     "id": 141200000203280104,
@@ -9446,6 +9470,10 @@
   {
     "id": 141200000203310101,
     "value": "When piloting units from specified series,\nSupport Defense +1 time(s)."
+  },
+  {
+    "id": 141200000203320101,
+    "value": "When piloting units that have the [Condition 1] tag,\nincrease own ATK by 2% (up to 10%) for each unit\nin the same squad that has the [Condition 2] tag (On battle start)."
   },
   {
     "id": 141200000203400101,

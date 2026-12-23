@@ -61,5 +61,14 @@
     "OverrideCautionTextLanguageId": 220900000000000003,
     "OverrideBalloonTextLanguageId": 220410002609400505,
     "OverrideSnsShareMessageLanguageId": 221210260940050501
+  },
+  {
+    "Id": 261230060101,
+    "GashaId": 2612300601,
+    "TextLanguageId": 221100261230060101,
+    "ScheduleId": 2612301702,
+    "OverrideCautionTextLanguageId": 0,
+    "OverrideBalloonTextLanguageId": 0,
+    "OverrideSnsShareMessageLanguageId": 0
   }
 ]

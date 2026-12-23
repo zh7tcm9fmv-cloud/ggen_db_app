@@ -4968,6 +4968,12 @@
     "IsDefender": true
   },
   {
+    "TraitId": 202230107,
+    "IsHitOnly": true,
+    "IsAttacker": true,
+    "IsDefender": false
+  },
+  {
     "TraitId": 202340101,
     "IsHitOnly": true,
     "IsAttacker": true,

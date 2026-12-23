@@ -308,6 +308,17 @@
     "SwitchScheduleId": 0
   },
   {
+    "Id": 3500,
+    "AnimeStreamingSeriesGroupId": 3500,
+    "NameLanguageId": 320100000000003500,
+    "BannerResourceId": "",
+    "TitleButtonResourceId": "thum_anime_top_3500_01",
+    "SortOrder": 8203500,
+    "ScheduleId": 2612302801,
+    "ThumbnailResourceId": "thum_anime_top_3500_01",
+    "SwitchScheduleId": 0
+  },
+  {
     "Id": 3700,
     "AnimeStreamingSeriesGroupId": 3700,
     "NameLanguageId": 320100000000003700,
@@ -338,6 +349,17 @@
     "SortOrder": 9104000,
     "ScheduleId": 2604302801,
     "ThumbnailResourceId": "thum_anime_top_4000_01",
+    "SwitchScheduleId": 0
+  },
+  {
+    "Id": 4200,
+    "AnimeStreamingSeriesGroupId": 4200,
+    "NameLanguageId": 320100000000004200,
+    "BannerResourceId": "",
+    "TitleButtonResourceId": "thum_anime_top_4200_01",
+    "SortOrder": 8104200,
+    "ScheduleId": 2612302802,
+    "ThumbnailResourceId": "thum_anime_top_4200_01",
     "SwitchScheduleId": 0
   },
   {

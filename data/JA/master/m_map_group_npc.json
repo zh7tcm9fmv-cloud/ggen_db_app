@@ -11550,6 +11550,34 @@
     "NpcGroupName": "a"
   },
   {
+    "MapGroupId": 908000301302000025,
+    "MapNpcId": 908000301302000004,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "mobius"
+  },
+  {
+    "MapGroupId": 908000301302000025,
+    "MapNpcId": 908000301302000005,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "mobius"
+  },
+  {
+    "MapGroupId": 908000301302000025,
+    "MapNpcId": 908000301302000006,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "mobius"
+  },
+  {
+    "MapGroupId": 908000301302000025,
+    "MapNpcId": 908000301302000007,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "mobius"
+  },
+  {
     "MapGroupId": 910100100602000000,
     "MapNpcId": 910100100602000001,
     "GroupUnitTypeIndex": 3,
@@ -13221,6 +13249,272 @@
     "GroupUnitTypeIndex": 3,
     "SortOrder": 0,
     "NpcGroupName": "salamis"
+  },
+  {
+    "MapGroupId": 930100100702000001,
+    "MapNpcId": 930100100702000001,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 930100100702000001,
+    "MapNpcId": 930100100702000002,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 930100100702000001,
+    "MapNpcId": 930100100702000003,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 930100100702000001,
+    "MapNpcId": 930100100702000004,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 930100100702000001,
+    "MapNpcId": 930100100702000005,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "<default>"
+  },
+  {
+    "MapGroupId": 930100100902000001,
+    "MapNpcId": 930100100902000001,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "tetsu"
+  },
+  {
+    "MapGroupId": 930100100902000001,
+    "MapNpcId": 930100100902000002,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "tetsu"
+  },
+  {
+    "MapGroupId": 930100100902000001,
+    "MapNpcId": 930100100902000003,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "tetsu"
+  },
+  {
+    "MapGroupId": 930100100902000012,
+    "MapNpcId": 930100100902000004,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "あ"
+  },
+  {
+    "MapGroupId": 930100100902000012,
+    "MapNpcId": 930100100902000005,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "あ"
+  },
+  {
+    "MapGroupId": 930100100902000012,
+    "MapNpcId": 930100100902000006,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "あ"
+  },
+  {
+    "MapGroupId": 930100100902000012,
+    "MapNpcId": 930100100902000007,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "あ"
+  },
+  {
+    "MapGroupId": 930100100902000012,
+    "MapNpcId": 930100100902000008,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "あ"
+  },
+  {
+    "MapGroupId": 930100100902000012,
+    "MapNpcId": 930100100902000009,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "あ"
+  },
+  {
+    "MapGroupId": 930100100902000012,
+    "MapNpcId": 930100100902000010,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "あ"
+  },
+  {
+    "MapGroupId": 930100100902000012,
+    "MapNpcId": 930100100902000011,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "あ"
+  },
+  {
+    "MapGroupId": 930100200202000026,
+    "MapNpcId": 930100200202000024,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "Tank"
+  },
+  {
+    "MapGroupId": 930100200202000026,
+    "MapNpcId": 930100200202000025,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 0,
+    "NpcGroupName": "Tank"
+  },
+  {
+    "MapGroupId": 930100300502000001,
+    "MapNpcId": 930100300502000001,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "ew"
+  },
+  {
+    "MapGroupId": 930100300502000001,
+    "MapNpcId": 930100300502000002,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "ew"
+  },
+  {
+    "MapGroupId": 930100300502000001,
+    "MapNpcId": 930100300502000003,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "ew"
+  },
+  {
+    "MapGroupId": 930100300502000001,
+    "MapNpcId": 930100300502000004,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "ew"
+  },
+  {
+    "MapGroupId": 930100300502000001,
+    "MapNpcId": 930100300502000005,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "ew"
+  },
+  {
+    "MapGroupId": 930100300502000001,
+    "MapNpcId": 930100300502000006,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "ew"
+  },
+  {
+    "MapGroupId": 930100300502000001,
+    "MapNpcId": 930100300502000007,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "ew"
+  },
+  {
+    "MapGroupId": 930100300702000001,
+    "MapNpcId": 930100300702000001,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "zero"
+  },
+  {
+    "MapGroupId": 930100300702000001,
+    "MapNpcId": 930100300702000002,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "zero"
+  },
+  {
+    "MapGroupId": 930100300702000001,
+    "MapNpcId": 930100300702000003,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "zero"
+  },
+  {
+    "MapGroupId": 930100400102000018,
+    "MapNpcId": 930100400102000018,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "muu"
+  },
+  {
+    "MapGroupId": 930100400102000018,
+    "MapNpcId": 930100400102000019,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "muu"
+  },
+  {
+    "MapGroupId": 930100500102000000,
+    "MapNpcId": 930100500102000002,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "kaku"
+  },
+  {
+    "MapGroupId": 930100500102000000,
+    "MapNpcId": 930100500102000007,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "kaku"
+  },
+  {
+    "MapGroupId": 930100600102000000,
+    "MapNpcId": 930100600102000021,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "rizel"
+  },
+  {
+    "MapGroupId": 930100600102000000,
+    "MapNpcId": 930100600102000022,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "rizel"
+  },
+  {
+    "MapGroupId": 930100600102000000,
+    "MapNpcId": 930100600102000023,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "rizel"
+  },
+  {
+    "MapGroupId": 930100600102000000,
+    "MapNpcId": 930100600102000024,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "rizel"
+  },
+  {
+    "MapGroupId": 930100600302000000,
+    "MapNpcId": 930100600302000022,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "yuni"
+  },
+  {
+    "MapGroupId": 930100600302000000,
+    "MapNpcId": 930100600302000023,
+    "GroupUnitTypeIndex": 3,
+    "SortOrder": 1,
+    "NpcGroupName": "yuni"
   },
   {
     "MapGroupId": 990000100102000001,

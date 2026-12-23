@@ -116,6 +116,10 @@
     "value": "Character Skills"
   },
   {
+    "id": 170200000001021055,
+    "value": "Sub Skill"
+  },
+  {
     "id": 170200000001021061,
     "value": "Support Attack"
   },
@@ -332,6 +336,14 @@
     "value": "Challenge Mode"
   },
   {
+    "id": 170200000001113011,
+    "value": "Domination"
+  },
+  {
+    "id": 170200000001113021,
+    "value": "Rules"
+  },
+  {
     "id": 170200000001121011,
     "value": "Event Stages"
   },
@@ -514,6 +526,10 @@
   {
     "id": 170300000001021051,
     "value": "Characters possess unique skills called Character Skills.\nCharacters may learn skills by reaching certain levels.\n\nIf a unit has not yet taken action during your phase, you can spend SP to activate a skill.\nAfter activating a character skill, you cannot activate another character skill with the same effect on that unit until the previous effect expires.\n\nAdditionally, skills have a priority order for their effects.\n\nUsing the character skill Sway will not allow you to evade attacks made with the weapon effect Absolute Hit.\nSimilarly, using the character skill Lock On will not enable you to hit a unit that has activated the character skill Sway.\nEven when using a weapon with the Fixed Accuracy effect, attacks cannot hit a units with character skill Sway activated.\n\nChance Step, Support Attack, and Support Defense count increases granted by a Character Skill will remain until used."
+  },
+  {
+    "id": 170300000001021055,
+    "value": "Certain characters possess unique skills called Sub Skills.\n\nThese skills can be activated during your phase by consuming a use, as long as the characters have not yet taken an action.\nAfter activating a Sub Skill, you cannot activate another Sub Skill with the same effect on the target unit until the original effect expires.\n\nNote that these skills take effect in a set order of priority."
   },
   {
     "id": 170300000001021061,
@@ -730,6 +746,14 @@
   {
     "id": 170300000001112031,
     "value": "Challenge Mode can be unlocked by reaching a certain score after being promoted to the Master League.\nIn Challenge Mode, your opponents will become stronger each time you win, allowing you to earn an even higher score.\n*In some cases, even when you win, you may be forced to face opponents who are on the same level as you if the other participants are determined to be significantly stronger than you."
+  },
+  {
+    "id": 170300000001113011,
+    "value": "Domination is a season-based mode updated approximately every three months where you clear stages to ultimately capture the enemy HQ.\nThe tags of units eligible for deployment vary from season to season. There are four difficulties: Normal, Hard, Expert, and Hell.\nYou can earn rewards based on the highest difficulty reached upon clearing each stage and at the end of the season."
+  },
+  {
+    "id": 170300000001113021,
+    "value": "- Basic Rules\nIn Domination, there are two types of stages: Base Domination and HQ Battles. To sortie into an HQ Battle, you must first clear all Base Domination battles at the corresponding difficulty.\n\nFor each difficulty, the units, characters, and supporters used to clear a stage can't be used in other stages.\nTo use them in other stages, you must first reset your clear progress.\n\nProgressing through stages consumes CP. Retrying a previously cleared stage does not consume CP.\n*Unused CP cannot be carried over to the next season.\n\n- Battle\nAll units act automatically during battle.\nEach squad has its own rules of engagement, which its units follow during battle. \n\n- HQ Battles\nIn HQ Battles, your aim is to clear a stage composed of three waves.\nYour sortie formation consists of Squad 1, Squad 2, Supporters, and Reserves.\nSupporters are divided into Main Supporters and Sub Supporters, with two slots available for each.\nLeader Skill effects from both Main Supporter slots stack and apply to both Squad 1 and Squad 2.\n\nThere is also a Supply Phase between waves, where you can swap squads or restore your units.\n*Support skills are not used automatically. You can use them manually during Supply Phases.\n*Abilities with \"at the start of battle\" in their description will activate only once and won't activate again in subsequent waves."
   },
   {
     "id": 170300000001121011,

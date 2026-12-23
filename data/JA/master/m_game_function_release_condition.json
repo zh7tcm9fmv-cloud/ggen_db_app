@@ -173,5 +173,10 @@
     "GameFunctionReleaseGroupId": 141,
     "ReleaseConditionTypeIndex": 0,
     "TargetValue": 0
+  },
+  {
+    "GameFunctionReleaseGroupId": 142,
+    "ReleaseConditionTypeIndex": 1,
+    "TargetValue": 30
   }
 ]

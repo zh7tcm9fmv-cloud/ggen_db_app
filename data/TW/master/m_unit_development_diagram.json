@@ -669,5 +669,16 @@
     "SortOrder": 1,
     "IsUltimateDevelopmentDiagram": false,
     "ReleaseConditionDevelopmentDiagramId": 0
+  },
+  {
+    "Id": 290001,
+    "UnitDevelopmentSeriesId": 9000,
+    "BackgroundResourceId": "ui_developtree_tabbanner_05",
+    "LogoResourceId": "",
+    "NameLanguageId": 210100000000290001,
+    "ScheduleId": 2612309901,
+    "SortOrder": 1,
+    "IsUltimateDevelopmentDiagram": false,
+    "ReleaseConditionDevelopmentDiagramId": 0
   }
 ]

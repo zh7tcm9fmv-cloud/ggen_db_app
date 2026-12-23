@@ -1722,6 +1722,34 @@
     "IsSubscription": false
   },
   {
+    "ProductGroupId": 226123001,
+    "StoreTypeIndex": 1,
+    "ProductId": "fj",
+    "JpyPrice": 480,
+    "IsSubscription": false
+  },
+  {
+    "ProductGroupId": 226123001,
+    "StoreTypeIndex": 2,
+    "ProductId": "fj",
+    "JpyPrice": 480,
+    "IsSubscription": false
+  },
+  {
+    "ProductGroupId": 226123001,
+    "StoreTypeIndex": 4,
+    "ProductId": "fj",
+    "JpyPrice": 480,
+    "IsSubscription": false
+  },
+  {
+    "ProductGroupId": 226123001,
+    "StoreTypeIndex": 5,
+    "ProductId": "fj",
+    "JpyPrice": 480,
+    "IsSubscription": false
+  },
+  {
     "ProductGroupId": 325041001,
     "StoreTypeIndex": 2,
     "ProductId": "gpp_a",

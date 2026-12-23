@@ -1,5 +1,161 @@
 [
   {
+    "Id": 100003002,
+    "SupporterActiveSkillTraitId": 100003002,
+    "TraitConditionSetId": 0,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100003003,
+    "SupporterActiveSkillTraitId": 100003003,
+    "TraitConditionSetId": 0,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100003004,
+    "SupporterActiveSkillTraitId": 100003004,
+    "TraitConditionSetId": 0,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100003006,
+    "SupporterActiveSkillTraitId": 100003006,
+    "TraitConditionSetId": 0,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100003007,
+    "SupporterActiveSkillTraitId": 100003007,
+    "TraitConditionSetId": 0,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100003010,
+    "SupporterActiveSkillTraitId": 100003010,
+    "TraitConditionSetId": 1000686,
+    "TargetCountLteThreshold": 2
+  },
+  {
+    "Id": 100003011,
+    "SupporterActiveSkillTraitId": 100003011,
+    "TraitConditionSetId": 1000686,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100004001,
+    "SupporterActiveSkillTraitId": 100004001,
+    "TraitConditionSetId": 0,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100004003,
+    "SupporterActiveSkillTraitId": 100004003,
+    "TraitConditionSetId": 0,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100004004,
+    "SupporterActiveSkillTraitId": 100004004,
+    "TraitConditionSetId": 0,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100004005,
+    "SupporterActiveSkillTraitId": 100004005,
+    "TraitConditionSetId": 0,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100004006,
+    "SupporterActiveSkillTraitId": 100004006,
+    "TraitConditionSetId": 0,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100006001,
+    "SupporterActiveSkillTraitId": 100006001,
+    "TraitConditionSetId": 1000001,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100006002,
+    "SupporterActiveSkillTraitId": 100006002,
+    "TraitConditionSetId": 1000001,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100006003,
+    "SupporterActiveSkillTraitId": 100006003,
+    "TraitConditionSetId": 1000001,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100006004,
+    "SupporterActiveSkillTraitId": 100006004,
+    "TraitConditionSetId": 1000001,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100006005,
+    "SupporterActiveSkillTraitId": 100006005,
+    "TraitConditionSetId": 1000001,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100006006,
+    "SupporterActiveSkillTraitId": 100006006,
+    "TraitConditionSetId": 1000001,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100006007,
+    "SupporterActiveSkillTraitId": 100006007,
+    "TraitConditionSetId": 1000001,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100006008,
+    "SupporterActiveSkillTraitId": 100006008,
+    "TraitConditionSetId": 1000001,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100006009,
+    "SupporterActiveSkillTraitId": 100006009,
+    "TraitConditionSetId": 1000001,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100006010,
+    "SupporterActiveSkillTraitId": 100006010,
+    "TraitConditionSetId": 1000001,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100008001,
+    "SupporterActiveSkillTraitId": 100008001,
+    "TraitConditionSetId": 1000001,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100009001,
+    "SupporterActiveSkillTraitId": 100009001,
+    "TraitConditionSetId": 0,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100011001,
+    "SupporterActiveSkillTraitId": 100011001,
+    "TraitConditionSetId": 1000001,
+    "TargetCountLteThreshold": 0
+  },
+  {
+    "Id": 100011002,
+    "SupporterActiveSkillTraitId": 100011002,
+    "TraitConditionSetId": 1000001,
+    "TargetCountLteThreshold": 0
+  },
+  {
     "Id": 1001000150,
     "SupporterActiveSkillTraitId": 1001000150,
     "TraitConditionSetId": 0,

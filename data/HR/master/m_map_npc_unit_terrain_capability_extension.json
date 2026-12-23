@@ -6732,6 +6732,60 @@
     "TerrainCapabilityTypeIndex": 1
   },
   {
+    "MapNpcId": 908000300902000001,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 908000300902000002,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 908000300902000003,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 908000300902000004,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 908000300902000005,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 908000302802000018,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 908000302802000023,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 908000302802000024,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 908000302802000025,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
     "MapNpcId": 910300200702000019,
     "Number": 0,
     "TerrainTypeIndex": 2,

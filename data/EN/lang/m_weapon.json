@@ -8044,6 +8044,42 @@
     "value": "Heat Saber SSP"
   },
   {
+    "id": 120100112500460001,
+    "value": "Psycho-Field (Proximity)"
+  },
+  {
+    "id": 120100112500460002,
+    "value": "Psycho-Field (Long Range)"
+  },
+  {
+    "id": 120100112500460003,
+    "value": "Psycho-Field"
+  },
+  {
+    "id": 120100112500460101,
+    "value": "Psycho-Field (Proximity)"
+  },
+  {
+    "id": 120100112500460102,
+    "value": "Psycho-Field (Long Range)"
+  },
+  {
+    "id": 120100112500460103,
+    "value": "Psycho-Field"
+  },
+  {
+    "id": 120100112500460201,
+    "value": "Psycho-Field (Proximity)"
+  },
+  {
+    "id": 120100112500460202,
+    "value": "Psycho-Field (Long Range)"
+  },
+  {
+    "id": 120100112500460203,
+    "value": "Psycho-Field"
+  },
+  {
     "id": 120100112500470001,
     "value": "Beam Saber"
   },
@@ -14572,6 +14608,26 @@
     "value": "Strike Bazooka SSP"
   },
   {
+    "id": 120100130000016001,
+    "value": "Combat Knife \"Armor Schneider\""
+  },
+  {
+    "id": 120100130000016002,
+    "value": "Beam Boomerang \"Mydas Messer\""
+  },
+  {
+    "id": 120100130000016003,
+    "value": "57mm High-Energy Beam Rifle"
+  },
+  {
+    "id": 120100130000016004,
+    "value": "Barrage"
+  },
+  {
+    "id": 120100130000016090,
+    "value": "57mm High-Energy Beam Rifle SSP"
+  },
+  {
     "id": 120100130000020001,
     "value": "Beam Saber"
   },
@@ -14658,6 +14714,26 @@
   {
     "id": 120100130000060090,
     "value": "580mm Multi-Phase Energy Cannon \"Scylla\" SSP"
+  },
+  {
+    "id": 120100130000066001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100130000066002,
+    "value": "Claw Arm"
+  },
+  {
+    "id": 120100130000066003,
+    "value": "580mm Multi-Phase Energy Cannon \"Scylla\""
+  },
+  {
+    "id": 120100130000066080,
+    "value": "580mm Multi-Phase Energy Cannon \"Scylla\""
+  },
+  {
+    "id": 120100130000066090,
+    "value": "Claw Arm SSP"
   },
   {
     "id": 120100130000070001,

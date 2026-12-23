@@ -1323,6 +1323,13 @@
     "MapGroupTypeIndex": 2
   },
   {
+    "Id": 908000301302000025,
+    "MapStageId": 908000301302000000,
+    "GroupNumber": 0,
+    "TeamNumber": 1,
+    "MapGroupTypeIndex": 2
+  },
+  {
     "Id": 910100100602000000,
     "MapStageId": 910100100602000000,
     "GroupNumber": 1,
@@ -1510,6 +1517,76 @@
     "GroupNumber": 0,
     "TeamNumber": 1,
     "MapGroupTypeIndex": 0
+  },
+  {
+    "Id": 930100100702000001,
+    "MapStageId": 930100100702000000,
+    "GroupNumber": 1,
+    "TeamNumber": 1,
+    "MapGroupTypeIndex": 2
+  },
+  {
+    "Id": 930100100902000001,
+    "MapStageId": 930100100902000000,
+    "GroupNumber": 1,
+    "TeamNumber": 1,
+    "MapGroupTypeIndex": 2
+  },
+  {
+    "Id": 930100100902000012,
+    "MapStageId": 930100100902000000,
+    "GroupNumber": 0,
+    "TeamNumber": 1,
+    "MapGroupTypeIndex": 2
+  },
+  {
+    "Id": 930100200202000026,
+    "MapStageId": 930100200202000000,
+    "GroupNumber": 0,
+    "TeamNumber": 1,
+    "MapGroupTypeIndex": 2
+  },
+  {
+    "Id": 930100300502000001,
+    "MapStageId": 930100300502000000,
+    "GroupNumber": 1,
+    "TeamNumber": 1,
+    "MapGroupTypeIndex": 2
+  },
+  {
+    "Id": 930100300702000001,
+    "MapStageId": 930100300702000000,
+    "GroupNumber": 1,
+    "TeamNumber": 1,
+    "MapGroupTypeIndex": 2
+  },
+  {
+    "Id": 930100400102000018,
+    "MapStageId": 930100400102000000,
+    "GroupNumber": 1,
+    "TeamNumber": 1,
+    "MapGroupTypeIndex": 2
+  },
+  {
+    "Id": 930100500102000000,
+    "MapStageId": 930100500102000000,
+    "GroupNumber": 1,
+    "TeamNumber": 1,
+    "MapGroupTypeIndex": 2
+  },
+  {
+    "Id": 930100600102000000,
+    "MapStageId": 930100600102000000,
+    "GroupNumber": 1,
+    "TeamNumber": 1,
+    "MapGroupTypeIndex": 2
+  },
+  {
+    "Id": 930100600302000000,
+    "MapStageId": 930100600302000000,
+    "GroupNumber": 1,
+    "TeamNumber": 1,
+    "MapGroupTypeIndex": 2
   },
   {
     "Id": 990000100102000001,

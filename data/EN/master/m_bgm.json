@@ -242,6 +242,50 @@
     "ArtistNameLanguageId": 0
   },
   {
+    "Id": 100000153,
+    "NameLanguageId": 0,
+    "ResourceId": "bgm_0000_0153",
+    "IsPaid": false,
+    "ScheduleId": 0,
+    "SeriesId": 0,
+    "HasLyrics": false,
+    "SortOrder": 0,
+    "ArtistNameLanguageId": 0
+  },
+  {
+    "Id": 100000154,
+    "NameLanguageId": 0,
+    "ResourceId": "bgm_0000_0154",
+    "IsPaid": false,
+    "ScheduleId": 0,
+    "SeriesId": 0,
+    "HasLyrics": false,
+    "SortOrder": 0,
+    "ArtistNameLanguageId": 0
+  },
+  {
+    "Id": 100000155,
+    "NameLanguageId": 0,
+    "ResourceId": "bgm_0000_0155",
+    "IsPaid": false,
+    "ScheduleId": 0,
+    "SeriesId": 0,
+    "HasLyrics": false,
+    "SortOrder": 0,
+    "ArtistNameLanguageId": 0
+  },
+  {
+    "Id": 100000156,
+    "NameLanguageId": 0,
+    "ResourceId": "bgm_0000_0156",
+    "IsPaid": false,
+    "ScheduleId": 0,
+    "SeriesId": 0,
+    "HasLyrics": false,
+    "SortOrder": 0,
+    "ArtistNameLanguageId": 0
+  },
+  {
     "Id": 100109001,
     "NameLanguageId": 300100000100109001,
     "ResourceId": "bgm_0010_9001",

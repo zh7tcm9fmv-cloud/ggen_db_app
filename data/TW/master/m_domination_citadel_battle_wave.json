@@ -1,0 +1,86 @@
+[
+  {
+    "Id": 9301020101,
+    "DominationCitadelBattleId": 93010201,
+    "WaveNumber": 1,
+    "StageId": 93010201,
+    "DisplayUnitId": 1001000150
+  },
+  {
+    "Id": 9301020102,
+    "DominationCitadelBattleId": 93010201,
+    "WaveNumber": 2,
+    "StageId": 93010202,
+    "DisplayUnitId": 1001000300
+  },
+  {
+    "Id": 9301020103,
+    "DominationCitadelBattleId": 93010201,
+    "WaveNumber": 3,
+    "StageId": 93010203,
+    "DisplayUnitId": 1001000400
+  },
+  {
+    "Id": 9301040101,
+    "DominationCitadelBattleId": 93010401,
+    "WaveNumber": 1,
+    "StageId": 93010401,
+    "DisplayUnitId": 1001000150
+  },
+  {
+    "Id": 9301040102,
+    "DominationCitadelBattleId": 93010401,
+    "WaveNumber": 2,
+    "StageId": 93010402,
+    "DisplayUnitId": 1001000300
+  },
+  {
+    "Id": 9301040103,
+    "DominationCitadelBattleId": 93010401,
+    "WaveNumber": 3,
+    "StageId": 93010403,
+    "DisplayUnitId": 1001000400
+  },
+  {
+    "Id": 9301060101,
+    "DominationCitadelBattleId": 93010601,
+    "WaveNumber": 1,
+    "StageId": 93010601,
+    "DisplayUnitId": 1001000150
+  },
+  {
+    "Id": 9301060102,
+    "DominationCitadelBattleId": 93010601,
+    "WaveNumber": 2,
+    "StageId": 93010602,
+    "DisplayUnitId": 1001000300
+  },
+  {
+    "Id": 9301060103,
+    "DominationCitadelBattleId": 93010601,
+    "WaveNumber": 3,
+    "StageId": 93010603,
+    "DisplayUnitId": 1001000400
+  },
+  {
+    "Id": 9301080101,
+    "DominationCitadelBattleId": 93010801,
+    "WaveNumber": 1,
+    "StageId": 93010801,
+    "DisplayUnitId": 1001000150
+  },
+  {
+    "Id": 9301080102,
+    "DominationCitadelBattleId": 93010801,
+    "WaveNumber": 2,
+    "StageId": 93010802,
+    "DisplayUnitId": 1001000300
+  },
+  {
+    "Id": 9301080103,
+    "DominationCitadelBattleId": 93010801,
+    "WaveNumber": 3,
+    "StageId": 93010803,
+    "DisplayUnitId": 1001000400
+  }
+]

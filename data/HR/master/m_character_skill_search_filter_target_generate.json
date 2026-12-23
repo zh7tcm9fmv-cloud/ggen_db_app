@@ -3397,6 +3397,12 @@
   },
   {
     "CharacterSkillTraitTypeIndex": 7,
+    "CharacterId": 1300001802,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 7,
     "CharacterId": 1300002100,
     "IsSp": false,
     "RequiredLevel": 1
@@ -7653,6 +7659,12 @@
     "CharacterSkillTraitTypeIndex": 14,
     "CharacterId": 1300000105,
     "IsSp": true,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 14,
+    "CharacterId": 1300001802,
+    "IsSp": false,
     "RequiredLevel": 30
   },
   {

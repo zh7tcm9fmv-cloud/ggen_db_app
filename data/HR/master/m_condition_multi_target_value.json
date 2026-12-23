@@ -30,6 +30,21 @@
     "TargetValue": 3
   },
   {
+    "Id": 180012260645020201,
+    "ConditionMultiTargetValueGroupId": 1800122606450202,
+    "TargetValue": 1
+  },
+  {
+    "Id": 180012260645020202,
+    "ConditionMultiTargetValueGroupId": 1800122606450202,
+    "TargetValue": 2
+  },
+  {
+    "Id": 180012260645020203,
+    "ConditionMultiTargetValueGroupId": 1800122606450202,
+    "TargetValue": 3
+  },
+  {
     "Id": 990100000000030201,
     "ConditionMultiTargetValueGroupId": 9901000000000302,
     "TargetValue": 1

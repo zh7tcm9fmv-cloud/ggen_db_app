@@ -1,0 +1,38 @@
+[
+  {
+    "Id": 93010201,
+    "DominationSeasonId": 130001,
+    "DifficultyTypeIndex": 1,
+    "PrerequisiteDifficultyId": 93010801,
+    "SortOrder": 2,
+    "BromideUnitId": 1013001200,
+    "MonumentImageResourceId": "1000101"
+  },
+  {
+    "Id": 93010401,
+    "DominationSeasonId": 130001,
+    "DifficultyTypeIndex": 2,
+    "PrerequisiteDifficultyId": 93010201,
+    "SortOrder": 3,
+    "BromideUnitId": 1330000700,
+    "MonumentImageResourceId": "1000102"
+  },
+  {
+    "Id": 93010601,
+    "DominationSeasonId": 130001,
+    "DifficultyTypeIndex": 3,
+    "PrerequisiteDifficultyId": 93010401,
+    "SortOrder": 4,
+    "BromideUnitId": 1125001500,
+    "MonumentImageResourceId": "1000103"
+  },
+  {
+    "Id": 93010801,
+    "DominationSeasonId": 130001,
+    "DifficultyTypeIndex": 5,
+    "PrerequisiteDifficultyId": 0,
+    "SortOrder": 1,
+    "BromideUnitId": 1001003000,
+    "MonumentImageResourceId": "1000104"
+  }
+]

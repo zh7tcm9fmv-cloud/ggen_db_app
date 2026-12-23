@@ -28,5 +28,15 @@
     "TransitionId": 54000000000000,
     "Priority": 1,
     "ScheduleId": 0
+  },
+  {
+    "Id": 52606450102,
+    "PaymentShopItemId": 526064501,
+    "FirstViewResourceId": "526064502",
+    "AppealDescriptionLanguageId": 193200000526064501,
+    "NoticeDescriptionLanguageId": 193300000526064501,
+    "TransitionId": 54000000000000,
+    "Priority": 2,
+    "ScheduleId": 2612302001
   }
 ]

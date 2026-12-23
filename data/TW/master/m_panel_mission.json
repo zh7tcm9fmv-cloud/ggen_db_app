@@ -486,5 +486,29 @@
     "PanelMissionGroupId": 261050011,
     "RewardSetId": 17002610500113,
     "BackgroundImageResourceId": "pm_lbg_2610500121"
+  },
+  {
+    "Id": 2612300111,
+    "Level": 1,
+    "PanelCompleteRewardResourceId": "",
+    "PanelMissionGroupId": 261230011,
+    "RewardSetId": 17002612300111,
+    "BackgroundImageResourceId": "pm_lbg_2612300111"
+  },
+  {
+    "Id": 2612300121,
+    "Level": 1,
+    "PanelCompleteRewardResourceId": "",
+    "PanelMissionGroupId": 261230021,
+    "RewardSetId": 17002612300121,
+    "BackgroundImageResourceId": "pm_lbg_2612300121"
+  },
+  {
+    "Id": 2612300131,
+    "Level": 1,
+    "PanelCompleteRewardResourceId": "",
+    "PanelMissionGroupId": 261230031,
+    "RewardSetId": 17002612300131,
+    "BackgroundImageResourceId": "pm_lbg_2612300131"
   }
 ]

@@ -4986,6 +4986,12 @@
     "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
   },
   {
+    "Id": 900250,
+    "WeaponEffectPrefabPairSetId": 900250,
+    "WeaponEffectId": "ef_mpw_018_00_multipleburst_strike",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
     "Id": 900251,
     "WeaponEffectPrefabPairSetId": 900251,
     "WeaponEffectId": "ef_mpw_114_00_bomb_deathscythehell_ew",
@@ -5031,6 +5037,18 @@
     "Id": 900271,
     "WeaponEffectPrefabPairSetId": 900271,
     "WeaponEffectId": "ef_mpw_018_00_multipleburst_destinyimpulser",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900272,
+    "WeaponEffectPrefabPairSetId": 900272,
+    "WeaponEffectId": "ef_mpw_004_01_threelinemegabeam_lohengrin",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900283,
+    "WeaponEffectPrefabPairSetId": 900283,
+    "WeaponEffectId": "ef_mpw_125_00_psychofield",
     "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
   },
   {

@@ -1,0 +1,11 @@
+[
+  {
+    "Id": 130001,
+    "BaseMaxCount": 30,
+    "DisplayMaxCount": 50,
+    "InitialProvideCount": 5,
+    "AutoRecoverIntervalHour": 12,
+    "AutoRecoverCount": 1,
+    "DominationCpExchangeRateSetId": 130001
+  }
+]

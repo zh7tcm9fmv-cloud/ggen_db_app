@@ -820,6 +820,26 @@
     "ConsumeCount": 10
   },
   {
+    "DevelopMaterialSetId": 1125004601,
+    "ItemId": 181300000001,
+    "ConsumeCount": 50
+  },
+  {
+    "DevelopMaterialSetId": 1125004601,
+    "ItemId": 181300000002,
+    "ConsumeCount": 100
+  },
+  {
+    "DevelopMaterialSetId": 1125004602,
+    "ItemId": 181300000001,
+    "ConsumeCount": 100
+  },
+  {
+    "DevelopMaterialSetId": 1125004602,
+    "ItemId": 181300000003,
+    "ConsumeCount": 100
+  },
+  {
     "DevelopMaterialSetId": 1125004700,
     "ItemId": 180000001250,
     "ConsumeCount": 25

@@ -290,6 +290,16 @@
     "ScheduleId": 0
   },
   {
+    "Id": 1021055,
+    "TitleLanguageId": 170200000001021055,
+    "CategoryTypeIndex": 1,
+    "HelpCategoryId": 1021,
+    "SortOrder": 1021055,
+    "ContentLanguageId": 170300000001021055,
+    "ImageResourceId": "",
+    "ScheduleId": 0
+  },
+  {
     "Id": 1021061,
     "TitleLanguageId": 170200000001021061,
     "CategoryTypeIndex": 1,
@@ -826,6 +836,26 @@
     "HelpCategoryId": 1112,
     "SortOrder": 1112031,
     "ContentLanguageId": 170300000001112031,
+    "ImageResourceId": "",
+    "ScheduleId": 0
+  },
+  {
+    "Id": 1113011,
+    "TitleLanguageId": 170200000001113011,
+    "CategoryTypeIndex": 1,
+    "HelpCategoryId": 1113,
+    "SortOrder": 1113011,
+    "ContentLanguageId": 170300000001113011,
+    "ImageResourceId": "",
+    "ScheduleId": 0
+  },
+  {
+    "Id": 1113021,
+    "TitleLanguageId": 170200000001113021,
+    "CategoryTypeIndex": 1,
+    "HelpCategoryId": 1113,
+    "SortOrder": 1113021,
+    "ContentLanguageId": 170300000001113021,
     "ImageResourceId": "",
     "ScheduleId": 0
   },

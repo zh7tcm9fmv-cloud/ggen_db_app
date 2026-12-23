@@ -4845,6 +4845,16 @@
     "BattleMovieReadIdx": 1800
   },
   {
+    "UnitBattleMovieId": "g1250u04600",
+    "WeaponBattleMovieId": "1",
+    "BattleMovieReadIdx": 3237
+  },
+  {
+    "UnitBattleMovieId": "g1250u04600",
+    "WeaponBattleMovieId": "2",
+    "BattleMovieReadIdx": 3238
+  },
+  {
     "UnitBattleMovieId": "g1250u04700",
     "WeaponBattleMovieId": "1",
     "BattleMovieReadIdx": 1801
@@ -8963,6 +8973,11 @@
     "UnitBattleMovieId": "g3000u00600",
     "WeaponBattleMovieId": "6",
     "BattleMovieReadIdx": 764
+  },
+  {
+    "UnitBattleMovieId": "g3000u00700",
+    "WeaponBattleMovieId": "1",
+    "BattleMovieReadIdx": 3413
   },
   {
     "UnitBattleMovieId": "g3000u00800",

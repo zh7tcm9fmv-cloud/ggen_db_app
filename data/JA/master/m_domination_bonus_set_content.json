@@ -1,0 +1,37 @@
+[
+  {
+    "Id": 13000101,
+    "DominationBonusSetId": 130001,
+    "EffectTypeIndex": 2,
+    "TraitConditionSetId": 2000001,
+    "EffectValue": 50
+  },
+  {
+    "Id": 13000102,
+    "DominationBonusSetId": 130001,
+    "EffectTypeIndex": 2,
+    "TraitConditionSetId": 2000002,
+    "EffectValue": 40
+  },
+  {
+    "Id": 13000103,
+    "DominationBonusSetId": 130001,
+    "EffectTypeIndex": 2,
+    "TraitConditionSetId": 2000003,
+    "EffectValue": 30
+  },
+  {
+    "Id": 13000104,
+    "DominationBonusSetId": 130001,
+    "EffectTypeIndex": 2,
+    "TraitConditionSetId": 2000004,
+    "EffectValue": 30
+  },
+  {
+    "Id": 13000105,
+    "DominationBonusSetId": 130001,
+    "EffectTypeIndex": 2,
+    "TraitConditionSetId": 2000005,
+    "EffectValue": 30
+  }
+]

@@ -5986,5 +5986,17 @@
     "StartUnitDevelopmentPieceId": 243101012004,
     "EndUnitDevelopmentPieceId": 243101014004,
     "RequiredLevel": 30
+  },
+  {
+    "Id": 29000100001,
+    "StartUnitDevelopmentPieceId": 290001000000,
+    "EndUnitDevelopmentPieceId": 290001002000,
+    "RequiredLevel": 50
+  },
+  {
+    "Id": 29000100002,
+    "StartUnitDevelopmentPieceId": 290001002000,
+    "EndUnitDevelopmentPieceId": 290001004000,
+    "RequiredLevel": 80
   }
 ]

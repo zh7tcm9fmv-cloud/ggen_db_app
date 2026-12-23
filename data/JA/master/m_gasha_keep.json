@@ -4,5 +4,11 @@
     "ManualReceiveScheduleId": 2512301703,
     "AutoReceiveScheduleId": 2512301704,
     "OverrideManualReceivableFooterLabelId": 3
+  },
+  {
+    "GashaId": 2612300601,
+    "ManualReceiveScheduleId": 2612301703,
+    "AutoReceiveScheduleId": 2612301704,
+    "OverrideManualReceivableFooterLabelId": 3
   }
 ]

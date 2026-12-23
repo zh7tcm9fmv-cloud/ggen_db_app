@@ -3014,5 +3014,83 @@
     "IsShown": true,
     "BalloonTextLanguageId": 0,
     "FakeOnceRollCount": 0
+  },
+  {
+    "Id": 261230050101,
+    "ResourceId": "",
+    "GashaCurrencyTypeIndex": 1,
+    "TargetId": 191300000008,
+    "RequiredCurrencyCount": 1,
+    "OnceRollCount": 10,
+    "LimitRollCountResetTypeIndex": 1,
+    "LimitCount": 0,
+    "IsShown": false,
+    "BalloonTextLanguageId": 0,
+    "FakeOnceRollCount": 0
+  },
+  {
+    "Id": 261230050201,
+    "ResourceId": "",
+    "GashaCurrencyTypeIndex": 1,
+    "TargetId": 191300000009,
+    "RequiredCurrencyCount": 1,
+    "OnceRollCount": 10,
+    "LimitRollCountResetTypeIndex": 1,
+    "LimitCount": 0,
+    "IsShown": false,
+    "BalloonTextLanguageId": 0,
+    "FakeOnceRollCount": 0
+  },
+  {
+    "Id": 261230050301,
+    "ResourceId": "",
+    "GashaCurrencyTypeIndex": 1,
+    "TargetId": 191400000014,
+    "RequiredCurrencyCount": 1,
+    "OnceRollCount": 10,
+    "LimitRollCountResetTypeIndex": 1,
+    "LimitCount": 0,
+    "IsShown": false,
+    "BalloonTextLanguageId": 0,
+    "FakeOnceRollCount": 0
+  },
+  {
+    "Id": 261230050401,
+    "ResourceId": "",
+    "GashaCurrencyTypeIndex": 1,
+    "TargetId": 191300000010,
+    "RequiredCurrencyCount": 1,
+    "OnceRollCount": 1,
+    "LimitRollCountResetTypeIndex": 1,
+    "LimitCount": 0,
+    "IsShown": false,
+    "BalloonTextLanguageId": 0,
+    "FakeOnceRollCount": 0
+  },
+  {
+    "Id": 261230050501,
+    "ResourceId": "",
+    "GashaCurrencyTypeIndex": 1,
+    "TargetId": 191400000015,
+    "RequiredCurrencyCount": 1,
+    "OnceRollCount": 1,
+    "LimitRollCountResetTypeIndex": 1,
+    "LimitCount": 0,
+    "IsShown": false,
+    "BalloonTextLanguageId": 0,
+    "FakeOnceRollCount": 0
+  },
+  {
+    "Id": 261230060101,
+    "ResourceId": "",
+    "GashaCurrencyTypeIndex": 5,
+    "TargetId": 0,
+    "RequiredCurrencyCount": 0,
+    "OnceRollCount": 10,
+    "LimitRollCountResetTypeIndex": 1,
+    "LimitCount": 1,
+    "IsShown": true,
+    "BalloonTextLanguageId": 0,
+    "FakeOnceRollCount": 0
   }
 ]

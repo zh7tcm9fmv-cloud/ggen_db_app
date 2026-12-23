@@ -3258,7 +3258,7 @@
   {
     "Id": 9900001,
     "DefaultUnitId": 1099000110,
-    "SortOrder": 9900001,
+    "SortOrder": 10100001,
     "SeriesId": 990,
     "DescriptionLanguageId": 110200001099000100,
     "ScheduleId": 0,
@@ -3269,7 +3269,7 @@
   {
     "Id": 9900002,
     "DefaultUnitId": 1099000210,
-    "SortOrder": 9900002,
+    "SortOrder": 10100002,
     "SeriesId": 990,
     "DescriptionLanguageId": 110200001099000200,
     "ScheduleId": 0,
@@ -3280,7 +3280,7 @@
   {
     "Id": 9900003,
     "DefaultUnitId": 1099000550,
-    "SortOrder": 9900003,
+    "SortOrder": 10100003,
     "SeriesId": 990,
     "DescriptionLanguageId": 110200001099000550,
     "ScheduleId": 2610509901,
@@ -3291,7 +3291,7 @@
   {
     "Id": 10000001,
     "DefaultUnitId": 1100000210,
-    "SortOrder": 10000001,
+    "SortOrder": 9900001,
     "SeriesId": 1000,
     "DescriptionLanguageId": 110200001100000200,
     "ScheduleId": 2505109901,
@@ -3302,7 +3302,7 @@
   {
     "Id": 10000002,
     "DefaultUnitId": 1100000150,
-    "SortOrder": 10000002,
+    "SortOrder": 9900002,
     "SeriesId": 1000,
     "DescriptionLanguageId": 110200001100000150,
     "ScheduleId": 2612109901,
@@ -3313,7 +3313,7 @@
   {
     "Id": 10100001,
     "DefaultUnitId": 1101000110,
-    "SortOrder": 10100001,
+    "SortOrder": 10000001,
     "SeriesId": 1010,
     "DescriptionLanguageId": 110200001101000100,
     "ScheduleId": 0,
@@ -3324,7 +3324,7 @@
   {
     "Id": 10100003,
     "DefaultUnitId": 1101000350,
-    "SortOrder": 10100003,
+    "SortOrder": 10000003,
     "SeriesId": 1010,
     "DescriptionLanguageId": 110200001101000350,
     "ScheduleId": 2608509901,
@@ -4021,6 +4021,17 @@
     "SeriesId": 1250,
     "DescriptionLanguageId": 110200001125004500,
     "ScheduleId": 2509609901,
+    "OverrideKomaSize": 0,
+    "KomaMovePositionX": 0,
+    "KomaMovePositionY": 0
+  },
+  {
+    "Id": 12500042,
+    "DefaultUnitId": 1125004600,
+    "SortOrder": 12500042,
+    "SeriesId": 1250,
+    "DescriptionLanguageId": 110200001125004600,
+    "ScheduleId": 2612309901,
     "OverrideKomaSize": 0,
     "KomaMovePositionX": 0,
     "KomaMovePositionY": 0

@@ -8698,5 +8698,35 @@
     "IsMultipleUnitDevelopment": false,
     "InitialLevel": 1,
     "BeforeUnitDevelopmentPieceId": 243101012004
+  },
+  {
+    "Id": 290001000000,
+    "UnitDevelopmentDiagramId": 290001,
+    "RowNumber": 0,
+    "ColNumber": 0,
+    "UnitId": 1125004600,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 1,
+    "BeforeUnitDevelopmentPieceId": 0
+  },
+  {
+    "Id": 290001002000,
+    "UnitDevelopmentDiagramId": 290001,
+    "RowNumber": 0,
+    "ColNumber": 2,
+    "UnitId": 1125004601,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 50,
+    "BeforeUnitDevelopmentPieceId": 0
+  },
+  {
+    "Id": 290001004000,
+    "UnitDevelopmentDiagramId": 290001,
+    "RowNumber": 0,
+    "ColNumber": 4,
+    "UnitId": 1125004602,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 80,
+    "BeforeUnitDevelopmentPieceId": 0
   }
 ]

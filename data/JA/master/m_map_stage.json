@@ -6426,6 +6426,60 @@
     "MapId": 1001001
   },
   {
+    "Id": 908000300502000000,
+    "StageId": 90800305,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1999903
+  },
+  {
+    "Id": 908000300902000000,
+    "StageId": 90800309,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1300009
+  },
+  {
+    "Id": 908000301302000000,
+    "StageId": 90800313,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1908002
+  },
+  {
+    "Id": 908000301702000000,
+    "StageId": 90800317,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1300017
+  },
+  {
+    "Id": 908000302102000000,
+    "StageId": 90800321,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1330019
+  },
+  {
+    "Id": 908000302502000000,
+    "StageId": 90800325,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1330022
+  },
+  {
+    "Id": 908000302702000000,
+    "StageId": 90800327,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1999913
+  },
+  {
+    "Id": 908000302802000000,
+    "StageId": 90800328,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1300009
+  },
+  {
+    "Id": 908000302902000000,
+    "StageId": 90800329,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1300011
+  },
+  {
     "Id": 910100100102000000,
     "StageId": 91010101,
     "StageDifficultyTypeIndex": 1,
@@ -7222,6 +7276,378 @@
     "StageId": 92013003,
     "StageDifficultyTypeIndex": 1,
     "MapId": 1999902
+  },
+  {
+    "Id": 930100100102000000,
+    "StageId": 93010101,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1001002
+  },
+  {
+    "Id": 930100100202000000,
+    "StageId": 93010102,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1081007
+  },
+  {
+    "Id": 930100100302000000,
+    "StageId": 93010103,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1300007
+  },
+  {
+    "Id": 930100100402000000,
+    "StageId": 93010104,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1095006
+  },
+  {
+    "Id": 930100100502000000,
+    "StageId": 93010105,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1999907
+  },
+  {
+    "Id": 930100100602000000,
+    "StageId": 93010106,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1110003
+  },
+  {
+    "Id": 930100100702000000,
+    "StageId": 93010107,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1501001
+  },
+  {
+    "Id": 930100100802000000,
+    "StageId": 93010108,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1001008
+  },
+  {
+    "Id": 930100100902000000,
+    "StageId": 93010109,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1430016
+  },
+  {
+    "Id": 930100101002000000,
+    "StageId": 93010110,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1125001
+  },
+  {
+    "Id": 930100200102000000,
+    "StageId": 93010201,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1013004
+  },
+  {
+    "Id": 930100200202000000,
+    "StageId": 93010202,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1013005
+  },
+  {
+    "Id": 930100200302000000,
+    "StageId": 93010203,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1013006
+  },
+  {
+    "Id": 930100300102000000,
+    "StageId": 93010301,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1300001
+  },
+  {
+    "Id": 930100300202000000,
+    "StageId": 93010302,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1230009
+  },
+  {
+    "Id": 930100300302000000,
+    "StageId": 93010303,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1001005
+  },
+  {
+    "Id": 930100300402000000,
+    "StageId": 93010304,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1144003
+  },
+  {
+    "Id": 930100300502000000,
+    "StageId": 93010305,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1060011
+  },
+  {
+    "Id": 930100300602000000,
+    "StageId": 93010306,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1162002
+  },
+  {
+    "Id": 930100300702000000,
+    "StageId": 93010307,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1210016
+  },
+  {
+    "Id": 930100300802000000,
+    "StageId": 93010308,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1370006
+  },
+  {
+    "Id": 930100300902000000,
+    "StageId": 93010309,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1175007
+  },
+  {
+    "Id": 930100301002000000,
+    "StageId": 93010310,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1200014
+  },
+  {
+    "Id": 930100301102000000,
+    "StageId": 93010311,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1300017
+  },
+  {
+    "Id": 930100301202000000,
+    "StageId": 93010312,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1920101
+  },
+  {
+    "Id": 930100301302000000,
+    "StageId": 93010313,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1370023
+  },
+  {
+    "Id": 930100301402000000,
+    "StageId": 93010314,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1031007
+  },
+  {
+    "Id": 930100301502000000,
+    "StageId": 93010315,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1400005
+  },
+  {
+    "Id": 930100400102000000,
+    "StageId": 93010401,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1330020
+  },
+  {
+    "Id": 930100400202000000,
+    "StageId": 93010402,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1999903
+  },
+  {
+    "Id": 930100400302000000,
+    "StageId": 93010403,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1330022
+  },
+  {
+    "Id": 930100500102000000,
+    "StageId": 93010501,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1999902
+  },
+  {
+    "Id": 930100500202000000,
+    "StageId": 93010502,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1095008
+  },
+  {
+    "Id": 930100500302000000,
+    "StageId": 93010503,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1370023
+  },
+  {
+    "Id": 930100500402000000,
+    "StageId": 93010504,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1430001
+  },
+  {
+    "Id": 930100500502000000,
+    "StageId": 93010505,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1400014
+  },
+  {
+    "Id": 930100500602000000,
+    "StageId": 93010506,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1200015
+  },
+  {
+    "Id": 930100500702000000,
+    "StageId": 93010507,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1060004
+  },
+  {
+    "Id": 930100500802000000,
+    "StageId": 93010508,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1001005
+  },
+  {
+    "Id": 930100500902000000,
+    "StageId": 93010509,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1230017
+  },
+  {
+    "Id": 930100501002000000,
+    "StageId": 93010510,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1001011
+  },
+  {
+    "Id": 930100501102000000,
+    "StageId": 93010511,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1060001
+  },
+  {
+    "Id": 930100501202000000,
+    "StageId": 93010512,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1001005
+  },
+  {
+    "Id": 930100501302000000,
+    "StageId": 93010513,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1999909
+  },
+  {
+    "Id": 930100501402000000,
+    "StageId": 93010514,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1095008
+  },
+  {
+    "Id": 930100501502000000,
+    "StageId": 93010515,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1060004
+  },
+  {
+    "Id": 930100501602000000,
+    "StageId": 93010516,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1031003
+  },
+  {
+    "Id": 930100501702000000,
+    "StageId": 93010517,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1017004
+  },
+  {
+    "Id": 930100501802000000,
+    "StageId": 93010518,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1430020
+  },
+  {
+    "Id": 930100501902000000,
+    "StageId": 93010519,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1705001
+  },
+  {
+    "Id": 930100502002000000,
+    "StageId": 93010520,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1009001
+  },
+  {
+    "Id": 930100600102000000,
+    "StageId": 93010601,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1999902
+  },
+  {
+    "Id": 930100600202000000,
+    "StageId": 93010602,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1999902
+  },
+  {
+    "Id": 930100600302000000,
+    "StageId": 93010603,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1125010
+  },
+  {
+    "Id": 930100700102000000,
+    "StageId": 93010701,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1001013
+  },
+  {
+    "Id": 930100700202000000,
+    "StageId": 93010702,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1300005
+  },
+  {
+    "Id": 930100700302000000,
+    "StageId": 93010703,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1081012
+  },
+  {
+    "Id": 930100700402000000,
+    "StageId": 93010704,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1210003
+  },
+  {
+    "Id": 930100700502000000,
+    "StageId": 93010705,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1081012
+  },
+  {
+    "Id": 930100800102000000,
+    "StageId": 93010801,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1300004
+  },
+  {
+    "Id": 930100800202000000,
+    "StageId": 93010802,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1001012
+  },
+  {
+    "Id": 930100800302000000,
+    "StageId": 93010803,
+    "StageDifficultyTypeIndex": 1,
+    "MapId": 1001013
   },
   {
     "Id": 990000100102000000,

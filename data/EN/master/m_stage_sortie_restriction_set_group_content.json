@@ -414,6 +414,186 @@
     "SlotIndex": 0
   },
   {
+    "StageSortieRestrictionSetGroupId": 130031,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1134,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130032,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1092,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130033,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1006,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130034,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1006,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130034,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1011,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130034,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1081,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130034,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1092,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130034,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1134,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130035,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1006,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130035,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1081,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130036,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1006,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130036,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1011,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130037,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1011,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130037,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1081,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130038,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1006,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130038,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1011,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130039,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1006,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130039,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1081,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130040,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1011,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130040,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1081,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130041,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1006,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130041,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1134,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130042,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1011,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130042,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1134,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130043,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1011,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130043,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1092,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130044,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1081,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130044,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1092,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130045,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1089,
+    "SlotIndex": 0
+  },
+  {
+    "StageSortieRestrictionSetGroupId": 130046,
+    "SortieRestrictionTypeIndex": 2,
+    "TargetId": 1011,
+    "SlotIndex": 0
+  },
+  {
     "StageSortieRestrictionSetGroupId": 140001,
     "SortieRestrictionTypeIndex": 2,
     "TargetId": 1014,

@@ -678,6 +678,150 @@
     "TitleLanguageId": 130800000000005207
   },
   {
+    "FunctionTipsDetailSetId": 6001,
+    "FunctionTipsDetailId": 600101,
+    "SortOrder": 1,
+    "TitleLanguageId": 170700000000600101
+  },
+  {
+    "FunctionTipsDetailSetId": 6001,
+    "FunctionTipsDetailId": 600102,
+    "SortOrder": 2,
+    "TitleLanguageId": 170700000000600102
+  },
+  {
+    "FunctionTipsDetailSetId": 6001,
+    "FunctionTipsDetailId": 600103,
+    "SortOrder": 3,
+    "TitleLanguageId": 170700000000600103
+  },
+  {
+    "FunctionTipsDetailSetId": 6001,
+    "FunctionTipsDetailId": 600104,
+    "SortOrder": 4,
+    "TitleLanguageId": 170700000000600104
+  },
+  {
+    "FunctionTipsDetailSetId": 6001,
+    "FunctionTipsDetailId": 600105,
+    "SortOrder": 5,
+    "TitleLanguageId": 170700000000600105
+  },
+  {
+    "FunctionTipsDetailSetId": 6001,
+    "FunctionTipsDetailId": 600106,
+    "SortOrder": 6,
+    "TitleLanguageId": 170700000000600106
+  },
+  {
+    "FunctionTipsDetailSetId": 6002,
+    "FunctionTipsDetailId": 600201,
+    "SortOrder": 1,
+    "TitleLanguageId": 170700000000600201
+  },
+  {
+    "FunctionTipsDetailSetId": 6002,
+    "FunctionTipsDetailId": 600202,
+    "SortOrder": 2,
+    "TitleLanguageId": 170700000000600202
+  },
+  {
+    "FunctionTipsDetailSetId": 6002,
+    "FunctionTipsDetailId": 600203,
+    "SortOrder": 3,
+    "TitleLanguageId": 170700000000600203
+  },
+  {
+    "FunctionTipsDetailSetId": 6003,
+    "FunctionTipsDetailId": 600301,
+    "SortOrder": 1,
+    "TitleLanguageId": 170700000000600301
+  },
+  {
+    "FunctionTipsDetailSetId": 6003,
+    "FunctionTipsDetailId": 600302,
+    "SortOrder": 2,
+    "TitleLanguageId": 170700000000600302
+  },
+  {
+    "FunctionTipsDetailSetId": 6003,
+    "FunctionTipsDetailId": 600303,
+    "SortOrder": 3,
+    "TitleLanguageId": 170700000000600303
+  },
+  {
+    "FunctionTipsDetailSetId": 6004,
+    "FunctionTipsDetailId": 600401,
+    "SortOrder": 1,
+    "TitleLanguageId": 170700000000600401
+  },
+  {
+    "FunctionTipsDetailSetId": 6101,
+    "FunctionTipsDetailId": 600101,
+    "SortOrder": 1,
+    "TitleLanguageId": 170700000000600101
+  },
+  {
+    "FunctionTipsDetailSetId": 6101,
+    "FunctionTipsDetailId": 600102,
+    "SortOrder": 2,
+    "TitleLanguageId": 170700000000600102
+  },
+  {
+    "FunctionTipsDetailSetId": 6101,
+    "FunctionTipsDetailId": 600105,
+    "SortOrder": 3,
+    "TitleLanguageId": 170700000000600105
+  },
+  {
+    "FunctionTipsDetailSetId": 6101,
+    "FunctionTipsDetailId": 600106,
+    "SortOrder": 4,
+    "TitleLanguageId": 170700000000600106
+  },
+  {
+    "FunctionTipsDetailSetId": 6102,
+    "FunctionTipsDetailId": 600103,
+    "SortOrder": 3,
+    "TitleLanguageId": 170700000000600103
+  },
+  {
+    "FunctionTipsDetailSetId": 6102,
+    "FunctionTipsDetailId": 600104,
+    "SortOrder": 2,
+    "TitleLanguageId": 170700000000600104
+  },
+  {
+    "FunctionTipsDetailSetId": 6102,
+    "FunctionTipsDetailId": 600201,
+    "SortOrder": 1,
+    "TitleLanguageId": 170700000000600201
+  },
+  {
+    "FunctionTipsDetailSetId": 6103,
+    "FunctionTipsDetailId": 600301,
+    "SortOrder": 1,
+    "TitleLanguageId": 170700000000600301
+  },
+  {
+    "FunctionTipsDetailSetId": 6103,
+    "FunctionTipsDetailId": 600302,
+    "SortOrder": 2,
+    "TitleLanguageId": 170700000000600302
+  },
+  {
+    "FunctionTipsDetailSetId": 6103,
+    "FunctionTipsDetailId": 600303,
+    "SortOrder": 3,
+    "TitleLanguageId": 170700000000600303
+  },
+  {
+    "FunctionTipsDetailSetId": 6104,
+    "FunctionTipsDetailId": 600401,
+    "SortOrder": 1,
+    "TitleLanguageId": 170700000000600401
+  },
+  {
     "FunctionTipsDetailSetId": 9001,
     "FunctionTipsDetailId": 900001,
     "SortOrder": 1,

@@ -34,5 +34,11 @@
     "BackgroundImageName": "profile_achievements_button_eternal_road",
     "LogoImageName": "profile_logo_eternal_road",
     "NameLanguageId": 0
+  },
+  {
+    "AchievementCategoryTypeIndex": 7,
+    "BackgroundImageName": "profile_achievements_button_domination",
+    "LogoImageName": "profile_logo_domination",
+    "NameLanguageId": 0
   }
 ]

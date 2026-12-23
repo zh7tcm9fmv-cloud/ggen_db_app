@@ -180,6 +180,16 @@
     "TargetValue": 0
   },
   {
+    "Id": 13030,
+    "NameLanguageId": 350100000000013030,
+    "CoverThumbnailResourceId": "comic_cover_13030",
+    "Priority": 30697000,
+    "ScheduleId": 2612303101,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 2,
+    "TargetValue": 0
+  },
+  {
     "Id": 13050,
     "NameLanguageId": 350100000000013050,
     "CoverThumbnailResourceId": "comic_cover_13050",
@@ -200,6 +210,46 @@
     "TargetValue": 0
   },
   {
+    "Id": 13200,
+    "NameLanguageId": 350100000000013200,
+    "CoverThumbnailResourceId": "comic_cover_13200",
+    "Priority": 30680000,
+    "ScheduleId": 2612303101,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 2,
+    "TargetValue": 0
+  },
+  {
+    "Id": 13310,
+    "NameLanguageId": 350100000000013310,
+    "CoverThumbnailResourceId": "comic_cover_13310",
+    "Priority": 30669000,
+    "ScheduleId": 2612303101,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 2,
+    "TargetValue": 0
+  },
+  {
+    "Id": 13320,
+    "NameLanguageId": 350100000000013320,
+    "CoverThumbnailResourceId": "comic_cover_13320",
+    "Priority": 30668000,
+    "ScheduleId": 2612303101,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 2,
+    "TargetValue": 0
+  },
+  {
+    "Id": 13340,
+    "NameLanguageId": 350100000000013340,
+    "CoverThumbnailResourceId": "comic_cover_13340",
+    "Priority": 30666000,
+    "ScheduleId": 2612303101,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 2,
+    "TargetValue": 0
+  },
+  {
     "Id": 13360,
     "NameLanguageId": 350100000000013360,
     "CoverThumbnailResourceId": "comic_cover_13360",
@@ -210,11 +260,61 @@
     "TargetValue": 0
   },
   {
+    "Id": 13370,
+    "NameLanguageId": 350100000000013370,
+    "CoverThumbnailResourceId": "comic_cover_13370",
+    "Priority": 30663000,
+    "ScheduleId": 2612303101,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 2,
+    "TargetValue": 0
+  },
+  {
+    "Id": 13380,
+    "NameLanguageId": 350100000000013380,
+    "CoverThumbnailResourceId": "comic_cover_13380",
+    "Priority": 30662000,
+    "ScheduleId": 2612303101,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 2,
+    "TargetValue": 0
+  },
+  {
+    "Id": 13420,
+    "NameLanguageId": 350100000000013420,
+    "CoverThumbnailResourceId": "comic_cover_13420",
+    "Priority": 30658000,
+    "ScheduleId": 2612303101,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 2,
+    "TargetValue": 0
+  },
+  {
+    "Id": 13440,
+    "NameLanguageId": 350100000000013440,
+    "CoverThumbnailResourceId": "comic_cover_13440",
+    "Priority": 30656000,
+    "ScheduleId": 2612303101,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 2,
+    "TargetValue": 0
+  },
+  {
     "Id": 13760,
     "NameLanguageId": 350100000000013760,
     "CoverThumbnailResourceId": "comic_cover_13760",
     "Priority": 30624000,
     "ScheduleId": 2609303101,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 2,
+    "TargetValue": 0
+  },
+  {
+    "Id": 14200,
+    "NameLanguageId": 350100000000014200,
+    "CoverThumbnailResourceId": "comic_cover_14200",
+    "Priority": 30810000,
+    "ScheduleId": 2612303103,
     "ComicSeriesTypeIndex": 1,
     "ComicReleaseConditionTypeIndex": 2,
     "TargetValue": 0
@@ -305,6 +405,16 @@
     "CoverThumbnailResourceId": "comic_cover_22612",
     "Priority": 90261130,
     "ScheduleId": 2611303101,
+    "ComicSeriesTypeIndex": 2,
+    "ComicReleaseConditionTypeIndex": 2,
+    "TargetValue": 0
+  },
+  {
+    "Id": 22701,
+    "NameLanguageId": 350100000000022701,
+    "CoverThumbnailResourceId": "comic_cover_22701",
+    "Priority": 90261230,
+    "ScheduleId": 2612303105,
     "ComicSeriesTypeIndex": 2,
     "ComicReleaseConditionTypeIndex": 2,
     "TargetValue": 0
@@ -545,6 +655,136 @@
     "CoverThumbnailResourceId": "comic_cover_90024",
     "Priority": 90261130,
     "ScheduleId": 2611303103,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 0,
+    "TargetValue": 0
+  },
+  {
+    "Id": 90025,
+    "NameLanguageId": 350100000000090025,
+    "CoverThumbnailResourceId": "comic_cover_90025",
+    "Priority": 90261211,
+    "ScheduleId": 2612303102,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 0,
+    "TargetValue": 0
+  },
+  {
+    "Id": 90026,
+    "NameLanguageId": 350100000000090026,
+    "CoverThumbnailResourceId": "comic_cover_90026",
+    "Priority": 90261208,
+    "ScheduleId": 2612303102,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 0,
+    "TargetValue": 0
+  },
+  {
+    "Id": 90027,
+    "NameLanguageId": 350100000000090027,
+    "CoverThumbnailResourceId": "comic_cover_90027",
+    "Priority": 90261207,
+    "ScheduleId": 2612303102,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 0,
+    "TargetValue": 0
+  },
+  {
+    "Id": 90028,
+    "NameLanguageId": 350100000000090028,
+    "CoverThumbnailResourceId": "comic_cover_90028",
+    "Priority": 90261206,
+    "ScheduleId": 2612303102,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 0,
+    "TargetValue": 0
+  },
+  {
+    "Id": 90029,
+    "NameLanguageId": 350100000000090029,
+    "CoverThumbnailResourceId": "comic_cover_90029",
+    "Priority": 90261205,
+    "ScheduleId": 2612303102,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 0,
+    "TargetValue": 0
+  },
+  {
+    "Id": 90030,
+    "NameLanguageId": 350100000000090030,
+    "CoverThumbnailResourceId": "comic_cover_90030",
+    "Priority": 90261203,
+    "ScheduleId": 2612303102,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 0,
+    "TargetValue": 0
+  },
+  {
+    "Id": 90031,
+    "NameLanguageId": 350100000000090031,
+    "CoverThumbnailResourceId": "comic_cover_90031",
+    "Priority": 90261202,
+    "ScheduleId": 2612303102,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 0,
+    "TargetValue": 0
+  },
+  {
+    "Id": 90032,
+    "NameLanguageId": 350100000000090032,
+    "CoverThumbnailResourceId": "comic_cover_90032",
+    "Priority": 90261201,
+    "ScheduleId": 2612303102,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 0,
+    "TargetValue": 0
+  },
+  {
+    "Id": 90033,
+    "NameLanguageId": 350100000000090033,
+    "CoverThumbnailResourceId": "comic_cover_90033",
+    "Priority": 90261200,
+    "ScheduleId": 2612303102,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 0,
+    "TargetValue": 0
+  },
+  {
+    "Id": 90034,
+    "NameLanguageId": 350100000000090034,
+    "CoverThumbnailResourceId": "comic_cover_90034",
+    "Priority": 90261210,
+    "ScheduleId": 2612303102,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 0,
+    "TargetValue": 0
+  },
+  {
+    "Id": 90035,
+    "NameLanguageId": 350100000000090035,
+    "CoverThumbnailResourceId": "comic_cover_90035",
+    "Priority": 90261209,
+    "ScheduleId": 2612303102,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 0,
+    "TargetValue": 0
+  },
+  {
+    "Id": 90036,
+    "NameLanguageId": 350100000000090036,
+    "CoverThumbnailResourceId": "comic_cover_90036",
+    "Priority": 90261204,
+    "ScheduleId": 2612303102,
+    "ComicSeriesTypeIndex": 1,
+    "ComicReleaseConditionTypeIndex": 0,
+    "TargetValue": 0
+  },
+  {
+    "Id": 90037,
+    "NameLanguageId": 350100000000090037,
+    "CoverThumbnailResourceId": "comic_cover_90037",
+    "Priority": 90261220,
+    "ScheduleId": 2612303104,
     "ComicSeriesTypeIndex": 1,
     "ComicReleaseConditionTypeIndex": 0,
     "TargetValue": 0

@@ -108,5 +108,27 @@
     "HasClearFormation": true,
     "DisplayScheduleId": 0,
     "ResourceId": ""
+  },
+  {
+    "Id": 11,
+    "ValueSourceTypeIndex": 11,
+    "UserRecordTypeIndex": 0,
+    "NameLanguageId": 0,
+    "SortOrder": 110,
+    "RecordTypeIndex": 1,
+    "HasClearFormation": false,
+    "DisplayScheduleId": 0,
+    "ResourceId": ""
+  },
+  {
+    "Id": 12,
+    "ValueSourceTypeIndex": 12,
+    "UserRecordTypeIndex": 0,
+    "NameLanguageId": 240600000000000012,
+    "SortOrder": 120,
+    "RecordTypeIndex": 1,
+    "HasClearFormation": false,
+    "DisplayScheduleId": 0,
+    "ResourceId": ""
   }
 ]

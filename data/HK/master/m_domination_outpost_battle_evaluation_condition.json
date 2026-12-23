@@ -1,0 +1,23 @@
+[
+  {
+    "DominationOutpostBattleEvaluationConditionSetId": 13000101,
+    "EvaluationNumber": 1,
+    "BattleEvaluationConditionTypeIndex": 1,
+    "TargetValue1": 0,
+    "ConditionLanguageId": 440800000130001011
+  },
+  {
+    "DominationOutpostBattleEvaluationConditionSetId": 13000101,
+    "EvaluationNumber": 2,
+    "BattleEvaluationConditionTypeIndex": 2,
+    "TargetValue1": 5,
+    "ConditionLanguageId": 440800000130001012
+  },
+  {
+    "DominationOutpostBattleEvaluationConditionSetId": 13000101,
+    "EvaluationNumber": 3,
+    "BattleEvaluationConditionTypeIndex": 4,
+    "TargetValue1": 2,
+    "ConditionLanguageId": 440800000130001013
+  }
+]

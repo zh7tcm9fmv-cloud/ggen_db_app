@@ -2545,5 +2545,23 @@
     "BattleSideAnotherEnemyBgmId": 102900005,
     "BattleSideSecretEnemyBgmId": 102900005,
     "BattleSideSecretAnotherEnemyBgmId": 102900005
+  },
+  {
+    "Id": 10284,
+    "BattleSideOwnBgmId": 100000153,
+    "BattleSideFriendBgmId": 100000153,
+    "BattleSideEnemyBgmId": 100000154,
+    "BattleSideAnotherEnemyBgmId": 100000154,
+    "BattleSideSecretEnemyBgmId": 100000154,
+    "BattleSideSecretAnotherEnemyBgmId": 100000154
+  },
+  {
+    "Id": 10285,
+    "BattleSideOwnBgmId": 100000155,
+    "BattleSideFriendBgmId": 100000155,
+    "BattleSideEnemyBgmId": 100000156,
+    "BattleSideAnotherEnemyBgmId": 100000156,
+    "BattleSideSecretEnemyBgmId": 100000156,
+    "BattleSideSecretAnotherEnemyBgmId": 100000156
   }
 ]

@@ -20,5 +20,16 @@
     "TopBgLogoResourceId1": "",
     "BgmResourceId": "",
     "IsTitleMovieSkip": true
+  },
+  {
+    "EventId": 230003,
+    "ResourceId": "230003",
+    "BackgroundResourceId": "lite_scenario_event_bg_230003",
+    "PromotionTextLanguageId": 330100000000230003,
+    "MemoryResourceId": "lite_scenario_event_memory_230003",
+    "TopResourceId": "lite_scenario_event_top_230003",
+    "TopBgLogoResourceId1": "",
+    "BgmResourceId": "",
+    "IsTitleMovieSkip": false
   }
 ]

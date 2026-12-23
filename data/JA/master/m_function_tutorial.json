@@ -112,5 +112,53 @@
     "FunctionTutorialTypeIndex": 19,
     "FunctionTutorialContentSetId": 0,
     "SortOrder": 20
+  },
+  {
+    "Id": 2901,
+    "FunctionTutorialTypeIndex": 20,
+    "FunctionTutorialContentSetId": 0,
+    "SortOrder": 21
+  },
+  {
+    "Id": 3001,
+    "FunctionTutorialTypeIndex": 21,
+    "FunctionTutorialContentSetId": 0,
+    "SortOrder": 24
+  },
+  {
+    "Id": 3101,
+    "FunctionTutorialTypeIndex": 22,
+    "FunctionTutorialContentSetId": 0,
+    "SortOrder": 26
+  },
+  {
+    "Id": 3201,
+    "FunctionTutorialTypeIndex": 23,
+    "FunctionTutorialContentSetId": 0,
+    "SortOrder": 22
+  },
+  {
+    "Id": 3301,
+    "FunctionTutorialTypeIndex": 24,
+    "FunctionTutorialContentSetId": 0,
+    "SortOrder": 23
+  },
+  {
+    "Id": 3401,
+    "FunctionTutorialTypeIndex": 25,
+    "FunctionTutorialContentSetId": 0,
+    "SortOrder": 25
+  },
+  {
+    "Id": 3501,
+    "FunctionTutorialTypeIndex": 26,
+    "FunctionTutorialContentSetId": 0,
+    "SortOrder": 27
+  },
+  {
+    "Id": 3601,
+    "FunctionTutorialTypeIndex": 27,
+    "FunctionTutorialContentSetId": 0,
+    "SortOrder": 28
   }
 ]

@@ -12768,6 +12768,38 @@
     "ScheduleId": 0
   },
   {
+    "CharacterId": 1300001802,
+    "SortOrder": 1,
+    "AbilityId": 2001003,
+    "RequiredLevel": 1,
+    "SpAbilityId": 2001003,
+    "ScheduleId": 0
+  },
+  {
+    "CharacterId": 1300001802,
+    "SortOrder": 2,
+    "AbilityId": 2003103,
+    "RequiredLevel": 10,
+    "SpAbilityId": 2003103,
+    "ScheduleId": 0
+  },
+  {
+    "CharacterId": 1300001802,
+    "SortOrder": 3,
+    "AbilityId": 2033201,
+    "RequiredLevel": 45,
+    "SpAbilityId": 2033201,
+    "ScheduleId": 0
+  },
+  {
+    "CharacterId": 1300001802,
+    "SortOrder": 4,
+    "AbilityId": 2000201,
+    "RequiredLevel": 80,
+    "SpAbilityId": 2000201,
+    "ScheduleId": 0
+  },
+  {
     "CharacterId": 1300001900,
     "SortOrder": 1,
     "AbilityId": 2010002,

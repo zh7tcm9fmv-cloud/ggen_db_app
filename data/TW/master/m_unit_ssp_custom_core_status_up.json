@@ -2055,6 +2055,11 @@
     "EffectValue": 1
   },
   {
+    "Id": 130000066002,
+    "UnitStatusTypeIndex": 6,
+    "EffectValue": 1
+  },
+  {
     "Id": 130000070002,
     "UnitStatusTypeIndex": 6,
     "EffectValue": 1

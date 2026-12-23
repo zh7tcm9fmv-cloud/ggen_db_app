@@ -3495,5 +3495,18 @@
     "GashaAppealDescriptionTypeIndex": 3,
     "TitleLanguageId": 220700000000000002,
     "DescriptionLanguageId": 220800021330000550
+  },
+  {
+    "GashaId": 2612300601,
+    "SortOrder": 1,
+    "GashaAppealBackgroundTypeIndex": 2,
+    "ResourceId": "2612300601",
+    "ExWeaponBromideResourceId": "2612300601",
+    "LimitBreakStep": 0,
+    "UnitId": 0,
+    "GashaContentDetailId": 0,
+    "GashaAppealDescriptionTypeIndex": 0,
+    "TitleLanguageId": 0,
+    "DescriptionLanguageId": 0
   }
 ]

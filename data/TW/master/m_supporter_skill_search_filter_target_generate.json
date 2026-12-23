@@ -612,6 +612,600 @@
     "ScheduleId": 0
   },
   {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1001000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1001000250,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1001000450,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1001000550,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1001000650,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1001000750,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1013000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1022000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1024000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1029000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1031000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1031000250,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1055000360,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1060000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1060000250,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1080000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1080000250,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1080000360,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1080000450,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1080000550,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1080000650,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1095000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1095000250,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1095000350,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1095000450,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1095000560,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1110000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1110000250,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1110000350,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1110000450,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1125000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1125000250,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1125000350,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1125000450,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1125000550,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1144000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1144000260,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1150000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1150000260,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1150000360,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1162000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1162000250,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1175000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1175000250,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1200000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1200000250,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1200000350,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1210000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1210000250,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1210000350,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1210000460,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1210000550,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1217000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1230000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1230000250,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1230000350,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1230000460,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1300000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1300000250,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1300000350,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1300000450,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1300000550,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1300000650,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1300000760,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1305000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1305000250,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1305000350,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1330000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1330000250,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1330000450,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1330000550,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1336000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1370000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1370000250,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1370000450,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1370000550,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1370000660,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1370000750,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1376000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1400000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1400000250,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1430000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1430000250,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1430000350,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1430000450,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1430000550,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1431000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1501000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1501000250,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1501000450,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1501000550,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1705000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1705000260,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1705000350,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1705000460,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1850000160,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1850000260,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1850000360,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1850000460,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612309902
+  },
+  {
     "SupporterActiveSkillTraitTypeIndex": 8,
     "SupporterId": 1175000150,
     "RequiredLevel": 1,

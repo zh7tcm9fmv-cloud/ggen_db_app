@@ -405,6 +405,21 @@
     "TargetValue": 1800122606450102
   },
   {
+    "Id": 1800122606450201,
+    "ConditionTypeIndex": 1,
+    "TargetValue": 100202
+  },
+  {
+    "Id": 1800122606450202,
+    "ConditionTypeIndex": 14,
+    "TargetValue": 1800122606450202
+  },
+  {
+    "Id": 1800122606450203,
+    "ConditionTypeIndex": 11,
+    "TargetValue": 2606450201
+  },
+  {
     "Id": 1800122606500101,
     "ConditionTypeIndex": 1,
     "TargetValue": 16200502
@@ -505,6 +520,16 @@
     "TargetValue": 20
   },
   {
+    "Id": 1912261230000201,
+    "ConditionTypeIndex": 16,
+    "TargetValue": 122612300001
+  },
+  {
+    "Id": 1912261230000301,
+    "ConditionTypeIndex": 16,
+    "TargetValue": 122612300002
+  },
+  {
     "Id": 1914210001000101,
     "ConditionTypeIndex": 1,
     "TargetValue": 90300110
@@ -540,12 +565,37 @@
     "TargetValue": 1007000960
   },
   {
+    "Id": 1919000001001101,
+    "ConditionTypeIndex": 17,
+    "TargetValue": 93010801
+  },
+  {
+    "Id": 1919000001001301,
+    "ConditionTypeIndex": 17,
+    "TargetValue": 93010201
+  },
+  {
+    "Id": 1919000001001701,
+    "ConditionTypeIndex": 17,
+    "TargetValue": 93010401
+  },
+  {
+    "Id": 1919000001001901,
+    "ConditionTypeIndex": 17,
+    "TargetValue": 93010601
+  },
+  {
     "Id": 2090800103000001,
     "ConditionTypeIndex": 1,
     "TargetValue": 100202
   },
   {
     "Id": 2090800203000001,
+    "ConditionTypeIndex": 1,
+    "TargetValue": 100202
+  },
+  {
+    "Id": 2090800305000001,
     "ConditionTypeIndex": 1,
     "TargetValue": 100202
   },
@@ -688,6 +738,11 @@
     "Id": 9901000000000302,
     "ConditionTypeIndex": 14,
     "TargetValue": 9901000000000302
+  },
+  {
+    "Id": 9901000000000401,
+    "ConditionTypeIndex": 1,
+    "TargetValue": 100303
   },
   {
     "Id": 9908250410000101,

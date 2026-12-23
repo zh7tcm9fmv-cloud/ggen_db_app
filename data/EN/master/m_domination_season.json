@@ -1,0 +1,15 @@
+[
+  {
+    "Id": 130001,
+    "SeasonNumber": 1,
+    "ScheduleId": 2612303601,
+    "DominationChallengePointConfigId": 130001,
+    "SeasonNameLanguageId": 400900000013000101,
+    "AppealTextLanguageId": 400100000001300101,
+    "DominationBonusSetId": 130001,
+    "BannerImageResourceId": "domination_season_stagetop_banner_130001",
+    "LogoImageResourceId": "domination_season_logo_130001",
+    "OpeningDirectionResourceId": "130001",
+    "UnitDevelopmentDiagramId": 290001
+  }
+]

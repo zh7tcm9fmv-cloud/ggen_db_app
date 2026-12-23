@@ -328,5 +328,15 @@
     "ScenarioStageSeriesId": 5010,
     "ScheduleId": 0,
     "SeriesId": 0
+  },
+  {
+    "Id": 9000,
+    "DefaultBackgroundResourceId": "",
+    "CompleteBackgroundResourceId": "",
+    "LogoResourceId": "",
+    "IsVisibleTop": false,
+    "ScenarioStageSeriesId": 0,
+    "ScheduleId": 2612309901,
+    "SeriesId": 0
   }
 ]

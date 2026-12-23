@@ -103,5 +103,12 @@
     "StoreTypeIndex": 4,
     "PaidDiamondCount": 0,
     "BonusRewardSetId": 18020226111001
+  },
+  {
+    "Id": 22612300104,
+    "PaymentShopItemId": 226123001,
+    "StoreTypeIndex": 4,
+    "PaidDiamondCount": 0,
+    "BonusRewardSetId": 18020226123001
   }
 ]

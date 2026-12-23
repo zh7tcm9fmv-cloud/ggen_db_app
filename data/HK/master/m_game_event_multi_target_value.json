@@ -118,5 +118,10 @@
     "Id": 26120503130103,
     "GameEventMultiTargetValueGroupId": 261205031301,
     "TargetValue": 126120503
+  },
+  {
+    "Id": 26123001210701,
+    "GameEventMultiTargetValueGroupId": 261230012107,
+    "TargetValue": 300022
   }
 ]

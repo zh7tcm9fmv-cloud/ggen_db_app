@@ -3330,6 +3330,24 @@
     "AbilityFrameTypeIndex": 1
   },
   {
+    "Id": 1019401,
+    "ResourceId": "trait_10860102",
+    "TraitSetId": 101940100,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 1019402,
+    "ResourceId": "trait_10860102",
+    "TraitSetId": 101940200,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 1019403,
+    "ResourceId": "trait_10860102",
+    "TraitSetId": 101940300,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
     "Id": 2000101,
     "ResourceId": "trait_10100100",
     "TraitSetId": 200010101,
@@ -8025,6 +8043,12 @@
     "Id": 2033101,
     "ResourceId": "trait_10210100",
     "TraitSetId": 203310101,
+    "AbilityFrameTypeIndex": 1
+  },
+  {
+    "Id": 2033201,
+    "ResourceId": "trait_10030100",
+    "TraitSetId": 203320101,
     "AbilityFrameTypeIndex": 1
   },
   {

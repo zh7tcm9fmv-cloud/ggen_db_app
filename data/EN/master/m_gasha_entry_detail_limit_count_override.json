@@ -6,5 +6,13 @@
     "AccumulationCount": 1,
     "AccumulationInterval": 1440,
     "MaxAccumulationCount": 8
+  },
+  {
+    "GashaEntryDetailId": 261230060101,
+    "OverrideTypeIndex": 1,
+    "AccumulationScheduleId": 2612301705,
+    "AccumulationCount": 1,
+    "AccumulationInterval": 1440,
+    "MaxAccumulationCount": 9
   }
 ]
