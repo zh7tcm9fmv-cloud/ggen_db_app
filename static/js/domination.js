@@ -20,7 +20,7 @@
     panelUrl: null,
     panelAuthor: '',
     panelStatus: '',
-    adminConfigured: false,
+    panelBusy: '',
     adminUnlocked: false,
     _pasteBound: false,
     rewards: null,
@@ -1193,21 +1193,23 @@
     html += '<div class="dom-section-title">' + esc(labels.used_formation || t('tb_formation') || 'Formation') + '</div><div class="dom-teams">';
     if (!teams.length) html += '<div class="dom-empty">—</div>';
     teams.forEach(function (team) {
-      html += '<div class="dom-team" data-dom-team="' + esc(team.id || '') + '"><div class="dom-team-author">' + esc(team.author);
+      var panelPost = !!team.panel_url;
+      html += '<div class="dom-team' + (panelPost ? ' dom-team--panel' : '') + '" data-dom-team="' + esc(team.id || '') + '"><div class="dom-team-author">' + esc(team.author);
       if (state.adminUnlocked && team.id) {
         html += '<button type="button" class="dom-admin-remove" data-dom-remove="' + esc(team.id) + '">Remove</button>';
       }
       html += '</div>';
       if (team.note) html += '<div class="dom-team-note">' + esc(team.note) + '</div>';
-      if (team.panel_url) {
+      if (panelPost) {
+        html += '<div class="dom-panel-frame is-loading"><div class="spinner" aria-hidden="true"></div>';
         html += '<img class="dom-panel-pin" alt="' + esc(labels.used_formation || 'Used Formation') + '" src="' + esc(team.panel_url) + '" loading="lazy" decoding="async">';
+        html += '</div>';
       } else {
         html += teamBoardHtml(team, labels);
       }
       html += '</div>';
     });
     html += '</div>';
-    html += adminBarHtml();
     html += panelFormHtml(st, labels);
     root.innerHTML = html;
     placeBackBesideShare();
@@ -1233,60 +1235,39 @@
       renderBrowse();
     });
     bindPanelForm(st);
-    bindAdminBar(st);
+    bindPanelFrames();
+    bindAdminRemove(st);
     bindPasteOnce();
-  }
-
-  function adminBarHtml() {
-    if (!state.adminConfigured) return '';
-    if (state.adminUnlocked) {
-      return '<div class="dom-admin-bar">Admin remove is on. Use Remove on a post.</div>';
-    }
-    return '<form class="dom-admin-bar" id="domAdminForm">' +
-      '<label for="domAdminPass">Admin</label>' +
-      '<input type="password" id="domAdminPass" autocomplete="current-password">' +
-      '<button type="submit" class="dom-submit">Unlock</button>' +
-      '<span class="dom-status" id="domAdminStatus"></span>' +
-      '</form>';
   }
 
   function refreshAdminStatus() {
     return fetch('/api/domination/admin/status', { credentials: 'same-origin', cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        state.adminConfigured = !!(d && d.configured);
         state.adminUnlocked = !!(d && d.unlocked);
       })
       .catch(function () {
-        state.adminConfigured = false;
         state.adminUnlocked = false;
       });
   }
 
-  function bindAdminBar(st) {
-    var form = document.getElementById('domAdminForm');
-    if (form) form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var pass = document.getElementById('domAdminPass');
-      var status = document.getElementById('domAdminStatus');
-      fetch('/api/domination/admin/unlock', {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: pass ? pass.value : '' }),
-      }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-        .then(function (res) {
-          if (!res.ok) {
-            if (status) status.textContent = 'Admin unlock failed';
-            return;
-          }
-          state.adminUnlocked = true;
-          renderDetail();
-        })
-        .catch(function () {
-          if (status) status.textContent = 'Admin unlock failed';
-        });
-    });
+  function bindPanelFrames() {
+    var frames = document.querySelectorAll('.dom-panel-frame');
+    for (var i = 0; i < frames.length; i++) {
+      (function (frame) {
+        var img = frame.querySelector('img');
+        if (!img) return;
+        function done() { frame.classList.remove('is-loading'); }
+        if (img.complete && img.naturalWidth) done();
+        else {
+          img.addEventListener('load', done);
+          img.addEventListener('error', done);
+        }
+      })(frames[i]);
+    }
+  }
+
+  function bindAdminRemove(st) {
     var buttons = document.querySelectorAll('[data-dom-remove]');
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].addEventListener('click', function (ev) {
@@ -1408,13 +1389,49 @@
     html += '<input type="file" id="domPanelFile" accept="image/*">';
     html += '<span>' + esc(labels.panel_pick || 'Choose a screenshot or paste a copied image') + '</span>';
     html += '</label>';
-    html += '<div class="dom-status" id="domPanelStatus">' + esc(state.panelStatus || '') + '</div>';
+    html += panelProgressHtml();
+    html += '<div class="dom-status" id="domPanelStatus">' + esc(state.panelBusy ? '' : (state.panelStatus || '')) + '</div>';
     if (state.panelUrl) html += '<img class="dom-panel-preview" alt="" src="' + esc(state.panelUrl) + '">';
     html += '<label>' + esc(labels.credit_name || 'Name') + '</label>';
     html += '<input type="text" id="domPanelAuthor" maxlength="24" value="' + esc(state.panelAuthor || '') + '" autocomplete="nickname">';
-    html += '<button type="submit" class="dom-submit">Post team</button>';
+    html += '<button type="submit" class="dom-submit"' + (state.panelBusy ? ' disabled' : '') + '>Post team</button>';
     html += '</form>';
     return html;
+  }
+
+  function panelProgressHtml() {
+    if (!state.panelBusy) return '';
+    return '<div class="dom-panel-progress" id="domPanelProgress" role="status" aria-live="polite" aria-busy="true">' +
+      '<div class="spinner" aria-hidden="true"></div>' +
+      '<div class="dom-panel-progress-track" aria-hidden="true"><i></i></div>' +
+      '</div>';
+  }
+
+  function setPanelBusy(kind) {
+    state.panelBusy = kind || '';
+    var form = document.getElementById('domPanelForm');
+    var drop = document.getElementById('domPanelDrop');
+    var existing = document.getElementById('domPanelProgress');
+    if (state.panelBusy) {
+      if (!existing && form) {
+        var status = document.getElementById('domPanelStatus');
+        var wrap = document.createElement('div');
+        wrap.innerHTML = panelProgressHtml();
+        var node = wrap.firstChild;
+        if (status && status.parentNode) status.parentNode.insertBefore(node, status);
+        else form.appendChild(node);
+      }
+      if (drop) drop.classList.add('is-busy');
+      var btn = form && form.querySelector('.dom-submit');
+      if (btn) btn.disabled = true;
+      var statusEl = document.getElementById('domPanelStatus');
+      if (statusEl) statusEl.textContent = '';
+    } else {
+      if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+      if (drop) drop.classList.remove('is-busy');
+      var submit = form && form.querySelector('.dom-submit');
+      if (submit) submit.disabled = false;
+    }
   }
 
   function panelStatusText(code) {
@@ -1428,10 +1445,9 @@
   }
 
   function takePanelFile(file) {
-    if (!file || !state.stageId) return;
-    state.panelStatus = '…';
-    var status = document.getElementById('domPanelStatus');
-    if (status) status.textContent = '…';
+    if (!file || !state.stageId || state.panelBusy) return;
+    state.panelStatus = '';
+    setPanelBusy('crop');
     ensurePanelReader().then(function (api) {
       return api.readPanel(file);
     }).then(function (out) {
@@ -1439,9 +1455,12 @@
       state.panelBlob = out.blob;
       state.panelUrl = URL.createObjectURL(out.blob);
       state.panelStatus = '';
+      state.panelBusy = '';
       if (state.stageId) renderDetail();
     }).catch(function (e) {
+      state.panelBusy = '';
       state.panelStatus = panelStatusText(e && e.message || e);
+      setPanelBusy('');
       var el = document.getElementById('domPanelStatus');
       if (el) el.textContent = state.panelStatus;
     });
@@ -1489,23 +1508,28 @@
       body.append('author', state.panelAuthor || '');
       var ext = (state.panelBlob.type || '').indexOf('jpeg') >= 0 ? 'jpg' : 'webp';
       body.append('panel', state.panelBlob, 'panel.' + ext);
-      if (status) status.textContent = '…';
+      setPanelBusy('post');
       fetch('/api/domination/teams?lang=' + encodeURIComponent(lang()), {
         method: 'POST',
         body: body,
       }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
           if (!res.ok) {
+            state.panelBusy = '';
             state.panelStatus = panelStatusText((res.d && res.d.error) || 'error');
+            setPanelBusy('');
             if (status) status.textContent = state.panelStatus;
             return;
           }
           clearPanelPreview();
+          state.panelBusy = '';
           state.panelStatus = '';
           return openStage(st.id, false);
         })
         .catch(function (e) {
+          state.panelBusy = '';
           state.panelStatus = String(e && e.message || e);
+          setPanelBusy('');
           if (status) status.textContent = state.panelStatus;
         });
     });

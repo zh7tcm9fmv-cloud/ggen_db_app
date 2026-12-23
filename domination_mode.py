@@ -1817,6 +1817,19 @@ def register_domination(flask_app):
     def domination_page(stage_id=None):
         return _app()._serve_index()
 
+    @flask_app.route('/admin/domination')
+    def domination_admin_page():
+        from flask import make_response, render_template
+        ggen = _app()
+        resp = make_response(render_template(
+            'admin_domination.html',
+            image_cdn=getattr(ggen, 'IMAGE_CDN', '') or '',
+            game_images_use_cdn=bool(getattr(ggen, 'GAME_IMAGES_USE_CDN', False)),
+        ))
+        resp.headers['Cache-Control'] = 'no-store'
+        resp.headers['X-Robots-Tag'] = 'noindex, nofollow'
+        return resp
+
     @flask_app.route('/api/domination')
     def api_domination_catalog():
         ggen = _app()

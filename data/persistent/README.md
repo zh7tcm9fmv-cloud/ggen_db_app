@@ -140,7 +140,7 @@ Local working cache: `data/persistent/domination_teams_v1.json` and `data/persis
 | `GGEN_DOMINATION_TEAMS_GITHUB_PATH` | Optional; default `data/published/domination_teams_v1.json` |
 | `GGEN_DOMINATION_ADMIN_SECRET` | Admin password for removing a bad post. If unset, the Ko-fi admin password (`GGEN_KOFI_NOTICE_SECRET`) is accepted. |
 
-On a stage page, unlock **Admin**, then **Remove** on that post. Removal deletes the board row and the GitHub panel file. Production image views stay on jsDelivr; Railway does not send the WebP bytes.
+Bookmark **`/admin/domination`** and unlock there. The public stage page does not show the admin form. After unlock, **Remove** appears on that browser session only. Removal deletes the board row and the GitHub panel file. Production image views stay on jsDelivr; Railway does not send the WebP bytes.
 
 Upload guard: the browser sends only the cropped panel. The server rejects bodies over 1MB, stores a WebP under 280KB, keeps at most 40 posts per stage, and allows 24 posts per IP per day.
 
