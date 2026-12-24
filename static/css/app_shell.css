@@ -5532,11 +5532,16 @@ max-width:none;
 }
 }
 @media(max-width:768px){
-#panel-stages .list-toolbar{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-start!important;gap:12px!important}
-#panel-stages .list-toolbar-left{display:flex!important;flex-direction:column!important;align-items:stretch!important;flex:1 1 auto!important;width:auto!important;max-width:none!important;min-width:0!important;gap:10px!important;justify-content:flex-start!important;box-sizing:border-box!important}
-#panel-stages .browse-toolbar-leading{width:100%!important;max-width:100%!important;min-width:0!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;box-sizing:border-box!important}
-#panel-stages .list-toolbar-right--stages{flex:0 0 auto!important;align-self:flex-start!important;margin-left:0!important;width:auto!important;min-height:43px}
-#panel-stages #stageSourceToggleWrap{display:flex!important;flex-flow:row wrap!important;width:100%!important;max-width:100%!important;min-width:0!important;flex-shrink:1!important;box-sizing:border-box!important;justify-content:flex-start!important;gap:6px!important}
+#panel-stages .list-toolbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:start!important;gap:10px 8px!important}
+#panel-stages .list-toolbar-left{display:contents!important}
+#panel-stages .list-toolbar>.list-toolbar-left>.browse-toolbar-leading,#panel-stages .browse-toolbar-leading{grid-column:1!important;grid-row:1!important;width:100%!important;max-width:100%!important;min-width:0!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;box-sizing:border-box!important}
+#panel-stages .list-toolbar-right--stages{grid-column:2;grid-row:1;align-self:start!important;margin-left:0!important;width:auto!important;min-height:43px}
+#panel-stages #stageSourceToggleWrap,
+#panel-stages #stageTowerWrap,
+#panel-stages #stageDiffWrap,
+#panel-stages #stageChallengeSeriesWrap{grid-column:1/-1;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#panel-stages #stageSourceToggleWrap{display:flex!important;flex-flow:row wrap!important;align-items:stretch!important;gap:6px!important}
+#panel-stages #stageSourceToggleWrap>.stage-source-toggle-btn{flex:0 0 auto!important;width:auto!important;max-width:100%!important;box-sizing:border-box!important}
 }
 @media(max-width:480px){
 .modal-content.char-detail.detail-ranking-view .detail-header,

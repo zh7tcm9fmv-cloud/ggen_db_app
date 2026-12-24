@@ -1479,6 +1479,82 @@
     return html;
   }
 
+  function diffPlateHtml(diff) {
+    var code = String((diff && diff.code) || '');
+    var name = String((diff && diff.name) || '');
+    return '<span class="dom-diff-card dom-diff-card--' + esc(code) + '"><span class="dom-diff-plate">' + esc(name) + '</span></span>';
+  }
+
+  function closeStageJump() {
+    var btn = document.getElementById('domStageJump');
+    var menu = document.getElementById('domStageJumpMenu');
+    if (menu) menu.hidden = true;
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+
+  function stageJumpHtml(found) {
+    var season = currentSeason();
+    if (!season || !found || !found.stage) return '';
+    var label = t('tab_stage') || 'Stages';
+    var currentId = String(found.stage.id || '');
+    var currentName = String(found.stage.name || currentId);
+    var html = '<div class="dom-stage-jump"><span class="dom-stage-jump-label" id="domStageJumpLabel">' + esc(label) + '</span>';
+    html += '<div class="dom-stage-jump-box">';
+    html += '<button type="button" id="domStageJump" class="dom-stage-jump-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="domStageJumpMenu" aria-label="' + esc(label + ', ' + ((found.diff && found.diff.name) || '') + ' ' + currentName) + '">';
+    html += diffPlateHtml(found.diff);
+    html += '<span class="dom-stage-jump-name">' + esc(currentName) + '</span>';
+    html += '<span class="dom-stage-jump-caret" aria-hidden="true"></span>';
+    html += '</button>';
+    html += '<div class="dom-stage-jump-menu" id="domStageJumpMenu" role="listbox" hidden>';
+    html += '<div class="dom-stage-jump-group">';
+    html += diffPlateHtml(found.diff);
+    ((found.diff && found.diff.stages) || []).forEach(function (st) {
+      var id = String(st.id || '');
+      if (!id) return;
+      var selected = id === currentId;
+      html += '<button type="button" class="dom-stage-jump-opt" role="option" data-stage="' + esc(id) + '" aria-selected="' + (selected ? 'true' : 'false') + '">' +
+        esc(st.name || id) + '</button>';
+    });
+    html += '</div>';
+    html += '</div></div></div>';
+    return html;
+  }
+
+  function bindStageJump() {
+    var btn = document.getElementById('domStageJump');
+    var menu = document.getElementById('domStageJumpMenu');
+    if (!btn || !menu) return;
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = menu.hidden;
+      menu.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        var current = menu.querySelector('[aria-selected="true"]');
+        if (current && current.scrollIntoView) current.scrollIntoView({ block: 'nearest' });
+      }
+    });
+    menu.addEventListener('click', function (e) {
+      var opt = e.target && e.target.closest ? e.target.closest('[data-stage]') : null;
+      if (!opt) return;
+      var id = String(opt.getAttribute('data-stage') || '');
+      closeStageJump();
+      if (!id || id === String(state.stageId || '')) return;
+      openStage(id, true);
+    });
+    if (!bindStageJump._doc) {
+      bindStageJump._doc = true;
+      document.addEventListener('click', function (e) {
+        var box = document.querySelector('.dom-stage-jump-box');
+        if (!box || box.contains(e.target)) return;
+        closeStageJump();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeStageJump();
+      });
+    }
+  }
+
   function renderDetail() {
     parkStageMapPanel();
     rememberFields();
@@ -1492,10 +1568,15 @@
     }
     var st = (state.detail && state.detail.stage) || found.stage;
     if (!state.form) state.form = emptyForm(st);
+    try {
+      var modeName = (state.data && state.data.mode_name) || 'Domination';
+      document.title = (st.name || '') + ' (' + (found.diff.name || '') + ') — ' + modeName + ' | GGen Eternal Database';
+    } catch (_) {}
     var labels = (state.data && state.data.labels) || {};
     var teams = ((state.detail && state.detail.teams) || []).filter(function (team) { return teamPanelUrls(team).length > 0; });
     applySceneBg(found.diff.bg || (currentSeason() && currentSeason().bg));
     var html = backBtnHtml();
+    html += stageJumpHtml(found);
     html += '<div class="dom-detail"><div class="dom-detail-copy"><div class="dom-detail-head">';
     if (st.thumb) html += thumbHtml(st.thumb, st.name).replace('<img ', '<img class="dom-detail-thumb" ');
     html += '<div><h2 class="dom-hero-title">' + esc(st.name) + '</h2>';
@@ -1584,6 +1665,7 @@
       syncPath('', true);
       renderBrowse();
     });
+    bindStageJump();
     bindPanelForm(st);
     bindPanelFrames();
     bindAuthorLinks();

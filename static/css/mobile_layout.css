@@ -397,6 +397,50 @@
     grid-column: 1 / -1;
   }
 
+  /* Search stays beside Share/Back. Category buttons use the full row under that. */
+  #panel-stages .list-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 10px 8px;
+  }
+  #panel-stages .list-toolbar > .list-toolbar-left {
+    display: contents;
+  }
+  #panel-stages .list-toolbar > .list-toolbar-left > .browse-toolbar-leading,
+  #panel-stages .browse-toolbar-leading {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  #panel-stages .list-toolbar-right--stages {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  #panel-stages #stageSourceToggleWrap,
+  #panel-stages #stageTowerWrap,
+  #panel-stages #stageDiffWrap,
+  #panel-stages #stageChallengeSeriesWrap {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  #panel-stages #stageSourceToggleWrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 6px;
+  }
+  #panel-stages #stageSourceToggleWrap > .stage-source-toggle-btn {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
   /* Tags then Effect — stacked full-width rows; long multi-tag labels stay one line + ellipsis.
    * Wrap must stay overflow:visible so under-trigger Effect dropdown is not clipped. */
   #panel-modifications .list-toolbar > .list-toolbar-left > .lineage-filter-wrap,
