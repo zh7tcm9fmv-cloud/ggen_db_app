@@ -1270,6 +1270,23 @@
       "id": "d3695d98740a2962",
       "created_at": "2026-12-24T13:52:59Z",
       "ip_hash": "ip_4b137b5da390f57b86f8935d"
+    },
+    "a9de40a7919758c3": {
+      "stage_id": "93010309",
+      "author": "MAGATONMAN",
+      "note": "SP - 2, 3\nNo SP character\n1, 2, 3 atk 12% mod",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "a9de40a7919758c3",
+      "delete_hash": "a5be20e0ee3b1ec729137f7f0c947af960405695a0c61a85ae040aaa229568e1",
+      "id": "a9de40a7919758c3",
+      "created_at": "2026-12-24T14:13:34Z",
+      "ip_hash": "ip_dd094da9f8de56e0bd67c35f"
     }
   },
   "by_ip": {
@@ -1375,6 +1392,9 @@
     ],
     "ip_4b137b5da390f57b86f8935d": [
       "2026-12-24T00:00:00Z"
+    ],
+    "ip_dd094da9f8de56e0bd67c35f": [
+      "2026-12-24T00:00:00Z"
     ]
   },
   "removed": {
@@ -1404,6 +1424,7 @@
     "乄月乄": "e8d9b33b486f49f52f89284202c123bf08ec384a5824d2cffe1dc2c29a25e0b5",
     "satia": "4f44c1e48704807ff668ad4966c6cce2aec4672bd77cfc86957bab2a80d67390",
     "fyf": "080d3aa5d0482b02b27e4570ed15244611304bd56fc1261167a4468ac05b0a96",
-    "kfccccc": "feb2900538326e73aa56886eb7defb435d35a99dd5d5ec49984adac3b63e8312"
+    "kfccccc": "feb2900538326e73aa56886eb7defb435d35a99dd5d5ec49984adac3b63e8312",
+    "magatonman": "b6c0538256e2b94780ec05272bb77434e4cda892f817bde1d0ee0f2bedd6e885"
   }
 }
