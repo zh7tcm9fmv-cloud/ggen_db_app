@@ -420,6 +420,36 @@
       "panel": "a94a94585635ac95",
       "id": "a94a94585635ac95",
       "created_at": "2026-12-24T06:29:54Z"
+    },
+    "b905b5570125672b": {
+      "stage_id": "93010310",
+      "author": "Banana",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "b905b5570125672b",
+      "id": "b905b5570125672b",
+      "created_at": "2026-12-24T06:30:32Z"
+    },
+    "32d2166307ddb93c": {
+      "stage_id": "93010310",
+      "author": "Banana",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "32d2166307ddb93c",
+      "id": "32d2166307ddb93c",
+      "created_at": "2026-12-24T06:31:03Z"
     }
   },
   "by_ip": {
@@ -463,6 +493,8 @@
       "2026-12-24T00:00:00Z"
     ],
     "ip_3be2ef14fb7de079a78e7b8c": [
+      "2026-12-24T00:00:00Z",
+      "2026-12-24T00:00:00Z",
       "2026-12-24T00:00:00Z",
       "2026-12-24T00:00:00Z",
       "2026-12-24T00:00:00Z",
