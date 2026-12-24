@@ -171,6 +171,97 @@
     return best;
   }
 
+  function regionDarkFraction(data, w, x0, y0, x1, y1) {
+    var dark = 0;
+    var total = 0;
+    var x, y;
+    for (y = y0; y < y1; y += 2) {
+      for (x = x0; x < x1; x += 2) {
+        if (lumAt(data, w, x, y) < 48) dark += 1;
+        total += 1;
+      }
+    }
+    return dark / Math.max(1, total);
+  }
+
+  function yellowFrame(data, w, h) {
+    var col = new Int32Array(w);
+    var x, y, n;
+    for (y = 0; y < h; y++) {
+      for (x = 0; x < w; x++) {
+        if (amberAt(data, w, x, y)) col[x] += 1;
+      }
+    }
+    var need = Math.max(36, Math.round(h * 0.42));
+    var left = -1;
+    var right = -1;
+    for (x = 0; x < w; x++) {
+      if (col[x] < need) continue;
+      if (left < 0) left = x;
+      right = x;
+    }
+    if (left < 0 || right - left < Math.round(w * 0.22)) return null;
+    var rowNeed = Math.max(24, Math.round((right - left) * 0.45));
+    var top = -1;
+    var bot = -1;
+    for (y = 0; y < h; y++) {
+      n = 0;
+      for (x = left; x <= right; x++) {
+        if (amberAt(data, w, x, y)) n += 1;
+      }
+      if (n < rowNeed) continue;
+      if (top < 0) top = y;
+      bot = y;
+    }
+    if (top < 0 || bot - top < Math.round(h * 0.42)) return null;
+    return { left: left, top: top, right: right, bot: bot };
+  }
+
+  function findSortieFrame(shot) {
+    var w = shot.canvas.width;
+    var h = shot.canvas.height;
+    var data = shot.ctx.getImageData(0, 0, w, h).data;
+    var frame = yellowFrame(data, w, h);
+    if (!frame) return null;
+    var dark = regionDarkFraction(
+      data, w,
+      Math.min(w - 1, frame.left + 4),
+      Math.min(h - 1, frame.top + 4),
+      Math.max(frame.left + 5, frame.right - 4),
+      Math.max(frame.top + 5, frame.bot - 4)
+    );
+    if (dark >= 0.28) return null;
+    var pad = 2;
+    var x = Math.max(0, frame.left - pad);
+    var y = Math.max(0, frame.top - pad);
+    var right = Math.min(w - 1, frame.right + pad);
+    var bot = Math.min(h - 1, frame.bot + pad);
+    var cw = right - x + 1;
+    var ch = bot - y + 1;
+    if (!panelLike(cw, ch)) return null;
+    var inv = 1 / shot.scale;
+    return {
+      x: Math.round(x * inv),
+      y: Math.round(y * inv),
+      w: Math.round(cw * inv),
+      h: Math.round(ch * inv),
+      already: false,
+      sortie: true,
+    };
+  }
+
+  function looksFramedSortie(canvas) {
+    var w = canvas.width;
+    var h = canvas.height;
+    if (w < 160 || h < 180) return false;
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
+    var data = ctx.getImageData(0, 0, w, h).data;
+    var frame = yellowFrame(data, w, h);
+    if (!frame) return false;
+    if (frame.left > 8 || frame.top > 8 || (w - 1 - frame.right) > 8 || (h - 1 - frame.bot) > 8) return false;
+    return regionDarkFraction(data, w, frame.left + 4, frame.top + 4, frame.right - 4, frame.bot - 4) < 0.28;
+  }
+
   function findSortie(shot) {
     var w = shot.canvas.width;
     var h = shot.canvas.height;
@@ -225,6 +316,7 @@
   }
 
   function looksCompleteSortie(canvas) {
+    if (looksFramedSortie(canvas)) return true;
     var shot = {
       canvas: canvas,
       ctx: canvas.getContext('2d', { willReadFrequently: true }),
@@ -345,7 +437,7 @@
     return loadImage(file).then(function (img) {
       var shot = canvasOf(img);
       var box = findPanel(shot);
-      var sortie = findSortie(shot);
+      var sortie = findSortieFrame(shot) || findSortie(shot);
       if (sortie) box = sortie;
       if (!box) throw new Error('panel_missing');
       return cropToBlob(img, box).then(function (out) {

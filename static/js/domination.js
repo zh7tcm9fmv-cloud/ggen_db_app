@@ -1352,8 +1352,8 @@
       return refs.length ? html : '';
     }
     if (!labels.panel_reference && !labels.panel_sortie_reference) return '';
-    if (labels.panel_reference) html += shot(labels.panel_reference, labels.used_formation || 'Used Formation');
     if (labels.panel_sortie_reference) html += shot(labels.panel_sortie_reference, labels.sortie_screen || 'Sortie screen');
+    if (labels.panel_reference) html += shot(labels.panel_reference, labels.used_formation || 'Used Formation');
     html += '</div>';
     return html;
   }
@@ -2461,14 +2461,17 @@
     var fileId = multi ? ('domPanelFile' + slot) : 'domPanelFile';
     var html = '<label class="dom-share-file dom-panel-drop" id="' + id + '" data-dom-slot="' + slot + '" tabindex="0">';
     html += '<input type="file" id="' + fileId + '" accept="image/*"' + (multi ? ' multiple' : '') + '>';
-    html += '<span>' + esc(labels.panel_pick || 'Choose a screenshot or paste a copied image') + '</span>';
+    var pick = multi
+      ? 'Choose a screenshot or paste a copied image'
+      : (labels.panel_pick || 'Choose a Sortie screen or paste a copied image');
+    html += '<span>' + esc(pick) + '</span>';
     html += '</label>';
     return html;
   }
 
   function panelFormHtml(st, labels) {
     var html = '<form class="dom-form" id="domPanelForm">';
-    html += '<div class="dom-section-title">' + esc(labels.used_formation || 'Used Formation') + '</div>';
+    html += '<div class="dom-section-title">' + esc((st && st.kind === 'hq') ? (labels.used_formation || 'Used Formation') : (labels.sortie_screen || 'Sortie screen')) + '</div>';
     html += referenceShotsHtml(labels, st);
     ensurePanelSlots(st);
     if (st && st.kind === 'hq') {

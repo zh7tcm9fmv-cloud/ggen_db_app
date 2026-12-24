@@ -351,8 +351,8 @@ _PANEL_LABELS = {
     'EN': {
         'used_formation': 'Used Formation',
         'credit_name': 'Name',
-        'panel_pick': 'Choose a screenshot or paste a copied image',
-        'panel_missing': 'Could not find the Used Formation panel or the full Sortie screen in that image',
+        'panel_pick': 'Choose a Sortie screen or paste a copied image',
+        'panel_missing': 'Could not find the Sortie screen or the Used Formation panel in that image',
         'sortie_screen': 'Sortie screen',
         'panel_invalid': 'That image could not be used',
         'panel_too_large': 'That image is too large',
@@ -2047,12 +2047,69 @@ def _card_columns(im) -> List[float]:
     return best
 
 
+def _yellow_frame(im):
+    w, h = im.size
+    px = im.load()
+    col = [0] * w
+    for y in range(h):
+        for x in range(w):
+            if _amber(px[x, y]):
+                col[x] += 1
+    need = max(36, int(round(h * 0.42)))
+    left = -1
+    right = -1
+    for x in range(w):
+        if col[x] < need:
+            continue
+        if left < 0:
+            left = x
+        right = x
+    if left < 0 or right - left < int(round(w * 0.22)):
+        return None
+    row_need = max(24, int(round((right - left) * 0.45)))
+    top = -1
+    bot = -1
+    for y in range(h):
+        n = 0
+        for x in range(left, right + 1):
+            if _amber(px[x, y]):
+                n += 1
+        if n < row_need:
+            continue
+        if top < 0:
+            top = y
+        bot = y
+    if top < 0 or bot - top < int(round(h * 0.42)):
+        return None
+    return left, top, right, bot
+
+
+def _panel_looks_framed_sortie(im) -> bool:
+    """A Sortie crop keeps the yellow formation frame, including mixed card borders."""
+    try:
+        rgb = im.convert('RGB')
+    except Exception:
+        return False
+    w, h = rgb.size
+    if w < 160 or h < 180:
+        return False
+    frame = _yellow_frame(rgb)
+    if not frame:
+        return False
+    left, top, right, bot = frame
+    if left > 8 or top > 8 or (w - 1 - right) > 8 or (h - 1 - bot) > 8:
+        return False
+    return _panel_dark_fraction(rgb, top + 4, max(top + 5, bot - 4)) < 0.28
+
+
 def _panel_looks_complete_sortie(im) -> bool:
     """Sortie crop must show five unit cards and the supporter, not a cut-off edge."""
     try:
         rgb = im.convert('RGB')
     except Exception:
         return False
+    if _panel_looks_framed_sortie(rgb):
+        return True
     w, h = rgb.size
     if w < 160 or h < 180:
         return False
