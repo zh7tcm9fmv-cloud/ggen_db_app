@@ -161,6 +161,84 @@ def _img(filename: str) -> str:
     return ggen.game_image_public_url(rel) or rel
 
 
+def _panel_reference_url() -> str:
+    return _public_img('/static/images/Stages/Domination/domination_used_formation_ref.webp')
+
+
+def _sortie_reference_url() -> str:
+    return _public_img('/static/images/Stages/Domination/domination_sortie_ref.webp')
+
+
+def _domination_map_view(stage_id: str) -> Dict[str, Any]:
+    """Compact stage map for the domination stage card: background + starting units."""
+    ggen = _app()
+    sid = _nid(stage_id)
+    mse = (getattr(ggen, 'map_stage_lookup', None) or {}).get(sid) or {}
+    mid = _nid(mse.get('map_id'))
+    msid = _nid(mse.get('map_stage_id'))
+    if mid == '0' or msid == '0':
+        return {}
+    mi = (getattr(ggen, 'map_master_lookup', None) or {}).get(mid) or {}
+    width = ggen_safe_int(mi.get('width'), 0)
+    height = ggen_safe_int(mi.get('height'), 0)
+    bg_asset = str(mi.get('background_asset') or '').strip()
+    background = ''
+    if bg_asset and hasattr(ggen, 'stage_map_background_url'):
+        background = ggen.stage_map_background_url(bg_asset) or ''
+    if width <= 0 or height <= 0 or not background:
+        return {}
+    units = []
+    for npc in (getattr(ggen, 'map_npc_by_map_stage', None) or {}).get(msid, []) or []:
+        if not isinstance(npc, dict) or not npc.get('is_initially_placed', True):
+            continue
+        side_ty = _nid(npc.get('battle_side_type') or '2')
+        if side_ty == '1':
+            side = 'guest'
+        elif side_ty == '4':
+            side = 'friendly'
+        else:
+            side = 'enemy'
+        thumb = ''
+        try:
+            rows = ggen._resolve_map_npc_unit_rows(npc.get('id')) or []
+        except Exception:
+            rows = []
+        if rows:
+            uid = _nid(rows[0].get('unit_id'))
+            info = (getattr(ggen, 'unit_info_map', None) or {}).get(uid) or {}
+            thumb = ggen.find_list_thumb(info.get('resource_ids') or [], uid, 'images/unit_portraits') or ''
+            if thumb:
+                thumb = _public_img(thumb) or thumb
+        units.append({
+            'x': ggen_safe_int(npc.get('x'), 0),
+            'y': ggen_safe_int(npc.get('y'), 0),
+            'side': side,
+            'thumb': thumb,
+        })
+    return {
+        'width': width,
+        'height': height,
+        'background': background,
+        'units': units,
+    }
+
+
+def _attach_stage_maps(stage: Dict[str, Any]) -> Dict[str, Any]:
+    out = dict(stage or {})
+    maps = []
+    if out.get('kind') == 'hq':
+        for wave in out.get('waves') or []:
+            view = _domination_map_view(wave.get('stage_id'))
+            if view:
+                maps.append({'wave': ggen_safe_int(wave.get('wave'), 0), 'map': view})
+    else:
+        view = _domination_map_view(out.get('id'))
+        if view:
+            maps.append({'wave': 0, 'map': view})
+    out['maps'] = maps
+    return out
+
+
 def _public_img(path: str) -> str:
     rel = str(path or '').strip()
     if not rel:
@@ -242,15 +320,16 @@ _PANEL_LABELS = {
         'used_formation': 'Used Formation',
         'credit_name': 'Name',
         'panel_pick': 'Choose a screenshot or paste a copied image',
-        'panel_missing': 'Could not find the Used Formation panel in that image',
+        'panel_missing': 'Could not find the Used Formation panel or the full Sortie screen in that image',
+        'sortie_screen': 'Sortie screen',
         'panel_invalid': 'That image could not be used',
         'panel_too_large': 'That image is too large',
         'author_required': 'Name is required',
     },
-    'TW': {'used_formation': '使用的編制', 'credit_name': '玩家名稱'},
-    'HK': {'used_formation': '使用的編制', 'credit_name': '玩家名稱'},
-    'JA': {'used_formation': 'Used Formation', 'credit_name': '名前'},
-    'JP': {'used_formation': 'Used Formation', 'credit_name': '名前'},
+    'TW': {'used_formation': '使用的編制', 'credit_name': '玩家名稱', 'sortie_screen': '出擊畫面'},
+    'HK': {'used_formation': '使用的編制', 'credit_name': '玩家名稱', 'sortie_screen': '出擊畫面'},
+    'JA': {'used_formation': 'Used Formation', 'credit_name': '名前', 'sortie_screen': '出撃画面'},
+    'JP': {'used_formation': 'Used Formation', 'credit_name': '名前', 'sortie_screen': '出撃画面'},
 }
 
 # TextAsset dialog.domination_area_evaluation_reward + stage.reward.label.area_evaluation.
@@ -489,6 +568,8 @@ def build_catalog(lc: str) -> Dict[str, Any]:
             **form,
             **(_FORMATION_LIST_LABELS.get(str(lc or 'EN').upper()) or _FORMATION_LIST_LABELS['EN']),
             **(_PANEL_LABELS.get(str(lc or 'EN').upper()) or _PANEL_LABELS['EN']),
+            'panel_reference': _panel_reference_url(),
+            'panel_sortie_reference': _sortie_reference_url(),
             'reward_title': _reward_labels(lc).get('reward_title') or 'Domination Reward Details',
         },
         'seasons': season_out,
@@ -1430,7 +1511,7 @@ def list_teams(stage_id: str, lc: str) -> List[Dict[str, Any]]:
     data = _load_teams()
     rows = [
         row for row in (data.get('teams') or {}).values()
-        if isinstance(row, dict) and _nid(row.get('stage_id')) == stage_id
+        if isinstance(row, dict) and _nid(row.get('stage_id')) == stage_id and row.get('panel')
     ]
     rows.sort(key=lambda r: str(r.get('created_at') or ''), reverse=True)
     return [public_team(r, lc) for r in rows[:_MAX_TEAMS_PER_STAGE]]
@@ -1581,6 +1662,130 @@ def _delete_panel_file(panel_id) -> None:
         pass
 
 
+def _panel_dark_fraction(im, y0: int, y1: int) -> float:
+    w, h = im.size
+    y0 = max(0, min(h, y0))
+    y1 = max(y0 + 1, min(h, y1))
+    dark = 0
+    total = 0
+    px = im.load()
+    step_x = max(1, w // 80)
+    step_y = max(1, (y1 - y0) // 48)
+    y = y0
+    while y < y1:
+        x = 0
+        while x < w:
+            r, g, b = px[x, y][:3]
+            if (0.2126 * r + 0.7152 * g + 0.0722 * b) < 48:
+                dark += 1
+            total += 1
+            x += step_x
+        y += step_y
+    return dark / float(total or 1)
+
+
+def _amber(px) -> bool:
+    r, g, b = px[:3]
+    return r > 130 and g > 80 and b < 120 and r >= g - 10 and r > b + 35
+
+
+def _border_xs(im, y: int) -> List[int]:
+    w, h = im.size
+    px = im.load()
+    xs: List[int] = []
+    x = 1
+    while x < w - 1:
+        if _amber(px[x, y]):
+            ok = 0
+            for yy in range(max(0, y - 6), min(h, y + 7)):
+                if _amber(px[x, yy]):
+                    ok += 1
+            if ok >= 6:
+                xs.append(x)
+                x += 3
+                continue
+        x += 1
+    clusters: List[List[int]] = []
+    for cx in xs:
+        if not clusters or cx - clusters[-1][-1] > 8:
+            clusters.append([cx])
+        else:
+            clusters[-1].append(cx)
+    return [sum(c) // len(c) for c in clusters]
+
+
+def _card_columns(im) -> List[float]:
+    w, h = im.size
+    votes: Dict[int, List[int]] = {}
+    for yf in (0.22, 0.26, 0.30, 0.34, 0.38, 0.42):
+        y = min(h - 2, max(1, int(h * yf)))
+        for x in _border_xs(im, y):
+            votes.setdefault(int(round(x / 6.0)), []).append(x)
+    xs = sorted(sum(v) / len(v) for v in votes.values() if len(v) >= 2)
+    best: List[float] = []
+    for i in range(len(xs)):
+        for j in range(i + 1, len(xs)):
+            gap = xs[j] - xs[i]
+            if gap < w * 0.08 or gap > w * 0.28:
+                continue
+            run = [xs[i], xs[j]]
+            expect = xs[j] + gap
+            for x in xs[j + 1:]:
+                if abs(x - expect) <= gap * 0.22:
+                    run.append(x)
+                    expect = x + gap
+                elif x > expect + gap * 0.22:
+                    break
+            if len(run) > len(best):
+                best = run
+    return best
+
+
+def _panel_looks_complete_sortie(im) -> bool:
+    """Sortie crop must show five unit cards and the supporter, not a cut-off edge."""
+    try:
+        rgb = im.convert('RGB')
+    except Exception:
+        return False
+    w, h = rgb.size
+    if w < 160 or h < 180:
+        return False
+    cols = _card_columns(rgb)
+    if len(cols) < 5:
+        return False
+    gap = (cols[-1] - cols[0]) / float(len(cols) - 1)
+    card_w = gap * 0.92
+    if cols[0] < 4 or cols[-1] + card_w > w - 2:
+        return False
+    px = rgb.load()
+    sx0 = w
+    sy1 = -1
+    for y in range(int(h * 0.58), h - 1, 2):
+        for x in range(0, int(w * 0.62), 2):
+            if not _amber(px[x, y]):
+                continue
+            if x < sx0:
+                sx0 = x
+            if y > sy1:
+                sy1 = y
+    return sx0 > 1 and sy1 >= 0 and sy1 < h - 2
+
+
+def _panel_looks_used_formation(im) -> bool:
+    """Used Formation panels are dark UI. Sortie setup screens are bright unit cards."""
+    try:
+        rgb = im.convert('RGB')
+    except Exception:
+        return False
+    w, h = rgb.size
+    if w < 8 or h < 8:
+        return False
+    dark = _panel_dark_fraction(rgb, 0, h)
+    low = _panel_dark_fraction(rgb, h // 2, h)
+    mid = _panel_dark_fraction(rgb, int(h * 0.22), int(h * 0.54))
+    return dark >= 0.28 and low >= 0.32 and mid >= 0.22
+
+
 def _normalize_panel_bytes(raw: bytes) -> Tuple[Optional[bytes], Optional[str]]:
     if not raw or len(raw) > _MAX_PANEL_UPLOAD_BYTES:
         return None, 'panel_too_large'
@@ -1594,12 +1799,14 @@ def _normalize_panel_bytes(raw: bytes) -> Tuple[Optional[bytes], Optional[str]]:
     if w < 160 or h < 180 or w > 1400 or h > 1800 or (w * h) > _MAX_PANEL_PIXELS:
         return None, 'panel_invalid'
     ratio = w / float(h or 1)
-    if ratio < 0.45 or ratio > 1.28:
+    if ratio < 0.45 or ratio > 1.45:
         return None, 'panel_missing'
     try:
         im.load()
     except Exception:
         return None, 'panel_invalid'
+    if not _panel_looks_used_formation(im) and not _panel_looks_complete_sortie(im):
+        return None, 'panel_missing'
     if im.mode not in ('RGB', 'RGBA'):
         im = im.convert('RGB')
     elif im.mode == 'RGBA':
@@ -1764,49 +1971,11 @@ def remove_team(team_id: str) -> Tuple[bool, Optional[str], int]:
 
 
 def submit_team(payload, *, ip: Optional[str], lc: str) -> Tuple[Optional[Dict[str, Any]], Optional[str], int]:
-    if not isinstance(payload, dict):
-        return None, 'invalid', 400
-    if _payload_has_upload(payload):
-        return None, 'uploads_not_allowed', 400
-    prepared, err, code = _prepare_team(payload, lc)
-    if err or not prepared:
-        return None, err or 'invalid', code
-    saved, err, code = _store_prepared([prepared], ip=ip)
-    if err or not saved:
-        return None, err or 'save_failed', code
-    return public_team(saved[0], lc), None, 200
+    return None, 'panel_required', 400
 
 
 def submit_teams(payload, *, ip: Optional[str], lc: str) -> Tuple[Optional[List[Dict[str, Any]]], Optional[str], int]:
-    if not isinstance(payload, dict):
-        return None, 'invalid', 400
-    if _payload_has_upload(payload):
-        return None, 'uploads_not_allowed', 400
-    raw_teams = payload.get('teams')
-    if not isinstance(raw_teams, list) or not raw_teams or len(raw_teams) > 24:
-        return None, 'invalid', 400
-    author = _clean_text(payload.get('author'), 24)
-    note = _clean_text(payload.get('note'), _NOTE_MAX)
-    prepared_rows: List[Dict[str, Any]] = []
-    seen = set()
-    for item in raw_teams:
-        if not isinstance(item, dict):
-            return None, 'invalid', 400
-        body = dict(item)
-        body['author'] = author or body.get('author')
-        if note and not body.get('note'):
-            body['note'] = note
-        prepared, err, code = _prepare_team(body, lc)
-        if err or not prepared:
-            return None, err or 'invalid', code
-        if prepared['stage_id'] in seen:
-            return None, 'invalid', 400
-        seen.add(prepared['stage_id'])
-        prepared_rows.append(prepared)
-    saved, err, code = _store_prepared(prepared_rows, ip=ip)
-    if err or not saved:
-        return None, err or 'save_failed', code
-    return [public_team(row, lc) for row in saved], None, 200
+    return None, 'panel_required', 400
 
 
 def register_domination(flask_app):
@@ -1863,6 +2032,8 @@ def register_domination(flask_app):
             found = find_stage(lc, stage_id)
             if not found:
                 return jsonify({'error': 'not_found'}), 404
+            found = dict(found)
+            found['stage'] = dict(found.get('stage') or {})
             found['teams'] = list_teams(found['stage']['id'], lc)
             found = ggen.convert_image_urls(found)
             resp = jsonify(found)

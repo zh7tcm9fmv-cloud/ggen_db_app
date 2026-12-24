@@ -7328,6 +7328,10 @@ updateScrollTopFabVisibility();
 }
 if(window.GgenUnitBestPilots&&typeof GgenUnitBestPilots.onDetailClose==='function')GgenUnitBestPilots.onDetailClose();
 if(window.GgenSpInvestment&&typeof GgenSpInvestment.onAppDetailClosed==='function')GgenSpInvestment.onAppDetailClosed();
+try{
+const domPanel=document.getElementById('domStageMapPanel');
+if(domPanel&&!domPanel.hidden&&window.GgenDomination&&typeof GgenDomination.remountStageMap==='function')GgenDomination.remountStageMap();
+}catch(_){}
 }
 function _detailTabForType(type){
 if(type==='unit')return'units';
@@ -8814,6 +8818,10 @@ _scheduleReleaseDetailCloseScrollHold();
 syncDetailBrowseNavUi();
 updateScrollTopFabVisibility();
 try{_maybeReopenBalanceHistoryAfterDetail()}catch(_){}
+try{
+const domPanel=document.getElementById('domStageMapPanel');
+if(domPanel&&!domPanel.hidden&&window.GgenDomination&&typeof GgenDomination.remountStageMap==='function')GgenDomination.remountStageMap();
+}catch(_){}
 }
 function closeModalOverlay(e){if(e.target===e.currentTarget)closeModal()}
 /* While detail is open, never let browse/header receive clicks through the dimmed shell. */
@@ -8918,11 +8926,34 @@ window.setTimeout(function(){
 try{row.classList.remove('npc-card-highlight','npc-card-highlight--from-stage-map')}catch(_){}
 },1600);
 }
+function _restoreDominationMapAfterDetail(pay,ui){
+const tick=function(n){
+const m=document.getElementById('detailModal');
+if(m&&m.classList.contains('active')){
+if(n<160)setTimeout(function(){tick(n+1)},50);
+return;
+}
+if(ui)applyStageDetailUiState(ui);
+else{S.stageMapExpanded=true;S.stageMapAutoFit=true;S.stageMapZoom=1}
+if(!S.stageMapExpanded)S.stageMapExpanded=true;
+S.currentDetailData=pay;
+S.currentDetailType='stage';
+if(window.GgenDomination&&typeof GgenDomination.remountStageMap==='function')GgenDomination.remountStageMap();
+};
+tick(0);
+}
 function restoreStageDetailReturn(){
 const d=S.currentDetailData;
 const r=d&&d.detail_return;
 if(!r||r.type!=='stage'||!r.payload)return;
 const pay=r.payload;
+if(pay&&pay._dominationMapReturn){
+const ui=S._stageDetailUiRestore||pay._detailUi;
+if(S.currentDetailData)S.currentDetailData.detail_return=null;
+closeModal();
+_restoreDominationMapAfterDetail(pay,ui);
+return;
+}
 const mc=document.getElementById('modalContent');
 const inn=document.getElementById('detailInner');
 if(!mc||!inn)return;
@@ -14202,8 +14233,7 @@ function _stageNpcMapClickArgsFromCell(cell){
   const flashVariant=(stackCell&&reinfUnit)?'stackReinf':undefined;
   return{detailIdx,unitId,npcId,flashVariant};
 }
-function ensureStageMapNpcHoverBound(){
-  const dm=document.getElementById('detailModal');
+function _bindStageMapNpcHoverRoot(dm){
   if(!dm||dm.dataset.stageMapNpcHoverWired==='1')return;
   dm.dataset.stageMapNpcHoverWired='1';
   dm.addEventListener('pointerover',e=>{
@@ -14240,6 +14270,15 @@ function ensureStageMapNpcHoverBound(){
     /* Sticky pop has NPC Details — do not kill it on iOS rubber-band / tap micro-scroll. */
     body.addEventListener('scroll',()=>{if(!_stageNpcHoverSticky)hideStageNpcHoverPop()},{passive:true});
   }
+  const mapWrapHost=document.getElementById('detailStageMapContainer');
+  if(mapWrapHost&&mapWrapHost.dataset.npcHoverScrollBound!=='1'){
+    mapWrapHost.dataset.npcHoverScrollBound='1';
+    mapWrapHost.addEventListener('scroll',()=>{if(!_stageNpcHoverSticky)hideStageNpcHoverPop()},{passive:true,capture:true});
+  }
+}
+function ensureStageMapNpcHoverBound(){
+  _bindStageMapNpcHoverRoot(document.getElementById('detailModal'));
+  _bindStageMapNpcHoverRoot(document.getElementById('domStageMapPanel'));
   const mapWrapHost=document.getElementById('detailStageMapContainer');
   if(mapWrapHost&&mapWrapHost.dataset.npcHoverScrollBound!=='1'){
     mapWrapHost.dataset.npcHoverScrollBound='1';
@@ -14904,11 +14943,9 @@ if(scrollToNpcDetail(i-2, fv))return;
 }
 if(nid&&scrollToNpcDetailByNpcId(nid, fv))return;
 }
-function wireStageMapNpcClicks(){
-const dm=document.getElementById('detailModal');
+function _wireStageMapNpcClicksOn(dm){
 if(!dm||dm.dataset.stageMapNpcWired==='1')return;
 dm.dataset.stageMapNpcWired='1';
-ensureStageMapNpcHoverBound();
 dm.addEventListener('click',function(e){
 if(Date.now()<_stageNpcHoverOpenSuppressUntil){
   e.preventDefault();
@@ -14947,6 +14984,11 @@ if(coarse){
 hideStageNpcHoverPop();
 onStageMapUnitClick(args.detailIdx,e,args.unitId,args.npcId,args.flashVariant);
 });
+}
+function wireStageMapNpcClicks(){
+ensureStageMapNpcHoverBound();
+_wireStageMapNpcClicksOn(document.getElementById('detailModal'));
+_wireStageMapNpcClicksOn(document.getElementById('domStageMapPanel'));
 }
 function fmtN(n){return n!=null?Number(n).toLocaleString():'0'}
 

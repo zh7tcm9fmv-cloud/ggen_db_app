@@ -15076,6 +15076,7 @@ map_npc_character_skill_set_content_data = load_json(os.path.join(BASE_DIR, "m_m
 map_npc_unit_weapon_set_content_data = load_json(os.path.join(BASE_DIR, "m_map_npc_unit_weapon_set_content.json"))
 map_npc_unit_weapon_trait_set_content_data = load_json(os.path.join(BASE_DIR, "m_map_npc_unit_weapon_trait_set_content.json"))
 map_stage_group_initial_placement_data = load_json(os.path.join(BASE_DIR, "m_map_stage_group_initial_placement.json"))
+map_stage_formation_offset_set_content_data = load_json(os.path.join(BASE_DIR, "m_map_stage_formation_offset_set_content.json"))
 map_stage_condition_data = load_json(os.path.join(BASE_DIR, "m_map_stage_condition.json"))
 map_stage_event_area_data = load_json(os.path.join(BASE_DIR, "m_map_stage_event_area.json"))
 map_npc_unit_terrain_extension_data = load_json(os.path.join(BASE_DIR, "m_map_npc_unit_terrain_capability_extension.json"))
@@ -15468,7 +15469,23 @@ if map_stage_group_initial_placement_data:
         if not isinstance(item, dict): continue
         msid = normalize_id(item.get('MapStageId') or item.get('mapStageId'))
         if msid == '0': continue
-        map_stage_group_initial_placement_lookup.setdefault(msid, []).append({'battle_side_type': normalize_id(item.get('BattleSidePlacedTypeIndex') or item.get('battleSidePlacedTypeIndex')), 'x': safe_int(item.get('X'), 0), 'y': safe_int(item.get('Y'), 0), 'direction': normalize_id(item.get('DirectionTypeIndex') or item.get('directionTypeIndex'))})
+        map_stage_group_initial_placement_lookup.setdefault(msid, []).append({'battle_side_type': normalize_id(item.get('BattleSidePlacedTypeIndex') or item.get('battleSidePlacedTypeIndex')), 'x': safe_int(item.get('X'), 0), 'y': safe_int(item.get('Y'), 0), 'direction': normalize_id(item.get('DirectionTypeIndex') or item.get('directionTypeIndex')), 'formation_offset_set_id': normalize_id(item.get('MapStageFormationOffsetSetId') or item.get('mapStageFormationOffsetSetId'))})
+map_stage_formation_offset_lookup = {}
+if map_stage_formation_offset_set_content_data:
+    for item in extract_data_list(map_stage_formation_offset_set_content_data):
+        if not isinstance(item, dict):
+            continue
+        set_id = normalize_id(item.get('MapStageFormationOffsetSetId') or item.get('mapStageFormationOffsetSetId'))
+        if set_id == '0':
+            continue
+        map_stage_formation_offset_lookup.setdefault(set_id, []).append({
+            'slot': safe_int(item.get('PositionNumber') or item.get('positionNumber'), 0),
+            'dx': safe_int(item.get('OffsetX') if item.get('OffsetX') is not None else item.get('offsetX'), 0),
+            'dy': safe_int(item.get('OffsetY') if item.get('OffsetY') is not None else item.get('offsetY'), 0),
+            'direction': normalize_id(item.get('DirectionTypeIndex') or item.get('directionTypeIndex')),
+        })
+    for set_id, rows in map_stage_formation_offset_lookup.items():
+        rows.sort(key=lambda row: row.get('slot') or 0)
 _char_skill_trait_types_by_set = (
     create_char_skill_trait_types_by_set(skill_trait_set_data, skill_trait_base)
     if (skill_trait_set_data or skill_trait_base) else {}
@@ -21302,6 +21319,20 @@ def build_ally_positions(msid):
     allies = []
     for p in pl:
         bx, by, gn = p['x'], p['y'], p.get('battle_side_type', '1')
+        custom = map_stage_formation_offset_lookup.get(p.get('formation_offset_set_id') or '0') or []
+        if custom:
+            for off in custom:
+                slot = off.get('slot') or 0
+                if slot <= 0:
+                    continue
+                allies.append({
+                    'group_no': gn,
+                    'slot': slot,
+                    'x': bx + off['dx'],
+                    'y': by + off['dy'],
+                    'direction': off.get('direction') or p.get('direction'),
+                })
+            continue
         for off in get_ally_formation_offsets(p.get('direction')):
             allies.append({'group_no': gn, 'slot': off['slot'], 'x': bx + off['dx'], 'y': by + off['dy'], 'direction': p.get('direction')})
     return allies
@@ -45341,6 +45372,12 @@ def get_stage(stage_id):
             ssc_map and sm_direct and not sas and not ses and not tes and not ch and not est_er
             and not is_collaboration_stage and not is_invasion_stage
         )
+        # Domination outposts are StageTypeIndex 21; HQ waves are 22.
+        is_domination_stage = bool(
+            sm_direct and safe_int(sm_direct.get('stage_type_index'), 0) in (21, 22)
+            and not sas and not ses and not tes and not ch and not est_er
+            and not is_invasion_stage and not is_collaboration_stage and not is_chronicle_stage
+        )
         if sas:
             is_score_attack = True
             is_special_event_stage = False
@@ -45371,7 +45408,7 @@ def get_stage(stage_id):
             is_special_event_stage = False
             is_tower_event_stage = False
             is_challenge_stage = False
-        elif is_collaboration_stage or is_chronicle_stage:
+        elif is_collaboration_stage or is_chronicle_stage or is_domination_stage:
             is_score_attack = False
             is_special_event_stage = False
             is_tower_event_stage = False
@@ -45471,6 +45508,16 @@ def get_stage(stage_id):
                 'fea_difficulty_code': (inv_meta or {}).get('difficulty_code') or '',
             }
             vis = True
+        elif is_domination_stage:
+            mmeta = map_stage_meta_by_stage_id.get(stage_id, {}) if map_stage_meta_by_stage_id else {}
+            est = {
+                'stage_number': 0,
+                'stage_name_lang_id': (sm_direct or {}).get('stage_name_lang_id', '0'),
+                'display_unit_id': '0',
+                'stage_difficulty_type_index': safe_int(mmeta.get('stage_difficulty_type_index'), 1),
+                'recommended_combat_power': safe_int((sm_direct or {}).get('recommended_cp'), 0),
+            }
+            vis = True
         else:
             est = est_er
             vis = eternal_stage_content_visible(stage_id, est)
@@ -45491,7 +45538,8 @@ def get_stage(stage_id):
                         'ch' if is_challenge_stage else (
                             'collab' if is_collaboration_stage else (
                                 'ce' if is_chronicle_stage else (
-                                    'fea' if is_invasion_stage else 'er')))))))
+                                    'fea' if is_invasion_stage else (
+                                        'dom' if is_domination_stage else 'er'))))))))
         # mstage18: chronicle/E-sim first-clear from node content FirstClearRewardSetId.
         ck = f"stage_{stage_id}_{stage_master_id}_{lc}_{lr_schedule_cache_key_fragment()}{eternal_stage_list_cache_time_fragment()}_{eternal_stage_session_cache_key_fragment()}_esv{'1' if vis else '0'}_{ck_cat}_mstage30_fea_b{fea_buff_level}"
         cached = get_cached_response(ck)
@@ -45553,12 +45601,16 @@ def get_stage(stage_id):
             sname = resolve_stage_name_from_lang_m_stage(ld, est.get('stage_name_lang_id', '0'), stage_id)
             if not sname or sname.startswith('Unknown'):
                 sname = _fea_resolve_unit_name(est.get('display_unit_id'), lc) or sname
+        elif is_domination_stage:
+            sname = resolve_stage_name_from_lang_m_stage(ld, est.get('stage_name_lang_id', '0'), stage_id)
+            if not sname or str(sname).startswith('Unknown'):
+                sname = stage_id
         else:
             sname = ld.get('stage_text_map', {}).get(est.get('stage_name_lang_id', ''), '') or f"Unknown ({stage_id})"
         if (
             is_score_attack or is_special_event_stage or is_tower_event_stage
             or is_challenge_stage or is_collaboration_stage or is_chronicle_stage
-            or is_invasion_stage
+            or is_invasion_stage or is_domination_stage
         ):
             diff = get_stage_difficulty_by_type_index(est.get('stage_difficulty_type_index'), lc)
             if is_invasion_stage:
@@ -45901,7 +45953,8 @@ def get_stage(stage_id):
                         'challenge_stage' if is_challenge_stage else (
                             'collaboration_stage' if is_collaboration_stage else (
                                 'chronicle' if is_chronicle_stage else (
-                                    'fierce_enemy_assault_stage' if is_invasion_stage else 'eternal')))))))
+                                    'fierce_enemy_assault_stage' if is_invasion_stage else (
+                                        'domination' if is_domination_stage else 'eternal'))))))))
         stage_rewards = resolve_stage_rewards(
             stage_id,
             lc,

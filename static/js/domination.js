@@ -8,6 +8,9 @@
     diffId: null,
     stageId: null,
     detail: null,
+    mapStageId: null,
+    mapPayloads: null,
+    mapFetchToken: 0,
     form: null,
     pick: null,
     pickerUnit: null,
@@ -48,10 +51,15 @@
     var panel = document.getElementById('panel-stages');
     if (!panel) return null;
     var wrap = document.getElementById('dominationWrap');
-    if (wrap) return wrap;
+    if (wrap) {
+      if (!document.getElementById('domStageMapPanel')) {
+        wrap.insertAdjacentHTML('beforeend', '<div id="domStageMapPanel" class="dom-stage-map-panel" hidden><div id="domStageMapWaves" class="dom-map-waves"></div><div id="domStageMapHost"></div><div id="domStageNpcHost"></div></div>');
+      }
+      return wrap;
+    }
     wrap = document.createElement('div');
     wrap.id = 'dominationWrap';
-    wrap.innerHTML = '<div id="dominationRoot" class="dom-root"></div>';
+    wrap.innerHTML = '<div id="dominationRoot" class="dom-root"></div><div id="domStageMapPanel" class="dom-stage-map-panel" hidden><div id="domStageMapWaves" class="dom-map-waves"></div><div id="domStageMapHost"></div><div id="domStageNpcHost"></div></div>';
     var list = document.getElementById('stageListViewArea');
     if (list && list.parentNode) list.parentNode.insertBefore(wrap, list);
     else panel.appendChild(wrap);
@@ -742,6 +750,7 @@
 
   function renderBrowse() {
     clearToolbarBack();
+    clearStageMapSurface();
     if (state.rewardView) {
       renderRewards();
       return;
@@ -1141,6 +1150,38 @@
     return html;
   }
 
+  function stageMapHtml(md) {
+    var w = Number(md && md.width) || 0;
+    var h = Number(md && md.height) || 0;
+    if (!md || !md.background || w <= 0 || h <= 0) return '';
+    var html = '<div class="dom-map" style="--map-w:' + w + ';--map-h:' + h + '">';
+    html += '<img class="dom-map-bg" src="' + esc(imgUrl(md.background)) + '" alt="" loading="lazy" decoding="async">';
+    (md.units || []).forEach(function (u) {
+      var x = Number(u.x) || 0;
+      var y = Number(u.y) || 0;
+      var left = ((x + 0.5) / w) * 100;
+      var top = ((h - y - 0.5) / h) * 100;
+      var side = u.side === 'guest' || u.side === 'friendly' ? u.side : 'enemy';
+      html += '<span class="dom-map-unit dom-map-unit--' + side + '" style="left:' + left.toFixed(2) + '%;top:' + top.toFixed(2) + '%">';
+      if (u.thumb) html += '<img src="' + esc(imgUrl(u.thumb)) + '" alt="" loading="lazy" decoding="async">';
+      html += '</span>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function stageMapsHtml(st, labels) {
+    var rows = (st && st.maps) || [];
+    if (!rows.length) return '';
+    var html = '<div class="dom-detail-maps"><div class="dom-section-title">' + esc(t('sec_stage_map') || 'Stage Map') + '</div>';
+    rows.forEach(function (row) {
+      if (row && row.wave) html += '<div class="dom-map-wave">' + esc((labels && labels.wave) || 'Wave') + ' ' + esc(row.wave) + '</div>';
+      html += stageMapHtml(row && row.map);
+    });
+    html += '</div>';
+    return html;
+  }
+
   function renderDetail() {
     rememberFields();
     clearToolbarBack();
@@ -1153,10 +1194,10 @@
     var st = (state.detail && state.detail.stage) || found.stage;
     if (!state.form) state.form = emptyForm(st);
     var labels = (state.data && state.data.labels) || {};
-    var teams = (state.detail && state.detail.teams) || [];
+    var teams = ((state.detail && state.detail.teams) || []).filter(function (team) { return team && team.panel_url; });
     applySceneBg(found.diff.bg || (currentSeason() && currentSeason().bg));
     var html = backBtnHtml();
-    html += '<div class="dom-detail"><div class="dom-detail-head">';
+    html += '<div class="dom-detail"><div class="dom-detail-copy"><div class="dom-detail-head">';
     if (st.thumb) html += thumbHtml(st.thumb, st.name).replace('<img ', '<img class="dom-detail-thumb" ');
     html += '<div><h2 class="dom-hero-title">' + esc(st.name) + '</h2>';
     html += '<p class="dom-hero-sub">' + esc(st.kind === 'hq' ? state.data.hq_name : state.data.base_name) + ' · ' + esc(found.diff.name) + '</p>';
@@ -1190,11 +1231,13 @@
       html += '</div>';
     }
     html += '</div>';
+    html += '</div>';
     html += '<div class="dom-section-title">' + esc(labels.used_formation || t('tb_formation') || 'Formation') + '</div><div class="dom-teams">';
     if (!teams.length) html += '<div class="dom-empty">—</div>';
     teams.forEach(function (team) {
-      var panelPost = !!team.panel_url;
-      html += '<div class="dom-team' + (panelPost ? ' dom-team--panel' : '') + '" data-dom-team="' + esc(team.id || '') + '"><div class="dom-team-author">' + esc(team.author);
+      if (!team || !team.panel_url) return;
+      var panelPost = true;
+      html += '<div class="dom-team dom-team--panel" data-dom-team="' + esc(team.id || '') + '"><div class="dom-team-author">' + esc(team.author);
       if (state.adminUnlocked && team.id) {
         html += '<button type="button" class="dom-admin-remove" data-dom-remove="' + esc(team.id) + '">Remove</button>';
       }
@@ -1238,6 +1281,163 @@
     bindPanelFrames();
     bindAdminRemove(st);
     bindPasteOnce();
+    syncStageMapPanel(st, labels);
+  }
+
+  function mapStageIds(st) {
+    if (st && st.kind === 'hq' && st.waves && st.waves.length) {
+      return st.waves.map(function (w) { return String(w.stage_id || ''); }).filter(Boolean);
+    }
+    return st && st.id ? [String(st.id)] : [];
+  }
+
+  function stageMapHost() {
+    return document.getElementById('detailStageMapContainer') || document.getElementById('domStageMapHost');
+  }
+
+  function stageNpcHost() {
+    return document.getElementById('detailNpcContainer') || document.getElementById('domStageNpcHost');
+  }
+
+  function armStageMapHostIds(on) {
+    var host = document.getElementById(on ? 'domStageMapHost' : 'detailStageMapContainer') || document.getElementById(on ? 'detailStageMapContainer' : 'domStageMapHost');
+    var npc = document.getElementById(on ? 'domStageNpcHost' : 'detailNpcContainer') || document.getElementById(on ? 'detailNpcContainer' : 'domStageNpcHost');
+    if (host) host.id = on ? 'detailStageMapContainer' : 'domStageMapHost';
+    if (npc) npc.id = on ? 'detailNpcContainer' : 'domStageNpcHost';
+  }
+
+  function clearStageMapSurface() {
+    var panel = document.getElementById('domStageMapPanel');
+    if (panel) panel.hidden = true;
+    armStageMapHostIds(false);
+    var host = document.getElementById('domStageMapHost');
+    var npc = document.getElementById('domStageNpcHost');
+    var waves = document.getElementById('domStageMapWaves');
+    if (host) host.innerHTML = '';
+    if (npc) npc.innerHTML = '';
+    if (waves) waves.innerHTML = '';
+    if (global.S && global.S.currentDetailData && global.S.currentDetailData._dominationMapReturn) {
+      global.S.currentDetailData = null;
+      global.S.currentDetailType = null;
+      global.S.stageMapExpanded = false;
+    }
+  }
+
+  function remountStageMap() {
+    var panel = document.getElementById('domStageMapPanel');
+    if (!panel) return;
+    panel.hidden = false;
+    armStageMapHostIds(true);
+    var host = document.getElementById('detailStageMapContainer');
+    var npc = document.getElementById('detailNpcContainer');
+    var pay = state.mapPayloads && state.mapStageId ? state.mapPayloads[state.mapStageId] : null;
+    if (!host || !pay || !pay.map_data) return;
+    pay._dominationMapReturn = true;
+    if (global.S) {
+      global.S.currentDetailData = pay;
+      global.S.currentDetailType = 'stage';
+      if (!global.S.stageMapExpanded) global.S.stageMapExpanded = true;
+    }
+    if (typeof global.renderStageMapSection === 'function') host.innerHTML = global.renderStageMapSection(pay);
+    if (npc && typeof global.renderNpcDetails === 'function') {
+      npc.innerHTML = global.renderNpcDetails(pay.npc_details || [], pay.id, global.S && global.S._stageDetailUiRestore);
+    }
+    try { if (typeof global.wireStageMapNpcClicks === 'function') global.wireStageMapNpcClicks(); } catch (_) {}
+    try { if (typeof global.ensureStageMapNpcHoverBound === 'function') global.ensureStageMapNpcHoverBound(); } catch (_) {}
+    try { if (typeof global.ensureStageNpcCompactHoverBound === 'function') global.ensureStageNpcCompactHoverBound(); } catch (_) {}
+    try { if (typeof global.hideStageNpcHoverPop === 'function') global.hideStageNpcHoverPop(); } catch (_) {}
+    try { if (typeof global.syncNpcUnitConditionHighlights === 'function') global.syncNpcUnitConditionHighlights(); } catch (_) {}
+    if (global.S && global.S.stageMapExpanded && typeof global.fitStageMapToUnits === 'function') {
+      setTimeout(function () { global.fitStageMapToUnits(true); }, 80);
+    }
+  }
+
+  function paintStageMapWaves(st, labels) {
+    var wavesEl = document.getElementById('domStageMapWaves');
+    if (!wavesEl) return;
+    var ids = mapStageIds(st);
+    if (!st || st.kind !== 'hq' || ids.length < 2) {
+      wavesEl.innerHTML = '';
+      return;
+    }
+    var html = '';
+    (st.waves || []).forEach(function (w) {
+      var id = String(w.stage_id || '');
+      var on = id === String(state.mapStageId || '');
+      html += '<button type="button" class="dom-map-wave-btn' + (on ? ' active' : '') + '" data-dom-map-wave="' + esc(id) + '">' + esc((labels && labels.wave) || 'Wave') + ' ' + esc(w.wave) + '</button>';
+    });
+    wavesEl.innerHTML = html;
+    var buttons = wavesEl.querySelectorAll('[data-dom-map-wave]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function (ev) {
+        var id = ev.currentTarget.getAttribute('data-dom-map-wave');
+        if (!id || id === state.mapStageId) return;
+        state.mapStageId = id;
+        if (global.S) {
+          global.S.stageMapExpanded = true;
+          global.S.stageMapAutoFit = true;
+          global.S.stageMapZoom = 1;
+          global.S.stageMapReinforcementOnly = false;
+          global.S.stageMapEscapeLayerVisible = false;
+        }
+        paintStageMapWaves(st, labels);
+        loadStageMapPayload(id);
+      });
+    }
+  }
+
+  function loadStageMapPayload(stageId) {
+    var id = String(stageId || '');
+    var panel = document.getElementById('domStageMapPanel');
+    if (!id || !panel) return;
+    panel.hidden = false;
+    armStageMapHostIds(true);
+    var host = document.getElementById('detailStageMapContainer');
+    if (!host) return;
+    if (state.mapPayloads && state.mapPayloads[id]) {
+      remountStageMap();
+      return;
+    }
+    host.innerHTML = '<div class="dom-map-loading"><div class="spinner" aria-hidden="true"></div></div>';
+    var token = ++state.mapFetchToken;
+    fetch('/api/stage/' + encodeURIComponent(id) + '?lang=' + encodeURIComponent(lang()), { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (pay) {
+        if (token !== state.mapFetchToken || String(state.mapStageId || '') !== id) return;
+        if (!pay || !pay.map_data || !(pay.map_data.width > 0)) {
+          host.innerHTML = '';
+          return;
+        }
+        pay._dominationMapReturn = true;
+        if (!state.mapPayloads) state.mapPayloads = {};
+        state.mapPayloads[id] = pay;
+        remountStageMap();
+      })
+      .catch(function () {
+        if (token !== state.mapFetchToken) return;
+        host.innerHTML = '';
+      });
+  }
+
+  function syncStageMapPanel(st, labels) {
+    var panel = document.getElementById('domStageMapPanel');
+    if (!panel || !st) {
+      clearStageMapSurface();
+      return;
+    }
+    var ids = mapStageIds(st);
+    if (!ids.length) {
+      clearStageMapSurface();
+      return;
+    }
+    if (!state.mapStageId || ids.indexOf(String(state.mapStageId)) < 0) state.mapStageId = ids[0];
+    panel.hidden = false;
+    paintStageMapWaves(st, labels || {});
+    armStageMapHostIds(true);
+    var host = document.getElementById('detailStageMapContainer');
+    var cached = state.mapPayloads && state.mapPayloads[state.mapStageId];
+    if (cached && host && host.querySelector('.map-grid-container, .toggle-map-btn')) return;
+    loadStageMapPayload(state.mapStageId);
   }
 
   function refreshAdminStatus() {
@@ -1385,6 +1585,18 @@
   function panelFormHtml(st, labels) {
     var html = '<form class="dom-form" id="domPanelForm">';
     html += '<div class="dom-section-title">' + esc(labels.used_formation || 'Used Formation') + '</div>';
+    if (labels.panel_reference || labels.panel_sortie_reference) {
+      html += '<div class="dom-panel-refs">';
+      if (labels.panel_reference) {
+        html += '<div class="dom-panel-ref"><img src="' + esc(imgUrl(labels.panel_reference)) + '" alt="' + esc(labels.used_formation || 'Used Formation') + '" loading="lazy" decoding="async">';
+        html += '<span>' + esc(labels.used_formation || 'Used Formation') + '</span></div>';
+      }
+      if (labels.panel_sortie_reference) {
+        html += '<div class="dom-panel-ref"><img src="' + esc(imgUrl(labels.panel_sortie_reference)) + '" alt="' + esc(labels.sortie_screen || 'Sortie screen') + '" loading="lazy" decoding="async">';
+        html += '<span>' + esc(labels.sortie_screen || 'Sortie screen') + '</span></div>';
+      }
+      html += '</div>';
+    }
     html += '<label class="dom-share-file" id="domPanelDrop" tabindex="0">';
     html += '<input type="file" id="domPanelFile" accept="image/*">';
     html += '<span>' + esc(labels.panel_pick || 'Choose a screenshot or paste a copied image') + '</span>';
@@ -1983,7 +2195,13 @@
   }
 
   function openStage(stageId, push) {
-    state.stageId = String(stageId || '');
+    var nextStageId = String(stageId || '');
+    if (String(state.stageId || '') !== nextStageId) {
+      state.mapStageId = null;
+      state.mapPayloads = {};
+      state.mapFetchToken += 1;
+    }
+    state.stageId = nextStageId;
     var found = stageById(state.stageId);
     if (found) {
       state.diffId = found.diff.id;
@@ -2083,6 +2301,9 @@
     state.shareEdit = null;
     state.rewardView = null;
     state.diffId = null;
+    state.mapStageId = null;
+    state.mapPayloads = null;
+    clearStageMapSurface();
     if (typeof global.closeTbPicker === 'function') global.closeTbPicker();
     clearSceneBg();
     setActive(false);
@@ -2092,6 +2313,7 @@
     load: load,
     hide: hide,
     openStage: openStage,
+    remountStageMap: remountStageMap,
     takePick: takePick,
     cancelPick: cancelPick,
     continuePick: continuePick,

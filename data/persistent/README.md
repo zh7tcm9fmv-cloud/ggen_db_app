@@ -142,7 +142,7 @@ Local working cache: `data/persistent/domination_teams_v1.json` and `data/persis
 
 Bookmark **`/admin/domination`** and unlock there. The public stage page does not show the admin form. After unlock, **Remove** appears on that browser session only. Removal deletes the board row and the GitHub panel file. Production image views stay on jsDelivr; Railway does not send the WebP bytes.
 
-Upload guard: the browser sends only the cropped panel. The server rejects bodies over 1MB, stores a WebP under 280KB, keeps at most 40 posts per stage, and allows 24 posts per IP per day.
+Upload guard: the page shows a Used Formation reference and a Sortie screen reference. The browser crops either shot and keeps every unit card plus the supporter. A Sortie crop that cuts off a unit or the supporter is rejected. The server rejects bodies over 1MB, stores a WebP under 280KB, keeps at most 40 posts per stage, and allows 24 posts per IP per day.
 
 Path resolution matches SPI: volume path only if `GGEN_PERSISTENT_DIR` or `RAILWAY_VOLUME_MOUNT_PATH` is set; else `data/persistent/…`.
 

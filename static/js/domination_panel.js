@@ -1,4 +1,4 @@
-/* Crop the Domination stage panel (Used Formation) from an upload or paste. */
+/* Crop a Domination Used Formation panel or a full Sortie screen from an upload or paste. */
 (function (global) {
   'use strict';
 
@@ -91,7 +91,148 @@
   function panelLike(w, h) {
     if (w < 160 || h < 180) return false;
     var ratio = w / h;
-    return ratio >= 0.45 && ratio <= 1.28;
+    return ratio >= 0.45 && ratio <= 1.45;
+  }
+
+  function amberAt(data, w, x, y) {
+    var i = (y * w + x) * 4;
+    var r = data[i];
+    var g = data[i + 1];
+    var b = data[i + 2];
+    return r > 130 && g > 80 && b < 120 && r >= g - 10 && r > b + 35;
+  }
+
+  function borderXs(data, w, h, y) {
+    var xs = [];
+    var x = 1;
+    while (x < w - 1) {
+      if (amberAt(data, w, x, y)) {
+        var ok = 0;
+        var yy;
+        for (yy = Math.max(0, y - 6); yy < Math.min(h, y + 7); yy++) {
+          if (amberAt(data, w, x, yy)) ok += 1;
+        }
+        if (ok >= 6) {
+          xs.push(x);
+          x += 3;
+          continue;
+        }
+      }
+      x += 1;
+    }
+    var clusters = [];
+    xs.forEach(function (cx) {
+      if (!clusters.length || cx - clusters[clusters.length - 1][clusters[clusters.length - 1].length - 1] > 8) clusters.push([cx]);
+      else clusters[clusters.length - 1].push(cx);
+    });
+    return clusters.map(function (c) {
+      var sum = 0;
+      c.forEach(function (v) { sum += v; });
+      return Math.round(sum / c.length);
+    });
+  }
+
+  function cardColumns(data, w, h) {
+    var votes = {};
+    [0.22, 0.26, 0.30, 0.34, 0.38, 0.42].forEach(function (yf) {
+      var y = Math.min(h - 2, Math.max(1, Math.round(h * yf)));
+      borderXs(data, w, h, y).forEach(function (x) {
+        var key = String(Math.round(x / 6));
+        if (!votes[key]) votes[key] = [];
+        votes[key].push(x);
+      });
+    });
+    var xs = Object.keys(votes).map(function (key) {
+      var vals = votes[key];
+      if (vals.length < 2) return null;
+      var sum = 0;
+      vals.forEach(function (v) { sum += v; });
+      return sum / vals.length;
+    }).filter(function (v) { return v != null; }).sort(function (a, b) { return a - b; });
+    var best = [];
+    var i, j, k;
+    for (i = 0; i < xs.length; i++) {
+      for (j = i + 1; j < xs.length; j++) {
+        var gap = xs[j] - xs[i];
+        if (gap < w * 0.08 || gap > w * 0.28) continue;
+        var run = [xs[i], xs[j]];
+        var expect = xs[j] + gap;
+        for (k = j + 1; k < xs.length; k++) {
+          if (Math.abs(xs[k] - expect) <= gap * 0.22) {
+            run.push(xs[k]);
+            expect = xs[k] + gap;
+          } else if (xs[k] > expect + gap * 0.22) {
+            break;
+          }
+        }
+        if (run.length > best.length) best = run;
+      }
+    }
+    return best;
+  }
+
+  function findSortie(shot) {
+    var w = shot.canvas.width;
+    var h = shot.canvas.height;
+    var data = shot.ctx.getImageData(0, 0, w, h).data;
+    var cols = cardColumns(data, w, h);
+    if (cols.length < 5) return null;
+    var gap = (cols[cols.length - 1] - cols[0]) / (cols.length - 1);
+    var cardW = gap * 0.92;
+    if (cols[0] < 4 || cols[cols.length - 1] + cardW > w - 2) return null;
+    var left = Math.max(0, cols[0] - gap * 0.18);
+    var right = Math.min(w, cols[cols.length - 1] + cardW + gap * 0.14);
+    var cardTop = -1;
+    var x = Math.max(0, Math.min(w - 1, Math.round(cols[0])));
+    var y;
+    for (y = 0; y < h; y++) {
+      if (amberAt(data, w, x, y)) {
+        cardTop = y;
+        break;
+      }
+    }
+    if (cardTop < 0) return null;
+    var sx0 = w;
+    var sy0 = h;
+    var sx1 = -1;
+    var sy1 = -1;
+    var yy, xx;
+    for (yy = Math.floor(h * 0.58); yy < h - 1; yy += 2) {
+      for (xx = 0; xx < Math.floor(w * 0.62); xx += 2) {
+        if (!amberAt(data, w, xx, yy)) continue;
+        if (xx < sx0) sx0 = xx;
+        if (yy < sy0) sy0 = yy;
+        if (xx > sx1) sx1 = xx;
+        if (yy > sy1) sy1 = yy;
+      }
+    }
+    if (sx1 < 0 || sy1 >= h - 2 || sx0 <= 1) return null;
+    var top = Math.max(0, cardTop - Math.round(h * 0.08));
+    var botPad = Math.max(Math.round(h * 0.08), Math.round(cardW * 0.62));
+    var bot = Math.min(h, sy1 + botPad);
+    if (h - bot <= Math.max(8, Math.round(h * 0.06))) bot = h;
+    if (bot - top < h * 0.42) return null;
+    if (!panelLike(right - left, bot - top) && (right - left) / Math.max(1, bot - top) > 1.45) return null;
+    var inv = 1 / shot.scale;
+    return {
+      x: Math.round(left * inv),
+      y: Math.round(top * inv),
+      w: Math.round((right - left) * inv),
+      h: Math.round((bot - top) * inv),
+      already: false,
+      sortie: true,
+    };
+  }
+
+  function looksCompleteSortie(canvas) {
+    var shot = {
+      canvas: canvas,
+      ctx: canvas.getContext('2d', { willReadFrequently: true }),
+      scale: 1,
+      srcW: canvas.width,
+      srcH: canvas.height,
+    };
+    return !!findSortie(shot);
   }
 
   function findPanel(shot) {
@@ -143,6 +284,33 @@
     return !!(blob && blob.size > 32 && String(blob.type || type).indexOf(type) === 0);
   }
 
+  function darkFraction(data, w, h, y0, y1) {
+    var dark = 0;
+    var total = 0;
+    var stepX = Math.max(1, Math.floor(w / 80));
+    var stepY = Math.max(1, Math.floor((y1 - y0) / 48));
+    var y, x;
+    for (y = y0; y < y1; y += stepY) {
+      for (x = 0; x < w; x += stepX) {
+        if (lumAt(data, w, x, y) < 48) dark += 1;
+        total += 1;
+      }
+    }
+    return dark / Math.max(1, total);
+  }
+
+  function looksUsedFormation(canvas) {
+    var w = canvas.width;
+    var h = canvas.height;
+    if (w < 8 || h < 8) return false;
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
+    var data = ctx.getImageData(0, 0, w, h).data;
+    var dark = darkFraction(data, w, h, 0, h);
+    var low = darkFraction(data, w, h, Math.floor(h / 2), h);
+    var mid = darkFraction(data, w, h, Math.floor(h * 0.22), Math.floor(h * 0.54));
+    return dark >= 0.28 && low >= 0.32 && mid >= 0.22;
+  }
+
   function cropToBlob(img, box) {
     var maxW = 640;
     var scale = box.w > maxW ? maxW / box.w : 1;
@@ -151,6 +319,7 @@
     c.height = Math.max(1, Math.round(box.h * scale));
     var ctx = c.getContext('2d');
     ctx.drawImage(img, box.x, box.y, box.w, box.h, 0, 0, c.width, c.height);
+    if (!looksUsedFormation(c) && !looksCompleteSortie(c)) throw new Error('panel_missing');
     return blobOf(c, 'image/webp', 0.84).then(function (webp) {
       if (usableBlob(webp, 'image/webp') && webp.size <= 90000) {
         return { blob: webp, width: c.width, height: c.height, type: 'image/webp' };
@@ -176,6 +345,8 @@
     return loadImage(file).then(function (img) {
       var shot = canvasOf(img);
       var box = findPanel(shot);
+      var sortie = findSortie(shot);
+      if (sortie) box = sortie;
       if (!box) throw new Error('panel_missing');
       return cropToBlob(img, box).then(function (out) {
         out.box = box;

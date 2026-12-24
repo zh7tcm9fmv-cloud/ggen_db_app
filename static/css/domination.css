@@ -82,9 +82,20 @@ html[data-ui-lang="HR"] .dom-hero-sub--season{font-size:.9rem;line-height:1.3}
 .dom-card-body{padding:8px 10px 10px}
 .dom-card-name{font-weight:600;color:var(--text-primary)}
 .dom-card-meta{color:var(--text-secondary);font-size:.82rem;margin-top:2px}
-.dom-detail{border:1px solid var(--border-color);border-radius:var(--radius-md);background:rgba(8,14,28,.78);padding:12px;margin-bottom:14px}
+.dom-detail{display:block;border:1px solid var(--border-color);border-radius:var(--radius-md);background:rgba(8,14,28,.78);padding:12px;margin-bottom:14px}
+.dom-detail-copy{min-width:0}
 .dom-detail-head{display:flex;gap:12px;align-items:flex-start}
 .dom-detail-thumb{width:180px;max-width:40%;border-radius:var(--radius-sm);object-fit:cover}
+.dom-stage-map-panel{margin:0 0 14px;padding:12px;border:1px solid var(--border-color);border-radius:var(--radius-md);background:rgba(8,14,28,.78)}
+.dom-stage-map-panel[hidden]{display:none}
+.dom-map-waves{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.dom-map-wave-btn{border:1px solid var(--border-color);background:var(--bg-secondary);color:var(--text-secondary);border-radius:var(--radius-sm);padding:6px 12px;cursor:pointer}
+.dom-map-wave-btn.active{border-color:var(--accent-cyan);color:var(--accent-cyan);box-shadow:0 0 0 1px var(--accent-cyan)}
+.dom-map-loading{display:flex;justify-content:center;padding:28px 0}
+.dom-panel-refs{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 10px}
+.dom-panel-ref{display:flex;align-items:flex-end;gap:10px;margin:0}
+.dom-panel-ref img{display:block;width:min(100%,220px);height:auto;border:1px solid var(--border-color);border-radius:var(--radius-sm);background:rgba(8,14,28,.72)}
+.dom-panel-ref span{color:var(--text-secondary);font-size:.85rem}
 .dom-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;border:1px solid var(--border-color);background:rgba(8,14,28,.72);color:var(--text-primary);border-radius:var(--radius-sm);padding:6px 12px 6px 8px;cursor:pointer}
 #panel-stages.domination-active .list-toolbar-right--stages{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;margin-left:0;width:auto}
 #panel-stages.domination-active .list-toolbar-right--stages .dom-back{margin:0}
