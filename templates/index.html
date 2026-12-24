@@ -206,6 +206,34 @@ html.ny2027-skip #ny2027Landing,html.ny2027-dismissed #ny2027Landing{display:non
       if(domStage){
         window.__GGEN_DOM_BOOT__.stageId=domStage[1];
         window.__GGEN_DOM_BOOT__.stage=fetch('/api/domination/stage/'+encodeURIComponent(domStage[1])+'?lang='+encodeURIComponent(l),{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
+        window.__GGEN_DOM_BOOT__.owned=window.__GGEN_DOM_BOOT__.stage.then(function(d){
+          var teams=(d&&d.teams)||[];
+          var store={};
+          try{ store=JSON.parse(localStorage.getItem('ggen_dom_author_v1')||'{}')||{}; }catch(_){}
+          var authors=[], seen={};
+          for(var i=0;i<teams.length;i++){
+            var name=String((teams[i]&&teams[i].author)||'').trim();
+            var key=name.toLowerCase();
+            if(!name||seen[key]) continue;
+            seen[key]=1;
+            authors.push({author:name,author_token:String((store&&store[key])||'')});
+          }
+          if(!authors.length) return {ok:true,d:{ids:[]}};
+          return fetch('/api/domination/author/owned',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({authors:authors})}).then(function(r){return r.json().then(function(body){return {ok:r.ok,d:body};});});
+        }).catch(function(){return {ok:false,d:null};});
+      }else{
+        var domAuthor='';
+        try{ domAuthor=String(new URLSearchParams(location.search||'').get('author')||'').trim(); }catch(_){}
+        if(domAuthor){
+          var domTok='';
+          try{
+            var domStore=JSON.parse(localStorage.getItem('ggen_dom_author_v1')||'{}')||{};
+            domTok=String(domStore[domAuthor.toLowerCase()]||'');
+          }catch(_){}
+          window.__GGEN_DOM_BOOT__.authorName=domAuthor;
+          window.__GGEN_DOM_BOOT__.author=fetch('/api/domination/author?name='+encodeURIComponent(domAuthor)+'&lang='+encodeURIComponent(l),{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});}).catch(function(){return {ok:false,d:null};});
+          window.__GGEN_DOM_BOOT__.owned=fetch('/api/domination/author/owned',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({author:domAuthor,author_token:domTok})}).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});}).catch(function(){return {ok:false,d:null};});
+        }
       }
       try{
         var domCss=document.createElement('link');

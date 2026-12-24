@@ -42,6 +42,7 @@
             setMsg('Unlock failed', 'error');
             return;
           }
+          try { localStorage.setItem('ggen_dom_admin_v1', '1'); } catch (_) {}
           render({ configured: true, unlocked: true });
         })
         .catch(function () { setMsg('Unlock failed', 'error'); });
@@ -50,7 +51,13 @@
 
   fetch('/api/domination/admin/status', { credentials: 'same-origin', cache: 'no-store' })
     .then(function (r) { return r.json(); })
-    .then(render)
+    .then(function (state) {
+      try {
+        if (state && state.unlocked) localStorage.setItem('ggen_dom_admin_v1', '1');
+        else localStorage.removeItem('ggen_dom_admin_v1');
+      } catch (_) {}
+      render(state);
+    })
     .catch(function () {
       root.innerHTML = '<p class="muted">Could not load admin status.</p>';
     });

@@ -338,6 +338,13 @@ _FORMATION_LIST_LABELS = {
     'TW': {'formation_list': '編制一覽', 'formation_list_by_stage': '依關卡'},
 }
 
+def _panel_labels(lc: str) -> Dict[str, str]:
+    key = str(lc or 'EN').strip().upper()
+    out = dict(_PANEL_LABELS['EN'])
+    out.update(_PANEL_LABELS.get(key) or {})
+    return out
+
+
 # TextAsset domination.stage_select.title_used_group_formation. JA/HK/HR were not in the extract.
 # Name: TextAsset common.filter_name (EN/TW). JA help uses 名前.
 _PANEL_LABELS = {
@@ -356,6 +363,7 @@ _PANEL_LABELS = {
         'author_diff_uploads': 'Uploads at this difficulty',
         'delete_post': 'Delete',
         'delete_confirm': 'Delete this screenshot?',
+        'delete_busy': 'Deleting…',
         'name_taken': 'That name is already used',
         'note_save': 'Save',
         'note_cancel': 'Cancel',
@@ -601,7 +609,7 @@ def build_catalog(lc: str) -> Dict[str, Any]:
             'supporter': _browse_label(lc, 'supporter'),
             **form,
             **(_FORMATION_LIST_LABELS.get(str(lc or 'EN').upper()) or _FORMATION_LIST_LABELS['EN']),
-            **(_PANEL_LABELS.get(str(lc or 'EN').upper()) or _PANEL_LABELS['EN']),
+            **_panel_labels(lc),
             'panel_reference': _panel_reference_url(),
             'panel_sortie_reference': _sortie_reference_url(),
             'boss_panel_refs': _boss_reference_urls(),
@@ -2341,10 +2349,21 @@ def remove_team(team_id: str) -> Tuple[bool, Optional[str], int]:
                 if raw:
                     _save_panel_file(panel_id, raw)
             return False, 'save_failed', 500
-        for panel_id in panel_ids:
-            if panel_id:
-                _github_delete_file(_panel_github_path(panel_id), f'chore: remove domination panel {panel_id}')
+        pending = [panel_id for panel_id in panel_ids if panel_id]
+        if pending:
+            threading.Thread(
+                target=_delete_github_panels,
+                args=(pending,),
+                daemon=True,
+                name='domination-panel-gh-delete',
+            ).start()
     return True, None, 200
+
+
+def _delete_github_panels(panel_ids: List[str]) -> None:
+    for panel_id in panel_ids:
+        if panel_id:
+            _github_delete_file(_panel_github_path(panel_id), f'chore: remove domination panel {panel_id}')
 
 
 def _author_may_manage(data: Dict[str, Any], author: str, author_token: str, ip: Optional[str]) -> bool:

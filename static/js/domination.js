@@ -1903,11 +1903,25 @@
     loadStageMapPayload(state.mapStageId);
   }
 
+  var ADMIN_STORE = 'ggen_dom_admin_v1';
+
+  function adminHinted() {
+    try { return localStorage.getItem(ADMIN_STORE) === '1'; } catch (_) { return false; }
+  }
+
   function refreshAdminStatus() {
+    if (!adminHinted()) {
+      state.adminUnlocked = false;
+      return Promise.resolve();
+    }
     return fetch('/api/domination/admin/status', { credentials: 'same-origin', cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         state.adminUnlocked = !!(d && d.unlocked);
+        try {
+          if (state.adminUnlocked) localStorage.setItem(ADMIN_STORE, '1');
+          else localStorage.removeItem(ADMIN_STORE);
+        } catch (_) {}
       })
       .catch(function () {
         state.adminUnlocked = false;
@@ -2056,12 +2070,21 @@
     var buttons = document.querySelectorAll('[data-dom-delete]');
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].addEventListener('click', function (ev) {
-        var id = ev.currentTarget.getAttribute('data-dom-delete');
-        var authorName = ev.currentTarget.getAttribute('data-dom-author-name') || state.authorName || '';
-        if (!id || !window.confirm(labels.delete_confirm || 'Delete this screenshot?')) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        var btn = ev.currentTarget;
+        var id = btn.getAttribute('data-dom-delete');
+        var authorName = btn.getAttribute('data-dom-author-name') || state.authorName || '';
+        if (!id || btn.disabled) return;
+        if (!window.confirm(labels.delete_confirm || 'Delete this screenshot?')) return;
+        btn.disabled = true;
+        btn.textContent = labels.delete_busy || 'Deleting…';
+        var card = btn.closest ? btn.closest('.dom-team') : null;
+        if (card) card.setAttribute('data-dom-deleting', '1');
         fetch('/api/domination/teams/delete', {
           method: 'POST',
           credentials: 'same-origin',
+          cache: 'no-store',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             id: id,
@@ -2071,11 +2094,21 @@
         }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
           .then(function (res) {
             if (!res.ok) {
+              if (card) card.removeAttribute('data-dom-deleting');
+              btn.disabled = false;
+              btn.textContent = labels.delete_post || 'Delete';
               window.alert((res.d && res.d.error) || 'Delete failed');
               return;
             }
             forgetDeleteToken(id);
+            if (card && card.parentNode) card.parentNode.removeChild(card);
             if (typeof after === 'function') return after();
+          })
+          .catch(function () {
+            if (card) card.removeAttribute('data-dom-deleting');
+            btn.disabled = false;
+            btn.textContent = labels.delete_post || 'Delete';
+            window.alert('Delete failed');
           });
       });
     }
@@ -2095,18 +2128,30 @@
     state.authorName = name;
     syncAuthorPath(name, !!push);
     renderAuthor();
-    return Promise.all([
-      fetch('/api/domination/author?name=' + encodeURIComponent(name) + '&lang=' + encodeURIComponent(lang()), { cache: 'no-store' })
-        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); }),
-      refreshAdminStatus(),
-    ])
+    var boot = global.__GGEN_DOM_BOOT__;
+    var authorReq = (boot && boot.author && boot.authorName === name && boot.lang === lang())
+      ? boot.author
+      : fetch('/api/domination/author?name=' + encodeURIComponent(name) + '&lang=' + encodeURIComponent(lang()), { cache: 'no-store' })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); });
+    var ownedReq = (boot && boot.owned && boot.authorName === name)
+      ? boot.owned.then(function (res) {
+        rememberOwnedIds((res && res.ok && res.d && res.d.ids) || [], true);
+      })
+      : refreshOwnedPosts(name);
+    if (boot && boot.authorName === name) {
+      boot.author = null;
+      boot.owned = null;
+    }
+    var adminReq = refreshAdminStatus();
+    return Promise.all([authorReq, ownedReq])
       .then(function (pair) {
         var res = pair[0];
         if (state.authorName !== name) return;
         state.authorPosts = (res.ok && res.d && res.d.posts) ? res.d.posts : [];
         if (res.ok && res.d && res.d.author) state.authorName = res.d.author;
-        return refreshOwnedPosts(state.authorName).then(function () {
-          if (state.authorName !== name && state.authorName !== ((res.d && res.d.author) || '')) return;
+        renderAuthor();
+        return adminReq.then(function () {
+          if (state.authorName !== name || !state.adminUnlocked) return;
           renderAuthor();
         });
       })
@@ -3058,6 +3103,9 @@
       state.diffId = found.diff.id;
       state.stageId = found.stage.id;
     }
+    if (!state.detail || String((state.detail.stage && state.detail.stage.id) || '') !== String(state.stageId || '')) {
+      state.detail = null;
+    }
     if (!state.form || !found || (state.form && found && state.stageId !== (state.detail && state.detail.stage && state.detail.stage.id))) {
       if (found) state.form = emptyForm(found.stage);
       clearPanelPreview();
@@ -3066,20 +3114,35 @@
     syncPath(state.stageId, !!push);
     renderDetail();
     var boot = global.__GGEN_DOM_BOOT__;
-    var stageReq = (boot && boot.stage && String(boot.stageId || '') === String(state.stageId) && boot.lang === lang())
+    var bootMatch = !!(boot && String(boot.stageId || '') === String(state.stageId) && boot.lang === lang());
+    var stageReq = (bootMatch && boot.stage)
       ? boot.stage
       : fetch('/api/domination/stage/' + encodeURIComponent(state.stageId) + '?lang=' + encodeURIComponent(lang()), { cache: 'no-store' })
         .then(function (r) { return r.json(); });
+    var bootOwned = (bootMatch && boot.owned) ? boot.owned : null;
     if (boot && boot.stage) boot.stage = null;
-    return Promise.all([stageReq, refreshAdminStatus()])
-      .then(function (pair) {
-        var d = pair[0];
+    if (boot && boot.owned && bootMatch) boot.owned = null;
+    var adminReq = refreshAdminStatus();
+    return stageReq
+      .then(function (d) {
         if (d && d.stage) {
           state.detail = d;
-          renderDetail();
-          return refreshOwnedForTeams(d.teams || []).then(function () {
+          var ownedReq = bootOwned
+            ? Promise.resolve(bootOwned).then(function (res) {
+              if (res && res.ok) {
+                rememberOwnedIds((res.d && res.d.ids) || [], true);
+                return;
+              }
+              return refreshOwnedForTeams(d.teams || []);
+            })
+            : refreshOwnedForTeams(d.teams || []);
+          return ownedReq.then(function () {
             if (String(state.stageId || '') !== String(d.stage.id || state.stageId || '')) return;
             renderDetail();
+            return adminReq.then(function () {
+              if (String(state.stageId || '') !== String(d.stage.id || state.stageId || '')) return;
+              if (state.adminUnlocked) renderDetail();
+            });
           });
         }
       });
@@ -3111,6 +3174,9 @@
     return catalogInflight;
   }
 
+  var loadInflight = null;
+  var loadInflightKey = '';
+
   function load(opts) {
     opts = opts || {};
     setActive(true);
@@ -3127,10 +3193,13 @@
       if (m) stageFromPath = m[1];
     }
     var authorFromPath = stageFromPath ? '' : (opts.author || authorFromLocation());
+    var loadKey = wantLang + '|' + (stageFromPath || '') + '|' + (authorFromPath || '');
+    if (loadInflight && loadInflightKey === loadKey) return loadInflight;
     var ready = state.data && state.lang === wantLang
       ? Promise.resolve(state.data)
       : catalogPromise(wantLang);
-    return ready.then(function () {
+    loadInflightKey = loadKey;
+    loadInflight = ready.then(function () {
       if (stageFromPath) return openStage(stageFromPath, false);
       if (authorFromPath) return openAuthor(authorFromPath, false);
       state.stageId = null;
@@ -3141,7 +3210,14 @@
     }).catch(function (e) {
       var root = document.getElementById('dominationRoot');
       if (root) root.innerHTML = '<div class="dom-empty">' + esc(String(e && e.message || e)) + '</div>';
+    }).then(function (v) {
+      if (loadInflightKey === loadKey) {
+        loadInflight = null;
+        loadInflightKey = '';
+      }
+      return v;
     });
+    return loadInflight;
   }
 
   function cancelPick() {
