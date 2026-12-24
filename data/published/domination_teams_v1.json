@@ -737,6 +737,23 @@
       "id": "dbe3b404886bc4c3",
       "created_at": "2026-12-24T07:01:12Z",
       "_author_token": "OKSjocm2xzlX9N0fWA5xId24I55xCTii"
+    },
+    "8ce82177ba51828c": {
+      "stage_id": "93010301",
+      "author": "MNT Mint Pepper",
+      "note": "SSP Lv. 100 - 1/4",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "8ce82177ba51828c",
+      "delete_hash": "67123dde578c0d78c853aaf6a89bcadeccbd1735415a3511d3e6cab6dc2fe4a8",
+      "id": "8ce82177ba51828c",
+      "created_at": "2026-12-24T07:03:58Z",
+      "_author_token": "L2suYJNtaBjQfZsUurl-Kg2F2bNeh2ed"
     }
   },
   "by_ip": {
@@ -811,6 +828,9 @@
     ],
     "ip_eba4cfd660528793df1e0cd6": [
       "2026-12-24T00:00:00Z"
+    ],
+    "ip_047238f8786b4168da977935": [
+      "2026-12-24T00:00:00Z"
     ]
   },
   "removed": {
@@ -821,6 +841,7 @@
     "b905b5570125672b": "2026-12-24T06:33:03Z"
   },
   "name_claims": {
-    "louetin": "4208afdc14827a3eaa1b78fc490753bc632d55d2afa486df44530de9d94bb4a7"
+    "louetin": "4208afdc14827a3eaa1b78fc490753bc632d55d2afa486df44530de9d94bb4a7",
+    "mnt mint pepper": "5903fb669a27b2e71d18cdde43686bc2efdbca207002f3caf4058b477879fdd2"
   }
 }
