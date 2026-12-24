@@ -4658,6 +4658,25 @@ function mlCalcCpInputsLocked(){return mlCalcBoardFullyFilled()&&mlCalcRematchCo
 function mlSyncCalcCpInputsLock(){const root=document.getElementById('mlCalcRoot');if(!root)return;const locked=mlCalcCpInputsLocked();root.classList.toggle('is-cp-locked',locked);root.querySelectorAll('[data-ml-cp]').forEach(function(inp){inp.readOnly=locked;inp.setAttribute('aria-readonly',locked?'true':'false');if(locked)inp.blur()})}
 function mlSetCalcRematchCount(n){const v=Math.max(0,Math.min(5,Math.floor(Number(n)||0)));S._mlCalcRematchLeft=v;mlPaintCalcRematch();mlRefreshCalcRoi();try{mlPersistCalcBoard()}catch(_){}}
 const ML_CALC_BOARD_KEY='ggen_ml_calc_board_v1';
+function mlReadCalcBoardRaw(){
+let raw='';
+try{raw=localStorage.getItem(ML_CALC_BOARD_KEY)||''}catch(_){raw=''}
+if(raw)return raw;
+try{raw=sessionStorage.getItem(ML_CALC_BOARD_KEY)||''}catch(_){raw=''}
+return raw;
+}
+function mlClearCalcBoardStore(){
+try{localStorage.removeItem(ML_CALC_BOARD_KEY)}catch(_){}
+try{sessionStorage.removeItem(ML_CALC_BOARD_KEY)}catch(_){}
+}
+function mlWriteCalcBoardRaw(raw){
+try{
+localStorage.setItem(ML_CALC_BOARD_KEY,raw);
+try{sessionStorage.removeItem(ML_CALC_BOARD_KEY)}catch(_){}
+return;
+}catch(_){}
+try{sessionStorage.setItem(ML_CALC_BOARD_KEY,raw)}catch(_){}
+}
 function mlPersistCalcBoard(){
 try{
 const root=document.getElementById('mlCalcRoot');
@@ -4669,15 +4688,15 @@ const cp=inp?mlParseCpInput(inp.value):0;
 cps.push(cp);
 committed.push(inp?Math.floor(Number(inp.dataset.mlCpCommitted)||0):0);
 }
-if(!cps.some(function(c){return c>0})){sessionStorage.removeItem(ML_CALC_BOARD_KEY);return}
-sessionStorage.setItem(ML_CALC_BOARD_KEY,JSON.stringify({v:1,cps:cps,committed:committed,rematch:mlCalcRematchCount(),armed:!!S._mlCalcRematchArmed}));
+if(!cps.some(function(c){return c>0})){mlClearCalcBoardStore();return}
+mlWriteCalcBoardRaw(JSON.stringify({v:1,cps:cps,committed:committed,rematch:mlCalcRematchCount(),armed:!!S._mlCalcRematchArmed}));
 }catch(_){}
 }
 function mlRestoreCalcBoard(){
 try{
 const root=document.getElementById('mlCalcRoot');
 if(!root)return false;
-const raw=sessionStorage.getItem(ML_CALC_BOARD_KEY);
+const raw=mlReadCalcBoardRaw();
 if(!raw)return false;
 const pack=JSON.parse(raw);
 if(!pack||pack.v!==1||!Array.isArray(pack.cps))return false;
@@ -4701,6 +4720,7 @@ S._mlCalcRematchArmed=!!pack.armed||pack.cps.filter(function(c){return(c|0)>0}).
 try{mlPaintCalcRematch()}catch(_){};
 try{mlRefreshCalcTotal()}catch(_){};
 try{mlRefreshCalcRoi()}catch(_){};
+try{mlPersistCalcBoard()}catch(_){};
 return true;
 }catch(_){return false}
 }
