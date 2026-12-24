@@ -1098,6 +1098,40 @@
       "id": "32cc174e7ea442e8",
       "created_at": "2026-12-24T09:39:26Z",
       "ip_hash": "ip_447c1a77665b7603fd075514"
+    },
+    "e6c130cd25146b35": {
+      "stage_id": "93010304",
+      "author": "Satia",
+      "note": "all sp",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "e6c130cd25146b35",
+      "delete_hash": "6b758c3b4deadc3be0e978e26ebdc37fcb192f215df4756b8ec8fa83146f2116",
+      "id": "e6c130cd25146b35",
+      "created_at": "2026-12-24T09:40:26Z",
+      "ip_hash": "ip_447c1a77665b7603fd075514"
+    },
+    "a240ce5ed26d0949": {
+      "stage_id": "93010302",
+      "author": "Satia",
+      "note": "sp- 2, 5 from left to right",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "a240ce5ed26d0949",
+      "delete_hash": "5076652224f495446d7422b80802cdeb4f3203aefcfc0c430ba8a546d01c6a4a",
+      "id": "a240ce5ed26d0949",
+      "created_at": "2026-12-24T09:41:55Z",
+      "ip_hash": "ip_447c1a77665b7603fd075514"
     }
   },
   "by_ip": {
@@ -1196,6 +1230,8 @@
       "2026-12-24T00:00:00Z"
     ],
     "ip_447c1a77665b7603fd075514": [
+      "2026-12-24T00:00:00Z",
+      "2026-12-24T00:00:00Z",
       "2026-12-24T00:00:00Z"
     ]
   },
