@@ -3,7 +3,7 @@
 #panel-stages.domination-active .pagination-bar-wrap .pagination,
 #panel-stages.domination-active #stagePerPage{display:none!important}
 #panel-stages.domination-active .pagination-bar-main{display:none!important}
-#panel-stages.domination-active .pagination-bar-wrap{margin-top:64px}
+#panel-stages.domination-active .pagination-bar-wrap{display:none}
 body.dom-picker-open #panel-stages .pagination-footer-links{visibility:hidden}
 #dominationWrap{display:none;padding:8px 0 24px}
 #panel-stages.domination-active #dominationWrap{display:block}
@@ -17,12 +17,12 @@ main.main-content.domination-bg-on{
 #panel-stages.domination-active,
 #panel-stages.domination-active #dominationWrap,
 #dominationRoot{background:transparent}
-.dom-hero{position:relative;overflow:hidden;width:min(100%,630px);margin:0 auto 14px;border:1px solid var(--border-color);border-radius:var(--radius-md);background:rgba(8,14,28,.42)}
-.dom-hero-banner{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0;image-rendering:auto}
-.dom-hero-body{display:flex;gap:12px;align-items:center;justify-content:center;padding:10px 14px;text-align:center}
+.dom-hero{position:relative;overflow:visible;width:min(100%,630px);margin:0 auto 14px;border:1px solid var(--border-color);border-radius:var(--radius-md);background:rgba(8,14,28,.42)}
+.dom-hero-banner{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0;image-rendering:auto;border-radius:var(--radius-md) var(--radius-md) 0 0}
+.dom-hero-body{position:relative;display:flex;gap:12px;align-items:center;justify-content:center;padding:10px 48px;text-align:center}
 .dom-hero-body > div{text-align:center}
-.dom-hero-title{margin:0;font-size:1.15rem;color:var(--text-primary)}
-.dom-hero-sub{margin:4px 0 0;color:var(--text-secondary);font-size:.9rem}
+.dom-hero-title{margin:0;font-size:28px;color:var(--text-primary)}
+.dom-hero-sub{margin:4px 0 0;color:var(--text-secondary);font-size:18px}
 .dom-hero-title--season,.dom-hero-sub--season{font-family:Teko,var(--font-body);font-weight:600;letter-spacing:.04em;line-height:1}
 .dom-hero-title--season{font-size:28px;color:var(--text-primary)}
 .dom-hero-sub--season{margin-top:2px;font-size:20px;color:var(--text-secondary)}
@@ -50,9 +50,157 @@ html[data-ui-lang="TW"] .dom-hero-sub--season,
 html[data-ui-lang="HK"] .dom-hero-sub--season,
 html[data-ui-lang="KR"] .dom-hero-sub--season,
 html[data-ui-lang="HR"] .dom-hero-sub--season{font-size:.9rem;line-height:1.3}
+#dominationRoot .dom-hero-title,
+#dominationRoot .dom-hero-sub,
+#dominationRoot .dom-section-title,
+#dominationRoot .dom-card-name,
+#dominationRoot .dom-panel-ref figcaption,
+#dominationRoot .dom-reward-head,
+#dominationRoot .dom-reward-tabs .dom-diff-btn,
+#domStageMapPopup .section-title,
+#domStageMapPopup .stage-npc-summary-title{font-family:Teko,var(--font-body);font-weight:600;letter-spacing:.04em;line-height:1.05}
+#domStageMapPopup .section-title{font-size:22px}
+#domStageMapPopup .stage-npc-summary-title{font-size:20px}
+html[data-ui-lang="JA"] #dominationRoot .dom-hero-title,
+html[data-ui-lang="JP"] #dominationRoot .dom-hero-title,
+html[data-ui-lang="TW"] #dominationRoot .dom-hero-title,
+html[data-ui-lang="HK"] #dominationRoot .dom-hero-title,
+html[data-ui-lang="KR"] #dominationRoot .dom-hero-title,
+html[data-ui-lang="HR"] #dominationRoot .dom-hero-title,
+html[data-ui-lang="JA"] #dominationRoot .dom-hero-sub,
+html[data-ui-lang="JP"] #dominationRoot .dom-hero-sub,
+html[data-ui-lang="TW"] #dominationRoot .dom-hero-sub,
+html[data-ui-lang="HK"] #dominationRoot .dom-hero-sub,
+html[data-ui-lang="KR"] #dominationRoot .dom-hero-sub,
+html[data-ui-lang="HR"] #dominationRoot .dom-hero-sub,
+html[data-ui-lang="JA"] #dominationRoot .dom-section-title,
+html[data-ui-lang="JP"] #dominationRoot .dom-section-title,
+html[data-ui-lang="TW"] #dominationRoot .dom-section-title,
+html[data-ui-lang="HK"] #dominationRoot .dom-section-title,
+html[data-ui-lang="KR"] #dominationRoot .dom-section-title,
+html[data-ui-lang="HR"] #dominationRoot .dom-section-title,
+html[data-ui-lang="JA"] #dominationRoot .dom-card-name,
+html[data-ui-lang="JP"] #dominationRoot .dom-card-name,
+html[data-ui-lang="TW"] #dominationRoot .dom-card-name,
+html[data-ui-lang="HK"] #dominationRoot .dom-card-name,
+html[data-ui-lang="KR"] #dominationRoot .dom-card-name,
+html[data-ui-lang="HR"] #dominationRoot .dom-card-name,
+html[data-ui-lang="JA"] #dominationRoot .dom-panel-ref figcaption,
+html[data-ui-lang="JP"] #dominationRoot .dom-panel-ref figcaption,
+html[data-ui-lang="TW"] #dominationRoot .dom-panel-ref figcaption,
+html[data-ui-lang="HK"] #dominationRoot .dom-panel-ref figcaption,
+html[data-ui-lang="KR"] #dominationRoot .dom-panel-ref figcaption,
+html[data-ui-lang="HR"] #dominationRoot .dom-panel-ref figcaption,
+html[data-ui-lang="JA"] #dominationRoot .dom-reward-head,
+html[data-ui-lang="JP"] #dominationRoot .dom-reward-head,
+html[data-ui-lang="TW"] #dominationRoot .dom-reward-head,
+html[data-ui-lang="HK"] #dominationRoot .dom-reward-head,
+html[data-ui-lang="KR"] #dominationRoot .dom-reward-head,
+html[data-ui-lang="HR"] #dominationRoot .dom-reward-head,
+html[data-ui-lang="JA"] #dominationRoot .dom-reward-tabs .dom-diff-btn,
+html[data-ui-lang="JP"] #dominationRoot .dom-reward-tabs .dom-diff-btn,
+html[data-ui-lang="TW"] #dominationRoot .dom-reward-tabs .dom-diff-btn,
+html[data-ui-lang="HK"] #dominationRoot .dom-reward-tabs .dom-diff-btn,
+html[data-ui-lang="KR"] #dominationRoot .dom-reward-tabs .dom-diff-btn,
+html[data-ui-lang="HR"] #dominationRoot .dom-reward-tabs .dom-diff-btn,
+html[data-ui-lang="JA"] #domStageMapPopup .section-title,
+html[data-ui-lang="JP"] #domStageMapPopup .section-title,
+html[data-ui-lang="TW"] #domStageMapPopup .section-title,
+html[data-ui-lang="HK"] #domStageMapPopup .section-title,
+html[data-ui-lang="KR"] #domStageMapPopup .section-title,
+html[data-ui-lang="HR"] #domStageMapPopup .section-title,
+html[data-ui-lang="JA"] #domStageMapPopup .stage-npc-summary-title,
+html[data-ui-lang="JP"] #domStageMapPopup .stage-npc-summary-title,
+html[data-ui-lang="TW"] #domStageMapPopup .stage-npc-summary-title,
+html[data-ui-lang="HK"] #domStageMapPopup .stage-npc-summary-title,
+html[data-ui-lang="KR"] #domStageMapPopup .stage-npc-summary-title,
+html[data-ui-lang="HR"] #domStageMapPopup .stage-npc-summary-title{font-family:var(--font-body);font-weight:600;letter-spacing:0;line-height:1.25}
+html[data-ui-lang="JA"] #dominationRoot .dom-hero-title,
+html[data-ui-lang="JP"] #dominationRoot .dom-hero-title,
+html[data-ui-lang="TW"] #dominationRoot .dom-hero-title,
+html[data-ui-lang="HK"] #dominationRoot .dom-hero-title,
+html[data-ui-lang="KR"] #dominationRoot .dom-hero-title,
+html[data-ui-lang="HR"] #dominationRoot .dom-hero-title{font-size:1.15rem}
+html[data-ui-lang="JA"] #dominationRoot .dom-hero-sub,
+html[data-ui-lang="JP"] #dominationRoot .dom-hero-sub,
+html[data-ui-lang="TW"] #dominationRoot .dom-hero-sub,
+html[data-ui-lang="HK"] #dominationRoot .dom-hero-sub,
+html[data-ui-lang="KR"] #dominationRoot .dom-hero-sub,
+html[data-ui-lang="HR"] #dominationRoot .dom-hero-sub{font-size:.9rem}
+html[data-ui-lang="JA"] #dominationRoot .dom-section-title,
+html[data-ui-lang="JP"] #dominationRoot .dom-section-title,
+html[data-ui-lang="TW"] #dominationRoot .dom-section-title,
+html[data-ui-lang="HK"] #dominationRoot .dom-section-title,
+html[data-ui-lang="KR"] #dominationRoot .dom-section-title,
+html[data-ui-lang="HR"] #dominationRoot .dom-section-title,
+html[data-ui-lang="JA"] #dominationRoot .dom-card-name,
+html[data-ui-lang="JP"] #dominationRoot .dom-card-name,
+html[data-ui-lang="TW"] #dominationRoot .dom-card-name,
+html[data-ui-lang="HK"] #dominationRoot .dom-card-name,
+html[data-ui-lang="KR"] #dominationRoot .dom-card-name,
+html[data-ui-lang="HR"] #dominationRoot .dom-card-name,
+html[data-ui-lang="JA"] #dominationRoot .dom-panel-ref figcaption,
+html[data-ui-lang="JP"] #dominationRoot .dom-panel-ref figcaption,
+html[data-ui-lang="TW"] #dominationRoot .dom-panel-ref figcaption,
+html[data-ui-lang="HK"] #dominationRoot .dom-panel-ref figcaption,
+html[data-ui-lang="KR"] #dominationRoot .dom-panel-ref figcaption,
+html[data-ui-lang="HR"] #dominationRoot .dom-panel-ref figcaption,
+html[data-ui-lang="JA"] #dominationRoot .dom-reward-head,
+html[data-ui-lang="JP"] #dominationRoot .dom-reward-head,
+html[data-ui-lang="TW"] #dominationRoot .dom-reward-head,
+html[data-ui-lang="HK"] #dominationRoot .dom-reward-head,
+html[data-ui-lang="KR"] #dominationRoot .dom-reward-head,
+html[data-ui-lang="JA"] #dominationRoot .dom-section-title,
+html[data-ui-lang="JP"] #dominationRoot .dom-section-title,
+html[data-ui-lang="TW"] #dominationRoot .dom-section-title,
+html[data-ui-lang="HK"] #dominationRoot .dom-section-title,
+html[data-ui-lang="KR"] #dominationRoot .dom-section-title,
+html[data-ui-lang="HR"] #dominationRoot .dom-section-title{font-size:.95rem}
+html[data-ui-lang="JA"] #dominationRoot .dom-card-name,
+html[data-ui-lang="JP"] #dominationRoot .dom-card-name,
+html[data-ui-lang="TW"] #dominationRoot .dom-card-name,
+html[data-ui-lang="HK"] #dominationRoot .dom-card-name,
+html[data-ui-lang="KR"] #dominationRoot .dom-card-name,
+html[data-ui-lang="HR"] #dominationRoot .dom-card-name{font-size:inherit}
+html[data-ui-lang="JA"] #dominationRoot .dom-panel-ref figcaption,
+html[data-ui-lang="JP"] #dominationRoot .dom-panel-ref figcaption,
+html[data-ui-lang="TW"] #dominationRoot .dom-panel-ref figcaption,
+html[data-ui-lang="HK"] #dominationRoot .dom-panel-ref figcaption,
+html[data-ui-lang="KR"] #dominationRoot .dom-panel-ref figcaption,
+html[data-ui-lang="HR"] #dominationRoot .dom-panel-ref figcaption{font-size:.85rem}
+html[data-ui-lang="JA"] #dominationRoot .dom-reward-head,
+html[data-ui-lang="JP"] #dominationRoot .dom-reward-head,
+html[data-ui-lang="TW"] #dominationRoot .dom-reward-head,
+html[data-ui-lang="HK"] #dominationRoot .dom-reward-head,
+html[data-ui-lang="KR"] #dominationRoot .dom-reward-head,
+html[data-ui-lang="HR"] #dominationRoot .dom-reward-head,
+html[data-ui-lang="JA"] #dominationRoot .dom-reward-tabs .dom-diff-btn,
+html[data-ui-lang="JP"] #dominationRoot .dom-reward-tabs .dom-diff-btn,
+html[data-ui-lang="TW"] #dominationRoot .dom-reward-tabs .dom-diff-btn,
+html[data-ui-lang="HK"] #dominationRoot .dom-reward-tabs .dom-diff-btn,
+html[data-ui-lang="KR"] #dominationRoot .dom-reward-tabs .dom-diff-btn,
+html[data-ui-lang="HR"] #dominationRoot .dom-reward-tabs .dom-diff-btn{font-size:inherit}
+html[data-ui-lang="JA"] #domStageMapPopup .section-title,
+html[data-ui-lang="JP"] #domStageMapPopup .section-title,
+html[data-ui-lang="TW"] #domStageMapPopup .section-title,
+html[data-ui-lang="HK"] #domStageMapPopup .section-title,
+html[data-ui-lang="KR"] #domStageMapPopup .section-title,
+html[data-ui-lang="HR"] #domStageMapPopup .section-title{font-size:19px}
+html[data-ui-lang="JA"] #domStageMapPopup .stage-npc-summary-title,
+html[data-ui-lang="JP"] #domStageMapPopup .stage-npc-summary-title,
+html[data-ui-lang="TW"] #domStageMapPopup .stage-npc-summary-title,
+html[data-ui-lang="HK"] #domStageMapPopup .stage-npc-summary-title,
+html[data-ui-lang="KR"] #domStageMapPopup .stage-npc-summary-title,
+html[data-ui-lang="HR"] #domStageMapPopup .stage-npc-summary-title{font-size:16px}
 #dominationRoot{position:relative;display:flex;flex-direction:column}
-#domRewardOpen{align-self:flex-end;margin:0 0 8px}
-.dom-reward-open-icon{width:20px;height:20px;object-fit:contain;display:block;flex:0 0 auto}
+.dom-reward-open{position:absolute;top:50%;right:10px;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin:0;padding:0;border:1px solid var(--accent-cyan);border-radius:var(--radius-sm);background:rgba(8,14,28,.72);color:var(--accent-cyan);cursor:pointer}
+.dom-reward-open:hover,.dom-reward-open:focus-visible{border-color:var(--accent-cyan);outline:none;box-shadow:0 0 0 1px var(--accent-cyan)}
+.dom-reward-open-icon{width:22px;height:22px;object-fit:contain;display:block;flex:0 0 auto}
+.dom-reward-open-tip{position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);padding:4px 8px;border:1px solid var(--border-color);border-radius:var(--radius-sm);background:rgba(8,14,28,.96);color:var(--text-primary);font-size:.78rem;line-height:1.2;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden}
+.dom-reward-open:hover .dom-reward-open-tip,.dom-reward-open:focus .dom-reward-open-tip,.dom-reward-open:focus-visible .dom-reward-open-tip{opacity:1;visibility:visible}
+@media (max-width:720px){
+.dom-reward-open-tip{top:calc(100% + 6px);right:0;left:auto;transform:none}
+}
 .dom-diff-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px;margin:8px 0 18px}
 .dom-diff-cards--compact{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;margin-bottom:12px}
 .dom-diff-card{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 4px 8px;border:0;background:transparent;color:inherit;cursor:pointer}
@@ -73,29 +221,52 @@ html[data-ui-lang="HR"] .dom-hero-sub--season{font-size:.9rem;line-height:1.3}
 .dom-diff-cards--compact .dom-diff-plate{height:22px;margin-top:-11px;padding:1px 8px 0;font-size:17px}
 .dom-diff-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .dom-diff-btn{border:1px solid var(--border-color);background:var(--bg-secondary);color:var(--text-secondary);border-radius:var(--radius-sm);padding:6px 12px;cursor:pointer}
+.dom-reward-tabs .dom-diff-btn{font-size:18px;line-height:1;padding:5px 12px 3px}
 .dom-diff-btn.active{border-color:var(--accent-cyan);color:var(--accent-cyan);box-shadow:0 0 0 1px var(--accent-cyan)}
-.dom-section-title{margin:14px 0 8px;color:var(--text-primary);font-size:.95rem}
+.dom-section-title{margin:14px 0 8px;color:var(--text-primary);font-size:22px}
 .dom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .dom-card{display:flex;flex-direction:column;gap:6px;padding:0;border:1px solid var(--border-color);border-radius:var(--radius-md);background:rgba(8,14,28,.78);color:inherit;text-align:left;cursor:pointer;overflow:hidden}
 .dom-card:hover,.dom-card:focus-visible{border-color:var(--accent-cyan);outline:none}
 .dom-card img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#0b1220}
 .dom-card-body{padding:8px 10px 10px}
-.dom-card-name{font-weight:600;color:var(--text-primary)}
+.dom-card-name{font-weight:600;color:var(--text-primary);font-size:18px}
 .dom-card-meta{color:var(--text-secondary);font-size:.82rem;margin-top:2px}
-.dom-detail{display:block;border:1px solid var(--border-color);border-radius:var(--radius-md);background:rgba(8,14,28,.78);padding:12px;margin-bottom:14px}
+.dom-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,42%);gap:14px;align-items:start;border:1px solid var(--border-color);border-radius:var(--radius-md);background:rgba(8,14,28,.78);padding:12px;margin-bottom:14px}
 .dom-detail-copy{min-width:0}
+.dom-detail-map{min-width:0}
+@media (max-width:820px){
+.dom-detail{grid-template-columns:1fr}
+}
 .dom-detail-head{display:flex;gap:12px;align-items:flex-start}
 .dom-detail-thumb{width:180px;max-width:40%;border-radius:var(--radius-sm);object-fit:cover}
-.dom-stage-map-panel{margin:0 0 14px;padding:12px;border:1px solid var(--border-color);border-radius:var(--radius-md);background:rgba(8,14,28,.78)}
+.dom-stage-map-panel{margin:0;padding:0;border:0;background:transparent}
 .dom-stage-map-panel[hidden]{display:none}
+.dom-map-popup{position:fixed;inset:0;z-index:290;display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;overflow:auto}
+.dom-map-popup[hidden]{display:none}
+.dom-map-popup-backdrop{position:fixed;inset:0;background:rgba(4,8,16,.78)}
+.dom-map-popup-dialog{position:relative;z-index:1;width:min(1120px,100%);margin:auto 0;padding:14px 52px 16px 14px;border:1px solid var(--border-color);border-radius:var(--radius-md);background:rgba(8,14,28,.96);box-shadow:0 12px 36px rgba(0,0,0,.45)}
+.dom-map-popup-dialog .modal-close--chrome{position:absolute;top:10px;right:10px;z-index:2}
+body.dom-map-popup-open{overflow:hidden}
 .dom-map-waves{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
 .dom-map-wave-btn{border:1px solid var(--border-color);background:var(--bg-secondary);color:var(--text-secondary);border-radius:var(--radius-sm);padding:6px 12px;cursor:pointer}
 .dom-map-wave-btn.active{border-color:var(--accent-cyan);color:var(--accent-cyan);box-shadow:0 0 0 1px var(--accent-cyan)}
 .dom-map-loading{display:flex;justify-content:center;padding:28px 0}
-.dom-panel-refs{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 10px}
-.dom-panel-ref{display:flex;align-items:flex-end;gap:10px;margin:0}
-.dom-panel-ref img{display:block;width:min(100%,220px);height:auto;border:1px solid var(--border-color);border-radius:var(--radius-sm);background:rgba(8,14,28,.72)}
-.dom-panel-ref span{color:var(--text-secondary);font-size:.85rem}
+.dom-map-preview-section{margin-top:4px}
+.dom-map-preview{position:relative;display:block;width:100%;padding:0;border:1px solid var(--border-color);border-radius:var(--radius-sm);background:#071018;color:inherit;cursor:pointer;overflow:hidden}
+.dom-map-preview:hover,.dom-map-preview:focus-visible{border-color:var(--accent-cyan);outline:none}
+.dom-map-preview-hint{position:absolute;left:8px;bottom:8px;padding:3px 8px;border-radius:var(--radius-sm);background:rgba(8,14,28,.78);color:var(--text-primary);font-size:.78rem;pointer-events:none}
+.dom-map{position:relative;width:100%;aspect-ratio:var(--map-w) / var(--map-h);background:#071018;overflow:hidden}
+.dom-map-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.dom-map-unit{position:absolute;width:6.4%;min-width:12px;max-width:26px;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:3px;overflow:hidden;background:rgba(8,14,28,.72);pointer-events:none}
+.dom-map-unit img{display:block;width:100%;height:100%;object-fit:cover}
+.dom-map-unit--enemy{box-shadow:0 0 0 1px #e15b5b}
+.dom-map-unit--ally,.dom-map-unit--guest,.dom-map-unit--friendly{box-shadow:0 0 0 2px var(--accent-cyan)}
+.dom-panel-refs{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 4px}
+.dom-panel-ref{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0;width:min(100%,280px)}
+.dom-panel-ref-frame{position:relative;display:block;width:100%;overflow:hidden;border:1px solid var(--border-color);border-radius:var(--radius-sm);background:rgba(8,14,28,.72)}
+.dom-panel-ref img{display:block;width:100%;height:auto}
+.dom-panel-ref figcaption{color:var(--text-secondary);font-size:18px}
+.dom-ref-stamp{position:absolute;left:50%;top:50%;z-index:1;width:118%;transform:translate(-50%,-50%) rotate(-32deg);color:rgba(255,255,255,.94);font-family:Teko,var(--font-body);font-size:clamp(20px,4.6vw,26px);font-weight:600;letter-spacing:.04em;line-height:1;text-align:center;white-space:nowrap;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.65)}
 .dom-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;border:1px solid var(--border-color);background:rgba(8,14,28,.72);color:var(--text-primary);border-radius:var(--radius-sm);padding:6px 12px 6px 8px;cursor:pointer}
 #panel-stages.domination-active .list-toolbar-right--stages{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;margin-left:0;width:auto}
 #panel-stages.domination-active .list-toolbar-right--stages .dom-back{margin:0}
@@ -161,7 +332,7 @@ html[data-ui-lang="HR"] .dom-glance-cp-label{font-family:var(--font-body);font-s
 .dom-reward-tools .dom-back{margin:0}
 .dom-reward-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
 .dom-reward-block{border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:6px 8px;margin:0;background:rgba(8,14,28,.72);min-width:0}
-.dom-reward-head{display:flex;align-items:center;gap:6px;color:var(--text-primary);margin:0 0 4px}
+.dom-reward-head{display:flex;align-items:center;gap:6px;color:var(--text-primary);margin:0 0 4px;font-size:20px}
 .dom-reward-medal{width:18px;height:18px;object-fit:contain;display:block;flex:0 0 auto}
 .dom-reward-item{display:flex;align-items:center;gap:8px;min-width:0}
 .dom-reward-item img{width:36px;height:36px;object-fit:contain;flex:0 0 auto}
@@ -189,10 +360,25 @@ html[data-ui-lang="HR"] .dom-glance-cp-label{font-family:var(--font-body);font-s
 .dom-panel-progress .spinner,.dom-panel-frame .spinner{animation:none}
 .dom-panel-progress-track i{animation:none;width:100%;opacity:.75;transform:none}
 }
-.dom-team-note{color:var(--text-secondary);margin:4px 0 8px}
+.dom-team-note{color:var(--text-secondary);margin:4px 0 8px;white-space:pre-wrap}
 .dom-form{margin-top:12px;border-top:1px solid var(--border-color);padding-top:12px}
 .dom-form label{display:block;color:var(--text-secondary);font-size:.85rem;margin:8px 0 4px}
+#domPanelForm > label:not(.dom-share-file),
+#domPanelForm .dom-form-heading{color:var(--text-primary);font-family:Teko,var(--font-body);font-size:18px;font-weight:600;letter-spacing:.04em;line-height:1.05}
+html[data-ui-lang="JA"] #domPanelForm > label:not(.dom-share-file),
+html[data-ui-lang="JP"] #domPanelForm > label:not(.dom-share-file),
+html[data-ui-lang="TW"] #domPanelForm > label:not(.dom-share-file),
+html[data-ui-lang="HK"] #domPanelForm > label:not(.dom-share-file),
+html[data-ui-lang="KR"] #domPanelForm > label:not(.dom-share-file),
+html[data-ui-lang="HR"] #domPanelForm > label:not(.dom-share-file),
+html[data-ui-lang="JA"] #domPanelForm .dom-form-heading,
+html[data-ui-lang="JP"] #domPanelForm .dom-form-heading,
+html[data-ui-lang="TW"] #domPanelForm .dom-form-heading,
+html[data-ui-lang="HK"] #domPanelForm .dom-form-heading,
+html[data-ui-lang="KR"] #domPanelForm .dom-form-heading,
+html[data-ui-lang="HR"] #domPanelForm .dom-form-heading{font-family:var(--font-body);font-size:.85rem;font-weight:600;letter-spacing:0;line-height:1.25}
 .dom-form input[type=text],.dom-form textarea{width:100%;max-width:420px;background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:6px 8px}
+.dom-form textarea{display:block;resize:vertical;min-height:72px;font:inherit}
 .dom-tb-board{margin-top:10px;padding:12px;border:1px solid var(--border-color);border-radius:10px;background:rgba(15,23,42,.5)}
 .dom-tb-line{display:flex;flex-wrap:nowrap;align-items:flex-end;justify-content:center;gap:12px}
 .dom-tb-row{flex:0 1 auto;flex-wrap:nowrap}
@@ -207,6 +393,7 @@ html[data-ui-lang="HR"] .dom-glance-cp-label{font-family:var(--font-body);font-s
 .dom-team .dom-tb-row,.dom-team .dom-supp-row{margin:6px 0 10px}
 .dom-team .tb-slot{cursor:default}
 .dom-submit{margin-top:10px;border:1px solid var(--accent-cyan);background:transparent;color:var(--accent-cyan);border-radius:var(--radius-sm);padding:7px 14px;cursor:pointer}
+#domPanelForm .dom-submit{font-family:Teko,var(--font-body);font-size:18px;font-weight:600;letter-spacing:.04em;line-height:1;padding:6px 14px 4px}
 .dom-submit:disabled{opacity:.55;cursor:progress}
 .dom-status{color:var(--text-muted);margin-top:6px;min-height:1.2em}
 .dom-empty{color:var(--text-muted);padding:8px 0}

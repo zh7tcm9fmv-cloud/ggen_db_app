@@ -327,11 +327,13 @@ _PANEL_LABELS = {
         'panel_invalid': 'That image could not be used',
         'panel_too_large': 'That image is too large',
         'author_required': 'Name is required',
+        'note': 'Notes',
+        'reference_screenshots': 'Reference Screenshot',
     },
-    'TW': {'used_formation': '使用的編制', 'credit_name': '玩家名稱', 'sortie_screen': '出擊畫面'},
-    'HK': {'used_formation': '使用的編制', 'credit_name': '玩家名稱', 'sortie_screen': '出擊畫面'},
-    'JA': {'used_formation': 'Used Formation', 'credit_name': '名前', 'sortie_screen': '出撃画面'},
-    'JP': {'used_formation': 'Used Formation', 'credit_name': '名前', 'sortie_screen': '出撃画面'},
+    'TW': {'used_formation': '使用的編制', 'credit_name': '玩家名稱', 'sortie_screen': '出擊畫面', 'reference_screenshots': 'Reference Screenshot'},
+    'HK': {'used_formation': '使用的編制', 'credit_name': '玩家名稱', 'sortie_screen': '出擊畫面', 'reference_screenshots': 'Reference Screenshot'},
+    'JA': {'used_formation': 'Used Formation', 'credit_name': '名前', 'sortie_screen': '出撃画面', 'reference_screenshots': 'Reference Screenshot'},
+    'JP': {'used_formation': 'Used Formation', 'credit_name': '名前', 'sortie_screen': '出撃画面', 'reference_screenshots': 'Reference Screenshot'},
 }
 
 # TextAsset dialog.domination_area_evaluation_reward + stage.reward.label.area_evaluation.
@@ -1244,6 +1246,14 @@ def _clean_text(val, maxlen) -> str:
     return text[:maxlen]
 
 
+def _clean_note(val) -> str:
+    text = str(val or '').replace('\r\n', '\n').replace('\r', '\n')
+    text = text.replace('<', '').replace('>', '')
+    text = re.sub(r'[ \t]+', ' ', text)
+    text = re.sub(r'\n{3,}', '\n\n', text).strip()
+    return text[:_NOTE_MAX]
+
+
 def _lb_tier(val, default: int = 3) -> int:
     try:
         n = int(val)
@@ -1573,7 +1583,7 @@ def _prepare_team(payload, lc: str) -> Tuple[Optional[Dict[str, Any]], Optional[
     author = _clean_text(payload.get('author'), 24)
     if not _AUTHOR_RE.match(author):
         return None, 'author_required', 400
-    note = _clean_text(payload.get('note'), _NOTE_MAX)
+    note = _clean_note(payload.get('note'))
     squad_n = ggen_safe_int(stage.get('sortie_count'), 5) or 5
     squad2_n = ggen_safe_int(stage.get('squad2_count'), 0)
 
@@ -1869,7 +1879,7 @@ def _save_panel_file(panel_id: str, raw: bytes) -> bool:
         return False
 
 
-def submit_panel(stage_id, author, raw: bytes, *, ip: Optional[str], lc: str) -> Tuple[Optional[Dict[str, Any]], Optional[str], int]:
+def submit_panel(stage_id, author, raw: bytes, *, ip: Optional[str], lc: str, note: str = '') -> Tuple[Optional[Dict[str, Any]], Optional[str], int]:
     found = find_stage(lc, _nid(stage_id))
     if not found:
         return None, 'unknown_stage', 404
@@ -1883,7 +1893,7 @@ def submit_panel(stage_id, author, raw: bytes, *, ip: Optional[str], lc: str) ->
     prepared = {
         'stage_id': found['stage'].get('id') or _nid(stage_id),
         'author': author_s,
-        'note': '',
+        'note': _clean_note(note),
         'medals': 3,
         'squad1': [],
         'squad2': [],
@@ -2110,6 +2120,7 @@ def register_domination(flask_app):
                     request.form.get('stage_id'),
                     request.form.get('author'),
                     raw,
+                    note=request.form.get('note') or '',
                     ip=ip,
                     lc=lc,
                 )

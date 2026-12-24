@@ -1,142 +1,142 @@
 {
-  "at": "2026-12-24 01:50:02",
+  "at": "2026-12-24 12:15:38",
   "quiet": false,
   "health_wait": [
     {
-      "ms": 332,
-      "rss_mb": 934.6,
-      "band": "mid",
-      "rpm": 143,
+      "ms": 3836,
+      "rss_mb": 863.0,
+      "band": "pressure",
+      "rpm": 217,
       "workers": 1
     },
     {
-      "ms": 290,
-      "rss_mb": 935.7,
-      "band": "mid",
-      "rpm": 141,
+      "ms": 1296,
+      "rss_mb": 863.0,
+      "band": "pressure",
+      "rpm": 212,
       "workers": 1
     },
     {
-      "ms": 401,
-      "rss_mb": 935.7,
-      "band": "mid",
-      "rpm": 138,
+      "ms": 3337,
+      "rss_mb": 863.0,
+      "band": "pressure",
+      "rpm": 216,
       "workers": 1
     },
     {
-      "ms": 487,
-      "rss_mb": 935.7,
-      "band": "mid",
-      "rpm": 136,
+      "ms": 320,
+      "rss_mb": 863.0,
+      "band": "pressure",
+      "rpm": 226,
       "workers": 1
     },
     {
-      "ms": 416,
-      "rss_mb": 935.7,
-      "band": "mid",
-      "rpm": 132,
+      "ms": 518,
+      "rss_mb": 863.0,
+      "band": "pressure",
+      "rpm": 219,
       "workers": 1
     },
     {
-      "ms": 452,
-      "rss_mb": 937.9,
-      "band": "mid",
-      "rpm": 138,
+      "ms": 391,
+      "rss_mb": 863.0,
+      "band": "pressure",
+      "rpm": 220,
       "workers": 1
     },
     {
       "ms": 450,
-      "rss_mb": 937.9,
-      "band": "mid",
-      "rpm": 139,
+      "rss_mb": 863.0,
+      "band": "pressure",
+      "rpm": 222,
       "workers": 1
     },
     {
-      "ms": 342,
-      "rss_mb": 937.9,
-      "band": "mid",
-      "rpm": 139,
+      "ms": 1437,
+      "rss_mb": 863.0,
+      "band": "pressure",
+      "rpm": 229,
       "workers": 1
     },
     {
-      "ms": 499,
-      "rss_mb": 937.9,
-      "band": "mid",
-      "rpm": 141,
+      "ms": 1048,
+      "rss_mb": 863.0,
+      "band": "pressure",
+      "rpm": 232,
       "workers": 1
     },
     {
-      "ms": 431,
-      "rss_mb": 937.9,
-      "band": "mid",
-      "rpm": 144,
+      "ms": 3391,
+      "rss_mb": 863.0,
+      "band": "pressure",
+      "rpm": 232,
       "workers": 1
     },
     {
-      "ms": 277,
-      "rss_mb": 937.9,
-      "band": "mid",
-      "rpm": 145,
+      "ms": 4734,
+      "rss_mb": 863.0,
+      "band": "pressure",
+      "rpm": 210,
       "workers": 1
     },
     {
-      "ms": 286,
-      "rss_mb": 937.9,
-      "band": "mid",
-      "rpm": 137,
+      "ms": 11532,
+      "rss_mb": 863.0,
+      "band": "pressure",
+      "rpm": 140,
       "workers": 1
     },
     {
-      "ms": 262,
-      "rss_mb": 937.9,
-      "band": "mid",
-      "rpm": 125,
+      "ms": 2434,
+      "rss_mb": 863.0,
+      "band": "pressure",
+      "rpm": 149,
       "workers": 1
     },
     {
-      "ms": 291,
-      "rss_mb": 937.9,
-      "band": "mid",
-      "rpm": 127,
+      "ms": 10439,
+      "rss_mb": 863.9,
+      "band": "pressure",
+      "rpm": 135,
       "workers": 1
     },
     {
-      "ms": 259,
-      "rss_mb": 937.9,
-      "band": "mid",
+      "ms": 20393,
+      "rss_mb": 866.3,
+      "band": "pressure",
+      "rpm": 94,
+      "workers": 1
+    },
+    {
+      "ms": 3694,
+      "rss_mb": 866.4,
+      "band": "pressure",
+      "rpm": 116,
+      "workers": 1
+    },
+    {
+      "ms": 3529,
+      "rss_mb": 869.2,
+      "band": "pressure",
       "rpm": 123,
       "workers": 1
     },
     {
-      "ms": 251,
-      "rss_mb": 937.9,
-      "band": "mid",
-      "rpm": 115,
-      "workers": 1
-    },
-    {
-      "ms": 273,
-      "rss_mb": 937.9,
-      "band": "mid",
-      "rpm": 124,
-      "workers": 1
-    },
-    {
-      "ms": 274,
-      "rss_mb": 937.9,
-      "band": "mid",
-      "rpm": 128,
+      "ms": 336,
+      "rss_mb": 869.3,
+      "band": "pressure",
+      "rpm": 131,
       "workers": 1
     }
   ],
   "health": {
-    "ms": 318,
-    "rss_mb": 937.9,
+    "ms": 743,
+    "rss_mb": 869.3,
     "band": "mid",
-    "rpm": 126,
+    "rpm": 136,
     "workers": 1,
     "pair_len": 0,
-    "bsp_group_lru": 34,
+    "bsp_group_lru": 25,
     "booting": false,
     "ok": true,
     "commit": null
@@ -144,16 +144,16 @@
   "first": [
     {
       "path": "/",
-      "ms": 315,
+      "ms": 438,
       "status": 200,
-      "wire": 53594,
+      "wire": 53589,
       "body": 291439,
       "cache": "private, no-store",
       "etag": false
     },
     {
       "path": "/api/characters?lang=EN",
-      "ms": 278,
+      "ms": 332,
       "status": 200,
       "wire": 4569,
       "body": 44385,
@@ -162,7 +162,7 @@
     },
     {
       "path": "/api/units?lang=EN",
-      "ms": 281,
+      "ms": 416,
       "status": 200,
       "wire": 11095,
       "body": 133750,
@@ -171,7 +171,7 @@
     },
     {
       "path": "/api/banner_timeline?lang=EN",
-      "ms": 279,
+      "ms": 276,
       "status": 200,
       "wire": 43570,
       "body": 719827,
@@ -180,16 +180,16 @@
     },
     {
       "path": "/api/whats_new?lang=EN",
-      "ms": 353,
+      "ms": 340,
       "status": 200,
-      "wire": 36838,
+      "wire": 36839,
       "body": 321655,
       "cache": "public, max-age=300, s-maxage=300, stale-while-revalidate=86400",
       "etag": true
     },
     {
       "path": "/api/unit/1001000150?lang=EN",
-      "ms": 276,
+      "ms": 253,
       "status": 200,
       "wire": 3026,
       "body": 27891,
@@ -198,7 +198,7 @@
     },
     {
       "path": "/api/character/1001000100?lang=EN",
-      "ms": 260,
+      "ms": 266,
       "status": 200,
       "wire": 1667,
       "body": 8148,
@@ -207,7 +207,7 @@
     },
     {
       "path": "/api/unit/1013001400/best_synergy_pilots?lang=EN&lb_tier=3&def_tier=3&rank_mode=super_crit&top_pilots=10&all_modes=1",
-      "ms": 564,
+      "ms": 540,
       "status": 200,
       "wire": 89648,
       "body": 1545460,
@@ -306,7 +306,7 @@
     },
     {
       "path": "/api/unit/1001000150/best_synergy_pilots?lang=EN&lb_tier=3&def_tier=3&rank_mode=super_crit&top_pilots=10&all_modes=1",
-      "ms": 297,
+      "ms": 619,
       "status": 200,
       "wire": 95265,
       "body": 1564091,
@@ -405,16 +405,16 @@
     },
     {
       "path": "/api/sp_investment?lang=EN",
-      "ms": 409,
+      "ms": 391,
       "status": 200,
-      "wire": 791881,
-      "body": 10823436,
+      "wire": 791896,
+      "body": 10823451,
       "cache": "public, max-age=300, s-maxage=300, stale-while-revalidate=86400",
       "etag": true
     },
     {
       "path": "/api/tag_matrix?lang=EN",
-      "ms": 308,
+      "ms": 300,
       "status": 200,
       "wire": 147440,
       "body": 1765610,
@@ -423,7 +423,7 @@
     },
     {
       "path": "/api/debuff_matrix?lang=EN",
-      "ms": 316,
+      "ms": 334,
       "status": 200,
       "wire": 175239,
       "body": 2938040,
@@ -432,25 +432,25 @@
     },
     {
       "path": "/domination",
-      "ms": 272,
+      "ms": 503,
       "status": 200,
-      "wire": 53602,
+      "wire": 53588,
       "body": 291519,
       "cache": "private, no-store",
       "etag": false
     },
     {
       "path": "/api/domination?lang=EN",
-      "ms": 274,
+      "ms": 254,
       "status": 200,
-      "wire": 2697,
-      "body": 49481,
+      "wire": 2748,
+      "body": 49798,
       "cache": "private, max-age=120",
       "etag": false
     },
     {
       "path": "/domination/93010304",
-      "ms": 293,
+      "ms": 535,
       "status": 200,
       "wire": 53602,
       "body": 291591,
@@ -459,25 +459,25 @@
     },
     {
       "path": "/api/domination/stage/93010304?lang=EN",
-      "ms": 279,
+      "ms": 262,
       "status": 200,
-      "wire": 1029,
-      "body": 2367,
+      "wire": 1079,
+      "body": 2684,
       "cache": "private, max-age=15",
       "etag": false
     },
     {
       "path": "/static/js/app.min.js",
-      "ms": 481,
+      "ms": 522,
       "status": 200,
-      "wire": 535625,
-      "body": 2213069,
+      "wire": 535933,
+      "body": 2214629,
       "cache": "public, max-age=31536000, immutable",
       "etag": true
     },
     {
       "path": "/static/css/app_shell_bundle.min.css",
-      "ms": 333,
+      "ms": 354,
       "status": 200,
       "wire": 124072,
       "body": 740125,
@@ -488,9 +488,9 @@
   "warm": [
     {
       "path": "/",
-      "ms": 272,
+      "ms": 619,
       "status": 200,
-      "wire": 53594,
+      "wire": 53572,
       "body": 291439,
       "cache": "private, no-store",
       "etag": false,
@@ -498,7 +498,7 @@
     },
     {
       "path": "/api/characters?lang=EN",
-      "ms": 264,
+      "ms": 267,
       "status": 304,
       "wire": 0,
       "body": 0,
@@ -508,7 +508,7 @@
     },
     {
       "path": "/api/units?lang=EN",
-      "ms": 252,
+      "ms": 256,
       "status": 304,
       "wire": 0,
       "body": 0,
@@ -518,7 +518,7 @@
     },
     {
       "path": "/api/banner_timeline?lang=EN",
-      "ms": 259,
+      "ms": 256,
       "status": 304,
       "wire": 0,
       "body": 0,
@@ -528,7 +528,7 @@
     },
     {
       "path": "/api/whats_new?lang=EN",
-      "ms": 267,
+      "ms": 263,
       "status": 304,
       "wire": 0,
       "body": 0,
@@ -538,7 +538,7 @@
     },
     {
       "path": "/api/unit/1001000150?lang=EN",
-      "ms": 261,
+      "ms": 247,
       "status": 304,
       "wire": 0,
       "body": 0,
@@ -548,7 +548,7 @@
     },
     {
       "path": "/api/character/1001000100?lang=EN",
-      "ms": 262,
+      "ms": 269,
       "status": 304,
       "wire": 0,
       "body": 0,
@@ -558,7 +558,7 @@
     },
     {
       "path": "/api/unit/1013001400/best_synergy_pilots?lang=EN&lb_tier=3&def_tier=3&rank_mode=super_crit&top_pilots=10&all_modes=1",
-      "ms": 285,
+      "ms": 267,
       "status": 304,
       "wire": 0,
       "body": 0,
@@ -568,7 +568,7 @@
     },
     {
       "path": "/api/unit/1001000150/best_synergy_pilots?lang=EN&lb_tier=3&def_tier=3&rank_mode=super_crit&top_pilots=10&all_modes=1",
-      "ms": 335,
+      "ms": 255,
       "status": 304,
       "wire": 0,
       "body": 0,
@@ -578,7 +578,7 @@
     },
     {
       "path": "/api/sp_investment?lang=EN",
-      "ms": 291,
+      "ms": 274,
       "status": 304,
       "wire": 0,
       "body": 0,
@@ -588,7 +588,7 @@
     },
     {
       "path": "/api/tag_matrix?lang=EN",
-      "ms": 317,
+      "ms": 249,
       "status": 304,
       "wire": 0,
       "body": 0,
@@ -598,7 +598,7 @@
     },
     {
       "path": "/api/debuff_matrix?lang=EN",
-      "ms": 284,
+      "ms": 261,
       "status": 304,
       "wire": 0,
       "body": 0,
@@ -608,9 +608,9 @@
     },
     {
       "path": "/domination",
-      "ms": 868,
+      "ms": 316,
       "status": 200,
-      "wire": 53493,
+      "wire": 53592,
       "body": 291519,
       "cache": "private, no-store",
       "etag": false,
@@ -618,19 +618,19 @@
     },
     {
       "path": "/api/domination?lang=EN",
-      "ms": 333,
+      "ms": 321,
       "status": 200,
-      "wire": 2697,
-      "body": 49481,
+      "wire": 2748,
+      "body": 49798,
       "cache": "private, max-age=120",
       "etag": false,
       "conditional": false
     },
     {
       "path": "/domination/93010304",
-      "ms": 1375,
+      "ms": 287,
       "status": 200,
-      "wire": 53611,
+      "wire": 53604,
       "body": 291591,
       "cache": "private, no-store",
       "etag": false,
@@ -638,17 +638,17 @@
     },
     {
       "path": "/api/domination/stage/93010304?lang=EN",
-      "ms": 489,
+      "ms": 261,
       "status": 200,
-      "wire": 1029,
-      "body": 2367,
+      "wire": 1079,
+      "body": 2684,
       "cache": "private, max-age=15",
       "etag": false,
       "conditional": false
     },
     {
       "path": "/static/js/app.min.js",
-      "ms": 386,
+      "ms": 267,
       "status": 304,
       "wire": 0,
       "body": 0,
@@ -658,7 +658,7 @@
     },
     {
       "path": "/static/css/app_shell_bundle.min.css",
-      "ms": 380,
+      "ms": 272,
       "status": 304,
       "wire": 0,
       "body": 0,
@@ -668,13 +668,13 @@
     }
   ],
   "health_after": {
-    "ms": 838,
-    "rss_mb": 946.5,
+    "ms": 282,
+    "rss_mb": 871.7,
     "band": "mid",
-    "rpm": 145,
+    "rpm": 170,
     "workers": 1,
     "pair_len": 0,
-    "bsp_group_lru": 36,
+    "bsp_group_lru": 27,
     "booting": false,
     "ok": true,
     "commit": null
