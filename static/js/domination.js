@@ -30,6 +30,7 @@
     panelBusy: '',
     authorName: '',
     authorPosts: null,
+    ownedIds: null,
     adminUnlocked: false,
     _pasteBound: false,
     rewards: null,
@@ -263,7 +264,49 @@
 
   function canDeletePost(team) {
     if (!team || !team.id) return false;
-    return !!deleteTokenFor(team.id);
+    if (deleteTokenFor(team.id)) return true;
+    if (team.author && authorTokenFor(team.author)) return true;
+    return !!(state.ownedIds && state.ownedIds[String(team.id)]);
+  }
+
+  function refreshOwnedPosts(author) {
+    author = String(author || '').trim();
+    if (!author) return Promise.resolve();
+    return fetch('/api/domination/author/owned', {
+      method: 'POST',
+      credentials: 'same-origin',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ author: author, author_token: authorTokenFor(author) }),
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        var ids = {};
+        ((res.ok && res.d && res.d.ids) || []).forEach(function (id) {
+          if (id) ids[String(id)] = true;
+        });
+        state.ownedIds = ids;
+      })
+      .catch(function () {});
+  }
+
+  function claimAuthorName(author) {
+    author = String(author || '').trim();
+    if (!author) return Promise.resolve(false);
+    return fetch('/api/domination/author/claim', {
+      method: 'POST',
+      credentials: 'same-origin',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ author: author, author_token: authorTokenFor(author) }),
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok) {
+          window.alert(panelStatusText((res.d && res.d.error) || 'error'));
+          return false;
+        }
+        if (res.d && res.d.author_token) rememberAuthorToken(author, res.d.author_token);
+        return refreshOwnedPosts(author).then(function () { return true; });
+      });
   }
 
   var AUTHOR_STORE = 'ggen_dom_author_v1';
@@ -1486,7 +1529,7 @@
         html += '<a class="dom-author-count" href="' + esc(authorPath(team.author)) + '" data-dom-author="' + esc(team.author) + '" title="' + esc(labels.author_diff_uploads || 'Uploads at this difficulty') + '">' + esc(String(diffCount)) + '</a>';
       }
       if (canDeletePost(team)) {
-        html += '<button type="button" class="dom-own-delete" data-dom-delete="' + esc(team.id) + '">' + esc(labels.delete_post || 'Delete') + '</button>';
+        html += '<button type="button" class="dom-own-delete" data-dom-delete="' + esc(team.id) + '" data-dom-author-name="' + esc(team.author || '') + '">' + esc(labels.delete_post || 'Delete') + '</button>';
       }
       if (state.adminUnlocked && team.id) {
         html += '<button type="button" class="dom-admin-remove" data-dom-remove="' + esc(team.id) + '">Remove</button>';
@@ -1888,12 +1931,17 @@
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].addEventListener('click', function (ev) {
         var id = ev.currentTarget.getAttribute('data-dom-delete');
+        var authorName = ev.currentTarget.getAttribute('data-dom-author-name') || state.authorName || '';
         if (!id || !window.confirm(labels.delete_confirm || 'Delete this screenshot?')) return;
         fetch('/api/domination/teams/delete', {
           method: 'POST',
           credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ id: id, token: deleteTokenFor(id) }),
+          body: JSON.stringify({
+            id: id,
+            token: deleteTokenFor(id),
+            author_token: authorTokenFor(authorName),
+          }),
         }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
           .then(function (res) {
             if (!res.ok) {
@@ -1931,7 +1979,10 @@
         if (state.authorName !== name) return;
         state.authorPosts = (res.ok && res.d && res.d.posts) ? res.d.posts : [];
         if (res.ok && res.d && res.d.author) state.authorName = res.d.author;
-        renderAuthor();
+        return refreshOwnedPosts(state.authorName).then(function () {
+          if (state.authorName !== name && state.authorName !== ((res.d && res.d.author) || '')) return;
+          renderAuthor();
+        });
       })
       .catch(function () {
         if (state.authorName !== name) return;
@@ -1953,6 +2004,10 @@
     var html = backBtnHtml();
     html += '<div class="dom-section-title">' + esc(state.authorName || '') + '</div>';
     html += '<p class="dom-hero-sub">' + esc(t('tab_stage') || 'Stages') + '</p>';
+    var needsClaim = (posts || []).some(function (team) { return team && teamPanelUrls(team).length && !canDeletePost(team); });
+    if (needsClaim && state.authorName) {
+      html += '<button type="button" class="dom-share-open" id="domKeepName">' + esc(labels.keep_name || 'Keep this name') + '</button>';
+    }
     html += '<div class="dom-teams">';
     if (!posts) html += '<div class="dom-empty">…</div>';
     else if (!posts.length) html += '<div class="dom-empty">—</div>';
@@ -1961,7 +2016,7 @@
       html += '<div class="dom-team dom-team--panel' + (teamPanelUrls(team).length > 1 ? ' dom-team--boss' : '') + ' dom-author-post" data-dom-open-stage="' + esc(team.stage_id || '') + '">';
       html += '<div class="dom-team-author"><span>' + esc(team.diff_name || '') + '</span><span>' + esc(team.stage_name || team.stage_id || '') + '</span>';
       if (canDeletePost(team)) {
-        html += '<button type="button" class="dom-own-delete" data-dom-delete="' + esc(team.id) + '">' + esc(labels.delete_post || 'Delete') + '</button>';
+        html += '<button type="button" class="dom-own-delete" data-dom-delete="' + esc(team.id) + '" data-dom-author-name="' + esc(team.author || '') + '">' + esc(labels.delete_post || 'Delete') + '</button>';
       }
       if (state.adminUnlocked && team.id) {
         html += '<button type="button" class="dom-admin-remove" data-dom-remove="' + esc(team.id) + '">Remove</button>';
@@ -1984,6 +2039,12 @@
     bindPanelFrames();
     bindOwnDelete(function () { return openAuthor(state.authorName, false); });
     bindAdminRemove(null, function () { return openAuthor(state.authorName, false); });
+    var keep = document.getElementById('domKeepName');
+    if (keep) keep.addEventListener('click', function () {
+      claimAuthorName(state.authorName).then(function (ok) {
+        if (ok) renderAuthor();
+      });
+    });
     root.querySelectorAll('[data-dom-open-stage]').forEach(function (btn) {
       btn.addEventListener('click', function (ev) {
         if (ev.target && ev.target.closest && ev.target.closest('[data-dom-delete], [data-dom-remove]')) return;

@@ -356,6 +356,7 @@ _PANEL_LABELS = {
         'author_diff_uploads': 'Uploads at this difficulty',
         'delete_post': 'Delete',
         'delete_confirm': 'Delete this screenshot?',
+        'keep_name': 'Keep this name',
         'name_taken': 'That name is already used',
     },
     'TW': {'used_formation': '使用的編制', 'credit_name': '玩家名稱', 'sortie_screen': '出擊畫面', 'reference_screenshots': 'Reference Screenshot'},
@@ -2340,7 +2341,70 @@ def remove_team(team_id: str) -> Tuple[bool, Optional[str], int]:
     return True, None, 200
 
 
-def delete_own_team(team_id: str, token: str, ip: Optional[str]) -> Tuple[bool, Optional[str], int]:
+def _author_may_manage(data: Dict[str, Any], author: str, author_token: str, ip: Optional[str]) -> bool:
+    key = _author_key(author)
+    if not key:
+        return False
+    claims = data.get('name_claims') if isinstance(data.get('name_claims'), dict) else {}
+    stored = str(claims.get(key) or '')
+    if stored and _author_token_ok(stored, author_token):
+        return True
+    ip_key = _usable_ip_key(ip)
+    return bool(ip_key and ip_key in _author_ip_keys(data, key))
+
+
+def claim_author_name(author: str, author_token: str, ip: Optional[str]) -> Tuple[Optional[str], Optional[str], int]:
+    """Bind an existing credit name to this browser so older posts can be deleted."""
+    author_s = _clean_text(author, 24)
+    if not _AUTHOR_RE.match(author_s):
+        return None, 'author_required', 400
+    key = _author_key(author_s)
+    offered = str(author_token or '').strip()
+    ip_key = _usable_ip_key(ip)
+    with _TEAMS_LOCK:
+        data = _load_teams()
+        posts = [
+            row for row in (data.get('teams') or {}).values()
+            if isinstance(row, dict) and _author_key(row.get('author')) == key
+        ]
+        if not posts:
+            return None, 'not_found', 404
+        claims = data.setdefault('name_claims', {})
+        stored = str(claims.get(key) or '')
+        known_ips = _author_ip_keys(data, key)
+        same_ip = bool(ip_key and ip_key in known_ips)
+        if stored:
+            if _author_token_ok(stored, offered):
+                return offered, None, 200
+            # Same IP can delete through the IP check. Do not replace the saved claim.
+            if same_ip:
+                return '', None, 200
+            return None, 'name_taken', 409
+        else:
+            if known_ips and not same_ip:
+                return None, 'name_taken', 409
+            issued = offered if offered and len(offered) <= 80 else secrets.token_urlsafe(24)
+            claims[key] = _author_token_hash(issued)
+        if not _save_teams(data, sync_github=True):
+            return None, 'save_failed', 500
+        return issued, None, 200
+
+
+def owned_team_ids(author: str, author_token: str, ip: Optional[str]) -> List[str]:
+    key = _author_key(author)
+    if not key:
+        return []
+    data = _load_teams()
+    if not _author_may_manage(data, author, author_token, ip):
+        return []
+    ids = []
+    for tid, row in (data.get('teams') or {}).items():
+        if isinstance(row, dict) and _author_key(row.get('author')) == key:
+            ids.append(str(row.get('id') or tid))
+    return ids
+
+
+def delete_own_team(team_id: str, token: str, ip: Optional[str], author_token: str = '') -> Tuple[bool, Optional[str], int]:
     safe = re.sub(r'[^a-zA-Z0-9]', '', str(team_id or ''))
     if not safe:
         return False, 'not_found', 404
@@ -2356,6 +2420,12 @@ def delete_own_team(team_id: str, token: str, ip: Optional[str]) -> Tuple[bool, 
             allowed = secrets.compare_digest(_delete_token_hash(raw_token), stored)
         except Exception:
             allowed = False
+    if not allowed and _author_may_manage(data, str(row.get('author') or ''), author_token, ip):
+        allowed = True
+    if not allowed:
+        ip_key = _usable_ip_key(ip)
+        if ip_key and ip_key == str(row.get('ip_hash') or ''):
+            allowed = True
     if not allowed:
         return False, 'unauthorized', 403
     return remove_team(safe)
@@ -2616,7 +2686,40 @@ def register_domination(flask_app):
         except Exception:
             ip = request.remote_addr
         payload = request.get_json(silent=True) or {}
-        ok, err, code = delete_own_team(payload.get('id') or '', payload.get('token') or '', ip)
+        ok, err, code = delete_own_team(
+            payload.get('id') or '',
+            payload.get('token') or '',
+            ip,
+            author_token=payload.get('author_token') or '',
+        )
         if not ok:
             return jsonify({'error': err or 'save_failed'}), code
         return jsonify({'ok': True})
+
+    @flask_app.route('/api/domination/author/claim', methods=['POST'])
+    def api_domination_author_claim():
+        ggen = _app()
+        ip = None
+        try:
+            ip = ggen._bt_vote_request_ip()
+        except Exception:
+            ip = request.remote_addr
+        payload = request.get_json(silent=True) or {}
+        token, err, code = claim_author_name(payload.get('author') or '', payload.get('author_token') or '', ip)
+        if err:
+            return jsonify({'error': err}), code
+        return jsonify({'ok': True, 'author_token': token})
+
+    @flask_app.route('/api/domination/author/owned', methods=['POST'])
+    def api_domination_author_owned():
+        ggen = _app()
+        ip = None
+        try:
+            ip = ggen._bt_vote_request_ip()
+        except Exception:
+            ip = request.remote_addr
+        payload = request.get_json(silent=True) or {}
+        ids = owned_team_ids(payload.get('author') or '', payload.get('author_token') or '', ip)
+        resp = jsonify({'ok': True, 'ids': ids})
+        resp.headers['Cache-Control'] = 'private, no-store'
+        return resp
