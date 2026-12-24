@@ -1062,6 +1062,23 @@
       "id": "87888ec5419fc688",
       "created_at": "2026-12-24T08:34:20Z",
       "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
+    },
+    "a3c10598b103e17e": {
+      "stage_id": "93010301",
+      "author": "Golf",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "a3c10598b103e17e",
+      "delete_hash": "597ee3ffbe600e99c5f8553765324cd00792b6f2df01cfeab721d9d85e68b482",
+      "id": "a3c10598b103e17e",
+      "created_at": "2026-12-24T08:38:19Z",
+      "ip_hash": "ip_6221a01ea97f311ca6314fee"
     }
   },
   "by_ip": {
@@ -1156,6 +1173,9 @@
     ],
     "ip_0845011adaf52fb3d2afebfe": [
       "2026-12-24T00:00:00Z"
+    ],
+    "ip_6221a01ea97f311ca6314fee": [
+      "2026-12-24T00:00:00Z"
     ]
   },
   "removed": {
@@ -1178,6 +1198,7 @@
     "aa": "43f49377b22a66c509f35bb641c877bec81940275453c7e0752d37a9d5da8245",
     "小雲": "7dd4f03616e9c166c5324788b0d629d75d1c033f4b41597240086312a935d160",
     "hyperj": "c063eeec91a248bb5fb5c3538dd263807296986d8c09f9d4a5ca8056c696a4a9",
-    "mafym": "dfb950d10c1ef60d055aef01d379e9381f8b4e6823b6bba6929f53955107faf0"
+    "mafym": "dfb950d10c1ef60d055aef01d379e9381f8b4e6823b6bba6929f53955107faf0",
+    "golf": "c7a280b4ebcdb42d45527eaecfc0bec321655e08246c7455f258edafe808c9c9"
   }
 }
