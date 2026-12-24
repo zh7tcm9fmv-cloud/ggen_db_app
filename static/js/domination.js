@@ -26,6 +26,8 @@
     panelNote: '',
     panelStatus: '',
     panelBusy: '',
+    authorName: '',
+    authorPosts: null,
     adminUnlocked: false,
     _pasteBound: false,
     rewards: null,
@@ -183,13 +185,112 @@
     return stageId ? ('/domination/' + encodeURIComponent(stageId)) : '/domination';
   }
 
+  function authorPath(name) {
+    return '/domination?author=' + encodeURIComponent(String(name || ''));
+  }
+
+  function dropAuthorQuery() {
+    try {
+      var u = new URL(location.href);
+      if (!u.searchParams.has('author')) return;
+      u.searchParams.delete('author');
+      var qs = u.searchParams.toString();
+      history.replaceState(history.state, '', u.pathname + (qs ? '?' + qs : '') + u.hash);
+    } catch (_) {}
+  }
+
+  function authorFromLocation() {
+    try {
+      return String(new URLSearchParams(location.search || '').get('author') || '').trim();
+    } catch (_) {
+      return '';
+    }
+  }
+
   function syncPath(stageId, push) {
     try {
+      dropAuthorQuery();
+      state.authorName = '';
       var p = pathFor(stageId);
-      if (typeof global._historyPathNorm === 'function' && global._historyPathNorm(location.pathname || '/') === p) return;
+      if (typeof global._historyPathNorm === 'function' && global._historyPathNorm(location.pathname || '/') === p && !authorFromLocation()) return;
       if (push && typeof global.pushHistoryToBrowsePath === 'function') global.pushHistoryToBrowsePath(p);
       else if (typeof global.replaceHistoryToBrowsePath === 'function') global.replaceHistoryToBrowsePath(p);
     } catch (_) {}
+  }
+
+  function syncAuthorPath(name, push) {
+    try {
+      dropAuthorQuery();
+      var p = authorPath(name);
+      if (push && typeof global.pushHistoryToBrowsePath === 'function') global.pushHistoryToBrowsePath(p);
+      else if (typeof global.replaceHistoryToBrowsePath === 'function') global.replaceHistoryToBrowsePath(p);
+    } catch (_) {}
+  }
+
+  var DELETE_STORE = 'ggen_dom_delete_v1';
+
+  function readDeleteTokens() {
+    try {
+      var raw = localStorage.getItem(DELETE_STORE);
+      var data = raw ? JSON.parse(raw) : {};
+      return data && typeof data === 'object' ? data : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function rememberDeleteToken(id, token) {
+    id = String(id || '');
+    token = String(token || '');
+    if (!id || !token) return;
+    var data = readDeleteTokens();
+    data[id] = token;
+    try { localStorage.setItem(DELETE_STORE, JSON.stringify(data)); } catch (_) {}
+  }
+
+  function forgetDeleteToken(id) {
+    var data = readDeleteTokens();
+    if (!data[id]) return;
+    delete data[id];
+    try { localStorage.setItem(DELETE_STORE, JSON.stringify(data)); } catch (_) {}
+  }
+
+  function deleteTokenFor(id) {
+    return String(readDeleteTokens()[String(id || '')] || '');
+  }
+
+  function canDeletePost(team) {
+    if (!team || !team.id) return false;
+    return !!deleteTokenFor(team.id);
+  }
+
+  var AUTHOR_STORE = 'ggen_dom_author_v1';
+
+  function readAuthorTokens() {
+    try {
+      var raw = localStorage.getItem(AUTHOR_STORE);
+      var data = raw ? JSON.parse(raw) : {};
+      return data && typeof data === 'object' ? data : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function authorTokenKey(name) {
+    return String(name || '').trim().toLowerCase();
+  }
+
+  function rememberAuthorToken(name, token) {
+    var key = authorTokenKey(name);
+    token = String(token || '');
+    if (!key || !token) return;
+    var data = readAuthorTokens();
+    data[key] = token;
+    try { localStorage.setItem(AUTHOR_STORE, JSON.stringify(data)); } catch (_) {}
+  }
+
+  function authorTokenFor(name) {
+    return String(readAuthorTokens()[authorTokenKey(name)] || '');
   }
 
   function query() {
@@ -1199,15 +1300,53 @@
     return html;
   }
 
+  function stageMapPreviewCrop(md) {
+    var w = Number(md && md.width) || 0;
+    var h = Number(md && md.height) || 0;
+    var minX = w;
+    var maxX = 1;
+    var minY = h;
+    var maxY = 1;
+    var found = false;
+    (md && md.units || []).forEach(function (u) {
+      if (!u || u.is_initially_placed === false) return;
+      var x = Number(u.x);
+      var y = Number(u.y);
+      if (!isFinite(x) || !isFinite(y) || x < 1 || y < 1 || x > w || y > h) return;
+      found = true;
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    });
+    if (!found || w <= 0 || h <= 0) return { x: 0, y: 0, w: 1, h: 1, mapW: w || 1, mapH: h || 1 };
+    var pad = 2.15;
+    var left = Math.max(0, minX - 0.5 - pad);
+    var right = Math.min(w, maxX - 0.5 + pad);
+    var top = Math.max(0, h - maxY - 0.5 - pad);
+    var bottom = Math.min(h, h - minY + 0.5 + pad);
+    var cropW = Math.max(1, right - left);
+    var cropH = Math.max(1, bottom - top);
+    return {
+      x: left / w,
+      y: top / h,
+      w: cropW / w,
+      h: cropH / h,
+      mapW: w,
+      mapH: h,
+    };
+  }
+
   function stageMapPreviewHtml(pay) {
     var md = pay && pay.map_data;
     var map = stageMapHtml(md);
     if (!map) return '';
+    var crop = stageMapPreviewCrop(md);
     var openLbl = t('view_stage_map') || 'View Stage Map';
-    var html = '<div class="detail-section dom-map-preview-section">';
+    var html = '<div class="detail-section dom-map-preview-section" style="--crop-w:' + crop.w.toFixed(4) + ';--crop-h:' + crop.h.toFixed(4) + ';--map-w:' + crop.mapW + ';--map-h:' + crop.mapH + '">';
     html += '<div class="section-title">' + esc(t('sec_stage_map') || 'Stage Map') + '</div>';
-    html += '<button type="button" class="dom-map-preview" id="domMapPreview" aria-label="' + esc(openLbl) + '">';
-    html += map;
+    html += '<button type="button" class="dom-map-preview" id="domMapPreview" aria-label="' + esc(openLbl) + '" style="--crop-x:' + crop.x.toFixed(4) + ';--crop-y:' + crop.y.toFixed(4) + ';--crop-w:' + crop.w.toFixed(4) + ';--crop-h:' + crop.h.toFixed(4) + ';--map-w:' + crop.mapW + ';--map-h:' + crop.mapH + '">';
+    html += '<span class="dom-map-preview-crop">' + map + '</span>';
     html += '<span class="dom-map-preview-hint">' + esc(openLbl) + '</span>';
     html += '</button></div>';
     return html;
@@ -1283,7 +1422,14 @@
     teams.forEach(function (team) {
       if (!team || !team.panel_url) return;
       var panelPost = true;
-      html += '<div class="dom-team dom-team--panel" data-dom-team="' + esc(team.id || '') + '"><div class="dom-team-author">' + esc(team.author);
+      html += '<div class="dom-team dom-team--panel" data-dom-team="' + esc(team.id || '') + '"><div class="dom-team-author"><span>' + esc(team.author) + '</span>';
+      var diffCount = Number(team.author_diff_count || 0);
+      if (team.author && diffCount > 0) {
+        html += '<a class="dom-author-count" href="' + esc(authorPath(team.author)) + '" data-dom-author="' + esc(team.author) + '" title="' + esc(labels.author_diff_uploads || 'Uploads at this difficulty') + '">' + esc(String(diffCount)) + '</a>';
+      }
+      if (canDeletePost(team)) {
+        html += '<button type="button" class="dom-own-delete" data-dom-delete="' + esc(team.id) + '">' + esc(labels.delete_post || 'Delete') + '</button>';
+      }
       if (state.adminUnlocked && team.id) {
         html += '<button type="button" class="dom-admin-remove" data-dom-remove="' + esc(team.id) + '">Remove</button>';
       }
@@ -1326,6 +1472,8 @@
     });
     bindPanelForm(st);
     bindPanelFrames();
+    bindAuthorLinks();
+    bindOwnDelete(function () { return openStage(st.id, false); });
     bindAdminRemove(st);
     bindPasteOnce();
     syncStageMapPanel(st, labels);
@@ -1667,10 +1815,135 @@
     }
   }
 
-  function bindAdminRemove(st) {
+  function bindAuthorLinks() {
+    var links = document.querySelectorAll('[data-dom-author]');
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener('click', function (ev) {
+        ev.preventDefault();
+        var name = ev.currentTarget.getAttribute('data-dom-author');
+        if (name) openAuthor(name, true);
+      });
+    }
+  }
+
+  function bindOwnDelete(after) {
+    var labels = panelLabels();
+    var buttons = document.querySelectorAll('[data-dom-delete]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function (ev) {
+        var id = ev.currentTarget.getAttribute('data-dom-delete');
+        if (!id || !window.confirm(labels.delete_confirm || 'Delete this screenshot?')) return;
+        fetch('/api/domination/teams/delete', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: id, token: deleteTokenFor(id) }),
+        }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+          .then(function (res) {
+            if (!res.ok) {
+              window.alert((res.d && res.d.error) || 'Delete failed');
+              return;
+            }
+            forgetDeleteToken(id);
+            if (typeof after === 'function') return after();
+          });
+      });
+    }
+  }
+
+  function openAuthor(name, push) {
+    name = String(name || '').trim();
+    if (!name) {
+      state.authorName = '';
+      state.authorPosts = null;
+      syncPath('', !!push);
+      renderBrowse();
+      return Promise.resolve();
+    }
+    state.stageId = null;
+    state.detail = null;
+    state.authorName = name;
+    syncAuthorPath(name, !!push);
+    renderAuthor();
+    return Promise.all([
+      fetch('/api/domination/author?name=' + encodeURIComponent(name) + '&lang=' + encodeURIComponent(lang()), { cache: 'no-store' })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); }),
+      refreshAdminStatus(),
+    ])
+      .then(function (pair) {
+        var res = pair[0];
+        if (state.authorName !== name) return;
+        state.authorPosts = (res.ok && res.d && res.d.posts) ? res.d.posts : [];
+        if (res.ok && res.d && res.d.author) state.authorName = res.d.author;
+        renderAuthor();
+      })
+      .catch(function () {
+        if (state.authorName !== name) return;
+        state.authorPosts = [];
+        renderAuthor();
+      });
+  }
+
+  function renderAuthor() {
+    clearToolbarBack();
+    parkStageMapPanel();
+    clearStageMapSurface();
+    var root = document.getElementById('dominationRoot');
+    if (!root) return;
+    var season = currentSeason();
+    applySceneBg(season && season.bg);
+    var labels = panelLabels();
+    var posts = state.authorPosts;
+    var html = backBtnHtml();
+    html += '<div class="dom-section-title">' + esc(state.authorName || '') + '</div>';
+    html += '<p class="dom-hero-sub">' + esc(t('tab_stage') || 'Stages') + '</p>';
+    html += '<div class="dom-teams">';
+    if (!posts) html += '<div class="dom-empty">…</div>';
+    else if (!posts.length) html += '<div class="dom-empty">—</div>';
+    (posts || []).forEach(function (team) {
+      if (!team || !team.panel_url) return;
+      html += '<div class="dom-team dom-team--panel dom-author-post" data-dom-open-stage="' + esc(team.stage_id || '') + '">';
+      html += '<div class="dom-team-author"><span>' + esc(team.diff_name || '') + '</span><span>' + esc(team.stage_name || team.stage_id || '') + '</span>';
+      if (canDeletePost(team)) {
+        html += '<button type="button" class="dom-own-delete" data-dom-delete="' + esc(team.id) + '">' + esc(labels.delete_post || 'Delete') + '</button>';
+      }
+      if (state.adminUnlocked && team.id) {
+        html += '<button type="button" class="dom-admin-remove" data-dom-remove="' + esc(team.id) + '">Remove</button>';
+      }
+      html += '</div>';
+      if (team.note) html += '<div class="dom-team-note">' + esc(team.note) + '</div>';
+      html += '<div class="dom-panel-frame is-loading"><div class="spinner" aria-hidden="true"></div>';
+      html += '<img class="dom-panel-pin" alt="' + esc(labels.used_formation || 'Used Formation') + '" src="' + esc(team.panel_url) + '" loading="lazy" decoding="async">';
+      html += '</div></div>';
+    });
+    html += '</div>';
+    root.innerHTML = html;
+    placeBackBesideShare();
+    var back = document.getElementById('domBackBtn');
+    if (back) back.addEventListener('click', function () {
+      state.authorName = '';
+      state.authorPosts = null;
+      syncPath('', true);
+      renderBrowse();
+    });
+    bindPanelFrames();
+    bindOwnDelete(function () { return openAuthor(state.authorName, false); });
+    bindAdminRemove(null, function () { return openAuthor(state.authorName, false); });
+    root.querySelectorAll('[data-dom-open-stage]').forEach(function (btn) {
+      btn.addEventListener('click', function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest('[data-dom-delete], [data-dom-remove]')) return;
+        var id = btn.getAttribute('data-dom-open-stage');
+        if (id) openStage(id, true);
+      });
+    });
+  }
+
+  function bindAdminRemove(st, after) {
     var buttons = document.querySelectorAll('[data-dom-remove]');
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
         var id = ev.currentTarget.getAttribute('data-dom-remove');
         if (!id || !window.confirm('Remove this post?')) return;
         fetch('/api/domination/admin/remove', {
@@ -1684,7 +1957,8 @@
               window.alert((res.d && res.d.error) || 'Remove failed');
               return;
             }
-            return openStage(st.id, false);
+            if (typeof after === 'function') return after();
+            if (st && st.id) return openStage(st.id, false);
           });
       });
     }
@@ -1916,6 +2190,7 @@
       body.append('stage_id', st.id);
       body.append('author', state.panelAuthor || '');
       body.append('note', state.panelNote || '');
+      body.append('author_token', authorTokenFor(state.panelAuthor || ''));
       var ext = (state.panelBlob.type || '').indexOf('jpeg') >= 0 ? 'jpg' : 'webp';
       body.append('panel', state.panelBlob, 'panel.' + ext);
       setPanelBusy('post');
@@ -1935,6 +2210,8 @@
           state.panelBusy = '';
           state.panelStatus = '';
           state.panelNote = '';
+          if (res.d && res.d.team && res.d.delete_token) rememberDeleteToken(res.d.team.id, res.d.delete_token);
+          if (res.d && res.d.author_token) rememberAuthorToken(state.panelAuthor || (res.d.team && res.d.team.author) || '', res.d.author_token);
           return openStage(st.id, false);
         })
         .catch(function (e) {
@@ -2408,6 +2685,8 @@
       state.mapFetchToken += 1;
       state.mapExpanded = false;
     }
+    state.authorName = '';
+    state.authorPosts = null;
     state.stageId = nextStageId;
     var found = stageById(state.stageId);
     if (found) {
@@ -2478,13 +2757,17 @@
       var m = String(location.pathname || '').match(/^\/domination\/(\d{6,20})\/?$/);
       if (m) stageFromPath = m[1];
     }
+    var authorFromPath = stageFromPath ? '' : (opts.author || authorFromLocation());
     var ready = state.data && state.lang === wantLang
       ? Promise.resolve(state.data)
       : catalogPromise(wantLang);
     return ready.then(function () {
       if (stageFromPath) return openStage(stageFromPath, false);
+      if (authorFromPath) return openAuthor(authorFromPath, false);
       state.stageId = null;
       state.detail = null;
+      state.authorName = '';
+      state.authorPosts = null;
       renderBrowse();
     }).catch(function (e) {
       var root = document.getElementById('dominationRoot');
@@ -2507,6 +2790,8 @@
     state.share = null;
     state.shareEdit = null;
     state.rewardView = null;
+    state.authorName = '';
+    state.authorPosts = null;
     state.diffId = null;
     state.mapStageId = null;
     state.mapPayloads = null;
