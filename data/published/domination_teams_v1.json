@@ -540,6 +540,21 @@
       "panel": "c65e2df9d6e49b65",
       "id": "c65e2df9d6e49b65",
       "created_at": "2026-12-24T06:38:28Z"
+    },
+    "f763177b7063fb03": {
+      "stage_id": "93010312",
+      "author": "Chinatsu",
+      "note": "100W次代 第2跟第3台 sp化 卡特爾sp",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "f763177b7063fb03",
+      "id": "f763177b7063fb03",
+      "created_at": "2026-12-24T06:44:15Z"
     }
   },
   "by_ip": {
@@ -605,6 +620,9 @@
     "ip_12fa067a31cfee143ca0f8c6": [
       "2026-12-24T00:00:00Z",
       "2026-12-24T00:00:00Z",
+      "2026-12-24T00:00:00Z"
+    ],
+    "ip_9dee2ea31449328ba39aee72": [
       "2026-12-24T00:00:00Z"
     ]
   },
