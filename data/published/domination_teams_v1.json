@@ -450,6 +450,51 @@
       "panel": "76b5ec4c5ba1e221",
       "id": "76b5ec4c5ba1e221",
       "created_at": "2026-12-24T06:33:22Z"
+    },
+    "cccb0ce966c563da": {
+      "stage_id": "93010301",
+      "author": "影無月",
+      "note": "只有岳父古夫SP\n全員裝12%零件，葛拉坦我忘了沒裝，有的話應該能穩一點\n賭命中",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "cccb0ce966c563da",
+      "id": "cccb0ce966c563da",
+      "created_at": "2026-12-24T06:35:12Z"
+    },
+    "788456c93f7b9415": {
+      "stage_id": "93010315",
+      "author": "小雲",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "788456c93f7b9415",
+      "id": "788456c93f7b9415",
+      "created_at": "2026-12-24T06:35:40Z"
+    },
+    "13a004ceaa1b304e": {
+      "stage_id": "93010304",
+      "author": "Banana",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "13a004ceaa1b304e",
+      "id": "13a004ceaa1b304e",
+      "created_at": "2026-12-24T06:35:43Z"
     }
   },
   "by_ip": {
@@ -463,6 +508,7 @@
       "2026-12-24T00:00:00Z"
     ],
     "ip_dde035c42e861fc087953827": [
+      "2026-12-24T00:00:00Z",
       "2026-12-24T00:00:00Z"
     ],
     "ip_1fdadcc5bfc9f8f180789b0f": [
@@ -503,6 +549,12 @@
       "2026-12-24T00:00:00Z"
     ],
     "ip_a9231ccf065fc4530fe67c62": [
+      "2026-12-24T00:00:00Z"
+    ],
+    "ip_3aff5b41a195b5f4240498d4": [
+      "2026-12-24T00:00:00Z"
+    ],
+    "ip_1d375f604ca5953883f38f0d": [
       "2026-12-24T00:00:00Z"
     ]
   },
