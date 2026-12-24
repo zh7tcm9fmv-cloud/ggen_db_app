@@ -357,6 +357,8 @@ _PANEL_LABELS = {
         'delete_post': 'Delete',
         'delete_confirm': 'Delete this screenshot?',
         'name_taken': 'That name is already used',
+        'note_save': 'Save',
+        'note_cancel': 'Cancel',
     },
     'TW': {'used_formation': '使用的編制', 'credit_name': '玩家名稱', 'sortie_screen': '出擊畫面', 'reference_screenshots': 'Reference Screenshot'},
     'HK': {'used_formation': '使用的編制', 'credit_name': '玩家名稱', 'sortie_screen': '出擊畫面', 'reference_screenshots': 'Reference Screenshot'},
@@ -2371,6 +2373,21 @@ def owned_team_ids(author: str, author_token: str, ip: Optional[str]) -> List[st
     return ids
 
 
+def _team_edit_allowed(data: Dict[str, Any], row: Dict[str, Any], token: str, author_token: str, ip: Optional[str]) -> bool:
+    raw_token = str(token or '').strip()
+    stored = str(row.get('delete_hash') or '')
+    if raw_token and stored and len(raw_token) <= 80:
+        try:
+            if secrets.compare_digest(_delete_token_hash(raw_token), stored):
+                return True
+        except Exception:
+            pass
+    if _author_may_manage(data, str(row.get('author') or ''), author_token, ip):
+        return True
+    ip_key = _usable_ip_key(ip)
+    return bool(ip_key and ip_key == str(row.get('ip_hash') or ''))
+
+
 def delete_own_team(team_id: str, token: str, ip: Optional[str], author_token: str = '') -> Tuple[bool, Optional[str], int]:
     safe = re.sub(r'[^a-zA-Z0-9]', '', str(team_id or ''))
     if not safe:
@@ -2379,23 +2396,50 @@ def delete_own_team(team_id: str, token: str, ip: Optional[str], author_token: s
     row = (data.get('teams') or {}).get(safe)
     if not isinstance(row, dict):
         return False, 'not_found', 404
-    allowed = False
-    raw_token = str(token or '').strip()
-    stored = str(row.get('delete_hash') or '')
-    if raw_token and stored and len(raw_token) <= 80:
-        try:
-            allowed = secrets.compare_digest(_delete_token_hash(raw_token), stored)
-        except Exception:
-            allowed = False
-    if not allowed and _author_may_manage(data, str(row.get('author') or ''), author_token, ip):
-        allowed = True
-    if not allowed:
-        ip_key = _usable_ip_key(ip)
-        if ip_key and ip_key == str(row.get('ip_hash') or ''):
-            allowed = True
-    if not allowed:
+    if not _team_edit_allowed(data, row, token, author_token, ip):
         return False, 'unauthorized', 403
     return remove_team(safe)
+
+
+def update_own_note(team_id: str, note: str, token: str, ip: Optional[str], author_token: str = '', lc: str = 'EN') -> Tuple[Optional[Dict[str, Any]], Optional[str], int]:
+    safe = re.sub(r'[^a-zA-Z0-9]', '', str(team_id or ''))
+    if not safe:
+        return None, 'not_found', 404
+    cleaned = _clean_note(note)
+    with _TEAMS_LOCK:
+        data = _load_teams()
+        row = (data.get('teams') or {}).get(safe)
+        if not isinstance(row, dict):
+            return None, 'not_found', 404
+        if not _team_edit_allowed(data, row, token, author_token, ip):
+            return None, 'unauthorized', 403
+        row['note'] = cleaned
+        if not _save_teams(data, sync_github=True):
+            return None, 'save_failed', 500
+        saved = dict(row)
+    return public_team(saved, lc), None, 200
+
+
+def owned_ids_for_payload(payload: Dict[str, Any], ip: Optional[str]) -> List[str]:
+    authors = payload.get('authors') if isinstance(payload, dict) else None
+    if isinstance(authors, list) and authors:
+        ids: List[str] = []
+        seen = set()
+        for item in authors[:40]:
+            if isinstance(item, dict):
+                name = item.get('author') or ''
+                token = item.get('author_token') or ''
+            else:
+                name = item
+                token = ''
+            for tid in owned_team_ids(str(name or ''), str(token or ''), ip):
+                if tid and tid not in seen:
+                    seen.add(tid)
+                    ids.append(tid)
+        return ids
+    if not isinstance(payload, dict):
+        return []
+    return owned_team_ids(payload.get('author') or '', payload.get('author_token') or '', ip)
 
 
 def submit_team(payload, *, ip: Optional[str], lc: str) -> Tuple[Optional[Dict[str, Any]], Optional[str], int]:
@@ -2663,6 +2707,34 @@ def register_domination(flask_app):
             return jsonify({'error': err or 'save_failed'}), code
         return jsonify({'ok': True})
 
+    @flask_app.route('/api/domination/teams/note', methods=['POST'])
+    def api_domination_teams_note():
+        ggen = _app()
+        try:
+            lc = ggen.validate_lang_code(request.args.get('lang', ggen.DEFAULT_LANG))
+            ip = None
+            try:
+                ip = ggen._bt_vote_request_ip()
+            except Exception:
+                ip = request.remote_addr
+            payload = request.get_json(silent=True) or {}
+            row, err, code = update_own_note(
+                payload.get('id') or '',
+                payload.get('note') or '',
+                payload.get('token') or '',
+                ip,
+                author_token=payload.get('author_token') or '',
+                lc=lc,
+            )
+            if err:
+                return jsonify({'error': err}), code
+            row = ggen.convert_image_urls(row)
+            resp = jsonify({'ok': True, 'team': row})
+            resp.headers['Cache-Control'] = 'private, no-store'
+            return resp
+        except Exception as e:
+            return jsonify({'error': str(e)}), 500
+
     @flask_app.route('/api/domination/author/owned', methods=['POST'])
     def api_domination_author_owned():
         ggen = _app()
@@ -2672,7 +2744,7 @@ def register_domination(flask_app):
         except Exception:
             ip = request.remote_addr
         payload = request.get_json(silent=True) or {}
-        ids = owned_team_ids(payload.get('author') or '', payload.get('author_token') or '', ip)
+        ids = owned_ids_for_payload(payload, ip)
         resp = jsonify({'ok': True, 'ids': ids})
         resp.headers['Cache-Control'] = 'private, no-store'
         return resp

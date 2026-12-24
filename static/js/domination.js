@@ -31,6 +31,9 @@
     authorName: '',
     authorPosts: null,
     ownedIds: null,
+    noteEditId: '',
+    noteDraft: '',
+    noteBusy: false,
     adminUnlocked: false,
     _pasteBound: false,
     rewards: null,
@@ -269,6 +272,14 @@
     return !!(state.ownedIds && state.ownedIds[String(team.id)]);
   }
 
+  function rememberOwnedIds(list, replace) {
+    var ids = replace ? {} : (state.ownedIds && typeof state.ownedIds === 'object' ? state.ownedIds : {});
+    (list || []).forEach(function (id) {
+      if (id) ids[String(id)] = true;
+    });
+    state.ownedIds = ids;
+  }
+
   function refreshOwnedPosts(author) {
     author = String(author || '').trim();
     if (!author) return Promise.resolve();
@@ -280,11 +291,34 @@
       body: JSON.stringify({ author: author, author_token: authorTokenFor(author) }),
     }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
-        var ids = {};
-        ((res.ok && res.d && res.d.ids) || []).forEach(function (id) {
-          if (id) ids[String(id)] = true;
-        });
-        state.ownedIds = ids;
+        rememberOwnedIds((res.ok && res.d && res.d.ids) || [], true);
+      })
+      .catch(function () {});
+  }
+
+  function refreshOwnedForTeams(teams) {
+    var authors = [];
+    var seen = {};
+    (teams || []).forEach(function (team) {
+      var name = team && team.author ? String(team.author).trim() : '';
+      var key = authorTokenKey(name);
+      if (!name || seen[key]) return;
+      seen[key] = true;
+      authors.push({ author: name, author_token: authorTokenFor(name) });
+    });
+    if (!authors.length) {
+      state.ownedIds = {};
+      return Promise.resolve();
+    }
+    return fetch('/api/domination/author/owned', {
+      method: 'POST',
+      credentials: 'same-origin',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ authors: authors }),
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        rememberOwnedIds((res.ok && res.d && res.d.ids) || [], true);
       })
       .catch(function () {});
   }
@@ -1509,13 +1543,14 @@
         html += '<a class="dom-author-count" href="' + esc(authorPath(team.author)) + '" data-dom-author="' + esc(team.author) + '" title="' + esc(labels.author_diff_uploads || 'Uploads at this difficulty') + '">' + esc(String(diffCount)) + '</a>';
       }
       if (canDeletePost(team)) {
+        html += '<button type="button" class="dom-own-note" data-dom-note="' + esc(team.id) + '">' + esc(labels.note || 'Notes') + '</button>';
         html += '<button type="button" class="dom-own-delete" data-dom-delete="' + esc(team.id) + '" data-dom-author-name="' + esc(team.author || '') + '">' + esc(labels.delete_post || 'Delete') + '</button>';
       }
       if (state.adminUnlocked && team.id) {
         html += '<button type="button" class="dom-admin-remove" data-dom-remove="' + esc(team.id) + '">Remove</button>';
       }
       html += '</div>';
-      if (team.note) html += '<div class="dom-team-note">' + esc(team.note) + '</div>';
+      html += teamNoteHtml(team, labels);
       if (panelPost) {
         html += teamPanelsHtml(team, labels);
       } else {
@@ -1553,6 +1588,7 @@
     bindPanelFrames();
     bindAuthorLinks();
     bindOwnDelete(function () { return openStage(st.id, false); });
+    bindOwnNote(function () { renderDetail(); });
     bindAdminRemove(st);
     bindPasteOnce();
     syncStageMapPanel(st, labels);
@@ -1905,6 +1941,116 @@
     }
   }
 
+  function teamNoteHtml(team, labels) {
+    var id = String((team && team.id) || '');
+    var html = '';
+    if (id && state.noteEditId === id && canDeletePost(team)) {
+      html += '<div class="dom-note-edit" data-dom-note-edit="' + esc(id) + '">';
+      html += '<textarea maxlength="240" rows="3" data-dom-note-text="' + esc(id) + '">' + esc(state.noteDraft || '') + '</textarea>';
+      html += '<div class="dom-note-actions">';
+      html += '<button type="button" class="dom-note-save" data-dom-note-save="' + esc(id) + '" data-dom-author-name="' + esc(team.author || '') + '"' + (state.noteBusy ? ' disabled' : '') + '>' + esc(labels.note_save || 'Save') + '</button>';
+      html += '<button type="button" class="dom-note-cancel" data-dom-note-cancel="' + esc(id) + '"' + (state.noteBusy ? ' disabled' : '') + '>' + esc(labels.note_cancel || 'Cancel') + '</button>';
+      html += '</div></div>';
+      return html;
+    }
+    if (team && team.note) html += '<div class="dom-team-note">' + esc(team.note) + '</div>';
+    return html;
+  }
+
+  function findPostedTeam(id) {
+    id = String(id || '');
+    var pools = [state.detail && state.detail.teams, state.authorPosts];
+    var p;
+    var i;
+    for (p = 0; p < pools.length; p++) {
+      var rows = pools[p] || [];
+      for (i = 0; i < rows.length; i++) {
+        if (rows[i] && String(rows[i].id || '') === id) return rows[i];
+      }
+    }
+    return null;
+  }
+
+  function bindOwnNote(after) {
+    var buttons = document.querySelectorAll('[data-dom-note]');
+    var i;
+    for (i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        var id = ev.currentTarget.getAttribute('data-dom-note');
+        var team = findPostedTeam(id);
+        if (!id || !team || !canDeletePost(team)) return;
+        state.noteEditId = id;
+        state.noteDraft = String(team.note || '');
+        if (typeof after === 'function') after();
+        var box = document.querySelector('[data-dom-note-text="' + id + '"]');
+        if (box) box.focus();
+      });
+    }
+    var texts = document.querySelectorAll('[data-dom-note-text]');
+    for (i = 0; i < texts.length; i++) {
+      texts[i].addEventListener('input', function (ev) {
+        state.noteDraft = ev.currentTarget.value;
+      });
+      texts[i].addEventListener('click', function (ev) { ev.stopPropagation(); });
+    }
+    var cancels = document.querySelectorAll('[data-dom-note-cancel]');
+    for (i = 0; i < cancels.length; i++) {
+      cancels[i].addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        state.noteEditId = '';
+        state.noteDraft = '';
+        if (typeof after === 'function') after();
+      });
+    }
+    var saves = document.querySelectorAll('[data-dom-note-save]');
+    for (i = 0; i < saves.length; i++) {
+      saves[i].addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        var id = ev.currentTarget.getAttribute('data-dom-note-save');
+        var authorName = ev.currentTarget.getAttribute('data-dom-author-name') || state.authorName || '';
+        var box = document.querySelector('[data-dom-note-text="' + id + '"]');
+        var note = box ? box.value : state.noteDraft;
+        if (!id || state.noteBusy) return;
+        state.noteBusy = true;
+        state.noteDraft = note;
+        fetch('/api/domination/teams/note?lang=' + encodeURIComponent(lang()), {
+          method: 'POST',
+          credentials: 'same-origin',
+          cache: 'no-store',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: id,
+            note: note,
+            token: deleteTokenFor(id),
+            author_token: authorTokenFor(authorName),
+          }),
+        }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+          .then(function (res) {
+            state.noteBusy = false;
+            if (!res.ok) {
+              window.alert((res.d && res.d.error) || 'Save failed');
+              if (typeof after === 'function') after();
+              return;
+            }
+            var team = findPostedTeam(id);
+            if (team) team.note = (res.d && res.d.team && res.d.team.note) || '';
+            state.noteEditId = '';
+            state.noteDraft = '';
+            if (typeof after === 'function') after();
+          })
+          .catch(function () {
+            state.noteBusy = false;
+            window.alert('Save failed');
+            if (typeof after === 'function') after();
+          });
+      });
+    }
+  }
+
   function bindOwnDelete(after) {
     var labels = panelLabels();
     var buttons = document.querySelectorAll('[data-dom-delete]');
@@ -1992,13 +2138,14 @@
       html += '<div class="dom-team dom-team--panel' + (teamPanelUrls(team).length > 1 ? ' dom-team--boss' : '') + ' dom-author-post" data-dom-open-stage="' + esc(team.stage_id || '') + '">';
       html += '<div class="dom-team-author"><span>' + esc(team.diff_name || '') + '</span><span>' + esc(team.stage_name || team.stage_id || '') + '</span>';
       if (canDeletePost(team)) {
+        html += '<button type="button" class="dom-own-note" data-dom-note="' + esc(team.id) + '">' + esc(labels.note || 'Notes') + '</button>';
         html += '<button type="button" class="dom-own-delete" data-dom-delete="' + esc(team.id) + '" data-dom-author-name="' + esc(team.author || '') + '">' + esc(labels.delete_post || 'Delete') + '</button>';
       }
       if (state.adminUnlocked && team.id) {
         html += '<button type="button" class="dom-admin-remove" data-dom-remove="' + esc(team.id) + '">Remove</button>';
       }
       html += '</div>';
-      if (team.note) html += '<div class="dom-team-note">' + esc(team.note) + '</div>';
+      html += teamNoteHtml(team, labels);
       html += teamPanelsHtml(team, labels);
       html += '</div>';
     });
@@ -2014,10 +2161,11 @@
     });
     bindPanelFrames();
     bindOwnDelete(function () { return openAuthor(state.authorName, false); });
+    bindOwnNote(function () { renderAuthor(); });
     bindAdminRemove(null, function () { return openAuthor(state.authorName, false); });
     root.querySelectorAll('[data-dom-open-stage]').forEach(function (btn) {
       btn.addEventListener('click', function (ev) {
-        if (ev.target && ev.target.closest && ev.target.closest('[data-dom-delete], [data-dom-remove]')) return;
+        if (ev.target && ev.target.closest && ev.target.closest('[data-dom-delete], [data-dom-remove], [data-dom-note], [data-dom-note-edit]')) return;
         var id = btn.getAttribute('data-dom-open-stage');
         if (id) openStage(id, true);
       });
@@ -2929,6 +3077,10 @@
         if (d && d.stage) {
           state.detail = d;
           renderDetail();
+          return refreshOwnedForTeams(d.teams || []).then(function () {
+            if (String(state.stageId || '') !== String(d.stage.id || state.stageId || '')) return;
+            renderDetail();
+          });
         }
       });
   }
