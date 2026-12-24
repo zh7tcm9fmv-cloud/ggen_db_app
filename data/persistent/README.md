@@ -124,12 +124,12 @@ Also appends full census rows to local `data/persistent/collections_census.jsonl
 
 ## Domination community teams (no Railway volume)
 
-Named Domination posts (`/domination`) store a credit name and a cropped **Used Formation** panel. The browser accepts a screenshot upload or a pasted image, crops the stage panel, and uploads only that crop. Older structured formation cards still render. Same GitHub backup as banner / SPI votes (`banner-votes-data` + `GGEN_BANNER_VOTES_GITHUB_TOKEN`). Production browsers load panel images from jsDelivr on that branch. Railway only redirects; it does not serve the image bytes.
+Named Domination posts (`/domination`) store a credit name and a cropped **Used Formation** panel. Base Domination posts use one screenshot. HQ Battle posts require five screenshots: Squad 1, Squad 2, Supporters, and both Reserve pages. The browser accepts a screenshot upload or a pasted image, crops the stage panel, and uploads only that crop. One HQ Battle submission counts as one post. Older structured formation cards still render. Same GitHub backup as banner / SPI votes (`banner-votes-data` + `GGEN_BANNER_VOTES_GITHUB_TOKEN`). Production browsers load panel images from jsDelivr on that branch. Railway only redirects; it does not serve the image bytes.
 
 | File on votes branch | Role |
 |----------------------|------|
 | `data/published/domination_teams_v1.json` | Community team cards |
-| `data/published/domination_panels/{id}.webp` | Cropped Used Formation panels |
+| `data/published/domination_panels/{id}.webp` | Cropped Used Formation panels. HQ Battle posts also store `{id}1.webp` through `{id}5.webp`. |
 
 Local working cache: `data/persistent/domination_teams_v1.json` and `data/persistent/domination_panels/` (ephemeral on Railway). Bundled seed: `data/published/domination_teams_v1.json`.
 
@@ -142,9 +142,9 @@ Local working cache: `data/persistent/domination_teams_v1.json` and `data/persis
 
 Bookmark **`/admin/domination`** and unlock there. The public stage page does not show the admin form. After unlock, **Remove** appears on that browser session only. Removal deletes the board row and the GitHub panel file. Production image views stay on jsDelivr; Railway does not send the WebP bytes.
 
-Each stage post shows how many screenshots that credit name has on the same difficulty, and the number links to `/domination?author=` for every stage that name posted. A name already used by a post is reserved. The browser that claimed it keeps an author token and can post that name again. A new upload also returns a delete token kept in that browser. A screenshot can be deleted only by that uploader token, or by an unlocked admin. The same IP or the credit name alone cannot delete it. Older posts without a delete token can be removed by admin only.
+Each stage post shows how many screenshots that credit name has on the same difficulty, and the number links to `/domination?author=` for every stage that name posted. A name already used by a post is reserved. The browser that claimed it keeps an author token and can post that name again. A later post from the same IP can also continue that name. Older posts made before the claim existed can post again; the first follow-up records the IP. A new upload also returns a delete token kept in that browser. A screenshot can be deleted only by that uploader token, or by an unlocked admin. The credit name alone cannot delete it. Older posts without a delete token can be removed by admin only.
 
-Upload guard: the page shows a Used Formation reference and a Sortie screen reference. The browser crops either shot and keeps every unit card plus the supporter. A Sortie crop that cuts off a unit or the supporter is rejected. The server rejects bodies over 1MB, stores a WebP under 280KB, keeps at most 40 posts per stage, and allows 24 posts per IP per day.
+Upload guard: Base Domination pages show the full Used Formation stage screenshot and the full Sortie screen as references. HQ Battle pages show the five full Used Formation screenshots. The browser crops each shot. A Sortie crop that cuts off a unit or the supporter is rejected. The server rejects a single crop over 1MB, stores a WebP under 280KB, keeps at most 40 posts per stage, and allows 24 posts per IP per day. An HQ Battle post is one of those daily posts.
 
 Path resolution matches SPI: volume path only if `GGEN_PERSISTENT_DIR` or `RAILWAY_VOLUME_MOUNT_PATH` is set; else `data/persistent/…`.
 

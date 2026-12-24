@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """Domination catalog + named community teams.
 
-Catalog comes from MasterData / LANG. New posts store a cropped Used Formation
-panel plus a credit name. Durable store is GitHub branch ``banner-votes-data`` via
+Catalog comes from MasterData / LANG. Base Domination posts store one cropped
+Used Formation panel plus a credit name. HQ Battle posts store five cropped
+pages: Squad 1, Squad 2, Supporters, and two Reserve pages. Durable store is GitHub branch ``banner-votes-data`` via
 ``GGEN_BANNER_VOTES_GITHUB_TOKEN``. Local ``data/persistent`` is an ephemeral cache.
 Never probe a bare Railway ``/data`` volume path. Production panel bytes are served
 from jsDelivr, not Railway.
@@ -44,6 +45,8 @@ _MAX_POSTS_PER_IP_DAY = 24
 _MAX_PANEL_BYTES = 280_000
 # Browser crops are ~30–90KB. 1MB still accepts a large PNG crop and rejects full screenshots.
 _MAX_PANEL_UPLOAD_BYTES = 1_000_000
+_BOSS_PANEL_COUNT = 5
+_MAX_BOSS_UPLOAD_BYTES = (_MAX_PANEL_UPLOAD_BYTES * _BOSS_PANEL_COUNT) + 128_000
 _MAX_PANEL_PIXELS = 2_400_000
 _PANEL_DIR_NAME = 'domination_panels'
 _PANEL_WORK_LOCK = threading.Lock()
@@ -165,11 +168,30 @@ def _img(filename: str) -> str:
 
 
 def _panel_reference_url() -> str:
-    return _public_img('/static/images/Stages/Domination/domination_used_formation_ref.webp')
+    return _public_img('/static/images/Stages/Domination/domination_used_formation_ref_full.webp')
 
 
 def _sortie_reference_url() -> str:
-    return _public_img('/static/images/Stages/Domination/domination_sortie_ref.webp')
+    return _public_img('/static/images/Stages/Domination/domination_sortie_ref_full.webp')
+
+
+def _boss_reference_urls() -> List[str]:
+    names = (
+        'domination_boss_squad1_ref.webp',
+        'domination_boss_squad2_ref.webp',
+        'domination_boss_supporters_ref.webp',
+        'domination_boss_reserve1_ref.webp',
+        'domination_boss_reserve2_ref.webp',
+    )
+    return [_public_img('/static/images/Stages/Domination/' + name) for name in names]
+
+
+def _boss_reserve_label(lc: str) -> str:
+    # TextAsset domination.common.reserve. JA/HK/HR page titles were not in the extract.
+    key = str(lc or 'EN').strip().upper()
+    if key == 'TW':
+        return '替補'
+    return 'Reserve'
 
 
 def _domination_map_view(stage_id: str) -> Dict[str, Any]:
@@ -327,6 +349,7 @@ _PANEL_LABELS = {
         'sortie_screen': 'Sortie screen',
         'panel_invalid': 'That image could not be used',
         'panel_too_large': 'That image is too large',
+        'boss_panels_required': 'Upload Squad 1, Squad 2, Supporters, and both Reserve screenshots',
         'author_required': 'Name is required',
         'note': 'Notes',
         'reference_screenshots': 'Reference Screenshot',
@@ -579,6 +602,8 @@ def build_catalog(lc: str) -> Dict[str, Any]:
             **(_PANEL_LABELS.get(str(lc or 'EN').upper()) or _PANEL_LABELS['EN']),
             'panel_reference': _panel_reference_url(),
             'panel_sortie_reference': _sortie_reference_url(),
+            'boss_panel_refs': _boss_reference_urls(),
+            'boss_reserve': _boss_reserve_label(lc),
             'reward_title': _reward_labels(lc).get('reward_title') or 'Domination Reward Details',
         },
         'seasons': season_out,
@@ -867,7 +892,10 @@ def _normalize_teams(raw) -> Dict[str, Any]:
         safe = str(tid)
         if safe in removed:
             continue
-        clean[safe] = row
+        kept = dict(row)
+        kept.pop('_author_token', None)
+        kept.pop('author_token', None)
+        clean[safe] = kept
     data['teams'] = clean
     data['by_ip'] = by_ip
     data['removed'] = removed
@@ -1084,6 +1112,10 @@ def _merge_snaps(*snaps) -> Dict[str, Any]:
                     prev.append(item)
                     seen.add(item)
             merged['by_ip'][ip] = prev[-40:]
+        for key, digest in (norm.get('name_claims') or {}).items():
+            if key and digest:
+                merged.setdefault('name_claims', {})[key] = digest
+    _release_unused_name_claims(merged)
     return merged
 
 
@@ -1527,7 +1559,8 @@ def public_team(row, lc) -> Dict[str, Any]:
         'main_supporters': supps('main_supporters'),
         'sub_supporters': supps('sub_supporters'),
         'reserves': pairs('reserves'),
-        'panel_url': _panel_public_url(row.get('panel') or ''),
+        'panel_url': _panel_public_url((_row_panel_ids(row) or [''])[0]),
+        'panel_urls': [_panel_public_url(pid) for pid in _row_panel_ids(row)],
     }
 
 
@@ -1551,6 +1584,26 @@ def _author_token_ok(stored: str, token: str) -> bool:
         return secrets.compare_digest(_author_token_hash(raw), stored)
     except Exception:
         return False
+
+
+def _usable_ip_key(ip: Optional[str]) -> str:
+    raw = str(ip or '').strip()
+    if not raw or raw.lower() == 'unknown':
+        return ''
+    return _ip_hash(raw)
+
+
+def _author_ip_keys(data: Dict[str, Any], key: str) -> set:
+    found = set()
+    if not key:
+        return found
+    for row in (data.get('teams') or {}).values():
+        if not isinstance(row, dict) or _author_key(row.get('author')) != key:
+            continue
+        ip_key = str(row.get('ip_hash') or '')
+        if ip_key:
+            found.add(ip_key)
+    return found
 
 
 def _release_unused_name_claims(data: Dict[str, Any]) -> None:
@@ -1589,12 +1642,35 @@ def _stage_meta_index(lc: str) -> Dict[str, Dict[str, Any]]:
     return out
 
 
+def _row_panel_ids(row) -> List[str]:
+    if not isinstance(row, dict):
+        return []
+    raw = row.get('panels')
+    ids = []
+    if isinstance(raw, list):
+        for item in raw:
+            safe = re.sub(r'[^a-zA-Z0-9]', '', str(item or ''))
+            if safe and safe not in ids:
+                ids.append(safe)
+    if ids:
+        return ids
+    safe = re.sub(r'[^a-zA-Z0-9]', '', str(row.get('panel') or ''))
+    return [safe] if safe else []
+
+
+def _row_panels_accepted(row) -> bool:
+    ids = _row_panel_ids(row)
+    if not ids:
+        return False
+    return all(_stored_panel_accepted(pid) for pid in ids)
+
+
 def _panel_rows(data) -> List[Dict[str, Any]]:
     rows = []
     for row in (data.get('teams') or {}).values():
-        if not isinstance(row, dict) or not row.get('panel'):
+        if not isinstance(row, dict) or not _row_panel_ids(row):
             continue
-        if not _stored_panel_accepted(str(row.get('panel') or '')):
+        if not _row_panels_accepted(row):
             continue
         rows.append(row)
     return rows
@@ -1673,8 +1749,8 @@ def list_teams(stage_id: str, lc: str, ip: Optional[str] = None) -> List[Dict[st
         row for row in (data.get('teams') or {}).values()
         if isinstance(row, dict)
         and _nid(row.get('stage_id')) == stage_id
-        and row.get('panel')
-        and _stored_panel_accepted(str(row.get('panel') or ''))
+        and _row_panel_ids(row)
+        and _row_panels_accepted(row)
     ]
     rows.sort(key=lambda r: str(r.get('created_at') or ''), reverse=True)
     found = find_stage(lc, stage_id)
@@ -1782,18 +1858,19 @@ def _prepare_team(payload, lc: str) -> Tuple[Optional[Dict[str, Any]], Optional[
 
 
 def _store_prepared(rows: List[Dict[str, Any]], *, ip: Optional[str], author_token: str = '') -> Tuple[Optional[List[Dict[str, Any]]], Optional[str], int]:
-    ip_key = _ip_hash(ip)
+    rate_key = _ip_hash(ip)
     today = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     saved: List[Dict[str, Any]] = []
     issued_author_token = ''
     with _TEAMS_LOCK:
         data = _load_teams()
-        stamps = data.get('by_ip', {}).get(ip_key) or []
+        stamps = data.get('by_ip', {}).get(rate_key) or []
         today_n = sum(1 for s in stamps if str(s).startswith(today))
         if today_n >= _MAX_POSTS_PER_IP_DAY:
             return None, 'rate_limited', 429
         claims = data.setdefault('name_claims', {})
         offered = str(author_token or '').strip()
+        ip_key = _usable_ip_key(ip)
         pending_claims = []
         for prepared in rows:
             key = _author_key(prepared.get('author'))
@@ -1802,12 +1879,23 @@ def _store_prepared(rows: List[Dict[str, Any]], *, ip: Optional[str], author_tok
                 isinstance(row, dict) and _author_key(row.get('author')) == key
                 for row in (data.get('teams') or {}).values()
             )
+            known_ips = _author_ip_keys(data, key)
+            same_ip = bool(ip_key and ip_key in known_ips)
+            token_ok = bool(stored and _author_token_ok(stored, offered))
             if stored:
-                if not _author_token_ok(stored, offered):
+                # Same browser token, or the same IP as an earlier post by this name.
+                if not token_ok and not same_ip:
                     return None, 'name_taken', 409
-                issued_author_token = offered
+                if token_ok:
+                    issued_author_token = offered
             elif name_used:
-                return None, 'name_taken', 409
+                # Older posts have no claim. Let that name continue, unless a later
+                # post already recorded a different IP.
+                if known_ips and not same_ip:
+                    return None, 'name_taken', 409
+                if not issued_author_token:
+                    issued_author_token = secrets.token_urlsafe(24)
+                pending_claims.append(key)
             else:
                 if not issued_author_token:
                     issued_author_token = offered if offered and len(offered) <= 80 else secrets.token_urlsafe(24)
@@ -1829,19 +1917,25 @@ def _store_prepared(rows: List[Dict[str, Any]], *, ip: Optional[str], author_tok
                 data['teams'].pop(old_id, None)
                 if old_id:
                     data.setdefault('removed', {})[old_id] = now
-                    evicted.append(oldest.get('panel') or old_id)
-                _delete_panel_file(oldest.get('panel') or oldest.get('id'))
+                    evicted.extend(_row_panel_ids(oldest) or [old_id])
+                for old_panel in (_row_panel_ids(oldest) or [oldest.get('id')]):
+                    _delete_panel_file(old_panel)
             tid = hashlib.sha256(f"{stage_id}|{prepared['author']}|{time.time_ns()}|{len(saved)}".encode('utf-8')).hexdigest()[:16]
             row = dict(prepared)
             row['id'] = tid
             row['created_at'] = now
+            row.pop('_author_token', None)
+            row.pop('author_token', None)
+            if ip_key:
+                row['ip_hash'] = ip_key
             data['teams'][tid] = row
             saved.append(row)
         _release_unused_name_claims(data)
         if saved and issued_author_token:
+            saved[0] = dict(saved[0])
             saved[0]['_author_token'] = issued_author_token
         stamps = list(stamps) + [today + 'T00:00:00Z']
-        data.setdefault('by_ip', {})[ip_key] = stamps[-40:]
+        data.setdefault('by_ip', {})[rate_key] = stamps[-40:]
         if not _save_teams(data, sync_github=True):
             return None, 'save_failed', 500
     for panel_id in evicted:
@@ -2041,6 +2135,8 @@ def submit_panel(stage_id, author, raw: bytes, *, ip: Optional[str], lc: str, no
     found = find_stage(lc, _nid(stage_id))
     if not found:
         return None, 'unknown_stage', 404
+    if str((found.get('stage') or {}).get('kind') or '') == 'hq':
+        return None, 'boss_panels_required', 400
     author_s = _clean_text(author, 24)
     if not _AUTHOR_RE.match(author_s):
         return None, 'author_required', 400
@@ -2082,6 +2178,73 @@ def submit_panel(stage_id, author, raw: bytes, *, ip: Optional[str], lc: str, no
             # Local file is saved. Production CDN needs the GitHub copy.
             if _on_railway():
                 return None, 'save_failed', 500
+    pub = public_team(row, lc)
+    pub['delete_token'] = delete_token
+    pub['author_token'] = str((saved[0] or {}).get('_author_token') or '')
+    return pub, None, 200
+
+
+def submit_boss_panels(stage_id, author, raws, *, ip: Optional[str], lc: str, note: str = '', author_token: str = '') -> Tuple[Optional[Dict[str, Any]], Optional[str], int]:
+    found = find_stage(lc, _nid(stage_id))
+    if not found:
+        return None, 'unknown_stage', 404
+    if str((found.get('stage') or {}).get('kind') or '') != 'hq':
+        return None, 'panel_required', 400
+    author_s = _clean_text(author, 24)
+    if not _AUTHOR_RE.match(author_s):
+        return None, 'author_required', 400
+    if not isinstance(raws, (list, tuple)) or len(raws) != _BOSS_PANEL_COUNT:
+        return None, 'boss_panels_required', 400
+    panels = []
+    with _PANEL_WORK_LOCK:
+        for raw in raws:
+            panel, err = _normalize_panel_bytes(raw or b'')
+            if err or not panel:
+                return None, err or 'panel_invalid', 400
+            panels.append(panel)
+    delete_token = secrets.token_urlsafe(24)
+    prepared = {
+        'stage_id': found['stage'].get('id') or _nid(stage_id),
+        'author': author_s,
+        'note': _clean_note(note),
+        'medals': 3,
+        'squad1': [],
+        'squad2': [],
+        'supporters': [],
+        'main_supporters': [],
+        'sub_supporters': [],
+        'reserves': [],
+        'panel': '',
+        'panels': [],
+        'delete_hash': _delete_token_hash(delete_token),
+    }
+    saved, err, code = _store_prepared([prepared], ip=ip, author_token=author_token)
+    if err or not saved:
+        return None, err or 'save_failed', code
+    row = saved[0]
+    tid = str(row.get('id') or '')
+    panel_ids = [tid + str(i) for i in range(1, _BOSS_PANEL_COUNT + 1)]
+    written = []
+    for panel_id, panel in zip(panel_ids, panels):
+        if not _save_panel_file(panel_id, panel):
+            for done in written:
+                _delete_panel_file(done)
+            return None, 'save_failed', 500
+        written.append(panel_id)
+    with _TEAMS_LOCK:
+        data = _load_teams(hydrate=False)
+        if tid in (data.get('teams') or {}):
+            data['teams'][tid]['panel'] = panel_ids[0]
+            data['teams'][tid]['panels'] = list(panel_ids)
+            if not _save_teams(data, sync_github=True):
+                return None, 'save_failed', 500
+    if _github_config() and _github_sync_mode() != 'off':
+        for panel_id, panel in zip(panel_ids, panels):
+            if not _github_put_bytes(_panel_github_path(panel_id), panel, f'chore: domination panel {panel_id}'):
+                if _on_railway():
+                    return None, 'save_failed', 500
+    row['panel'] = panel_ids[0]
+    row['panels'] = list(panel_ids)
     pub = public_team(row, lc)
     pub['delete_token'] = delete_token
     pub['author_token'] = str((saved[0] or {}).get('_author_token') or '')
@@ -2145,31 +2308,35 @@ def remove_team(team_id: str) -> Tuple[bool, Optional[str], int]:
     if not safe:
         return False, 'not_found', 404
     now = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-    panel_id = ''
+    panel_ids = []
     with _TEAMS_LOCK:
         data = _load_teams()
         row = (data.get('teams') or {}).get(safe)
         if not isinstance(row, dict):
             return False, 'not_found', 404
-        panel_id = str(row.get('panel') or safe)
+        panel_ids = _row_panel_ids(row) or [str(row.get('panel') or safe)]
         previous = json.loads(json.dumps(data))
         data['teams'].pop(safe, None)
         data.setdefault('removed', {})[safe] = now
         _release_unused_name_claims(data)
         if not _save_teams(data, sync_github=False):
             return False, 'save_failed', 500
-    _delete_panel_file(panel_id)
+    for panel_id in panel_ids:
+        _delete_panel_file(panel_id)
     if _github_config() and _github_sync_mode() != 'off':
         if not push_github_snapshot(reason='admin-remove', force=True):
             with _TEAMS_LOCK:
                 _save_teams(previous, sync_github=False)
-            if panel_id:
+            for panel_id in panel_ids:
+                if not panel_id:
+                    continue
                 raw = _github_get_bytes(_panel_github_path(panel_id))
                 if raw:
                     _save_panel_file(panel_id, raw)
             return False, 'save_failed', 500
-        if panel_id:
-            _github_delete_file(_panel_github_path(panel_id), f'chore: remove domination panel {panel_id}')
+        for panel_id in panel_ids:
+            if panel_id:
+                _github_delete_file(_panel_github_path(panel_id), f'chore: remove domination panel {panel_id}')
     return True, None, 200
 
 
@@ -2341,6 +2508,35 @@ def register_domination(flask_app):
                 ip = ggen._bt_vote_request_ip()
             except Exception:
                 ip = request.remote_addr
+            boss_uploads = [request.files.get('panel_' + str(i)) for i in range(1, _BOSS_PANEL_COUNT + 1)]
+            if any(boss_uploads):
+                try:
+                    declared = int(request.content_length or 0)
+                except (TypeError, ValueError):
+                    declared = 0
+                if declared > _MAX_BOSS_UPLOAD_BYTES:
+                    return jsonify({'error': 'panel_too_large'}), 413
+                if not all(boss_uploads):
+                    return jsonify({'error': 'boss_panels_required'}), 400
+                raws = [upload.read(_MAX_PANEL_UPLOAD_BYTES + 1) for upload in boss_uploads]
+                row, err, code = submit_boss_panels(
+                    request.form.get('stage_id'),
+                    request.form.get('author'),
+                    raws,
+                    note=request.form.get('note') or '',
+                    ip=ip,
+                    lc=lc,
+                    author_token=request.form.get('author_token') or '',
+                )
+                if err:
+                    return jsonify({'error': err}), code
+                token = ''
+                author_tok = ''
+                if isinstance(row, dict):
+                    token = str(row.pop('delete_token', '') or '')
+                    author_tok = str(row.pop('author_token', '') or '')
+                    row = ggen.convert_image_urls(row)
+                return jsonify({'ok': True, 'team': row, 'delete_token': token, 'author_token': author_tok})
             upload = request.files.get('panel') or request.files.get('image')
             if upload is not None:
                 try:

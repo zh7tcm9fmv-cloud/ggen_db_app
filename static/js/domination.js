@@ -22,6 +22,8 @@
     shareEdit: null,
     panelBlob: null,
     panelUrl: null,
+    panelSlots: [],
+    panelSlot: 0,
     panelAuthor: '',
     panelNote: '',
     panelStatus: '',
@@ -1256,8 +1258,20 @@
     return html;
   }
 
-  function referenceShotsHtml(labels) {
-    if (!labels || (!labels.panel_reference && !labels.panel_sortie_reference)) return '';
+  function bossPanelCaptions(labels) {
+    labels = labels || {};
+    var reserve = labels.boss_reserve || 'Reserve';
+    return [
+      labels.squad1 || 'Squad 1',
+      labels.squad2 || 'Squad 2',
+      labels.supporter || 'Supporters',
+      reserve,
+      reserve,
+    ];
+  }
+
+  function referenceShotsHtml(labels, st) {
+    if (!labels) return '';
     var stamp = labels.reference_screenshots || 'Reference Screenshot';
     function shot(url, caption) {
       var html = '<figure class="dom-panel-ref">';
@@ -1270,8 +1284,52 @@
       return html;
     }
     var html = '<div class="dom-panel-refs">';
+    if (st && st.kind === 'hq') {
+      var refs = labels.boss_panel_refs || [];
+      var caps = bossPanelCaptions(labels);
+      var i;
+      for (i = 0; i < refs.length; i++) {
+        if (refs[i]) html += shot(refs[i], caps[i] || '');
+      }
+      html += '</div>';
+      return refs.length ? html : '';
+    }
+    if (!labels.panel_reference && !labels.panel_sortie_reference) return '';
     if (labels.panel_reference) html += shot(labels.panel_reference, labels.used_formation || 'Used Formation');
     if (labels.panel_sortie_reference) html += shot(labels.panel_sortie_reference, labels.sortie_screen || 'Sortie screen');
+    html += '</div>';
+    return html;
+  }
+
+  function teamPanelUrls(team) {
+    var urls = [];
+    ((team && team.panel_urls) || []).forEach(function (url) {
+      if (url) urls.push(url);
+    });
+    if (!urls.length && team && team.panel_url) urls.push(team.panel_url);
+    return urls;
+  }
+
+  function teamPanelsHtml(team, labels) {
+    var urls = teamPanelUrls(team);
+    var html = '';
+    var i;
+    if (urls.length > 1) {
+      var caps = bossPanelCaptions(labels);
+      html += '<div class="dom-boss-panels">';
+      for (i = 0; i < urls.length; i++) {
+        html += '<figure class="dom-boss-panel">';
+        html += '<figcaption>' + esc(caps[i] || '') + '</figcaption>';
+        html += '<div class="dom-panel-frame is-loading"><div class="spinner" aria-hidden="true"></div>';
+        html += '<img class="dom-panel-pin" alt="' + esc(caps[i] || labels.used_formation || 'Used Formation') + '" src="' + esc(urls[i]) + '" loading="lazy" decoding="async">';
+        html += '</div></figure>';
+      }
+      html += '</div>';
+      return html;
+    }
+    if (!urls.length) return '';
+    html += '<div class="dom-panel-frame is-loading"><div class="spinner" aria-hidden="true"></div>';
+    html += '<img class="dom-panel-pin" alt="' + esc(labels.used_formation || 'Used Formation') + '" src="' + esc(urls[0]) + '" loading="lazy" decoding="async">';
     html += '</div>';
     return html;
   }
@@ -1378,7 +1436,7 @@
     var st = (state.detail && state.detail.stage) || found.stage;
     if (!state.form) state.form = emptyForm(st);
     var labels = (state.data && state.data.labels) || {};
-    var teams = ((state.detail && state.detail.teams) || []).filter(function (team) { return team && team.panel_url; });
+    var teams = ((state.detail && state.detail.teams) || []).filter(function (team) { return teamPanelUrls(team).length > 0; });
     applySceneBg(found.diff.bg || (currentSeason() && currentSeason().bg));
     var html = backBtnHtml();
     html += '<div class="dom-detail"><div class="dom-detail-copy"><div class="dom-detail-head">';
@@ -1420,9 +1478,9 @@
     html += '<div class="dom-section-title">' + esc(labels.used_formation || t('tb_formation') || 'Formation') + '</div><div class="dom-teams">';
     if (!teams.length) html += '<div class="dom-empty">—</div>';
     teams.forEach(function (team) {
-      if (!team || !team.panel_url) return;
+      if (!team || !teamPanelUrls(team).length) return;
       var panelPost = true;
-      html += '<div class="dom-team dom-team--panel" data-dom-team="' + esc(team.id || '') + '"><div class="dom-team-author"><span>' + esc(team.author) + '</span>';
+      html += '<div class="dom-team dom-team--panel' + (teamPanelUrls(team).length > 1 ? ' dom-team--boss' : '') + '" data-dom-team="' + esc(team.id || '') + '"><div class="dom-team-author"><span>' + esc(team.author) + '</span>';
       var diffCount = Number(team.author_diff_count || 0);
       if (team.author && diffCount > 0) {
         html += '<a class="dom-author-count" href="' + esc(authorPath(team.author)) + '" data-dom-author="' + esc(team.author) + '" title="' + esc(labels.author_diff_uploads || 'Uploads at this difficulty') + '">' + esc(String(diffCount)) + '</a>';
@@ -1436,9 +1494,7 @@
       html += '</div>';
       if (team.note) html += '<div class="dom-team-note">' + esc(team.note) + '</div>';
       if (panelPost) {
-        html += '<div class="dom-panel-frame is-loading"><div class="spinner" aria-hidden="true"></div>';
-        html += '<img class="dom-panel-pin" alt="' + esc(labels.used_formation || 'Used Formation') + '" src="' + esc(team.panel_url) + '" loading="lazy" decoding="async">';
-        html += '</div>';
+        html += teamPanelsHtml(team, labels);
       } else {
         html += teamBoardHtml(team, labels);
       }
@@ -1901,8 +1957,8 @@
     if (!posts) html += '<div class="dom-empty">…</div>';
     else if (!posts.length) html += '<div class="dom-empty">—</div>';
     (posts || []).forEach(function (team) {
-      if (!team || !team.panel_url) return;
-      html += '<div class="dom-team dom-team--panel dom-author-post" data-dom-open-stage="' + esc(team.stage_id || '') + '">';
+      if (!team || !teamPanelUrls(team).length) return;
+      html += '<div class="dom-team dom-team--panel' + (teamPanelUrls(team).length > 1 ? ' dom-team--boss' : '') + ' dom-author-post" data-dom-open-stage="' + esc(team.stage_id || '') + '">';
       html += '<div class="dom-team-author"><span>' + esc(team.diff_name || '') + '</span><span>' + esc(team.stage_name || team.stage_id || '') + '</span>';
       if (canDeletePost(team)) {
         html += '<button type="button" class="dom-own-delete" data-dom-delete="' + esc(team.id) + '">' + esc(labels.delete_post || 'Delete') + '</button>';
@@ -1912,9 +1968,8 @@
       }
       html += '</div>';
       if (team.note) html += '<div class="dom-team-note">' + esc(team.note) + '</div>';
-      html += '<div class="dom-panel-frame is-loading"><div class="spinner" aria-hidden="true"></div>';
-      html += '<img class="dom-panel-pin" alt="' + esc(labels.used_formation || 'Used Formation') + '" src="' + esc(team.panel_url) + '" loading="lazy" decoding="async">';
-      html += '</div></div>';
+      html += teamPanelsHtml(team, labels);
+      html += '</div>';
     });
     html += '</div>';
     root.innerHTML = html;
@@ -2052,21 +2107,84 @@
     if (state.panelUrl) {
       try { URL.revokeObjectURL(state.panelUrl); } catch (e) {}
     }
+    (state.panelSlots || []).forEach(function (slot) {
+      if (slot && slot.url) {
+        try { URL.revokeObjectURL(slot.url); } catch (e) {}
+      }
+    });
     state.panelBlob = null;
     state.panelUrl = null;
+    state.panelSlots = [];
+    state.panelSlot = 0;
+  }
+
+  function panelSlotCount(st) {
+    return st && st.kind === 'hq' ? 5 : 1;
+  }
+
+  function ensurePanelSlots(st) {
+    var n = panelSlotCount(st);
+    if (!state.panelSlots) state.panelSlots = [];
+    while (state.panelSlots.length < n) state.panelSlots.push(null);
+    if (state.panelSlots.length > n) state.panelSlots.length = n;
+  }
+
+  function panelSlotsReady(st) {
+    ensurePanelSlots(st);
+    var i;
+    for (i = 0; i < panelSlotCount(st); i++) {
+      if (!state.panelSlots[i] || !state.panelSlots[i].blob) return false;
+    }
+    return true;
+  }
+
+  function nextPanelSlot(st) {
+    ensurePanelSlots(st);
+    var n = panelSlotCount(st);
+    var i;
+    for (i = 0; i < n; i++) {
+      if (!state.panelSlots[i] || !state.panelSlots[i].blob) return i;
+    }
+    var cur = Number(state.panelSlot);
+    if (!isFinite(cur) || cur < 0 || cur >= n) cur = 0;
+    return cur;
+  }
+
+  function panelDropHtml(slot, labels, multi) {
+    var id = multi ? ('domPanelDrop' + slot) : 'domPanelDrop';
+    var fileId = multi ? ('domPanelFile' + slot) : 'domPanelFile';
+    var html = '<label class="dom-share-file dom-panel-drop" id="' + id + '" data-dom-slot="' + slot + '" tabindex="0">';
+    html += '<input type="file" id="' + fileId + '" accept="image/*"' + (multi ? ' multiple' : '') + '>';
+    html += '<span>' + esc(labels.panel_pick || 'Choose a screenshot or paste a copied image') + '</span>';
+    html += '</label>';
+    return html;
   }
 
   function panelFormHtml(st, labels) {
     var html = '<form class="dom-form" id="domPanelForm">';
     html += '<div class="dom-section-title">' + esc(labels.used_formation || 'Used Formation') + '</div>';
-    html += referenceShotsHtml(labels);
-    html += '<label class="dom-share-file" id="domPanelDrop" tabindex="0">';
-    html += '<input type="file" id="domPanelFile" accept="image/*">';
-    html += '<span>' + esc(labels.panel_pick || 'Choose a screenshot or paste a copied image') + '</span>';
-    html += '</label>';
+    html += referenceShotsHtml(labels, st);
+    ensurePanelSlots(st);
+    if (st && st.kind === 'hq') {
+      var caps = bossPanelCaptions(labels);
+      var i;
+      html += '<div class="dom-boss-slots">';
+      for (i = 0; i < 5; i++) {
+        html += '<div class="dom-boss-slot">';
+        html += '<div class="dom-section-title">' + esc(caps[i] || '') + '</div>';
+        html += panelDropHtml(i, labels, true);
+        if (state.panelSlots[i] && state.panelSlots[i].url) {
+          html += '<img class="dom-panel-preview" alt="' + esc(caps[i] || '') + '" src="' + esc(state.panelSlots[i].url) + '">';
+        }
+        html += '</div>';
+      }
+      html += '</div>';
+    } else {
+      html += panelDropHtml(0, labels, false);
+      if (state.panelUrl) html += '<img class="dom-panel-preview" alt="" src="' + esc(state.panelUrl) + '">';
+    }
     html += panelProgressHtml();
     html += '<div class="dom-status" id="domPanelStatus">' + esc(state.panelBusy ? '' : (state.panelStatus || '')) + '</div>';
-    if (state.panelUrl) html += '<img class="dom-panel-preview" alt="" src="' + esc(state.panelUrl) + '">';
     html += '<label>' + esc(labels.credit_name || 'Name') + '</label>';
     html += '<input type="text" id="domPanelAuthor" maxlength="24" value="' + esc(state.panelAuthor || '') + '" autocomplete="nickname">';
     html += '<div class="dom-section-title dom-form-heading">' + esc(labels.note || 'Notes') + '</div>';
@@ -2087,8 +2205,9 @@
   function setPanelBusy(kind) {
     state.panelBusy = kind || '';
     var form = document.getElementById('domPanelForm');
-    var drop = document.getElementById('domPanelDrop');
+    var drops = form ? form.querySelectorAll('.dom-panel-drop') : [];
     var existing = document.getElementById('domPanelProgress');
+    var d;
     if (state.panelBusy) {
       if (!existing && form) {
         var status = document.getElementById('domPanelStatus');
@@ -2098,14 +2217,14 @@
         if (status && status.parentNode) status.parentNode.insertBefore(node, status);
         else form.appendChild(node);
       }
-      if (drop) drop.classList.add('is-busy');
+      for (d = 0; d < drops.length; d++) drops[d].classList.add('is-busy');
       var btn = form && form.querySelector('.dom-submit');
       if (btn) btn.disabled = true;
       var statusEl = document.getElementById('domPanelStatus');
       if (statusEl) statusEl.textContent = '';
     } else {
       if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
-      if (drop) drop.classList.remove('is-busy');
+      for (d = 0; d < drops.length; d++) drops[d].classList.remove('is-busy');
       var submit = form && form.querySelector('.dom-submit');
       if (submit) submit.disabled = false;
     }
@@ -2121,16 +2240,34 @@
     return key;
   }
 
-  function takePanelFile(file) {
+  function takePanelFile(file, slot) {
     if (!file || !state.stageId || state.panelBusy) return;
+    var found = stageById(state.stageId);
+    var st = (state.detail && state.detail.stage) || (found && found.stage) || null;
+    var index = Number(slot);
+    if (!isFinite(index) || index < 0) index = nextPanelSlot(st);
+    state.panelSlot = index;
     state.panelStatus = '';
     setPanelBusy('crop');
     ensurePanelReader().then(function (api) {
       return api.readPanel(file);
     }).then(function (out) {
-      clearPanelPreview();
-      state.panelBlob = out.blob;
-      state.panelUrl = URL.createObjectURL(out.blob);
+      rememberPanelFields();
+      ensurePanelSlots(st);
+      var prev = state.panelSlots[index];
+      if (prev && prev.url) {
+        try { URL.revokeObjectURL(prev.url); } catch (e) {}
+      }
+      var url = URL.createObjectURL(out.blob);
+      state.panelSlots[index] = { blob: out.blob, url: url };
+      if (panelSlotCount(st) === 1) {
+        if (state.panelUrl && state.panelUrl !== url) {
+          try { URL.revokeObjectURL(state.panelUrl); } catch (e2) {}
+        }
+        state.panelBlob = out.blob;
+        state.panelUrl = url;
+      }
+      state.panelSlot = nextPanelSlot(st);
       state.panelStatus = '';
       state.panelBusy = '';
       if (state.stageId) renderDetail();
@@ -2143,26 +2280,64 @@
     });
   }
 
+  function takePanelFiles(files, slot) {
+    var list = [];
+    var i;
+    if (!files) return;
+    for (i = 0; i < files.length; i++) {
+      if (files[i]) list.push(files[i]);
+    }
+    if (!list.length) return;
+    var found = stageById(state.stageId);
+    var st = (state.detail && state.detail.stage) || (found && found.stage) || null;
+    if (panelSlotCount(st) === 1 || list.length === 1) {
+      takePanelFile(list[0], slot);
+      return;
+    }
+    var start = Number(slot);
+    if (!isFinite(start) || start < 0) start = 0;
+    function step(n) {
+      if (n >= list.length || start + n >= panelSlotCount(st)) return;
+      if (state.panelBusy) {
+        setTimeout(function () { step(n); }, 40);
+        return;
+      }
+      takePanelFile(list[n], start + n);
+      var wait = setInterval(function () {
+        if (state.panelBusy) return;
+        clearInterval(wait);
+        if (state.panelStatus) return;
+        step(n + 1);
+      }, 40);
+    }
+    step(0);
+  }
+
   function bindPanelForm(st) {
-    var input = document.getElementById('domPanelFile');
-    if (input) input.addEventListener('change', function () {
-      if (input.files && input.files[0]) takePanelFile(input.files[0]);
-    });
-    var drop = document.getElementById('domPanelDrop');
-    if (drop) {
-      drop.addEventListener('dragover', function (ev) {
-        ev.preventDefault();
-        drop.classList.add('is-drag');
-      });
-      drop.addEventListener('dragleave', function () {
-        drop.classList.remove('is-drag');
-      });
-      drop.addEventListener('drop', function (ev) {
-        ev.preventDefault();
-        drop.classList.remove('is-drag');
-        var files = ev.dataTransfer && ev.dataTransfer.files;
-        if (files && files[0]) takePanelFile(files[0]);
-      });
+    var drops = document.querySelectorAll('#domPanelForm .dom-panel-drop');
+    var i;
+    for (i = 0; i < drops.length; i++) {
+      (function (drop) {
+        var slot = Number(drop.getAttribute('data-dom-slot') || '0');
+        var input = drop.querySelector('input[type=file]');
+        if (input) input.addEventListener('change', function () {
+          if (input.files && input.files.length) takePanelFiles(input.files, slot);
+        });
+        drop.addEventListener('focus', function () { state.panelSlot = slot; });
+        drop.addEventListener('dragover', function (ev) {
+          ev.preventDefault();
+          drop.classList.add('is-drag');
+        });
+        drop.addEventListener('dragleave', function () {
+          drop.classList.remove('is-drag');
+        });
+        drop.addEventListener('drop', function (ev) {
+          ev.preventDefault();
+          drop.classList.remove('is-drag');
+          var files = ev.dataTransfer && ev.dataTransfer.files;
+          if (files && files.length) takePanelFiles(files, slot);
+        });
+      })(drops[i]);
     }
     var author = document.getElementById('domPanelAuthor');
     if (author) author.addEventListener('input', function () {
@@ -2181,8 +2356,8 @@
       state.panelAuthor = authorEl ? authorEl.value : state.panelAuthor;
       var noteEl = document.getElementById('domPanelNote');
       state.panelNote = noteEl ? noteEl.value : state.panelNote;
-      if (!state.panelBlob) {
-        state.panelStatus = panelStatusText('panel_missing');
+      if (!panelSlotsReady(st)) {
+        state.panelStatus = panelStatusText(st && st.kind === 'hq' ? 'boss_panels_required' : 'panel_missing');
         if (status) status.textContent = state.panelStatus;
         return;
       }
@@ -2191,8 +2366,17 @@
       body.append('author', state.panelAuthor || '');
       body.append('note', state.panelNote || '');
       body.append('author_token', authorTokenFor(state.panelAuthor || ''));
-      var ext = (state.panelBlob.type || '').indexOf('jpeg') >= 0 ? 'jpg' : 'webp';
-      body.append('panel', state.panelBlob, 'panel.' + ext);
+      if (st && st.kind === 'hq') {
+        var s;
+        for (s = 0; s < 5; s++) {
+          var blob = state.panelSlots[s].blob;
+          var bossExt = (blob.type || '').indexOf('jpeg') >= 0 ? 'jpg' : 'webp';
+          body.append('panel_' + (s + 1), blob, 'panel_' + (s + 1) + '.' + bossExt);
+        }
+      } else {
+        var ext = (state.panelBlob.type || '').indexOf('jpeg') >= 0 ? 'jpg' : 'webp';
+        body.append('panel', state.panelBlob, 'panel.' + ext);
+      }
       setPanelBusy('post');
       fetch('/api/domination/teams?lang=' + encodeURIComponent(lang()), {
         method: 'POST',
@@ -2236,7 +2420,9 @@
           var file = items[i].getAsFile();
           if (file) {
             ev.preventDefault();
-            takePanelFile(file);
+            var found = stageById(state.stageId);
+            var st = (state.detail && state.detail.stage) || (found && found.stage) || null;
+            takePanelFile(file, nextPanelSlot(st));
           }
           return;
         }
