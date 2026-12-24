@@ -211,21 +211,6 @@
       "id": "355cfaf6a3d670dd",
       "created_at": "2026-12-24T05:21:29Z"
     },
-    "e92128f4895dc6ee": {
-      "stage_id": "93010303",
-      "author": "H3",
-      "note": "",
-      "medals": 3,
-      "squad1": [],
-      "squad2": [],
-      "supporters": [],
-      "main_supporters": [],
-      "sub_supporters": [],
-      "reserves": [],
-      "panel": "e92128f4895dc6ee",
-      "id": "e92128f4895dc6ee",
-      "created_at": "2026-12-24T05:34:23Z"
-    },
     "79086424fb13c1d1": {
       "stage_id": "93010702",
       "author": "乄月乄",
@@ -974,7 +959,8 @@
     "f3dcba8fec1e53dd": "2026-12-24T06:30:14Z",
     "b905b5570125672b": "2026-12-24T06:33:03Z",
     "0196b936042c0bff": "2026-12-24T07:08:26Z",
-    "ee92b2dc60c73a52": "2026-12-24T07:15:04Z"
+    "ee92b2dc60c73a52": "2026-12-24T07:15:04Z",
+    "e92128f4895dc6ee": "2026-12-24T07:22:11Z"
   },
   "name_claims": {
     "louetin": "4208afdc14827a3eaa1b78fc490753bc632d55d2afa486df44530de9d94bb4a7",
