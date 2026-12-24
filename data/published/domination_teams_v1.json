@@ -210,6 +210,36 @@
       "panel": "355cfaf6a3d670dd",
       "id": "355cfaf6a3d670dd",
       "created_at": "2026-12-24T05:21:29Z"
+    },
+    "e92128f4895dc6ee": {
+      "stage_id": "93010303",
+      "author": "H3",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "e92128f4895dc6ee",
+      "id": "e92128f4895dc6ee",
+      "created_at": "2026-12-24T05:34:23Z"
+    },
+    "79086424fb13c1d1": {
+      "stage_id": "93010702",
+      "author": "乄月乄",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "79086424fb13c1d1",
+      "id": "79086424fb13c1d1",
+      "created_at": "2026-12-24T05:34:27Z"
     }
   },
   "by_ip": {
@@ -237,6 +267,10 @@
       "2026-12-24T00:00:00Z"
     ],
     "ip_b4b2f4bc120bdaf4d81020a7": [
+      "2026-12-24T00:00:00Z",
+      "2026-12-24T00:00:00Z"
+    ],
+    "ip_69d6bafb5f7750eeffaabaf2": [
       "2026-12-24T00:00:00Z"
     ]
   },
