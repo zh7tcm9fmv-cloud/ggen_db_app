@@ -289,26 +289,6 @@
       .catch(function () {});
   }
 
-  function claimAuthorName(author) {
-    author = String(author || '').trim();
-    if (!author) return Promise.resolve(false);
-    return fetch('/api/domination/author/claim', {
-      method: 'POST',
-      credentials: 'same-origin',
-      cache: 'no-store',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ author: author, author_token: authorTokenFor(author) }),
-    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-      .then(function (res) {
-        if (!res.ok) {
-          window.alert(panelStatusText((res.d && res.d.error) || 'error'));
-          return false;
-        }
-        if (res.d && res.d.author_token) rememberAuthorToken(author, res.d.author_token);
-        return refreshOwnedPosts(author).then(function () { return true; });
-      });
-  }
-
   var AUTHOR_STORE = 'ggen_dom_author_v1';
 
   function readAuthorTokens() {
@@ -2004,10 +1984,6 @@
     var html = backBtnHtml();
     html += '<div class="dom-section-title">' + esc(state.authorName || '') + '</div>';
     html += '<p class="dom-hero-sub">' + esc(t('tab_stage') || 'Stages') + '</p>';
-    var needsClaim = (posts || []).some(function (team) { return team && teamPanelUrls(team).length && !canDeletePost(team); });
-    if (needsClaim && state.authorName) {
-      html += '<button type="button" class="dom-share-open" id="domKeepName">' + esc(labels.keep_name || 'Keep this name') + '</button>';
-    }
     html += '<div class="dom-teams">';
     if (!posts) html += '<div class="dom-empty">…</div>';
     else if (!posts.length) html += '<div class="dom-empty">—</div>';
@@ -2039,12 +2015,6 @@
     bindPanelFrames();
     bindOwnDelete(function () { return openAuthor(state.authorName, false); });
     bindAdminRemove(null, function () { return openAuthor(state.authorName, false); });
-    var keep = document.getElementById('domKeepName');
-    if (keep) keep.addEventListener('click', function () {
-      claimAuthorName(state.authorName).then(function (ok) {
-        if (ok) renderAuthor();
-      });
-    });
     root.querySelectorAll('[data-dom-open-stage]').forEach(function (btn) {
       btn.addEventListener('click', function (ev) {
         if (ev.target && ev.target.closest && ev.target.closest('[data-dom-delete], [data-dom-remove]')) return;

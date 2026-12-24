@@ -356,7 +356,6 @@ _PANEL_LABELS = {
         'author_diff_uploads': 'Uploads at this difficulty',
         'delete_post': 'Delete',
         'delete_confirm': 'Delete this screenshot?',
-        'keep_name': 'Keep this name',
         'name_taken': 'That name is already used',
     },
     'TW': {'used_formation': '使用的編制', 'credit_name': '玩家名稱', 'sortie_screen': '出擊畫面', 'reference_screenshots': 'Reference Screenshot'},
@@ -1885,10 +1884,15 @@ def _store_prepared(rows: List[Dict[str, Any]], *, ip: Optional[str], author_tok
             token_ok = bool(stored and _author_token_ok(stored, offered))
             if stored:
                 # Same browser token, or the same IP as an earlier post by this name.
-                if not token_ok and not same_ip:
+                # Posts from before IP recording can still be claimed by posting the same name.
+                if not token_ok and not same_ip and known_ips:
                     return None, 'name_taken', 409
                 if token_ok:
                     issued_author_token = offered
+                elif not known_ips:
+                    if not issued_author_token:
+                        issued_author_token = secrets.token_urlsafe(24)
+                    pending_claims.append(key)
             elif name_used:
                 # Older posts have no claim. Let that name continue, unless a later
                 # post already recorded a different IP.
@@ -2353,43 +2357,6 @@ def _author_may_manage(data: Dict[str, Any], author: str, author_token: str, ip:
     return bool(ip_key and ip_key in _author_ip_keys(data, key))
 
 
-def claim_author_name(author: str, author_token: str, ip: Optional[str]) -> Tuple[Optional[str], Optional[str], int]:
-    """Bind an existing credit name to this browser so older posts can be deleted."""
-    author_s = _clean_text(author, 24)
-    if not _AUTHOR_RE.match(author_s):
-        return None, 'author_required', 400
-    key = _author_key(author_s)
-    offered = str(author_token or '').strip()
-    ip_key = _usable_ip_key(ip)
-    with _TEAMS_LOCK:
-        data = _load_teams()
-        posts = [
-            row for row in (data.get('teams') or {}).values()
-            if isinstance(row, dict) and _author_key(row.get('author')) == key
-        ]
-        if not posts:
-            return None, 'not_found', 404
-        claims = data.setdefault('name_claims', {})
-        stored = str(claims.get(key) or '')
-        known_ips = _author_ip_keys(data, key)
-        same_ip = bool(ip_key and ip_key in known_ips)
-        if stored:
-            if _author_token_ok(stored, offered):
-                return offered, None, 200
-            # Same IP can delete through the IP check. Do not replace the saved claim.
-            if same_ip:
-                return '', None, 200
-            return None, 'name_taken', 409
-        else:
-            if known_ips and not same_ip:
-                return None, 'name_taken', 409
-            issued = offered if offered and len(offered) <= 80 else secrets.token_urlsafe(24)
-            claims[key] = _author_token_hash(issued)
-        if not _save_teams(data, sync_github=True):
-            return None, 'save_failed', 500
-        return issued, None, 200
-
-
 def owned_team_ids(author: str, author_token: str, ip: Optional[str]) -> List[str]:
     key = _author_key(author)
     if not key:
@@ -2695,20 +2662,6 @@ def register_domination(flask_app):
         if not ok:
             return jsonify({'error': err or 'save_failed'}), code
         return jsonify({'ok': True})
-
-    @flask_app.route('/api/domination/author/claim', methods=['POST'])
-    def api_domination_author_claim():
-        ggen = _app()
-        ip = None
-        try:
-            ip = ggen._bt_vote_request_ip()
-        except Exception:
-            ip = request.remote_addr
-        payload = request.get_json(silent=True) or {}
-        token, err, code = claim_author_name(payload.get('author') or '', payload.get('author_token') or '', ip)
-        if err:
-            return jsonify({'error': err}), code
-        return jsonify({'ok': True, 'author_token': token})
 
     @flask_app.route('/api/domination/author/owned', methods=['POST'])
     def api_domination_author_owned():
