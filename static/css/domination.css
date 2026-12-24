@@ -231,11 +231,11 @@ html[data-ui-lang="HR"] #domStageMapPopup .stage-npc-summary-title{font-size:16p
 .dom-card-body{padding:8px 10px 10px}
 .dom-card-name{font-weight:600;color:var(--text-primary);font-size:18px}
 .dom-card-meta{color:var(--text-secondary);font-size:.82rem;margin-top:2px}
-.dom-detail{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start;border:1px solid var(--border-color);border-radius:var(--radius-md);background:rgba(8,14,28,.78);padding:12px;margin-bottom:14px}
-.dom-detail-copy{min-width:0}
-.dom-detail-map{min-width:0;max-width:100%}
+.dom-detail{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:flex-start;gap:14px 20px;width:fit-content;max-width:100%;border:1px solid var(--border-color);border-radius:var(--radius-md);background:rgba(8,14,28,.78);padding:12px;margin-bottom:14px}
+.dom-detail-copy{flex:0 1 auto;min-width:0;max-width:100%}
+.dom-detail-map{flex:0 0 auto;min-width:0;max-width:100%}
 @media (max-width:820px){
-.dom-detail{grid-template-columns:1fr}
+.dom-detail{display:grid;grid-template-columns:1fr;width:100%}
 }
 .dom-detail-head{display:flex;gap:12px;align-items:flex-start}
 .dom-detail-thumb{width:180px;max-width:40%;border-radius:var(--radius-sm);object-fit:cover}
