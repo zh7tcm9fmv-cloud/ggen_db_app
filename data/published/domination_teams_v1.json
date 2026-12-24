@@ -1287,6 +1287,40 @@
       "id": "a9de40a7919758c3",
       "created_at": "2026-12-24T14:13:34Z",
       "ip_hash": "ip_dd094da9f8de56e0bd67c35f"
+    },
+    "3628f47517122b71": {
+      "stage_id": "93010306",
+      "author": "KFCcccc",
+      "note": "4 - SP ONLY; +18% status",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "3628f47517122b71",
+      "delete_hash": "b1ddf1456e7c244a47bd2571dd856b7023e365bde892e97f10b1e25c4753e510",
+      "id": "3628f47517122b71",
+      "created_at": "2026-12-24T15:13:54Z",
+      "ip_hash": "ip_4b137b5da390f57b86f8935d"
+    },
+    "bd2f7c523723eaea": {
+      "stage_id": "93010308",
+      "author": "Asa",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "bd2f7c523723eaea",
+      "delete_hash": "1b71f729d51a91e5af74c5a3cc9d5f85fed5646e747b74cb9967064ce11aa372",
+      "id": "bd2f7c523723eaea",
+      "created_at": "2026-12-24T15:14:31Z",
+      "ip_hash": "ip_69d6bafb5f7750eeffaabaf2"
     }
   },
   "by_ip": {
@@ -1313,6 +1347,7 @@
       "2026-12-24T00:00:00Z"
     ],
     "ip_69d6bafb5f7750eeffaabaf2": [
+      "2026-12-24T00:00:00Z",
       "2026-12-24T00:00:00Z"
     ],
     "ip_fc4c16f7c3d42193ffb27a27": [
@@ -1391,6 +1426,7 @@
       "2026-12-24T00:00:00Z"
     ],
     "ip_4b137b5da390f57b86f8935d": [
+      "2026-12-24T00:00:00Z",
       "2026-12-24T00:00:00Z"
     ],
     "ip_dd094da9f8de56e0bd67c35f": [
