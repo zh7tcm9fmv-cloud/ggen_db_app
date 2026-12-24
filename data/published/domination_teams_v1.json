@@ -1440,6 +1440,23 @@
       "id": "39650e5b216ca38e",
       "created_at": "2026-12-24T17:18:53Z",
       "ip_hash": "ip_3c1427a0377f6c9350641d12"
+    },
+    "03cd27f948f3f756": {
+      "stage_id": "93010313",
+      "author": "KANNA",
+      "note": "3,5 SP,1 HP PARTS ,4 DEF PARTS",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "03cd27f948f3f756",
+      "delete_hash": "9e28f156197f2f281d4bcc84b80ced68eceee16467a549b3d7baf81428869a05",
+      "id": "03cd27f948f3f756",
+      "created_at": "2026-12-24T17:21:20Z",
+      "ip_hash": "ip_3c1427a0377f6c9350641d12"
     }
   },
   "by_ip": {
@@ -1554,6 +1571,7 @@
       "2026-12-24T00:00:00Z"
     ],
     "ip_3c1427a0377f6c9350641d12": [
+      "2026-12-24T00:00:00Z",
       "2026-12-24T00:00:00Z",
       "2026-12-24T00:00:00Z",
       "2026-12-24T00:00:00Z",
