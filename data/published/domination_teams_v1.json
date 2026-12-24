@@ -841,6 +841,23 @@
       "id": "8676d1786465d8ab",
       "created_at": "2026-12-24T07:08:35Z",
       "_author_token": "7R-sPWmPQ8L88z7Koib9xQ41bb2bNYlM"
+    },
+    "bec31c06dc98c7cc": {
+      "stage_id": "93010305",
+      "author": "js",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "bec31c06dc98c7cc",
+      "delete_hash": "5687447e531e1c15ecb6824d2c974ee6f40f28d18c16d5a5df499b8d70ff5654",
+      "id": "bec31c06dc98c7cc",
+      "created_at": "2026-12-24T07:11:58Z",
+      "_author_token": "GeSin1gPZBfARAFWxd-zR-QNQN1gsLnq"
     }
   },
   "by_ip": {
@@ -926,6 +943,9 @@
     ],
     "ip_8aebaf57a6a20eb05e2c1c5c": [
       "2026-12-24T00:00:00Z"
+    ],
+    "ip_be30d9d1f490ac00a4941fd9": [
+      "2026-12-24T00:00:00Z"
     ]
   },
   "removed": {
@@ -939,6 +959,7 @@
   "name_claims": {
     "louetin": "4208afdc14827a3eaa1b78fc490753bc632d55d2afa486df44530de9d94bb4a7",
     "mnt mint pepper": "5903fb669a27b2e71d18cdde43686bc2efdbca207002f3caf4058b477879fdd2",
-    "芝麻星人": "010fce89ac0473d249536d520f5e5c0408f99d34f5ac971fac7ae958e1cde2f2"
+    "芝麻星人": "010fce89ac0473d249536d520f5e5c0408f99d34f5ac971fac7ae958e1cde2f2",
+    "js": "9b347a22521d8194785ae4b918983139bfba003abda62cacb9b445903d759f30"
   }
 }
