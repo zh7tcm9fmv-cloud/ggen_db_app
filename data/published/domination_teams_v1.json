@@ -30,12 +30,30 @@
       "panel": "4cd50f3d47cf44e3",
       "id": "4cd50f3d47cf44e3",
       "created_at": "2026-12-23T18:03:47Z"
+    },
+    "68cbbe20f0de4924": {
+      "stage_id": "93010301",
+      "author": "Kidding",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "68cbbe20f0de4924",
+      "id": "68cbbe20f0de4924",
+      "created_at": "2026-12-24T03:16:19Z"
     }
   },
   "by_ip": {
     "ip_264dd0d7d8a7473013c0a9d3": [
       "2026-12-23T00:00:00Z",
       "2026-12-23T00:00:00Z"
+    ],
+    "ip_80834c4c73a48c0a09fc920d": [
+      "2026-12-24T00:00:00Z"
     ]
   },
   "removed": {
