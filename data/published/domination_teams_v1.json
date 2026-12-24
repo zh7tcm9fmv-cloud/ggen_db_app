@@ -859,23 +859,6 @@
       "created_at": "2026-12-24T07:11:58Z",
       "_author_token": "GeSin1gPZBfARAFWxd-zR-QNQN1gsLnq"
     },
-    "ee92b2dc60c73a52": {
-      "stage_id": "93010315",
-      "author": "芝麻星人",
-      "note": ".",
-      "medals": 3,
-      "squad1": [],
-      "squad2": [],
-      "supporters": [],
-      "main_supporters": [],
-      "sub_supporters": [],
-      "reserves": [],
-      "panel": "ee92b2dc60c73a52",
-      "delete_hash": "f5d9f2227d4f885ec43b4335832237acff98976342bab797b59e7ee1ddaffa9d",
-      "id": "ee92b2dc60c73a52",
-      "created_at": "2026-12-24T07:13:41Z",
-      "_author_token": "7R-sPWmPQ8L88z7Koib9xQ41bb2bNYlM"
-    },
     "2f19f61a49bb04ee": {
       "stage_id": "93010303",
       "author": "js",
@@ -990,7 +973,8 @@
     "ee6cccec98e00745": "2026-12-24T05:56:35Z",
     "f3dcba8fec1e53dd": "2026-12-24T06:30:14Z",
     "b905b5570125672b": "2026-12-24T06:33:03Z",
-    "0196b936042c0bff": "2026-12-24T07:08:26Z"
+    "0196b936042c0bff": "2026-12-24T07:08:26Z",
+    "ee92b2dc60c73a52": "2026-12-24T07:15:04Z"
   },
   "name_claims": {
     "louetin": "4208afdc14827a3eaa1b78fc490753bc632d55d2afa486df44530de9d94bb4a7",
