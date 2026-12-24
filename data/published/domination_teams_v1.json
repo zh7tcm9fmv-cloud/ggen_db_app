@@ -1081,6 +1081,23 @@
       "id": "02b44aac3968ba06",
       "created_at": "2026-12-24T09:16:21Z",
       "ip_hash": "ip_b4b2f4bc120bdaf4d81020a7"
+    },
+    "32cc174e7ea442e8": {
+      "stage_id": "93010305",
+      "author": "Satia",
+      "note": "SP- 1, 3",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "32cc174e7ea442e8",
+      "delete_hash": "fb1c4bd3fe0e1aebb38bcc95f92606bc8750963d104f922edb47b4afe1bac7e5",
+      "id": "32cc174e7ea442e8",
+      "created_at": "2026-12-24T09:39:26Z",
+      "ip_hash": "ip_447c1a77665b7603fd075514"
     }
   },
   "by_ip": {
@@ -1177,6 +1194,9 @@
     ],
     "ip_6221a01ea97f311ca6314fee": [
       "2026-12-24T00:00:00Z"
+    ],
+    "ip_447c1a77665b7603fd075514": [
+      "2026-12-24T00:00:00Z"
     ]
   },
   "removed": {
@@ -1202,6 +1222,7 @@
     "hyperj": "c063eeec91a248bb5fb5c3538dd263807296986d8c09f9d4a5ca8056c696a4a9",
     "mafym": "dfb950d10c1ef60d055aef01d379e9381f8b4e6823b6bba6929f53955107faf0",
     "golf": "c7a280b4ebcdb42d45527eaecfc0bec321655e08246c7455f258edafe808c9c9",
-    "乄月乄": "e8d9b33b486f49f52f89284202c123bf08ec384a5824d2cffe1dc2c29a25e0b5"
+    "乄月乄": "e8d9b33b486f49f52f89284202c123bf08ec384a5824d2cffe1dc2c29a25e0b5",
+    "satia": "4f44c1e48704807ff668ad4966c6cce2aec4672bd77cfc86957bab2a80d67390"
   }
 }
