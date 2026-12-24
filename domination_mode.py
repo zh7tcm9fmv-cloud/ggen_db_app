@@ -35,6 +35,8 @@ _DEBOUNCE_LOCK = threading.Lock()
 _DEBOUNCE_TIMER = None
 _HYDRATED = False
 _HYDRATE_LOCK = threading.Lock()
+_PANEL_ACCEPT_CACHE: Dict[str, bool] = {}
+_PANEL_ACCEPT_LOCK = threading.Lock()
 
 _MAX_TEAMS_PER_STAGE = 40
 _MAX_POSTS_PER_IP_DAY = 24
@@ -1506,12 +1508,39 @@ def public_team(row, lc) -> Dict[str, Any]:
     }
 
 
+def _stored_panel_accepted(panel_id: str) -> bool:
+    """Hide a stored crop that the current Used Formation / Sortie check would reject."""
+    safe = re.sub(r'[^a-zA-Z0-9]', '', str(panel_id or ''))
+    if not safe:
+        return False
+    with _PANEL_ACCEPT_LOCK:
+        hit = _PANEL_ACCEPT_CACHE.get(safe)
+    if hit is not None:
+        return hit
+    raw = read_panel_bytes(safe)
+    if not raw:
+        # Keep the post visible if the bytes are temporarily unavailable.
+        return True
+    try:
+        ok = _normalize_panel_bytes(raw)[0] is not None
+    except Exception:
+        ok = True
+    with _PANEL_ACCEPT_LOCK:
+        if len(_PANEL_ACCEPT_CACHE) > 400:
+            _PANEL_ACCEPT_CACHE.clear()
+        _PANEL_ACCEPT_CACHE[safe] = ok
+    return ok
+
+
 def list_teams(stage_id: str, lc: str) -> List[Dict[str, Any]]:
     stage_id = _nid(stage_id)
     data = _load_teams()
     rows = [
         row for row in (data.get('teams') or {}).values()
-        if isinstance(row, dict) and _nid(row.get('stage_id')) == stage_id and row.get('panel')
+        if isinstance(row, dict)
+        and _nid(row.get('stage_id')) == stage_id
+        and row.get('panel')
+        and _stored_panel_accepted(str(row.get('panel') or ''))
     ]
     rows.sort(key=lambda r: str(r.get('created_at') or ''), reverse=True)
     return [public_team(r, lc) for r in rows[:_MAX_TEAMS_PER_STAGE]]

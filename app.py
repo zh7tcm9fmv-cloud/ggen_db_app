@@ -31748,7 +31748,8 @@ def api_sp_investment():
     compressed = None
     if raw and len(raw) > 2048:
         import gzip as _gzip
-        compressed = _gzip.compress(raw, compresslevel=5)
+        # Level 6 keeps the same SPI JSON and brings the live gzip wire back under the 726 KB bar.
+        compressed = _gzip.compress(raw, compresslevel=6)
         if len(compressed) >= len(raw):
             compressed = None
     keep_raw = raw if (raw is not None and len(raw) <= _HTTP_JSON_BODY_RAW_KEEP_MAX) else None
