@@ -807,6 +807,40 @@
       "id": "001671f764511ba3",
       "created_at": "2026-12-24T07:07:51Z",
       "_author_token": "L2suYJNtaBjQfZsUurl-Kg2F2bNeh2ed"
+    },
+    "9fb0a8babdd42225": {
+      "stage_id": "93010306",
+      "author": "MNT Mint Pepper",
+      "note": "SSP Lv. 100 - 1/5",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "9fb0a8babdd42225",
+      "delete_hash": "a41d72f3b2bdf6dd05fa52ab9d193c9f5526fa1a094ee5eda68bf1cc55279a35",
+      "id": "9fb0a8babdd42225",
+      "created_at": "2026-12-24T07:08:31Z",
+      "_author_token": "L2suYJNtaBjQfZsUurl-Kg2F2bNeh2ed"
+    },
+    "8676d1786465d8ab": {
+      "stage_id": "93010305",
+      "author": "芝麻星人",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "8676d1786465d8ab",
+      "delete_hash": "79e67b6ca58cafbe95d1506390ea48f460a50b9d8e7ef3db6e5373e6848e17b9",
+      "id": "8676d1786465d8ab",
+      "created_at": "2026-12-24T07:08:35Z",
+      "_author_token": "7R-sPWmPQ8L88z7Koib9xQ41bb2bNYlM"
     }
   },
   "by_ip": {
@@ -887,6 +921,10 @@
       "2026-12-24T00:00:00Z",
       "2026-12-24T00:00:00Z",
       "2026-12-24T00:00:00Z",
+      "2026-12-24T00:00:00Z",
+      "2026-12-24T00:00:00Z"
+    ],
+    "ip_8aebaf57a6a20eb05e2c1c5c": [
       "2026-12-24T00:00:00Z"
     ]
   },
@@ -900,6 +938,7 @@
   },
   "name_claims": {
     "louetin": "4208afdc14827a3eaa1b78fc490753bc632d55d2afa486df44530de9d94bb4a7",
-    "mnt mint pepper": "5903fb669a27b2e71d18cdde43686bc2efdbca207002f3caf4058b477879fdd2"
+    "mnt mint pepper": "5903fb669a27b2e71d18cdde43686bc2efdbca207002f3caf4058b477879fdd2",
+    "芝麻星人": "010fce89ac0473d249536d520f5e5c0408f99d34f5ac971fac7ae958e1cde2f2"
   }
 }
