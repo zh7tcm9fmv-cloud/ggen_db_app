@@ -1011,6 +1011,23 @@
       "id": "4489763ebcb1dddb",
       "created_at": "2026-12-24T08:10:45Z",
       "ip_hash": "ip_dde035c42e861fc087953827"
+    },
+    "949e1a00509ab6a6": {
+      "stage_id": "93010301",
+      "author": "HyperJ",
+      "note": "NO UR unit/pilot\nNO SP unit/pilot\n1gacha ssr pilot\nAll atk 12% mod",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "949e1a00509ab6a6",
+      "delete_hash": "fe3b6857d1eb1d4c57054e50ad39edb7d0bff65c86870e24af89a6ba2780e7a7",
+      "id": "949e1a00509ab6a6",
+      "created_at": "2026-12-24T08:12:56Z",
+      "ip_hash": "ip_0845011adaf52fb3d2afebfe"
     }
   },
   "by_ip": {
@@ -1103,6 +1120,7 @@
       "2026-12-24T00:00:00Z"
     ],
     "ip_0845011adaf52fb3d2afebfe": [
+      "2026-12-24T00:00:00Z",
       "2026-12-24T00:00:00Z"
     ]
   },
@@ -1124,6 +1142,7 @@
     "asa": "e9333b0c7eaa548d492005b62f5962794d1485f1f3eda37ad0a2155ff308732b",
     "sky加備注": "7e223bd7f84c163422553bd9c254704bf0e3f42a141aab12f3cd575518c4c9da",
     "aa": "43f49377b22a66c509f35bb641c877bec81940275453c7e0752d37a9d5da8245",
-    "小雲": "7dd4f03616e9c166c5324788b0d629d75d1c033f4b41597240086312a935d160"
+    "小雲": "7dd4f03616e9c166c5324788b0d629d75d1c033f4b41597240086312a935d160",
+    "hyperj": "c063eeec91a248bb5fb5c3538dd263807296986d8c09f9d4a5ca8056c696a4a9"
   }
 }
