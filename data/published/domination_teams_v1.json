@@ -1151,6 +1151,23 @@
       "id": "a250f2b53991ffaa",
       "created_at": "2026-12-24T10:57:47Z",
       "ip_hash": "ip_b4b2f4bc120bdaf4d81020a7"
+    },
+    "aca260c1dabeeeea": {
+      "stage_id": "93010703",
+      "author": "乄月乄",
+      "note": "除了GQ有SP化，其他單位滿等，無SP化\n全角色滿等，無SP化\nOP選擇攻擊&支援+攻、耐久+防",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "aca260c1dabeeeea",
+      "delete_hash": "5a6e63ac21569664eb7f7ee12a205c7991482c019dd22dcb283e333b2672d707",
+      "id": "aca260c1dabeeeea",
+      "created_at": "2026-12-24T10:59:07Z",
+      "ip_hash": "ip_b4b2f4bc120bdaf4d81020a7"
     }
   },
   "by_ip": {
@@ -1174,6 +1191,7 @@
       "2026-12-24T00:00:00Z"
     ],
     "ip_b4b2f4bc120bdaf4d81020a7": [
+      "2026-12-24T00:00:00Z",
       "2026-12-24T00:00:00Z",
       "2026-12-24T00:00:00Z"
     ],
