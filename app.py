@@ -47496,6 +47496,7 @@ _SPA_CANONICAL_ALIASES = {
     '/score': '/go',
     '/score-attack': '/go',
     '/grand-offensive': '/go',
+    '/fierce-enemy-assault': '/fea',
 }
 
 
@@ -47712,26 +47713,194 @@ def _seo_rarity_letter(kind, eid):
     return RARITY_MAP.get(str(info.get('rarity') or ''), '')
 
 
-def _seo_stage_display_name(eid, lang='EN'):
+_SEO_STAGE_PREFIX_SOURCE = {
+    'st': 'eternal',
+    'es': '',
+    'esim': 'esim',
+    'gtower': 'tower',
+    'gt': 'tower',
+    'challenge': 'challenge',
+    'challenges': 'challenge',
+    'ch': 'challenge',
+    'go': 'score',
+    'score': 'score',
+    'score-attack': 'score',
+    'grand-offensive': 'score',
+    'special': 'special',
+    'collab': 'collab',
+    'collaboration': 'collab',
+    'fea': 'fea',
+    'fierce-enemy-assault': 'fea',
+    'domination': 'domination',
+}
+
+
+def _seo_clean_stage_name(name):
+    name = str(name or '').strip()
+    if not name or name.lower().startswith('unknown'):
+        return ''
+    return name
+
+
+def _seo_stage_name_hidden(eid, source):
+    """Keep password-gated stage names out of public share cards."""
+    try:
+        est = (eternal_stage_map or {}).get(eid) or {}
+        if source in ('', 'eternal') and est and not eternal_stage_content_visible(eid, est):
+            return True
+        if source in ('', 'special') and stage_is_password_gated(eid) and not password_gated_stage_content_visible(eid):
+            return True
+    except Exception:
+        return False
+    return False
+
+
+def _seo_detect_stage_source(eid):
+    """Same collision order as /api/stage when the URL does not name a mode."""
+    if eid in (invasion_event_group_map or {}):
+        return 'fea'
+    if eid in (map_event_score_attack_stage_map or {}):
+        return 'score'
+    if eid in (special_event_stage_map or {}):
+        return 'special'
+    if eid in (tower_event_stage_map or {}):
+        return 'tower'
+    if eid in (main_scenario_stage_challenge_map or {}):
+        return 'challenge'
+    if eid in (eternal_stage_map or {}):
+        return 'eternal'
+    if eid in (invasion_stage_to_group or {}):
+        return 'fea'
+    lite = (lite_scenario_event_stage_map or {}).get(eid) if lite_scenario_event_stage_map else None
+    ssc = (scenario_stage_map or {}).get(eid) if scenario_stage_map else None
+    sm = (stage_map or {}).get(eid) if stage_map else None
+    if lite and ssc and sm:
+        return 'collab'
+    if ssc and sm:
+        return 'esim'
+    if sm and safe_int(sm.get('stage_type_index'), 0) in (21, 22):
+        return 'domination'
+    return ''
+
+
+def _seo_stage_share_bits(eid, source, lang='EN'):
+    """Localized stage name and difficulty for a shared stage URL."""
     eid = normalize_id(eid)
-    order = _seo_name_locale_order(lang)
-    est = (eternal_stage_map or {}).get(eid) or {}
-    ssc = (scenario_stage_map or {}).get(eid) or {}
-    for lc in order:
+    source = str(source or '').strip() or _seo_detect_stage_source(eid)
+    if not eid or _seo_stage_name_hidden(eid, source):
+        return '', ''
+    detail = ''
+    if source == 'domination':
+        try:
+            import domination_mode as _dom_seo
+            hit = _dom_seo.seo_stage_share(eid, lang)
+        except Exception:
+            hit = None
+        if hit:
+            return _seo_clean_stage_name(hit.get('name')), str(hit.get('difficulty') or '').strip()
+    for lc in _seo_name_locale_order(lang):
         ld = LANG_DATA.get(lc) or {}
         if not ld:
             continue
-        if est:
-            nm = str((ld.get('stage_text_map') or {}).get(est.get('stage_name_lang_id', ''), '') or '').strip()
-            if nm:
-                return nm
+        name = ''
         try:
-            if ssc:
-                nm = str(resolve_scenario_stage_name(ld, ssc.get('title_name_lang_id', '0'), eid) or '').strip()
-                if nm and not nm.lower().startswith('unknown'):
-                    return nm
+            if source == 'fea':
+                gmeta = (invasion_event_group_map or {}).get(eid) or {}
+                if gmeta:
+                    name = _seo_clean_stage_name(_fea_resolve_unit_name(gmeta.get('unit_id'), lc))
+                else:
+                    inv = (invasion_stage_to_group or {}).get(eid) or {}
+                    sm = (stage_map or {}).get(eid) or {}
+                    name = _seo_clean_stage_name(
+                        resolve_stage_name_from_lang_m_stage(ld, sm.get('stage_name_lang_id', '0'), eid)
+                    )
+                    if not name and inv:
+                        gid = normalize_id(inv.get('group_id'))
+                        gmeta = (invasion_event_group_map or {}).get(gid) or {}
+                        name = _seo_clean_stage_name(_fea_resolve_unit_name(gmeta.get('unit_id'), lc))
+                    dti = safe_int(inv.get('difficulty_index'), 0)
+                    if dti:
+                        try:
+                            detail = str((get_stage_difficulty_by_type_index(dti, lc) or {}).get('name') or '').strip()
+                        except Exception:
+                            detail = ''
+            elif source == 'score':
+                row = (map_event_score_attack_stage_map or {}).get(eid) or {}
+                if row:
+                    name = _seo_clean_stage_name(
+                        resolve_stage_name_from_lang_m_stage(ld, row.get('stage_name_lang_id', '0'), eid)
+                    )
+            elif source == 'special':
+                row = (special_event_stage_map or {}).get(eid) or {}
+                if row:
+                    name = _seo_clean_stage_name(
+                        resolve_special_event_stage_name(ld, row.get('stage_name_lang_id', '0'), eid)
+                    )
+            elif source == 'tower':
+                row = (tower_event_stage_map or {}).get(eid) or {}
+                if row:
+                    name = _seo_clean_stage_name(resolve_tower_event_stage_name(
+                        ld,
+                        row.get('stage_name_lang_id', '0'),
+                        eid,
+                        group_id=row.get('tower_event_stage_group_id', '0'),
+                        floor_count=row.get('floor_count', 0),
+                    ))
+            elif source in ('challenge', 'collab', 'esim'):
+                ssc = (scenario_stage_map or {}).get(eid) or {}
+                if ssc:
+                    name = _seo_clean_stage_name(
+                        resolve_scenario_stage_name(ld, ssc.get('title_name_lang_id', '0'), eid)
+                    )
+                if source == 'esim' and not name:
+                    try:
+                        import e_simulator_data as _esim_titles
+                        name = _seo_clean_stage_name(
+                            (_esim_titles.chronicle_stage_title_map(sys.modules[__name__], lc) or {}).get(eid, '')
+                        )
+                    except Exception:
+                        pass
+            elif source == 'eternal':
+                est = (eternal_stage_map or {}).get(eid) or {}
+                if est:
+                    name = _seo_clean_stage_name(
+                        (ld.get('stage_text_map') or {}).get(est.get('stage_name_lang_id', ''), '')
+                    )
+                if not name:
+                    ssc = (scenario_stage_map or {}).get(eid) or {}
+                    if ssc:
+                        name = _seo_clean_stage_name(
+                            resolve_scenario_stage_name(ld, ssc.get('title_name_lang_id', '0'), eid)
+                        )
+            elif source == 'domination':
+                sm = (stage_map or {}).get(eid) or {}
+                if sm:
+                    name = _seo_clean_stage_name(
+                        resolve_stage_name_from_lang_m_stage(ld, sm.get('stage_name_lang_id', '0'), eid)
+                    )
         except Exception:
-            pass
+            name = ''
+        if name:
+            return name, detail
+    return '', detail
+
+
+def _seo_stage_display_name(eid, lang='EN'):
+    name, _detail = _seo_stage_share_bits(eid, '', lang)
+    return name
+
+
+def _seo_item_display_name(eid, lang='EN'):
+    eid = normalize_id(eid)
+    item = (item_info_map or {}).get(eid) or {}
+    nlid = normalize_id(item.get('name_lang_id'))
+    if not item or nlid == '0':
+        return ''
+    for lc in _seo_name_locale_order(lang):
+        ld = LANG_DATA.get(lc) or {}
+        name = str((ld.get('item_text_map') or {}).get(nlid) or '').strip()
+        if name:
+            return name
     return ''
 
 
@@ -47811,20 +47980,36 @@ def _spa_seo_meta(canon_path, lang='EN'):
             'u': 'unit',
             'c': 'character',
             's': 'supporter',
-            'es': 'stage',
             'op': 'option_part',
-            'pt': 'option_part',
         }.get(prefix)
         if prefix == 'gacha-sim':
             return _seo_pages.gacha_pool_meta(lang, eid)
         if prefix == 'develop':
-            hub = _seo_pages.hub_meta('/develop', lang)
-            if hub:
-                return hub
+            try:
+                series_name = _dev_series_display_name(eid, lang)
+            except Exception:
+                series_name = ''
+            return _seo_pages.series_page_meta(lang, series_name, eid)
+        if prefix == 'pt':
+            name = ''
+            if normalize_id(eid) in (profile_title_info_map or {}):
+                try:
+                    name = _resolve_profile_title_display_name(eid, lang)
+                except Exception:
+                    name = ''
+                if name == 'Profile Title':
+                    name = ''
+            return _seo_pages.entity_meta(lang, 'profile_title', name, '', '', eid)
+        if prefix == 'item':
+            return _seo_pages.entity_meta(lang, 'item', _seo_item_display_name(eid, lang), '', '', eid)
+        source = _SEO_STAGE_PREFIX_SOURCE.get(prefix)
+        if prefix in _SEO_STAGE_PREFIX_SOURCE:
+            name, detail = _seo_stage_share_bits(eid, source, lang)
+            if source:
+                return _seo_pages.stage_page_meta(lang, name, source, eid, detail)
+            return _seo_pages.entity_meta(lang, 'stage', name, '', '', eid)
         if kind:
             name = _seo_entity_display_name(kind, eid, lang)
-            if kind == 'stage' and not name:
-                name = _seo_stage_display_name(eid, lang)
             rarity = _seo_rarity_letter(kind, eid)
             series = _seo_series_name(kind, eid, lang)
             return _seo_pages.entity_meta(lang, kind, name, rarity, series, eid)
@@ -47918,7 +48103,7 @@ _SEO_SITEMAP_LOCK = threading.Lock()
 _SEO_SITEMAP_URL_CAP = 40000
 _SEO_PAGE_PATHS = (
     '/', '/ip', '/collections', '/game-news', '/tm', '/dm', '/tracking', '/about', '/feedback', '/privacy-policy',
-    '/c', '/u', '/s', '/st', '/gtower', '/challenge', '/go', '/special', '/collab', '/domination',
+    '/c', '/u', '/s', '/st', '/gtower', '/challenge', '/go', '/special', '/collab', '/fea', '/domination',
     '/cal', '/tb', '/tl', '/ml', '/estscore', '/rk', '/op', '/new', '/esim', '/gacha-sim',
     '/develop',
 )

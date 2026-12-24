@@ -2202,6 +2202,40 @@ def submit_teams(payload, *, ip: Optional[str], lc: str) -> Tuple[Optional[List[
     return None, 'panel_required', 400
 
 
+def seo_stage_share(stage_id, lc='EN'):
+    """Public stage name and difficulty for a shared /domination/<id> URL."""
+    sid = _nid(stage_id)
+    if not sid or sid == '0':
+        return None
+    try:
+        cat = build_catalog(lc)
+    except Exception:
+        return None
+    for season in cat.get('seasons') or []:
+        if not isinstance(season, dict):
+            continue
+        for diff in season.get('difficulties') or []:
+            if not isinstance(diff, dict):
+                continue
+            diff_name = str(diff.get('name') or '').strip()
+            for st in diff.get('stages') or []:
+                if not isinstance(st, dict):
+                    continue
+                ids = {str(st.get('id') or '')}
+                for wave in st.get('waves') or []:
+                    if isinstance(wave, dict):
+                        ids.add(str(wave.get('stage_id') or ''))
+                if sid not in ids:
+                    continue
+                return {
+                    'name': str(st.get('name') or '').strip(),
+                    'difficulty': diff_name,
+                    'mode': str(cat.get('mode_name') or '').strip(),
+                    'season': str(season.get('name') or '').strip(),
+                }
+    return None
+
+
 def register_domination(flask_app):
     from flask import jsonify, request
 

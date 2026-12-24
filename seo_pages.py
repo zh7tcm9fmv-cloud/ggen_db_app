@@ -76,6 +76,18 @@ _HUBS = {
         '聯動關卡 — GGen Eternal Database',
         '《{game}》聯動關卡：合作地圖與通關報酬。',
     ),
+    '/fea': (
+        'Fierce Enemy Assault — GGen Eternal Database',
+        'Fierce Enemy Assault stages for SD Gundam G Generation ETERNAL — event maps, difficulties, and rewards.',
+        '強敵來襲 — GGen Eternal Database',
+        '《{game}》強敵來襲關卡：活動地圖、難度與報酬。',
+    ),
+    '/domination': (
+        'Domination — GGen Eternal Database',
+        'Domination stages for SD Gundam G Generation ETERNAL — season maps, difficulties, and rewards.',
+        '壓制戰 — GGen Eternal Database',
+        '《{game}》壓制戰關卡：賽季地圖、難度與報酬。',
+    ),
     '/op': (
         'Option Parts — GGen Eternal Database',
         'Modifications (option parts) for SD Gundam G Generation ETERNAL — effects, tags, and filters.',
@@ -217,6 +229,8 @@ KIND_LABEL = {
         'supporter': 'supporter',
         'stage': 'stage',
         'option_part': 'option part',
+        'profile_title': 'Profile',
+        'item': 'item',
     },
     'TW': {
         'unit': '單位',
@@ -224,6 +238,8 @@ KIND_LABEL = {
         'supporter': '支援人員',
         'stage': '關卡',
         'option_part': '選擇性零件',
+        'profile_title': '簡介',
+        'item': 'item',
     },
     'HK': {
         'unit': '單位',
@@ -231,6 +247,8 @@ KIND_LABEL = {
         'supporter': '支援人員',
         'stage': '關卡',
         'option_part': '選擇性零件',
+        'profile_title': '簡介',
+        'item': 'item',
     },
     'JA': {
         'unit': 'ユニット',
@@ -238,6 +256,8 @@ KIND_LABEL = {
         'supporter': 'サポーター',
         'stage': 'ステージ',
         'option_part': 'オプションパーツ',
+        'profile_title': 'プロフィール',
+        'item': 'item',
     },
     'KR': {
         'unit': '유닛',
@@ -245,6 +265,8 @@ KIND_LABEL = {
         'supporter': '서포터',
         'stage': '스테이지',
         'option_part': '옵션 파츠',
+        'profile_title': '프로필',
+        'item': 'item',
     },
 }
 
@@ -255,6 +277,8 @@ KIND_TITLE = {
         'supporter': 'Supporter',
         'stage': 'Stage',
         'option_part': 'Option Part',
+        'profile_title': 'Profile',
+        'item': 'Item',
     },
     'TW': {
         'unit': '單位',
@@ -262,6 +286,8 @@ KIND_TITLE = {
         'supporter': '支援人員',
         'stage': '關卡',
         'option_part': '選擇性零件',
+        'profile_title': '簡介',
+        'item': 'Item',
     },
     'HK': {
         'unit': '單位',
@@ -269,6 +295,8 @@ KIND_TITLE = {
         'supporter': '支援人員',
         'stage': '關卡',
         'option_part': '選擇性零件',
+        'profile_title': '簡介',
+        'item': 'Item',
     },
     'JA': {
         'unit': 'ユニット',
@@ -276,6 +304,8 @@ KIND_TITLE = {
         'supporter': 'サポーター',
         'stage': 'ステージ',
         'option_part': 'オプションパーツ',
+        'profile_title': 'プロフィール',
+        'item': 'Item',
     },
     'KR': {
         'unit': '유닛',
@@ -283,6 +313,67 @@ KIND_TITLE = {
         'supporter': '서포터',
         'stage': '스테이지',
         'option_part': '옵션 파츠',
+        'profile_title': '프로필',
+        'item': 'Item',
+    },
+}
+
+# Share-card mode names for stage URLs whose master ids collide across modes.
+STAGE_SOURCE_LABEL = {
+    'EN': {
+        'eternal': 'Eternal Road',
+        'tower': 'GTower',
+        'challenge': 'Challenge Stages',
+        'score': 'Grand Offensive',
+        'special': 'Special Stages',
+        'collab': 'Collaboration Stages',
+        'fea': 'Fierce Enemy Assault',
+        'domination': 'Domination',
+        'esim': 'E-Simulator',
+    },
+    'TW': {
+        'eternal': '永恆之路',
+        'tower': '世代之塔',
+        'challenge': '挑戰關卡',
+        'score': '大規模攻略戰',
+        'special': '特別關卡',
+        'collab': '聯動關卡',
+        'fea': '強敵來襲',
+        'domination': '壓制戰',
+        'esim': 'E-Simulator',
+    },
+    'HK': {
+        'eternal': '永恆之路',
+        'tower': '世代之塔',
+        'challenge': '挑戰關卡',
+        'score': '大規模攻略戰',
+        'special': '特別關卡',
+        'collab': '聯動關卡',
+        'fea': '強敵來襲',
+        'domination': '壓制戰',
+        'esim': 'E-Simulator',
+    },
+    'JA': {
+        'eternal': 'エターナルロード',
+        'tower': 'ジェネレーションタワー',
+        'challenge': 'チャレンジ',
+        'score': '大規模攻略戦スコアアタック',
+        'special': '特別レベル',
+        'collab': 'コラボステージ',
+        'fea': '強敵襲来',
+        'domination': '制圧戦',
+        'esim': 'E-Simulator',
+    },
+    'KR': {
+        'eternal': '이터널 로드',
+        'tower': '제네레이션 타워',
+        'challenge': '챌린지',
+        'score': '대규모 공략전 스코어 어택',
+        'special': '특별 스테이지',
+        'collab': '콜라보 스테이지',
+        'fea': '강적 습격',
+        'domination': '제압전',
+        'esim': 'E-Simulator',
     },
 }
 
@@ -298,6 +389,8 @@ _JA = {
     '/go': ('大規模攻略戦スコアアタック — GGen Eternal Database', '「{game}」大規模攻略戦スコアアタック：スコアルールと報酬。'),
     '/special': ('特別レベル — GGen Eternal Database', '「{game}」特別レベル：エターナルロード以外のイベントマップと報酬。'),
     '/collab': ('コラボステージ — GGen Eternal Database', '「{game}」コラボステージ：コラボマップとクリア報酬。'),
+    '/fea': ('強敵襲来 — GGen Eternal Database', '「{game}」強敵襲来のステージ：イベントマップ、難易度、報酬。'),
+    '/domination': ('制圧戦 — GGen Eternal Database', '「{game}」制圧戦のステージ：シーズンマップ、難易度、報酬。'),
     '/op': ('オプションパーツ — GGen Eternal Database', '「{game}」オプションパーツ：効果、タグ、絞り込み。'),
     '/cal': ('ダメージシミュレーター — GGen Eternal Database', '「{game}」ダメージシミュレーター：ユニットとキャラの組み合わせをエターナルロード／スコアアタックで試算。'),
     '/tb': ('チーム編成 — GGen Eternal Database', '「{game}」チーム編成：ユニット、キャラクター、サポーター、オプションパーツ。'),
@@ -333,6 +426,8 @@ _KR = {
     '/go': ('대규모 공략전 스코어 어택 — GGen Eternal Database', '「{game}」 대규모 공략전 스코어 어택: 점수 규칙과 보상.'),
     '/special': ('특별 스테이지 — GGen Eternal Database', '「{game}」 특별 스테이지: 이터널 로드 밖의 이벤트 맵과 보상.'),
     '/collab': ('콜라보 스테이지 — GGen Eternal Database', '「{game}」 콜라보 스테이지: 콜라보 맵과 클리어 보상.'),
+    '/fea': ('강적 습격 — GGen Eternal Database', '「{game}」 강적 습격 스테이지: 이벤트 맵, 난이도, 보상.'),
+    '/domination': ('제압전 — GGen Eternal Database', '「{game}」 제압전 스테이지: 시즌 맵, 난이도, 보상.'),
     '/op': ('옵션 파츠 — GGen Eternal Database', '「{game}」 옵션 파츠: 효과, 태그, 필터.'),
     '/cal': ('대미지 시뮬레이터 — GGen Eternal Database', '「{game}」 대미지 시뮬레이터: 유닛과 캐릭터 조합을 이터널 로드·스코어 어택에서 계산.'),
     '/tb': ('팀 빌더 — GGen Eternal Database', '「{game}」 팀 빌더: 유닛, 캐릭터, 서포터, 옵션 파츠.'),
@@ -400,7 +495,10 @@ def hub_meta(path, lang):
     if lang in ('TW', 'HK'):
         return zh_title, zh_desc.format(game=GAME[lang])
     pack = _JA if lang == 'JA' else _KR
-    title, desc = pack[path]
+    loc = pack.get(path)
+    if not loc:
+        return en_title, en_desc
+    title, desc = loc
     return title, desc.format(game=GAME[lang])
 
 
@@ -418,6 +516,17 @@ def entity_meta(lang, kind, name, rarity, series, eid):
     series = str(series or '').strip()
     name = str(name or '').strip()
     eid = str(eid or '').strip()
+    if kind in ('profile_title', 'item'):
+        shown = name or f'{title_label} {eid}'.strip()
+        if lang == 'EN':
+            desc = f'{shown} — {title_label} in {game}.'
+        elif lang == 'JA':
+            desc = f'{shown} — 「{game}」の{title_label}。'
+        elif lang == 'KR':
+            desc = f'{shown} — 「{game}」 {title_label}.'
+        else:
+            desc = f'{shown} — 《{game}》{title_label}。'
+        return f'{shown} — {title_label} | GGen Eternal Database', desc
     if lang == 'EN':
         if kind == 'stage':
             shown = name or f'Stage {eid}'
@@ -469,6 +578,54 @@ def entity_meta(lang, kind, name, rarity, series, eid):
     else:
         desc = f'{shown}是《{game}》的{label}。'
     return f'{shown} — {title_label} | GGen Eternal Database', desc
+
+
+def stage_page_meta(lang, name, source, eid, detail=''):
+    """Share title for a stage URL that belongs to one mode."""
+    lang = normalize_lang(lang)
+    game = GAME.get(lang) or GAME['EN']
+    mode = (STAGE_SOURCE_LABEL.get(lang) or STAGE_SOURCE_LABEL['EN']).get(source) or ''
+    if not mode:
+        return entity_meta(lang, 'stage', name, '', '', eid)
+    name = str(name or '').strip()
+    detail = str(detail or '').strip()
+    eid = str(eid or '').strip()
+    stage_word = (KIND_TITLE.get(lang) or KIND_TITLE['EN']).get('stage') or 'Stage'
+    shown = name or f'{stage_word} {eid}'.strip()
+    titled = f'{shown} ({detail})' if detail else shown
+    if lang == 'EN':
+        desc = f'{titled} — {mode} in {game}.'
+        return f'{titled} — {mode} | GGen Eternal Database', desc
+    if lang == 'JA':
+        desc = f'{titled}は「{game}」の{mode}ステージです。'
+        return f'{titled} — {mode} | GGen Eternal Database', desc
+    if lang == 'KR':
+        desc = f'{titled} — 「{game}」 {mode} 스테이지.'
+        return f'{titled} — {mode} | GGen Eternal Database', desc
+    desc = f'{titled}是《{game}》的{mode}關卡。'
+    return f'{titled} — {mode} | GGen Eternal Database', desc
+
+
+def series_page_meta(lang, name, eid):
+    """Share title for one Development Diagram series."""
+    lang = normalize_lang(lang)
+    game = GAME.get(lang) or GAME['EN']
+    hub = hub_meta('/develop', lang) or default_meta(lang)
+    hub_title = hub[0].split(' — ')[0]
+    name = str(name or '').strip()
+    eid = str(eid or '').strip()
+    shown = name or hub_title
+    if not name:
+        return hub
+    if lang == 'EN':
+        desc = f'{shown} — {hub_title} for {game}: develop routes, materials, and capturable units.'
+    elif lang == 'JA':
+        desc = f'{shown}の{hub_title}。「{game}」の開発ルート、開発素材、捕獲可能ユニット。'
+    elif lang == 'KR':
+        desc = f'{shown} {hub_title}. 「{game}」 개발 루트, 개발 재료, 포획 가능 유닛.'
+    else:
+        desc = f'{shown} — {hub_title}。《{game}》開發路徑、開發材料與可捕獲單位。'
+    return f'{shown} — {hub_title} | GGen Eternal Database', desc
 
 
 def gacha_pool_meta(lang, eid):
