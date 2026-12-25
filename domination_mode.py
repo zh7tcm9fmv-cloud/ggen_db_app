@@ -2301,6 +2301,78 @@ def _sortie_card_columns(im) -> Optional[List[int]]:
             continue
         if best is None or run[0] < best[0]:
             best = run
+    if best:
+        return best
+    return _recover_sortie_card_columns(im)
+
+
+def _edge_score_pack(im):
+    w, h = im.size
+    px = im.load()
+    y0, y1 = int(h * 0.16), int(h * 0.46)
+    scores = [0.0] * w
+    for x in range(2, w - 2):
+        s = 0.0
+        for y in range(y0, y1):
+            s += abs(_lum_rgb(px[x + 1, y]) - _lum_rgb(px[x - 1, y]))
+        scores[x] = s
+    return scores, (y1 - y0) * 36
+
+
+def _snap_edge(scores, thresh: float, expect: float, tol: float) -> int:
+    w = len(scores)
+    lo = max(2, int(round(expect - tol)))
+    hi = min(w - 3, int(round(expect + tol)))
+    best = -1
+    best_s = thresh
+    for x in range(lo, hi + 1):
+        if scores[x] >= scores[x - 1] and scores[x] >= scores[x + 1] and scores[x] > best_s:
+            best = x
+            best_s = scores[x]
+    return best
+
+
+def _recover_sortie_card_columns(im) -> Optional[List[int]]:
+    """When a nearby stronger edge stole a card border, snap back to the expected column."""
+    w, h = im.size
+    scores, thresh = _edge_score_pack(im)
+    peaks = _edge_peaks(im)
+    wide = (w / float(h or 1)) > 1.55
+    gap_lo = w * 0.072 if wide else w * 0.16
+    gap_hi = w * 0.092 if wide else w * 0.22
+    best: Optional[List[int]] = None
+    for i, start in enumerate(peaks):
+        if wide and start < w * 0.42:
+            continue
+        for nxt in peaks[i + 1:]:
+            gap = float(nxt - start)
+            if gap < gap_lo or gap > gap_hi:
+                continue
+            run = [start, nxt]
+            tol = max(6.0, gap * 0.10)
+            for step in range(2, 5):
+                hit = _snap_edge(scores, thresh * 0.72, start + step * gap, tol)
+                if hit < 0:
+                    break
+                run.append(hit)
+            if len(run) < 5:
+                continue
+            gap = (run[4] - run[0]) / 4.0
+            if run[4] + gap * 0.86 > w:
+                continue
+            if w - (run[4] + gap * 0.92) > max(18.0, gap * 0.28):
+                continue
+            if not all(_card_portrait(im, x, gap) for x in run):
+                continue
+            extra_r = _snap_edge(scores, thresh * 0.72, run[4] + gap, tol)
+            extra_l = _snap_edge(scores, thresh * 0.72, run[0] - gap, tol)
+            if extra_r >= 0 and _card_portrait(im, extra_r, gap):
+                continue
+            if extra_l >= 0 and _card_portrait(im, extra_l, gap):
+                continue
+            if best is None or run[0] < best[0]:
+                best = run
+            break
     return best
 
 
@@ -2320,7 +2392,9 @@ def _panel_looks_card_sortie(im) -> bool:
     if not cols:
         return False
     gap = (cols[4] - cols[0]) / 4.0
-    if cols[0] < 2 or cols[4] + gap * 0.7 > w:
+    if cols[0] < 2 or cols[4] + gap * 0.86 > w:
+        return False
+    if w - (cols[4] + gap * 0.92) > max(18.0, gap * 0.28):
         return False
     px = rgb.load()
     bright = 0

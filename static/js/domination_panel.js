@@ -309,6 +309,79 @@
     return total > 0 && (bright / total) > 0.35 && (sat / total) > 18;
   }
 
+  function edgeScorePack(data, w, h) {
+    var y0 = Math.floor(h * 0.16);
+    var y1 = Math.floor(h * 0.46);
+    var scores = new Float64Array(w);
+    var x, y, s;
+    for (x = 2; x < w - 2; x++) {
+      s = 0;
+      for (y = y0; y < y1; y++) s += Math.abs(lumAt(data, w, x + 1, y) - lumAt(data, w, x - 1, y));
+      scores[x] = s;
+    }
+    return { scores: scores, thresh: (y1 - y0) * 36 };
+  }
+
+  function snapEdge(scores, thresh, expect, tol) {
+    var w = scores.length;
+    var lo = Math.max(2, Math.round(expect - tol));
+    var hi = Math.min(w - 3, Math.round(expect + tol));
+    var best = -1;
+    var bestS = thresh;
+    var x;
+    for (x = lo; x <= hi; x++) {
+      if (scores[x] >= scores[x - 1] && scores[x] >= scores[x + 1] && scores[x] > bestS) {
+        best = x;
+        bestS = scores[x];
+      }
+    }
+    return best;
+  }
+
+  function recoverSortieColumns(data, w, h) {
+    var pack = edgeScorePack(data, w, h);
+    var peaks = edgePeaks(data, w, h);
+    var wide = (w / Math.max(1, h)) > 1.55;
+    var gapLo = wide ? w * 0.072 : w * 0.16;
+    var gapHi = wide ? w * 0.092 : w * 0.22;
+    var best = null;
+    var i, k, start, nxt, gap, tol, run, step, hit, portraits, extra, j;
+    for (i = 0; i < peaks.length; i++) {
+      start = peaks[i];
+      if (wide && start < w * 0.42) continue;
+      for (k = i + 1; k < peaks.length; k++) {
+        nxt = peaks[k];
+        gap = nxt - start;
+        if (gap < gapLo || gap > gapHi) continue;
+        run = [start, nxt];
+        tol = Math.max(6, gap * 0.10);
+        for (step = 2; step < 5; step++) {
+          hit = snapEdge(pack.scores, pack.thresh * 0.72, start + step * gap, tol);
+          if (hit < 0) break;
+          run.push(hit);
+        }
+        if (run.length < 5) continue;
+        gap = (run[4] - run[0]) / 4;
+        if (run[4] + gap * 0.86 > w) continue;
+        if (w - (run[4] + gap * 0.92) > Math.max(18, gap * 0.28)) continue;
+        portraits = true;
+        for (j = 0; j < 5; j++) {
+          if (!cardPortrait(data, w, h, run[j], gap)) portraits = false;
+        }
+        if (!portraits) continue;
+        extra = false;
+        hit = snapEdge(pack.scores, pack.thresh * 0.72, run[4] + gap, tol);
+        if (hit >= 0 && cardPortrait(data, w, h, hit, gap)) extra = true;
+        hit = snapEdge(pack.scores, pack.thresh * 0.72, run[0] - gap, tol);
+        if (hit >= 0 && cardPortrait(data, w, h, hit, gap)) extra = true;
+        if (extra) continue;
+        if (!best || run[0] < best[0]) best = run;
+        break;
+      }
+    }
+    return best;
+  }
+
   function sortieCardColumns(data, w, h) {
     var peaks = edgePeaks(data, w, h);
     var wide = (w / Math.max(1, h)) > 1.55;
@@ -349,7 +422,7 @@
       if (extra) continue;
       if (!best || run[0] < best[0]) best = run;
     }
-    return best;
+    return best || recoverSortieColumns(data, w, h);
   }
 
   function brightFrac(data, w, y, left, right) {
@@ -423,7 +496,8 @@
     var cols = sortieCardColumns(data, w, h);
     if (!cols) return false;
     var gap = (cols[4] - cols[0]) / 4;
-    if (cols[0] < 2 || cols[4] + gap * 0.7 > w) return false;
+    if (cols[0] < 2 || cols[4] + gap * 0.86 > w) return false;
+    if (w - (cols[4] + gap * 0.92) > Math.max(18, gap * 0.28)) return false;
     var bright = 0;
     var total = 0;
     var x0 = Math.floor(w * 0.04);
@@ -583,6 +657,7 @@
   }
 
   function cropToBlob(img, box) {
+    return Promise.resolve().then(function () {
     var maxW = 640;
     var scale = box.w > maxW ? maxW / box.w : 1;
     var c = document.createElement('canvas');
@@ -609,20 +684,29 @@
       }
       return next();
     });
+    });
   }
 
   function readPanel(file) {
     if (!file || !/^image\//.test(file.type || 'image/png')) return Promise.reject(new Error('image'));
     return loadImage(file).then(function (img) {
       var shot = canvasOf(img);
-      var box = findPanel(shot);
-      var sortie = findSortieFrame(shot) || findSortieCards(shot) || findSortie(shot);
-      if (sortie) box = sortie;
-      if (!box) throw new Error('panel_missing');
-      return cropToBlob(img, box).then(function (out) {
-        out.box = box;
-        return out;
+      var boxes = [];
+      [findSortieFrame(shot), findSortieCards(shot), findSortie(shot), findPanel(shot)].forEach(function (box) {
+        if (box) boxes.push(box);
       });
+      if (!boxes.length) throw new Error('panel_missing');
+      function tryBox(i) {
+        if (i >= boxes.length) throw new Error('panel_missing');
+        return cropToBlob(img, boxes[i]).then(function (out) {
+          out.box = boxes[i];
+          return out;
+        }).catch(function (err) {
+          if (err && err.message === 'panel_missing') return tryBox(i + 1);
+          throw err;
+        });
+      }
+      return tryBox(0);
     });
   }
 
