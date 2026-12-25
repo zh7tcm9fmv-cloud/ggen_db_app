@@ -21575,7 +21575,8 @@
     "ip_7b53fa1ae294d462eaa27ad0621a2413:character:1230001300:sp": "up",
     "ip_7b53fa1ae294d462eaa27ad0621a2413:character:1430000101:sp": "up",
     "ip_7b53fa1ae294d462eaa27ad0621a2413:character:1501000100:sp": "up",
-    "ip_7b53fa1ae294d462eaa27ad0621a2413:character:1200000304:sp": "up"
+    "ip_7b53fa1ae294d462eaa27ad0621a2413:character:1200000304:sp": "up",
+    "ip_7b53fa1ae294d462eaa27ad0621a2413:character:1370002600:sp": "up"
   },
   "targets": {
     "unit:1155000700:sp": {
@@ -25799,7 +25800,7 @@
       "down": 1
     },
     "character:1370002600:sp": {
-      "up": 3,
+      "up": 4,
       "down": 1
     },
     "character:1200000600:sp": {
