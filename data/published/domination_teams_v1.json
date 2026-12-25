@@ -2137,6 +2137,24 @@
       "id": "de5547988f71ef0e",
       "created_at": "2026-12-25T09:24:35Z",
       "ip_hash": "ip_dd094da9f8de56e0bd67c35f"
+    },
+    "744d3451d700d59e": {
+      "stage_id": "93010306",
+      "author": "MAGATONMAN",
+      "note": "SP: 3, 4, 5\nCharacter SP: 2, 4\nAll ATK +12%",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "744d3451d700d59e",
+      "delete_hash": "a29a58f0c642f9148e33a526bf9ee58733ef0b7349ad26504ccf1eb2ff07aa9c",
+      "name_owner": true,
+      "id": "744d3451d700d59e",
+      "created_at": "2026-12-25T10:38:51Z",
+      "ip_hash": "ip_dd094da9f8de56e0bd67c35f"
     }
   },
   "by_ip": {
@@ -2255,6 +2273,7 @@
     ],
     "ip_dd094da9f8de56e0bd67c35f": [
       "2026-12-24T00:00:00Z",
+      "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z"
