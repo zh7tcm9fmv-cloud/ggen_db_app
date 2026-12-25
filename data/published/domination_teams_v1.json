@@ -1978,27 +1978,6 @@
       "created_at": "2026-12-25T08:12:40Z",
       "ip_hash": "ip_9c277973d37ae881a3f3c957"
     },
-    "7a02670d4831415a": {
-      "stage_id": "93010307",
-      "author": "milo",
-      "note": "二、五號位重要輸出",
-      "medals": 3,
-      "squad1": [],
-      "squad2": [],
-      "supporters": [],
-      "main_supporters": [],
-      "sub_supporters": [],
-      "reserves": [],
-      "panel": "7a02670d4831415a",
-      "delete_hash": "c71a61c3de03ab483ba75579fb97060fdfa23fe5935b73a2226d4ce4b2bca232",
-      "name_owner": true,
-      "id": "7a02670d4831415a",
-      "created_at": "2026-12-25T08:14:07Z",
-      "ip_hash": "ip_9c277973d37ae881a3f3c957",
-      "likes": {
-        "ip_3c1427a0377f6c9350641d12": "2026-12-25T15:43:06Z"
-      }
-    },
     "0245b7f653ad3771": {
       "stage_id": "93010308",
       "author": "milo",
@@ -2546,7 +2525,8 @@
     "bd0b0020e0156519": "2026-12-25T11:02:56Z",
     "e3418b4be13395a4": "2026-12-25T14:00:52Z",
     "ef0010991c37364d": "2026-12-25T14:33:26Z",
-    "483aba8e92277316": "2026-12-25T15:55:17Z"
+    "483aba8e92277316": "2026-12-25T15:55:17Z",
+    "7a02670d4831415a": "2026-12-25T20:57:26Z"
   },
   "name_claims": {
     "js-": "0eab46004606ccf79fa6fb79a88bcf06f4f0798f83cacabab49e40bb77e44184",
