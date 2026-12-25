@@ -1845,6 +1845,24 @@
       "id": "9668bc0abc90de0d",
       "created_at": "2026-12-25T06:10:31Z",
       "ip_hash": "ip_e1853802c50efe37eece2d11"
+    },
+    "93868a574b8f1248": {
+      "stage_id": "93010307",
+      "author": "Asa",
+      "note": "SP GP04, DImpulse, Heero",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "93868a574b8f1248",
+      "delete_hash": "8868e6807cce5191e2b81dca241704fa4da442e1fd816613eec434ca1eadb868",
+      "name_owner": true,
+      "id": "93868a574b8f1248",
+      "created_at": "2026-12-25T06:14:38Z",
+      "ip_hash": "ip_69d6bafb5f7750eeffaabaf2"
     }
   },
   "by_ip": {
@@ -1876,7 +1894,8 @@
       "2026-12-24T00:00:00Z"
     ],
     "ip_69d6bafb5f7750eeffaabaf2": [
-      "2026-12-24T00:00:00Z"
+      "2026-12-24T00:00:00Z",
+      "2026-12-25T00:00:00Z"
     ],
     "ip_fc4c16f7c3d42193ffb27a27": [
       "2026-12-24T00:00:00Z"
