@@ -1863,6 +1863,24 @@
       "id": "93868a574b8f1248",
       "created_at": "2026-12-25T06:14:38Z",
       "ip_hash": "ip_69d6bafb5f7750eeffaabaf2"
+    },
+    "69c993a1cea1d895": {
+      "stage_id": "93010309",
+      "author": "kongjedk",
+      "note": "3 SP\n2* zeong probably replaceable with SSP sinanju stein,SP F90 II L type or another SP penelope\nnarrative A pack is replaceable with SSR hi nu(no SP required)even with non SP SR four murasame",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "69c993a1cea1d895",
+      "delete_hash": "31481fe96d2b868c1ab5a0a41b1cecfec9e554664954e5771146fefee65f79cb",
+      "name_owner": true,
+      "id": "69c993a1cea1d895",
+      "created_at": "2026-12-25T06:17:15Z",
+      "ip_hash": "ip_c561d58348a5dc1e6d057084"
     }
   },
   "by_ip": {
@@ -2000,6 +2018,9 @@
       "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z"
+    ],
+    "ip_c561d58348a5dc1e6d057084": [
+      "2026-12-25T00:00:00Z"
     ]
   },
   "removed": {
@@ -2044,6 +2065,7 @@
     "2pm": "182ba3d9ac13164f15795f3eba0e523f8b7839cc62a7d00a05ebd755d226f8c8",
     "chinatsu": "e1078e540778a7c61d1dc869d5f6b0e5db4a4be89d1c5937736ddb1e7f675535",
     "kidding": "e45060e052be6c6ccb9d5ab9da05c823191b169fe44c7179c9a01ceeacba4afc",
-    "banana": "ddc799fd32b471258b42a8d9476719c9fd2ee6791bbd13f64144328e63e2270a"
+    "banana": "ddc799fd32b471258b42a8d9476719c9fd2ee6791bbd13f64144328e63e2270a",
+    "kongjedk": "455e4abcf2e7490cbd6ad22fe3045aca5a61dd430ad0f7edbaf3405418e5a50a"
   }
 }
