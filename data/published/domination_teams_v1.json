@@ -268,7 +268,7 @@
     "13b62fb760a630ad": {
       "stage_id": "93010302",
       "author": "Banana",
-      "note": "",
+      "note": "U - \nC - 1,2,3. SP",
       "medals": 3,
       "squad1": [],
       "squad2": [],
@@ -301,7 +301,7 @@
     "2ed0480b8dd30e82": {
       "stage_id": "93010315",
       "author": "Banana",
-      "note": "",
+      "note": "U -\nC - 1,2. SP",
       "medals": 3,
       "squad1": [],
       "squad2": [],
@@ -391,7 +391,8 @@
       "id": "76b5ec4c5ba1e221",
       "created_at": "2026-12-24T06:33:22Z",
       "likes": {
-        "ip_264dd0d7d8a7473013c0a9d3": "2026-12-25T03:55:12Z"
+        "ip_264dd0d7d8a7473013c0a9d3": "2026-12-25T03:55:12Z",
+        "ip_d188ec05e87463236733d6bc": "2026-12-25T06:21:59Z"
       }
     },
     "cccb0ce966c563da": {
@@ -448,7 +449,7 @@
     "5569ba5b6ef33c7f": {
       "stage_id": "93010307",
       "author": "Banana",
-      "note": "",
+      "note": "U - 1,2,5. SP\nC - 1,2,4. SP",
       "medals": 3,
       "squad1": [],
       "squad2": [],
@@ -1646,7 +1647,10 @@
       "name_owner": true,
       "id": "84ec6ee97ab3214d",
       "created_at": "2026-12-25T03:54:54Z",
-      "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
+      "ip_hash": "ip_264dd0d7d8a7473013c0a9d3",
+      "likes": {
+        "ip_d188ec05e87463236733d6bc": "2026-12-25T06:21:58Z"
+      }
     },
     "f55f2c0ce2ccedb3": {
       "stage_id": "93010302",
