@@ -389,7 +389,10 @@
       "reserves": [],
       "panel": "76b5ec4c5ba1e221",
       "id": "76b5ec4c5ba1e221",
-      "created_at": "2026-12-24T06:33:22Z"
+      "created_at": "2026-12-24T06:33:22Z",
+      "likes": {
+        "ip_264dd0d7d8a7473013c0a9d3": "2026-12-25T03:55:12Z"
+      }
     },
     "cccb0ce966c563da": {
       "stage_id": "93010301",
@@ -1305,7 +1308,10 @@
       "delete_hash": "1b71f729d51a91e5af74c5a3cc9d5f85fed5646e747b74cb9967064ce11aa372",
       "id": "bd2f7c523723eaea",
       "created_at": "2026-12-24T15:14:31Z",
-      "ip_hash": "ip_69d6bafb5f7750eeffaabaf2"
+      "ip_hash": "ip_69d6bafb5f7750eeffaabaf2",
+      "likes": {
+        "ip_264dd0d7d8a7473013c0a9d3": "2026-12-25T03:55:08Z"
+      }
     },
     "d0c225648d0cf05d": {
       "stage_id": "93010313",
@@ -1547,12 +1553,50 @@
       "id": "31a0bc3c130530fb",
       "created_at": "2026-12-24T18:08:53Z",
       "ip_hash": "ip_9dee2ea31449328ba39aee72"
+    },
+    "f8a2856b3d7af3d3": {
+      "stage_id": "93010307",
+      "author": "MafyM",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "f8a2856b3d7af3d3",
+      "delete_hash": "a5a7b0c0fece76efe8cc9ef2e73a6375967f6f90875c8214a7eea8b13b72fb22",
+      "name_owner": true,
+      "id": "f8a2856b3d7af3d3",
+      "created_at": "2026-12-25T03:54:16Z",
+      "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
+    },
+    "84ec6ee97ab3214d": {
+      "stage_id": "93010308",
+      "author": "MafyM",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "84ec6ee97ab3214d",
+      "delete_hash": "68f7e741985345077dace543c69224d7dd14fac4eda93645c456ff3d2390f806",
+      "name_owner": true,
+      "id": "84ec6ee97ab3214d",
+      "created_at": "2026-12-25T03:54:54Z",
+      "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
     }
   },
   "by_ip": {
     "ip_264dd0d7d8a7473013c0a9d3": [
       "2026-12-23T00:00:00Z",
       "2026-12-24T00:00:00Z",
+      "2026-12-25T00:00:00Z",
+      "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z"
     ],
     "ip_80834c4c73a48c0a09fc920d": [
