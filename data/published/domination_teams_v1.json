@@ -145,7 +145,10 @@
       "reserves": [],
       "panel": "b1de45153ec4c271",
       "id": "b1de45153ec4c271",
-      "created_at": "2026-12-24T05:02:30Z"
+      "created_at": "2026-12-24T05:02:30Z",
+      "likes": {
+        "ip_264dd0d7d8a7473013c0a9d3": "2026-12-25T05:04:03Z"
+      }
     },
     "3a0d1a97352b3cfd": {
       "stage_id": "93010304",
@@ -1375,7 +1378,10 @@
       "delete_hash": "59f21b725b9f04e483ecf4e200a74059ea43f849cd1ae0eda770f8679e6f9f67",
       "id": "fbd0f5999d0d7a9d",
       "created_at": "2026-12-24T16:34:55Z",
-      "ip_hash": "ip_dd094da9f8de56e0bd67c35f"
+      "ip_hash": "ip_dd094da9f8de56e0bd67c35f",
+      "likes": {
+        "ip_264dd0d7d8a7473013c0a9d3": "2026-12-25T05:04:47Z"
+      }
     },
     "1b82b852e0b0042a": {
       "stage_id": "93010301",
@@ -1460,7 +1466,10 @@
       "delete_hash": "ffa8286ed437338d52154e67f123b1b3250c643cd5cc404eaa30ff567244f757",
       "id": "39650e5b216ca38e",
       "created_at": "2026-12-24T17:18:53Z",
-      "ip_hash": "ip_3c1427a0377f6c9350641d12"
+      "ip_hash": "ip_3c1427a0377f6c9350641d12",
+      "likes": {
+        "ip_264dd0d7d8a7473013c0a9d3": "2026-12-25T05:04:43Z"
+      }
     },
     "03cd27f948f3f756": {
       "stage_id": "93010313",
