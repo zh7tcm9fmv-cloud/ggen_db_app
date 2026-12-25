@@ -1031,7 +1031,8 @@
       "created_at": "2026-12-24T08:12:56Z",
       "ip_hash": "ip_0845011adaf52fb3d2afebfe",
       "likes": {
-        "ip_264dd0d7d8a7473013c0a9d3": "2026-12-25T04:04:53Z"
+        "ip_264dd0d7d8a7473013c0a9d3": "2026-12-25T04:04:53Z",
+        "ip_7a71f86ddd9179b6b36cac59": "2026-12-25T08:13:24Z"
       }
     },
     "d684cbeb4c964609": {
@@ -1085,7 +1086,8 @@
       "created_at": "2026-12-24T08:38:19Z",
       "ip_hash": "ip_6221a01ea97f311ca6314fee",
       "likes": {
-        "ip_264dd0d7d8a7473013c0a9d3": "2026-12-25T04:04:55Z"
+        "ip_264dd0d7d8a7473013c0a9d3": "2026-12-25T04:04:55Z",
+        "ip_7a71f86ddd9179b6b36cac59": "2026-12-25T08:13:27Z"
       }
     },
     "02b44aac3968ba06": {
@@ -1579,7 +1581,8 @@
       "created_at": "2026-12-24T17:26:52Z",
       "ip_hash": "ip_3c1427a0377f6c9350641d12",
       "likes": {
-        "ip_9e06b58de2383cd7e66a5ef8": "2026-12-25T08:05:28Z"
+        "ip_9e06b58de2383cd7e66a5ef8": "2026-12-25T08:05:28Z",
+        "ip_7a71f86ddd9179b6b36cac59": "2026-12-25T08:13:28Z"
       }
     },
     "73695a894403cd1f": {
@@ -1963,6 +1966,42 @@
       "id": "483aba8e92277316",
       "created_at": "2026-12-25T08:10:19Z",
       "ip_hash": "ip_9c277973d37ae881a3f3c957"
+    },
+    "751a32af6c4b3814": {
+      "stage_id": "93010306",
+      "author": "milo",
+      "note": "三號位海牛武裝只有EX3級",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "751a32af6c4b3814",
+      "delete_hash": "7eacaa41b532f86700faf0b3f9881440de4295d7c87ee20949b84097ecc6d340",
+      "name_owner": true,
+      "id": "751a32af6c4b3814",
+      "created_at": "2026-12-25T08:12:40Z",
+      "ip_hash": "ip_9c277973d37ae881a3f3c957"
+    },
+    "7a02670d4831415a": {
+      "stage_id": "93010307",
+      "author": "milo",
+      "note": "二、五號位重要輸出",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "7a02670d4831415a",
+      "delete_hash": "c71a61c3de03ab483ba75579fb97060fdfa23fe5935b73a2226d4ce4b2bca232",
+      "name_owner": true,
+      "id": "7a02670d4831415a",
+      "created_at": "2026-12-25T08:14:07Z",
+      "ip_hash": "ip_9c277973d37ae881a3f3c957"
     }
   },
   "by_ip": {
@@ -2105,6 +2144,8 @@
       "2026-12-25T00:00:00Z"
     ],
     "ip_9c277973d37ae881a3f3c957": [
+      "2026-12-25T00:00:00Z",
+      "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z",
