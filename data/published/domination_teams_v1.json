@@ -241,21 +241,6 @@
       "id": "d9ac0461a1378b90",
       "created_at": "2026-12-24T06:17:17Z"
     },
-    "70f6f3534dafeea3": {
-      "stage_id": "93010301",
-      "author": "Sky",
-      "note": "",
-      "medals": 3,
-      "squad1": [],
-      "squad2": [],
-      "supporters": [],
-      "main_supporters": [],
-      "sub_supporters": [],
-      "reserves": [],
-      "panel": "70f6f3534dafeea3",
-      "id": "70f6f3534dafeea3",
-      "created_at": "2026-12-24T06:20:15Z"
-    },
     "5863840bf8e1245c": {
       "stage_id": "93010303",
       "author": "Sky",
@@ -575,7 +560,10 @@
       "reserves": [],
       "panel": "a8019531af7dcc44",
       "id": "a8019531af7dcc44",
-      "created_at": "2026-12-24T06:54:53Z"
+      "created_at": "2026-12-24T06:54:53Z",
+      "likes": {
+        "ip_264dd0d7d8a7473013c0a9d3": "2026-12-25T04:05:04Z"
+      }
     },
     "39f62c0cc2bd92cb": {
       "stage_id": "93010302",
@@ -842,7 +830,10 @@
       "panel": "b7b88f2f65721c61",
       "delete_hash": "76738be53acc905b7c73ce0a941d862c16716a1342a8d8816da6019ae10e0dd2",
       "id": "b7b88f2f65721c61",
-      "created_at": "2026-12-24T07:41:24Z"
+      "created_at": "2026-12-24T07:41:24Z",
+      "likes": {
+        "ip_264dd0d7d8a7473013c0a9d3": "2026-12-25T04:04:52Z"
+      }
     },
     "bff8fb13f4bbe0ee": {
       "stage_id": "93010303",
@@ -988,7 +979,10 @@
       "delete_hash": "fe3b6857d1eb1d4c57054e50ad39edb7d0bff65c86870e24af89a6ba2780e7a7",
       "id": "949e1a00509ab6a6",
       "created_at": "2026-12-24T08:12:56Z",
-      "ip_hash": "ip_0845011adaf52fb3d2afebfe"
+      "ip_hash": "ip_0845011adaf52fb3d2afebfe",
+      "likes": {
+        "ip_264dd0d7d8a7473013c0a9d3": "2026-12-25T04:04:53Z"
+      }
     },
     "d684cbeb4c964609": {
       "stage_id": "93010305",
@@ -1039,7 +1033,10 @@
       "delete_hash": "597ee3ffbe600e99c5f8553765324cd00792b6f2df01cfeab721d9d85e68b482",
       "id": "a3c10598b103e17e",
       "created_at": "2026-12-24T08:38:19Z",
-      "ip_hash": "ip_6221a01ea97f311ca6314fee"
+      "ip_hash": "ip_6221a01ea97f311ca6314fee",
+      "likes": {
+        "ip_264dd0d7d8a7473013c0a9d3": "2026-12-25T04:04:55Z"
+      }
     },
     "02b44aac3968ba06": {
       "stage_id": "93010701",
@@ -1739,7 +1736,8 @@
     "bb5140bf394b56f6": "2026-12-24T17:26:11Z",
     "b2e674e3456f9110": "2026-12-25T03:13:22Z",
     "96b550473b61427f": "2026-12-25T03:48:26Z",
-    "f406710110cf4830": "2026-12-25T03:48:43Z"
+    "f406710110cf4830": "2026-12-25T03:48:43Z",
+    "70f6f3534dafeea3": "2026-12-25T04:05:18Z"
   },
   "name_claims": {
     "js-": "0eab46004606ccf79fa6fb79a88bcf06f4f0798f83cacabab49e40bb77e44184",
