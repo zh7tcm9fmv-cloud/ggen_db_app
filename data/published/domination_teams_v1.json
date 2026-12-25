@@ -2365,6 +2365,24 @@
       "id": "9e3fb36aae74ab28",
       "created_at": "2026-12-25T20:58:21Z",
       "ip_hash": "ip_9c277973d37ae881a3f3c957"
+    },
+    "5cfbc8c3a77621ef": {
+      "stage_id": "93010303",
+      "author": "XxX",
+      "note": "ssp 0 - sp, 2,4,5",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "5cfbc8c3a77621ef",
+      "delete_hash": "a73f6b9b719ea2f83903c51cb163e2fc6fedebb91fa930b4d1c1a65f426ab98c",
+      "name_owner": true,
+      "id": "5cfbc8c3a77621ef",
+      "created_at": "2026-12-25T21:38:35Z",
+      "ip_hash": "ip_7c86892432aeb7517d94361e"
     }
   },
   "by_ip": {
@@ -2513,6 +2531,9 @@
     ],
     "ip_b375ee02d68e915f4fc7cf94": [
       "2026-12-25T00:00:00Z"
+    ],
+    "ip_7c86892432aeb7517d94361e": [
+      "2026-12-25T00:00:00Z"
     ]
   },
   "removed": {
@@ -2570,6 +2591,7 @@
     "kongjedk": "455e4abcf2e7490cbd6ad22fe3045aca5a61dd430ad0f7edbaf3405418e5a50a",
     "milo": "2c1cb6fab7fe40dcf357fa445c76d6478050ac68485efdf4715aaea10cab99c3",
     "明日": "b9734b933eb7ccf859317ff4cd96c4270a6b08cba3c0b89e3ba0db23721a73ed",
-    "maftym": "08e259a111a7a7b8259c0219c2641cd0f5ea43fbe1c69e7ed2a511c647342843"
+    "maftym": "08e259a111a7a7b8259c0219c2641cd0f5ea43fbe1c69e7ed2a511c647342843",
+    "xxx": "a74367cc094f84c54964be0bea2aa2232349d391a40e2959fad7152394d8378f"
   }
 }
