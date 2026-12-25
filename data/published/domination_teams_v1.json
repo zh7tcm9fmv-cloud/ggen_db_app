@@ -1559,12 +1559,31 @@
       "id": "31a0bc3c130530fb",
       "created_at": "2026-12-24T18:08:53Z",
       "ip_hash": "ip_9dee2ea31449328ba39aee72"
+    },
+    "f406710110cf4830": {
+      "stage_id": "93010307",
+      "author": "MafyM",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "f406710110cf4830",
+      "delete_hash": "c90db05f1bee5056448114ef7ca9e412a6a23058a112c6a0ddb7ddb470eecf69",
+      "name_owner": true,
+      "id": "f406710110cf4830",
+      "created_at": "2026-12-25T02:58:47Z",
+      "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
     }
   },
   "by_ip": {
     "ip_264dd0d7d8a7473013c0a9d3": [
       "2026-12-23T00:00:00Z",
-      "2026-12-24T00:00:00Z"
+      "2026-12-24T00:00:00Z",
+      "2026-12-25T00:00:00Z"
     ],
     "ip_80834c4c73a48c0a09fc920d": [
       "2026-12-24T00:00:00Z"
@@ -1618,7 +1637,6 @@
       "2026-12-24T00:00:00Z"
     ],
     "ip_9dee2ea31449328ba39aee72": [
-      "2026-12-24T00:00:00Z",
       "2026-12-24T00:00:00Z"
     ],
     "ip_2587c7057db97a459c1c50c2": [
