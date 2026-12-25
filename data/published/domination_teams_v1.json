@@ -257,21 +257,6 @@
         "ip_ea030c82b113d7e67d81a45f": "2026-12-25T04:14:49Z"
       }
     },
-    "5863840bf8e1245c": {
-      "stage_id": "93010303",
-      "author": "Sky",
-      "note": "",
-      "medals": 3,
-      "squad1": [],
-      "squad2": [],
-      "supporters": [],
-      "main_supporters": [],
-      "sub_supporters": [],
-      "reserves": [],
-      "panel": "5863840bf8e1245c",
-      "id": "5863840bf8e1245c",
-      "created_at": "2026-12-24T06:20:37Z"
-    },
     "13b62fb760a630ad": {
       "stage_id": "93010302",
       "author": "Banana",
@@ -910,7 +895,10 @@
       "panel": "43bc35c65470d5da",
       "delete_hash": "10b60dee9e2a132f66624d32f5938496a67008d08ec165e8fc5111b87a11745d",
       "id": "43bc35c65470d5da",
-      "created_at": "2026-12-24T07:42:21Z"
+      "created_at": "2026-12-24T07:42:21Z",
+      "likes": {
+        "ip_264dd0d7d8a7473013c0a9d3": "2026-12-25T04:19:31Z"
+      }
     },
     "5e8f2ef9dd43e140": {
       "stage_id": "93010305",
@@ -1766,7 +1754,8 @@
     "b2e674e3456f9110": "2026-12-25T03:13:22Z",
     "96b550473b61427f": "2026-12-25T03:48:26Z",
     "f406710110cf4830": "2026-12-25T03:48:43Z",
-    "70f6f3534dafeea3": "2026-12-25T04:05:18Z"
+    "70f6f3534dafeea3": "2026-12-25T04:05:18Z",
+    "5863840bf8e1245c": "2026-12-25T04:19:48Z"
   },
   "name_claims": {
     "js-": "0eab46004606ccf79fa6fb79a88bcf06f4f0798f83cacabab49e40bb77e44184",
