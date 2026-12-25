@@ -666,7 +666,10 @@
       "reserves": [],
       "panel": "29145a93aae07ece",
       "id": "29145a93aae07ece",
-      "created_at": "2026-12-24T06:57:39Z"
+      "created_at": "2026-12-24T06:57:39Z",
+      "likes": {
+        "ip_d7e56ca8f131a42308918935": "2026-12-25T06:00:38Z"
+      }
     },
     "dbe3b404886bc4c3": {
       "stage_id": "93010301",
@@ -784,7 +787,10 @@
       "panel": "9fb0a8babdd42225",
       "delete_hash": "a41d72f3b2bdf6dd05fa52ab9d193c9f5526fa1a094ee5eda68bf1cc55279a35",
       "id": "9fb0a8babdd42225",
-      "created_at": "2026-12-24T07:08:31Z"
+      "created_at": "2026-12-24T07:08:31Z",
+      "likes": {
+        "ip_d7e56ca8f131a42308918935": "2026-12-25T06:00:40Z"
+      }
     },
     "8676d1786465d8ab": {
       "stage_id": "93010305",
@@ -1746,6 +1752,24 @@
       "id": "41e7ec5f37721283",
       "created_at": "2026-12-25T05:47:54Z",
       "ip_hash": "ip_80834c4c73a48c0a09fc920d"
+    },
+    "a553090dcae8fc13": {
+      "stage_id": "93010306",
+      "author": "Banana",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "a553090dcae8fc13",
+      "delete_hash": "e4a4e1cfb48c4cc19bdeea710becd849a45fd9ae5e805b5b6cacde78413008aa",
+      "name_owner": true,
+      "id": "a553090dcae8fc13",
+      "created_at": "2026-12-25T06:00:58Z",
+      "ip_hash": "ip_a9231ccf065fc4530fe67c62"
     }
   },
   "by_ip": {
@@ -1798,7 +1822,8 @@
       "2026-12-24T00:00:00Z"
     ],
     "ip_a9231ccf065fc4530fe67c62": [
-      "2026-12-24T00:00:00Z"
+      "2026-12-24T00:00:00Z",
+      "2026-12-25T00:00:00Z"
     ],
     "ip_3aff5b41a195b5f4240498d4": [
       "2026-12-24T00:00:00Z"
@@ -1920,6 +1945,7 @@
     "kanna": "a32d789b90a745ebe6a91b8761f0868796aac989a30694ba769a56e28932fdf4",
     "2pm": "182ba3d9ac13164f15795f3eba0e523f8b7839cc62a7d00a05ebd755d226f8c8",
     "chinatsu": "e1078e540778a7c61d1dc869d5f6b0e5db4a4be89d1c5937736ddb1e7f675535",
-    "kidding": "e45060e052be6c6ccb9d5ab9da05c823191b169fe44c7179c9a01ceeacba4afc"
+    "kidding": "e45060e052be6c6ccb9d5ab9da05c823191b169fe44c7179c9a01ceeacba4afc",
+    "banana": "ddc799fd32b471258b42a8d9476719c9fd2ee6791bbd13f64144328e63e2270a"
   }
 }
