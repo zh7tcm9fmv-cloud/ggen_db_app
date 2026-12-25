@@ -355,6 +355,15 @@
   .list-toolbar-left--browse .browse-sort-cur {
     display: none;
   }
+  .list-toolbar-left--browse > #charTopStatWrap {
+    width: max-content;
+    max-width: 100%;
+    justify-self: start;
+  }
+  .list-toolbar-left--browse .char-top-stat-tip {
+    left: 0;
+    right: auto;
+  }
 
   #panel-meta_synergy .list-toolbar-left--browse > .msy-def-tier-wrap {
     grid-column: 1 / -1;

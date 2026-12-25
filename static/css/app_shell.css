@@ -10051,23 +10051,42 @@ html.ggen-offhost .dc-panel{
 .unit-detail-tool-btn:focus-visible .unit-detail-tool-tip{opacity:1}
 .browse-sort-wrap{position:relative}
 .browse-sort-panel{min-width:min(220px,92vw)}
-#charTopStatFilterPanel{min-width:148px}
 #charTopStatFilterPanel .role-filter-type-label,.browse-sort-panel .role-filter-type-label{white-space:nowrap}
+.char-top-stat-wrap{position:relative;display:inline-flex;align-items:center;width:max-content;max-width:100%}
+.char-top-stat-seg{position:relative;display:inline-flex;align-items:center;gap:4px;padding:4px 5px;min-height:42px;background:var(--bg-input);border:1px solid var(--border-color);border-radius:var(--radius-md);box-sizing:border-box}
+.char-top-stat-btn{width:32px;height:32px;padding:0;margin:0;border:0;border-radius:var(--radius-sm);background:transparent;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color var(--motion-dur-quick,120ms) var(--motion-ease-standard,cubic-bezier(.2,0,0,1)),box-shadow var(--motion-dur-quick,120ms) var(--motion-ease-standard,cubic-bezier(.2,0,0,1))}
+.char-top-stat-icon{width:22px;height:22px;object-fit:contain;display:block;opacity:.62;filter:grayscale(1) brightness(1.12);transition:opacity var(--motion-dur-quick,120ms) var(--motion-ease-standard,cubic-bezier(.2,0,0,1)),filter var(--motion-dur-quick,120ms) var(--motion-ease-standard,cubic-bezier(.2,0,0,1))}
+.char-top-stat-seg:hover .char-top-stat-btn.is-muted .char-top-stat-icon{opacity:.82;filter:grayscale(.72) brightness(1.06)}
+.char-top-stat-btn:hover .char-top-stat-icon,.char-top-stat-btn:focus-visible .char-top-stat-icon{opacity:1;filter:grayscale(.18)}
+.char-top-stat-btn.is-on{background:rgba(0,212,255,.14);box-shadow:inset 0 0 0 1px rgba(0,212,255,.55)}
+.char-top-stat-btn.is-on .char-top-stat-icon{opacity:1;filter:none}
+.char-top-stat-btn:focus-visible{outline:none;box-shadow:var(--chrome-focus-ring,0 0 0 2px rgba(0,212,255,.7))}
+.char-top-stat-tip{position:absolute;left:0;bottom:calc(100% + 8px);z-index:130;width:max-content;max-width:min(360px,calc(100vw - 24px));padding:6px 8px;border:1px solid var(--border-color);border-radius:var(--radius-sm);background:var(--bg-card);color:var(--text-secondary);font-family:var(--font-body);font-size:12px;font-weight:500;line-height:1.35;white-space:normal;pointer-events:none;opacity:0;visibility:hidden;box-shadow:var(--shadow-surface);transition:opacity var(--motion-dur-quick,120ms) var(--motion-ease-standard,cubic-bezier(.2,0,0,1)),visibility var(--motion-dur-quick,120ms) var(--motion-ease-standard,cubic-bezier(.2,0,0,1))}
+.char-top-stat-wrap:hover .char-top-stat-tip,.char-top-stat-wrap:focus-within .char-top-stat-tip{opacity:1;visibility:visible}
+.list-grid-stat.is-top-stat .list-grid-stat-l,.list-grid-stat.is-top-stat .stat-value,td.col-stat.is-top-stat .stat-value{color:var(--accent-cyan)}
+@media (prefers-reduced-motion:reduce){.char-top-stat-btn,.char-top-stat-icon,.char-top-stat-tip{transition:none}}
 .browse-sort-panel .role-filter-row.is-current{background:rgba(0,212,255,.14);color:var(--accent-cyan)}
 .browse-sort-panel .role-filter-row.is-current .role-filter-type-label{color:var(--accent-cyan)}
 .browse-sort-wrap .rarity-filter-btn{
   max-width:min(420px,92vw);
 }
-.browse-sort-wrap .rarity-filter-btn,
-.browse-sort-panel .role-filter-type-label,
-#charTopStatFilterBtn,
-#charTopStatFilterPanel .role-filter-type-label{
-  font-family:Teko,var(--font-body);
-  font-weight:600;
-  letter-spacing:.03em;
-  font-size:15px;
-}
 .browse-sort-name{flex-shrink:0}
 .browse-sort-cur{display:inline-flex;align-items:center;gap:6px;min-width:0}
 .browse-sort-cur::before{content:"·";opacity:.7;flex-shrink:0}
+/* Same face and 14px as the other browse filter labels (.source-filter-btn-plain). */
+.browse-sort-wrap .rarity-filter-btn,
+.browse-sort-name,
+.browse-sort-cur,
+.browse-sort-cur>span,
+.browse-sort-panel .role-filter-type-label{
+  font-family:var(--font-body);
+  font-weight:600;
+}
+.browse-sort-name,
+.browse-sort-cur,
+.browse-sort-cur>span{
+  font-size:14px;
+  line-height:1.25;
+  letter-spacing:.01em;
+}
 .list-grid-crit-sort{margin-top:4px;font-size:12px;font-weight:700;color:var(--accent-cyan);line-height:1.3}
