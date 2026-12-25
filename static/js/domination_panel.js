@@ -262,6 +262,183 @@
     return regionDarkFraction(data, w, frame.left + 4, frame.top + 4, frame.right - 4, frame.bot - 4) < 0.28;
   }
 
+  function edgePeaks(data, w, h) {
+    var y0 = Math.floor(h * 0.16);
+    var y1 = Math.floor(h * 0.46);
+    var scores = new Float64Array(w);
+    var x, y, s;
+    for (x = 2; x < w - 2; x++) {
+      s = 0;
+      for (y = y0; y < y1; y++) s += Math.abs(lumAt(data, w, x + 1, y) - lumAt(data, w, x - 1, y));
+      scores[x] = s;
+    }
+    var thresh = (y1 - y0) * 36;
+    var peaks = [];
+    for (x = 2; x < w - 3; x++) {
+      if (scores[x] < thresh) continue;
+      if (scores[x] >= scores[x - 1] && scores[x] >= scores[x + 1]) {
+        if (!peaks.length || x - peaks[peaks.length - 1] > 8) peaks.push(x);
+        else if (scores[x] > scores[peaks[peaks.length - 1]]) peaks[peaks.length - 1] = x;
+      }
+    }
+    return peaks;
+  }
+
+  function cardPortrait(data, w, h, x, gap) {
+    var x0 = Math.min(w - 2, x + 6);
+    var x1 = Math.min(w - 1, x + Math.round(gap * 0.72));
+    if (x1 <= x0 + 4) return false;
+    var y0 = Math.floor(h * 0.20);
+    var y1 = Math.floor(h * 0.42);
+    var bright = 0;
+    var total = 0;
+    var sat = 0;
+    var xx, yy, i, r, g, b;
+    for (yy = y0; yy < y1; yy += 2) {
+      for (xx = x0; xx < x1; xx += 2) {
+        i = (yy * w + xx) * 4;
+        r = data[i];
+        g = data[i + 1];
+        b = data[i + 2];
+        if ((0.2126 * r + 0.7152 * g + 0.0722 * b) > 60) bright += 1;
+        sat += Math.max(r, g, b) - Math.min(r, g, b);
+        total += 1;
+      }
+    }
+    return total > 0 && (bright / total) > 0.35 && (sat / total) > 18;
+  }
+
+  function sortieCardColumns(data, w, h) {
+    var peaks = edgePeaks(data, w, h);
+    var wide = (w / Math.max(1, h)) > 1.55;
+    var gapLo = wide ? w * 0.072 : w * 0.16;
+    var gapHi = wide ? w * 0.092 : w * 0.22;
+    var best = null;
+    var i, j, start, run, gap, expect, nxt, portraits, extra;
+    for (i = 0; i < peaks.length; i++) {
+      start = peaks[i];
+      if (wide && start < w * 0.42) continue;
+      run = [start];
+      gap = 0;
+      for (j = i + 1; j < peaks.length; j++) {
+        nxt = peaks[j];
+        if (run.length === 1) {
+          if (nxt - start < gapLo || nxt - start > gapHi) continue;
+          run.push(nxt);
+          gap = nxt - start;
+          continue;
+        }
+        expect = run[run.length - 1] + gap;
+        if (Math.abs(nxt - expect) <= gap * 0.08) run.push(nxt);
+        else if (nxt > expect + gap * 0.08) break;
+        if (run.length === 5) break;
+      }
+      if (run.length < 5) continue;
+      gap = (run[4] - run[0]) / 4;
+      portraits = true;
+      for (j = 0; j < 5; j++) {
+        if (!cardPortrait(data, w, h, run[j], gap)) portraits = false;
+      }
+      if (!portraits) continue;
+      extra = false;
+      for (j = 0; j < peaks.length; j++) {
+        if (Math.abs(peaks[j] - (run[4] + gap)) <= gap * 0.08 && cardPortrait(data, w, h, peaks[j], gap)) extra = true;
+        if (Math.abs(peaks[j] - (run[0] - gap)) <= gap * 0.08 && cardPortrait(data, w, h, peaks[j], gap)) extra = true;
+      }
+      if (extra) continue;
+      if (!best || run[0] < best[0]) best = run;
+    }
+    return best;
+  }
+
+  function brightFrac(data, w, y, left, right) {
+    var bright = 0;
+    var x;
+    for (x = left; x < right; x++) {
+      if (lumAt(data, w, x, y) > 130) bright += 1;
+    }
+    return bright / Math.max(1, right - left);
+  }
+
+  function findSortieCards(shot) {
+    var w = shot.canvas.width;
+    var h = shot.canvas.height;
+    if ((w / Math.max(1, h)) <= 1.55) return null;
+    var data = shot.ctx.getImageData(0, 0, w, h).data;
+    var cols = sortieCardColumns(data, w, h);
+    if (!cols) return null;
+    var gap = (cols[4] - cols[0]) / 4;
+    var left = Math.max(0, Math.round(cols[0] - gap * 0.18));
+    var right = Math.min(w, Math.round(cols[4] + gap * 1.02));
+    var top = Math.floor(h * 0.12);
+    var seenHeader = false;
+    var darkRun = 0;
+    var y, frac, x, blue, i, r, g, b;
+    for (y = Math.floor(h * 0.04); y < Math.floor(h * 0.28); y++) {
+      frac = brightFrac(data, w, y, left, right);
+      if (frac > 0.12) seenHeader = true;
+      if (seenHeader && frac < 0.03) darkRun += 1;
+      else if (seenHeader && darkRun >= 8 && frac > 0.08) {
+        top = Math.max(0, y - 8);
+        break;
+      } else if (frac >= 0.03) darkRun = 0;
+    }
+    var bot = Math.floor(h * 0.84);
+    for (y = Math.floor(h * 0.70); y < h - 2; y++) {
+      blue = 0;
+      var x0 = left + Math.floor((right - left) * 0.62);
+      for (x = x0; x < right; x++) {
+        i = (y * w + x) * 4;
+        r = data[i];
+        g = data[i + 1];
+        b = data[i + 2];
+        if (b > 160 && b > r + 40 && b > g + 20) blue += 1;
+      }
+      if (blue > (right - left) * 0.16) {
+        bot = Math.max(top + 160, y - 8);
+        break;
+      }
+    }
+    var cw = right - left;
+    var ch = Math.min(h, bot) - top;
+    if (!panelLike(cw, ch)) return null;
+    var inv = 1 / shot.scale;
+    return {
+      x: Math.round(left * inv),
+      y: Math.round(top * inv),
+      w: Math.round(cw * inv),
+      h: Math.round(ch * inv),
+      already: false,
+      sortie: true,
+    };
+  }
+
+  function looksCardSortie(canvas) {
+    var w = canvas.width;
+    var h = canvas.height;
+    if (!panelLike(w, h)) return false;
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
+    var data = ctx.getImageData(0, 0, w, h).data;
+    var cols = sortieCardColumns(data, w, h);
+    if (!cols) return false;
+    var gap = (cols[4] - cols[0]) / 4;
+    if (cols[0] < 2 || cols[4] + gap * 0.7 > w) return false;
+    var bright = 0;
+    var total = 0;
+    var x0 = Math.floor(w * 0.04);
+    var x1 = Math.floor(w * 0.30);
+    var y0 = Math.floor(h * 0.62);
+    var y1 = Math.floor(h * 0.92);
+    var x, y;
+    for (y = y0; y < y1; y += 2) {
+      for (x = x0; x < x1; x += 2) {
+        if (lumAt(data, w, x, y) > 70) bright += 1;
+        total += 1;
+      }
+    }
+    return total > 0 && (bright / total) > 0.18;
+  }
+
   function findSortie(shot) {
     var w = shot.canvas.width;
     var h = shot.canvas.height;
@@ -317,6 +494,7 @@
 
   function looksCompleteSortie(canvas) {
     if (looksFramedSortie(canvas)) return true;
+    if (looksCardSortie(canvas)) return true;
     var shot = {
       canvas: canvas,
       ctx: canvas.getContext('2d', { willReadFrequently: true }),
@@ -437,7 +615,7 @@
     return loadImage(file).then(function (img) {
       var shot = canvasOf(img);
       var box = findPanel(shot);
-      var sortie = findSortieFrame(shot) || findSortie(shot);
+      var sortie = findSortieFrame(shot) || findSortieCards(shot) || findSortie(shot);
       if (sortie) box = sortie;
       if (!box) throw new Error('panel_missing');
       return cropToBlob(img, box).then(function (out) {

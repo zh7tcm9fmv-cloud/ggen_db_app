@@ -42,6 +42,8 @@ _PANEL_ACCEPT_LOCK = threading.Lock()
 
 _MAX_TEAMS_PER_STAGE = 40
 _MAX_POSTS_PER_IP_DAY = 24
+# Off until name impersonation needs the lock. Claims and owner tokens are still recorded.
+_NAME_LOCK_DEFAULT = False
 _MAX_PANEL_BYTES = 280_000
 # Browser crops are ~30–90KB. 1MB still accepts a large PNG crop and rejects full screenshots.
 _MAX_PANEL_UPLOAD_BYTES = 1_000_000
@@ -1603,12 +1605,24 @@ def _usable_ip_key(ip: Optional[str]) -> str:
     return _ip_hash(raw)
 
 
+def _name_lock_enforced() -> bool:
+    raw = (os.environ.get('GGEN_DOMINATION_NAME_LOCK') or '').strip().lower()
+    if raw in ('1', 'true', 'yes', 'on'):
+        return True
+    if raw in ('0', 'false', 'no', 'off'):
+        return False
+    return _NAME_LOCK_DEFAULT
+
+
 def _author_ip_keys(data: Dict[str, Any], key: str) -> set:
     found = set()
     if not key:
         return found
     for row in (data.get('teams') or {}).values():
         if not isinstance(row, dict) or _author_key(row.get('author')) != key:
+            continue
+        # Guest posts made while the name lock is open do not become owner IPs.
+        if row.get('name_owner') is False:
             continue
         ip_key = str(row.get('ip_hash') or '')
         if ip_key:
@@ -1892,29 +1906,39 @@ def _store_prepared(rows: List[Dict[str, Any]], *, ip: Optional[str], author_tok
             known_ips = _author_ip_keys(data, key)
             same_ip = bool(ip_key and ip_key in known_ips)
             token_ok = bool(stored and _author_token_ok(stored, offered))
+            owner = False
             if stored:
-                # Same browser token, or the same IP as an earlier post by this name.
+                # Same browser token, or the same IP as an earlier owner post.
                 # Posts from before IP recording can still be claimed by posting the same name.
-                if not token_ok and not same_ip and known_ips:
-                    return None, 'name_taken', 409
                 if token_ok:
+                    owner = True
                     issued_author_token = offered
+                elif same_ip:
+                    owner = True
                 elif not known_ips:
+                    owner = True
                     if not issued_author_token:
                         issued_author_token = secrets.token_urlsafe(24)
                     pending_claims.append(key)
-            elif name_used:
-                # Older posts have no claim. Let that name continue, unless a later
-                # post already recorded a different IP.
-                if known_ips and not same_ip:
+                elif _name_lock_enforced():
                     return None, 'name_taken', 409
-                if not issued_author_token:
-                    issued_author_token = secrets.token_urlsafe(24)
-                pending_claims.append(key)
+            elif name_used:
+                # Older posts have no claim. The first matching follow-up claims the name.
+                # A different IP can still post while the lock is open, without taking the claim.
+                if known_ips and not same_ip:
+                    if _name_lock_enforced():
+                        return None, 'name_taken', 409
+                else:
+                    owner = True
+                    if not issued_author_token:
+                        issued_author_token = secrets.token_urlsafe(24)
+                    pending_claims.append(key)
             else:
+                owner = True
                 if not issued_author_token:
                     issued_author_token = offered if offered and len(offered) <= 80 else secrets.token_urlsafe(24)
                 pending_claims.append(key)
+            prepared['name_owner'] = owner
         for key in pending_claims:
             claims[key] = _author_token_hash(issued_author_token)
         now = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -1943,6 +1967,7 @@ def _store_prepared(rows: List[Dict[str, Any]], *, ip: Optional[str], author_tok
             row.pop('author_token', None)
             if ip_key:
                 row['ip_hash'] = ip_key
+            row['name_owner'] = bool(prepared.get('name_owner'))
             data['teams'][tid] = row
             saved.append(row)
         _release_unused_name_claims(data)
@@ -2102,6 +2127,129 @@ def _panel_looks_framed_sortie(im) -> bool:
     return _panel_dark_fraction(rgb, top + 4, max(top + 5, bot - 4)) < 0.28
 
 
+def _lum_rgb(px) -> float:
+    r, g, b = px[:3]
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _edge_peaks(im) -> List[int]:
+    w, h = im.size
+    px = im.load()
+    y0, y1 = int(h * 0.16), int(h * 0.46)
+    scores = [0.0] * w
+    for x in range(2, w - 2):
+        s = 0.0
+        for y in range(y0, y1):
+            s += abs(_lum_rgb(px[x + 1, y]) - _lum_rgb(px[x - 1, y]))
+        scores[x] = s
+    thresh = (y1 - y0) * 36
+    peaks: List[int] = []
+    for x in range(2, w - 3):
+        if scores[x] < thresh:
+            continue
+        if scores[x] >= scores[x - 1] and scores[x] >= scores[x + 1]:
+            if not peaks or x - peaks[-1] > 8:
+                peaks.append(x)
+            elif scores[x] > scores[peaks[-1]]:
+                peaks[-1] = x
+    return peaks
+
+
+def _card_portrait(im, x: int, gap: float) -> bool:
+    w, h = im.size
+    px = im.load()
+    x0 = min(w - 2, x + 6)
+    x1 = min(w - 1, x + int(round(gap * 0.72)))
+    if x1 <= x0 + 4:
+        return False
+    y0, y1 = int(h * 0.20), int(h * 0.42)
+    bright = 0
+    total = 0
+    sat = 0
+    for y in range(y0, y1, 2):
+        for xx in range(x0, x1, 2):
+            r, g, b = px[xx, y][:3]
+            if _lum_rgb((r, g, b)) > 60:
+                bright += 1
+            sat += max(r, g, b) - min(r, g, b)
+            total += 1
+    return total > 0 and (bright / float(total)) > 0.35 and (sat / float(total)) > 18
+
+
+def _sortie_card_columns(im) -> Optional[List[int]]:
+    w, h = im.size
+    peaks = _edge_peaks(im)
+    wide = (w / float(h or 1)) > 1.55
+    gap_lo = w * 0.072 if wide else w * 0.16
+    gap_hi = w * 0.092 if wide else w * 0.22
+    best: Optional[List[int]] = None
+    for i, start in enumerate(peaks):
+        if wide and start < w * 0.42:
+            continue
+        run = [start]
+        gap = 0.0
+        for nxt in peaks[i + 1:]:
+            if len(run) == 1:
+                if nxt - start < gap_lo or nxt - start > gap_hi:
+                    continue
+                run.append(nxt)
+                gap = float(nxt - start)
+                continue
+            expect = run[-1] + gap
+            if abs(nxt - expect) <= gap * 0.08:
+                run.append(nxt)
+            elif nxt > expect + gap * 0.08:
+                break
+            if len(run) == 5:
+                break
+        if len(run) < 5:
+            continue
+        gap = (run[4] - run[0]) / 4.0
+        if not all(_card_portrait(im, x, gap) for x in run):
+            continue
+        extra = any(
+            abs(p - (run[4] + gap)) <= gap * 0.08 and _card_portrait(im, p, gap)
+            or abs(p - (run[0] - gap)) <= gap * 0.08 and _card_portrait(im, p, gap)
+            for p in peaks
+        )
+        if extra:
+            continue
+        if best is None or run[0] < best[0]:
+            best = run
+    return best
+
+
+def _panel_looks_card_sortie(im) -> bool:
+    """Unframed Sortie crop: five unit cards, mixed borders, supporter underneath."""
+    try:
+        rgb = im.convert('RGB')
+    except Exception:
+        return False
+    w, h = rgb.size
+    if w < 160 or h < 180:
+        return False
+    ratio = w / float(h or 1)
+    if ratio < 0.45 or ratio > 1.45:
+        return False
+    cols = _sortie_card_columns(rgb)
+    if not cols:
+        return False
+    gap = (cols[4] - cols[0]) / 4.0
+    if cols[0] < 2 or cols[4] + gap * 0.7 > w:
+        return False
+    px = rgb.load()
+    bright = 0
+    total = 0
+    x0, x1 = int(w * 0.04), int(w * 0.30)
+    y0, y1 = int(h * 0.62), int(h * 0.92)
+    for y in range(y0, y1, 2):
+        for x in range(x0, x1, 2):
+            if _lum_rgb(px[x, y]) > 70:
+                bright += 1
+            total += 1
+    return total > 0 and (bright / float(total)) > 0.18
+
+
 def _panel_looks_complete_sortie(im) -> bool:
     """Sortie crop must show five unit cards and the supporter, not a cut-off edge."""
     try:
@@ -2109,6 +2257,8 @@ def _panel_looks_complete_sortie(im) -> bool:
     except Exception:
         return False
     if _panel_looks_framed_sortie(rgb):
+        return True
+    if _panel_looks_card_sortie(rgb):
         return True
     w, h = rgb.size
     if w < 160 or h < 180:
