@@ -2092,6 +2092,24 @@
       "id": "b9157ce8985b8186",
       "created_at": "2026-12-25T09:16:46Z",
       "ip_hash": "ip_b375ee02d68e915f4fc7cf94"
+    },
+    "70cb04896eb3c86a": {
+      "stage_id": "93010302",
+      "author": "MAGATONMAN",
+      "note": "SP: 1, 4, 5\nDelta Kai is UR 1LV\nZeta is upgraded fully (Except unit skill)\nNo SP Character\nAll ATK +12%",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "70cb04896eb3c86a",
+      "delete_hash": "1e6815f798bc08bf6a494d0f9f4830e1de565fce8a0dc227fed618a54fcda743",
+      "name_owner": true,
+      "id": "70cb04896eb3c86a",
+      "created_at": "2026-12-25T09:21:18Z",
+      "ip_hash": "ip_dd094da9f8de56e0bd67c35f"
     }
   },
   "by_ip": {
@@ -2210,6 +2228,7 @@
     ],
     "ip_dd094da9f8de56e0bd67c35f": [
       "2026-12-24T00:00:00Z",
+      "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z"
     ],
     "ip_be228b5aaf9f5c7e40066db0": [
