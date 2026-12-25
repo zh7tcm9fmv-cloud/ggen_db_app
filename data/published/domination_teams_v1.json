@@ -2245,6 +2245,24 @@
       "id": "b21f53f73f73f8c3",
       "created_at": "2026-12-25T16:34:20Z",
       "ip_hash": "ip_69d6bafb5f7750eeffaabaf2"
+    },
+    "d2bd01030ba4f6ee": {
+      "stage_id": "93010307",
+      "author": "MAGATONMAN",
+      "note": "Unit SP 1, 5\nCharacter SP 1, 3\nRegnant HP +12%, Others ATK +12%",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "d2bd01030ba4f6ee",
+      "delete_hash": "2c4ecd0bd03ce231b8aeed0d41fed095d0b97547bd5f27c85ef9a7e41701aefd",
+      "name_owner": true,
+      "id": "d2bd01030ba4f6ee",
+      "created_at": "2026-12-25T16:37:44Z",
+      "ip_hash": "ip_dd094da9f8de56e0bd67c35f"
     }
   },
   "by_ip": {
@@ -2359,6 +2377,7 @@
     ],
     "ip_dd094da9f8de56e0bd67c35f": [
       "2026-12-24T00:00:00Z",
+      "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z"
     ],
     "ip_be228b5aaf9f5c7e40066db0": [
