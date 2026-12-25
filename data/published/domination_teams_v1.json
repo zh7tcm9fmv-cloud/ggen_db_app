@@ -452,7 +452,10 @@
       "reserves": [],
       "panel": "5569ba5b6ef33c7f",
       "id": "5569ba5b6ef33c7f",
-      "created_at": "2026-12-24T06:37:22Z"
+      "created_at": "2026-12-24T06:37:22Z",
+      "likes": {
+        "ip_264dd0d7d8a7473013c0a9d3": "2026-12-25T03:57:42Z"
+      }
     },
     "c65e2df9d6e49b65": {
       "stage_id": "93010309",
@@ -1498,7 +1501,10 @@
       "delete_hash": "1116a88a8f75dc5483b07a14b8a13fee7623d408e30bb844da6c50233f2e2f04",
       "id": "8659f75dac49f876",
       "created_at": "2026-12-24T17:26:48Z",
-      "ip_hash": "ip_c97c2ec10e838f414f78e02f"
+      "ip_hash": "ip_c97c2ec10e838f414f78e02f",
+      "likes": {
+        "ip_264dd0d7d8a7473013c0a9d3": "2026-12-25T03:57:40Z"
+      }
     },
     "db056a3f178f27ac": {
       "stage_id": "93010301",
