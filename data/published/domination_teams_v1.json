@@ -2349,6 +2349,24 @@
       "id": "211141535c4e4ae7",
       "created_at": "2026-12-25T20:02:21Z",
       "ip_hash": "ip_9c277973d37ae881a3f3c957"
+    },
+    "f3a5370015efeffc": {
+      "stage_id": "93010305",
+      "author": "milo",
+      "note": "重擊14%，二號位綁定、四號位強輸出、五號位雙援防",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "f3a5370015efeffc",
+      "delete_hash": "996ce05ad806d0ba5f4b18ee06bd8e3e1271802b5aeed95a4d6eb0e713d97fb6",
+      "name_owner": true,
+      "id": "f3a5370015efeffc",
+      "created_at": "2026-12-25T20:10:04Z",
+      "ip_hash": "ip_9c277973d37ae881a3f3c957"
     }
   },
   "by_ip": {
@@ -2485,6 +2503,7 @@
       "2026-12-25T00:00:00Z"
     ],
     "ip_9c277973d37ae881a3f3c957": [
+      "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z"
