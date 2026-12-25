@@ -1886,6 +1886,24 @@
       "id": "69c993a1cea1d895",
       "created_at": "2026-12-25T06:17:15Z",
       "ip_hash": "ip_c561d58348a5dc1e6d057084"
+    },
+    "7932bdf274b6b6e7": {
+      "stage_id": "93010301",
+      "author": "milo",
+      "note": "一號位扇形map、二號位方形map、四號位強輸出、五號位能一發秒小怪的紅機配雙援防機師",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "7932bdf274b6b6e7",
+      "delete_hash": "4f51a476c1063c07a085d5198b801703f89ddccb394a4c148e8fa9a2119eea6e",
+      "name_owner": true,
+      "id": "7932bdf274b6b6e7",
+      "created_at": "2026-12-25T07:40:40Z",
+      "ip_hash": "ip_9c277973d37ae881a3f3c957"
     }
   },
   "by_ip": {
@@ -2026,6 +2044,9 @@
     ],
     "ip_c561d58348a5dc1e6d057084": [
       "2026-12-25T00:00:00Z"
+    ],
+    "ip_9c277973d37ae881a3f3c957": [
+      "2026-12-25T00:00:00Z"
     ]
   },
   "removed": {
@@ -2071,6 +2092,7 @@
     "chinatsu": "e1078e540778a7c61d1dc869d5f6b0e5db4a4be89d1c5937736ddb1e7f675535",
     "kidding": "e45060e052be6c6ccb9d5ab9da05c823191b169fe44c7179c9a01ceeacba4afc",
     "banana": "ddc799fd32b471258b42a8d9476719c9fd2ee6791bbd13f64144328e63e2270a",
-    "kongjedk": "455e4abcf2e7490cbd6ad22fe3045aca5a61dd430ad0f7edbaf3405418e5a50a"
+    "kongjedk": "455e4abcf2e7490cbd6ad22fe3045aca5a61dd430ad0f7edbaf3405418e5a50a",
+    "milo": "2c1cb6fab7fe40dcf357fa445c76d6478050ac68485efdf4715aaea10cab99c3"
   }
 }
