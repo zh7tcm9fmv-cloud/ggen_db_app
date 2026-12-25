@@ -279,6 +279,7 @@
       if (scores[x] >= scores[x - 1] && scores[x] >= scores[x + 1]) {
         if (!peaks.length || x - peaks[peaks.length - 1] > 8) peaks.push(x);
         else if (scores[x] > scores[peaks[peaks.length - 1]]) peaks[peaks.length - 1] = x;
+        else if (x - peaks[peaks.length - 1] > 4 && scores[x] >= scores[peaks[peaks.length - 1]] * 0.98) peaks.push(x);
       }
     }
     return peaks;
@@ -368,7 +369,7 @@
     var cols = sortieCardColumns(data, w, h);
     if (!cols) return null;
     var gap = (cols[4] - cols[0]) / 4;
-    var left = Math.max(0, Math.round(cols[0] - gap * 0.18));
+    var left = Math.max(0, Math.round(cols[0] - gap * 0.17));
     var right = Math.min(w, Math.round(cols[4] + gap * 1.02));
     var top = Math.floor(h * 0.12);
     var seenHeader = false;
@@ -378,8 +379,8 @@
       frac = brightFrac(data, w, y, left, right);
       if (frac > 0.12) seenHeader = true;
       if (seenHeader && frac < 0.03) darkRun += 1;
-      else if (seenHeader && darkRun >= 8 && frac > 0.08) {
-        top = Math.max(0, y - 8);
+      else if (seenHeader && darkRun >= 8 && frac > 0.04) {
+        top = Math.max(0, y - Math.max(4, Math.round(gap * 0.11)));
         break;
       } else if (frac >= 0.03) darkRun = 0;
     }
@@ -395,7 +396,7 @@
         if (b > 160 && b > r + 40 && b > g + 20) blue += 1;
       }
       if (blue > (right - left) * 0.16) {
-        bot = Math.max(top + 160, y - 8);
+        bot = Math.max(top + 160, y + 1);
         break;
       }
     }

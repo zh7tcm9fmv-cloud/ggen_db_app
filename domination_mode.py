@@ -1646,10 +1646,11 @@ def set_team_like(team_id: str, liked: bool, ip: Optional[str], lc: str = 'EN') 
         data['teams'][safe] = row
         if not _save_teams(data, sync_github=True):
             return None, 'save_failed', 500
-        totals = _author_like_totals(data)
-        item = public_team(row, lc)
-        _stamp_likes(item, row, ip, totals)
-        return item, None, 200
+        return {
+            'id': safe,
+            'liked': bool(liked),
+            'like_count': len(likes),
+        }, None, 200
 
 
 def _author_key(author) -> str:
@@ -2234,6 +2235,8 @@ def _edge_peaks(im) -> List[int]:
                 peaks.append(x)
             elif scores[x] > scores[peaks[-1]]:
                 peaks[-1] = x
+            elif x - peaks[-1] > 4 and scores[x] >= scores[peaks[-1]] * 0.98:
+                peaks.append(x)
     return peaks
 
 
@@ -3025,7 +3028,6 @@ def register_domination(flask_app):
             )
             if err:
                 return jsonify({'error': err}), code
-            row = ggen.convert_image_urls(row)
             resp = jsonify({'ok': True, 'team': row})
             resp.headers['Cache-Control'] = 'private, no-store'
             return resp

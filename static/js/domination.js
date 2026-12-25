@@ -2172,6 +2172,7 @@
       }
     }
     var authorPage = cards.length && cards[0].hasAttribute('data-dom-diff');
+    var before = cards.slice();
     cards.sort(function (a, b) {
       var likes = Number(b.getAttribute('data-dom-likes') || 0) - Number(a.getAttribute('data-dom-likes') || 0);
       if (likes) return likes;
@@ -2184,6 +2185,11 @@
       }
       return String(b.getAttribute('data-dom-created') || '').localeCompare(String(a.getAttribute('data-dom-created') || ''));
     });
+    var same = true;
+    for (var n = 0; n < cards.length; n++) {
+      if (cards[n] !== before[n]) { same = false; break; }
+    }
+    if (same) return;
     cards.forEach(function (card) { wrap.appendChild(card); });
   }
 
@@ -2238,6 +2244,62 @@
     }, 700);
   }
 
+  var likeFlight = {};
+  var likeQueued = {};
+  var likeConfirmed = {};
+
+  function applyLikeState(btn, liked, count, pop) {
+    var team = { id: btn.getAttribute('data-dom-like'), liked: !!liked, like_count: Number(count || 0) };
+    paintLikeButton(btn, team, !!pop && !!liked);
+    rememberLike(team);
+    var card = btn.closest ? btn.closest('.dom-team') : null;
+    if (card) card.setAttribute('data-dom-likes', String(team.like_count));
+    reorderLikedPosts();
+  }
+
+  function sendLike(id, liked) {
+    if (likeFlight[id]) {
+      likeQueued[id] = liked;
+      return;
+    }
+    likeFlight[id] = true;
+    fetch('/api/domination/teams/like?lang=' + encodeURIComponent(lang()), {
+      method: 'POST',
+      credentials: 'same-origin',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: id, liked: liked }),
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        var btn = document.querySelector('[data-dom-like="' + id + '"]');
+        var queued = Object.prototype.hasOwnProperty.call(likeQueued, id) ? likeQueued[id] : null;
+        delete likeQueued[id];
+        if (queued !== null && queued !== liked) {
+          likeFlight[id] = false;
+          sendLike(id, queued);
+          return;
+        }
+        likeFlight[id] = false;
+        if (!btn) return;
+        if (!res.ok || !res.d || !res.d.team) {
+          var back = likeConfirmed[id];
+          if (back) applyLikeState(btn, back.liked, back.like_count, false);
+          return;
+        }
+        likeConfirmed[id] = { liked: !!res.d.team.liked, like_count: Number(res.d.team.like_count || 0) };
+        if ((btn.getAttribute('aria-pressed') === 'true') === !!res.d.team.liked) {
+          applyLikeState(btn, res.d.team.liked, res.d.team.like_count, false);
+        }
+      })
+      .catch(function () {
+        likeFlight[id] = false;
+        delete likeQueued[id];
+        var btn = document.querySelector('[data-dom-like="' + id + '"]');
+        var back = likeConfirmed[id];
+        if (btn && back) applyLikeState(btn, back.liked, back.like_count, false);
+      });
+  }
+
   function bindLikes() {
     var buttons = document.querySelectorAll('[data-dom-like]');
     for (var i = 0; i < buttons.length; i++) {
@@ -2246,27 +2308,14 @@
         ev.stopPropagation();
         var btn = ev.currentTarget;
         var id = btn.getAttribute('data-dom-like');
-        if (!id || btn.disabled) return;
+        if (!id) return;
         var next = btn.getAttribute('aria-pressed') !== 'true';
-        btn.disabled = true;
-        fetch('/api/domination/teams/like?lang=' + encodeURIComponent(lang()), {
-          method: 'POST',
-          credentials: 'same-origin',
-          cache: 'no-store',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ id: id, liked: next }),
-        }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-          .then(function (res) {
-            btn.disabled = false;
-            if (!res.ok || !res.d || !res.d.team) return;
-            var team = res.d.team;
-            paintLikeButton(btn, team, next);
-            rememberLike(team);
-            var card = btn.closest ? btn.closest('.dom-team') : null;
-            if (card) card.setAttribute('data-dom-likes', String(Number(team.like_count || 0)));
-            reorderLikedPosts();
-          })
-          .catch(function () { btn.disabled = false; });
+        var count = Number((btn.querySelector('.dom-like-count') || {}).textContent || 0);
+        if (!likeConfirmed[id]) {
+          likeConfirmed[id] = { liked: !next, like_count: count };
+        }
+        applyLikeState(btn, next, Math.max(0, count + (next ? 1 : -1)), true);
+        sendLike(id, next);
       });
     }
   }
