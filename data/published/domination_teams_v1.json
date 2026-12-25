@@ -2295,6 +2295,24 @@
       "id": "a96172e46becf1d5",
       "created_at": "2026-12-25T18:14:51Z",
       "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
+    },
+    "aec76db633589f2a": {
+      "stage_id": "93010306",
+      "author": "明日",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "aec76db633589f2a",
+      "delete_hash": "45e793102c2241babc4ee0ec5729fd9b6b0405ef6c95b19258d6a2fbbba829f5",
+      "name_owner": true,
+      "id": "aec76db633589f2a",
+      "created_at": "2026-12-25T19:07:23Z",
+      "ip_hash": "ip_cfa461e61df3dc503efee088"
     }
   },
   "by_ip": {
@@ -2434,6 +2452,7 @@
       "2026-12-25T00:00:00Z"
     ],
     "ip_cfa461e61df3dc503efee088": [
+      "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z"
     ],
     "ip_b375ee02d68e915f4fc7cf94": [
