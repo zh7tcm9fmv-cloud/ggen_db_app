@@ -687,11 +687,54 @@
     });
   }
 
+  var SORTIE_FRAME_W = 1024;
+  var SORTIE_FRAME_H = 471;
+  var SORTIE_CROP = { x: 528, y: 62, w: 419, h: 327 };
+
+  function looksLikeSortieScreen(shot) {
+    var w = shot.canvas.width;
+    var h = shot.canvas.height;
+    if ((w / Math.max(1, h)) <= 1.55) return false;
+    var data = shot.ctx.getImageData(0, 0, w, h).data;
+    return !!sortieCardColumns(data, w, h);
+  }
+
+  function standardSortieBox(shot) {
+    var w = shot.srcW;
+    var h = shot.srcH;
+    if (w < 640 || h < 280) return null;
+    var aspect = w / Math.max(1, h);
+    var target = SORTIE_FRAME_W / SORTIE_FRAME_H;
+    if (Math.abs(aspect - target) > 0.02) return null;
+    if (!looksLikeSortieScreen(shot)) return null;
+    var box;
+    if (w === SORTIE_FRAME_W && h === SORTIE_FRAME_H) {
+      box = { x: SORTIE_CROP.x, y: SORTIE_CROP.y, w: SORTIE_CROP.w, h: SORTIE_CROP.h };
+    } else {
+      var sx = w / SORTIE_FRAME_W;
+      var sy = h / SORTIE_FRAME_H;
+      box = {
+        x: Math.round(SORTIE_CROP.x * sx),
+        y: Math.round(SORTIE_CROP.y * sy),
+        w: Math.round(SORTIE_CROP.w * sx),
+        h: Math.round(SORTIE_CROP.h * sy),
+      };
+    }
+    if (box.x < 0 || box.y < 0 || box.x + box.w > w || box.y + box.h > h) return null;
+    box.already = false;
+    box.sortie = true;
+    box.exact = true;
+    return box;
+  }
+
   function readPanel(file) {
-    if (!file || !/^image\//.test(file.type || 'image/png')) return Promise.reject(new Error('image'));
+    var type = file && file.type ? String(file.type) : '';
+    if (!file || (type && !/^image\//.test(type))) return Promise.reject(new Error('image'));
     return loadImage(file).then(function (img) {
       var shot = canvasOf(img);
       var boxes = [];
+      var exact = standardSortieBox(shot);
+      if (exact) boxes.push(exact);
       [findSortieFrame(shot), findSortieCards(shot), findSortie(shot), findPanel(shot)].forEach(function (box) {
         if (box) boxes.push(box);
       });

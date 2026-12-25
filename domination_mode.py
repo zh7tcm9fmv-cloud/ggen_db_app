@@ -2458,6 +2458,40 @@ def _panel_looks_used_formation(im) -> bool:
     return dark >= 0.28 and low >= 0.32 and mid >= 0.22
 
 
+_SORTIE_FRAME_W = 1024
+_SORTIE_FRAME_H = 471
+_SORTIE_CROP = (528, 62, 419, 327)
+
+
+def _standard_sortie_crop(im):
+    """Full Sortie screens share one frame. Crop the owner guideline box every time."""
+    try:
+        rgb = im.convert('RGB')
+    except Exception:
+        return None
+    w, h = rgb.size
+    if w < 640 or h < 280:
+        return None
+    aspect = w / float(h or 1)
+    target = _SORTIE_FRAME_W / float(_SORTIE_FRAME_H)
+    if abs(aspect - target) > 0.02:
+        return None
+    if not _sortie_card_columns(rgb):
+        return None
+    if w == _SORTIE_FRAME_W and h == _SORTIE_FRAME_H:
+        x, y, cw, ch = _SORTIE_CROP
+    else:
+        sx = w / float(_SORTIE_FRAME_W)
+        sy = h / float(_SORTIE_FRAME_H)
+        x = int(round(_SORTIE_CROP[0] * sx))
+        y = int(round(_SORTIE_CROP[1] * sy))
+        cw = int(round(_SORTIE_CROP[2] * sx))
+        ch = int(round(_SORTIE_CROP[3] * sy))
+    if x < 0 or y < 0 or x + cw > w or y + ch > h:
+        return None
+    return rgb.crop((x, y, x + cw, y + ch))
+
+
 def _normalize_panel_bytes(raw: bytes) -> Tuple[Optional[bytes], Optional[str]]:
     if not raw or len(raw) > _MAX_PANEL_UPLOAD_BYTES:
         return None, 'panel_too_large'
@@ -2467,6 +2501,9 @@ def _normalize_panel_bytes(raw: bytes) -> Tuple[Optional[bytes], Optional[str]]:
         im = Image.open(io.BytesIO(raw))
     except Exception:
         return None, 'panel_invalid'
+    cropped = _standard_sortie_crop(im)
+    if cropped is not None:
+        im = cropped
     w, h = im.size
     if w < 160 or h < 180 or w > 1400 or h > 1800 or (w * h) > _MAX_PANEL_PIXELS:
         return None, 'panel_invalid'

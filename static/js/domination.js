@@ -1578,7 +1578,7 @@
     var html = backBtnHtml();
     html += stageJumpHtml(found);
     html += '<div class="dom-detail"><div class="dom-detail-copy"><div class="dom-detail-head">';
-    if (st.thumb) html += thumbHtml(st.thumb, st.name).replace('<img ', '<img class="dom-detail-thumb" ');
+    if (st.thumb) html += thumbHtml(st.thumb, st.name).replace('<img ', '<img class="dom-detail-thumb" width="221" height="128" ');
     html += '<div><h2 class="dom-hero-title">' + esc(st.name) + '</h2>';
     html += '<p class="dom-hero-sub">' + esc(st.kind === 'hq' ? state.data.hq_name : state.data.base_name) + ' · ' + esc(found.diff.name) + '</p>';
     if (st.label) html += '<p class="dom-hero-sub">' + esc(st.label) + '</p>';

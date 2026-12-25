@@ -238,7 +238,7 @@ html[data-ui-lang="HR"] #domStageMapPopup .stage-npc-summary-title{font-size:16p
 .dom-detail{display:grid;grid-template-columns:1fr;width:100%}
 }
 .dom-detail-head{display:flex;gap:12px;align-items:flex-start}
-.dom-detail-thumb{width:180px;max-width:40%;border-radius:var(--radius-sm);object-fit:cover}
+.dom-detail-thumb{width:180px;max-width:40%;height:auto;border-radius:var(--radius-sm);object-fit:contain}
 .dom-stage-map-panel{margin:0;padding:0;border:0;background:transparent}
 .dom-stage-map-panel[hidden]{display:none}
 .dom-map-popup{position:fixed;inset:0;z-index:290;display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;overflow:auto}
@@ -458,7 +458,7 @@ html[data-ui-lang="HR"] #domPanelForm .dom-form-heading{font-family:var(--font-b
 .dom-boss-panels{grid-template-columns:1fr}
 .dom-boss-slots{grid-template-columns:1fr}
 .dom-detail-head{flex-direction:column}
-.dom-detail-thumb{width:100%;max-width:100%}
+.dom-detail-thumb{width:221px;max-width:100%;height:auto}
 .dom-tb-line{flex-wrap:wrap;align-items:stretch}
 .dom-tb-row{flex-wrap:wrap}
 .dom-supp-slot,.dom-supp-card{width:100%}
