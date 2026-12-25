@@ -2317,7 +2317,7 @@
     "5aa5ffe7f3c324f9": {
       "stage_id": "93010309",
       "author": "milo",
-      "note": "一號位配合贊斯派因打掉左一敵方半血，二號位贊斯派因兩次map衝到V鋼後面再動秒V鋼、削血葛拉坦，三號位注意血量",
+      "note": "",
       "medals": 3,
       "squad1": [],
       "squad2": [],
@@ -2330,6 +2330,24 @@
       "name_owner": true,
       "id": "5aa5ffe7f3c324f9",
       "created_at": "2026-12-25T19:57:15Z",
+      "ip_hash": "ip_9c277973d37ae881a3f3c957"
+    },
+    "211141535c4e4ae7": {
+      "stage_id": "93010309",
+      "author": "milo",
+      "note": "一號位配合贊斯派因打掉左一敵方半血，二號位贊斯派因兩次map衝到V鋼後面再動秒V鋼、削血葛拉坦，三號位注意血量",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "211141535c4e4ae7",
+      "delete_hash": "567d360e6cffb5becaf3b813567b873218f5214afc4324797a1da475a9cf8275",
+      "name_owner": true,
+      "id": "211141535c4e4ae7",
+      "created_at": "2026-12-25T20:02:21Z",
       "ip_hash": "ip_9c277973d37ae881a3f3c957"
     }
   },
@@ -2467,6 +2485,7 @@
       "2026-12-25T00:00:00Z"
     ],
     "ip_9c277973d37ae881a3f3c957": [
+      "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z"
     ],
