@@ -1803,7 +1803,10 @@
       "name_owner": true,
       "id": "7e77869507247235",
       "created_at": "2026-12-25T06:03:02Z",
-      "ip_hash": "ip_a9231ccf065fc4530fe67c62"
+      "ip_hash": "ip_a9231ccf065fc4530fe67c62",
+      "likes": {
+        "ip_7fa901f9ca2ebb2629c3b24e": "2026-12-25T10:52:07Z"
+      }
     },
     "bc64b20b017c3b2c": {
       "stage_id": "93010305",
@@ -1893,7 +1896,10 @@
       "name_owner": true,
       "id": "7932bdf274b6b6e7",
       "created_at": "2026-12-25T07:40:40Z",
-      "ip_hash": "ip_9c277973d37ae881a3f3c957"
+      "ip_hash": "ip_9c277973d37ae881a3f3c957",
+      "likes": {
+        "ip_7fa901f9ca2ebb2629c3b24e": "2026-12-25T10:52:07Z"
+      }
     },
     "1b1fa2a5b1a1ae71": {
       "stage_id": "93010302",
