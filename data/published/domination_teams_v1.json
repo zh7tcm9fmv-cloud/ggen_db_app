@@ -1609,6 +1609,24 @@
       "id": "84ec6ee97ab3214d",
       "created_at": "2026-12-25T03:54:54Z",
       "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
+    },
+    "f55f2c0ce2ccedb3": {
+      "stage_id": "93010302",
+      "author": "Kidding",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "f55f2c0ce2ccedb3",
+      "delete_hash": "54ec693ecac85fa947a84861147d4a4034231ce5bb64afbcaefacb9460b23f0c",
+      "name_owner": true,
+      "id": "f55f2c0ce2ccedb3",
+      "created_at": "2026-12-25T04:25:25Z",
+      "ip_hash": "ip_80834c4c73a48c0a09fc920d"
     }
   },
   "by_ip": {
@@ -1620,7 +1638,8 @@
       "2026-12-25T00:00:00Z"
     ],
     "ip_80834c4c73a48c0a09fc920d": [
-      "2026-12-24T00:00:00Z"
+      "2026-12-24T00:00:00Z",
+      "2026-12-25T00:00:00Z"
     ],
     "ip_d212c68786637ad717d86395": [
       "2026-12-24T00:00:00Z"
@@ -1774,6 +1793,7 @@
     "旋風寺舞人": "b8a8ff185f7e8b1e0df05acbd6694a829edc5a22c2f473000d0ae70e5b189233",
     "kanna": "a32d789b90a745ebe6a91b8761f0868796aac989a30694ba769a56e28932fdf4",
     "2pm": "182ba3d9ac13164f15795f3eba0e523f8b7839cc62a7d00a05ebd755d226f8c8",
-    "chinatsu": "e1078e540778a7c61d1dc869d5f6b0e5db4a4be89d1c5937736ddb1e7f675535"
+    "chinatsu": "e1078e540778a7c61d1dc869d5f6b0e5db4a4be89d1c5937736ddb1e7f675535",
+    "kidding": "e45060e052be6c6ccb9d5ab9da05c823191b169fe44c7179c9a01ceeacba4afc"
   }
 }
