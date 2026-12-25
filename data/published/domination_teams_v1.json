@@ -2274,12 +2274,31 @@
       "id": "d2bd01030ba4f6ee",
       "created_at": "2026-12-25T16:37:44Z",
       "ip_hash": "ip_dd094da9f8de56e0bd67c35f"
+    },
+    "a96172e46becf1d5": {
+      "stage_id": "93010309",
+      "author": "MaftyM",
+      "note": "Gengaozo must crit on both of his attack for this formation to work",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "a96172e46becf1d5",
+      "delete_hash": "ecdca6fc444fe9b8965b206edead747a0fffb6ca1047fbbc57d32d3299627db7",
+      "name_owner": true,
+      "id": "a96172e46becf1d5",
+      "created_at": "2026-12-25T18:14:51Z",
+      "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
     }
   },
   "by_ip": {
     "ip_264dd0d7d8a7473013c0a9d3": [
       "2026-12-23T00:00:00Z",
       "2026-12-24T00:00:00Z",
+      "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z"
     ],
     "ip_80834c4c73a48c0a09fc920d": [
@@ -2471,6 +2490,7 @@
     "banana": "ddc799fd32b471258b42a8d9476719c9fd2ee6791bbd13f64144328e63e2270a",
     "kongjedk": "455e4abcf2e7490cbd6ad22fe3045aca5a61dd430ad0f7edbaf3405418e5a50a",
     "milo": "2c1cb6fab7fe40dcf357fa445c76d6478050ac68485efdf4715aaea10cab99c3",
-    "明日": "b9734b933eb7ccf859317ff4cd96c4270a6b08cba3c0b89e3ba0db23721a73ed"
+    "明日": "b9734b933eb7ccf859317ff4cd96c4270a6b08cba3c0b89e3ba0db23721a73ed",
+    "maftym": "08e259a111a7a7b8259c0219c2641cd0f5ea43fbe1c69e7ed2a511c647342843"
   }
 }
