@@ -369,6 +369,7 @@ _PANEL_LABELS = {
         'name_taken': 'That name is already used',
         'note_save': 'Save',
         'note_cancel': 'Cancel',
+        'like_post': 'Like',
     },
     'TW': {'used_formation': '使用的編制', 'credit_name': '玩家名稱', 'sortie_screen': '出擊畫面', 'reference_screenshots': 'Reference Screenshot'},
     'HK': {'used_formation': '使用的編制', 'credit_name': '玩家名稱', 'sortie_screen': '出擊畫面', 'reference_screenshots': 'Reference Screenshot'},
@@ -907,6 +908,9 @@ def _normalize_teams(raw) -> Dict[str, Any]:
         kept = dict(row)
         kept.pop('_author_token', None)
         kept.pop('author_token', None)
+        kept['likes'] = _normalize_likes(kept.get('likes'))
+        if not kept['likes']:
+            kept.pop('likes', None)
         clean[safe] = kept
     data['teams'] = clean
     data['by_ip'] = by_ip
@@ -1576,6 +1580,78 @@ def public_team(row, lc) -> Dict[str, Any]:
     }
 
 
+def _normalize_likes(raw) -> Dict[str, str]:
+    if not isinstance(raw, dict):
+        return {}
+    clean = {}
+    for ip_key, stamp in raw.items():
+        key = str(ip_key or '')
+        if not key.startswith('ip_') or len(key) > 40:
+            continue
+        clean[key] = str(stamp or '')[:32]
+    if len(clean) > 4000:
+        keep = sorted(clean.items(), key=lambda item: item[1])[-4000:]
+        clean = dict(keep)
+    return clean
+
+
+def _like_count(row: Dict[str, Any]) -> int:
+    return len(_normalize_likes((row or {}).get('likes')))
+
+
+def _author_like_totals(data=None) -> Dict[str, int]:
+    data = data if isinstance(data, dict) else _load_teams()
+    totals: Dict[str, int] = {}
+    for row in _panel_rows(data):
+        key = _author_key(row.get('author'))
+        if not key:
+            continue
+        totals[key] = totals.get(key, 0) + _like_count(row)
+    return totals
+
+
+def _stamp_likes(item: Dict[str, Any], row: Dict[str, Any], ip: Optional[str], totals: Optional[Dict[str, int]] = None) -> Dict[str, Any]:
+    likes = _normalize_likes(row.get('likes'))
+    ip_key = _usable_ip_key(ip)
+    item['like_count'] = len(likes)
+    item['liked'] = bool(ip_key and ip_key in likes)
+    if totals is not None:
+        item['author_like_total'] = int(totals.get(_author_key(row.get('author')), 0))
+    return item
+
+
+def set_team_like(team_id: str, liked: bool, ip: Optional[str], lc: str = 'EN') -> Tuple[Optional[Dict[str, Any]], Optional[str], int]:
+    safe = re.sub(r'[^a-zA-Z0-9]', '', str(team_id or ''))
+    ip_key = _usable_ip_key(ip)
+    if not safe:
+        return None, 'not_found', 404
+    if not ip_key:
+        return None, 'invalid', 400
+    with _TEAMS_LOCK:
+        data = _load_teams()
+        row = (data.get('teams') or {}).get(safe)
+        if not isinstance(row, dict) or not _row_panel_ids(row):
+            return None, 'not_found', 404
+        if str(row.get('ip_hash') or '') == ip_key:
+            return None, 'like_own', 403
+        likes = _normalize_likes(row.get('likes'))
+        if liked:
+            likes[ip_key] = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        else:
+            likes.pop(ip_key, None)
+        if likes:
+            row['likes'] = likes
+        else:
+            row.pop('likes', None)
+        data['teams'][safe] = row
+        if not _save_teams(data, sync_github=True):
+            return None, 'save_failed', 500
+        totals = _author_like_totals(data)
+        item = public_team(row, lc)
+        _stamp_likes(item, row, ip, totals)
+        return item, None, 200
+
+
 def _author_key(author) -> str:
     return _clean_text(author, 24).casefold()
 
@@ -1715,14 +1791,16 @@ def _author_diff_counts(lc: str, data=None) -> Dict[Tuple[str, str], int]:
     return counts
 
 
-def list_author_posts(author: str, lc: str) -> Optional[Dict[str, Any]]:
+def list_author_posts(author: str, lc: str, ip: Optional[str] = None) -> Optional[Dict[str, Any]]:
     author_s = _clean_text(author, 24)
     if not _AUTHOR_RE.match(author_s):
         return None
     want = _author_key(author_s)
     meta = _stage_meta_index(lc)
+    data = _load_teams()
+    totals = _author_like_totals(data)
     posts = []
-    for row in _panel_rows(_load_teams()):
+    for row in _panel_rows(data):
         if _author_key(row.get('author')) != want:
             continue
         info = meta.get(_nid(row.get('stage_id'))) or {}
@@ -1733,13 +1811,15 @@ def list_author_posts(author: str, lc: str) -> Optional[Dict[str, Any]]:
         item['diff_name'] = info.get('diff_name') or ''
         item['diff_sort'] = info.get('diff_sort') or 0
         item['stage_order'] = info.get('stage_order') or 0
+        _stamp_likes(item, row, ip, totals)
         posts.append(item)
     posts.sort(key=lambda p: (
+        -int(p.get('like_count') or 0),
         int(p.get('diff_sort') or 0),
         int(p.get('stage_order') or 0),
         str(p.get('created_at') or ''),
     ))
-    return {'author': author_s, 'posts': posts}
+    return {'author': author_s, 'posts': posts, 'like_total': int(totals.get(want, 0))}
 
 
 def _stored_panel_accepted(panel_id: str) -> bool:
@@ -1776,14 +1856,16 @@ def list_teams(stage_id: str, lc: str, ip: Optional[str] = None) -> List[Dict[st
         and _row_panel_ids(row)
         and _row_panels_accepted(row)
     ]
-    rows.sort(key=lambda r: str(r.get('created_at') or ''), reverse=True)
+    rows.sort(key=lambda r: (_like_count(r), str(r.get('created_at') or '')), reverse=True)
     found = find_stage(lc, stage_id)
     diff_id = _nid(((found or {}).get('difficulty') or {}).get('id'))
     counts = _author_diff_counts(lc, data)
+    totals = _author_like_totals(data)
     out = []
     for row in rows[:_MAX_TEAMS_PER_STAGE]:
         item = public_team(row, lc)
         item['author_diff_count'] = counts.get((_author_key(row.get('author')), diff_id), 0)
+        _stamp_likes(item, row, ip, totals)
         out.append(item)
     return out
 
@@ -2766,7 +2848,12 @@ def register_domination(flask_app):
                 return jsonify({'error': 'not_found'}), 404
             found = dict(found)
             found['stage'] = dict(found.get('stage') or {})
-            found['teams'] = list_teams(found['stage']['id'], lc)
+            ip = None
+            try:
+                ip = ggen._bt_vote_request_ip()
+            except Exception:
+                ip = request.remote_addr
+            found['teams'] = list_teams(found['stage']['id'], lc, ip=ip)
             found = ggen.convert_image_urls(found)
             resp = jsonify(found)
             resp.headers['Cache-Control'] = 'private, no-store'
@@ -2779,7 +2866,12 @@ def register_domination(flask_app):
         ggen = _app()
         try:
             lc = ggen.validate_lang_code(request.args.get('lang', ggen.DEFAULT_LANG))
-            payload = list_author_posts(request.args.get('name') or request.args.get('author') or '', lc)
+            ip = None
+            try:
+                ip = ggen._bt_vote_request_ip()
+            except Exception:
+                ip = request.remote_addr
+            payload = list_author_posts(request.args.get('name') or request.args.get('author') or '', lc, ip=ip)
             if payload is None:
                 return jsonify({'error': 'author_required'}), 400
             payload = ggen.convert_image_urls(payload)
@@ -2913,6 +3005,32 @@ def register_domination(flask_app):
         if not ok:
             return jsonify({'error': err or 'save_failed'}), code
         return jsonify({'ok': True})
+
+    @flask_app.route('/api/domination/teams/like', methods=['POST'])
+    def api_domination_teams_like():
+        ggen = _app()
+        try:
+            lc = ggen.validate_lang_code(request.args.get('lang', ggen.DEFAULT_LANG))
+            ip = None
+            try:
+                ip = ggen._bt_vote_request_ip()
+            except Exception:
+                ip = request.remote_addr
+            payload = request.get_json(silent=True) or {}
+            row, err, code = set_team_like(
+                payload.get('id') or '',
+                bool(payload.get('liked')),
+                ip,
+                lc=lc,
+            )
+            if err:
+                return jsonify({'error': err}), code
+            row = ggen.convert_image_urls(row)
+            resp = jsonify({'ok': True, 'team': row})
+            resp.headers['Cache-Control'] = 'private, no-store'
+            return resp
+        except Exception as e:
+            return jsonify({'error': str(e)}), 500
 
     @flask_app.route('/api/domination/teams/delete', methods=['POST'])
     def api_domination_teams_delete():

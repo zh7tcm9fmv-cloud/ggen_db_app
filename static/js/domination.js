@@ -1618,11 +1618,12 @@
     teams.forEach(function (team) {
       if (!team || !teamPanelUrls(team).length) return;
       var panelPost = true;
-      html += '<div class="dom-team dom-team--panel' + (teamPanelUrls(team).length > 1 ? ' dom-team--boss' : '') + '" data-dom-team="' + esc(team.id || '') + '"><div class="dom-team-author"><span>' + esc(team.author) + '</span>';
+      html += '<div class="dom-team dom-team--panel' + (teamPanelUrls(team).length > 1 ? ' dom-team--boss' : '') + '" data-dom-team="' + esc(team.id || '') + '" data-dom-likes="' + esc(String(Number(team.like_count || 0))) + '" data-dom-created="' + esc(team.created_at || '') + '"><div class="dom-team-author"><span>' + esc(team.author) + '</span>';
       var diffCount = Number(team.author_diff_count || 0);
       if (team.author && diffCount > 0) {
         html += '<a class="dom-author-count" href="' + esc(authorPath(team.author)) + '" data-dom-author="' + esc(team.author) + '" title="' + esc(labels.author_diff_uploads || 'Uploads at this difficulty') + '">' + esc(String(diffCount)) + '</a>';
       }
+      html += likeButtonHtml(team, labels);
       if (canDeletePost(team)) {
         html += '<button type="button" class="dom-own-note" data-dom-note="' + esc(team.id) + '">' + esc(labels.note || 'Notes') + '</button>';
         html += '<button type="button" class="dom-own-delete" data-dom-delete="' + esc(team.id) + '" data-dom-author-name="' + esc(team.author || '') + '">' + esc(labels.delete_post || 'Delete') + '</button>';
@@ -1671,6 +1672,7 @@
     bindAuthorLinks();
     bindOwnDelete(function () { return openStage(st.id, false); });
     bindOwnNote(function () { renderDetail(); });
+    bindLikes();
     bindAdminRemove(st);
     bindPasteOnce();
     syncStageMapPanel(st, labels);
@@ -2147,6 +2149,128 @@
     }
   }
 
+  function rememberLike(team) {
+    var pools = [state.detail && state.detail.teams, state.authorPosts];
+    pools.forEach(function (rows) {
+      if (!rows) return;
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i] && rows[i].id === team.id) {
+          rows[i].like_count = team.like_count;
+          rows[i].liked = team.liked;
+        }
+      }
+    });
+  }
+
+  function reorderLikedPosts() {
+    var wrap = document.querySelector('#dominationRoot .dom-teams');
+    if (!wrap) return;
+    var cards = [];
+    for (var i = 0; i < wrap.children.length; i++) {
+      if (wrap.children[i].classList && wrap.children[i].classList.contains('dom-team--panel')) {
+        cards.push(wrap.children[i]);
+      }
+    }
+    var authorPage = cards.length && cards[0].hasAttribute('data-dom-diff');
+    cards.sort(function (a, b) {
+      var likes = Number(b.getAttribute('data-dom-likes') || 0) - Number(a.getAttribute('data-dom-likes') || 0);
+      if (likes) return likes;
+      if (authorPage) {
+        var diff = Number(a.getAttribute('data-dom-diff') || 0) - Number(b.getAttribute('data-dom-diff') || 0);
+        if (diff) return diff;
+        var stage = Number(a.getAttribute('data-dom-stage') || 0) - Number(b.getAttribute('data-dom-stage') || 0);
+        if (stage) return stage;
+        return String(a.getAttribute('data-dom-created') || '').localeCompare(String(b.getAttribute('data-dom-created') || ''));
+      }
+      return String(b.getAttribute('data-dom-created') || '').localeCompare(String(a.getAttribute('data-dom-created') || ''));
+    });
+    cards.forEach(function (card) { wrap.appendChild(card); });
+  }
+
+  function likeIconUrl() {
+    return imgUrl('/static/images/UI/Profile/UI_Profile_Achievements_Icon.webp');
+  }
+
+  function likeButtonHtml(team, labels) {
+    if (!team || !team.id) return '';
+    var liked = !!team.liked;
+    var count = Number(team.like_count || 0);
+    var label = labels.like_post || 'Like';
+    return '<button type="button" class="dom-like' + (liked ? ' is-liked' : '') + '" data-dom-like="' + esc(team.id) + '" aria-pressed="' + (liked ? 'true' : 'false') + '" aria-label="' + esc(label) + '" title="' + esc(label) + '">' +
+      '<span class="dom-like-burst" aria-hidden="true"></span>' +
+      '<img src="' + esc(likeIconUrl()) + '" alt="">' +
+      '<span class="dom-like-count">' + esc(String(count)) + '</span>' +
+      '</button>';
+  }
+
+  function paintLikeButton(btn, team, pop) {
+    if (!btn || !team) return;
+    var liked = !!team.liked;
+    btn.classList.toggle('is-liked', liked);
+    btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    var count = btn.querySelector('.dom-like-count');
+    if (count) count.textContent = String(Number(team.like_count || 0));
+    if (pop && liked) playLikeMotion(btn);
+  }
+
+  function playLikeMotion(btn) {
+    if (!btn) return;
+    var reduce = false;
+    try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) {}
+    btn.classList.remove('is-pop');
+    void btn.offsetWidth;
+    if (reduce) return;
+    btn.classList.add('is-pop');
+    var burst = btn.querySelector('.dom-like-burst');
+    if (burst) {
+      burst.innerHTML = '';
+      for (var i = 0; i < 8; i++) {
+        var bit = document.createElement('i');
+        bit.style.setProperty('--dx', String(((i % 2) ? 1 : -1) * (8 + (i * 3) % 16)) + 'px');
+        bit.style.setProperty('--dy', String(-18 - (i * 5) % 22) + 'px');
+        bit.style.setProperty('--delay', String((i % 4) * 18) + 'ms');
+        burst.appendChild(bit);
+      }
+    }
+    window.setTimeout(function () {
+      btn.classList.remove('is-pop');
+      if (burst) burst.innerHTML = '';
+    }, 700);
+  }
+
+  function bindLikes() {
+    var buttons = document.querySelectorAll('[data-dom-like]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        var btn = ev.currentTarget;
+        var id = btn.getAttribute('data-dom-like');
+        if (!id || btn.disabled) return;
+        var next = btn.getAttribute('aria-pressed') !== 'true';
+        btn.disabled = true;
+        fetch('/api/domination/teams/like?lang=' + encodeURIComponent(lang()), {
+          method: 'POST',
+          credentials: 'same-origin',
+          cache: 'no-store',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: id, liked: next }),
+        }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+          .then(function (res) {
+            btn.disabled = false;
+            if (!res.ok || !res.d || !res.d.team) return;
+            var team = res.d.team;
+            paintLikeButton(btn, team, next);
+            rememberLike(team);
+            var card = btn.closest ? btn.closest('.dom-team') : null;
+            if (card) card.setAttribute('data-dom-likes', String(Number(team.like_count || 0)));
+            reorderLikedPosts();
+          })
+          .catch(function () { btn.disabled = false; });
+      });
+    }
+  }
+
   function bindOwnDelete(after) {
     var labels = panelLabels();
     var buttons = document.querySelectorAll('[data-dom-delete]');
@@ -2262,8 +2386,9 @@
     else if (!posts.length) html += '<div class="dom-empty">—</div>';
     (posts || []).forEach(function (team) {
       if (!team || !teamPanelUrls(team).length) return;
-      html += '<div class="dom-team dom-team--panel' + (teamPanelUrls(team).length > 1 ? ' dom-team--boss' : '') + ' dom-author-post" data-dom-open-stage="' + esc(team.stage_id || '') + '">';
+      html += '<div class="dom-team dom-team--panel' + (teamPanelUrls(team).length > 1 ? ' dom-team--boss' : '') + ' dom-author-post" data-dom-open-stage="' + esc(team.stage_id || '') + '" data-dom-team="' + esc(team.id || '') + '" data-dom-likes="' + esc(String(Number(team.like_count || 0))) + '" data-dom-created="' + esc(team.created_at || '') + '" data-dom-diff="' + esc(String(Number(team.diff_sort || 0))) + '" data-dom-stage="' + esc(String(Number(team.stage_order || 0))) + '">';
       html += '<div class="dom-team-author"><span>' + esc(team.diff_name || '') + '</span><span>' + esc(team.stage_name || team.stage_id || '') + '</span>';
+      html += likeButtonHtml(team, labels);
       if (canDeletePost(team)) {
         html += '<button type="button" class="dom-own-note" data-dom-note="' + esc(team.id) + '">' + esc(labels.note || 'Notes') + '</button>';
         html += '<button type="button" class="dom-own-delete" data-dom-delete="' + esc(team.id) + '" data-dom-author-name="' + esc(team.author || '') + '">' + esc(labels.delete_post || 'Delete') + '</button>';
@@ -2289,10 +2414,11 @@
     bindPanelFrames();
     bindOwnDelete(function () { return openAuthor(state.authorName, false); });
     bindOwnNote(function () { renderAuthor(); });
+    bindLikes();
     bindAdminRemove(null, function () { return openAuthor(state.authorName, false); });
     root.querySelectorAll('[data-dom-open-stage]').forEach(function (btn) {
       btn.addEventListener('click', function (ev) {
-        if (ev.target && ev.target.closest && ev.target.closest('[data-dom-delete], [data-dom-remove], [data-dom-note], [data-dom-note-edit]')) return;
+        if (ev.target && ev.target.closest && ev.target.closest('[data-dom-delete], [data-dom-remove], [data-dom-note], [data-dom-note-edit], [data-dom-like]')) return;
         var id = btn.getAttribute('data-dom-open-stage');
         if (id) openStage(id, true);
       });
