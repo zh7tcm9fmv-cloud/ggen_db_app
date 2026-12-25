@@ -10049,3 +10049,25 @@ html.ggen-offhost .dc-panel{
 }
 .unit-detail-tool-btn:hover .unit-detail-tool-tip,
 .unit-detail-tool-btn:focus-visible .unit-detail-tool-tip{opacity:1}
+.browse-sort-wrap{position:relative}
+.browse-sort-panel{min-width:min(220px,92vw)}
+#charTopStatFilterPanel{min-width:148px}
+#charTopStatFilterPanel .role-filter-type-label,.browse-sort-panel .role-filter-type-label{white-space:nowrap}
+.browse-sort-panel .role-filter-row.is-current{background:rgba(0,212,255,.14);color:var(--accent-cyan)}
+.browse-sort-panel .role-filter-row.is-current .role-filter-type-label{color:var(--accent-cyan)}
+.browse-sort-wrap .rarity-filter-btn{
+  max-width:min(420px,92vw);
+}
+.browse-sort-wrap .rarity-filter-btn,
+.browse-sort-panel .role-filter-type-label,
+#charTopStatFilterBtn,
+#charTopStatFilterPanel .role-filter-type-label{
+  font-family:Teko,var(--font-body);
+  font-weight:600;
+  letter-spacing:.03em;
+  font-size:15px;
+}
+.browse-sort-name{flex-shrink:0}
+.browse-sort-cur{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.browse-sort-cur::before{content:"·";opacity:.7;flex-shrink:0}
+.list-grid-crit-sort{margin-top:4px;font-size:12px;font-weight:700;color:var(--accent-cyan);line-height:1.3}

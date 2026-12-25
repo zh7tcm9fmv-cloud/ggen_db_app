@@ -5994,6 +5994,177 @@ def collect_unit_weapon_crit_debuff_keys(
     return frozenset()
 
 
+_CHAR_TOP_STAT_KEYS = {
+    'ranged': 'Ranged', 'melee': 'Melee', 'awaken': 'Awaken',
+    'Ranged': 'Ranged', 'Melee': 'Melee', 'Awaken': 'Awaken',
+}
+_CHAR_CRIT_SORT_CACHE = {}
+_UNIT_CRIT_SORT_CACHE = {}
+_CHAR_SKILL_CRIT_BY_SET = None
+# CharacterSkillTraitType 12 = CriticalRateBoostDurationTurn.
+_CHAR_SKILL_CRIT_TRAIT_TYPE = 12
+# TraitType 62 = AttackCriticalRateChangeRate.
+_CHAR_ABILITY_CRIT_TRAIT_TYPE = 62
+
+
+def parse_char_top_stat_filter(raw):
+    """Highest panel stat filter: Ranged / Melee / Awaken. Empty = off."""
+    key = str(raw or '').strip()
+    return _CHAR_TOP_STAT_KEYS.get(key) or _CHAR_TOP_STAT_KEYS.get(key.lower()) or ''
+
+
+def character_matches_top_stat(totals, top_stat):
+    """True when the chosen stat equals the max of Ranged / Melee / Awaken (ties stay in)."""
+    if not top_stat:
+        return True
+    ranged = safe_int((totals or {}).get('Ranged'), 0)
+    melee = safe_int((totals or {}).get('Melee'), 0)
+    awaken = safe_int((totals or {}).get('Awaken'), 0)
+    peak = max(ranged, melee, awaken)
+    got = {'Ranged': ranged, 'Melee': melee, 'Awaken': awaken}.get(top_stat)
+    return got is not None and got == peak
+
+
+def _char_skill_crit_by_set():
+    global _CHAR_SKILL_CRIT_BY_SET
+    if _CHAR_SKILL_CRIT_BY_SET is not None:
+        return _CHAR_SKILL_CRIT_BY_SET
+    trait_val = {}
+    for item in extract_data_list(skill_trait_base or []):
+        if not isinstance(item, dict):
+            continue
+        if safe_int(item.get('TraitTypeIndex') or item.get('traitTypeIndex'), 0) != _CHAR_SKILL_CRIT_TRAIT_TYPE:
+            continue
+        tid = normalize_id(item.get('Id') or item.get('id'))
+        if tid and tid != '0':
+            trait_val[tid] = safe_int(item.get('TraitValue') or item.get('traitValue'), 0)
+    out = {}
+    for item in extract_data_list(skill_trait_set_data or []):
+        if not isinstance(item, dict):
+            continue
+        sid = normalize_id(item.get('Id') or item.get('id'))
+        tid = normalize_id(item.get('CharacterSkillTraitId') or item.get('characterSkillTraitId'))
+        if sid == '0' or tid not in trait_val:
+            continue
+        out[sid] = max(out.get(sid, 0), trait_val[tid])
+    _CHAR_SKILL_CRIT_BY_SET = out
+    return out
+
+
+def character_browse_crit_sort_value(cid, use_sp=False):
+    """Pilot Critical Rate % for browse sort: ability TraitType 62 sum + best skill boost."""
+    cid = normalize_id(cid)
+    key = (cid, bool(use_sp))
+    cached = _CHAR_CRIT_SORT_CACHE.get(key)
+    if cached is not None:
+        return cached
+    abil = 0
+    seen = set()
+    for ab in extract_data_list(char_abil):
+        if normalize_id(ab.get('CharacterId', '')) != cid:
+            continue
+        bid = normalize_id(ab.get('AbilityId', ''))
+        spid = normalize_id(ab.get('SpAbilityId') or ab.get('spAbilityId') or '0')
+        aid = spid if use_sp and spid not in ('0', 'None', '', bid) else bid
+        if not aid or aid == '0' or aid in seen:
+            continue
+        seen.add(aid)
+        trait_set_id = abil_link_map.get(aid, aid)
+        lookup_id = trait_set_id[:-2] if len(trait_set_id) > 2 else trait_set_id
+        trait_ids = trait_set_traits_map.get(trait_set_id, trait_set_traits_map.get(lookup_id, []))
+        for tid in trait_ids or []:
+            td = trait_data_map.get(tid) or {}
+            if safe_int(td.get('trait_type_index'), 0) == _CHAR_ABILITY_CRIT_TRAIT_TYPE:
+                abil += safe_int(td.get('trait_value'), 0)
+    skill = 0
+    skill_map = _char_skill_crit_by_set()
+    for sk in extract_data_list(char_skill):
+        if normalize_id(sk.get('CharacterId', '')) != cid:
+            continue
+        base_id = normalize_id(sk.get('CharacterSkillId', '') or sk.get('SkillId', ''))
+        sp_id = normalize_id(sk.get('SpCharacterSkillId') or sk.get('spCharacterSkillId') or '0')
+        sid = sp_id if use_sp and sp_id not in ('0', 'None', '') else base_id
+        if not sid or sid == '0':
+            continue
+        info = char_skill_info_map.get(sid) or {}
+        skill = max(skill, int(skill_map.get(normalize_id(info.get('trait_set_id') or '0'), 0) or 0))
+    val = int(abil + skill)
+    _CHAR_CRIT_SORT_CACHE[key] = val
+    return val
+
+
+def _weapon_level5_critical_rate(wid, wm=None):
+    """Weapon Critical at level 5, same growth path as resolve_weapon_stats."""
+    wid = normalize_id(wid)
+    wm = wm if isinstance(wm, dict) else (weapon_info_map.get(wid) or {})
+    wsid = normalize_id(wm.get('weapon_status_id') or '0')
+    if wsid == '0':
+        wsid = wid
+    tid = '0'
+    if wsid != '0' and weapon_status_map.get(wsid):
+        tid = wsid
+    elif wid != '0' and weapon_status_map.get(wid):
+        tid = wid
+    else:
+        mwid = normalize_id(wm.get('main_weapon_id') or '0')
+        if mwid != '0' and weapon_status_map.get(mwid):
+            tid = mwid
+        else:
+            tid = wsid if wsid != '0' else wid
+    ws = weapon_status_map.get(tid) if tid and tid != '0' else None
+    if not ws:
+        return 0
+    bc = int(ws.get('critical_rate') or 0)
+    csi = normalize_id(ws.get('override_correction_id') or '0')
+    gi = normalize_id(ws.get('growth_pattern_id') or '0')
+    spi = csi if csi and csi != '0' else '0'
+    if spi == '0' and gi and gi != '0':
+        spi = normalize_id((growth_pattern_map.get(gi) or {}).get('status_change_set_id') or '0')
+    rate = 100
+    if spi and spi != '0':
+        lv_corr = (weapon_correction_map.get(spi) or {}).get(5)
+        if isinstance(lv_corr, dict):
+            rate = int(lv_corr.get('crit_rate') or 100)
+    return int(math.floor(bc * rate / 100))
+
+
+def unit_browse_crit_sort_fields(uid, ld=None, lc='EN', stat_mode='normal', pilot_cond_active=False):
+    """Max Lv5 Critical for Awaken-type, Physical-attribute, and Ranged-type weapons (MAP excluded)."""
+    uid = normalize_id(uid)
+    sm = (stat_mode or 'normal').strip().lower()
+    if sm not in ('normal', 'sp', 'ssp'):
+        sm = 'normal'
+    key = (uid, sm, bool(pilot_cond_active))
+    cached = _UNIT_CRIT_SORT_CACHE.get(key)
+    if cached is not None:
+        return cached
+    pep = 0
+    if pilot_cond_active and ld is not None:
+        pep = int((_collect_pilot_tag_weapon_stat_bonuses(uid, ld, lc, sm) or {}).get('crit') or 0)
+    awaken = physical = ranged = 0
+    for wp in unit_weapon_map.get(uid, []) or []:
+        wid = normalize_id(wp.get('id'))
+        if not wid or wid == '0':
+            continue
+        if sm != 'ssp' and (wid.endswith('80') or wid.endswith('90')):
+            continue
+        wm = weapon_info_map.get(wid) or {}
+        if str(wm.get('weapon_type') or '1') == '3':
+            continue
+        crit = _weapon_level5_critical_rate(wid, wm) + pep
+        attack_keys = ATTACK_ATTR_SET_TYPE_KEYS.get(str(wm.get('attack_attribute') or '0'), []) or []
+        if 'awaken' in attack_keys:
+            awaken = max(awaken, crit)
+        if 'ranged' in attack_keys:
+            ranged = max(ranged, crit)
+        attr_keys = WEAPON_ATTR_SET_TYPE_KEYS.get(normalize_id(wm.get('attribute') or '0'), []) or []
+        if 'physical' in attr_keys:
+            physical = max(physical, crit)
+    out = {'CritAwaken': int(awaken), 'CritPhysical': int(physical), 'CritRanged': int(ranged)}
+    _UNIT_CRIT_SORT_CACHE[key] = out
+    return out
+
+
 _WEAPON_DEBUFF_AUTO_PEP_KEYS_CACHE = None
 
 
@@ -6784,7 +6955,8 @@ UNIT_STAT_ORDER = ['HP', 'EN', 'Attack', 'Defense', 'Mobility', 'Move']
 UNIT_ABILITY_PASSIVE_CRIT_DMG_PCT_KEY = '__crit_dmg_pct__'
 # List API: sort by these columns using stat value as primary key (not rarity), so SP / SSP toggles reorder correctly.
 LIST_STAT_SORT_PRIMARY = frozenset(
-    ['Ranged', 'Melee', 'Awaken', 'Defense', 'Reaction', 'HP', 'EN', 'ATK', 'DEF', 'MOB', 'MOV', 'CP']
+    ['Ranged', 'Melee', 'Awaken', 'Defense', 'Reaction', 'HP', 'EN', 'ATK', 'DEF', 'MOB', 'MOV', 'CP',
+     'Crit', 'CritAwaken', 'CritPhysical', 'CritRanged']
 )
 # Priority-lock mode with 2+ keys: keep top (or bottom, if asc) fraction by ¹, then sort by ²+.
 LIST_SORT_PRIORITY_BAND_FRAC = 0.20
@@ -38243,7 +38415,7 @@ def list_characters():
     else:
         pp = request_list_per_page(default=50, lo=10, hi=100)
     sb = request.args.get('sort', 'rarity'); sd = request.args.get('dir', 'desc')
-    _char_valid_sorts = {'name', 'role', 'rarity', 'Ranged', 'Melee', 'Awaken', 'Defense', 'Reaction', 'CP', 'release'}
+    _char_valid_sorts = {'name', 'role', 'rarity', 'Ranged', 'Melee', 'Awaken', 'Defense', 'Reaction', 'CP', 'release', 'Crit'}
     sort_chain = _parse_list_sort_chain(request.args.get('sort_chain', ''), _char_valid_sorts)
     sort_chain_ck = ','.join(sort_chain) if sort_chain else '-'
     sq = request.args.get('q', '').strip().lower()
@@ -38268,6 +38440,8 @@ def list_characters():
     release_to_arg = request.args.get('release_to', '').strip()
     release_from_d, release_to_d = parse_release_range_args(release_from_arg, release_to_arg)
     release_ck = release_range_cache_fragment(release_from_d, release_to_d)
+    top_stat = parse_char_top_stat_filter(request.args.get('top_stat', ''))
+    top_stat_ck = top_stat or '-'
     _cbc = browse_combo_from_character_args(dict(request.args))
     lineage_ck = lineage_filter_cache_fragment(lineage_filter)
     series_ck = series_filter_cache_fragment(series_filter)
@@ -38282,7 +38456,8 @@ def list_characters():
     # cl43: published browse_cp_v1 catalog prefer (Phase 3).
     # cl44: CP in LIST_STAT_SORT_PRIMARY (true CP order, not rarity-then-CP).
     # cl45: release_ms + release_from/release_to JST day filter + sort=release.
-    ck = f"cl45_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_sp{1 if sp_list else 0}_c{1 if cond_list else 0}_{source_ck}_{lineage_ck}_{series_ck}_{skill_ck}_{ability_ck}_lop{_cbc['lineage_combine']}_sop{_cbc['series_combine']}_skop{_cbc['skill_combine']}_abop{_cbc['trait_combine']}_gs{1 if grid_skills else 0}_{sb_ck}_{rb_ck}_{release_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+    # cl46: top_stat highest Ranged/Melee/Awaken filter + sort=Crit (pilot Critical Rate %).
+    ck = f"cl46_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_sp{1 if sp_list else 0}_c{1 if cond_list else 0}_{source_ck}_{lineage_ck}_{series_ck}_{skill_ck}_{ability_ck}_lop{_cbc['lineage_combine']}_sop{_cbc['series_combine']}_skop{_cbc['skill_combine']}_abop{_cbc['trait_combine']}_gs{1 if grid_skills else 0}_{sb_ck}_{rb_ck}_{release_ck}_ts{top_stat_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
     # Warm gzip first — avoid rebuild when api_cache was trimmed but body cache lived.
     early = try_serve_preserialized(ck, public=True, max_age=3600)
     if early is not None:
@@ -38309,7 +38484,7 @@ def list_characters():
             lineage_filter, series_filter, skill_filter, ability_filter, _cbc,
             grid_skills, want_stat_bounds, ranking_bulk,
             role_arg, rav, source_arg, lineage_arg, series_arg, skill_arg,
-            release_from_d, release_to_d,
+            release_from_d, release_to_d, top_stat,
         )
     finally:
         if is_leader:
@@ -38322,9 +38497,10 @@ def _list_characters_build_response(
     lineage_filter, series_filter, skill_filter, ability_filter, _cbc,
     grid_skills, want_stat_bounds, ranking_bulk,
     role_arg, rav, source_arg, lineage_arg, series_arg, skill_arg,
-    release_from_d=None, release_to_d=None,
+    release_from_d=None, release_to_d=None, top_stat='',
 ):
-    _char_valid_sorts = {'name', 'role', 'rarity', 'Ranged', 'Melee', 'Awaken', 'Defense', 'Reaction', 'CP', 'release'}
+    _char_valid_sorts = {'name', 'role', 'rarity', 'Ranged', 'Melee', 'Awaken', 'Defense', 'Reaction', 'CP', 'release', 'Crit'}
+    top_stat = parse_char_top_stat_filter(top_stat)
     ld = get_lang_data(lc); ldc = get_calc_lang_data(); rows = []
     for cid, info in char_info_map.items():
         if entity_hidden_by_lr_schedule_lock(info.get('schedule_id', '0')):
@@ -38425,6 +38601,8 @@ def _list_characters_build_response(
         else:
             totals = {s: 0 for s in CHAR_STAT_ORDER}
             base_src = totals
+        if top_stat and not (id_seek or npc123_list) and not character_matches_top_stat(totals, top_stat):
+            continue
         thum = find_list_thumb(info.get('resource_ids', []), cid, 'images/portraits')
         acq = acq_route; acq_icon = ACQUISITION_ROUTE_ICONS.get(acq, '')
         # Omit series / rarity_icon — unused by browse/ranking/TB list UI.
@@ -38432,7 +38610,7 @@ def _list_characters_build_response(
         # recommend_unit_id: MLS Collections sync — hide pilots whose kit unit is unowned.
         _rec_uid = resolve_character_recommend_unit_id(cid)
         _linked_uid = LINKED_CHARACTER_UNIT_MAP.get(normalize_id(cid)) or ''
-        row = {'id': cid, 'name': name, 'role': resolve_role_label(role_id, lc), 'role_id': role_id, 'role_sort': ROLE_SORT.get(role_id,3), 'role_icon': ROLE_ICON_MAP.get(role_id,''), 'rarity': RARITY_MAP.get(ri,'N'), 'rarity_id': ri, 'rarity_sort': RARITY_SORT.get(ri,4), 'thum': thum or '', 'acquisition_icon': acq_icon or '', 'is_limited_time': cid in LIMITED_TIME_CHARACTER_IDS, 'is_schedule_shell': entity_is_nonplayable_schedule_shell(info.get('schedule_id', '0'), info.get('acquisition_route', '0'), 'character'), 'tag_ids': lineage_tag_ids_for_browse_row(char_lin_map, cid), 'recommend_unit_id': _rec_uid if _rec_uid and _rec_uid != '0' else '', 'is_sd_linked': bool(_linked_uid), 'linked_unit_id': _linked_uid if _linked_uid else '', 'Ranged': totals.get('Ranged', 0), 'Melee': totals.get('Melee', 0), 'Awaken': totals.get('Awaken', 0), 'Defense': totals.get('Defense', 0), 'Reaction': totals.get('Reaction', 0), 'Ranged_base': base_src.get('Ranged', 0), 'Melee_base': base_src.get('Melee', 0), 'Awaken_base': base_src.get('Awaken', 0), 'Defense_base': base_src.get('Defense', 0), 'Reaction_base': base_src.get('Reaction', 0), 'CP': _browse_list_panel_cp_char(cid), 'release_ms': int(rel_ms or 0)}
+        row = {'id': cid, 'name': name, 'role': resolve_role_label(role_id, lc), 'role_id': role_id, 'role_sort': ROLE_SORT.get(role_id,3), 'role_icon': ROLE_ICON_MAP.get(role_id,''), 'rarity': RARITY_MAP.get(ri,'N'), 'rarity_id': ri, 'rarity_sort': RARITY_SORT.get(ri,4), 'thum': thum or '', 'acquisition_icon': acq_icon or '', 'is_limited_time': cid in LIMITED_TIME_CHARACTER_IDS, 'is_schedule_shell': entity_is_nonplayable_schedule_shell(info.get('schedule_id', '0'), info.get('acquisition_route', '0'), 'character'), 'tag_ids': lineage_tag_ids_for_browse_row(char_lin_map, cid), 'recommend_unit_id': _rec_uid if _rec_uid and _rec_uid != '0' else '', 'is_sd_linked': bool(_linked_uid), 'linked_unit_id': _linked_uid if _linked_uid else '', 'Ranged': totals.get('Ranged', 0), 'Melee': totals.get('Melee', 0), 'Awaken': totals.get('Awaken', 0), 'Defense': totals.get('Defense', 0), 'Reaction': totals.get('Reaction', 0), 'Ranged_base': base_src.get('Ranged', 0), 'Melee_base': base_src.get('Melee', 0), 'Awaken_base': base_src.get('Awaken', 0), 'Defense_base': base_src.get('Defense', 0), 'Reaction_base': base_src.get('Reaction', 0), 'CP': _browse_list_panel_cp_char(cid), 'Crit': character_browse_crit_sort_value(cid, use_sp=bool(sp_list and has_sp_char)), 'release_ms': int(rel_ms or 0)}
         _rel_jst = release_jst_short(rel_ms)
         if _rel_jst:
             row['release_jst'] = _rel_jst
@@ -38465,7 +38643,7 @@ def _list_characters_build_response(
 def list_units():
     lc = validate_lang_code(request.args.get('lang', DEFAULT_LANG)); page = request_list_page()
     sb = request.args.get('sort', 'rarity'); sd = request.args.get('dir', 'desc')
-    _unit_valid_sorts = {'name', 'role', 'rarity', 'ATK', 'DEF', 'MOB', 'HP', 'EN', 'MOV', 'CP', 'release'}
+    _unit_valid_sorts = {'name', 'role', 'rarity', 'ATK', 'DEF', 'MOB', 'HP', 'EN', 'MOV', 'CP', 'release', 'CritAwaken', 'CritPhysical', 'CritRanged'}
     sort_chain = _parse_list_sort_chain(request.args.get('sort_chain', ''), _unit_valid_sorts)
     sort_chain_ck = ','.join(sort_chain) if sort_chain else '-'
     sq = request.args.get('q', '').strip().lower()
@@ -38558,9 +38736,10 @@ def list_units():
     # ul82: published browse_cp_v1 catalog prefer (Phase 3).
     # ul83: CP in LIST_STAT_SORT_PRIMARY (true CP order, not rarity-then-CP).
     # ul84: release_ms + release_from/release_to JST day filter + sort=release.
+    # ul85: sort=CritAwaken / CritPhysical / CritRanged (max Lv5 weapon Critical).
     uskill_ck = 'usk1' if unit_skill_only else 'usk0'
     talt_ck = 'talt1' if transform_alt_only else 'talt0'
-    ck = f"ul84_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_{map_weapon_range_ck}_{mechanism_ck}_lop{_cbu['lineage_combine']}_sop{_cbu['series_combine']}_aop{_cbu['ability_combine']}_top{_cbu['terrain_combine']}_wop{_cbu['weapon_debuff_combine']}_waop{_cbu['weapon_attr_combine']}_wrop{_cbu['weapon_range_combine']}_wrnmop{_cbu['weapon_range_non_map_combine']}_mwrop{_cbu['map_weapon_range_combine']}_mop{mechanism_combine}_gs{1 if grid_skills_u else 0}_{tb_boost_ck}_{sbu_ck}_{rb_u_ck}_{esc_alt_ck}_{release_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+    ck = f"ul85_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_{map_weapon_range_ck}_{mechanism_ck}_lop{_cbu['lineage_combine']}_sop{_cbu['series_combine']}_aop{_cbu['ability_combine']}_top{_cbu['terrain_combine']}_wop{_cbu['weapon_debuff_combine']}_waop{_cbu['weapon_attr_combine']}_wrop{_cbu['weapon_range_combine']}_wrnmop{_cbu['weapon_range_non_map_combine']}_mwrop{_cbu['map_weapon_range_combine']}_mop{mechanism_combine}_gs{1 if grid_skills_u else 0}_{tb_boost_ck}_{sbu_ck}_{rb_u_ck}_{esc_alt_ck}_{release_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
     early = try_serve_preserialized(ck, public=True, max_age=3600)
     if early is not None:
         return early
@@ -38747,7 +38926,7 @@ def list_units():
         thum = find_list_thumb(info.get('resource_ids', []), uid, 'images/unit_portraits')
         # Omit series / rarity_icon / recommend_character — unused by browse/ranking/TB list UI.
         # is_limited_time is on the row so Units can filter rarity locally (Soshage-style).
-        urow = {'id': uid, 'name': name, 'role': resolve_role_label(role_id, lc), 'role_id': role_id, 'role_sort': ROLE_SORT.get(role_id,3), 'role_icon': ROLE_ICON_MAP.get(role_id,''), 'rarity': RARITY_MAP.get(ri,'N'), 'rarity_id': ri, 'rarity_sort': RARITY_SORT.get(ri,4), 'special_icons': si, 'thum': thum or '', 'acquisition_icon': ai or '', 'is_ultimate': bool(info.get('is_ultimate', False)), 'is_limited_time': uid in LIMITED_TIME_UNIT_IDS, 'is_schedule_shell': entity_is_nonplayable_schedule_shell(info.get('schedule_id', '0'), info.get('acquisition_route', '0'), 'unit'), 'is_transform_alternate': bool(transform_alt_only or _unit_is_transform_alternate(uid)), 'tag_ids': lineage_tag_ids_for_browse_row(unit_lin_map, uid), 'ATK': fs.get('Attack', fs.get('ATK', 0)), 'DEF': fs.get('Defense', fs.get('DEF', 0)), 'MOB': fs.get('Mobility', fs.get('MOB', 0)), 'HP': fs.get('HP', 0), 'EN': fs.get('EN', 0), 'MOV': fs.get('Move', fs.get('MOV', 0)), 'CP': _browse_list_panel_cp_unit(uid, stat_mode), 'release_ms': rel_ms}
+        urow = {'id': uid, 'name': name, 'role': resolve_role_label(role_id, lc), 'role_id': role_id, 'role_sort': ROLE_SORT.get(role_id,3), 'role_icon': ROLE_ICON_MAP.get(role_id,''), 'rarity': RARITY_MAP.get(ri,'N'), 'rarity_id': ri, 'rarity_sort': RARITY_SORT.get(ri,4), 'special_icons': si, 'thum': thum or '', 'acquisition_icon': ai or '', 'is_ultimate': bool(info.get('is_ultimate', False)), 'is_limited_time': uid in LIMITED_TIME_UNIT_IDS, 'is_schedule_shell': entity_is_nonplayable_schedule_shell(info.get('schedule_id', '0'), info.get('acquisition_route', '0'), 'unit'), 'is_transform_alternate': bool(transform_alt_only or _unit_is_transform_alternate(uid)), 'tag_ids': lineage_tag_ids_for_browse_row(unit_lin_map, uid), 'ATK': fs.get('Attack', fs.get('ATK', 0)), 'DEF': fs.get('Defense', fs.get('DEF', 0)), 'MOB': fs.get('Mobility', fs.get('MOB', 0)), 'HP': fs.get('HP', 0), 'EN': fs.get('EN', 0), 'MOV': fs.get('Move', fs.get('MOV', 0)), 'CP': _browse_list_panel_cp_unit(uid, stat_mode), 'release_ms': rel_ms, **unit_browse_crit_sort_fields(uid, ld, lc, stat_mode, pilot_cond_list)}
         if rel_ms > 0:
             _rel_jst = release_jst_short(rel_ms)
             if _rel_jst:
@@ -38763,6 +38942,7 @@ def list_units():
                 **_shape_kw)
         if display_uid != uid:
             _unit_browse_list_row_apply_display_form(urow, display_uid, ld, lc, stat_mode, cond_list)
+            urow.update(unit_browse_crit_sort_fields(display_uid, ld, lc, stat_mode, pilot_cond_list))
         _map_preview_active = (
             (weapon_debuff_filter and 'map_weapon' in weapon_debuff_filter)
             or map_weapon_range_filter is not None

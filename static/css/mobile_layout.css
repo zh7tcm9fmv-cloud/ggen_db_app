@@ -334,6 +334,28 @@
     min-width: 0;
   }
 
+  /*
+   * Sort Priority shares the half-cell grid with the other filters.
+   * The full "Sort Priority · <sort>" string does not fit that cell, so the
+   * closed chip keeps the name only. Current sort stays on the menu + aria-label.
+   */
+  .list-toolbar-left--browse > .browse-sort-wrap {
+    grid-column: span 2;
+    width: max-content;
+    max-width: 100%;
+    min-width: 0;
+    justify-self: start;
+    overflow: visible;
+    position: relative;
+  }
+  .list-toolbar-left--browse > .browse-sort-wrap > .rarity-filter-btn {
+    width: max-content;
+    max-width: 100%;
+  }
+  .list-toolbar-left--browse .browse-sort-cur {
+    display: none;
+  }
+
   #panel-meta_synergy .list-toolbar-left--browse > .msy-def-tier-wrap {
     grid-column: 1 / -1;
     width: 100%;
