@@ -2050,6 +2050,24 @@
       "id": "6955389f27e8276d",
       "created_at": "2026-12-25T09:07:59Z",
       "ip_hash": "ip_b375ee02d68e915f4fc7cf94"
+    },
+    "695209347d252f09": {
+      "stage_id": "93010301",
+      "author": "2PM",
+      "note": "Always No need Ship-Supporter",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "695209347d252f09",
+      "delete_hash": "5281b58813761f3fcd10f824a48014c03a167cd6b170dfbff0c42f436a6d24d6",
+      "name_owner": true,
+      "id": "695209347d252f09",
+      "created_at": "2026-12-25T09:14:04Z",
+      "ip_hash": "ip_b375ee02d68e915f4fc7cf94"
     }
   },
   "by_ip": {
@@ -2205,6 +2223,7 @@
       "2026-12-25T00:00:00Z"
     ],
     "ip_b375ee02d68e915f4fc7cf94": [
+      "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z"
     ]
   },
