@@ -614,7 +614,7 @@
     "29145a93aae07ece": {
       "stage_id": "93010306",
       "author": "2PM",
-      "note": "",
+      "note": "Always No need Ship-Supporter,\nUse Ship for less of Rarity Unit , Character, SP-SSP",
       "medals": 3,
       "squad1": [],
       "squad2": [],
@@ -1521,7 +1521,7 @@
     "8659f75dac49f876": {
       "stage_id": "93010307",
       "author": "2PM",
-      "note": "Always No need Ship-Supporter",
+      "note": "Always No need Ship-Supporter,\nUse Ship for less of Rarity Unit , Character, SP-SSP",
       "medals": 3,
       "squad1": [],
       "squad2": [],
@@ -2166,6 +2166,24 @@
       "id": "ef0010991c37364d",
       "created_at": "2026-12-25T11:03:44Z",
       "ip_hash": "ip_cfa461e61df3dc503efee088"
+    },
+    "391ad8fbf45346d4": {
+      "stage_id": "93010305",
+      "author": "2PM",
+      "note": "Always No need Ship-Supporter,\nUse Ship for less of Rarity Unit , Character, SP-SSP",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "391ad8fbf45346d4",
+      "delete_hash": "695ae69fbfde9d2f7b7c8eb1eb944a178dd2893d3aa8518e38aac7c981856b2f",
+      "name_owner": true,
+      "id": "391ad8fbf45346d4",
+      "created_at": "2026-12-25T14:01:20Z",
+      "ip_hash": "ip_b375ee02d68e915f4fc7cf94"
     }
   },
   "by_ip": {
@@ -2306,6 +2324,7 @@
       "2026-12-25T00:00:00Z"
     ],
     "ip_b375ee02d68e915f4fc7cf94": [
+      "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z"
     ]
   },
