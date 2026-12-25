@@ -1445,7 +1445,10 @@
       "delete_hash": "5bef1a7f704ac70908daa1cc4c95bac60d070454844cd44392dc6677c282beaa",
       "id": "5e428a228e3e0115",
       "created_at": "2026-12-24T17:14:03Z",
-      "ip_hash": "ip_3c1427a0377f6c9350641d12"
+      "ip_hash": "ip_3c1427a0377f6c9350641d12",
+      "likes": {
+        "ip_d7e56ca8f131a42308918935": "2026-12-25T06:02:35Z"
+      }
     },
     "d2cd2476ee345f9d": {
       "stage_id": "93010315",
@@ -1770,6 +1773,42 @@
       "id": "a553090dcae8fc13",
       "created_at": "2026-12-25T06:00:58Z",
       "ip_hash": "ip_a9231ccf065fc4530fe67c62"
+    },
+    "be23fe027c4e3222": {
+      "stage_id": "93010314",
+      "author": "Banana",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "be23fe027c4e3222",
+      "delete_hash": "318656a3c5c08a6ed9d9942d101e179af03ea0587ef6e8791d1e7708644b2867",
+      "name_owner": true,
+      "id": "be23fe027c4e3222",
+      "created_at": "2026-12-25T06:02:34Z",
+      "ip_hash": "ip_a9231ccf065fc4530fe67c62"
+    },
+    "7e77869507247235": {
+      "stage_id": "93010301",
+      "author": "Banana",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "7e77869507247235",
+      "delete_hash": "cdc01e9555e3db1bfcb3292346f1c46f8c412da9f414b8b597a7a1b60b36c19b",
+      "name_owner": true,
+      "id": "7e77869507247235",
+      "created_at": "2026-12-25T06:03:02Z",
+      "ip_hash": "ip_a9231ccf065fc4530fe67c62"
     }
   },
   "by_ip": {
@@ -1823,6 +1862,8 @@
     ],
     "ip_a9231ccf065fc4530fe67c62": [
       "2026-12-24T00:00:00Z",
+      "2026-12-25T00:00:00Z",
+      "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z"
     ],
     "ip_3aff5b41a195b5f4240498d4": [
