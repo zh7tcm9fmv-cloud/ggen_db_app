@@ -581,25 +581,6 @@
       "id": "8b966dc988213bcc",
       "created_at": "2026-12-24T06:49:58Z"
     },
-    "a8019531af7dcc44": {
-      "stage_id": "93010301",
-      "author": "2PM",
-      "note": "",
-      "medals": 3,
-      "squad1": [],
-      "squad2": [],
-      "supporters": [],
-      "main_supporters": [],
-      "sub_supporters": [],
-      "reserves": [],
-      "panel": "a8019531af7dcc44",
-      "id": "a8019531af7dcc44",
-      "created_at": "2026-12-24T06:54:53Z",
-      "likes": {
-        "ip_264dd0d7d8a7473013c0a9d3": "2026-12-25T04:05:04Z",
-        "ip_3aff5b41a195b5f4240498d4": "2026-12-25T04:14:17Z"
-      }
-    },
     "39f62c0cc2bd92cb": {
       "stage_id": "93010302",
       "author": "2PM",
@@ -2249,7 +2230,8 @@
     "f406710110cf4830": "2026-12-25T03:48:43Z",
     "70f6f3534dafeea3": "2026-12-25T04:05:18Z",
     "5863840bf8e1245c": "2026-12-25T04:19:48Z",
-    "96ceebaa3a1b5d4a": "2026-12-25T08:08:42Z"
+    "96ceebaa3a1b5d4a": "2026-12-25T08:08:42Z",
+    "a8019531af7dcc44": "2026-12-25T09:13:39Z"
   },
   "name_claims": {
     "js-": "0eab46004606ccf79fa6fb79a88bcf06f4f0798f83cacabab49e40bb77e44184",
