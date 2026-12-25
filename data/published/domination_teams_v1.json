@@ -96,7 +96,8 @@
       "likes": {
         "ip_264dd0d7d8a7473013c0a9d3": "2026-12-25T04:05:29Z",
         "ip_3aff5b41a195b5f4240498d4": "2026-12-25T04:14:01Z",
-        "ip_a88dbe752bdd1c44f2ec8d6d": "2026-12-25T04:38:10Z"
+        "ip_a88dbe752bdd1c44f2ec8d6d": "2026-12-25T04:38:10Z",
+        "ip_e1853802c50efe37eece2d11": "2026-12-25T05:13:43Z"
       }
     },
     "c5dab9ff3033b68c": {
@@ -424,7 +425,10 @@
       "reserves": [],
       "panel": "788456c93f7b9415",
       "id": "788456c93f7b9415",
-      "created_at": "2026-12-24T06:35:40Z"
+      "created_at": "2026-12-24T06:35:40Z",
+      "likes": {
+        "ip_e1853802c50efe37eece2d11": "2026-12-25T05:13:38Z"
+      }
     },
     "13a004ceaa1b304e": {
       "stage_id": "93010304",
@@ -995,7 +999,10 @@
       "delete_hash": "fef95ebf231dc96b5e17d9fd0b89c3fd759906c5e04a56e01427ddaadcfc7b52",
       "id": "4489763ebcb1dddb",
       "created_at": "2026-12-24T08:10:45Z",
-      "ip_hash": "ip_dde035c42e861fc087953827"
+      "ip_hash": "ip_dde035c42e861fc087953827",
+      "likes": {
+        "ip_e1853802c50efe37eece2d11": "2026-12-25T05:13:36Z"
+      }
     },
     "949e1a00509ab6a6": {
       "stage_id": "93010301",
@@ -1366,7 +1373,7 @@
     "fbd0f5999d0d7a9d": {
       "stage_id": "93010314",
       "author": "MAGATONMAN",
-      "note": "SP: 2, 3, 4\nSSP: 5\nNo SP pilots\nRose: Orange Haro, Else: 12% atk mod",
+      "note": "SP: 2, 3, 4\nSSP: 5\nNo SP Character\nRose: Orange Haro, Others: 12% atk mod",
       "medals": 3,
       "squad1": [],
       "squad2": [],
@@ -1667,6 +1674,42 @@
       "id": "3cf56d9f7192289e",
       "created_at": "2026-12-25T05:11:38Z",
       "ip_hash": "ip_dd094da9f8de56e0bd67c35f"
+    },
+    "0527032bb52112ed": {
+      "stage_id": "93010302",
+      "author": "小雲",
+      "note": "3,5 SP",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "0527032bb52112ed",
+      "delete_hash": "31a96f72873ff3e64e812bd5bff6c40d45b3ed88b3c8349a202d111a658762ce",
+      "name_owner": false,
+      "id": "0527032bb52112ed",
+      "created_at": "2026-12-25T05:13:20Z",
+      "ip_hash": "ip_e1853802c50efe37eece2d11"
+    },
+    "2eed39766d6610da": {
+      "stage_id": "93010303",
+      "author": "小雲",
+      "note": "免費的突破力 \n第一位 金天SP",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "2eed39766d6610da",
+      "delete_hash": "2b0f50dc411966a7e2db2a96a668b2d711467bafd729203d2bf5dce06b334d3b",
+      "name_owner": false,
+      "id": "2eed39766d6610da",
+      "created_at": "2026-12-25T05:15:25Z",
+      "ip_hash": "ip_e1853802c50efe37eece2d11"
     }
   },
   "by_ip": {
@@ -1792,6 +1835,10 @@
     ],
     "ip_30a7f19a881d38257d9fdf38": [
       "2026-12-24T00:00:00Z"
+    ],
+    "ip_e1853802c50efe37eece2d11": [
+      "2026-12-25T00:00:00Z",
+      "2026-12-25T00:00:00Z"
     ]
   },
   "removed": {
