@@ -100,7 +100,8 @@
         "ip_a88dbe752bdd1c44f2ec8d6d": "2026-12-25T04:38:10Z",
         "ip_e1853802c50efe37eece2d11": "2026-12-25T05:13:43Z",
         "ip_f64e46ff8b2e0826d5499d80": "2026-12-25T07:26:08Z",
-        "ip_48a8799d8a894a6ad24ec3e3": "2026-12-25T07:49:13Z"
+        "ip_48a8799d8a894a6ad24ec3e3": "2026-12-25T07:49:13Z",
+        "ip_1dc86a60093ce0333464e1be": "2026-12-25T11:03:47Z"
       }
     },
     "c5dab9ff3033b68c": {
@@ -2156,6 +2157,24 @@
       "id": "731e51874ae925fe",
       "created_at": "2026-12-25T10:46:42Z",
       "ip_hash": "ip_b375ee02d68e915f4fc7cf94"
+    },
+    "ef0010991c37364d": {
+      "stage_id": "93010313",
+      "author": "明日",
+      "note": "NO SP，OP 3.EN+10",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "ef0010991c37364d",
+      "delete_hash": "b2f87164c3c35a249ba37aa472da5e5f0269f5abcd6ded2a8a7a400aa9dc969a",
+      "name_owner": true,
+      "id": "ef0010991c37364d",
+      "created_at": "2026-12-25T11:03:44Z",
+      "ip_hash": "ip_cfa461e61df3dc503efee088"
     }
   },
   "by_ip": {
@@ -2311,6 +2330,7 @@
       "2026-12-25T00:00:00Z"
     ],
     "ip_cfa461e61df3dc503efee088": [
+      "2026-12-25T00:00:00Z",
       "2026-12-25T00:00:00Z"
     ],
     "ip_b375ee02d68e915f4fc7cf94": [
@@ -2370,6 +2390,7 @@
     "kidding": "e45060e052be6c6ccb9d5ab9da05c823191b169fe44c7179c9a01ceeacba4afc",
     "banana": "ddc799fd32b471258b42a8d9476719c9fd2ee6791bbd13f64144328e63e2270a",
     "kongjedk": "455e4abcf2e7490cbd6ad22fe3045aca5a61dd430ad0f7edbaf3405418e5a50a",
-    "milo": "2c1cb6fab7fe40dcf357fa445c76d6478050ac68485efdf4715aaea10cab99c3"
+    "milo": "2c1cb6fab7fe40dcf357fa445c76d6478050ac68485efdf4715aaea10cab99c3",
+    "明日": "b9734b933eb7ccf859317ff4cd96c4270a6b08cba3c0b89e3ba0db23721a73ed"
   }
 }
