@@ -510,21 +510,6 @@
       "id": "c65e2df9d6e49b65",
       "created_at": "2026-12-24T06:38:28Z"
     },
-    "f763177b7063fb03": {
-      "stage_id": "93010312",
-      "author": "Chinatsu",
-      "note": "100W次代 第2跟第3台 sp化 卡特爾sp",
-      "medals": 3,
-      "squad1": [],
-      "squad2": [],
-      "supporters": [],
-      "main_supporters": [],
-      "sub_supporters": [],
-      "reserves": [],
-      "panel": "f763177b7063fb03",
-      "id": "f763177b7063fb03",
-      "created_at": "2026-12-24T06:44:15Z"
-    },
     "88119ecb523841e0": {
       "stage_id": "93010308",
       "author": "Quistis",
@@ -2680,7 +2665,8 @@
     "7a02670d4831415a": "2026-12-25T20:57:26Z",
     "5aa5ffe7f3c324f9": "2026-12-26T01:20:27Z",
     "f2b0cea52bb9fd23": "2026-12-26T06:55:07Z",
-    "31a0bc3c130530fb": "2026-12-26T08:53:07Z"
+    "31a0bc3c130530fb": "2026-12-26T08:53:07Z",
+    "f763177b7063fb03": "2026-12-26T08:53:19Z"
   },
   "name_claims": {
     "js-": "0eab46004606ccf79fa6fb79a88bcf06f4f0798f83cacabab49e40bb77e44184",
@@ -2699,7 +2685,6 @@
     "旋風寺舞人": "b8a8ff185f7e8b1e0df05acbd6694a829edc5a22c2f473000d0ae70e5b189233",
     "kanna": "a32d789b90a745ebe6a91b8761f0868796aac989a30694ba769a56e28932fdf4",
     "2pm": "182ba3d9ac13164f15795f3eba0e523f8b7839cc62a7d00a05ebd755d226f8c8",
-    "chinatsu": "e1078e540778a7c61d1dc869d5f6b0e5db4a4be89d1c5937736ddb1e7f675535",
     "kidding": "e45060e052be6c6ccb9d5ab9da05c823191b169fe44c7179c9a01ceeacba4afc",
     "banana": "ddc799fd32b471258b42a8d9476719c9fd2ee6791bbd13f64144328e63e2270a",
     "kongjedk": "455e4abcf2e7490cbd6ad22fe3045aca5a61dd430ad0f7edbaf3405418e5a50a",
