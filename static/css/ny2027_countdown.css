@@ -92,38 +92,43 @@ html.ny2027-gate body > #detailModal.modal-overlay.active{
   overflow:hidden;
   pointer-events:none;
 }
-.ny27-hero-unit{
+/* Bounce on the wrapper, shadow on the image. Animating a filtered layer repaints the drop-shadow every frame. */
+.ny27-hero-float{
   position:absolute;
-  height:auto;
-  object-fit:contain;
-  filter:drop-shadow(0 10px 22px rgba(0,0,0,.42));
   animation:ny27-unit-float 7.4s ease-in-out infinite;
   will-change:transform;
 }
-.ny27-hero-unit--spec{
+.ny27-hero-float--spec{
   animation-duration:8.2s;
   animation-delay:-2.4s;
 }
-.ny27-hero-unit--ub{
+.ny27-hero-float--ub{
   animation-duration:7.8s;
   animation-delay:-4.6s;
+}
+.ny27-hero-unit{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 10px 22px rgba(0,0,0,.42));
 }
 @keyframes ny27-unit-float{
   0%,100%{transform:translate3d(0,0,0)}
   50%{transform:translate3d(0,-10px,0)}
 }
 /* Desktop matches gget.ggame.jp/newyear2027: large unit cropped on the left, smaller unit upper-right, larger unit lower-right. */
-.ny27-hero-unit--g{
+.ny27-hero-float--g{
   width:min(50.3vw,724px);
   left:-3.7vw;
   top:-5.2vh;
 }
-.ny27-hero-unit--spec{
+.ny27-hero-float--spec{
   width:min(28vw,400px);
   right:7vw;
   top:1.6vh;
 }
-.ny27-hero-unit--ub{
+.ny27-hero-float--ub{
   width:min(28vw,400px);
   right:-2vw;
   top:auto;
@@ -490,19 +495,19 @@ html.ny2027-gate.ny27-cal-open #ny2027Landing{
 
 /* Mobile matches the official SP hero: large unit across the top, then the other two along the lower edge. */
 @media (max-width:820px){
-  .ny27-hero-unit--g{
+  .ny27-hero-float--g{
     width:91vw;
     left:2.8vw;
     right:auto;
     top:-1.3vh;
   }
-  .ny27-hero-unit--spec{
+  .ny27-hero-float--spec{
     width:42vw;
     left:1.5vw;
     right:auto;
     top:47.5vh;
   }
-  .ny27-hero-unit--ub{
+  .ny27-hero-float--ub{
     width:42vw;
     left:auto;
     right:-3vw;
@@ -520,7 +525,7 @@ html.ny2027-gate.ny27-cal-open #ny2027Landing{
   .ny27-bg .ny27-video{
     transition:none;
   }
-  .ny27-hero-unit{
+  .ny27-hero-float{
     animation:none;
     will-change:auto;
   }

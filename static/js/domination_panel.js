@@ -184,37 +184,65 @@
     return dark / Math.max(1, total);
   }
 
+  function amberColumnClusters(col, need) {
+    var clusters = [];
+    var x;
+    for (x = 0; x < col.length; x++) {
+      if (col[x] < need) continue;
+      if (!clusters.length || x - clusters[clusters.length - 1][clusters[clusters.length - 1].length - 1] > 6) {
+        clusters.push([x]);
+      } else {
+        clusters[clusters.length - 1].push(x);
+      }
+    }
+    return clusters;
+  }
+
   function yellowFrame(data, w, h) {
     var col = new Int32Array(w);
-    var x, y, n;
+    var x, y, n, i, j, left, right, span, rowNeed, top, bot, score;
     for (y = 0; y < h; y++) {
       for (x = 0; x < w; x++) {
         if (amberAt(data, w, x, y)) col[x] += 1;
       }
     }
     var need = Math.max(36, Math.round(h * 0.42));
-    var left = -1;
-    var right = -1;
-    for (x = 0; x < w; x++) {
-      if (col[x] < need) continue;
-      if (left < 0) left = x;
-      right = x;
-    }
-    if (left < 0 || right - left < Math.round(w * 0.22)) return null;
-    var rowNeed = Math.max(24, Math.round((right - left) * 0.45));
-    var top = -1;
-    var bot = -1;
-    for (y = 0; y < h; y++) {
-      n = 0;
-      for (x = left; x <= right; x++) {
-        if (amberAt(data, w, x, y)) n += 1;
+    var clusters = amberColumnClusters(col, need);
+    if (clusters.length < 2) return null;
+    var wide = (w / Math.max(1, h)) > 1.55;
+    var minSpan = Math.round(w * 0.22);
+    var maxSpan = wide ? Math.round(w * 0.58) : w;
+    var best = null;
+    var bestScore = -1;
+    for (i = 0; i < clusters.length; i++) {
+      left = clusters[i][0];
+      if (wide && left < w * 0.35) continue;
+      for (j = i + 1; j < clusters.length; j++) {
+        right = clusters[j][clusters[j].length - 1];
+        span = right - left;
+        if (span < minSpan || span > maxSpan) continue;
+        rowNeed = Math.max(24, Math.round(span * 0.45));
+        top = -1;
+        bot = -1;
+        for (y = 0; y < h; y++) {
+          n = 0;
+          for (x = left; x <= right; x++) {
+            if (amberAt(data, w, x, y)) n += 1;
+          }
+          if (n < rowNeed) continue;
+          if (top < 0) top = y;
+          bot = y;
+        }
+        if (top < 0 || bot - top < Math.round(h * 0.42)) continue;
+        score = (bot - top) * span;
+        if (wide) score += left;
+        if (score > bestScore) {
+          bestScore = score;
+          best = { left: left, top: top, right: right, bot: bot };
+        }
       }
-      if (n < rowNeed) continue;
-      if (top < 0) top = y;
-      bot = y;
     }
-    if (top < 0 || bot - top < Math.round(h * 0.42)) return null;
-    return { left: left, top: top, right: right, bot: bot };
+    return best;
   }
 
   function findSortieFrame(shot) {
@@ -567,6 +595,39 @@
     };
   }
 
+  function looksBrightFormation(canvas) {
+    var w = canvas.width;
+    var h = canvas.height;
+    if (!panelLike(w, h)) return false;
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
+    var data = ctx.getImageData(0, 0, w, h).data;
+    var bright = 0;
+    var sat = 0;
+    var total = 0;
+    var x, y, i, r, g, b;
+    for (y = Math.floor(h * 0.18); y < Math.floor(h * 0.48); y += 2) {
+      for (x = Math.floor(w * 0.06); x < Math.floor(w * 0.94); x += 2) {
+        i = (y * w + x) * 4;
+        r = data[i];
+        g = data[i + 1];
+        b = data[i + 2];
+        if ((0.2126 * r + 0.7152 * g + 0.0722 * b) > 60) bright += 1;
+        sat += Math.max(r, g, b) - Math.min(r, g, b);
+        total += 1;
+      }
+    }
+    if (!total || (bright / total) < 0.35 || (sat / total) < 18) return false;
+    bright = 0;
+    total = 0;
+    for (y = Math.floor(h * 0.62); y < Math.floor(h * 0.92); y += 2) {
+      for (x = Math.floor(w * 0.04); x < Math.floor(w * 0.30); x += 2) {
+        if (lumAt(data, w, x, y) > 70) bright += 1;
+        total += 1;
+      }
+    }
+    return total > 0 && (bright / total) > 0.18;
+  }
+
   function looksCompleteSortie(canvas) {
     if (looksFramedSortie(canvas)) return true;
     if (looksCardSortie(canvas)) return true;
@@ -665,7 +726,9 @@
     c.height = Math.max(1, Math.round(box.h * scale));
     var ctx = c.getContext('2d');
     ctx.drawImage(img, box.x, box.y, box.w, box.h, 0, 0, c.width, c.height);
-    if (!looksUsedFormation(c) && !looksCompleteSortie(c)) throw new Error('panel_missing');
+    if (!looksUsedFormation(c) && !looksCompleteSortie(c) && !((box.sortie || box.exact) && looksBrightFormation(c))) {
+      throw new Error('panel_missing');
+    }
     return blobOf(c, 'image/webp', 0.84).then(function (webp) {
       if (usableBlob(webp, 'image/webp') && webp.size <= 90000) {
         return { blob: webp, width: c.width, height: c.height, type: 'image/webp' };
@@ -733,9 +796,11 @@
     return loadImage(file).then(function (img) {
       var shot = canvasOf(img);
       var boxes = [];
+      var framed = findSortieFrame(shot);
+      if (framed) boxes.push(framed);
       var exact = standardSortieBox(shot);
       if (exact) boxes.push(exact);
-      [findSortieFrame(shot), findSortieCards(shot), findSortie(shot), findPanel(shot)].forEach(function (box) {
+      [findSortieCards(shot), findSortie(shot), findPanel(shot)].forEach(function (box) {
         if (box) boxes.push(box);
       });
       if (!boxes.length) throw new Error('panel_missing');

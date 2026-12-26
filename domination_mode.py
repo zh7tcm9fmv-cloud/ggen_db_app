@@ -2155,7 +2155,24 @@ def _card_columns(im) -> List[float]:
     return best
 
 
+def _amber_column_clusters(col: List[int], need: int, gap: int = 6) -> List[List[int]]:
+    clusters: List[List[int]] = []
+    for x, n in enumerate(col):
+        if n < need:
+            continue
+        if not clusters or x - clusters[-1][-1] > gap:
+            clusters.append([x])
+        else:
+            clusters[-1].append(x)
+    return clusters
+
+
 def _yellow_frame(im):
+    """Find the yellow formation box. Pair tall amber sides instead of using the first and last amber column.
+
+    A red planet or other stage art on the left edge can look amber. Using the outermost
+    amber columns then stretches the box across the whole screenshot and the row check fails.
+    """
     w, h = im.size
     px = im.load()
     col = [0] * w
@@ -2164,32 +2181,45 @@ def _yellow_frame(im):
             if _amber(px[x, y]):
                 col[x] += 1
     need = max(36, int(round(h * 0.42)))
-    left = -1
-    right = -1
-    for x in range(w):
-        if col[x] < need:
-            continue
-        if left < 0:
-            left = x
-        right = x
-    if left < 0 or right - left < int(round(w * 0.22)):
+    clusters = _amber_column_clusters(col, need)
+    if len(clusters) < 2:
         return None
-    row_need = max(24, int(round((right - left) * 0.45)))
-    top = -1
-    bot = -1
-    for y in range(h):
-        n = 0
-        for x in range(left, right + 1):
-            if _amber(px[x, y]):
-                n += 1
-        if n < row_need:
+    wide = (w / float(h or 1)) > 1.55
+    min_span = int(round(w * 0.22))
+    max_span = int(round(w * 0.58)) if wide else w
+    best = None
+    best_score = -1.0
+    for i, left_c in enumerate(clusters):
+        left = left_c[0]
+        if wide and left < w * 0.35:
             continue
-        if top < 0:
-            top = y
-        bot = y
-    if top < 0 or bot - top < int(round(h * 0.42)):
-        return None
-    return left, top, right, bot
+        for right_c in clusters[i + 1:]:
+            right = right_c[-1]
+            span = right - left
+            if span < min_span or span > max_span:
+                continue
+            row_need = max(24, int(round(span * 0.45)))
+            top = -1
+            bot = -1
+            for y in range(h):
+                n = 0
+                for x in range(left, right + 1):
+                    if _amber(px[x, y]):
+                        n += 1
+                if n < row_need:
+                    continue
+                if top < 0:
+                    top = y
+                bot = y
+            if top < 0 or bot - top < int(round(h * 0.42)):
+                continue
+            score = float((bot - top) * span)
+            if wide:
+                score += float(left)
+            if score > best_score:
+                best_score = score
+                best = (left, top, right, bot)
+    return best
 
 
 def _panel_looks_framed_sortie(im) -> bool:
@@ -2409,6 +2439,41 @@ def _panel_looks_card_sortie(im) -> bool:
     return total > 0 and (bright / float(total)) > 0.18
 
 
+def _panel_looks_bright_formation(im) -> bool:
+    """Confirmed Sortie crop: bright unit cards and a supporter, independent of card-border color."""
+    try:
+        rgb = im.convert('RGB')
+    except Exception:
+        return False
+    w, h = rgb.size
+    if w < 160 or h < 180:
+        return False
+    ratio = w / float(h or 1)
+    if ratio < 0.45 or ratio > 1.45:
+        return False
+    px = rgb.load()
+    bright = 0
+    sat = 0
+    total = 0
+    for y in range(int(h * 0.18), int(h * 0.48), 2):
+        for x in range(int(w * 0.06), int(w * 0.94), 2):
+            r, g, b = px[x, y][:3]
+            if _lum_rgb((r, g, b)) > 60:
+                bright += 1
+            sat += max(r, g, b) - min(r, g, b)
+            total += 1
+    if total <= 0 or (bright / float(total)) < 0.35 or (sat / float(total)) < 18:
+        return False
+    bright = 0
+    total = 0
+    for y in range(int(h * 0.62), int(h * 0.92), 2):
+        for x in range(int(w * 0.04), int(w * 0.30), 2):
+            if _lum_rgb(px[x, y]) > 70:
+                bright += 1
+            total += 1
+    return total > 0 and (bright / float(total)) > 0.18
+
+
 def _panel_looks_complete_sortie(im) -> bool:
     """Sortie crop must show five unit cards and the supporter, not a cut-off edge."""
     try:
@@ -2422,7 +2487,9 @@ def _panel_looks_complete_sortie(im) -> bool:
     w, h = rgb.size
     if w < 160 or h < 180:
         return False
-    cols = _card_columns(rgb)
+    cols = [c for c in _card_columns(rgb) if 4 <= c <= (w - 5)]
+    if len(cols) < 5:
+        cols = _card_columns(rgb)
     if len(cols) < 5:
         return False
     gap = (cols[-1] - cols[0]) / float(len(cols) - 1)
@@ -2432,8 +2499,10 @@ def _panel_looks_complete_sortie(im) -> bool:
     px = rgb.load()
     sx0 = w
     sy1 = -1
-    for y in range(int(h * 0.58), h - 1, 2):
-        for x in range(0, int(w * 0.62), 2):
+    x0 = 4 if _amber(px[0, min(h - 1, int(h * 0.7))]) else 0
+    y1 = h - 3 if _amber(px[min(w - 1, int(w * 0.5)), h - 1]) else h - 1
+    for y in range(int(h * 0.58), y1, 2):
+        for x in range(x0, int(w * 0.62), 2):
             if not _amber(px[x, y]):
                 continue
             if x < sx0:
@@ -2492,6 +2561,36 @@ def _standard_sortie_crop(im):
     return rgb.crop((x, y, x + cw, y + ch))
 
 
+def _yellow_sortie_crop(im):
+    """Crop the drawn yellow formation box on a full Sortie screen."""
+    try:
+        rgb = im.convert('RGB')
+    except Exception:
+        return None
+    w, h = rgb.size
+    if w < 640 or h < 280:
+        return None
+    if (w / float(h or 1)) <= 1.55:
+        return None
+    frame = _yellow_frame(rgb)
+    if not frame:
+        return None
+    left, top, right, bot = frame
+    if left < w * 0.35:
+        return None
+    pad = 2
+    x = max(0, left - pad)
+    y = max(0, top - pad)
+    cw = min(w, right + pad + 1) - x
+    ch = min(h, bot + pad + 1) - y
+    if cw < 160 or ch < 180:
+        return None
+    ratio = cw / float(ch or 1)
+    if ratio < 0.45 or ratio > 1.45:
+        return None
+    return rgb.crop((x, y, x + cw, y + ch))
+
+
 def _normalize_panel_bytes(raw: bytes) -> Tuple[Optional[bytes], Optional[str]]:
     if not raw or len(raw) > _MAX_PANEL_UPLOAD_BYTES:
         return None, 'panel_too_large'
@@ -2501,7 +2600,10 @@ def _normalize_panel_bytes(raw: bytes) -> Tuple[Optional[bytes], Optional[str]]:
         im = Image.open(io.BytesIO(raw))
     except Exception:
         return None, 'panel_invalid'
-    cropped = _standard_sortie_crop(im)
+    cropped = _yellow_sortie_crop(im)
+    if cropped is None:
+        cropped = _standard_sortie_crop(im)
+    from_sortie = cropped is not None
     if cropped is not None:
         im = cropped
     w, h = im.size
@@ -2515,7 +2617,8 @@ def _normalize_panel_bytes(raw: bytes) -> Tuple[Optional[bytes], Optional[str]]:
     except Exception:
         return None, 'panel_invalid'
     if not _panel_looks_used_formation(im) and not _panel_looks_complete_sortie(im):
-        return None, 'panel_missing'
+        if not (from_sortie and _panel_looks_bright_formation(im)):
+            return None, 'panel_missing'
     if im.mode not in ('RGB', 'RGBA'):
         im = im.convert('RGB')
     elif im.mode == 'RGBA':
