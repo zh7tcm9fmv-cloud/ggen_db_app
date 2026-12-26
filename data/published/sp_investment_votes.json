@@ -21620,7 +21620,17 @@
     "ip_2a0866c01c2b382a88ee355101083152:character:1200000403:sp": "down",
     "ip_2a0866c01c2b382a88ee355101083152:character:1099000100:sp": "down",
     "ip_2a0866c01c2b382a88ee355101083152:character:1379000200:sp": "down",
-    "ip_2a0866c01c2b382a88ee355101083152:character:1375000300:sp": "down"
+    "ip_2a0866c01c2b382a88ee355101083152:character:1375000300:sp": "down",
+    "ip_2a0866c01c2b382a88ee355101083152:character:1055001000:sp": "down",
+    "ip_2a0866c01c2b382a88ee355101083152:character:1370004200:sp": "up",
+    "ip_2a0866c01c2b382a88ee355101083152:character:1029000100:sp": "up",
+    "ip_2a0866c01c2b382a88ee355101083152:character:1125001100:sp": "up",
+    "ip_2a0866c01c2b382a88ee355101083152:character:1029000701:sp": "down",
+    "ip_2a0866c01c2b382a88ee355101083152:character:1230002601:sp": "up",
+    "ip_2a0866c01c2b382a88ee355101083152:character:1217000701:sp": "up",
+    "ip_2a0866c01c2b382a88ee355101083152:character:1150000801:sp": "down",
+    "ip_2a0866c01c2b382a88ee355101083152:character:1007000200:sp": "down",
+    "ip_2a0866c01c2b382a88ee355101083152:character:1150000501:sp": "up"
   },
   "targets": {
     "unit:1155000700:sp": {
@@ -22036,7 +22046,7 @@
       "down": 2
     },
     "character:1125001100:sp": {
-      "up": 11,
+      "up": 12,
       "down": 2
     },
     "unit:1230000200:ssp": {
@@ -22248,7 +22258,7 @@
       "down": 4
     },
     "character:1370004200:sp": {
-      "up": 14,
+      "up": 15,
       "down": 2
     },
     "unit:1307000410:ssp": {
@@ -22569,7 +22579,7 @@
     },
     "character:1055001000:sp": {
       "up": 4,
-      "down": 3
+      "down": 4
     },
     "character:1210000401:sp": {
       "up": 11,
@@ -23352,7 +23362,7 @@
       "down": 5
     },
     "character:1230002601:sp": {
-      "up": 7,
+      "up": 8,
       "down": 1
     },
     "unit:1211000102:ssp": {
@@ -23440,7 +23450,7 @@
       "down": 5
     },
     "character:1150000501:sp": {
-      "up": 7,
+      "up": 8,
       "down": 1
     },
     "character:1230000301:sp": {
@@ -23453,7 +23463,7 @@
     },
     "character:1007000200:sp": {
       "up": 7,
-      "down": 8
+      "down": 9
     },
     "unit:1379000100:ssp": {
       "up": 4,
@@ -23729,7 +23739,7 @@
     },
     "character:1150000801:sp": {
       "up": 3,
-      "down": 3
+      "down": 4
     },
     "unit:1379000300:sp": {
       "up": 14,
@@ -32868,7 +32878,7 @@
       "down": 1
     },
     "character:1217000701:sp": {
-      "up": 3,
+      "up": 4,
       "down": 0
     },
     "unit:1217001800:ssp": {
@@ -32952,7 +32962,7 @@
       "down": 0
     },
     "character:1029000100:sp": {
-      "up": 3,
+      "up": 4,
       "down": 0
     },
     "character:1029000600:sp": {
@@ -33141,7 +33151,7 @@
     },
     "character:1029000701:sp": {
       "up": 2,
-      "down": 0
+      "down": 1
     },
     "character:1080003300:sp": {
       "up": 0,
