@@ -2291,6 +2291,53 @@ def _card_portrait(im, x: int, gap: float) -> bool:
     return total > 0 and (bright / float(total)) > 0.35 and (sat / float(total)) > 18
 
 
+def _region_portrait_detail(im, x0: int, y0: int, x1: int, y1: int) -> bool:
+    """Bright, saturated, and not a flat fill. Used for Sortie card and supporter crops."""
+    w, h = im.size
+    px = im.load()
+    x0 = max(0, min(w - 2, x0))
+    x1 = max(x0 + 2, min(w, x1))
+    y0 = max(0, min(h - 2, y0))
+    y1 = max(y0 + 2, min(h, y1))
+    bright = 0
+    sat = 0
+    edge = 0.0
+    total = 0
+    for y in range(y0, y1, 2):
+        for x in range(x0, x1, 2):
+            r, g, b = px[x, y][:3]
+            lum = _lum_rgb((r, g, b))
+            if lum > 60:
+                bright += 1
+            sat += max(r, g, b) - min(r, g, b)
+            if x + 2 < x1:
+                edge += abs(lum - _lum_rgb(px[x + 2, y][:3]))
+            total += 1
+    if total <= 0:
+        return False
+    return (bright / float(total)) > 0.35 and (sat / float(total)) > 18 and (edge / float(total)) > 4
+
+
+def _panel_looks_sortie_crop(im) -> bool:
+    """Already-cropped Sortie panel: five unit portraits and a supporter, no yellow guide required."""
+    try:
+        rgb = im.convert('RGB')
+    except Exception:
+        return False
+    w, h = rgb.size
+    if w < 160 or h < 180:
+        return False
+    ratio = w / float(h or 1)
+    if ratio < 0.7 or ratio > 1.45:
+        return False
+    for i in range(5):
+        x0 = int(w * (0.03 + i * 0.19))
+        x1 = int(w * (0.03 + i * 0.19 + 0.16))
+        if not _region_portrait_detail(rgb, x0, int(h * 0.16), x1, int(h * 0.46)):
+            return False
+    return _region_portrait_detail(rgb, int(w * 0.04), int(h * 0.62), int(w * 0.28), int(h * 0.90))
+
+
 def _sortie_card_columns(im) -> Optional[List[int]]:
     w, h = im.size
     peaks = _edge_peaks(im)
@@ -2533,7 +2580,7 @@ _SORTIE_CROP = (528, 62, 419, 327)
 
 
 def _standard_sortie_crop(im):
-    """Full Sortie screens share one frame. Crop the owner guideline box every time."""
+    """Full Sortie screens share one frame. Crop the formation box; yellow markup is not required."""
     try:
         rgb = im.convert('RGB')
     except Exception:
@@ -2591,6 +2638,103 @@ def _yellow_sortie_crop(im):
     return rgb.crop((x, y, x + cw, y + ch))
 
 
+def _vertical_edge_scores(im) -> List[float]:
+    w, h = im.size
+    px = im.load()
+    y0, y1 = int(h * 0.08), int(h * 0.92)
+    scores = [0.0] * w
+    for x in range(1, w - 1):
+        s = 0.0
+        for y in range(y0, y1):
+            s += abs(_lum_rgb(px[x + 1, y][:3]) - _lum_rgb(px[x - 1, y][:3]))
+        scores[x] = s
+    return scores
+
+
+def _horizontal_edge_scores(im, x0: int, x1: int) -> List[float]:
+    w, h = im.size
+    px = im.load()
+    scores = [0.0] * h
+    x0 = max(0, x0)
+    x1 = min(w, max(x0 + 1, x1))
+    for y in range(1, h - 1):
+        s = 0.0
+        for x in range(x0, x1):
+            s += abs(_lum_rgb(px[x, y + 1][:3]) - _lum_rgb(px[x, y - 1][:3]))
+        scores[y] = s
+    return scores
+
+
+def _best_score_index(scores: List[float], start: int, end: int) -> int:
+    best = start
+    for i in range(start, end + 1):
+        if scores[i] > scores[best]:
+            best = i
+    return best
+
+
+def _first_strong_index(scores: List[float], start: int, end: int, frac: float) -> int:
+    best = _best_score_index(scores, start, end)
+    need = scores[best] * frac
+    for i in range(start, end + 1):
+        if scores[i] >= need:
+            return i
+    return best
+
+
+def _last_strong_index(scores: List[float], start: int, end: int, frac: float) -> int:
+    best = _best_score_index(scores, start, end)
+    need = scores[best] * frac
+    for i in range(end, start - 1, -1):
+        if scores[i] >= need:
+            return i
+    return best
+
+
+def _used_formation_crop(im):
+    """Crop the dark Used Formation panel from a full stage screenshot."""
+    try:
+        rgb = im.convert('RGB')
+    except Exception:
+        return None
+    w, h = rgb.size
+    if w < 640 or h < 280:
+        return None
+    if (w / float(h or 1)) <= 1.55:
+        return None
+    vedges = _vertical_edge_scores(rgb)
+    left = _best_score_index(vedges, int(w * 0.46), int(w * 0.74))
+    right = _best_score_index(vedges, min(w - 3, left + int(w * 0.18)), w - 3)
+    if right - left < w * 0.18:
+        return None
+    hedges = _horizontal_edge_scores(rgb, left + 4, max(left + 5, right - 4))
+    top = _first_strong_index(hedges, int(h * 0.075), int(h * 0.28), 0.5)
+    bot = _last_strong_index(hedges, int(h * 0.62), h - 3, 0.5)
+    if bot - top < h * 0.42:
+        return None
+    hud_floor = int(h * 0.085)
+    recovered_title = False
+    if top > h * 0.13:
+        top = max(hud_floor, top - int(round((right - left) * 0.13)))
+        recovered_title = True
+    grow_x = min(10, max(4, int(round((right - left) * 0.016))))
+    grow_top = 2 if recovered_title else min(8, max(5, int(round((bot - top) * 0.016))))
+    grow_bot = min(8, max(4, int(round((bot - top) * 0.012))))
+    x = max(0, left - grow_x)
+    y = max(0, top - grow_top)
+    cw = min(w - x, (right - left) + grow_x * 2)
+    ch = min(h - y, (bot - top) + grow_top + grow_bot)
+    if cw < 160 or ch < 180:
+        return None
+    ratio = cw / float(ch or 1)
+    if ratio < 0.45 or ratio > 1.45:
+        return None
+    crop = rgb.crop((x, y, x + cw, y + ch))
+    if not _panel_looks_used_formation(crop):
+        return None
+    return crop
+
+
 def _normalize_panel_bytes(raw: bytes) -> Tuple[Optional[bytes], Optional[str]]:
     if not raw or len(raw) > _MAX_PANEL_UPLOAD_BYTES:
         return None, 'panel_too_large'
@@ -2600,10 +2744,13 @@ def _normalize_panel_bytes(raw: bytes) -> Tuple[Optional[bytes], Optional[str]]:
         im = Image.open(io.BytesIO(raw))
     except Exception:
         return None, 'panel_invalid'
-    cropped = _yellow_sortie_crop(im)
-    if cropped is None:
-        cropped = _standard_sortie_crop(im)
+    cropped = _standard_sortie_crop(im)
     from_sortie = cropped is not None
+    if cropped is None:
+        cropped = _used_formation_crop(im)
+    if cropped is None:
+        cropped = _yellow_sortie_crop(im)
+        from_sortie = cropped is not None
     if cropped is not None:
         im = cropped
     w, h = im.size
@@ -2616,7 +2763,11 @@ def _normalize_panel_bytes(raw: bytes) -> Tuple[Optional[bytes], Optional[str]]:
         im.load()
     except Exception:
         return None, 'panel_invalid'
-    if not _panel_looks_used_formation(im) and not _panel_looks_complete_sortie(im):
+    if (
+        not _panel_looks_used_formation(im)
+        and not _panel_looks_complete_sortie(im)
+        and not _panel_looks_sortie_crop(im)
+    ):
         if not (from_sortie and _panel_looks_bright_formation(im)):
             return None, 'panel_missing'
     if im.mode not in ('RGB', 'RGBA'):

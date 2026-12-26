@@ -595,6 +595,47 @@
     };
   }
 
+  function regionPortraitDetail(data, w, h, x0, y0, x1, y1) {
+    var bright = 0;
+    var sat = 0;
+    var edge = 0;
+    var total = 0;
+    var x, y, i, r, g, b, lum;
+    x0 = Math.max(0, Math.min(w - 2, x0));
+    x1 = Math.max(x0 + 2, Math.min(w, x1));
+    y0 = Math.max(0, Math.min(h - 2, y0));
+    y1 = Math.max(y0 + 2, Math.min(h, y1));
+    for (y = y0; y < y1; y += 2) {
+      for (x = x0; x < x1; x += 2) {
+        i = (y * w + x) * 4;
+        r = data[i];
+        g = data[i + 1];
+        b = data[i + 2];
+        lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        if (lum > 60) bright += 1;
+        sat += Math.max(r, g, b) - Math.min(r, g, b);
+        if (x + 2 < x1) edge += Math.abs(lum - lumAt(data, w, x + 2, y));
+        total += 1;
+      }
+    }
+    return total > 0 && (bright / total) > 0.35 && (sat / total) > 18 && (edge / total) > 4;
+  }
+
+  function looksSortieCrop(canvas) {
+    var w = canvas.width;
+    var h = canvas.height;
+    var ratio = w / Math.max(1, h);
+    var data, i, x0, x1;
+    if (w < 160 || h < 180 || ratio < 0.7 || ratio > 1.45) return false;
+    data = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+    for (i = 0; i < 5; i++) {
+      x0 = Math.floor(w * (0.03 + i * 0.19));
+      x1 = Math.floor(w * (0.03 + i * 0.19 + 0.16));
+      if (!regionPortraitDetail(data, w, h, x0, Math.floor(h * 0.16), x1, Math.floor(h * 0.46))) return false;
+    }
+    return regionPortraitDetail(data, w, h, Math.floor(w * 0.04), Math.floor(h * 0.62), Math.floor(w * 0.28), Math.floor(h * 0.90));
+  }
+
   function looksBrightFormation(canvas) {
     var w = canvas.width;
     var h = canvas.height;
@@ -726,7 +767,7 @@
     c.height = Math.max(1, Math.round(box.h * scale));
     var ctx = c.getContext('2d');
     ctx.drawImage(img, box.x, box.y, box.w, box.h, 0, 0, c.width, c.height);
-    if (!looksUsedFormation(c) && !looksCompleteSortie(c) && !((box.sortie || box.exact) && looksBrightFormation(c))) {
+    if (!looksUsedFormation(c) && !looksCompleteSortie(c) && !looksSortieCrop(c) && !((box.sortie || box.exact) && looksBrightFormation(c))) {
       throw new Error('panel_missing');
     }
     return blobOf(c, 'image/webp', 0.84).then(function (webp) {
@@ -796,13 +837,13 @@
     return loadImage(file).then(function (img) {
       var shot = canvasOf(img);
       var boxes = [];
-      var framed = findSortieFrame(shot);
-      if (framed) boxes.push(framed);
       var exact = standardSortieBox(shot);
       if (exact) boxes.push(exact);
       [findSortieCards(shot), findSortie(shot), findPanel(shot)].forEach(function (box) {
         if (box) boxes.push(box);
       });
+      var framed = findSortieFrame(shot);
+      if (framed) boxes.push(framed);
       if (!boxes.length) throw new Error('panel_missing');
       function tryBox(i) {
         if (i >= boxes.length) throw new Error('panel_missing');
