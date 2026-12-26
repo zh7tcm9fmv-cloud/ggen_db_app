@@ -450,10 +450,15 @@
     grid-column: 2;
     grid-row: 1;
   }
-  #panel-stages #stageSourceToggleWrap,
   #panel-stages #stageTowerWrap,
   #panel-stages #stageDiffWrap,
   #panel-stages #stageChallengeSeriesWrap {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  #panel-stages #stageSourceToggleWrap {
     grid-column: 1 / -1;
     width: 100%;
     max-width: 100%;
