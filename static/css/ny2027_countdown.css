@@ -85,9 +85,47 @@ html.ny2027-gate body > #detailModal.modal-overlay.active{
   pointer-events:none;
 }
 
+.ny27-hero-units{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  overflow:hidden;
+  pointer-events:none;
+}
+/* Units paint above the roadmap until the roadmap is hovered, then the schedule comes forward. */
+#ny2027Landing:has(.ny27-roadmap:hover) .ny27-hero-units,
+#ny2027Landing:has(.ny27-roadmap:focus-within) .ny27-hero-units{
+  z-index:1;
+}
+.ny27-hero-unit{
+  position:absolute;
+  height:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 10px 22px rgba(0,0,0,.42));
+}
+/* Same flanking roles as gget.ggame.jp/newyear2027: large left, smaller upper-right, larger lower-right. */
+.ny27-hero-unit--g{
+  width:min(42vw,460px);
+  left:max(-7vw,-72px);
+  top:10%;
+}
+.ny27-hero-unit--spec{
+  width:min(34vw,390px);
+  right:max(-2vw,-18px);
+  top:3%;
+}
+.ny27-hero-unit--ub{
+  width:min(32vw,360px);
+  right:max(-5vw,-48px);
+  bottom:6%;
+}
+#ny2027Landing.is-live .ny27-hero-units{
+  display:none;
+}
+
 .ny27-inner{
   position:relative;
-  z-index:1;
+  z-index:2;
   width:min(920px,94vw);
   display:flex;
   flex-direction:column;
@@ -423,6 +461,21 @@ html.ny2027-gate.ny27-cal-open #ny2027Landing{
   .ny27-logo{width:min(220px,52vw);max-height:12vh}
   .ny27-year{width:min(220px,54vw);max-height:9vh}
   .ny27-roadmap img{max-height:min(42dvh,42vh)}
+  .ny27-hero-unit--g{
+    width:min(46vw,210px);
+    left:-8vw;
+    top:2%;
+  }
+  .ny27-hero-unit--spec{
+    width:min(42vw,188px);
+    right:-4vw;
+    top:5%;
+  }
+  .ny27-hero-unit--ub{
+    width:min(42vw,190px);
+    right:-10vw;
+    bottom:1%;
+  }
 }
 
 /* Keep muted loop bg even under Reduce Motion — matching official landing; still = broken look on iPhone. */
