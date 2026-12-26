@@ -106,7 +106,8 @@
         "ip_1dc86a60093ce0333464e1be": "2026-12-25T11:03:47Z",
         "ip_e1853802c50efe37eece2d11": "2026-12-25T13:56:33Z",
         "ip_85b8a5bdd4fc65021ceb0c51": "2026-12-25T20:38:53Z",
-        "ip_9ef0401834cfaaead7390078": "2026-12-26T01:45:09Z"
+        "ip_9ef0401834cfaaead7390078": "2026-12-26T01:45:09Z",
+        "ip_bfbecefb706aa86ded3f93cf": "2026-12-26T07:02:42Z"
       }
     },
     "c5dab9ff3033b68c": {
@@ -2487,6 +2488,24 @@
       "id": "067e89d27d9c120a",
       "created_at": "2026-12-26T06:33:01Z",
       "ip_hash": "ip_e1853802c50efe37eece2d11"
+    },
+    "5860dc7062a70313": {
+      "stage_id": "93010308",
+      "author": "MAGATONMAN",
+      "note": "Unit SP: 1\nUnit SSP: 2\nEpyon fully upgraded\nCharacter SP: 5\nTallgeese II HP +8%, Others Atk +12%",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "5860dc7062a70313",
+      "delete_hash": "107aed96adf94fe452ee9f6a56534f119258609de2c6fdf4c92a93f72178ddeb",
+      "name_owner": true,
+      "id": "5860dc7062a70313",
+      "created_at": "2026-12-26T07:01:58Z",
+      "ip_hash": "ip_476ad8e36cc6a20263055e11"
     }
   },
   "by_ip": {
@@ -2638,6 +2657,9 @@
       "2026-12-25T00:00:00Z"
     ],
     "ip_93bae6bbdcf46acedd2c6860": [
+      "2026-12-26T00:00:00Z"
+    ],
+    "ip_476ad8e36cc6a20263055e11": [
       "2026-12-26T00:00:00Z"
     ]
   },
