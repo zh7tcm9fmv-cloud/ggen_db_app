@@ -28219,11 +28219,17 @@ def _dev_series_payload(series_id, lc):
             piece['bulk_materials'] = bulk
             piece['bulk_steps'] = steps
 
+        banner_id = str(
+            drow.get('BackgroundResourceId') or drow.get('backgroundResourceId') or ''
+        ).strip()
+        if banner_id and not banner_id.lower().endswith('.webp'):
+            banner_id += '.webp'
         diagrams.append({
             'id': did,
             'name': _resolve_development_diagram_name(did, lc) or did,
             'sort': safe_int(drow.get('SortOrder') or drow.get('sortOrder'), 0),
             'ultimate': bool(drow.get('IsUltimateDevelopmentDiagram') or drow.get('isUltimateDevelopmentDiagram')),
+            'tab_banner': _dev_development_asset(banner_id) if banner_id else '',
             'pieces': pieces_out,
             'routes': routes_out,
             'progress_rewards': _dev_diagram_progress_rewards(did, lc),
@@ -28696,7 +28702,7 @@ def api_develop_series_map(series_id):
     payload['lang'] = lc
     return jsonify_cacheable(
         payload,
-        f'dev_map_{sid}_{lc}_ui22_domination_name',
+        f'dev_map_{sid}_{lc}_ui23_tab_banner',
         public=True,
         max_age=3600,
         convert_images=True,

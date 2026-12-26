@@ -76,7 +76,7 @@
   function $(id) { return document.getElementById(id); }
 
   /* Bump when ogk_scale / payload shape changes — also keyed into mapCache. */
-  var DEV_API_SV = 'dev43';
+  var DEV_API_SV = 'dev44';
   /* Match app._ogk_compute_board_scale_from_disk — client remeasure so live
      never depends on stale/missing data/published/ogk_board_scales.json. */
   var OGK_ALPHA_THR = 24;
@@ -2238,9 +2238,16 @@
     if (!skipWarm) scheduleWarmSiblingBoards();
   }
 
+  function diagramUsesUltTab(diagram) {
+    if (diagram && diagram.ultimate) return true;
+    var banner = String((diagram && diagram.tab_banner) || '');
+    return banner.indexOf('tabbanner_05') >= 0;
+  }
+
   function diagramTabBannerUrl(diagram, ordinal) {
     var pack = ui() || {};
-    if (diagram && diagram.ultimate) {
+    if (diagram && diagram.tab_banner) return diagram.tab_banner;
+    if (diagramUsesUltTab(diagram)) {
       return pack.tab_banner_ult || '';
     }
     var list = pack.tab_banners || [];
@@ -2365,7 +2372,7 @@
     var normalOrd = 0;
     var factionCount = 0;
     diagrams.forEach(function (d) {
-      if (!(d && d.ultimate)) factionCount += 1;
+      if (!diagramUsesUltTab(d)) factionCount += 1;
     });
     /* In-game: multi-faction trees = words on every tab; single-faction = logo on
        the normal tab(s), words on Ultimate. */
@@ -2374,7 +2381,7 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'dev-diagram-tab' + (i === state.diagram ? ' is-active' : '');
-      if (d && d.ultimate) btn.classList.add('is-ult');
+      if (diagramUsesUltTab(d)) btn.classList.add('is-ult');
       btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-selected', i === state.diagram ? 'true' : 'false');
       btn.dataset.diagramIndex = String(i);
@@ -2383,7 +2390,7 @@
       /* Size from CSS (desktop 83 / mobile compact) — do not inline-lock height. */
       btn.style.width = '100%';
       btn.style.boxSizing = 'border-box';
-      var isUltTab = !!(d && d.ultimate);
+      var isUltTab = diagramUsesUltTab(d);
       var banner = preferImgUrl(diagramTabBannerUrl(d, isUltTab ? 0 : normalOrd));
       if (!isUltTab) normalOrd += 1;
       if (banner) {
