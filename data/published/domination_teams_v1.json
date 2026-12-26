@@ -2494,6 +2494,24 @@
       "id": "2712f2c591488de8",
       "created_at": "2026-12-26T09:19:24Z",
       "ip_hash": "ip_69d6bafb5f7750eeffaabaf2"
+    },
+    "d4ea9c39beb02ad1": {
+      "stage_id": "93010101",
+      "author": "乄月乄",
+      "note": "可參考影片\nhttps://youtu.be/fdLZ-fNGlHI?si=LR6RcEEAnjGzve10",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "d4ea9c39beb02ad1",
+      "delete_hash": "574307562937a62b20ee4897c788ef129d9ad05cdc9be9c774f5899a1e9a21b1",
+      "name_owner": true,
+      "id": "d4ea9c39beb02ad1",
+      "created_at": "2026-12-26T10:06:58Z",
+      "ip_hash": "ip_b4b2f4bc120bdaf4d81020a7"
     }
   },
   "by_ip": {
@@ -2520,6 +2538,7 @@
     ],
     "ip_b4b2f4bc120bdaf4d81020a7": [
       "2026-12-24T00:00:00Z",
+      "2026-12-26T00:00:00Z",
       "2026-12-26T00:00:00Z"
     ],
     "ip_69d6bafb5f7750eeffaabaf2": [
