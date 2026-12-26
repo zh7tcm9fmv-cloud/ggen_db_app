@@ -2378,6 +2378,24 @@
       "id": "5cfbc8c3a77621ef",
       "created_at": "2026-12-25T21:38:35Z",
       "ip_hash": "ip_7c86892432aeb7517d94361e"
+    },
+    "fafd035ee7dab1d0": {
+      "stage_id": "93010306",
+      "author": "小雲",
+      "note": "5號位SP",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "fafd035ee7dab1d0",
+      "delete_hash": "d0584f20b26fafa58e3b4315de07f091deb2baaec8365e986e47d6d42b366275",
+      "name_owner": false,
+      "id": "fafd035ee7dab1d0",
+      "created_at": "2026-12-26T03:49:51Z",
+      "ip_hash": "ip_e1853802c50efe37eece2d11"
     }
   },
   "by_ip": {
@@ -2507,7 +2525,8 @@
       "2026-12-24T00:00:00Z"
     ],
     "ip_e1853802c50efe37eece2d11": [
-      "2026-12-25T00:00:00Z"
+      "2026-12-25T00:00:00Z",
+      "2026-12-26T00:00:00Z"
     ],
     "ip_c561d58348a5dc1e6d057084": [
       "2026-12-25T00:00:00Z"
