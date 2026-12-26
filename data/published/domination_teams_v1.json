@@ -1499,7 +1499,10 @@
       "delete_hash": "9e28f156197f2f281d4bcc84b80ced68eceee16467a549b3d7baf81428869a05",
       "id": "03cd27f948f3f756",
       "created_at": "2026-12-24T17:21:20Z",
-      "ip_hash": "ip_3c1427a0377f6c9350641d12"
+      "ip_hash": "ip_3c1427a0377f6c9350641d12",
+      "likes": {
+        "ip_2ebc94e94cee955c7d1d96e7": "2026-12-26T01:55:55Z"
+      }
     },
     "af5e9787e402a070": {
       "stage_id": "93010311",
