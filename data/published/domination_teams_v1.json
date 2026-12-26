@@ -1610,23 +1610,6 @@
       "created_at": "2026-12-24T17:47:27Z",
       "ip_hash": "ip_30a7f19a881d38257d9fdf38"
     },
-    "31a0bc3c130530fb": {
-      "stage_id": "93010314",
-      "author": "Chinatsu",
-      "note": "300W secondv 4、5 sp",
-      "medals": 3,
-      "squad1": [],
-      "squad2": [],
-      "supporters": [],
-      "main_supporters": [],
-      "sub_supporters": [],
-      "reserves": [],
-      "panel": "31a0bc3c130530fb",
-      "delete_hash": "5f20b4ca23311eb7dfa77e0182894538c7b4e656677eff1d5d541d3e441b13a2",
-      "id": "31a0bc3c130530fb",
-      "created_at": "2026-12-24T18:08:53Z",
-      "ip_hash": "ip_9dee2ea31449328ba39aee72"
-    },
     "f8a2856b3d7af3d3": {
       "stage_id": "93010307",
       "author": "MafyM",
@@ -2696,7 +2679,8 @@
     "483aba8e92277316": "2026-12-25T15:55:17Z",
     "7a02670d4831415a": "2026-12-25T20:57:26Z",
     "5aa5ffe7f3c324f9": "2026-12-26T01:20:27Z",
-    "f2b0cea52bb9fd23": "2026-12-26T06:55:07Z"
+    "f2b0cea52bb9fd23": "2026-12-26T06:55:07Z",
+    "31a0bc3c130530fb": "2026-12-26T08:53:07Z"
   },
   "name_claims": {
     "js-": "0eab46004606ccf79fa6fb79a88bcf06f4f0798f83cacabab49e40bb77e44184",
