@@ -21653,6 +21653,7 @@
     "ip_de7b647478aebb20545222aa3adc8cd2:unit:1095004500:ssp": "up",
     "ip_de7b647478aebb20545222aa3adc8cd2:unit:1095000100:ssp": "up",
     "ip_de7b647478aebb20545222aa3adc8cd2:unit:1211001210:ssp": "up",
+    "ip_17a2de74e54bcbe44aa3edcc318e0638:unit:1370005700:ssp": "up",
     "ip_54159e2efbee29c13ba989b9a7e9b40e:unit:1029000100:sp": "up"
   },
   "targets": {
@@ -24813,7 +24814,7 @@
       "down": 10
     },
     "unit:1370005700:ssp": {
-      "up": 70,
+      "up": 71,
       "down": 11
     },
     "unit:1007001160:sp": {
