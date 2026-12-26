@@ -2267,7 +2267,10 @@
       "name_owner": true,
       "id": "b21f53f73f73f8c3",
       "created_at": "2026-12-25T16:34:20Z",
-      "ip_hash": "ip_69d6bafb5f7750eeffaabaf2"
+      "ip_hash": "ip_69d6bafb5f7750eeffaabaf2",
+      "likes": {
+        "ip_4d0af82c8753f3852cfbcf71": "2026-12-26T06:47:25Z"
+      }
     },
     "d2bd01030ba4f6ee": {
       "stage_id": "93010307",
