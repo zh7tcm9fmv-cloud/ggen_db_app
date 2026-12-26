@@ -2810,6 +2810,24 @@
       "id": "6edde4982150b5c9",
       "created_at": "2026-12-26T17:18:03Z",
       "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
+    },
+    "adeb8aab54aa1926": {
+      "stage_id": "93010309",
+      "author": "OrigPostChk",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "adeb8aab54aa1926",
+      "delete_hash": "561e4ae102e3e5a3513d19017138f35a33431c64754eb18f4bbd24aae71648d1",
+      "name_owner": true,
+      "id": "adeb8aab54aa1926",
+      "created_at": "2026-12-26T17:20:04Z",
+      "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
     }
   },
   "by_ip": {
@@ -2817,6 +2835,8 @@
       "2026-12-23T00:00:00Z",
       "2026-12-24T00:00:00Z",
       "2026-12-25T00:00:00Z",
+      "2026-12-26T00:00:00Z",
+      "2026-12-26T00:00:00Z",
       "2026-12-26T00:00:00Z",
       "2026-12-26T00:00:00Z",
       "2026-12-26T00:00:00Z",
@@ -3028,7 +3048,8 @@
     "dac17baeae294b6e": "2026-12-26T17:18:02Z",
     "29eb934cecddc0df": "2026-12-26T17:18:07Z",
     "b361ec66a310afe2": "2026-12-26T17:19:56Z",
-    "8fa784def57e0cca": "2026-12-26T17:20:02Z"
+    "8fa784def57e0cca": "2026-12-26T17:20:02Z",
+    "fb29fd568f9bfe2c": "2026-12-26T17:20:10Z"
   },
   "name_claims": {
     "js-": "0eab46004606ccf79fa6fb79a88bcf06f4f0798f83cacabab49e40bb77e44184",
@@ -3058,6 +3079,7 @@
     "cropchk02a": "334156042f75593621e9f0750a65275a542fa3b05a4f32a784a484a1d9b0891e",
     "cropchk04a": "50e2062c0bf1c7ab4bad6dbe87f7ef3913eaac177ac6a7c7f445de40215872ca",
     "cropchk06a": "91844289f95e0219ea2a20b129313daa4111cf203c7220d41b06329aa58f711a",
-    "cropchk08a": "7a54a6faebaa24dbde285af43c2aef4e22aa02b78791ceb37a5195f5cad08721"
+    "cropchk08a": "7a54a6faebaa24dbde285af43c2aef4e22aa02b78791ceb37a5195f5cad08721",
+    "origpostchk": "ae3e6b06ddff5ab8fbf40fb488ff945882a0ca65884c86150236cd429db22644"
   }
 }
