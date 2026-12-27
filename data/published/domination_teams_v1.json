@@ -2875,6 +2875,24 @@
       "id": "4757869e7ba1a56c",
       "created_at": "2026-12-27T06:01:31Z",
       "ip_hash": "ip_a824d1c74a97b7249622391e"
+    },
+    "37d7aa753f5397fe": {
+      "stage_id": "93010304",
+      "author": "milo",
+      "note": "一、二號位雙援攻降防；二號位駕駛要有搖擺閃避，三號位高輸出，第二回合前要收掉援防小兵；四、五號位map先手削兩側援攻小兵血量，敵方第一回合時可以反擊收掉即可",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "37d7aa753f5397fe",
+      "delete_hash": "fa85c5c0ee050865e7c18f8e44f6d7f2d4ab95c034ecbc6566bd85c8ae5dd0e5",
+      "name_owner": true,
+      "id": "37d7aa753f5397fe",
+      "created_at": "2026-12-27T06:15:33Z",
+      "ip_hash": "ip_6249906741dabb42b2367af6"
     }
   },
   "by_ip": {
@@ -3040,8 +3058,9 @@
       "2026-12-26T00:00:00Z"
     ],
     "ip_a824d1c74a97b7249622391e": [
-      "2026-12-27T00:00:00Z",
-      "2026-12-27T00:00:00Z",
+      "2026-12-27T00:00:00Z"
+    ],
+    "ip_6249906741dabb42b2367af6": [
       "2026-12-27T00:00:00Z"
     ]
   },
