@@ -2857,6 +2857,24 @@
       "id": "de4641d186daf687",
       "created_at": "2026-12-27T05:40:15Z",
       "ip_hash": "ip_a824d1c74a97b7249622391e"
+    },
+    "4757869e7ba1a56c": {
+      "stage_id": "93010315",
+      "author": "milo",
+      "note": "免費戰艦，四號位SSP SSR蛋池次代必要，負責扛左半小兵，五號位0突再生主輸出",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "4757869e7ba1a56c",
+      "delete_hash": "ba548da169c60b9b12e53a5651a639ee53120eab787d7f9ac5e5919bedeb8ae1",
+      "name_owner": true,
+      "id": "4757869e7ba1a56c",
+      "created_at": "2026-12-27T06:01:31Z",
+      "ip_hash": "ip_a824d1c74a97b7249622391e"
     }
   },
   "by_ip": {
@@ -3022,6 +3040,7 @@
       "2026-12-26T00:00:00Z"
     ],
     "ip_a824d1c74a97b7249622391e": [
+      "2026-12-27T00:00:00Z",
       "2026-12-27T00:00:00Z",
       "2026-12-27T00:00:00Z"
     ]
