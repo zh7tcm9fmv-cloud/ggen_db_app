@@ -21785,7 +21785,8 @@
     "ip_0b243b9ced9fd7b0a6b4edf2989a61e2:unit:1125004800:sp": "up",
     "ip_0b243b9ced9fd7b0a6b4edf2989a61e2:unit:1144000400:sp": "up",
     "ip_0b243b9ced9fd7b0a6b4edf2989a61e2:unit:1211001210:sp": "up",
-    "ip_0b243b9ced9fd7b0a6b4edf2989a61e2:unit:1125000200:sp": "up"
+    "ip_0b243b9ced9fd7b0a6b4edf2989a61e2:unit:1125000200:sp": "up",
+    "ip_ba1e81b3b77b25072dc48e352f254fe8:unit:1175002100:ssp": "down"
   },
   "targets": {
     "unit:1155000700:sp": {
@@ -32442,7 +32443,7 @@
     },
     "unit:1175002100:ssp": {
       "up": 38,
-      "down": 2
+      "down": 3
     },
     "unit:1175001900:ssp": {
       "up": 60,
