@@ -3296,6 +3296,24 @@
       "id": "ea842de8531f989a",
       "created_at": "2026-12-27T17:32:13Z",
       "ip_hash": "ip_6249906741dabb42b2367af6"
+    },
+    "05ab0192a9a5da8d": {
+      "stage_id": "93010306",
+      "author": "milo",
+      "note": "一號位5射程輸出、有map砲佳，二、三號位單援防，四號位強輸出，五號位雙援防+副輸出，反擊要能收掉小兵",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "05ab0192a9a5da8d",
+      "delete_hash": "dd09f2e082475463061cc5fa1d4fc4e3a30ea031cf43f8a44282433b95d9f76d",
+      "name_owner": true,
+      "id": "05ab0192a9a5da8d",
+      "created_at": "2026-12-27T18:22:36Z",
+      "ip_hash": "ip_6249906741dabb42b2367af6"
     }
   },
   "by_ip": {
@@ -3467,6 +3485,7 @@
       "2026-12-27T00:00:00Z"
     ],
     "ip_6249906741dabb42b2367af6": [
+      "2026-12-27T00:00:00Z",
       "2026-12-27T00:00:00Z",
       "2026-12-27T00:00:00Z"
     ],
