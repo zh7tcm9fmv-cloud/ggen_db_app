@@ -1998,24 +1998,6 @@
       "created_at": "2026-12-25T07:59:58Z",
       "ip_hash": "ip_9c277973d37ae881a3f3c957"
     },
-    "751a32af6c4b3814": {
-      "stage_id": "93010306",
-      "author": "milo",
-      "note": "三號位海牛武裝只有EX3級",
-      "medals": 3,
-      "squad1": [],
-      "squad2": [],
-      "supporters": [],
-      "main_supporters": [],
-      "sub_supporters": [],
-      "reserves": [],
-      "panel": "751a32af6c4b3814",
-      "delete_hash": "7eacaa41b532f86700faf0b3f9881440de4295d7c87ee20949b84097ecc6d340",
-      "name_owner": true,
-      "id": "751a32af6c4b3814",
-      "created_at": "2026-12-25T08:12:40Z",
-      "ip_hash": "ip_9c277973d37ae881a3f3c957"
-    },
     "0245b7f653ad3771": {
       "stage_id": "93010308",
       "author": "milo",
@@ -3570,7 +3552,8 @@
     "adeb8aab54aa1926": "2026-12-26T17:41:48Z",
     "9ccef021dccf9b77": "2026-12-26T17:41:50Z",
     "416cd9aa499e63e6": "2026-12-27T10:49:30Z",
-    "da11401d63f2cf45": "2026-12-27T15:18:28Z"
+    "da11401d63f2cf45": "2026-12-27T15:18:28Z",
+    "751a32af6c4b3814": "2026-12-27T18:19:35Z"
   },
   "name_claims": {
     "js-": "0eab46004606ccf79fa6fb79a88bcf06f4f0798f83cacabab49e40bb77e44184",
