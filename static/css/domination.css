@@ -293,6 +293,19 @@ body.dom-map-popup-open{overflow:hidden}
 .dom-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .dom-chip{border:1px solid var(--border-color);border-radius:999px;padding:3px 10px;color:var(--text-secondary);font-size:.82rem}
 .dom-restrict{margin:8px 0 0;padding-left:18px;color:var(--text-secondary)}
+.dom-forces{margin-top:12px}
+.dom-force-wave{margin:0 0 6px;color:var(--text-secondary);font-size:.82rem}
+.dom-force-block + .dom-force-block{margin-top:10px}
+.dom-force-label{margin:0 0 6px;color:var(--text-secondary);font-size:.82rem}
+.dom-force-list{display:flex;flex-wrap:wrap;gap:8px}
+.dom-force-unit{width:78px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.dom-force-unit[data-npc-id]{cursor:pointer}
+.dom-force-pilot{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--text-muted);font-size:10px;line-height:1.2;max-height:2.4em}
+.dom-force-unit img{display:block;width:48px;height:48px;object-fit:cover;border-radius:4px;background:#0b1220}
+.dom-force-unit--enemy img{box-shadow:0 0 0 1px #e15b5b}
+.dom-force-unit--guest img,.dom-force-unit--friendly img{box-shadow:0 0 0 1px var(--accent-cyan)}
+.dom-force-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--text-secondary);font-size:11px;line-height:1.2;max-height:2.4em}
+.dom-force-count{color:var(--text-primary);font-size:11px;line-height:1}
 .dom-eval{margin:8px 0 0;padding:0;list-style:none;color:var(--text-secondary)}
 .dom-eval li{display:flex;align-items:center;gap:8px;margin:0 0 4px}
 .dom-eval-medal{width:18px;height:18px;object-fit:contain;flex:0 0 auto;display:block}

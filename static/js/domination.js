@@ -1639,6 +1639,13 @@
       });
       html += '</div>';
     }
+    html += '<div class="dom-facts">';
+    html += '<span class="dom-chip">' + esc(labels.squad1 || 'Squad 1') + ' · ' + esc(String(Number(st.sortie_count || 0) || 0)) + '</span>';
+    if (Number(st.squad2_count || 0) > 0) {
+      html += '<span class="dom-chip">' + esc(labels.squad2 || 'Squad 2') + ' · ' + esc(String(Number(st.squad2_count || 0))) + '</span>';
+    }
+    html += '</div>';
+    html += '<div id="domStageForces" class="dom-forces"></div>';
     html += '</div>';
     html += '<div class="dom-detail-map" id="domStageMapAnchor"></div>';
     html += '</div>';
@@ -1885,14 +1892,13 @@
     if (global.S && global.S.stageMapExpanded && global.S.currentDetailData && global.S.currentDetailData._dominationMapReturn) {
       state.mapExpanded = true;
     }
+    armStageNpcHoverData(pay);
+    paintStageForcesFromMap(pay);
+    bindStageForceHover();
     if (!state.mapExpanded) {
       setStageMapPopupOpen(false);
       armStageMapHostIds(false);
-      if (global.S && global.S.currentDetailData && global.S.currentDetailData._dominationMapReturn) {
-        global.S.currentDetailData = null;
-        global.S.currentDetailType = null;
-        global.S.stageMapExpanded = false;
-      }
+      if (global.S) global.S.stageMapExpanded = false;
       return;
     }
     setStageMapPopupOpen(true);
@@ -1918,6 +1924,144 @@
     if (global.S && global.S.stageMapExpanded && typeof global.fitStageMapToUnits === 'function') {
       setTimeout(function () { global.fitStageMapToUnits(true); }, 80);
     }
+  }
+
+  function forceLabel(side, labels) {
+    if (side === 'guest') return (labels && labels.guest_forces) || 'Guest Forces';
+    if (side === 'friendly') return (labels && labels.friendly_forces) || 'Friendly Forces';
+    return (labels && labels.enemy_forces) || 'Enemy Forces';
+  }
+
+  function armStageNpcHoverData(pay) {
+    if (!pay || !global.S) return;
+    pay._dominationMapReturn = true;
+    global.S.currentDetailData = pay;
+    global.S.currentDetailType = 'stage';
+  }
+
+  function bindStageForceHover() {
+    try { if (typeof global.wireStageMapNpcClicks === 'function') global.wireStageMapNpcClicks(); } catch (_) {}
+    try { if (typeof global.ensureStageMapNpcHoverBound === 'function') global.ensureStageMapNpcHoverBound(); } catch (_) {}
+    if (state._forceHoverScroll) return;
+    state._forceHoverScroll = true;
+    window.addEventListener('scroll', function () {
+      var pop = document.getElementById('stageNpcHoverPop');
+      if (pop && pop.classList.contains('is-sticky')) return;
+      try { if (typeof global.hideStageNpcHoverPop === 'function') global.hideStageNpcHoverPop(); } catch (_) {}
+    }, { passive: true });
+  }
+
+  function forceGroupsFromPayload(pay) {
+    var list = (pay && pay.npc_details) || [];
+    var order = ['enemy', 'guest', 'friendly'];
+    var grouped = { enemy: {}, guest: {}, friendly: {} };
+    var seen = { enemy: [], guest: [], friendly: [] };
+    list.forEach(function (n, idx) {
+      if (!n || n.is_initially_placed === false) return;
+      var side = String(n.side || '');
+      if (!grouped[side]) return;
+      var unit = n.unit || {};
+      var character = n.character || {};
+      var uid = String(unit.id || '');
+      if (!uid || uid === '0') return;
+      var cid = String(character.id || '');
+      var key = uid + ':' + cid;
+      if (!grouped[side][key]) {
+        grouped[side][key] = {
+          id: uid,
+          name: unit.name || '',
+          character_name: character.name || '',
+          thumb: unit.thum || unit.portrait || '',
+          count: 0,
+          npc_id: n.npc_id,
+          detail_idx: idx
+        };
+        seen[side].push(key);
+      }
+      grouped[side][key].count += 1;
+    });
+    var groups = [];
+    order.forEach(function (side) {
+      var units = seen[side].map(function (key) { return grouped[side][key]; });
+      if (units.length) groups.push({ side: side, units: units });
+    });
+    return groups;
+  }
+
+  function paintStageForcesFromMap(pay) {
+    var host = document.getElementById('domStageForces');
+    if (!host || !pay) return;
+    var groups = forceGroupsFromPayload(pay);
+    if (!groups.length) return;
+    var st = (state.detail && state.detail.stage) || null;
+    var labels = (state.data && state.data.labels) || {};
+    var wave = 0;
+    if (st && st.kind === 'hq') {
+      (st.waves || []).forEach(function (w) {
+        if (String(w.stage_id || '') === String(pay.id || state.mapStageId || '')) wave = Number(w.wave || 0);
+      });
+    }
+    paintStageForceGroups(st, labels, groups, wave);
+  }
+
+  function stageForceRow(st) {
+    var rows = (st && st.forces) || [];
+    if (!rows.length) return null;
+    var id = String(state.mapStageId || '');
+    for (var i = 0; i < rows.length; i++) {
+      if (String((rows[i] && rows[i].stage_id) || '') === id) return rows[i];
+    }
+    return rows[0];
+  }
+
+  function paintStageForces(st, labels) {
+    var host = document.getElementById('domStageForces');
+    if (!host) return;
+    var row = stageForceRow(st);
+    if (!row || !(row.groups || []).length) {
+      host.innerHTML = '';
+      return;
+    }
+    paintStageForceGroups(st, labels, row.groups || [], row.wave);
+  }
+
+  function paintStageForceGroups(st, labels, groups, wave) {
+    var host = document.getElementById('domStageForces');
+    if (!host) return;
+    if (!groups || !groups.length) {
+      host.innerHTML = '';
+      return;
+    }
+    var html = '';
+    if (st && st.kind === 'hq' && wave) {
+      html += '<div class="dom-force-wave">' + esc((labels && labels.wave) || 'Wave') + ' ' + esc(wave) + '</div>';
+    }
+    (groups || []).forEach(function (group) {
+      var units = (group && group.units) || [];
+      if (!units.length) return;
+      var side = String((group && group.side) || 'enemy');
+      html += '<div class="dom-force-block"><div class="dom-force-label">' + esc(forceLabel(side, labels)) + '</div><div class="dom-force-list">';
+      units.forEach(function (unit) {
+        var name = (unit && unit.name) || '';
+        var pilot = (unit && unit.character_name) || '';
+        var count = Number((unit && unit.count) || 0);
+        var npcId = unit && unit.npc_id != null ? String(unit.npc_id) : '';
+        var title = pilot ? (name + ' · ' + pilot) : name;
+        html += '<div class="dom-force-unit dom-force-unit--' + esc(side) + (npcId ? ' npc-clickable' : '') + '" title="' + esc(title) + '"';
+        if (npcId) {
+          html += ' data-npc-id="' + esc(npcId) + '" data-npc-map-npc-id="' + esc(npcId) + '" data-npc-map-unit-id="' + esc(String(unit.id || '')) + '"';
+          if (unit.detail_idx != null) html += ' data-npc-map-detail="' + esc(String(unit.detail_idx)) + '" data-npc-idx="' + esc(String(unit.detail_idx)) + '"';
+        }
+        html += '>';
+        if (unit && unit.thumb) html += thumbHtml(unit.thumb, name);
+        html += '<span class="dom-force-name">' + esc(name) + '</span>';
+        if (pilot) html += '<span class="dom-force-pilot">' + esc(pilot) + '</span>';
+        if (count > 1) html += '<span class="dom-force-count">×' + esc(String(count)) + '</span>';
+        html += '</div>';
+      });
+      html += '</div></div>';
+    });
+    host.innerHTML = html;
   }
 
   function paintStageMapWaves(st, labels) {
@@ -1950,6 +2094,7 @@
             global.S.stageMapEscapeLayerVisible = false;
           }
           paintStageMapWaves(st, labels);
+          paintStageForces(st, labels);
           loadStageMapPayload(id);
         });
       }
@@ -2008,6 +2153,7 @@
     if (!state.mapStageId || ids.indexOf(String(state.mapStageId)) < 0) state.mapStageId = ids[0];
     panel.hidden = false;
     paintStageMapWaves(st, labels || {});
+    paintStageForces(st, labels || {});
     var cached = state.mapPayloads && state.mapPayloads[state.mapStageId];
     if (cached) {
       remountStageMap();

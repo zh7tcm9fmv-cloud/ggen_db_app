@@ -249,6 +249,105 @@ def _domination_map_view(stage_id: str) -> Dict[str, Any]:
     }
 
 
+# Force names from m_help 170300000001061021.
+_FORCE_LABELS = {
+    'EN': {'enemy_forces': 'Enemy Forces', 'guest_forces': 'Guest Forces', 'friendly_forces': 'Friendly Forces'},
+    'JA': {'enemy_forces': '敵軍', 'guest_forces': 'ゲスト軍', 'friendly_forces': '友軍'},
+    'TW': {'enemy_forces': '敵軍', 'guest_forces': '客座軍', 'friendly_forces': '友軍'},
+    'HK': {'enemy_forces': '敵軍', 'guest_forces': '客座軍', 'friendly_forces': '友軍'},
+    'HR': {'enemy_forces': '적군', 'guest_forces': '게스트군', 'friendly_forces': '우군'},
+}
+
+
+def _force_labels(lc: str) -> Dict[str, str]:
+    key = str(lc or 'EN').strip().upper()
+    if key == 'JP':
+        key = 'JA'
+    if key == 'KR':
+        key = 'HR'
+    return dict(_FORCE_LABELS.get(key) or _FORCE_LABELS['EN'])
+
+
+def _stage_force_groups(stage_id: str, lc: str) -> List[Dict[str, Any]]:
+    """Unique initially placed enemy / guest / friendly units on one battle map."""
+    ggen = _app()
+    sid = _nid(stage_id)
+    mse = (getattr(ggen, 'map_stage_lookup', None) or {}).get(sid) or {}
+    msid = _nid(mse.get('map_stage_id'))
+    if msid == '0':
+        return []
+    ld = {}
+    try:
+        ld = ggen.get_lang_data(lc) or {}
+    except Exception:
+        ld = {}
+    order = ('enemy', 'guest', 'friendly')
+    grouped: Dict[str, Dict[str, Dict[str, Any]]] = {side: {} for side in order}
+    seen: Dict[str, List[str]] = {side: [] for side in order}
+    for npc in (getattr(ggen, 'map_npc_by_map_stage', None) or {}).get(msid, []) or []:
+        if not isinstance(npc, dict) or not npc.get('is_initially_placed', True):
+            continue
+        side_ty = _nid(npc.get('battle_side_type') or '2')
+        if side_ty == '1':
+            side = 'guest'
+        elif side_ty == '4':
+            side = 'friendly'
+        else:
+            side = 'enemy'
+        try:
+            rows = ggen._resolve_map_npc_unit_rows(npc.get('id')) or []
+        except Exception:
+            rows = []
+        if not rows:
+            continue
+        uid = _nid(rows[0].get('unit_id'))
+        if not uid or uid == '0':
+            continue
+        bucket = grouped[side]
+        if uid not in bucket:
+            info = (getattr(ggen, 'unit_info_map', None) or {}).get(uid) or {}
+            thumb = ''
+            try:
+                thumb = ggen.find_list_thumb(info.get('resource_ids') or [], uid, 'images/unit_portraits') or ''
+            except Exception:
+                thumb = ''
+            bucket[uid] = {
+                'id': uid,
+                'name': ggen._wn_unit_name(uid, ld),
+                'thumb': _public_img(thumb) if thumb else '',
+                'count': 0,
+            }
+            seen[side].append(uid)
+        bucket[uid]['count'] += 1
+    out = []
+    for side in order:
+        units = [grouped[side][uid] for uid in seen[side]]
+        if units:
+            out.append({'side': side, 'units': units})
+    return out
+
+
+def _attach_stage_forces(stage: Dict[str, Any], lc: str) -> Dict[str, Any]:
+    out = dict(stage or {})
+    rows = []
+    if out.get('kind') == 'hq':
+        for wave in out.get('waves') or []:
+            wid = _nid(wave.get('stage_id'))
+            groups = _stage_force_groups(wid, lc)
+            if groups:
+                rows.append({
+                    'stage_id': wid,
+                    'wave': ggen_safe_int(wave.get('wave'), 0),
+                    'groups': groups,
+                })
+    else:
+        groups = _stage_force_groups(out.get('id'), lc)
+        if groups:
+            rows.append({'stage_id': _nid(out.get('id')), 'wave': 0, 'groups': groups})
+    out['forces'] = rows
+    return out
+
+
 def _attach_stage_maps(stage: Dict[str, Any]) -> Dict[str, Any]:
     out = dict(stage or {})
     maps = []
@@ -612,6 +711,7 @@ def build_catalog(lc: str) -> Dict[str, Any]:
             **form,
             **(_FORMATION_LIST_LABELS.get(str(lc or 'EN').upper()) or _FORMATION_LIST_LABELS['EN']),
             **_panel_labels(lc),
+            **_force_labels(lc),
             'panel_reference': _panel_reference_url(),
             'panel_sortie_reference': _sortie_reference_url(),
             'boss_panel_refs': _boss_reference_urls(),
@@ -3357,7 +3457,7 @@ def register_domination(flask_app):
             if not found:
                 return jsonify({'error': 'not_found'}), 404
             found = dict(found)
-            found['stage'] = dict(found.get('stage') or {})
+            found['stage'] = _attach_stage_forces(dict(found.get('stage') or {}), lc)
             ip = None
             try:
                 ip = ggen._bt_vote_request_ip()

@@ -14001,7 +14001,7 @@ function _stageNpcHoverCanUse(){
 function _stageNpcHoverIsCoarse(){
   try{return !!(window.matchMedia&&window.matchMedia('(hover: none), (pointer: coarse)').matches)}catch(_){return false}
 }
-const _STAGE_MAP_NPC_HOVER_SEL='#stageMapGridWrap .map-cell.npc-clickable, #stageMapGridWrap .stage-map-parent-slot.npc-clickable, #stageMapGridWrap .stage-map-escape-unit.npc-clickable';
+const _STAGE_MAP_NPC_HOVER_SEL='#stageMapGridWrap .map-cell.npc-clickable, #stageMapGridWrap .stage-map-parent-slot.npc-clickable, #stageMapGridWrap .stage-map-escape-unit.npc-clickable, #domStageForces .dom-force-unit[data-npc-id]';
 function _stageNpcHoverNameOf(x){
   if(x==null)return'';
   if(typeof x==='string')return x.trim();
@@ -14342,6 +14342,7 @@ function _bindStageMapNpcHoverRoot(dm){
 function ensureStageMapNpcHoverBound(){
   _bindStageMapNpcHoverRoot(document.getElementById('detailModal'));
   _bindStageMapNpcHoverRoot(document.getElementById('domStageMapPanel'));
+  _bindStageMapNpcHoverRoot(document.getElementById('dominationRoot'));
   const mapWrapHost=document.getElementById('detailStageMapContainer');
   if(mapWrapHost&&mapWrapHost.dataset.npcHoverScrollBound!=='1'){
     mapWrapHost.dataset.npcHoverScrollBound='1';
@@ -15052,6 +15053,7 @@ function wireStageMapNpcClicks(){
 ensureStageMapNpcHoverBound();
 _wireStageMapNpcClicksOn(document.getElementById('detailModal'));
 _wireStageMapNpcClicksOn(document.getElementById('domStageMapPanel'));
+_wireStageMapNpcClicksOn(document.getElementById('dominationRoot'));
 }
 function fmtN(n){return n!=null?Number(n).toLocaleString():'0'}
 
