@@ -1391,6 +1391,34 @@
     return html;
   }
 
+  function stageMapCellXY(cell) {
+    var x = Number(cell && cell.x);
+    var y = Number(cell && cell.y);
+    if (!isFinite(x) || !isFinite(y)) return null;
+    return { x: x + 1, y: y + 1 };
+  }
+
+  function stageMapUnitAnchor(u) {
+    if (u && u.map_origin && u.map_origin.x != null && u.map_origin.y != null) return stageMapCellXY(u.map_origin);
+    return stageMapCellXY(u);
+  }
+
+  function stageMapUnitOnMap(u, w, h) {
+    if (!u || u.is_initially_placed === false) return null;
+    var anchor = stageMapUnitAnchor(u);
+    if (!anchor || anchor.x < 1 || anchor.y < 1 || anchor.x > w || anchor.y > h) return null;
+    var cells = [];
+    var raw = u.cells && u.cells.length ? u.cells : null;
+    if (raw) {
+      raw.forEach(function (cell) {
+        var p = stageMapCellXY(cell);
+        if (p && p.x >= 1 && p.y >= 1 && p.x <= w && p.y <= h) cells.push(p);
+      });
+    }
+    if (!cells.length) cells.push(anchor);
+    return { anchor: anchor, cells: cells };
+  }
+
   function stageMapHtml(md) {
     var w = Number(md && md.width) || 0;
     var h = Number(md && md.height) || 0;
@@ -1398,10 +1426,10 @@
     var html = '<div class="dom-map" style="--map-w:' + w + ';--map-h:' + h + '">';
     html += '<img class="dom-map-bg" src="' + esc(imgUrl(md.background)) + '" alt="" loading="lazy" decoding="async">';
     (md.units || []).forEach(function (u) {
-      if (!u || u.is_initially_placed === false) return;
-      var x = Number(u.x);
-      var y = Number(u.y);
-      if (!isFinite(x) || !isFinite(y) || x < 1 || y < 1 || x > w || y > h) return;
+      var placed = stageMapUnitOnMap(u, w, h);
+      if (!placed) return;
+      var x = placed.anchor.x;
+      var y = placed.anchor.y;
       var left = ((x - 0.5) / w) * 100;
       var top = ((h - y + 0.5) / h) * 100;
       var side = String(u.side || '').toLowerCase();
@@ -1424,22 +1452,23 @@
     var maxY = 1;
     var found = false;
     (md && md.units || []).forEach(function (u) {
-      if (!u || u.is_initially_placed === false) return;
-      var x = Number(u.x);
-      var y = Number(u.y);
-      if (!isFinite(x) || !isFinite(y) || x < 1 || y < 1 || x > w || y > h) return;
-      found = true;
-      if (x < minX) minX = x;
-      if (x > maxX) maxX = x;
-      if (y < minY) minY = y;
-      if (y > maxY) maxY = y;
+      var placed = stageMapUnitOnMap(u, w, h);
+      if (!placed) return;
+      placed.cells.forEach(function (cell) {
+        found = true;
+        if (cell.x < minX) minX = cell.x;
+        if (cell.x > maxX) maxX = cell.x;
+        if (cell.y < minY) minY = cell.y;
+        if (cell.y > maxY) maxY = cell.y;
+      });
     });
     if (!found || w <= 0 || h <= 0) return { x: 0, y: 0, w: 1, h: 1, mapW: w || 1, mapH: h || 1 };
-    var pad = 2.15;
-    var left = Math.max(0, minX - 0.5 - pad);
-    var right = Math.min(w, maxX - 0.5 + pad);
-    var top = Math.max(0, h - maxY - 0.5 - pad);
-    var bottom = Math.min(h, h - minY + 0.5 + pad);
+    var pad = 2.85;
+    var edge = 1.35;
+    var left = Math.max(-edge, minX - 0.5 - pad);
+    var right = Math.min(w + edge, maxX - 0.5 + pad);
+    var top = Math.max(-edge, h - maxY - 0.5 - pad);
+    var bottom = Math.min(h + edge, h - minY + 0.5 + pad);
     var cropW = Math.max(1, right - left);
     var cropH = Math.max(1, bottom - top);
     return {
