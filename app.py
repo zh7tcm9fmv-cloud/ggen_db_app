@@ -24599,6 +24599,16 @@ def theme_demo_page():
     )
 
 
+@app.route('/design-system-demo')
+def design_system_demo_page():
+    """Unlisted mock: official design-system rules applied to GGen browse chrome."""
+    return render_template(
+        'design_system_demo.html',
+        image_cdn=IMAGE_CDN or '',
+        game_images_use_cdn=GAME_IMAGES_USE_CDN,
+    )
+
+
 @app.route('/unit-character-review')
 @app.route('/pr')
 def unit_character_review_index_page():
@@ -48263,6 +48273,7 @@ def _robots_txt_body(base):
         'Disallow: /sp-list-preview\n'
         'Disallow: /sp-list-demo\n'
         'Disallow: /theme-demo\n'
+        'Disallow: /design-system-demo\n'
         'Disallow: /sakuga-demo\n'
         'Disallow: /motion-demo\n'
         'Disallow: /sp-list\n'

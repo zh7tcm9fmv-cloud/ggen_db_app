@@ -1,0 +1,109 @@
+/* Removable trials. Tokens live on <html data-ggen-trial="...">.
+   Say the token to drop one:
+   phone-filter-type  tap-hit  search-keyword-write  share-icon
+   Remove this file and those attributes to restore the previous chrome. */
+
+/* phone-filter-type: phone browse filter labels to 13px. Chip height stays put. */
+@media (max-width: 480px) {
+  html[data-ggen-trial~="phone-filter-type"] .rarity-filter-btn,
+  html[data-ggen-trial~="phone-filter-type"] .role-filter-dd-btn,
+  html[data-ggen-trial~="phone-filter-type"] .browse-filters-clear-btn,
+  html.ggen-15[data-ggen-trial~="phone-filter-type"] .main-content .rarity-filter-btn,
+  html.ggen-15[data-ggen-trial~="phone-filter-type"] .main-content .role-filter-dd-btn {
+    font-size: 13px;
+  }
+}
+
+/* tap-hit: 44px hit area. Drawn header icons and page buttons stay the same size. */
+html[data-ggen-trial~="tap-hit"] .header-lang-col .alipayhk-header-btn,
+html[data-ggen-trial~="tap-hit"] .header-lang-col .kofi-header-link,
+html[data-ggen-trial~="tap-hit"] .lang-btn,
+html[data-ggen-trial~="tap-hit"] .page-btn {
+  position: relative;
+  overflow: visible;
+}
+html[data-ggen-trial~="tap-hit"] .header-lang-col .alipayhk-header-btn::after,
+html[data-ggen-trial~="tap-hit"] .header-lang-col .kofi-header-link::after,
+html[data-ggen-trial~="tap-hit"] .lang-btn::after,
+html[data-ggen-trial~="tap-hit"] .page-btn::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+/* Phone header gap is 4px and page gap is 3px. Grow height to 44, and grow width only into half the gap so neighboring taps stay separate. */
+html[data-ggen-trial~="tap-hit"] .header-lang-col .alipayhk-header-btn::after,
+html[data-ggen-trial~="tap-hit"] .header-lang-col .kofi-header-link::after,
+html[data-ggen-trial~="tap-hit"] .lang-btn::after {
+  width: calc(100% + 8px);
+}
+html[data-ggen-trial~="tap-hit"] .page-btn::after {
+  width: calc(100% + 6px);
+}
+@media (max-width: 768px) {
+  html[data-ggen-trial~="tap-hit"] .header-lang-col .alipayhk-header-btn::after,
+  html[data-ggen-trial~="tap-hit"] .header-lang-col .kofi-header-link::after,
+  html[data-ggen-trial~="tap-hit"] .lang-btn::after {
+    width: calc(100% + 4px);
+  }
+  html[data-ggen-trial~="tap-hit"] .page-btn::after {
+    width: calc(100% + 3px);
+  }
+}
+
+/* search-keyword-write: write icon on the right of name/ID search. */
+.filter-input-wrap--organic:has(> .browse-search-write) .filter-input--organic {
+  padding-right: 38px;
+}
+.browse-search-write {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 1;
+}
+.browse-search-write img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* Source alpha tops out near 53%. Stacked white copies bring the glyph up to readable contrast. */
+  filter: brightness(0) invert(1);
+}
+.filter-input-wrap.has-value > .browse-search-write {
+  display: none;
+}
+@media (min-width: 769px) {
+  /* Live desktop search is clamped for the old placeholder. Widen only enough for the new label + icon. */
+  html[data-ggen-trial~="search-keyword-write"] #panel-characters .browse-toolbar-top-row .browse-toolbar-leading .filter-input-wrap--organic,
+  html[data-ggen-trial~="search-keyword-write"] #panel-units .browse-toolbar-top-row .browse-toolbar-leading .filter-input-wrap--organic {
+    flex: 0 1 clamp(24ch, 26vw, 28ch);
+    width: clamp(24ch, 26vw, 28ch);
+    max-width: clamp(24ch, 26vw, 28ch);
+    min-width: min(24ch, 100%);
+  }
+}
+
+/* share-icon: new glyph, sized to the SP art in the same row. Button box stays 36px. */
+html[data-ggen-trial~="share-icon"] .browse-share-btn .browse-share-ic {
+  width: 24px;
+  height: 24px;
+}
+@media (max-width: 768px) {
+  html[data-ggen-trial~="share-icon"] .browse-share-btn .browse-share-ic {
+    width: 20px;
+    height: 20px;
+  }
+}
+@media (max-width: 480px) {
+  html[data-ggen-trial~="share-icon"] .browse-share-btn .browse-share-ic {
+    width: 18px;
+    height: 18px;
+  }
+}
