@@ -2821,6 +2821,24 @@
       "id": "5bfe1ecda4b9b6d3",
       "created_at": "2026-12-26T23:52:19Z",
       "ip_hash": "ip_267558fd4c77e682a4714fcf"
+    },
+    "6d01090883ac4448": {
+      "stage_id": "93010312",
+      "author": "milo",
+      "note": "勁敵14%艦，一號位雙援攻主輸出、配合二號位援攻、三號位輔助輸出收完上方，四、五號位可以自己收拾完下方小兵",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "6d01090883ac4448",
+      "delete_hash": "ee9b7b6122cd37e5568fadc8420741a9b639d2f1a7abffac1133587990a01f85",
+      "name_owner": true,
+      "id": "6d01090883ac4448",
+      "created_at": "2026-12-27T05:36:57Z",
+      "ip_hash": "ip_a824d1c74a97b7249622391e"
     }
   },
   "by_ip": {
@@ -2984,6 +3002,9 @@
     ],
     "ip_267558fd4c77e682a4714fcf": [
       "2026-12-26T00:00:00Z"
+    ],
+    "ip_a824d1c74a97b7249622391e": [
+      "2026-12-27T00:00:00Z"
     ]
   },
   "removed": {
