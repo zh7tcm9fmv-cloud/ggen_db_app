@@ -2929,6 +2929,60 @@
       "id": "f1433fce3dcb36a0",
       "created_at": "2026-12-27T11:15:17Z",
       "ip_hash": "ip_476ad8e36cc6a20263055e11"
+    },
+    "d067d7e8e29a98fa": {
+      "stage_id": "93010701",
+      "author": "乄月乄",
+      "note": "可參考影片 \nhttps://youtu.be/ByifGVWcICc?si=WV9NQEtyN9RMMqZN",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "d067d7e8e29a98fa",
+      "delete_hash": "69329694babcc06a9ac43c3e8a78b92cc5094bb5852b4bd57ba75bef57845ea5",
+      "name_owner": true,
+      "id": "d067d7e8e29a98fa",
+      "created_at": "2026-12-27T11:57:00Z",
+      "ip_hash": "ip_b4b2f4bc120bdaf4d81020a7"
+    },
+    "8af4e48b530773bf": {
+      "stage_id": "93010702",
+      "author": "乄月乄",
+      "note": "可參考影片\nhttps://youtu.be/i2MULNrYvpI?si=uPB8u_b4W9BQOxqc",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "8af4e48b530773bf",
+      "delete_hash": "ebe1189215a66d5bf562083537d5521251c85d27854881344f5fb5d60f328659",
+      "name_owner": true,
+      "id": "8af4e48b530773bf",
+      "created_at": "2026-12-27T11:58:40Z",
+      "ip_hash": "ip_b4b2f4bc120bdaf4d81020a7"
+    },
+    "cdd86c77ff69a51a": {
+      "stage_id": "93010703",
+      "author": "乄月乄",
+      "note": "可參考影片\nhttps://youtu.be/WCM58KC0Nu0?si=-SFjtADF_NNTkq0R",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "cdd86c77ff69a51a",
+      "delete_hash": "1f3a1883a21fd128a21ee352f2c36f05e99c87e41cb8b4bcbeef7ca6f84f4f52",
+      "name_owner": true,
+      "id": "cdd86c77ff69a51a",
+      "created_at": "2026-12-27T11:59:22Z",
+      "ip_hash": "ip_b4b2f4bc120bdaf4d81020a7"
     }
   },
   "by_ip": {
@@ -2956,7 +3010,10 @@
     ],
     "ip_b4b2f4bc120bdaf4d81020a7": [
       "2026-12-24T00:00:00Z",
-      "2026-12-26T00:00:00Z"
+      "2026-12-26T00:00:00Z",
+      "2026-12-27T00:00:00Z",
+      "2026-12-27T00:00:00Z",
+      "2026-12-27T00:00:00Z"
     ],
     "ip_69d6bafb5f7750eeffaabaf2": [
       "2026-12-24T00:00:00Z",
