@@ -3296,6 +3296,24 @@
       "id": "05ab0192a9a5da8d",
       "created_at": "2026-12-27T18:22:36Z",
       "ip_hash": "ip_6249906741dabb42b2367af6"
+    },
+    "d3a306c5bb2baa05": {
+      "stage_id": "93010302",
+      "author": "milo",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "d3a306c5bb2baa05",
+      "delete_hash": "4063f1a0b5276f50e157bd31d4dd80d7d6d0a84f6616c69c85b814e2e3f3f12d",
+      "name_owner": true,
+      "id": "d3a306c5bb2baa05",
+      "created_at": "2026-12-27T18:46:58Z",
+      "ip_hash": "ip_6249906741dabb42b2367af6"
     }
   },
   "by_ip": {
@@ -3467,6 +3485,7 @@
       "2026-12-27T00:00:00Z"
     ],
     "ip_6249906741dabb42b2367af6": [
+      "2026-12-27T00:00:00Z",
       "2026-12-27T00:00:00Z",
       "2026-12-27T00:00:00Z",
       "2026-12-27T00:00:00Z"
