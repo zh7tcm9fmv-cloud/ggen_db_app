@@ -13685,22 +13685,31 @@ function fitStageMapToUnits(centerAfter){
   const section=c.closest('.detail-section')||c.parentElement||c;
   const gw=c.querySelector('.stage-map-grid-wrap');
   /* Prefer the live map column when it is a bounded flex column (Key Units roster beside).
-     Without a roster the wrap sizes to the grid content, so clientWidth ≈ full map width and
-     autofit never shrinks — FEA Special Ops stages often have 0 key units and hit this. */
+     Without a roster the inner wrap sizes to the grid. At zoom 1 that grid is wider than
+     the scrollport, so measuring the grid never shrinks. After a fit the grid is narrower
+     than the scrollport, so measuring it again shrinks the map on every refit.
+     Both cases use the scrollport width. */
   const portW=Math.max(c.clientWidth||0,0);
   const gwW=Math.max(gw&&gw.clientWidth||0,0);
+  const rosterEl=c.querySelector('.stage-map-roster');
   let measureW=gwW;
-  if(portW>=80&&(measureW<80||measureW>portW+2))measureW=portW;
+  if(portW>=80&&(measureW<80||measureW>portW+2||(!rosterEl&&measureW<portW-2)))measureW=portW;
   if(measureW<80)measureW=Math.max(section.clientWidth||0,portW,280);
   if(!compact){
-    const roster=c.querySelector('.stage-map-roster');
-    const rw=roster?Math.min(Math.max(roster.clientWidth||0,200),320):0;
+    const rw=rosterEl?Math.min(Math.max(rosterEl.clientWidth||0,200),320):0;
     if(rw&&(gwW<80||gwW>portW+2))measureW=Math.max(80,measureW-rw-12);
   }
   /* Auto-fit = entire map visible in the scrollport (width ∩ height).
      Compact phones: roster under the map (CSS) — reserve a little height for that strip. */
   const viewportH=Math.min(window.innerHeight*(compact?0.72:0.78),compact?640:780);
-  const measureH=Math.max(Math.min(c.clientHeight||viewportH,viewportH),compact?260:220);
+  /* A fitted map shrinks the wrap to its content. Measuring that height again
+     treats the smaller map as the available space and shrinks it on every refit. */
+  let portH=c.clientHeight||0;
+  if(c.scrollHeight<=c.clientHeight+1){
+    const maxH=parseFloat(getComputedStyle(c).maxHeight);
+    if(Number.isFinite(maxH)&&maxH>portH)portH=maxH;
+  }
+  const measureH=Math.max(Math.min(portH||viewportH,viewportH),compact?260:220);
   const shellPad=(measureW>=(section.clientWidth||0)-8)?24:0; /* only when measuring full section */
   const availW=Math.max(80,measureW-(gridPad+extraPad+shellPad));
   const availH=Math.max(80,measureH-(gridPad+extraPad+(compact?120:0)));
@@ -14343,6 +14352,7 @@ function ensureStageMapNpcHoverBound(){
   _bindStageMapNpcHoverRoot(document.getElementById('detailModal'));
   _bindStageMapNpcHoverRoot(document.getElementById('domStageMapPanel'));
   _bindStageMapNpcHoverRoot(document.getElementById('dominationRoot'));
+  _bindStageMapNpcHoverRoot(document.getElementById('domStageMapPopup'));
   const mapWrapHost=document.getElementById('detailStageMapContainer');
   if(mapWrapHost&&mapWrapHost.dataset.npcHoverScrollBound!=='1'){
     mapWrapHost.dataset.npcHoverScrollBound='1';
@@ -15054,6 +15064,7 @@ ensureStageMapNpcHoverBound();
 _wireStageMapNpcClicksOn(document.getElementById('detailModal'));
 _wireStageMapNpcClicksOn(document.getElementById('domStageMapPanel'));
 _wireStageMapNpcClicksOn(document.getElementById('dominationRoot'));
+_wireStageMapNpcClicksOn(document.getElementById('domStageMapPopup'));
 }
 function fmtN(n){return n!=null?Number(n).toLocaleString():'0'}
 
