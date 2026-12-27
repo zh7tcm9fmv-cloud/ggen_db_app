@@ -746,6 +746,130 @@
     return dark / Math.max(1, total);
   }
 
+  function portraitRuns(data, w, h, y0, y1) {
+    var runs = [];
+    var start = -1;
+    var minW = Math.max(18, Math.round(w * 0.03));
+    var x, y, i, r, g, b, bright, sat, n, on;
+    for (x = 0; x < w; x++) {
+      bright = 0;
+      sat = 0;
+      n = 0;
+      for (y = y0; y < y1; y += 2) {
+        i = (y * w + x) * 4;
+        r = data[i];
+        g = data[i + 1];
+        b = data[i + 2];
+        if ((0.2126 * r + 0.7152 * g + 0.0722 * b) > 60) bright += 1;
+        sat += Math.max(r, g, b) - Math.min(r, g, b);
+        n += 1;
+      }
+      on = n > 0 && (bright / n) > 0.35 && (sat / n) > 18;
+      if (on && start < 0) start = x;
+      else if (!on && start >= 0) {
+        if (x - start >= minW) runs.push([start, x - 1]);
+        start = -1;
+      }
+    }
+    if (start >= 0 && (w - start) >= minW) runs.push([start, w - 1]);
+    return runs;
+  }
+
+  function hqCardRuns(data, w, h) {
+    var runs = portraitRuns(data, w, h, Math.floor(h * 0.36), Math.floor(h * 0.58));
+    var cards = [];
+    var i, span;
+    for (i = 0; i < runs.length; i++) {
+      span = runs[i][1] - runs[i][0] + 1;
+      if (span >= w * 0.045 && span <= w * 0.10) cards.push(runs[i]);
+    }
+    return cards;
+  }
+
+  function brightFracBox(data, w, x0, y0, x1, y1) {
+    var bright = 0;
+    var total = 0;
+    var x, y;
+    for (y = y0; y < y1; y += 2) {
+      for (x = x0; x < x1; x += 2) {
+        if (lumAt(data, w, x, y) > 60) bright += 1;
+        total += 1;
+      }
+    }
+    return total ? bright / total : 0;
+  }
+
+  function looksHqSupporter(canvas) {
+    var w = canvas.width;
+    var h = canvas.height;
+    var ratio = w / Math.max(1, h);
+    var data;
+    if (w < 160 || h < 180 || ratio < 0.85 || ratio > 1.45) return false;
+    data = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+    if (!regionPortraitDetail(data, w, h, Math.floor(w * 0.04), Math.floor(h * 0.18), Math.floor(w * 0.28), Math.floor(h * 0.42))) return false;
+    if (!regionPortraitDetail(data, w, h, Math.floor(w * 0.04), Math.floor(h * 0.42), Math.floor(w * 0.28), Math.floor(h * 0.66))) return false;
+    if (!regionPortraitDetail(data, w, h, Math.floor(w * 0.04), Math.floor(h * 0.62), Math.floor(w * 0.30), Math.floor(h * 0.86))) return false;
+    return brightFracBox(data, w, Math.floor(w * 0.55), Math.floor(h * 0.20), Math.floor(w * 0.95), Math.floor(h * 0.50)) < 0.52;
+  }
+
+  function looksHqReserve(canvas) {
+    var w = canvas.width;
+    var h = canvas.height;
+    var ratio = w / Math.max(1, h);
+    var data, cards;
+    if (w < 280 || h < 160 || ratio < 1.7 || ratio > 2.65) return false;
+    data = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+    cards = hqCardRuns(data, w, h);
+    if (!(cards.length >= 8 && cards[0][0] < w * 0.12 && cards[cards.length - 1][1] > w * 0.85)) return false;
+    return regionPortraitDetail(data, w, h, Math.floor(w * 0.18), Math.floor(h * 0.38), Math.floor(w * 0.32), Math.floor(h * 0.62));
+  }
+
+  function findHqReserve(shot) {
+    var w = shot.canvas.width;
+    var h = shot.canvas.height;
+    var data, cards, left, right, top, bot;
+    if ((w / Math.max(1, h)) <= 1.55) return null;
+    data = shot.ctx.getImageData(0, 0, w, h).data;
+    cards = hqCardRuns(data, w, h).filter(function (run) { return run[0] >= w * 0.10; });
+    if (cards.length < 8 || cards[0][0] >= w * 0.32 || cards[cards.length - 1][1] <= w * 0.82) return null;
+    left = Math.max(0, cards[0][0] - Math.max(6, Math.round(w * 0.008)));
+    right = Math.min(w, Math.max(cards[cards.length - 1][1] + Math.max(12, Math.round(w * 0.016)), Math.round(w * 0.98)));
+    top = Math.round(h * 0.09);
+    bot = Math.round(h * 0.89);
+    if (right - left < 280 || bot - top < 160) return null;
+    return {
+      x: Math.round(left / shot.scale),
+      y: Math.round(top / shot.scale),
+      w: Math.round((right - left) / shot.scale),
+      h: Math.round((bot - top) / shot.scale),
+      already: false,
+      hq: 'reserve',
+    };
+  }
+
+  function findHqSupporter(shot) {
+    var w = shot.srcW;
+    var h = shot.srcH;
+    var box, canvas, ctx;
+    if ((w / Math.max(1, h)) <= 1.55 || w < 640 || h < 280) return null;
+    box = {
+      x: Math.round(w * 0.496),
+      y: Math.round(h * 0.091),
+      w: Math.round(w * 0.984) - Math.round(w * 0.496),
+      h: Math.round(h * 0.868) - Math.round(h * 0.091),
+    };
+    if (box.w < 160 || box.h < 180) return null;
+    canvas = document.createElement('canvas');
+    canvas.width = box.w;
+    canvas.height = box.h;
+    ctx = canvas.getContext('2d');
+    ctx.drawImage(shot.canvas, Math.round(box.x * shot.scale), Math.round(box.y * shot.scale), Math.round(box.w * shot.scale), Math.round(box.h * shot.scale), 0, 0, box.w, box.h);
+    if (!looksHqSupporter(canvas)) return null;
+    box.already = false;
+    box.hq = 'supporter';
+    return box;
+  }
+
   function looksUsedFormation(canvas) {
     var w = canvas.width;
     var h = canvas.height;
@@ -767,7 +891,7 @@
     c.height = Math.max(1, Math.round(box.h * scale));
     var ctx = c.getContext('2d');
     ctx.drawImage(img, box.x, box.y, box.w, box.h, 0, 0, c.width, c.height);
-    if (!looksUsedFormation(c) && !looksCompleteSortie(c) && !looksSortieCrop(c) && !((box.sortie || box.exact) && looksBrightFormation(c))) {
+    if (!looksUsedFormation(c) && !looksCompleteSortie(c) && !looksSortieCrop(c) && !looksHqSupporter(c) && !looksHqReserve(c) && !((box.sortie || box.exact) && looksBrightFormation(c))) {
       throw new Error('panel_missing');
     }
     return blobOf(c, 'image/webp', 0.84).then(function (webp) {
@@ -837,13 +961,17 @@
     return loadImage(file).then(function (img) {
       var shot = canvasOf(img);
       var boxes = [];
+      var hqReserve = findHqReserve(shot);
       var exact = standardSortieBox(shot);
+      if (hqReserve) boxes.push(hqReserve);
       if (exact) boxes.push(exact);
       [findSortieCards(shot), findSortie(shot), findPanel(shot)].forEach(function (box) {
         if (box) boxes.push(box);
       });
       var framed = findSortieFrame(shot);
       if (framed) boxes.push(framed);
+      var hqSupp = findHqSupporter(shot);
+      if (hqSupp) boxes.push(hqSupp);
       if (!boxes.length) throw new Error('panel_missing');
       function tryBox(i) {
         if (i >= boxes.length) throw new Error('panel_missing');

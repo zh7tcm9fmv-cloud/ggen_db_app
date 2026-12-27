@@ -124,7 +124,7 @@ Also appends full census rows to local `data/persistent/collections_census.jsonl
 
 ## Domination community teams (no Railway volume)
 
-Named Domination posts (`/domination`) store a credit name and a cropped **Used Formation** panel. Base Domination posts use one screenshot. HQ Battle posts require five screenshots: Squad 1, Squad 2, Supporters, and both Reserve pages. The browser accepts a screenshot upload or a pasted image, crops the stage panel, and uploads only that crop. One HQ Battle submission counts as one post. Older structured formation cards still render. Same GitHub backup as banner / SPI votes (`banner-votes-data` + `GGEN_BANNER_VOTES_GITHUB_TOKEN`). Production browsers load panel images from jsDelivr on that branch. Railway only redirects; it does not serve the image bytes.
+Named Domination posts (`/domination`) store a credit name and a cropped **Used Formation** panel. Base Domination posts use one screenshot. HQ Battle posts require four screenshots: Squad 1, Squad 2, Supporters, and one Reserve page. The browser accepts a screenshot upload or a pasted image, crops the stage panel, and uploads only that crop. One HQ Battle submission counts as one post. Older structured formation cards still render. Same GitHub backup as banner / SPI votes (`banner-votes-data` + `GGEN_BANNER_VOTES_GITHUB_TOKEN`). Production browsers load panel images from jsDelivr on that branch. Railway only redirects; it does not serve the image bytes.
 
 | File on votes branch | Role |
 |----------------------|------|

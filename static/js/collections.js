@@ -81,7 +81,7 @@
       role_attack: 'Attack Type',
       role_support: 'Support Type',
       role_durability: 'Durability Type',
-      search_ph: 'Search name or ID…',
+      search_ph: 'Keyword or ID Search',
       paste_ids: 'Paste IDs',
       paste_title: 'Paste IDs',
       paste_blurb: 'Paste unit or supporter IDs (comma, space, or newline). Marks matching cards on this tab.',

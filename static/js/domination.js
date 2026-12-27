@@ -1323,7 +1323,6 @@
       labels.squad2 || 'Squad 2',
       labels.supporter || 'Supporters',
       reserve,
-      reserve,
     ];
   }
 
@@ -1373,6 +1372,7 @@
     var i;
     if (urls.length > 1) {
       var caps = bossPanelCaptions(labels);
+      if (urls.length > caps.length) caps = caps.concat([labels.boss_reserve || 'Reserve']);
       html += '<div class="dom-boss-panels">';
       for (i = 0; i < urls.length; i++) {
         html += '<figure class="dom-boss-panel">';
@@ -2600,7 +2600,7 @@
   }
 
   function panelSlotCount(st) {
-    return st && st.kind === 'hq' ? 5 : 1;
+    return st && st.kind === 'hq' ? 4 : 1;
   }
 
   function ensurePanelSlots(st) {
@@ -2653,7 +2653,7 @@
       var caps = bossPanelCaptions(labels);
       var i;
       html += '<div class="dom-boss-slots">';
-      for (i = 0; i < 5; i++) {
+      for (i = 0; i < panelSlotCount(st); i++) {
         html += '<div class="dom-boss-slot">';
         html += '<div class="dom-section-title">' + esc(caps[i] || '') + '</div>';
         html += panelDropHtml(i, labels, true);
@@ -2852,7 +2852,7 @@
       body.append('author_token', authorTokenFor(state.panelAuthor || ''));
       if (st && st.kind === 'hq') {
         var s;
-        for (s = 0; s < 5; s++) {
+        for (s = 0; s < panelSlotCount(st); s++) {
           var blob = state.panelSlots[s].blob;
           var bossExt = (blob.type || '').indexOf('jpeg') >= 0 ? 'jpg' : 'webp';
           body.append('panel_' + (s + 1), blob, 'panel_' + (s + 1) + '.' + bossExt);

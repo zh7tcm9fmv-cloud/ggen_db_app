@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dev-page" data-ui-lang="EN">
+<html lang="en" class="dev-page" data-ui-lang="EN" data-ggen-trial="search-keyword-write">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,7 @@
 <link rel="icon" type="image/webp" href="{% if image_cdn %}{{ image_cdn }}/images/UI/UI_Gallery_Comics_Logo_Eternalbase.webp{% else %}/static/images/UI/UI_Gallery_Comics_Logo_Eternalbase.webp{% endif %}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/app_shell_bundle.min.css') }}?v={{ app_js_version }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/develop.css') }}?v={{ app_js_version }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ggen_trial.css') }}?v={{ app_js_version }}">
 {% if image_cdn %}
 <link rel="preconnect" href="{{ image_cdn }}" crossorigin>
 {% endif %}
@@ -43,6 +44,7 @@
 <script>
 window.__DEV_SERIES__={{ develop_series_id|default('4000')|tojson }};
 </script>
+<script src="{{ url_for('static', filename='js/ggen_trial_search.js') }}?v={{ app_js_version }}" defer></script>
 <script src="{{ url_for('static', filename='js/develop.js') }}?v={{ app_js_version }}" defer></script>
 </body>
 </html>

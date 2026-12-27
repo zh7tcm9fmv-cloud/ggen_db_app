@@ -2,8 +2,8 @@
 """Domination catalog + named community teams.
 
 Catalog comes from MasterData / LANG. Base Domination posts store one cropped
-Used Formation panel plus a credit name. HQ Battle posts store five cropped
-pages: Squad 1, Squad 2, Supporters, and two Reserve pages. Durable store is GitHub branch ``banner-votes-data`` via
+Used Formation panel plus a credit name. HQ Battle posts store four cropped
+pages: Squad 1, Squad 2, Supporters, and one Reserve page. Durable store is GitHub branch ``banner-votes-data`` via
 ``GGEN_BANNER_VOTES_GITHUB_TOKEN``. Local ``data/persistent`` is an ephemeral cache.
 Never probe a bare Railway ``/data`` volume path. Production panel bytes are served
 from jsDelivr, not Railway.
@@ -47,7 +47,7 @@ _NAME_LOCK_DEFAULT = False
 _MAX_PANEL_BYTES = 280_000
 # Browser crops are ~30–90KB. 1MB still accepts a large PNG crop and rejects full screenshots.
 _MAX_PANEL_UPLOAD_BYTES = 1_000_000
-_BOSS_PANEL_COUNT = 5
+_BOSS_PANEL_COUNT = 4
 _MAX_BOSS_UPLOAD_BYTES = (_MAX_PANEL_UPLOAD_BYTES * _BOSS_PANEL_COUNT) + 128_000
 _MAX_PANEL_PIXELS = 2_400_000
 _PANEL_DIR_NAME = 'domination_panels'
@@ -183,7 +183,6 @@ def _boss_reference_urls() -> List[str]:
         'domination_boss_squad2_ref.webp',
         'domination_boss_supporters_ref.webp',
         'domination_boss_reserve1_ref.webp',
-        'domination_boss_reserve2_ref.webp',
     )
     return [_public_img('/static/images/Stages/Domination/' + name) for name in names]
 
@@ -358,7 +357,7 @@ _PANEL_LABELS = {
         'sortie_screen': 'Sortie screen',
         'panel_invalid': 'That image could not be used',
         'panel_too_large': 'That image is too large',
-        'boss_panels_required': 'Upload Squad 1, Squad 2, Supporters, and both Reserve screenshots',
+        'boss_panels_required': 'Upload Squad 1, Squad 2, Supporters, and a Reserve screenshot',
         'author_required': 'Name is required',
         'note': 'Notes',
         'reference_screenshots': 'Reference Screenshot',
@@ -2735,6 +2734,142 @@ def _used_formation_crop(im):
     return crop
 
 
+def _portrait_runs(im, y0f: float, y1f: float) -> List[Tuple[int, int]]:
+    w, h = im.size
+    px = im.load()
+    y0 = int(h * y0f)
+    y1 = int(h * y1f)
+    min_w = max(18, int(w * 0.03))
+    runs: List[Tuple[int, int]] = []
+    start: Optional[int] = None
+    for x in range(w):
+        bright = 0
+        sat = 0
+        n = 0
+        for y in range(y0, y1, 2):
+            r, g, b = px[x, y][:3]
+            if _lum_rgb((r, g, b)) > 60:
+                bright += 1
+            sat += max(r, g, b) - min(r, g, b)
+            n += 1
+        on = n > 0 and (bright / float(n)) > 0.35 and (sat / float(n)) > 18
+        if on and start is None:
+            start = x
+        elif (not on) and start is not None:
+            if x - start >= min_w:
+                runs.append((start, x - 1))
+            start = None
+    if start is not None and (w - start) >= min_w:
+        runs.append((start, w - 1))
+    return runs
+
+
+def _hq_card_runs(im) -> List[Tuple[int, int]]:
+    w, _h = im.size
+    cards = []
+    for start, end in _portrait_runs(im, 0.36, 0.58):
+        span = end - start + 1
+        if w * 0.045 <= span <= w * 0.10:
+            cards.append((start, end))
+    return cards
+
+
+def _bright_frac_box(im, x0: int, y0: int, x1: int, y1: int) -> float:
+    px = im.load()
+    bright = 0
+    total = 0
+    for y in range(y0, y1, 2):
+        for x in range(x0, x1, 2):
+            if _lum_rgb(px[x, y]) > 60:
+                bright += 1
+            total += 1
+    return (bright / float(total)) if total else 0.0
+
+
+def _panel_looks_hq_supporter(im) -> bool:
+    """HQ Supporters tab: two main supporter cards, sub supporters, no five-unit row."""
+    try:
+        rgb = im.convert('RGB')
+    except Exception:
+        return False
+    w, h = rgb.size
+    if w < 160 or h < 180:
+        return False
+    ratio = w / float(h or 1)
+    if ratio < 0.85 or ratio > 1.45:
+        return False
+    if not _region_portrait_detail(rgb, int(w * 0.04), int(h * 0.18), int(w * 0.28), int(h * 0.42)):
+        return False
+    if not _region_portrait_detail(rgb, int(w * 0.04), int(h * 0.42), int(w * 0.28), int(h * 0.66)):
+        return False
+    if not _region_portrait_detail(rgb, int(w * 0.04), int(h * 0.62), int(w * 0.30), int(h * 0.86)):
+        return False
+    return _bright_frac_box(rgb, int(w * 0.55), int(h * 0.20), int(w * 0.95), int(h * 0.50)) < 0.52
+
+
+def _panel_looks_hq_reserve(im) -> bool:
+    """HQ Reserve tab shows the full reserve row on one wide panel."""
+    try:
+        rgb = im.convert('RGB')
+    except Exception:
+        return False
+    w, h = rgb.size
+    if w < 280 or h < 160:
+        return False
+    ratio = w / float(h or 1)
+    if ratio < 1.7 or ratio > 2.65:
+        return False
+    cards = _hq_card_runs(rgb)
+    if not (len(cards) >= 8 and cards[0][0] < w * 0.12 and cards[-1][1] > w * 0.85):
+        return False
+    return _region_portrait_detail(rgb, int(w * 0.18), int(h * 0.38), int(w * 0.32), int(h * 0.62))
+
+
+def _hq_reserve_crop(im):
+    """Crop the HQ formation Reserve tab. One screen holds the whole reserve row."""
+    try:
+        rgb = im.convert('RGB')
+    except Exception:
+        return None
+    w, h = rgb.size
+    if w < 640 or h < 280 or (w / float(h or 1)) <= 1.55:
+        return None
+    cards = [run for run in _hq_card_runs(rgb) if run[0] >= w * 0.10]
+    if len(cards) < 8 or cards[0][0] >= w * 0.32 or cards[-1][1] <= w * 0.82:
+        return None
+    left = max(0, cards[0][0] - max(6, int(round(w * 0.008))))
+    right = min(w, max(cards[-1][1] + max(12, int(round(w * 0.016))), int(round(w * 0.98))))
+    top = int(round(h * 0.09))
+    bot = int(round(h * 0.89))
+    if right - left < 280 or bot - top < 160:
+        return None
+    crop = rgb.crop((left, top, right, bot))
+    if not _panel_looks_hq_reserve(crop):
+        return None
+    return crop
+
+
+def _hq_supporter_crop(im):
+    """Crop the HQ formation Supporters tab from a full boss formation screen."""
+    try:
+        rgb = im.convert('RGB')
+    except Exception:
+        return None
+    w, h = rgb.size
+    if w < 640 or h < 280 or (w / float(h or 1)) <= 1.55:
+        return None
+    x0 = int(round(w * 0.496))
+    y0 = int(round(h * 0.091))
+    x1 = int(round(w * 0.984))
+    y1 = int(round(h * 0.868))
+    if x1 - x0 < 160 or y1 - y0 < 180:
+        return None
+    crop = rgb.crop((x0, y0, x1, y1))
+    if not _panel_looks_hq_supporter(crop):
+        return None
+    return crop
+
+
 def _normalize_panel_bytes(raw: bytes) -> Tuple[Optional[bytes], Optional[str]]:
     if not raw or len(raw) > _MAX_PANEL_UPLOAD_BYTES:
         return None, 'panel_too_large'
@@ -2751,13 +2886,18 @@ def _normalize_panel_bytes(raw: bytes) -> Tuple[Optional[bytes], Optional[str]]:
     if cropped is None:
         cropped = _yellow_sortie_crop(im)
         from_sortie = cropped is not None
+    if cropped is None:
+        cropped = _hq_reserve_crop(im)
+    if cropped is None:
+        cropped = _hq_supporter_crop(im)
     if cropped is not None:
         im = cropped
     w, h = im.size
     if w < 160 or h < 180 or w > 1400 or h > 1800 or (w * h) > _MAX_PANEL_PIXELS:
         return None, 'panel_invalid'
     ratio = w / float(h or 1)
-    if ratio < 0.45 or ratio > 1.45:
+    hq_reserve = _panel_looks_hq_reserve(im)
+    if ratio < 0.45 or ratio > 2.65 or (ratio > 1.45 and not hq_reserve):
         return None, 'panel_missing'
     try:
         im.load()
@@ -2767,6 +2907,8 @@ def _normalize_panel_bytes(raw: bytes) -> Tuple[Optional[bytes], Optional[str]]:
         not _panel_looks_used_formation(im)
         and not _panel_looks_complete_sortie(im)
         and not _panel_looks_sortie_crop(im)
+        and not hq_reserve
+        and not _panel_looks_hq_supporter(im)
     ):
         if not (from_sortie and _panel_looks_bright_formation(im)):
             return None, 'panel_missing'

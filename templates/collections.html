@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ seo_html_lang or 'en' }}" data-ui-lang="{{ seo_lang or 'EN' }}" data-ggen-content-notices="manual">
+<html lang="{{ seo_html_lang or 'en' }}" data-ui-lang="{{ seo_lang or 'EN' }}" data-ggen-content-notices="manual" data-ggen-trial="search-keyword-write">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/collections.css') }}?v={{ app_js_version }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/ggen_15.css') }}?v={{ app_js_version }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/collections_15.css') }}?v={{ app_js_version }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ggen_trial.css') }}?v={{ app_js_version }}">
 {% if image_cdn %}
 <link rel="preconnect" href="{{ image_cdn }}" crossorigin>
 <link rel="dns-prefetch" href="{{ image_cdn }}">
@@ -224,7 +225,7 @@ Never share account credentials with any third-party site</p>
       </button>
     </nav>
     <div class="collections-toolbar-actions">
-      <input type="search" id="colSearch" placeholder="Search name or ID…" aria-label="Search">
+      <span class="browse-search-field" data-ggen-trial="search-keyword-write"><input type="search" id="colSearch" placeholder="Keyword or ID Search" aria-label="Search">{% include '_browse_search_write.html' %}</span>
       <button type="button" class="collections-btn" id="colPasteIds" title="Paste unit/supporter IDs">Paste IDs</button>
       <button type="button" class="collections-btn" id="colOwnVisible">Select All (LB0)</button>
       <button type="button" class="collections-btn" id="colMaxVisible">Select All (Max LB)</button>
@@ -379,6 +380,7 @@ Never share account credentials with any third-party site</p>
 <script src="{{ url_for('static', filename='js/ggen_15.js') }}?v={{ app_js_version }}" defer></script>
 <script src="{{ url_for('static', filename='js/nav_tabs_auto_hide.js') }}?v={{ app_js_version }}" defer></script>
 <script src="{{ url_for('static', filename='js/content_notices.js') }}?v={{ app_js_version }}" defer></script>
+<script src="{{ url_for('static', filename='js/ggen_trial_search.js') }}?v={{ app_js_version }}" defer></script>
 <script src="{{ url_for('static', filename='js/collections.js') }}?v={{ app_js_version }}" defer></script>
 {% include '_client_version_reload.html' %}
 {% include '_human_gate.html' %}

@@ -53,11 +53,48 @@ html[data-ggen-trial~="tap-hit"] .page-btn::after {
   }
 }
 
-/* search-keyword-write: write icon on the right of name/ID search. */
-.filter-input-wrap--organic:has(> .browse-search-write) .filter-input--organic {
+/* search-keyword-write: write icon on every search inquiry. */
+html[data-ggen-trial~="search-keyword-write"] .filter-input-wrap:has(> .browse-search-write) > .filter-input,
+html[data-ggen-trial~="search-keyword-write"] .browse-search-field:has(> .browse-search-write) > input,
+html[data-ggen-trial~="search-keyword-write"] .search-spotlight-field-wrap:has(> .browse-search-write) > .search-spotlight-input,
+html[data-ggen-trial~="search-keyword-write"] .dev-series-search-wrap:has(> .browse-search-write) > .dev-series-search,
+html[data-ggen-trial~="search-keyword-write"] .spi-dd-search-wrap:has(> .browse-search-write) > .filter-dd-search {
   padding-right: 38px;
 }
-.browse-search-write {
+html[data-ggen-trial~="search-keyword-write"] .browse-search-field,
+html[data-ggen-trial~="search-keyword-write"] .dev-series-search-wrap,
+html[data-ggen-trial~="search-keyword-write"] .search-spotlight-field-wrap,
+html[data-ggen-trial~="search-keyword-write"] .spi-dd-search-wrap {
+  position: relative;
+}
+html[data-ggen-trial~="search-keyword-write"] .browse-search-field {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+html[data-ggen-trial~="search-keyword-write"] .tb-picker-head > .browse-search-field,
+html[data-ggen-trial~="search-keyword-write"] .cmp-picker-header > .browse-search-field,
+html[data-ggen-trial~="search-keyword-write"] .mls-picker-panel > .browse-search-field,
+html[data-ggen-trial~="search-keyword-write"] .dc-stage-dd-panel > .browse-search-field {
+  flex: 1 1 auto;
+  width: 100%;
+}
+html[data-ggen-trial~="search-keyword-write"] .tm-filter-block--toggles,
+html[data-ggen-trial~="search-keyword-write"] .dm-filter-block--toggles {
+  min-width: min(220px, 100%);
+}
+html[data-ggen-trial~="search-keyword-write"] .tm-filter-block--toggles > .browse-search-field,
+html[data-ggen-trial~="search-keyword-write"] .dm-filter-block--toggles > .browse-search-field {
+  flex: 1 1 auto;
+  width: 220px;
+  max-width: 100%;
+}
+html[data-ggen-trial~="search-keyword-write"] .browse-search-field > input {
+  width: 100%;
+  box-sizing: border-box;
+}
+html[data-ggen-trial~="search-keyword-write"] .browse-search-write {
   position: absolute;
   right: 10px;
   top: 50%;
@@ -67,7 +104,7 @@ html[data-ggen-trial~="tap-hit"] .page-btn::after {
   pointer-events: none;
   z-index: 1;
 }
-.browse-search-write img {
+html[data-ggen-trial~="search-keyword-write"] .browse-search-write img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -76,13 +113,46 @@ html[data-ggen-trial~="tap-hit"] .page-btn::after {
   /* Source alpha tops out near 53%. Stacked white copies bring the glyph up to readable contrast. */
   filter: brightness(0) invert(1);
 }
-.filter-input-wrap.has-value > .browse-search-write {
+html[data-ggen-trial~="search-keyword-write"] .filter-input-wrap.has-value > .browse-search-write,
+html[data-ggen-trial~="search-keyword-write"] .browse-search-field.has-value > .browse-search-write,
+html[data-ggen-trial~="search-keyword-write"] .search-spotlight-field-wrap.has-value > .browse-search-write,
+html[data-ggen-trial~="search-keyword-write"] .dev-series-search-wrap.has-value > .browse-search-write,
+html[data-ggen-trial~="search-keyword-write"] .spi-dd-search-wrap.has-value > .browse-search-write,
+html[data-ggen-trial~="search-keyword-write"] .filter-input-wrap:has(> input[placeholder]:not([placeholder=""]):not(:placeholder-shown)) > .browse-search-write,
+html[data-ggen-trial~="search-keyword-write"] .browse-search-field:has(> input[placeholder]:not([placeholder=""]):not(:placeholder-shown)) > .browse-search-write,
+html[data-ggen-trial~="search-keyword-write"] .search-spotlight-field-wrap:has(> input[placeholder]:not([placeholder=""]):not(:placeholder-shown)) > .browse-search-write,
+html[data-ggen-trial~="search-keyword-write"] .dev-series-search-wrap:has(> input[placeholder]:not([placeholder=""]):not(:placeholder-shown)) > .browse-search-write {
   display: none;
+}
+html[data-ggen-trial~="search-keyword-write"] .browse-search-field:has(> .browse-search-write) > .tm-search,
+html[data-ggen-trial~="search-keyword-write"] .browse-search-field:has(> .browse-search-write) > .dm-search {
+  padding-right: 28px;
+  max-width: none;
+}
+html[data-ggen-trial~="search-keyword-write"] .tm-filter-block--toggles .browse-search-write,
+html[data-ggen-trial~="search-keyword-write"] .dm-filter-block--toggles .browse-search-write {
+  right: 6px;
+  width: 14px;
+  height: 14px;
+}
+html[data-ggen-trial~="search-keyword-write"] .collections-toolbar-actions > .browse-search-field {
+  width: min(240px, 70vw);
+  flex: 0 1 240px;
+}
+html[data-ggen-trial~="search-keyword-write"] .collections-toolbar-actions #colSearch {
+  width: 100%;
+  flex: none;
+}
+/* Stage placeholder is longer than the 260px browse field. Widen only enough for that hint + icon. */
+html[data-ggen-trial~="search-keyword-write"] #panel-stages .browse-toolbar-leading .filter-input-wrap,
+html[data-ggen-trial~="search-keyword-write"] #stageFilter {
+  width: min(100%, 310px);
 }
 @media (min-width: 769px) {
   /* Live desktop search is clamped for the old placeholder. Widen only enough for the new label + icon. */
   html[data-ggen-trial~="search-keyword-write"] #panel-characters .browse-toolbar-top-row .browse-toolbar-leading .filter-input-wrap--organic,
-  html[data-ggen-trial~="search-keyword-write"] #panel-units .browse-toolbar-top-row .browse-toolbar-leading .filter-input-wrap--organic {
+  html[data-ggen-trial~="search-keyword-write"] #panel-units .browse-toolbar-top-row .browse-toolbar-leading .filter-input-wrap--organic,
+  html[data-ggen-trial~="search-keyword-write"] #panel-ranking .browse-toolbar-top-row .browse-toolbar-leading .filter-input-wrap--organic {
     flex: 0 1 clamp(24ch, 26vw, 28ch);
     width: clamp(24ch, 26vw, 28ch);
     max-width: clamp(24ch, 26vw, 28ch);

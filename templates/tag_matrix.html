@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ seo_html_lang or 'en' }}" class="tm-page" data-ui-lang="{{ seo_lang or 'EN' }}">
+<html lang="{{ seo_html_lang or 'en' }}" class="tm-page" data-ui-lang="{{ seo_lang or 'EN' }}" data-ggen-trial="search-keyword-write">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/ggen_15.css') }}?v={{ app_js_version }}&tm=nav17">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/tag_matrix.css') }}?v={{ app_js_version }}&tm=nav20">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/tag_matrix_15.css') }}?v={{ app_js_version }}&tm=nav17">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ggen_trial.css') }}?v={{ app_js_version }}">
 {% if image_cdn %}
 <link rel="preconnect" href="{{ image_cdn }}" crossorigin>
 <link rel="dns-prefetch" href="{{ image_cdn }}">
@@ -203,7 +204,7 @@ window.__GGEN_GAME_IMAGES_USE_CDN__={{ game_images_use_cdn|tojson }};
       </div>
     </div>
     <div class="tm-filter-block tm-filter-block--toggles">
-      <input type="search" id="tmSearch" class="tm-search" placeholder="Find tag (shippu, 疾風…)" aria-label="Filter tag rows" title="Filters tag rows only">
+      <span class="browse-search-field" data-ggen-trial="search-keyword-write"><input type="search" id="tmSearch" class="tm-search" placeholder="Find tag (shippu, 疾風…)" aria-label="Filter tag rows" title="Filters tag rows only">{% include '_browse_search_write.html' %}</span>
       <span class="tm-search-hint" id="tmSearchHint">Filters tag rows only — not unit names.</span>
     </div>
   </section>
@@ -240,6 +241,7 @@ window.__GGEN_GAME_IMAGES_USE_CDN__={{ game_images_use_cdn|tojson }};
 window.__TM_CDN__={{ (image_cdn or '')|tojson }};
 </script>
 <script src="{{ url_for('static', filename='js/ggen_15.js') }}?v={{ app_js_version }}&tm=nav17" defer></script>
+<script src="{{ url_for('static', filename='js/ggen_trial_search.js') }}?v={{ app_js_version }}" defer></script>
 <script src="{{ url_for('static', filename='js/tag_matrix.js') }}?v={{ app_js_version }}&tm=nav20" defer></script>
 {% include '_client_version_reload.html' %}
 {% include '_human_gate.html' %}

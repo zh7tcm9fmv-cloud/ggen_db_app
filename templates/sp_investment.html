@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ seo_html_lang or 'en' }}" data-ui-lang="{{ seo_lang or 'EN' }}">
+<html lang="{{ seo_html_lang or 'en' }}" data-ui-lang="{{ seo_lang or 'EN' }}" data-ggen-trial="search-keyword-write">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -36,6 +36,7 @@
 {% include '_defer_brand_fonts.html' %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/sp_investment.css') }}?v={{ app_js_version }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/kofi_supporter_wall.css') }}?v={{ app_js_version }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ggen_trial.css') }}?v={{ app_js_version }}">
 <script>
 window.__GGEN_IMAGE_CDN__ = {{ (image_cdn or '')|tojson }};
 window.__GGEN_GAME_IMAGES_USE_CDN__ = {{ (game_images_use_cdn if game_images_use_cdn is defined else true)|tojson }};
@@ -108,6 +109,7 @@ try {
 <script src="{{ url_for('static', filename='js/ggen_15.js') }}?v={{ app_js_version }}" defer></script>
 <script src="{{ url_for('static', filename='js/sp_investment_i18n.js') }}?v={{ app_js_version }}" defer></script>
 <script src="{{ url_for('static', filename='js/sp_investment_i18n_guide.js') }}?v={{ app_js_version }}" defer></script>
+<script src="{{ url_for('static', filename='js/ggen_trial_search.js') }}?v={{ app_js_version }}" defer></script>
 <script src="{{ url_for('static', filename='js/sp_investment.js') }}?v={{ app_js_version }}" defer></script>
 {% include '_client_version_reload.html' %}
 {% include '_human_gate.html' %}
