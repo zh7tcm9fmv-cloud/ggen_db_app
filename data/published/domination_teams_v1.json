@@ -2983,6 +2983,42 @@
       "id": "cdd86c77ff69a51a",
       "created_at": "2026-12-27T11:59:22Z",
       "ip_hash": "ip_b4b2f4bc120bdaf4d81020a7"
+    },
+    "c573b377a92539f7": {
+      "stage_id": "93010704",
+      "author": "乄月乄",
+      "note": "可參考影片\nhttps://youtu.be/T-OXc60EHhY?si=lyfhP0CNK-Pu7hnG",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "c573b377a92539f7",
+      "delete_hash": "4a405561ee3e0490b59158441b62097a784a10e476f39ea47720685d4392b9c5",
+      "name_owner": true,
+      "id": "c573b377a92539f7",
+      "created_at": "2026-12-27T12:00:28Z",
+      "ip_hash": "ip_b4b2f4bc120bdaf4d81020a7"
+    },
+    "b37131b38cba6f28": {
+      "stage_id": "93010705",
+      "author": "乄月乄",
+      "note": "可參考影片\nhttps://youtu.be/t4AZwBE9mwg?si=8iW1aAWSL_4t02rl",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "b37131b38cba6f28",
+      "delete_hash": "eb59f4d8070728dd22e14ee6916add32570737b68a38f69456f218d8f901147b",
+      "name_owner": true,
+      "id": "b37131b38cba6f28",
+      "created_at": "2026-12-27T12:01:10Z",
+      "ip_hash": "ip_b4b2f4bc120bdaf4d81020a7"
     }
   },
   "by_ip": {
@@ -3011,6 +3047,8 @@
     "ip_b4b2f4bc120bdaf4d81020a7": [
       "2026-12-24T00:00:00Z",
       "2026-12-26T00:00:00Z",
+      "2026-12-27T00:00:00Z",
+      "2026-12-27T00:00:00Z",
       "2026-12-27T00:00:00Z",
       "2026-12-27T00:00:00Z",
       "2026-12-27T00:00:00Z"
