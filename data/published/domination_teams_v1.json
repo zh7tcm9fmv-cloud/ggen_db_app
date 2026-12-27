@@ -3019,6 +3019,24 @@
       "id": "b37131b38cba6f28",
       "created_at": "2026-12-27T12:01:10Z",
       "ip_hash": "ip_b4b2f4bc120bdaf4d81020a7"
+    },
+    "dad6567e1c824360": {
+      "stage_id": "93010104",
+      "author": "Ss126",
+      "note": "紅圈=sp , youtube:SIvXfJ_gX2s",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "dad6567e1c824360",
+      "delete_hash": "33bf3ee29703220245e0589bbaa76fbfcd83bbe5c70a83fd26e331dc521e19b6",
+      "name_owner": true,
+      "id": "dad6567e1c824360",
+      "created_at": "2026-12-27T15:01:04Z",
+      "ip_hash": "ip_6ccef7b574033c1225c8662b"
     }
   },
   "by_ip": {
@@ -3047,10 +3065,6 @@
     "ip_b4b2f4bc120bdaf4d81020a7": [
       "2026-12-24T00:00:00Z",
       "2026-12-26T00:00:00Z",
-      "2026-12-27T00:00:00Z",
-      "2026-12-27T00:00:00Z",
-      "2026-12-27T00:00:00Z",
-      "2026-12-27T00:00:00Z",
       "2026-12-27T00:00:00Z"
     ],
     "ip_69d6bafb5f7750eeffaabaf2": [
@@ -3181,7 +3195,6 @@
     ],
     "ip_476ad8e36cc6a20263055e11": [
       "2026-12-26T00:00:00Z",
-      "2026-12-27T00:00:00Z",
       "2026-12-27T00:00:00Z"
     ],
     "ip_41a32ab963273ef840efb4f1": [
@@ -3197,6 +3210,9 @@
       "2026-12-27T00:00:00Z"
     ],
     "ip_b4a1682783c86596cf0a26d7": [
+      "2026-12-27T00:00:00Z"
+    ],
+    "ip_6ccef7b574033c1225c8662b": [
       "2026-12-27T00:00:00Z"
     ]
   },
@@ -3285,6 +3301,7 @@
     "milo": "2c1cb6fab7fe40dcf357fa445c76d6478050ac68485efdf4715aaea10cab99c3",
     "明日": "b9734b933eb7ccf859317ff4cd96c4270a6b08cba3c0b89e3ba0db23721a73ed",
     "maftym": "08e259a111a7a7b8259c0219c2641cd0f5ea43fbe1c69e7ed2a511c647342843",
-    "xxx": "a74367cc094f84c54964be0bea2aa2232349d391a40e2959fad7152394d8378f"
+    "xxx": "a74367cc094f84c54964be0bea2aa2232349d391a40e2959fad7152394d8378f",
+    "ss126": "204cfd7612f28efaff41b700b82ea3ba5483e9ca7d2247cf713c0c2a63c4a499"
   }
 }
