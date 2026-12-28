@@ -1048,6 +1048,8 @@ def _inject_public_origin():
         'public_origin': origin,
         **seo_pack,
         'og_image_url': _site_raster_public_url('og/site-logo.png', origin + '/static/og/site-logo.png') + '?v=20260910',
+        'alipayhk_header_icon_url': _site_raster_public_url('support/alipayhk_header_icon.png', '/static/support/alipayhk_header_icon.png'),
+        'alipayhk_qr_url': _site_raster_public_url('support/alipayhk_qr.png', '/static/support/alipayhk_qr.png'),
         # Available on every template so deploy auto-reload + ?v= cache-bust work
         # without each route having to pass app_js_version explicitly.
         'app_js_version': _app_js_bundle_version_tag(),
@@ -1840,14 +1842,23 @@ def _image_cdn_base_for_rel(rel_under_images: str) -> str:
     ``UI/`` chrome is the exception: when ``IMAGE_CDN`` is github.io, prefer
     jsDelivr — Pages often 404s brand-new UI icons for a long time after push
     (Special Ops trait_restriction_* ), while jsDelivr ``@main`` is already warm.
+    Same Pages lag hits newly added site folders (support/, og/, newyear2027/,
+    mock_15_new_design/).
     """
     base = (IMAGE_CDN or '').rstrip('/')
     if not base:
         return ''
     rel = (rel_under_images or '').lstrip('/')
+    low = rel.lower()
     if (
-        rel.lower().startswith('ui/')
-        and 'github.io/ggen_db_images' in base.lower()
+        'github.io/ggen_db_images' in base.lower()
+        and (
+            low.startswith('ui/')
+            or low.startswith('support/')
+            or low.startswith('og/')
+            or low.startswith('newyear2027/')
+            or low.startswith('mock_15_new_design/')
+        )
     ):
         return _JSDELIVR_IMAGE_CDN
     return base

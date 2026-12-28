@@ -18,7 +18,7 @@ function _imageCdnBaseForRel(relUnderImages){
     const rel = String(relUnderImages || '').replace(/^\/+/, '');
     if (
         rel &&
-        /^UI\//i.test(rel) &&
+        /^(UI|support|og|newyear2027|mock_15_new_design)\//i.test(rel) &&
         base.indexOf('github.io/ggen_db_images') >= 0 &&
         IMAGE_CDN_JSDELIVR
     ) {
