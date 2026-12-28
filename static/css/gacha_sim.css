@@ -876,6 +876,29 @@
     object-fit: contain;
     pointer-events: none;
   }
+  .gs-preview-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 0;
+  }
+  .gs-preview-switch[hidden] { display: none; }
+  .gs-preview-switch button {
+    flex: 1 1 220px;
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 1px solid rgba(0, 217, 255, 0.35);
+    border-radius: 4px;
+    background: rgba(8, 16, 32, 0.85);
+    color: #d7f6ff;
+    font-size: 12px;
+    line-height: 1.3;
+    text-align: left;
+  }
+  .gs-preview-switch button[aria-pressed="true"] {
+    border-color: rgba(255, 210, 74, 0.8);
+    color: #ffe7a3;
+  }
   .hud { margin-top: 14px; display: flex; justify-content: space-between; gap: 12px; align-items: end; flex-wrap: wrap; }
   .hud-pity-stack {
     display: flex;

@@ -859,6 +859,15 @@ body:has(#panel-latest_release.active) .bg-pattern{
 .bt-gacha-sim-fan[data-fan-count="1"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(3){transform:translate(-120px,0);transition-delay:0.02s}
 .bt-gacha-sim-fan[data-fan-count="2"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(3){transform:translate(-108px,-60px);transition-delay:0.02s}
 .bt-gacha-sim-fan[data-fan-count="2"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(4){transform:translate(-108px,60px);transition-delay:0.07s}
+.bt-gacha-sim-fan[data-fan-count="4"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(3){transform:translate(-108px,-36px);transition-delay:0.02s}
+.bt-gacha-sim-fan[data-fan-count="4"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(4){transform:translate(-198px,-36px);transition-delay:0.06s}
+.bt-gacha-sim-fan[data-fan-count="4"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(5){transform:translate(-108px,56px);transition-delay:0.1s}
+.bt-gacha-sim-fan[data-fan-count="4"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(6){transform:translate(-198px,56px);transition-delay:0.14s}
+.bt-gacha-sim-fan[data-fan-count="5"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(3){transform:translate(-108px,-40px);transition-delay:0.02s}
+.bt-gacha-sim-fan[data-fan-count="5"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(4){transform:translate(-198px,-40px);transition-delay:0.05s}
+.bt-gacha-sim-fan[data-fan-count="5"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(5){transform:translate(-108px,52px);transition-delay:0.08s}
+.bt-gacha-sim-fan[data-fan-count="5"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(6){transform:translate(-198px,52px);transition-delay:0.11s}
+.bt-gacha-sim-fan[data-fan-count="5"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(7){transform:translate(-153px,144px);transition-delay:0.14s}
 @media (prefers-reduced-motion:reduce){
   .bt-gacha-sim-fan-item.item{transition:opacity 0.2s !important;transform:none !important}
   .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(3),
@@ -866,7 +875,16 @@ body:has(#panel-latest_release.active) .bg-pattern{
   .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(5),
   .bt-gacha-sim-fan[data-fan-count="1"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(3),
   .bt-gacha-sim-fan[data-fan-count="2"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(3),
-  .bt-gacha-sim-fan[data-fan-count="2"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(4){
+  .bt-gacha-sim-fan[data-fan-count="2"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(4),
+  .bt-gacha-sim-fan[data-fan-count="4"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(3),
+  .bt-gacha-sim-fan[data-fan-count="4"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(4),
+  .bt-gacha-sim-fan[data-fan-count="4"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(5),
+  .bt-gacha-sim-fan[data-fan-count="4"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(6),
+  .bt-gacha-sim-fan[data-fan-count="5"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(3),
+  .bt-gacha-sim-fan[data-fan-count="5"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(4),
+  .bt-gacha-sim-fan[data-fan-count="5"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(5),
+  .bt-gacha-sim-fan[data-fan-count="5"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(6),
+  .bt-gacha-sim-fan[data-fan-count="5"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(7){
     transition-delay:0s !important
   }
   .bt-gacha-sim-fan[data-fan-count="1"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(3){transform:translate(-120px,0) !important}
@@ -875,6 +893,15 @@ body:has(#panel-latest_release.active) .bg-pattern{
   .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(3){transform:translate(-87px,-81px) !important}
   .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(4){transform:translate(-120px,0) !important}
   .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(5){transform:translate(-87px,81px) !important}
+  .bt-gacha-sim-fan[data-fan-count="4"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(3){transform:translate(-108px,-36px) !important}
+  .bt-gacha-sim-fan[data-fan-count="4"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(4){transform:translate(-198px,-36px) !important}
+  .bt-gacha-sim-fan[data-fan-count="4"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(5){transform:translate(-108px,56px) !important}
+  .bt-gacha-sim-fan[data-fan-count="4"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(6){transform:translate(-198px,56px) !important}
+  .bt-gacha-sim-fan[data-fan-count="5"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(3){transform:translate(-108px,-40px) !important}
+  .bt-gacha-sim-fan[data-fan-count="5"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(4){transform:translate(-198px,-40px) !important}
+  .bt-gacha-sim-fan[data-fan-count="5"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(5){transform:translate(-108px,52px) !important}
+  .bt-gacha-sim-fan[data-fan-count="5"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(6){transform:translate(-198px,52px) !important}
+  .bt-gacha-sim-fan[data-fan-count="5"] .bt-gacha-sim-fan-check:checked ~ .bt-gacha-sim-fan-item.item:nth-child(7){transform:translate(-153px,144px) !important}
 }
 .bt-th-combo-vote-tools .bt-gacha-sim-tools{margin-right:0}
 .bt-sales-tracking-btn{text-decoration:none;color:inherit}

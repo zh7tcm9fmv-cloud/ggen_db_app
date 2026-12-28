@@ -30965,6 +30965,42 @@ def gacha_sim_page(gasha_id=None):
 
 
 _GACHA_SIM_POOL_CACHE = {}
+_GACHA_SIM_PREVIEW_IDS = ('2612500301', '2612500406')
+
+
+def _gacha_sim_preview_live(gasha_id: str) -> bool:
+    """Preview pools stay up only until MasterData ships the real gasha row."""
+    gid = normalize_id(gasha_id)
+    if gid not in _GACHA_SIM_PREVIEW_IDS:
+        return False
+    return gid not in (gasha_master_by_id or {})
+
+
+def _gacha_sim_pool_file_is_preview(path: str) -> bool:
+    """True when a published shard is still the pre-MasterData preview."""
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+        return bool(isinstance(data, dict) and data.get('preview'))
+    except Exception:
+        return False
+
+
+def _gacha_sim_pool_has_items(data) -> bool:
+    """Official replacement must not publish or serve an empty pool."""
+    pool = data.get('pool') if isinstance(data, dict) else None
+    if not isinstance(pool, dict):
+        return False
+    return any(pool.get(bucket) for bucket in ('URU', 'URS', 'SSRU', 'SSRS', 'SR', 'R'))
+
+
+def _gacha_sim_preview_pool_path(gasha_id: str, lang: str) -> str:
+    pub_dir = os.path.join(_APP_ROOT, 'data', 'published', 'gacha_sim')
+    path = os.path.join(pub_dir, f'pool_{gasha_id}_{lang}.json')
+    if os.path.isfile(path):
+        return path
+    fallback = os.path.join(pub_dir, f'pool_{gasha_id}_EN.json')
+    return fallback if os.path.isfile(fallback) else ''
 
 
 def _gacha_sim_enrich_pity(data):
@@ -30987,6 +31023,27 @@ def _gacha_sim_enrich_pity(data):
     return data
 
 
+@app.route('/api/gacha_sim/preview')
+def api_gacha_sim_preview():
+    """New Year preview banners that are playable before MasterData lands."""
+    banners = []
+    for gid in _GACHA_SIM_PREVIEW_IDS:
+        if not _gacha_sim_preview_live(gid):
+            continue
+        if not _gacha_sim_preview_pool_path(gid, 'EN'):
+            continue
+        banners.append({
+            'gasha_id': gid,
+            'logo_resource_id': f'gasha_logo_{gid}',
+        })
+    return jsonify_cacheable(
+        {'active': bool(banners), 'banners': banners},
+        'gacha_sim_preview:' + ','.join(b['gasha_id'] for b in banners),
+        public=True,
+        max_age=120,
+    )
+
+
 @app.route('/api/gacha_sim/pool')
 def api_gacha_sim_pool():
     """Gacha-sim pool for a banner (official rates + master ids).
@@ -31000,6 +31057,23 @@ def api_gacha_sim_pool():
         lang = 'JA'
     if lang not in ('EN', 'JA', 'TW', 'HK'):
         lang = 'EN'
+
+    if gasha_id and _gacha_sim_preview_live(gasha_id):
+        preview_path = _gacha_sim_preview_pool_path(gasha_id, lang)
+        if not preview_path:
+            return jsonify({'error': 'preview_pool_missing', 'gasha_id': gasha_id, 'lang': lang}), 404
+        try:
+            with open(preview_path, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+        except Exception as e:
+            return jsonify({'error': str(e)}), 500
+        data = _gacha_sim_enrich_pity(data)
+        return jsonify_preserialized(
+            data,
+            f'gacha_sim_pool:preview:{gasha_id}:{lang}:pity1:{os.path.getmtime(preview_path)}',
+            public=True,
+            max_age=120,
+        )
 
     if not gasha_id:
         path = os.path.join(_APP_ROOT, 'data', 'published', 'gacha_sim_pool.json')
@@ -31035,20 +31109,35 @@ def api_gacha_sim_pool():
     pub_dir = os.path.join(_APP_ROOT, 'data', 'published', 'gacha_sim')
     pub_path = os.path.join(pub_dir, f'pool_{gasha_id}_{lang}.json')
     pub_path_legacy = os.path.join(pub_dir, f'pool_{gasha_id}.json')
-    if os.path.isfile(pub_path):
+    # Real MasterData wins over a leftover preview shard for the same gasha id.
+    # After the official pool is rebuilt to this path, preview is false and the shard can serve.
+    skip_preview_shard = (
+        gasha_id in _GACHA_SIM_PREVIEW_IDS
+        and not _gacha_sim_preview_live(gasha_id)
+        and os.path.isfile(pub_path)
+        and _gacha_sim_pool_file_is_preview(pub_path)
+    )
+    if not skip_preview_shard and os.path.isfile(pub_path):
         try:
             with open(pub_path, 'r', encoding='utf-8') as f:
                 data = json.load(f)
             data = _gacha_sim_enrich_pity(data)
-            return jsonify_preserialized(
-                data,
-                f'gacha_sim_pool:{gasha_id}:{lang}:pity1:{os.path.getmtime(pub_path)}',
-                public=True,
-                max_age=600,
-            )
+            if _gacha_sim_pool_has_items(data):
+                return jsonify_preserialized(
+                    data,
+                    f'gacha_sim_pool:{gasha_id}:{lang}:pity1:{os.path.getmtime(pub_path)}',
+                    public=True,
+                    max_age=600,
+                )
         except Exception:
             pass
-    if lang == 'EN' and os.path.isfile(pub_path_legacy):
+    skip_preview_legacy = (
+        gasha_id in _GACHA_SIM_PREVIEW_IDS
+        and not _gacha_sim_preview_live(gasha_id)
+        and os.path.isfile(pub_path_legacy)
+        and _gacha_sim_pool_file_is_preview(pub_path_legacy)
+    )
+    if not skip_preview_shard and not skip_preview_legacy and lang == 'EN' and os.path.isfile(pub_path_legacy):
         try:
             with open(pub_path_legacy, 'r', encoding='utf-8') as f:
                 data = json.load(f)
@@ -31064,7 +31153,7 @@ def api_gacha_sim_pool():
 
     cache_key = f'{gasha_id}:{lang}'
     cached = _GACHA_SIM_POOL_CACHE.get(cache_key)
-    if cached is not None:
+    if cached is not None and _gacha_sim_pool_has_items(cached):
         return jsonify_preserialized(
             _gacha_sim_enrich_pity(cached),
             f'gacha_sim_pool:mem:pity1:{cache_key}',
@@ -31095,6 +31184,12 @@ def api_gacha_sim_pool():
         assert spec and spec.loader
         spec.loader.exec_module(mod)
         data = _gacha_sim_enrich_pity(mod.build(gasha_id, lang=lang))
+        if not _gacha_sim_pool_has_items(data):
+            return jsonify({
+                'error': 'pool_not_ready',
+                'gasha_id': gasha_id,
+                'lang': lang,
+            }), 503
         _GACHA_SIM_POOL_CACHE[cache_key] = data
         try:
             os.makedirs(pub_dir, exist_ok=True)

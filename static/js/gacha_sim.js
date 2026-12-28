@@ -65,7 +65,16 @@ window.GgenGachaSim = (function () {
     ensureTekoFont();
     applyLang();
     syncRotateHint();
-    if (gid !== String(poolMeta.gasha_id || "") || poolMeta.source === "pending" || poolMeta.lang !== uiLang()) {
+    if (!gid) {
+      fetch("/api/gacha_sim/preview", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          var first = d && d.active && d.banners && d.banners[0] && d.banners[0].gasha_id;
+          if (first) openPreviewBanner(first);
+          else if (poolMeta.source === "pending" || poolMeta.lang !== uiLang()) loadPublishedPool("");
+        })
+        .catch(function () { loadPublishedPool(""); });
+    } else if (gid !== String(poolMeta.gasha_id || "") || poolMeta.source === "pending" || poolMeta.lang !== uiLang()) {
       loadPublishedPool(gid);
     }
     return Promise.resolve(window.GgenGachaSim);
@@ -115,7 +124,8 @@ window.GgenGachaSim = (function () {
     };
     setTxt(".kicker", tt("gs_kicker"));
     setTxt(".shell > h1", tt("gs_title"));
-    setTxt("#disclaimer", tt("gs_disclaimer"));
+    setTxt("#disclaimer", poolMeta && poolMeta.preview ? tt("gs_disclaimer_preview") : tt("gs_disclaimer"));
+    try { syncPreviewSwitch(); } catch (ePrev) {}
     setTxt("#gsRotateCopy", tt("gs_rotate_hint"));
     var rot = document.getElementById("gsRotateHint");
     if (rot) rot.setAttribute("aria-label", tt("gs_rotate_hint_aria"));
@@ -470,11 +480,11 @@ window.GgenGachaSim = (function () {
           '<img class="gc-rarity" alt="" src="' + RARITY_ICON[r] + '">' +
         "</div>";
     } else {
-      var roleSrc = ROLE[opts.role] || ROLE.Attack;
+      var roleSrc = ROLE[opts.role] || "";
       hud =
         '<div class="gc-hud">' +
           '<img class="gc-rarity" alt="" src="' + RARITY_ICON[r] + '">' +
-          '<img class="gc-role" alt="" src="' + roleSrc + '">' +
+          (roleSrc ? '<img class="gc-role" alt="" src="' + roleSrc + '">' : "") +
           '<img class="gc-acq" alt="" src="' + ACQ + '">' +
           (opts.isNew ? '<span class="gc-new">' + tt("gs_new") + "</span>" : "") +
         "</div>";
@@ -663,8 +673,10 @@ window.GgenGachaSim = (function () {
       required_tickets: Number(data.required_tickets) || 0,
       guarantee_tail: Number(data.guarantee_tail) || 0,
       pity_count: Number(data.pity_count) > 0 ? Number(data.pity_count) : 100,
-      bulk_mode: !!data.bulk_mode
+      bulk_mode: !!data.bulk_mode,
+      preview: !!data.preview
     };
+    try { applyLang(); } catch (eLang) {}
     try { syncPullButtons(); } catch (e0) {}
     try { syncHardPityUi(); } catch (eHp0) {}
     var logoEl = document.getElementById("bannerLogo");
@@ -686,6 +698,7 @@ window.GgenGachaSim = (function () {
       var stageEl = document.getElementById("stage");
       if (stageEl) rematchPorYInDom(stageEl);
     }
+    if (typeof bindSimToCurrentBanner === "function") bindSimToCurrentBanner();
     if (typeof renderSession === "function") renderSession();
     return true;
   }
@@ -732,10 +745,40 @@ window.GgenGachaSim = (function () {
     try { syncPullButtons(); } catch (e1) {}
     try { syncHardPityUi(); } catch (eHp1) {}
     renderLiveGallery();
+    if (typeof bindSimToCurrentBanner === "function") bindSimToCurrentBanner();
     if (typeof renderSession === "function") renderSession();
   }
 
   /* Published pool (full SR/R). Prefer API by gasha_id; static copy is default-banner fallback. */
+  function syncPreviewSwitch() {
+    var box = document.getElementById("gsPreviewSwitch");
+    if (!box) return;
+    var previewOn = !!(poolMeta && poolMeta.preview);
+    if (!previewOn) {
+      box.hidden = true;
+      box.innerHTML = "";
+      return;
+    }
+    var gid = String((poolMeta && poolMeta.gasha_id) || resolveGashaId() || "");
+    var rows = [
+      ["2612500301", tt("gs_preview_new")],
+      ["2612500406", tt("gs_preview_return")]
+    ];
+    box.hidden = false;
+    box.innerHTML = rows.map(function (row) {
+      var on = row[0] === gid;
+      return '<button type="button" data-preview-gasha="' + row[0] + '" aria-pressed="' + (on ? "true" : "false") + '">' + row[1] + "</button>";
+    }).join("");
+  }
+
+  function openPreviewBanner(gid) {
+    var id = String(gid || "").trim();
+    if (!id) return;
+    try { if (window.S) S.gachaSimGashaId = id; } catch (e) {}
+    try { history.replaceState(null, "", "/gacha-sim/" + encodeURIComponent(id)); } catch (e2) {}
+    loadPublishedPool(id);
+  }
+
   function loadPublishedPool(gashaId) {
     var gid = String(gashaId || resolveGashaId() || "").trim();
     var lang = uiLang();
@@ -771,13 +814,32 @@ window.GgenGachaSim = (function () {
             tryAt(i + 1);
             return;
           }
-          if (!applyPoolData(d, i === 0 ? "master+official rates" : "static pool")) tryAt(i + 1);
+          if (!applyPoolData(d, d && d.preview ? "preview" : (i === 0 ? "master+official rates" : "static pool"))) tryAt(i + 1);
         })
         .catch(function () { tryAt(i + 1); });
     }
     tryAt(0);
   }
-  loadPublishedPool(resolveGashaId());
+  (function bootPool() {
+    var gid = resolveGashaId();
+    if (gid) {
+      loadPublishedPool(gid);
+      return;
+    }
+    fetch("/api/gacha_sim/preview", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var first = d && d.active && d.banners && d.banners[0] && d.banners[0].gasha_id;
+        if (first) openPreviewBanner(first);
+        else loadPublishedPool("");
+      })
+      .catch(function () { loadPublishedPool(""); });
+  })();
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest("#gsPreviewSwitch [data-preview-gasha]") : null;
+    if (!btn) return;
+    openPreviewBanner(btn.getAttribute("data-preview-gasha"));
+  });
 
   var skip = false;
   var timer = 0;
@@ -861,42 +923,67 @@ window.GgenGachaSim = (function () {
     }
   }
   var sim = loadSim();
+  var pts = 0;
   /* Anniversary 47-ticket pools: recover once-only lock from prior multi history. */
-  (function recoverBulkSpent() {
-    if (sim.bulkSpent) return;
-    var hist = sim.history || [];
-    for (var i = 0; i < hist.length; i++) {
-      if (hist[i] && Number(hist[i].n) >= 20) {
-        sim.bulkSpent = true;
-        return;
+  function hydrateSimRuntime() {
+    if (!sim.bulkSpent) {
+      var hist = sim.history || [];
+      for (var i = 0; i < hist.length; i++) {
+        if (hist[i] && Number(hist[i].n) >= 20) {
+          sim.bulkSpent = true;
+          break;
+        }
       }
     }
-  })();
-  /* Reconcile owned set from every prior draw (not only cards that once got New). */
-  (function rebuildOwnedFromDraws() {
+    /* Reconcile owned set from every prior draw (not only cards that once got New). */
     var owned = {};
     (sim.draws || []).forEach(function (c) {
       if (c && c.id) owned[String(c.id)] = true;
     });
     Object.keys(sim.simOwned || {}).forEach(function (id) { owned[id] = true; });
     sim.simOwned = owned;
-  })();
-  var pts = Number(sim.pts) || 0;
+    pts = Number(sim.pts) || 0;
+  }
+  hydrateSimRuntime();
+
+  function simPayload() {
+    sim.pts = pts;
+    return {
+      pulls: sim.pulls,
+      pts: pts,
+      history: sim.history.slice(0, HIST_CAP),
+      draws: (sim.draws || []).slice(0, DRAW_CAP),
+      firstPickupAt: sim.firstPickupAt,
+      simOwned: sim.simOwned,
+      tierCounts: sim.tierCounts,
+      bulkSpent: !!sim.bulkSpent
+    };
+  }
+
+  function saveSimTo(key) {
+    try {
+      localStorage.setItem(key || simStorageKey(), JSON.stringify(simPayload()));
+    } catch (e) {}
+  }
 
   function saveSim() {
-    try {
-      sim.pts = pts;
-      localStorage.setItem(simStorageKey(), JSON.stringify({
-        pulls: sim.pulls,
-        pts: pts,
-        history: sim.history.slice(0, HIST_CAP),
-        draws: (sim.draws || []).slice(0, DRAW_CAP),
-        firstPickupAt: sim.firstPickupAt,
-        simOwned: sim.simOwned,
-        tierCounts: sim.tierCounts,
-        bulkSpent: !!sim.bulkSpent
-      }));
-    } catch (e) {}
+    saveSimTo(simStorageKey());
+  }
+
+  var simKeyLoaded = simStorageKey();
+  function bindSimToCurrentBanner() {
+    var key = simStorageKey();
+    if (simKeyLoaded && key !== simKeyLoaded) {
+      saveSimTo(simKeyLoaded);
+      sim = loadSim();
+      hydrateSimRuntime();
+      lastRows = [];
+      var strip = document.getElementById("strip");
+      if (strip) strip.innerHTML = "";
+      try { syncPtsUi(); } catch (ePts) {}
+      try { syncPullButtons(); } catch (eBtn) {}
+    }
+    simKeyLoaded = key;
   }
 
   function syncPtsUi() {
@@ -986,6 +1073,7 @@ window.GgenGachaSim = (function () {
   }
   function openDbDetail(kind, id) {
     if (!id) return;
+    if (String(id).indexOf("preview-") === 0) return;
     var type = (kind === "supp" || kind === "supporter") ? "supporter" : "unit";
     /* Stay on /gacha-sim — open site detail modal (same UX as /u / /s) */
     if (typeof window.openDetail === "function") {
@@ -2206,7 +2294,7 @@ window.GgenGachaSim = (function () {
       '<div class="gacha-export-meta">' +
         '<img class="gacha-export-meta-logo" alt="GGen Eternal Database" src="' + SITE_LOGO +
           '" width="22" height="22" crossorigin="anonymous">' +
-        '<span class="gacha-export-meta-text"> · official published rates · not affiliated with Bandai Namco</span>' +
+        '<span class="gacha-export-meta-text"> · ' + ((poolMeta && poolMeta.preview) ? "preview rates" : "official published rates") + ' · not affiliated with Bandai Namco</span>' +
       "</div>"
     );
   }
