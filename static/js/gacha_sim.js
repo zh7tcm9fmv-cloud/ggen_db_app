@@ -1154,7 +1154,7 @@ window.GgenGachaSim = (function () {
       if (hit) {
         if (hit.bromide_height != null) card.bromide_height = hit.bromide_height;
         card.porY = porYFromItem(hit);
-        if (!card.charArt && hit.charArt) card.charArt = hit.charArt;
+        if (hit.charArt) card.charArt = hit.charArt;
         if (!card.role && hit.role) card.role = hit.role;
       }
       return card;
@@ -1166,7 +1166,7 @@ window.GgenGachaSim = (function () {
         if (String(list[i].id) === String(card.id)) {
           card.art = card.art || list[i].art || "";
           card.role = card.role || list[i].role || "";
-          card.charArt = card.charArt || list[i].charArt || "";
+          card.charArt = list[i].charArt || card.charArt || "";
           if (list[i].name) card.name = list[i].name;
           if (list[i].bromide_height != null) card.bromide_height = list[i].bromide_height;
           card.porY = porYFromItem(list[i]);

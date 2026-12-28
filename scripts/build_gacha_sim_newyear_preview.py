@@ -28,16 +28,15 @@ NEW_UNITS = (
         "id": "preview-g4200u00850",
         "name": "G-セルフ(パーフェクトパック)(EX)",
         "art": "unit_portraits/ub_g4200u00850.webp",
-        "charArt": "portraits/cb_g4200c00100.webp",
+        "charArt": "portraits/cb_g4200c00102.webp",
         "limited": True,
     },
     {
         "id": "preview-g3500u00550",
         "name": "デスティニーガンダムSpecⅡ(EX)",
         "art": "unit_portraits/ub_g3500u00550.webp",
-        "charArt": "",  # filled from existing Shinn art on Destiny Gundam (EX)
+        "charArt": "portraits/cb_g3500c00500.webp",
         "limited": True,
-        "char_from_unit_name": "Destiny Gundam (EX)",
         # Wings fill the top of the bromide; H2/14% crops only the wing tips.
         "bromide_height": "5",
     },
@@ -45,7 +44,7 @@ NEW_UNITS = (
         "id": "preview-g4200u02250",
         "name": "カバカーリー(EX)",
         "art": "unit_portraits/ub_g4200u02250.webp",
-        "charArt": "portraits/cb_g4200c00800.webp",
+        "charArt": "portraits/cb_g4200c01901.webp",
         "limited": False,
     },
 )
@@ -247,15 +246,13 @@ def build_preview(mod, gasha_id: str, lang: str) -> dict:
     _clear_pickups(pool)
 
     if gasha_id == "2612500301":
-        # Destiny Gundam (EX) is limited and may be absent from the current featured pool.
-        shinn_art = _master_unit_card("1330000750", "EN").get("charArt") or ""
         for spec in NEW_UNITS:
             card = {
                 "id": spec["id"],
                 "name": spec["name"],
                 "role": "",
                 "art": spec["art"],
-                "charArt": spec["charArt"] or shinn_art,
+                "charArt": spec["charArt"],
                 "recommend_character_id": "",
                 "bromide_height": str(spec.get("bromide_height") or "2"),
                 "por_y": POR_Y_BY_HEIGHT.get(str(spec.get("bromide_height") or "2"), "14%"),
