@@ -5,7 +5,7 @@
   },
   {
     "id": 401000000013000102,
-    "value": "Strategy focusing on raiding the target area while destroying enemy units along the way.\nIf there are a certain number of enemy units within range, use of MAP Weapons is prioritized.\n*A unit may choose not to attack if doing so would result in it being defeated by an enemy counterattack."
+    "value": "Strategy focusing on raiding the target area while destroying enemy units along the way.\nIf there are a certain number of enemy units within range, use of MAP Weapons is prioritized.\n*A unit may choose not to attack if an enemy counterattack will cause its HP to fall to 50% or below."
   },
   {
     "id": 401000000013000103,

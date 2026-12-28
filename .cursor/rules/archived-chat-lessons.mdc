@@ -1,0 +1,48 @@
+---
+description: Durable owner lessons recovered from archived Grok chats before those chats were deleted
+alwaysApply: true
+---
+
+# Archived chat lessons (Dec 2026)
+
+72 archived chats were removed to free disk. Follow these decisions. A more specific locked rule wins when both apply (`dc-formula-lock`, `cp-panel-secrecy`, `bsp-incremental-rebuild`, `spi-rebuild-after-master`, `votes-github-not-railway-volume`, `masterdata-dump-diff-report`, `locale-lang-wording`, `locale-feature-parity`, `profile-insights-parked`, `estscore-challenge-mode-bonus-watch`, `detail-nested-scroll-surfaces`, `js-bundle-ship-gate`).
+
+## Correctness
+
+- `/cal` is the reference for Best Synergy Pilots and Top 10. Never rank from an old cache or a guessed list. Final weapon power, CP, and PEP all count. No UR, No Shinn, and Same Role must rebuild a full Top 10, not just drop names from the old list.
+- One bad ID is a class bug. Fix every unit, pilot, stage, or option part with the same master signal. SD-only option parts apply to the SD class.
+- Master League `+50%` and Grand Offensive change **unit** stats only. Character stats stay. Stack as floor of the percent on the base, then add flats. A season tag boost caps at 50% even if the unit has both tags.
+- Conditional Passive stays that label on the database. Do not rename it EX Ability. Show the toggle only when the ability text is actually conditional. List stats do not include conditional numbers unless that bonus is already active at full HP. HP 100% is not the same rule as HP 50% or 75%.
+- PEP belongs on the unit or weapon sheet. “Increase own ATK” on a counter is a unit stat, not a character stat. A named-unit pair bonus applies only with that unit.
+- Limited badges follow `m_gasha_content_detail.IsLimitedTime`. A max-tier 44% leader skill is also a limited-supporter signal. UR selected alone excludes Limited and ULT. Limited and ULT stay separate filters. ULT SSR units have no SP/SSP. Only UR ULT units have alteration levels.
+- Browse search for characters and units is name and ID. Do not match profile lines, and do not treat a substring inside another word as a hit (`wing` must not match `Throwing`). Aliases are locale-wide: `DX` is Double X / series `12300`; unit search `00` means the 00 kits the owner named; `Fatb`, `SF`, and `Devil gundam` are aliases, not series expansion. Ability search is substring for a name and exact when the query includes the level (`sway lv2`).
+- Multi-select mechanism, tag, and terrain filters require **all** selected values. Terrain uses the SSP-adjusted tier: 1 hyphen, 2 triangle, 3 circle. Preemptive Strike turns SSP on when chosen; the user can turn SSP off, and units that then lack the effect leave the list.
+- NPC units and characters stay out of browse, tag, and ranking lists unless the query is the exact ID. NPC means no tags/lineage, or no abilities. Stage NPC detail can still open from the map.
+- MAP range comes from `MapWeaponEffectRange` / `MapWeaponShootingRange` in weapon status. No shooting range means the effect surrounds the unit. A 2x2 unit’s point of use covers its footprint. Warship ids start with `2`; `OccupiedAreaId` 3 is 3×2. Escape is a pilot ability. If a stage has Reinforcement and Escape, show both. Friendly-only MAP stages do not need View effect range.
+- Chance Step grants apply to the character the ability names, not to every squad mate. Counter Support Defense does not add a second Support Defense.
+- Show real weapon Hit Rate. Do not clamp a 75–105 HitRate up to 100% for display. EX/MAP guaranteed-hit still matters for Sway, Parry, and evade planning. MAP weapons do not receive weapon-attribute buffs. `/mls` and `/cal` share the accuracy rule.
+- `/mls` target choice prefers the lower-HP unit in range. Do not rewrite that because one user anecdote disagreed. MAP-vs-EX priority follows MasterData and LANG, not a damage-only guess.
+- Max CP and shared `/tb` codes must use the **selected** collections, the saved Limit Break, option parts whose tags actually match, and locked SD pilots. Do not swap an SD pilot or invent LB3. Same-name option parts must be distinguishable. A result stays until the user changes it.
+- Team Builder is two squads of 5, both visible. Supporter tag match buffs stats except MOV. SSR option parts are unique across both squads. Auto parts: Attack ATK+12%; Durability HP+12%, else DEF+12%; Support ATK+12% if available.
+- Damage Simulator defaults weapons to Lv5, allows one supporter, and keeps a supporter visible when searched even if the tag does not match, because the flat bonus still applies. Shared links must restore both attacker and defender. “When this unit attacks, reduce enemy DEF by 20% for this attack” uses CEIL and only that weapon trait. Auto-check Advantage when the defender has the named tag.
+- Do not invent a same-group 2% supporter bonus. Battle-stat labels stay plain: MS ATK, Weapon Power, Damage Dealt %. No formula dump on the public sheet.
+- Transformable units have `MainUnitId` different from their own id. Show the transform control. Gacha cinematic lookup uses `BromideResourceId`, not `KomaResourceId`. MLB video loops until the user exits; Esc returns to the detail page.
+- The 100th guaranteed UR is only the first 100 of that pool. Exchange points stay visible at 0 after that.
+
+## Stages, pages, ship bar
+
+- Leaving unit or NPC detail returns to the same place. The stage map must not shrink on each return. Exit is immediate: no flash, no blank page, no extra exit motion. Name the scroller before fixing scroll (`detail-nested-scroll-surfaces`).
+- Exiting detail goes back to the page the user was on, not a forced jump to the database home. Compare chrome appears only on character and unit pages, and only while compare is on.
+- `/new` sorts by `schedule_id`, then merges the same JST date. What’s New is a diff against the previous baseline. After a catalog drop, refresh What’s New, popup avatars, official drop %, `/ip`, `/tm`, `/dm`, and BSP for the **new** units. `App_Update` “Update all” does **not** run the hours-long incremental BSP rebuild.
+- `/collections` is manual. No BNID sync. Wording is possessed. Votes and census must survive a Railway deploy and must not use a Railway volume. Never reset vote totals unless the owner asks.
+- Do not reintroduce AdSense unless the owner asks. Keep the footer line that the site is not affiliated with Bandai Namco. Do not put “known limits” or AI-sounding caveats on the public site. `/profile` stays parked and off Railway.
+- TW/HK Master League is `大師聯盟`, not `大師聯賽`. TW affinity wording the owner locked is `契合度`, still verify against TW LANG before changing a label. TW/HK unit stats use `攻擊力` / `守備力` / `機動力` / `移動力`; character stats use `攻擊值` / `守備值` / `機動值` / `移動值`. Eternal stage numbers stay `No.` in TW/HK. Support button: TW `客服`, JP `顧客サービス`, only on that button.
+- Ask when the setup is unclear. Do not say a prompt is finished while work is still running. Restart local Flask after Python or template changes, then check the same page the owner will open. Local-only is not live.
+- `/develop` remembers the last board. Unknown units use the secret-reward icon and have no hover detail. Route motion is a moving ball, one direction, with the route arrow as the tip. Capturable badges include secret units and story-event units, and must not cover the ogk.
+- Master League Season 16 synthetic restore is obsolete once live MasterData has the real event. Do not bring it back unless the owner asks.
+- Daily update’s last open catalog question was Season 16 missing after an update. Later logs said the temporary restore was obsolete. The five chats with no readable transcript were tiny: one MagicPath note, two Route-line notes, one Tesla note, and one 0 MB DOM-path stub. The larger Route-line and Tesla chats were read.
+
+## Gaps still true after the cleanup
+
+- Panel CP math stays secret (`cp-panel-secrecy`). Do not paste it into rules, chats, or the public repo.
+- Archived session stores and their subagent stores were deleted. This rule is the retained summary.

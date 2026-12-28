@@ -107,6 +107,11 @@ def _release_dashboard_lock() -> None:
         pass
 
 
+def ensure_single_dashboard_instance() -> bool:
+    """One Tk app — duplicate windows break Live Track pacing and alert files."""
+    return _ensure_single_dashboard_instance()
+
+
 def _ensure_single_dashboard_instance() -> bool:
     """One Tk app — duplicate windows break Live Track pacing and alert files."""
     if _DASHBOARD_LOCK.is_file():
@@ -155,9 +160,12 @@ def _tone(t: str | None) -> str:
     )
 
 
-class LoadPerfApp(ctk.CTk):
+class LoadPerfPanel(ctk.CTkFrame):
+    """Dashboard body. Hosted by the standalone window or the App Update tab."""
+
     def __init__(
         self,
+        master,
         live_base: str,
         local_base: str,
         *,
@@ -165,14 +173,7 @@ class LoadPerfApp(ctk.CTk):
         live_track: bool = False,
         track_interval: int = 60,
     ) -> None:
-        super().__init__()
-        ctk.set_appearance_mode("dark")
-        ctk.set_default_color_theme("blue")
-
-        self.title("GGen load performance")
-        self.geometry("980x980")
-        self.minsize(820, 720)
-        self.configure(fg_color=BG)
+        super().__init__(master, fg_color=BG, corner_radius=0)
 
         self._live_base = live_base.rstrip("/")
         self._local_base = local_base.rstrip("/")
@@ -197,6 +198,21 @@ class LoadPerfApp(ctk.CTk):
         if live_track:
             # First pulse right away so Live Track owns monitoring immediately.
             self.after(800, lambda: self._schedule_live_track(immediate=True))
+
+    def shutdown(self) -> None:
+        """Stop Live Track timers before the host window closes."""
+        try:
+            self._live_track.set(False)
+        except Exception:
+            pass
+        self._cancel_live_track()
+        pending = getattr(self, "_chart_configure_after", None)
+        if pending is not None:
+            try:
+                self.after_cancel(pending)
+            except Exception:
+                pass
+            self._chart_configure_after = None
 
     def _build(self) -> None:
         # Top action strip — Restart first so local code changes are easy to pick up
@@ -1100,6 +1116,46 @@ class LoadPerfApp(ctk.CTk):
         threading.Thread(target=work, name="load-perf-audit", daemon=True).start()
 
 
+class LoadPerfApp(ctk.CTk):
+    """Standalone Load Perf window. App Update embeds LoadPerfPanel instead."""
+
+    def __init__(
+        self,
+        live_base: str,
+        local_base: str,
+        *,
+        probe_live: bool = False,
+        live_track: bool = False,
+        track_interval: int = 60,
+    ) -> None:
+        super().__init__()
+        ctk.set_appearance_mode("dark")
+        ctk.set_default_color_theme("blue")
+
+        self.title("GGen load performance")
+        self.geometry("980x980")
+        self.minsize(820, 720)
+        self.configure(fg_color=BG)
+
+        self.panel = LoadPerfPanel(
+            self,
+            live_base,
+            local_base,
+            probe_live=probe_live,
+            live_track=live_track,
+            track_interval=track_interval,
+        )
+        self.panel.pack(fill="both", expand=True)
+        self.protocol("WM_DELETE_WINDOW", self._on_close)
+
+    def _on_close(self) -> None:
+        try:
+            self.panel.shutdown()
+        except Exception:
+            pass
+        self.destroy()
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="GGen Load Performance (desktop + live track)")
     ap.add_argument("--live", default=LIVE_BASE, help="Live site base URL")
@@ -1121,7 +1177,7 @@ def main() -> None:
         help="Live Track interval seconds (default 60)",
     )
     args = ap.parse_args()
-    if not _ensure_single_dashboard_instance():
+    if not ensure_single_dashboard_instance():
         try:
             messagebox.showinfo(
                 "GGen load performance",
