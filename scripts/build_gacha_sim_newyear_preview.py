@@ -164,6 +164,20 @@ def _reweight(pool: dict, normal: list) -> None:
             it["w"] = each
 
 
+def _limited_unit_ids() -> set[str]:
+    rows = json.loads((ROOT / "data" / "EN" / "master" / "m_gasha_content_detail.json").read_text(encoding="utf-8"))
+    out = set()
+    for row in rows:
+        if str(row.get("RewardTypeIndex")) != "3":
+            continue
+        if row.get("IsLimitedTime") not in (True, 1, "1", "true", "True"):
+            continue
+        tid = str(row.get("RewardTargetId") or "").strip()
+        if tid and tid != "0":
+            out.add(tid)
+    return out
+
+
 def _master_unit_card(unit_id: str, lang: str) -> dict:
     units = json.loads((ROOT / "data" / "EN" / "master" / "m_unit.json").read_text(encoding="utf-8"))
     chars = json.loads((ROOT / "data" / "EN" / "master" / "m_character.json").read_text(encoding="utf-8"))
@@ -189,6 +203,8 @@ def _master_unit_card(unit_id: str, lang: str) -> dict:
         if rid:
             char_art = f"portraits/cb_{rid}.webp"
     name = ulang.get(str(unit.get("NameLanguageId") or ""), str(unit_id))
+    height = str(unit.get("BromideHeightIndex") or "0")
+    limited_ids = _limited_unit_ids()
     return {
         "id": str(unit_id),
         "name": name,
@@ -196,9 +212,9 @@ def _master_unit_card(unit_id: str, lang: str) -> dict:
         "art": f"unit_portraits/ub_{brom}.webp" if brom else "",
         "charArt": char_art,
         "recommend_character_id": rec if rec != "0" else "",
-        "por_y": "14%",
-        "bromide_height": str(unit.get("BromideHeightIndex") or "0"),
-        "limited": True,
+        "por_y": POR_Y_BY_HEIGHT.get(height, "14%"),
+        "bromide_height": height,
+        "limited": str(unit_id) in limited_ids,
         "pickup": True,
         "w": UR_PICKUP_W,
     }
@@ -311,8 +327,12 @@ def build_preview(mod, gasha_id: str, lang: str) -> dict:
                 },
             )
     elif gasha_id == "2612500406":
-        # Official PR named these two returns. Existing kits keep locale LANG.
+        # 12/31 return notice: Destiny Gundam (EX), Red Frame Kai (EX), Infinite Justice Gundam (EX).
+        # Limited UR supporter remains Lacus Clyne & Eternal from the New Year return banner.
+        # Existing kits keep locale LANG. Infinite Justice Gundam (EX) is not a limited unit.
+        _upsert(pool["URU"], _master_unit_card("1330000750", lang))
         _upsert(pool["URU"], _master_unit_card("1339000150", lang))
+        _upsert(pool["URU"], _master_unit_card("1330002850", lang))
         _upsert(pool["URS"], _master_supp_card("1300000450", lang))
     else:
         raise ValueError(gasha_id)
