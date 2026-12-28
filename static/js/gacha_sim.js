@@ -228,8 +228,8 @@ window.GgenGachaSim = (function () {
     return "https://cdn.jsdelivr.net/gh/zh7tcm9fmv-cloud/ggen_db_images@main/images/";
   })();
   var GS = CDN + "UI/gasha_sim/";
-  /* Card chrome on CDN (UI/gasha_sim); /static/gacha_sim only when CDN is off */
-  var LOCAL_FB = "/static/gacha_sim/";
+  /* Card chrome on CDN (UI/gasha_sim); /static/images fallback 302s to the same CDN folder */
+  var LOCAL_FB = "/static/images/UI/gasha_sim/";
   var LOCAL = (function () {
     try {
       if (window.__GGEN_IMAGE_CDN__ && window.__GGEN_GAME_IMAGES_USE_CDN__ !== false) {

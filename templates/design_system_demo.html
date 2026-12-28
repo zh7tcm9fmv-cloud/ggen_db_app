@@ -169,7 +169,7 @@ html{--font-body:'RobotoMediumNumbers',-apple-system,BlinkMacSystemFont,'Segoe U
       </div>
       <div class="ds-browse" id="dsBrowse" data-mode="current">
         <div class="ds-header-row" aria-label="Header controls">
-          <span class="ds-hit"><button type="button" class="alipayhk-header-btn" aria-label="Support on AlipayHK"><img src="/static/support/alipayhk_header_icon.png" alt="" width="16" height="16"></button></span>
+          <span class="ds-hit"><button type="button" class="alipayhk-header-btn" aria-label="Support on AlipayHK"><img src="{% if cdn and game_images_use_cdn %}{{ cdn }}/images/support/alipayhk_header_icon.png{% else %}/static/support/alipayhk_header_icon.png{% endif %}" alt="" width="16" height="16"></button></span>
           <span class="ds-hit"><a class="kofi-header-link" href="https://ko-fi.com/E1E21WL8RV" target="_blank" rel="noopener noreferrer" aria-label="Support on Ko-fi"><img src="https://storage.ko-fi.com/cdn/cup-border.png" alt="" width="16" height="16"></a></span>
           <span class="ds-hit"><button type="button" class="lang-btn" aria-label="Language">EN <span class="lang-btn-caret" aria-hidden="true">▾</span></button></span>
         </div>

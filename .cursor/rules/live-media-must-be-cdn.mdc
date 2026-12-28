@@ -1,0 +1,22 @@
+---
+description: Live site images and videos must be CDN; if missing, tell the owner to upload GitHub
+alwaysApply: true
+---
+
+# Live media must be CDN
+
+Owner rule (**Dec 2026**): anything a visitor can load on the live website must come from CDN. Railway `/static` is not the permanent host for images or videos.
+
+## Hard rule
+
+1. **Live = CDN.** User-visible images and videos on `ggendb.up.railway.app` (and any other public host) must resolve to `IMAGE_CDN` or `VIDEO_CDN`. This includes game art, UI chrome, support/QR, Open Graph logos, gacha-sim chrome, holiday/new-year art, and mock-page rasters.
+2. **Check availability.** Before calling the work ready, confirm the CDN URL returns the file (HEAD/GET 200). Local `ggen_db_images` copy alone is not live.
+3. **If the file is not on CDN, notify the owner to upload.** Stage it under `C:\Users\Mikew0911\Desktop\ggen_db_images`, update `image_index.json`, and say explicitly: please commit + push `ggen_db_images` to GitHub. Do not ship a Railway `/static` fallback as the fix.
+4. **Old Railway URLs must 302** to CDN when `IMAGE_CDN` is on (`/static/images`, `/static/support`, `/static/og`, `/static/gacha_sim` images, `/static/newyear2027`, `/static/mock_15_new_design`). Do not leave those paths returning image bytes.
+5. Videos stay on `VIDEO_CDN` (or the official host already used by the page). Never turn `VIDEO_PROXY_ENABLED` on.
+
+## Reply habit
+
+If a live image or video is missing from CDN, say **CDN upload needed** and list the folder + filenames. Do not say the site is updated until those files are on GitHub and the public URL returns 200.
+
+Related: `images-cdn-first.mdc`, `static-egress-cdn-only.mdc`, `game-images-cdn.mdc`.

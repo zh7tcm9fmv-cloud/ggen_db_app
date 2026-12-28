@@ -20,7 +20,7 @@ Images already have CDN offload (`/static/images` → 302 + CSS rewrite). Fonts 
 
 | Asset class | Serve from | Railway |
 |---|---|---|
-| Game images / UI WebP / backgrounds | `IMAGE_CDN` (`game_image_public_url`, CSS rewrite, `/static/images` 302) | no body bytes |
+| Game images / UI WebP / backgrounds / support / OG / gacha-sim rasters | `IMAGE_CDN` (`game_image_public_url`, CSS rewrite, `/static/images` and leftover-folder 302) | no body bytes |
 | Multi‑MB CJK fonts (Noto, ShinGo, UDShinGo, full FOTK OTF) | `FONT_CDN` (jsDelivr) | **302 only** via `static_font_cdn_offload` |
 | Gacha / unit MP4 | `VIDEO_CDN` direct | never proxy |
 | Brand Latin WOFF2, Roboto numbers, Teko | `/static/font/` allowlist OK | small only |
@@ -47,5 +47,5 @@ Images already have CDN offload (`/static/images` → 302 + CSS rewrite). Fonts 
 
 - [ ] Live Network: images/fonts/video hosts are CDN (or tiny allowlisted `/static`), not multi‑MB from `*.up.railway.app/static/`
 - [ ] Heavy `/static/font/*` returns **302** to `FONT_CDN` (spot-check Noto / ShinGo)
-- [ ] `/static/images/*` still **302** when `GAME_IMAGES_USE_CDN` is on
+- [ ] `/static/images/*` and leftover raster folders (`/static/support`, `/static/og`, `/static/gacha_sim` images, `/static/newyear2027`, `/static/mock_15_new_design`) still **302** when `GAME_IMAGES_USE_CDN` is on
 - [ ] No new VIDEO_PROXY / image proxy through Flask

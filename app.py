@@ -1047,7 +1047,7 @@ def _inject_public_origin():
     return {
         'public_origin': origin,
         **seo_pack,
-        'og_image_url': origin + '/static/og/site-logo.png?v=20260910',
+        'og_image_url': _site_raster_public_url('og/site-logo.png', origin + '/static/og/site-logo.png') + '?v=20260910',
         # Available on every template so deploy auto-reload + ?v= cache-bust work
         # without each route having to pass app_js_version explicitly.
         'app_js_version': _app_js_bundle_version_tag(),
@@ -1865,6 +1865,19 @@ def game_image_public_url(path):
         return _image_cdn_base_for_rel(rel) + '/images/' + rel
     return path
 
+
+def _site_raster_public_url(cdn_rel, local_path):
+    """Public URL for a site raster stored under IMAGE_CDN images/<cdn_rel>."""
+    rel = str(cdn_rel or '').replace('\\', '/').lstrip('/')
+    if (
+        rel
+        and IMAGE_CDN
+        and GAME_IMAGES_USE_CDN
+        and not _is_blocked_media_url(IMAGE_CDN)
+    ):
+        return _image_cdn_base_for_rel(rel) + '/images/' + rel
+    return local_path
+
 # Load the image map
 IMAGE_INDEX_PATH = os.path.join(os.path.dirname(__file__), 'image_index.json')
 IMAGE_INDEX = {}
@@ -1953,6 +1966,67 @@ def static_game_images_cdn_offload(filename):
         if os.path.isfile(app_path):
             return send_from_directory(os.path.join(STATIC_ROOT, 'images'), name)
     return send_from_directory(os.path.join(STATIC_ROOT, 'images'), filename)
+
+
+# Leftover rasters that used to live only under Railway /static/<folder>/.
+# Production 302s image bytes to IMAGE_CDN; JSON/HTML in those folders stay local.
+_STATIC_LEFTOVER_IMAGE_CDN_REL = {
+    'support': 'support',
+    'og': 'og',
+    'newyear2027': 'newyear2027',
+    'mock_15_new_design': 'mock_15_new_design',
+    'gacha_sim': 'UI/gasha_sim',
+}
+_STATIC_RASTER_EXT = frozenset({'.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.ico'})
+
+
+def _static_leftover_image_offload(folder_key, filename):
+    name = (filename or '').replace('\\', '/').lstrip('/')
+    if not name or any(seg == '..' for seg in name.split('/')):
+        abort(404)
+    ext = os.path.splitext(name)[1].lower()
+    cdn_folder = _STATIC_LEFTOVER_IMAGE_CDN_REL.get(folder_key)
+    if (
+        cdn_folder
+        and ext in _STATIC_RASTER_EXT
+        and IMAGE_CDN
+        and GAME_IMAGES_USE_CDN
+        and not _is_blocked_media_url(IMAGE_CDN)
+    ):
+        rel = cdn_folder + '/' + name
+        dest = _image_cdn_base_for_rel(rel) + '/images/' + rel
+        qs = request.query_string.decode('utf-8', 'ignore') if request.query_string else ''
+        if qs:
+            dest = dest + '?' + qs
+        resp = redirect(dest, code=302)
+        resp.headers['Cache-Control'] = 'public, max-age=300'
+        return resp
+    return send_from_directory(os.path.join(STATIC_ROOT, folder_key), name)
+
+
+@app.route('/static/support/<path:filename>')
+def static_support_cdn_offload(filename):
+    return _static_leftover_image_offload('support', filename)
+
+
+@app.route('/static/og/<path:filename>')
+def static_og_cdn_offload(filename):
+    return _static_leftover_image_offload('og', filename)
+
+
+@app.route('/static/newyear2027/<path:filename>')
+def static_newyear2027_cdn_offload(filename):
+    return _static_leftover_image_offload('newyear2027', filename)
+
+
+@app.route('/static/mock_15_new_design/<path:filename>')
+def static_mock_15_cdn_offload(filename):
+    return _static_leftover_image_offload('mock_15_new_design', filename)
+
+
+@app.route('/static/gacha_sim/<path:filename>')
+def static_gacha_sim_cdn_offload(filename):
+    return _static_leftover_image_offload('gacha_sim', filename)
 
 
 @app.route('/static/font/<path:filename>')

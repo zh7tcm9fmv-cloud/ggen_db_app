@@ -11,7 +11,7 @@ Performance is the other half of the bar — see `snappy-static-cache.mdc` (eage
 
 ## Hard rule
 
-1. **Never ship a new user-facing image that only resolves to `/static/images/…` on production** when `IMAGE_CDN` / `GAME_IMAGES_USE_CDN` are on.
+1. **Never ship a new user-facing image that only resolves to Railway `/static/…` on production** when `IMAGE_CDN` / `GAME_IMAGES_USE_CDN` are on. This includes `/static/images`, `/static/support`, `/static/og`, `/static/gacha_sim` rasters, `/static/newyear2027`, and `/static/mock_15_new_design`. If the CDN file is missing, notify the owner to upload `ggen_db_images` (see `live-media-must-be-cdn.mdc`).
 2. **Do not** hardcode absolute CDN hostnames in app code — use helpers so local/off-CDN still works.
 3. **Do not** reintroduce image proxying through the Flask app (same class of burn as `VIDEO_PROXY` for MP4s).
 4. Prefer **WebP** on CDN; keep `/static` only as fallback / local-dev path.
