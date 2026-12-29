@@ -1,0 +1,24 @@
+---
+description: New pages and features must meet the snappy bar before they are called done
+alwaysApply: true
+---
+
+# New work must stay snappy from the first implementation
+
+Owner lesson (**Dec 2026**): waiting until a page feels slow, then asking for an optimize pass, is too late. Performance is part of the feature, not a follow-up.
+
+## Hard rule
+
+Before coding a new page, tab, overlay, API, or boot path, write the first-paint plan in the same turn:
+
+1. **What the visitor waits on** — HTML, the JS/CSS that paints it, the first API, and the first images.
+2. **Overlap that wait** — if the route is known from the URL, start that API during HTML download, the same way `/tl`, `/new`, `/ip`, and `/domination` already do. Consume the boot promise only when the later request URL matches exactly.
+3. **Do not rebuild static data per request** — published JSON, in-process cache keyed by file mtime, or an existing warm cache. A badge or status check must not re-read multi‑MB master files on every page view.
+4. **Do not add idle megabyte work** — no idle `ranking_bulk`, no idle SPI, no boot-prewarm of `/tm` `/dm` into RAM, no full-viewport blur, no Railway image/font/video bytes when a CDN exists.
+5. **Keep the look** — no font, layout, or feature cuts sold as speed.
+
+## Done means measured
+
+A new surface is not done when the feature renders. It is done when a cold open of that route, plus `/`, `/health`, browse, and detail, still meet `snappy-static-cache.mdc` and `snappy-bar-2026-11.mdc`. If the new path would miss that bar, stop and tell the owner before shipping. Do not leave the slow version live and optimize later.
+
+Related: `performance-audit-optimize.mdc`, `live-perf-never-break-snappy.mdc`, `verify-live-before-fixed.mdc`.

@@ -44,16 +44,17 @@
   }
 
   function shouldSkipBoot() {
-    try {
-      if (localStorage.getItem(SKIP_KEY) === '1') return true;
-    } catch (_e) {}
     var path = (location.pathname || '/').replace(/\/+$/, '') || '/';
     var q = location.search || '';
     var force =
       path === '/newyear2027' ||
       /(?:\?|&)ny2027=1(?:&|$)/.test(q) ||
       (location.hash || '') === '#ny2027';
+    /* Force paths must win over a saved skip. The head script already paints the gate. */
     if (force) return false;
+    try {
+      if (localStorage.getItem(SKIP_KEY) === '1') return true;
+    } catch (_e) {}
     return path !== '/';
   }
 
@@ -324,6 +325,9 @@
     if (root) {
       if (shouldSkipBoot()) {
         markSkipClass(true);
+        try {
+          document.documentElement.classList.remove('ny2027-gate');
+        } catch (_eGate) {}
         root.setAttribute('aria-hidden', 'true');
         var skipVid = root.querySelector('video.ny27-video');
         if (skipVid) {

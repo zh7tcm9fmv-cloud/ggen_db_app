@@ -248,6 +248,41 @@ html.ny2027-skip #ny2027Landing,html.ny2027-dismissed #ny2027Landing{display:non
         document.head.appendChild(domJs);
       }catch(_){}
     }
+    /* Homepage / /c: overlap the default character list with CSS/JS download.
+       Only the characters route — do not prime /api/characters on every cold load. */
+    if(/^(?:\/|\/c)\/?$/i.test(path)){
+      var charTab='';
+      try{charTab=String(new URLSearchParams(location.search||'').get('tab')||'').trim()}catch(_){}
+      var charSearch='';
+      try{charSearch=String(location.search||'')}catch(_){}
+      if((!charTab||charTab==='characters'||charTab==='C')&&(!charSearch||charSearch==='?'||/^\?tab=(characters|C)$/i.test(charSearch))){
+        var charView='grid';
+        try{
+          var charLv=JSON.parse(localStorage.getItem('ggen_list_view')||'null');
+          if(charLv&&charLv.characters==='table')charView='table';
+        }catch(_){}
+        var charVariant=2;
+        try{
+          var charGv=JSON.parse(localStorage.getItem('ggen_list_grid_variant')||'null');
+          if(charGv&&(charGv.characters===1||charGv.characters===2))charVariant=charGv.characters;
+        }catch(_){}
+        var charSt='';
+        try{
+          if(localStorage.getItem('ggen_list_char_sp')==='1')charSt+='&sp=1';
+          if(localStorage.getItem('ggen_list_char_cond')==='1')charSt+='&cond=1';
+        }catch(_){}
+        var charGs=(charView==='grid'&&charVariant===2)?'&grid_skills=1':'';
+        var charCat={{ (catalog_version if catalog_version is defined else '') | tojson }};
+        var charC=charCat?('&c='+encodeURIComponent(String(charCat))):'';
+        var charUrl='/api/characters?lang='+encodeURIComponent(l)+'&page=1&per_page=50&sort=rarity&dir=desc&lsv=6&q='+charSt+charGs+charC;
+        window.__GGEN_CHAR_BOOT__={
+          url:charUrl,
+          resp:fetch(charUrl,{credentials:'same-origin'}).then(function(r){
+            return r.json().then(function(body){return{ok:r.ok,status:r.status,data:body}}).catch(function(){return{ok:false,status:r.status,data:null}});
+          }).catch(function(){return{ok:false,status:0,data:null}})
+        };
+      }
+    }
     /* /game-news: preconnect + boot URL so the official iframe starts during HTML/CSS/JS download. */
     if(/^\/game-news\/?$/i.test(path)){
       var gnUrl=(l==='JP')

@@ -187,6 +187,25 @@
     return (t('recommended_cp') || 'Recommended CP') + ' ' + num;
   }
 
+  var DOM_CP_ICON = '/static/images/Stages/Domination/UI_Common_Icon_DominationCP_S.webp';
+
+  function cpLabel() {
+    var fmt = (state.data && state.data.labels && state.data.labels.recommended_cp) || t('recommended_cp') || 'Recommended CP';
+    return String(fmt).replace('{}', '').replace(/[:：]\s*$/, '').trim() || 'Recommended CP';
+  }
+
+  function cpHtml(n, stacked) {
+    var icon = imgUrl(DOM_CP_ICON);
+    var mark = icon
+      ? '<img class="dom-cp-icon" src="' + esc(icon) + '" alt="" width="13" height="18" decoding="async">'
+      : '';
+    var num = Number(n || 0).toLocaleString();
+    if (stacked) {
+      return '<span class="dom-cp">' + mark + '<span class="dom-cp-copy"><span class="dom-cp-label">' + esc(cpLabel()) + '</span><span class="dom-cp-num">' + esc(num) + '</span></span></span>';
+    }
+    return '<span class="dom-cp">' + mark + '<span class="dom-cp-text">' + esc(cpText(n)) + '</span></span>';
+  }
+
   function pathFor(stageId) {
     return stageId ? ('/domination/' + encodeURIComponent(stageId)) : '/domination';
   }
@@ -1013,7 +1032,7 @@
       thumbHtml(st.thumb, st.name) +
       '<div class="dom-card-body"><div class="dom-card-name">' + esc(st.name) + '</div>' +
       '<div class="dom-card-meta">' + esc(st.label || '') + '</div>' +
-      '<div class="dom-card-meta">' + esc(cpText(st.recommended_cp)) + '</div></div></button>';
+      '<div class="dom-card-meta dom-card-cp">' + cpHtml(st.recommended_cp, true) + '</div></div></button>';
   }
 
   var LONG_BASE = {
@@ -1611,7 +1630,7 @@
     html += '<div><h2 class="dom-hero-title">' + esc(st.name) + '</h2>';
     html += '<p class="dom-hero-sub">' + esc(st.kind === 'hq' ? state.data.hq_name : state.data.base_name) + ' · ' + esc(found.diff.name) + '</p>';
     if (st.label) html += '<p class="dom-hero-sub">' + esc(st.label) + '</p>';
-    html += '<div class="dom-facts"><span class="dom-chip">' + esc(cpText(st.recommended_cp)) + '</span>';
+    html += '<div class="dom-facts"><span class="dom-chip dom-chip--cp">' + cpHtml(st.recommended_cp) + '</span>';
     if (st.terrain) html += '<span class="dom-chip">' + esc(st.terrain) + '</span>';
     html += '</div></div></div>';
     var restr = st.restrictions || [];
@@ -1635,7 +1654,7 @@
     if ((st.waves || []).length) {
       html += '<div class="dom-facts">';
       st.waves.forEach(function (w) {
-        html += '<span class="dom-chip">' + esc(labels.wave || 'Wave') + ' ' + esc(w.wave) + ' · ' + esc(cpText(w.recommended_cp)) + '</span>';
+        html += '<span class="dom-chip dom-chip--cp">' + esc(labels.wave || 'Wave') + ' ' + esc(w.wave) + ' · ' + cpHtml(w.recommended_cp) + '</span>';
       });
       html += '</div>';
     }

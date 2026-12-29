@@ -18674,6 +18674,54 @@ def _collect_supporter_ids_from_data(supporter_data_local):
 def _collect_supporter_ids():
     return _collect_supporter_ids_from_data(supporter_master)
 
+_WHATS_NEW_DISK_SNAP_LOCK = threading.Lock()
+_WHATS_NEW_DISK_SNAP = {'key': None, 'snap': None}
+_WHATS_NEW_DISK_SNAP_FILES = (
+    'm_unit_ability_set.json',
+    'm_unit_weapon.json',
+    'm_character_ability_set.json',
+    'm_unit.json',
+    'm_character.json',
+    'm_option_parts.json',
+    'm_supporter.json',
+)
+
+
+def _whats_new_disk_snap_key(master_dir):
+    master_dir = os.path.abspath(master_dir)
+    parts = [master_dir]
+    for name in _WHATS_NEW_DISK_SNAP_FILES:
+        path = os.path.join(master_dir, name)
+        try:
+            st = os.stat(path)
+            parts.append('%s:%d:%d' % (name, int(st.st_mtime), int(st.st_size)))
+        except OSError:
+            parts.append('%s:missing' % name)
+    return '|'.join(parts)
+
+
+def cached_whats_new_snapshot_dict_from_master_dir(master_dir):
+    """Same disk snapshot as the builder, reused until those master files change.
+
+    /api/whats_new/status runs on ordinary page views. Re-reading the master JSON
+    on every badge check stalls the single worker. Scripts that diff arbitrary
+    folders still call the uncached builder.
+    """
+    key = _whats_new_disk_snap_key(master_dir)
+    cached = _WHATS_NEW_DISK_SNAP
+    snap = cached.get('snap')
+    if cached.get('key') == key and isinstance(snap, dict):
+        return snap
+    with _WHATS_NEW_DISK_SNAP_LOCK:
+        snap = cached.get('snap')
+        if cached.get('key') == key and isinstance(snap, dict):
+            return snap
+        snap = build_whats_new_snapshot_dict_from_master_dir(master_dir)
+        cached['key'] = key
+        cached['snap'] = snap
+        return snap
+
+
 def build_whats_new_snapshot_dict_from_master_dir(master_dir):
     """Build snapshot version-1 dict from a folder of master JSON (e.g. previous day's MasterData_*)."""
     master_dir = os.path.abspath(master_dir)
@@ -19030,7 +19078,7 @@ def compute_whats_new_delta(lang_code=None):
         return None
     lc = validate_lang_code(lang_code)
     try:
-        cur = build_whats_new_snapshot_dict_from_master_dir(BASE_DIR)
+        cur = cached_whats_new_snapshot_dict_from_master_dir(BASE_DIR)
     except Exception:
         cur = serialize_whats_new_snapshot()
     out = compute_whats_new_delta_between(snap, cur, lc)
@@ -33801,7 +33849,7 @@ def _whats_new_pending_signature():
     if not snap:
         return [], ''
     try:
-        cur = build_whats_new_snapshot_dict_from_master_dir(BASE_DIR)
+        cur = cached_whats_new_snapshot_dict_from_master_dir(BASE_DIR)
     except Exception:
         cur = serialize_whats_new_snapshot()
     if not cur:

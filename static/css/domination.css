@@ -228,9 +228,17 @@ html[data-ui-lang="HR"] #domStageMapPopup .stage-npc-summary-title{font-size:16p
 .dom-card{display:flex;flex-direction:column;gap:6px;padding:0;border:1px solid var(--border-color);border-radius:var(--radius-md);background:rgba(8,14,28,.78);color:inherit;text-align:left;cursor:pointer;overflow:hidden}
 .dom-card:hover,.dom-card:focus-visible{border-color:var(--accent-cyan);outline:none}
 .dom-card img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#0b1220}
+.dom-card img.dom-cp-icon,.dom-chip .dom-cp-icon{width:auto;height:18px;aspect-ratio:auto;object-fit:contain;background:transparent;flex:0 0 auto}
 .dom-card-body{padding:8px 10px 10px}
 .dom-card-name{font-weight:600;color:var(--text-primary);font-size:18px}
 .dom-card-meta{color:var(--text-secondary);font-size:.82rem;margin-top:2px}
+.dom-cp{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.dom-card-cp{color:var(--text-primary)}
+.dom-card-cp .dom-cp{display:flex}
+.dom-cp-copy{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+.dom-cp-label{color:var(--text-secondary);font-size:.75rem}
+.dom-cp-num{color:var(--text-primary);font-weight:600;font-size:.92rem}
+.dom-chip--cp{display:inline-flex;align-items:center}
 .dom-detail{display:flex;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-start;gap:14px 20px;width:fit-content;max-width:100%;border:1px solid var(--border-color);border-radius:var(--radius-md);background:rgba(8,14,28,.78);padding:12px;margin-bottom:14px}
 .dom-detail-copy{flex:1 1 auto;min-width:0;max-width:100%}
 .dom-detail-map{flex:0 0 380px;min-width:0;width:380px;max-width:100%}
