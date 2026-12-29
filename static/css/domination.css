@@ -233,6 +233,7 @@ html[data-ui-lang="HR"] #domStageMapPopup .stage-npc-summary-title{font-size:16p
 .dom-card-name{font-weight:600;color:var(--text-primary);font-size:18px}
 .dom-card-meta{color:var(--text-secondary);font-size:.82rem;margin-top:2px}
 .dom-cp{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.dom-card-rec{color:var(--text-secondary)}
 .dom-card-cp{color:var(--text-primary)}
 .dom-card-cp .dom-cp{display:flex}
 .dom-cp-copy{display:flex;flex-direction:column;min-width:0;line-height:1.15}

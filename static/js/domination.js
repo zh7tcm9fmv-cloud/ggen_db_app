@@ -198,6 +198,14 @@
     return '<span class="dom-cp">' + mark + '<span class="dom-cp-text">' + esc(num + ' ' + cpLabel()) + '</span></span>';
   }
 
+  function recCpLabel() {
+    return (state.data && state.data.labels && state.data.labels.recommended_cp) || 'Recommended CP';
+  }
+
+  function recCpHtml(n) {
+    return esc(recCpLabel()) + ' ' + esc(Number(n || 0).toLocaleString());
+  }
+
   function pathFor(stageId) {
     return stageId ? ('/domination/' + encodeURIComponent(stageId)) : '/domination';
   }
@@ -370,7 +378,7 @@
 
   function matches(stage, q) {
     if (!q) return true;
-    var blob = [stage.id, stage.name, stage.label, stage.terrain, stage.consume_cp].join(' ').toLowerCase();
+    var blob = [stage.id, stage.name, stage.label, stage.terrain, stage.recommended_cp, stage.consume_cp].join(' ').toLowerCase();
     return blob.indexOf(q) >= 0;
   }
 
@@ -1024,6 +1032,7 @@
       thumbHtml(st.thumb, st.name) +
       '<div class="dom-card-body"><div class="dom-card-name">' + esc(st.name) + '</div>' +
       '<div class="dom-card-meta">' + esc(st.label || '') + '</div>' +
+      '<div class="dom-card-meta dom-card-rec">' + recCpHtml(st.recommended_cp) + '</div>' +
       '<div class="dom-card-meta dom-card-cp">' + cpHtml(st.consume_cp, true) + '</div></div></button>';
   }
 
@@ -1644,7 +1653,7 @@
     html += '<div><h2 class="dom-hero-title">' + esc(st.name) + '</h2>';
     html += '<p class="dom-hero-sub">' + esc(st.kind === 'hq' ? state.data.hq_name : state.data.base_name) + ' · ' + esc(found.diff.name) + '</p>';
     if (st.label) html += '<p class="dom-hero-sub">' + esc(st.label) + '</p>';
-    html += '<div class="dom-facts"><span class="dom-chip dom-chip--cp">' + cpHtml(st.consume_cp) + '</span>';
+    html += '<div class="dom-facts"><span class="dom-chip">' + recCpHtml(st.recommended_cp) + '</span><span class="dom-chip dom-chip--cp">' + cpHtml(st.consume_cp) + '</span>';
     if (st.terrain) html += '<span class="dom-chip">' + esc(st.terrain) + '</span>';
     html += '</div></div></div>';
     var restr = st.restrictions || [];
@@ -1668,7 +1677,7 @@
     if ((st.waves || []).length) {
       html += '<div class="dom-facts">';
       st.waves.forEach(function (w) {
-        html += '<span class="dom-chip">' + esc(labels.wave || 'Wave') + ' ' + esc(w.wave) + '</span>';
+        html += '<span class="dom-chip">' + esc(labels.wave || 'Wave') + ' ' + esc(w.wave) + ' · ' + recCpHtml(w.recommended_cp) + '</span>';
       });
       html += '</div>';
     }

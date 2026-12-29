@@ -59,6 +59,7 @@ _ID_RE = re.compile(r'^\d{6,20}$')
 _HELP_MODE = 170200000001113011
 _HELP_DIFF = 170300000001113011
 _HELP_RULES = 170300000001113021
+_HELP_REC_CP = 170200000001071051
 _TIP_BASE = 170700000000600201
 _TIP_HQ = 170700000000600301
 
@@ -703,7 +704,7 @@ def build_catalog(lc: str) -> Dict[str, Any]:
         'base_name': base_name,
         'hq_name': hq_name,
         'labels': {
-            'recommended_cp': ggen.get_ui_label(lc, 'stage_recommended_cp'),
+            'recommended_cp': _lang_get(help_map, _HELP_REC_CP) or 'Recommended CP',
             'applies_unit': ggen.get_ui_label(lc, 'restriction_applies_unit'),
             'unit': _browse_label(lc, 'unit'),
             'character': _browse_label(lc, 'character'),
