@@ -3,7 +3,7 @@
 """Build published unit/char dossier *.json.gz for serve-bytes path.
 
 Requires local Flask (wsgi/app) on BASE (default http://127.0.0.1:5000).
-Writes: data/published/detail_shards/d1/{unit|character}/{LANG}/{id}.json.gz
+Writes: data/published/detail_shards/d3/{unit|character}/{LANG}/{id}.json.gz
 
 Usage:
   python scripts/build_detail_shards.py --langs EN,TW,JA --units 48 --chars 32
@@ -21,7 +21,7 @@ import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TAG = "d1"
+TAG = "d3"
 OUT = os.path.join(ROOT, "data", "published", "detail_shards", TAG)
 
 
