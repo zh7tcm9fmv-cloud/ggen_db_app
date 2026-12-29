@@ -186,6 +186,10 @@
     return 'CP';
   }
 
+  function requiredLabel() {
+    return 'Required';
+  }
+
   function cpHtml(n, stacked) {
     var icon = imgUrl(DOM_CP_ICON);
     var mark = icon
@@ -193,7 +197,7 @@
       : '';
     var num = String(Number(n || 0));
     if (stacked) {
-      return '<span class="dom-cp">' + mark + '<span class="dom-cp-copy"><span class="dom-cp-label">' + esc(cpLabel()) + '</span><span class="dom-cp-num">' + esc(num) + '</span></span></span>';
+      return '<span class="dom-cp"><span class="dom-cp-label">' + esc(requiredLabel()) + '</span>' + mark + '<span class="dom-cp-num">' + esc(num) + '</span></span>';
     }
     return '<span class="dom-cp">' + mark + '<span class="dom-cp-text">' + esc(num + ' ' + cpLabel()) + '</span></span>';
   }

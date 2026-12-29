@@ -229,16 +229,20 @@ html[data-ui-lang="HR"] #domStageMapPopup .stage-npc-summary-title{font-size:16p
 .dom-card:hover,.dom-card:focus-visible{border-color:var(--accent-cyan);outline:none}
 .dom-card img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#0b1220}
 .dom-card img.dom-cp-icon,.dom-chip .dom-cp-icon{width:auto;height:18px;aspect-ratio:auto;object-fit:contain;background:transparent;flex:0 0 auto}
+.dom-card-cp .dom-cp-icon{transform:translateY(-2px)}
 .dom-card-body{padding:8px 10px 10px}
 .dom-card-name{font-weight:600;color:var(--text-primary);font-size:18px}
 .dom-card-meta{color:var(--text-secondary);font-size:.82rem;margin-top:2px}
 .dom-cp{display:inline-flex;align-items:center;gap:6px;min-width:0}
 .dom-card-rec{color:var(--text-secondary)}
 .dom-card-cp{color:var(--text-primary)}
-.dom-card-cp .dom-cp{display:flex}
-.dom-cp-copy{display:flex;flex-direction:column;min-width:0;line-height:1.15}
-.dom-cp-label{color:var(--text-secondary);font-size:.75rem}
+.dom-card-cp .dom-cp{display:flex;align-items:center;gap:6px}
+.dom-card-cp .dom-cp-num{margin-left:6px}
+.dom-cp-label{color:var(--text-secondary);font-size:.82rem}
 .dom-cp-num{color:var(--text-primary);font-weight:600;font-size:.92rem}
+.dom-card-cp .dom-cp-label,.dom-card-cp .dom-cp-num{font-family:Teko,var(--font-body);font-weight:600;letter-spacing:.04em;line-height:1}
+.dom-card-cp .dom-cp-label{font-size:16px}
+.dom-card-cp .dom-cp-num{font-size:18px;font-weight:700}
 .dom-chip--cp{display:inline-flex;align-items:center}
 .dom-detail{display:flex;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-start;gap:14px 20px;width:fit-content;max-width:100%;border:1px solid var(--border-color);border-radius:var(--radius-md);background:rgba(8,14,28,.78);padding:12px;margin-bottom:14px}
 .dom-detail-copy{flex:1 1 auto;min-width:0;max-width:100%}
