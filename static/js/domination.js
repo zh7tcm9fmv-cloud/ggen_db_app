@@ -180,18 +180,10 @@
     return null;
   }
 
-  function cpText(n) {
-    var fmt = (state.data && state.data.labels && state.data.labels.recommended_cp) || t('recommended_cp') || '{n}';
-    var num = Number(n || 0).toLocaleString();
-    if (fmt.indexOf('{}') >= 0) return fmt.replace('{}', num);
-    return (t('recommended_cp') || 'Recommended CP') + ' ' + num;
-  }
-
   var DOM_CP_ICON = '/static/images/Stages/Domination/UI_Common_Icon_DominationCP_S.webp';
 
   function cpLabel() {
-    var fmt = (state.data && state.data.labels && state.data.labels.recommended_cp) || t('recommended_cp') || 'Recommended CP';
-    return String(fmt).replace('{}', '').replace(/[:：]\s*$/, '').trim() || 'Recommended CP';
+    return 'CP';
   }
 
   function cpHtml(n, stacked) {
@@ -199,11 +191,11 @@
     var mark = icon
       ? '<img class="dom-cp-icon" src="' + esc(icon) + '" alt="" width="13" height="18" decoding="async">'
       : '';
-    var num = Number(n || 0).toLocaleString();
+    var num = String(Number(n || 0));
     if (stacked) {
       return '<span class="dom-cp">' + mark + '<span class="dom-cp-copy"><span class="dom-cp-label">' + esc(cpLabel()) + '</span><span class="dom-cp-num">' + esc(num) + '</span></span></span>';
     }
-    return '<span class="dom-cp">' + mark + '<span class="dom-cp-text">' + esc(cpText(n)) + '</span></span>';
+    return '<span class="dom-cp">' + mark + '<span class="dom-cp-text">' + esc(num + ' ' + cpLabel()) + '</span></span>';
   }
 
   function pathFor(stageId) {
@@ -378,7 +370,7 @@
 
   function matches(stage, q) {
     if (!q) return true;
-    var blob = [stage.id, stage.name, stage.label, stage.terrain, stage.recommended_cp].join(' ').toLowerCase();
+    var blob = [stage.id, stage.name, stage.label, stage.terrain, stage.consume_cp].join(' ').toLowerCase();
     return blob.indexOf(q) >= 0;
   }
 
@@ -1032,7 +1024,7 @@
       thumbHtml(st.thumb, st.name) +
       '<div class="dom-card-body"><div class="dom-card-name">' + esc(st.name) + '</div>' +
       '<div class="dom-card-meta">' + esc(st.label || '') + '</div>' +
-      '<div class="dom-card-meta dom-card-cp">' + cpHtml(st.recommended_cp, true) + '</div></div></button>';
+      '<div class="dom-card-meta dom-card-cp">' + cpHtml(st.consume_cp, true) + '</div></div></button>';
   }
 
   var LONG_BASE = {
@@ -1422,6 +1414,26 @@
     return stageMapCellXY(u);
   }
 
+  function stageMapMinimapIconRot(u) {
+    var dir = String((u && u.direction) || '0');
+    if (dir === '0') return 0;
+    if (dir === '3') return 90;
+    if (dir === '2') return 180;
+    if (dir === '1') return 270;
+    return 0;
+  }
+
+  function stageMapIsAllyLoc(u) {
+    if (!u) return false;
+    var side = String(u.side || '');
+    var por = String(u.portrait || '');
+    var nid = String(u.npc_id || '');
+    if (side === 'ally' && ((!u.is_guest_ally && (por.indexOf('UI_GTower_Minimap_Icon_OwnArmy.webp') >= 0 || nid.indexOf('ally_g') === 0)) || (u.is_guest_ally && por.indexOf('UI_GTower_Minimap_Icon_GuestArmy.webp') >= 0))) return true;
+    if (side === 'guest' && u.is_guest_ally && por.indexOf('UI_GTower_Minimap_Icon_GuestArmy.webp') >= 0) return true;
+    if (side === 'friendly' && u.is_friendly_force && por.indexOf('UI_GTower_Minimap_Icon_FriendlyArmy.webp') >= 0) return true;
+    return false;
+  }
+
   function stageMapUnitOnMap(u, w, h) {
     if (!u || u.is_initially_placed === false) return null;
     var anchor = stageMapUnitAnchor(u);
@@ -1453,9 +1465,11 @@
       var top = ((h - y + 0.5) / h) * 100;
       var side = String(u.side || '').toLowerCase();
       if (side !== 'ally' && side !== 'guest' && side !== 'friendly') side = 'enemy';
-      var thumb = u.thum || u.portrait || u.thumb || '';
-      html += '<span class="dom-map-unit dom-map-unit--' + side + '" style="left:' + left.toFixed(2) + '%;top:' + top.toFixed(2) + '%" data-map-x="' + esc(String(x)) + '" data-map-y="' + esc(String(y)) + '">';
-      if (thumb) html += '<img src="' + esc(imgUrl(thumb)) + '" alt="" loading="lazy" decoding="async">';
+      var allyLoc = stageMapIsAllyLoc(u);
+      var thumb = allyLoc ? (u.portrait || u.thum || u.thumb || '') : (u.thum || u.portrait || u.thumb || '');
+      var rot = allyLoc ? stageMapMinimapIconRot(u) : 0;
+      html += '<span class="dom-map-unit dom-map-unit--' + side + (allyLoc ? ' dom-map-unit--ally-loc' : '') + '" style="left:' + left.toFixed(2) + '%;top:' + top.toFixed(2) + '%" data-map-x="' + esc(String(x)) + '" data-map-y="' + esc(String(y)) + '" data-map-dir="' + esc(String(u.direction || '0')) + '">';
+      if (thumb) html += '<img src="' + esc(imgUrl(thumb)) + '" alt="" loading="lazy" decoding="async"' + (rot ? ' style="transform:rotate(' + rot + 'deg)"' : '') + '>';
       html += '</span>';
     });
     html += '</div>';
@@ -1630,7 +1644,7 @@
     html += '<div><h2 class="dom-hero-title">' + esc(st.name) + '</h2>';
     html += '<p class="dom-hero-sub">' + esc(st.kind === 'hq' ? state.data.hq_name : state.data.base_name) + ' · ' + esc(found.diff.name) + '</p>';
     if (st.label) html += '<p class="dom-hero-sub">' + esc(st.label) + '</p>';
-    html += '<div class="dom-facts"><span class="dom-chip dom-chip--cp">' + cpHtml(st.recommended_cp) + '</span>';
+    html += '<div class="dom-facts"><span class="dom-chip dom-chip--cp">' + cpHtml(st.consume_cp) + '</span>';
     if (st.terrain) html += '<span class="dom-chip">' + esc(st.terrain) + '</span>';
     html += '</div></div></div>';
     var restr = st.restrictions || [];
@@ -1654,7 +1668,7 @@
     if ((st.waves || []).length) {
       html += '<div class="dom-facts">';
       st.waves.forEach(function (w) {
-        html += '<span class="dom-chip dom-chip--cp">' + esc(labels.wave || 'Wave') + ' ' + esc(w.wave) + ' · ' + cpHtml(w.recommended_cp) + '</span>';
+        html += '<span class="dom-chip">' + esc(labels.wave || 'Wave') + ' ' + esc(w.wave) + '</span>';
       });
       html += '</div>';
     }

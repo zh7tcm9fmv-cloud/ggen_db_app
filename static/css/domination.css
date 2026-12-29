@@ -270,8 +270,11 @@ body.dom-map-popup-open{overflow:hidden}
 .dom-map-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
 .dom-map-unit{position:absolute;width:6.4%;min-width:12px;max-width:26px;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:3px;overflow:hidden;background:rgba(8,14,28,.72);pointer-events:none}
 .dom-map-unit img{display:block;width:100%;height:100%;object-fit:cover}
+.dom-map-unit--ally-loc{background:transparent;overflow:visible;border-radius:0;box-shadow:none}
+.dom-map-unit--ally-loc img{object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))}
 .dom-map-unit--enemy{box-shadow:0 0 0 1px #e15b5b}
 .dom-map-unit--ally,.dom-map-unit--guest,.dom-map-unit--friendly{box-shadow:0 0 0 2px var(--accent-cyan)}
+.dom-map-unit--ally-loc.dom-map-unit--ally,.dom-map-unit--ally-loc.dom-map-unit--guest,.dom-map-unit--ally-loc.dom-map-unit--friendly{box-shadow:none}
 .dom-panel-refs{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 4px}
 .dom-panel-ref{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0;width:min(100%,520px)}
 .dom-panel-ref-frame{position:relative;display:block;width:100%;overflow:hidden;border:1px solid var(--border-color);border-radius:var(--radius-sm);background:rgba(8,14,28,.72)}
