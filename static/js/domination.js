@@ -22,6 +22,7 @@
     shareEdit: null,
     panelBlob: null,
     panelUrl: null,
+    panelConfirm: null,
     panelSlots: [],
     panelSlot: 0,
     panelAuthor: '',
@@ -1368,11 +1369,21 @@
       var refs = labels.boss_panel_refs || [];
       var caps = bossPanelCaptions(labels);
       var i;
+      var confirmRef = expertBoss(st) ? (labels.boss_confirm_reference || '') : '';
+      if (confirmRef) {
+        html += '<figure class="dom-panel-ref is-wide">';
+        html += '<span class="dom-panel-ref-frame">';
+        html += '<img src="' + esc(imgUrl(confirmRef)) + '" alt="' + esc((state.data && state.data.hq_name) || '') + '" loading="lazy" decoding="async">';
+        html += '<span class="dom-ref-stamp" aria-hidden="true">' + esc(stamp) + '</span>';
+        html += '</span>';
+        html += '<figcaption>' + esc((state.data && state.data.hq_name) || '') + '</figcaption>';
+        html += '</figure>';
+      }
       for (i = 0; i < refs.length; i++) {
         if (refs[i]) html += shot(refs[i], caps[i] || '');
       }
       html += '</div>';
-      return refs.length ? html : '';
+      return (refs.length || confirmRef) ? html : '';
     }
     if (!labels.panel_reference && !labels.panel_sortie_reference) return '';
     if (labels.panel_sortie_reference) html += shot(labels.panel_sortie_reference, labels.sortie_screen || 'Sortie screen');
@@ -2814,10 +2825,19 @@
         try { URL.revokeObjectURL(slot.url); } catch (e) {}
       }
     });
+    if (state.panelConfirm && state.panelConfirm.url) {
+      try { URL.revokeObjectURL(state.panelConfirm.url); } catch (e3) {}
+    }
     state.panelBlob = null;
     state.panelUrl = null;
+    state.panelConfirm = null;
     state.panelSlots = [];
     state.panelSlot = 0;
+  }
+
+  function expertBoss(st) {
+    var diff = (state.detail && state.detail.difficulty) || null;
+    return !!(st && st.kind === 'hq' && diff && String(diff.code || '') === 'expert');
   }
 
   function panelSlotCount(st) {
@@ -2832,6 +2852,7 @@
   }
 
   function panelSlotsReady(st) {
+    if (expertBoss(st) && state.panelConfirm && state.panelConfirm.blob) return true;
     ensurePanelSlots(st);
     var i;
     for (i = 0; i < panelSlotCount(st); i++) {
@@ -2870,6 +2891,15 @@
     html += '<div class="dom-section-title">' + esc((st && st.kind === 'hq') ? (labels.used_formation || 'Used Formation') : (labels.sortie_screen || 'Sortie screen')) + '</div>';
     html += referenceShotsHtml(labels, st);
     ensurePanelSlots(st);
+    if (expertBoss(st)) {
+      html += '<div class="dom-boss-slot">';
+      html += '<div class="dom-section-title">' + esc((state.data && state.data.hq_name) || '') + '</div>';
+      html += panelDropHtml('confirm', labels, true);
+      if (state.panelConfirm && state.panelConfirm.url) {
+        html += '<img class="dom-panel-preview is-wide" alt="' + esc((state.data && state.data.hq_name) || '') + '" src="' + esc(state.panelConfirm.url) + '">';
+      }
+      html += '</div>';
+    }
     if (st && st.kind === 'hq') {
       var caps = bossPanelCaptions(labels);
       var i;
@@ -2955,22 +2985,42 @@
     state.panelStatus = '';
     setPanelBusy('crop');
     ensurePanelReader().then(function (api) {
+      if (expertBoss(st) && api.readConfirm) {
+        return api.readConfirm(file).then(function (out) {
+          out.confirm = true;
+          return out;
+        }).catch(function (err) {
+          if (!err || err.message !== 'panel_missing') throw err;
+          return api.readPanel(file);
+        });
+      }
       return api.readPanel(file);
     }).then(function (out) {
       rememberPanelFields();
       ensurePanelSlots(st);
-      var prev = state.panelSlots[index];
-      if (prev && prev.url) {
-        try { URL.revokeObjectURL(prev.url); } catch (e) {}
-      }
       var url = URL.createObjectURL(out.blob);
-      state.panelSlots[index] = { blob: out.blob, url: url };
-      if (panelSlotCount(st) === 1) {
-        if (state.panelUrl && state.panelUrl !== url) {
-          try { URL.revokeObjectURL(state.panelUrl); } catch (e2) {}
+      if (out.confirm) {
+        if (state.panelConfirm && state.panelConfirm.url && state.panelConfirm.url !== url) {
+          try { URL.revokeObjectURL(state.panelConfirm.url); } catch (e4) {}
         }
-        state.panelBlob = out.blob;
-        state.panelUrl = url;
+        state.panelConfirm = { blob: out.blob, url: url };
+      } else {
+        if (state.panelConfirm && state.panelConfirm.url) {
+          try { URL.revokeObjectURL(state.panelConfirm.url); } catch (e5) {}
+        }
+        state.panelConfirm = null;
+        var prev = state.panelSlots[index];
+        if (prev && prev.url) {
+          try { URL.revokeObjectURL(prev.url); } catch (e) {}
+        }
+        state.panelSlots[index] = { blob: out.blob, url: url };
+        if (panelSlotCount(st) === 1) {
+          if (state.panelUrl && state.panelUrl !== url) {
+            try { URL.revokeObjectURL(state.panelUrl); } catch (e2) {}
+          }
+          state.panelBlob = out.blob;
+          state.panelUrl = url;
+        }
       }
       state.panelSlot = nextPanelSlot(st);
       state.panelStatus = '';
@@ -3071,7 +3121,11 @@
       body.append('author', state.panelAuthor || '');
       body.append('note', state.panelNote || '');
       body.append('author_token', authorTokenFor(state.panelAuthor || ''));
-      if (st && st.kind === 'hq') {
+      if (expertBoss(st) && state.panelConfirm && state.panelConfirm.blob) {
+        var confirmBlob = state.panelConfirm.blob;
+        var confirmExt = (confirmBlob.type || '').indexOf('jpeg') >= 0 ? 'jpg' : 'webp';
+        body.append('panel', confirmBlob, 'panel.' + confirmExt);
+      } else if (st && st.kind === 'hq') {
         var s;
         for (s = 0; s < panelSlotCount(st); s++) {
           var blob = state.panelSlots[s].blob;

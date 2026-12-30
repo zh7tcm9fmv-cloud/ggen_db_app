@@ -799,6 +799,72 @@
     return total ? bright / total : 0;
   }
 
+  function orangeFracBox(data, w, x0, y0, x1, y1) {
+    var orange = 0;
+    var total = 0;
+    var x, y, i, r, g, b;
+    for (y = y0; y < y1; y += 2) {
+      for (x = x0; x < x1; x += 2) {
+        i = (y * w + x) * 4;
+        r = data[i];
+        g = data[i + 1];
+        b = data[i + 2];
+        total += 1;
+        if (r > 150 && g > 70 && g < 190 && b < 120 && r > g + 20 && r > b + 40) orange += 1;
+      }
+    }
+    return total ? orange / total : 0;
+  }
+
+  function looksHqConfirm(canvas) {
+    var w = canvas.width;
+    var h = canvas.height;
+    var ratio = w / Math.max(1, h);
+    var data;
+    if (w < 560 || h < 300 || ratio < 1.62 || ratio > 1.95) return false;
+    data = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+    if (orangeFracBox(data, w, Math.floor(w * 0.74), Math.floor(h * 0.82), Math.floor(w * 0.98), Math.floor(h * 0.99)) < 0.18) return false;
+    if (!regionPortraitDetail(data, w, h, Math.floor(w * 0.04), Math.floor(h * 0.20), Math.floor(w * 0.18), Math.floor(h * 0.42))) return false;
+    if (!regionPortraitDetail(data, w, h, Math.floor(w * 0.22), Math.floor(h * 0.20), Math.floor(w * 0.38), Math.floor(h * 0.42))) return false;
+    if (!regionPortraitDetail(data, w, h, Math.floor(w * 0.46), Math.floor(h * 0.22), Math.floor(w * 0.62), Math.floor(h * 0.38))) return false;
+    return regionPortraitDetail(data, w, h, Math.floor(w * 0.52), Math.floor(h * 0.42), Math.floor(w * 0.70), Math.floor(h * 0.62));
+  }
+
+  function readConfirm(file) {
+    var type = file && file.type ? String(file.type) : '';
+    if (!file || (type && !/^image\//.test(type))) return Promise.reject(new Error('image'));
+    return loadImage(file).then(function (img) {
+      var shot = canvasOf(img);
+      var maxW = 1024;
+      var scale, c, ctx;
+      if (!looksHqConfirm(shot.canvas)) throw new Error('panel_missing');
+      scale = (img.naturalWidth || img.width) > maxW ? maxW / (img.naturalWidth || img.width) : 1;
+      c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round((img.naturalWidth || img.width) * scale));
+      c.height = Math.max(1, Math.round((img.naturalHeight || img.height) * scale));
+      ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      return blobOf(c, 'image/webp', 0.84).then(function (webp) {
+        if (usableBlob(webp, 'image/webp') && webp.size <= 900000) {
+          return { blob: webp, width: c.width, height: c.height, type: 'image/webp', confirm: true };
+        }
+        var qualities = [0.86, 0.76, 0.66];
+        var i = 0;
+        function next() {
+          if (i >= qualities.length) throw new Error('encode');
+          var q = qualities[i++];
+          return blobOf(c, 'image/jpeg', q).then(function (jpg) {
+            if (usableBlob(jpg, 'image/jpeg') && (jpg.size <= 900000 || i >= qualities.length)) {
+              return { blob: jpg, width: c.width, height: c.height, type: 'image/jpeg', confirm: true };
+            }
+            return next();
+          });
+        }
+        return next();
+      });
+    });
+  }
+
   function looksHqSupporter(canvas) {
     var w = canvas.width;
     var h = canvas.height;
@@ -961,6 +1027,7 @@
     return loadImage(file).then(function (img) {
       var shot = canvasOf(img);
       var boxes = [];
+      if (looksHqConfirm(shot.canvas)) throw new Error('panel_missing');
       var hqReserve = findHqReserve(shot);
       var exact = standardSortieBox(shot);
       if (hqReserve) boxes.push(hqReserve);
@@ -989,6 +1056,7 @@
 
   global.GgenDominationPanel = {
     readPanel: readPanel,
+    readConfirm: readConfirm,
     findPanel: findPanel,
   };
 })(window);

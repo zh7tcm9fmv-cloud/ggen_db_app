@@ -3,7 +3,8 @@
 
 Catalog comes from MasterData / LANG. Base Domination posts store one cropped
 Used Formation panel plus a credit name. HQ Battle posts store four cropped
-pages: Squad 1, Squad 2, Supporters, and one Reserve page. Durable store is GitHub branch ``banner-votes-data`` via
+pages: Squad 1, Squad 2, Supporters, and one Reserve page. EXPERT HQ Battle
+also accepts one uncropped pre-sortie confirm screenshot. Durable store is GitHub branch ``banner-votes-data`` via
 ``GGEN_BANNER_VOTES_GITHUB_TOKEN``. Local ``data/persistent`` is an ephemeral cache.
 Never probe a bare Railway ``/data`` volume path. Production panel bytes are served
 from jsDelivr, not Railway.
@@ -45,7 +46,7 @@ _MAX_POSTS_PER_IP_DAY = 24
 # Off until name impersonation needs the lock. Claims and owner tokens are still recorded.
 _NAME_LOCK_DEFAULT = False
 _MAX_PANEL_BYTES = 280_000
-# Browser crops are ~30–90KB. 1MB still accepts a large PNG crop and rejects full screenshots.
+# Browser crops are ~30–90KB. 1MB still accepts a large PNG crop or one EXPERT HQ confirm screenshot.
 _MAX_PANEL_UPLOAD_BYTES = 1_000_000
 _BOSS_PANEL_COUNT = 4
 _MAX_BOSS_UPLOAD_BYTES = (_MAX_PANEL_UPLOAD_BYTES * _BOSS_PANEL_COUNT) + 128_000
@@ -186,6 +187,10 @@ def _boss_reference_urls() -> List[str]:
         'domination_boss_reserve1_ref.webp',
     )
     return [_public_img('/static/images/Stages/Domination/' + name) for name in names]
+
+
+def _boss_confirm_reference_url() -> str:
+    return _public_img('/static/images/Stages/Domination/domination_boss_confirm_ref.webp')
 
 
 def _boss_reserve_label(lc: str) -> str:
@@ -716,6 +721,7 @@ def build_catalog(lc: str) -> Dict[str, Any]:
             'panel_reference': _panel_reference_url(),
             'panel_sortie_reference': _sortie_reference_url(),
             'boss_panel_refs': _boss_reference_urls(),
+            'boss_confirm_reference': _boss_confirm_reference_url(),
             'boss_reserve': _boss_reserve_label(lc),
             'reward_title': _reward_labels(lc).get('reward_title') or 'Domination Reward Details',
         },
@@ -2926,6 +2932,62 @@ def _panel_looks_hq_reserve(im) -> bool:
     return _region_portrait_detail(rgb, int(w * 0.18), int(h * 0.38), int(w * 0.32), int(h * 0.62))
 
 
+def _orange_frac_box(im, x0: int, y0: int, x1: int, y1: int) -> float:
+    px = im.load()
+    orange = 0
+    total = 0
+    for y in range(y0, y1, 2):
+        for x in range(x0, x1, 2):
+            r, g, b = px[x, y][:3]
+            total += 1
+            if r > 150 and 70 < g < 190 and b < 120 and r > g + 20 and r > b + 40:
+                orange += 1
+    return (orange / float(total)) if total else 0.0
+
+
+def _panel_looks_hq_confirm(im) -> bool:
+    """Full HQ pre-sortie confirm screen: both squads, supporters, reserves, no crop."""
+    try:
+        rgb = im.convert('RGB')
+    except Exception:
+        return False
+    w, h = rgb.size
+    if w < 560 or h < 300:
+        return False
+    ratio = w / float(h or 1)
+    if ratio < 1.62 or ratio > 1.95:
+        return False
+    if _orange_frac_box(rgb, int(w * 0.74), int(h * 0.82), int(w * 0.98), int(h * 0.99)) < 0.18:
+        return False
+    if not _region_portrait_detail(rgb, int(w * 0.04), int(h * 0.20), int(w * 0.18), int(h * 0.42)):
+        return False
+    if not _region_portrait_detail(rgb, int(w * 0.22), int(h * 0.20), int(w * 0.38), int(h * 0.42)):
+        return False
+    if not _region_portrait_detail(rgb, int(w * 0.46), int(h * 0.22), int(w * 0.62), int(h * 0.38)):
+        return False
+    return _region_portrait_detail(rgb, int(w * 0.52), int(h * 0.42), int(w * 0.70), int(h * 0.62))
+
+
+def _bytes_look_hq_confirm(raw: bytes) -> bool:
+    if not raw:
+        return False
+    try:
+        from PIL import Image
+        import io
+        im = Image.open(io.BytesIO(raw))
+    except Exception:
+        return False
+    return _panel_looks_hq_confirm(im)
+
+
+def _found_expert_hq(found: Optional[Dict[str, Any]]) -> bool:
+    if not found:
+        return False
+    if str((found.get('stage') or {}).get('kind') or '') != 'hq':
+        return False
+    return str(((found.get('difficulty') or {}).get('code') or '')) == 'expert'
+
+
 def _hq_reserve_crop(im):
     """Crop the HQ formation Reserve tab. One screen holds the whole reserve row."""
     try:
@@ -2980,16 +3042,26 @@ def _normalize_panel_bytes(raw: bytes) -> Tuple[Optional[bytes], Optional[str]]:
         im = Image.open(io.BytesIO(raw))
     except Exception:
         return None, 'panel_invalid'
-    cropped = _standard_sortie_crop(im)
+    confirm = _panel_looks_hq_confirm(im)
+    if confirm:
+        try:
+            if im.mode != 'RGB':
+                im = im.convert('RGB')
+        except Exception:
+            return None, 'panel_invalid'
+        if im.size[0] > 1024:
+            nh = max(1, int(round(im.size[1] * 1024 / float(im.size[0]))))
+            im = im.resize((1024, nh), Image.Resampling.LANCZOS)
+    cropped = None if confirm else _standard_sortie_crop(im)
     from_sortie = cropped is not None
-    if cropped is None:
+    if cropped is None and not confirm:
         cropped = _used_formation_crop(im)
-    if cropped is None:
+    if cropped is None and not confirm:
         cropped = _yellow_sortie_crop(im)
         from_sortie = cropped is not None
-    if cropped is None:
+    if cropped is None and not confirm:
         cropped = _hq_reserve_crop(im)
-    if cropped is None:
+    if cropped is None and not confirm:
         cropped = _hq_supporter_crop(im)
     if cropped is not None:
         im = cropped
@@ -2998,14 +3070,15 @@ def _normalize_panel_bytes(raw: bytes) -> Tuple[Optional[bytes], Optional[str]]:
         return None, 'panel_invalid'
     ratio = w / float(h or 1)
     hq_reserve = _panel_looks_hq_reserve(im)
-    if ratio < 0.45 or ratio > 2.65 or (ratio > 1.45 and not hq_reserve):
+    if ratio < 0.45 or ratio > 2.65 or (ratio > 1.45 and not hq_reserve and not confirm):
         return None, 'panel_missing'
     try:
         im.load()
     except Exception:
         return None, 'panel_invalid'
     if (
-        not _panel_looks_used_formation(im)
+        not confirm
+        and not _panel_looks_used_formation(im)
         and not _panel_looks_complete_sortie(im)
         and not _panel_looks_sortie_crop(im)
         and not hq_reserve
@@ -3019,9 +3092,10 @@ def _normalize_panel_bytes(raw: bytes) -> Tuple[Optional[bytes], Optional[str]]:
         bg = Image.new('RGB', im.size, (8, 14, 28))
         bg.paste(im, mask=im.split()[-1])
         im = bg
-    if im.size[0] > 640:
-        nh = max(1, int(round(im.size[1] * 640 / float(im.size[0]))))
-        im = im.resize((640, nh), Image.Resampling.LANCZOS)
+    max_w = 1024 if confirm else 640
+    if im.size[0] > max_w:
+        nh = max(1, int(round(im.size[1] * max_w / float(im.size[0]))))
+        im = im.resize((max_w, nh), Image.Resampling.LANCZOS)
     data = b''
     for quality in (74, 66, 58):
         out = io.BytesIO()
@@ -3050,15 +3124,23 @@ def submit_panel(stage_id, author, raw: bytes, *, ip: Optional[str], lc: str, no
     found = find_stage(lc, _nid(stage_id))
     if not found:
         return None, 'unknown_stage', 404
-    if str((found.get('stage') or {}).get('kind') or '') == 'hq':
+    kind = str((found.get('stage') or {}).get('kind') or '')
+    expert_hq = _found_expert_hq(found)
+    if kind == 'hq' and not expert_hq:
         return None, 'boss_panels_required', 400
     author_s = _clean_text(author, 24)
     if not _AUTHOR_RE.match(author_s):
         return None, 'author_required', 400
+    if expert_hq and not _bytes_look_hq_confirm(raw or b''):
+        return None, 'boss_panels_required', 400
+    if kind != 'hq' and _bytes_look_hq_confirm(raw or b''):
+        return None, 'panel_missing', 400
     with _PANEL_WORK_LOCK:
         panel, err = _normalize_panel_bytes(raw or b'')
     if err or not panel:
         return None, err or 'panel_invalid', 400
+    if expert_hq and not _bytes_look_hq_confirm(panel):
+        return None, 'panel_missing', 400
     delete_token = secrets.token_urlsafe(24)
     prepared = {
         'stage_id': found['stage'].get('id') or _nid(stage_id),
@@ -3113,6 +3195,8 @@ def submit_boss_panels(stage_id, author, raws, *, ip: Optional[str], lc: str, no
     panels = []
     with _PANEL_WORK_LOCK:
         for raw in raws:
+            if _bytes_look_hq_confirm(raw or b''):
+                return None, 'panel_missing', 400
             panel, err = _normalize_panel_bytes(raw or b'')
             if err or not panel:
                 return None, err or 'panel_invalid', 400
