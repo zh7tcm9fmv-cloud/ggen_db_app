@@ -3293,7 +3293,8 @@
 
   async function fetchJson(url) {
     var attempt = 0;
-    while (attempt < 8) {
+    var t0 = Date.now();
+    while (attempt < 40 && (Date.now() - t0) < 90000) {
       attempt++;
       var r = await fetch(url, { credentials: 'same-origin', cache: 'no-store' });
       if (r.status === 503) {
@@ -3303,7 +3304,7 @@
         } catch (e) {}
         if (body && (body.error === 'warming_up' || body.status === 'warming_up')) {
           await new Promise(function (res) {
-            setTimeout(res, Math.min(2500, 200 * attempt));
+            setTimeout(res, Math.min(2000, 250 * attempt));
           });
           continue;
         }

@@ -1014,6 +1014,32 @@
     return ahead;
   }
 
+  async function fetchListJsonWarm(url) {
+    const t0 = Date.now();
+    let attempt = 0;
+    while (attempt < 40 && Date.now() - t0 < 90000) {
+      attempt++;
+      const r = await fetch(url);
+      if (r.status === 503) {
+        let body = null;
+        try {
+          body = await r.json();
+        } catch (_) {}
+        if (body && (body.error === 'warming_up' || body.status === 'warming_up')) {
+          await new Promise((res) => setTimeout(res, Math.min(2000, 250 * attempt)));
+          continue;
+        }
+        return { ok: false, status: 503, data: body };
+      }
+      let data = null;
+      try {
+        data = await r.json();
+      } catch (_) {}
+      return { ok: r.ok, status: r.status, data };
+    }
+    return { ok: false, status: 503, data: { error: 'warming_up' } };
+  }
+
   async function fetchUnitRowForRanks(id, roleId) {
     const lang = uiLang();
     const mode = board === 'ssp' ? 'ssp' : 'sp';
@@ -1022,9 +1048,9 @@
     const url =
       `/api/units?lang=${encodeURIComponent(lang)}` +
       `&q=${encodeURIComponent(id)}&stat_mode=${mode}${roleQ}&per_page=20&page=1`;
-    const r = await fetch(url);
-    if (!r.ok) return null;
-    const d = await r.json();
+    const warmed = await fetchListJsonWarm(url);
+    if (!warmed.ok) return null;
+    const d = warmed.data;
     const rows = Array.isArray(d && d.rows) ? d.rows : [];
     return rows.find((x) => String(x && x.id) === String(id)) || null;
   }
@@ -1051,9 +1077,9 @@
           `/api/units?lang=${encodeURIComponent(lang)}` +
           `&sort=HP&dir=desc&stat_mode=${mode}&stat_bounds=1&ranking_bulk=1${roleQ}&per_page=50000&page=1`;
       }
-      const r = await fetch(url);
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const d = await r.json();
+      const warmed = await fetchListJsonWarm(url);
+      if (!warmed.ok) throw new Error('HTTP ' + warmed.status);
+      const d = warmed.data;
       const all = Array.isArray(d && d.rows) ? d.rows : [];
       const total = Number((d && d.total) || 0) || all.length;
       const out = {};

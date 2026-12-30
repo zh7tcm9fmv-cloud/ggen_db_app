@@ -17666,10 +17666,14 @@ _BROWSE_LIST_CACHE_READY = threading.Event()
 
 
 def _browse_list_warming_guard(kind, wait_s=90.0):
-    """Block briefly for browse row caches; 503 only if still empty after wait.
+    """503 warming_up when browse row caches are still empty.
 
-    Instant 503 + client retry was exhausting (~11s) during cold start / cache build,
-    leaving the main page empty. Prefer holding the request until caches are ready.
+    Do not park a gthread until the caches exist. Local cold boot (1 worker ×
+    4 threads) kept /health under 0.7s while the cache built, then a 6-client
+    probe that also hit /api/units and /api/characters stalled /health, CSS,
+    and the homepage for ~22s until the waiters woke. Browse lists already
+    retry warming_up and wait for browse_ready. wait_s is unused; kept so
+    callers and GGEN_BROWSE_WARM_WAIT_S stay compatible.
     """
     cache = CHAR_BROWSE_LIST_ROW_CACHE if kind == 'char' else UNIT_BROWSE_LIST_ROW_CACHE
     if cache:
@@ -17680,17 +17684,6 @@ def _browse_list_warming_guard(kind, wait_s=90.0):
             _start_browse_cache_warmup()
         except Exception:
             pass
-    # Hold worker thread until ready (gthread) — avoids console 503 storms and empty UI.
-    try:
-        wait_s = float(os.environ.get('GGEN_BROWSE_WARM_WAIT_S', wait_s) or wait_s)
-    except (TypeError, ValueError):
-        wait_s = 90.0
-    wait_s = max(0.0, min(180.0, wait_s))
-    if wait_s > 0:
-        _BROWSE_LIST_CACHE_READY.wait(timeout=wait_s)
-    cache = CHAR_BROWSE_LIST_ROW_CACHE if kind == 'char' else UNIT_BROWSE_LIST_ROW_CACHE
-    if cache:
-        return None
     resp = jsonify({'error': 'warming_up', 'retry_after': 2})
     resp.status_code = 503
     resp.headers['Retry-After'] = '2'
@@ -24424,7 +24417,7 @@ def health_check():
 
     Production entry is `wsgi:application`, which binds before `import app` finishes
     and serves a boot shell until this health handler exists. Browse row caches may
-    still be building — list APIs wait (then 503 warming_up if still empty).
+    still be building — list APIs return 503 warming_up instead of parking a gthread.
     """
     browse_ready = bool(CHAR_BROWSE_LIST_ROW_CACHE and UNIT_BROWSE_LIST_ROW_CACHE)
     mem = {}
