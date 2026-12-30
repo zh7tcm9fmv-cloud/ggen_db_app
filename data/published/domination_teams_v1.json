@@ -3479,6 +3479,24 @@
       "id": "bfcd0cee9ca77d08",
       "created_at": "2026-12-30T04:22:28Z",
       "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
+    },
+    "8f5745f845eeeb5c": {
+      "stage_id": "93010401",
+      "author": "xojan2",
+      "note": "https://www.youtube.com/watch?v=n1f7BxHt7Rc",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "8f5745f845eeeb5c",
+      "delete_hash": "456c95f44854d4daaec6256fccd024f49bb680ffd7286829d6608132d7b27b7f",
+      "name_owner": true,
+      "id": "8f5745f845eeeb5c",
+      "created_at": "2026-12-30T04:23:25Z",
+      "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
     }
   },
   "by_ip": {
@@ -3487,6 +3505,7 @@
       "2026-12-24T00:00:00Z",
       "2026-12-25T00:00:00Z",
       "2026-12-26T00:00:00Z",
+      "2026-12-30T00:00:00Z",
       "2026-12-30T00:00:00Z",
       "2026-12-30T00:00:00Z"
     ],
@@ -3762,6 +3781,7 @@
     "ss126": "204cfd7612f28efaff41b700b82ea3ba5483e9ca7d2247cf713c0c2a63c4a499",
     "a俊": "e8a95b42faea015b244c94d5eab2effa2d4a4f716de44b139f85afad07824b64",
     "w71358": "d71d77967dc761f6aa1a597b3a41e0086fc6e369053a226a715b90961d757cd0",
-    "romty": "cc08fd9bf455a9d72e1ef8179d073f31f603768eccbf7f547d7a59858fdd0a64"
+    "romty": "cc08fd9bf455a9d72e1ef8179d073f31f603768eccbf7f547d7a59858fdd0a64",
+    "xojan2": "08dec05933b912b737910b7c7b56a591d4095176de12bb8263ed4ee02f3bf753"
   }
 }
