@@ -9185,12 +9185,32 @@ def _json_dumps_utf8_bytes(data):
 
 # Single-flight: N concurrent cache-misses for the same key share one builder.
 # Stops 4 gthreads all rebuilding /api/units under one GIL when pins/body miss.
+#
+# Dec 30 2026 live (1 worker × 4 gthreads): waiters used Event.wait(timeout=120)
+# and then fell through into a second rebuild. That parked every gunicorn thread
+# for seconds — /health 7–14s, /static/css TTFB 7s then 20s/0 bytes — while RSS
+# stayed ~1.0GB. Waiters must 503 warming_up (client already retries) instead of
+# occupying a gthread for the full cold build.
 _SINGLE_FLIGHT_LOCK = threading.Lock()
 _SINGLE_FLIGHT = {}  # key -> Event
+try:
+    _SINGLE_FLIGHT_WAITER_SEC = max(
+        0.0,
+        min(2.0, float(os.environ.get('GGEN_SINGLE_FLIGHT_WAITER_SEC', '0.15') or '0.15')),
+    )
+except (TypeError, ValueError):
+    _SINGLE_FLIGHT_WAITER_SEC = 0.15
+try:
+    _LIST_COLD_BUILD_SLOTS_N = max(
+        1, min(3, int(os.environ.get('GGEN_LIST_COLD_BUILD_SLOTS', '2') or '2'))
+    )
+except (TypeError, ValueError):
+    _LIST_COLD_BUILD_SLOTS_N = 2
+_LIST_COLD_BUILD_SLOTS = threading.BoundedSemaphore(_LIST_COLD_BUILD_SLOTS_N)
 
 
 def _single_flight_begin(cache_key):
-    """Return (is_leader, event). Waiters block on event then re-check caches."""
+    """Return (is_leader, event). Waiters must not park a gthread for the rebuild."""
     key = str(cache_key or '')
     if not key:
         return True, None
@@ -9213,6 +9233,48 @@ def _single_flight_end(cache_key, ev):
         with _SINGLE_FLIGHT_LOCK:
             if _SINGLE_FLIGHT.get(key) is ev:
                 _SINGLE_FLIGHT.pop(key, None)
+
+
+def _gthread_warming_up_response(retry_after=1):
+    """Same 503 shape as browse-cache warming — fetchJsonWithWarmupRetry already handles it."""
+    try:
+        retry_after = max(1, min(5, int(retry_after)))
+    except (TypeError, ValueError):
+        retry_after = 1
+    resp = jsonify({'error': 'warming_up', 'retry_after': retry_after})
+    resp.status_code = 503
+    resp.headers['Retry-After'] = str(retry_after)
+    return resp
+
+
+def _single_flight_waiter_response(cache_key, ev, *, public=True, max_age=3600):
+    """Short poll then 503. Never wait(120) on a gunicorn gthread."""
+    if ev is not None:
+        ev.wait(timeout=_SINGLE_FLIGHT_WAITER_SEC)
+    early = try_serve_preserialized(cache_key, public=public, max_age=max_age)
+    if early is not None:
+        return early
+    cached = get_cached_response(cache_key)
+    if cached:
+        return jsonify_preserialized(
+            cached, cache_key, public=public, max_age=max_age, convert_images=False,
+        )
+    return _gthread_warming_up_response()
+
+
+def _try_acquire_list_cold_build_slot():
+    """Leave at least one of 4 gthreads free for /health and /static."""
+    try:
+        return bool(_LIST_COLD_BUILD_SLOTS.acquire(blocking=False))
+    except Exception:
+        return True
+
+
+def _release_list_cold_build_slot():
+    try:
+        _LIST_COLD_BUILD_SLOTS.release()
+    except ValueError:
+        pass
 
 
 _HTTP_JSON_BODY_CACHE = {}
@@ -38713,14 +38775,10 @@ def list_characters():
     if warming: return warming
     is_leader, flight_ev = _single_flight_begin(ck)
     if not is_leader:
-        if flight_ev is not None:
-            flight_ev.wait(timeout=120.0)
-        early2 = try_serve_preserialized(ck, public=True, max_age=3600)
-        if early2 is not None:
-            return early2
-        cached2 = get_cached_response(ck)
-        if cached2:
-            return jsonify_preserialized(cached2, ck, public=True, max_age=3600, convert_images=False)
+        return _single_flight_waiter_response(ck, flight_ev)
+    if not _try_acquire_list_cold_build_slot():
+        _single_flight_end(ck, flight_ev)
+        return _gthread_warming_up_response()
     try:
         return _list_characters_build_response(
             ck, lc, page, pp, sb, sd, sort_chain, sq, q_scope,
@@ -38731,8 +38789,8 @@ def list_characters():
             release_from_d, release_to_d, top_stat,
         )
     finally:
-        if is_leader:
-            _single_flight_end(ck, flight_ev)
+        _release_list_cold_build_slot()
+        _single_flight_end(ck, flight_ev)
 
 
 def _list_characters_build_response(
@@ -38994,14 +39052,50 @@ def list_units():
     if warming: return warming
     is_leader_u, flight_ev_u = _single_flight_begin(ck)
     if not is_leader_u:
-        if flight_ev_u is not None:
-            flight_ev_u.wait(timeout=120.0)
-        early2 = try_serve_preserialized(ck, public=True, max_age=3600)
-        if early2 is not None:
-            return early2
-        cached2 = get_cached_response(ck)
-        if cached2:
-            return jsonify_preserialized(cached2, ck, public=True, max_age=3600, convert_images=False)
+        return _single_flight_waiter_response(ck, flight_ev_u)
+    if not _try_acquire_list_cold_build_slot():
+        _single_flight_end(ck, flight_ev_u)
+        return _gthread_warming_up_response()
+    try:
+        return _list_units_cold_build(
+            ck, lc, page, pp, sb, sd, sort_chain, sq, q_scope,
+            role_arg, role_filter, rav, rarity_filter, stat_mode,
+            cond_list, pilot_cond_list, unit_skill_only, transform_alt_only,
+            source_arg, source_filter, lineage_arg, lineage_filter,
+            series_arg, series_filter, ability_arg, ability_filter,
+            ability_effect_arg, ability_effect_filter,
+            terrain_arg, terrain_filter, mov_arg, mov_filter,
+            weapon_debuff_arg, weapon_debuff_filter, weapon_attr_arg,
+            weapon_attr_filter, weapon_range_arg, weapon_range_filter,
+            weapon_range_non_map_arg, weapon_range_non_map_filter,
+            weapon_range_non_map_ssp_ex,
+            map_weapon_range_arg, map_weapon_range_filter,
+            mechanism_arg, mechanism_filter, mechanism_combine,
+            grid_skills_u, tb_boost, want_stat_bounds_u, ranking_bulk_u,
+            exclude_escape_alt, release_from_d, release_to_d, _cbu,
+        )
+    finally:
+        _release_list_cold_build_slot()
+        _single_flight_end(ck, flight_ev_u)
+
+
+def _list_units_cold_build(
+    ck, lc, page, pp, sb, sd, sort_chain, sq, q_scope,
+    role_arg, role_filter, rav, rarity_filter, stat_mode,
+    cond_list, pilot_cond_list, unit_skill_only, transform_alt_only,
+    source_arg, source_filter, lineage_arg, lineage_filter,
+    series_arg, series_filter, ability_arg, ability_filter,
+    ability_effect_arg, ability_effect_filter,
+    terrain_arg, terrain_filter, mov_arg, mov_filter,
+    weapon_debuff_arg, weapon_debuff_filter, weapon_attr_arg,
+    weapon_attr_filter, weapon_range_arg, weapon_range_filter,
+    weapon_range_non_map_arg, weapon_range_non_map_filter,
+    weapon_range_non_map_ssp_ex,
+    map_weapon_range_arg, map_weapon_range_filter,
+    mechanism_arg, mechanism_filter, mechanism_combine,
+    grid_skills_u, tb_boost, want_stat_bounds_u, ranking_bulk_u,
+    exclude_escape_alt, release_from_d, release_to_d, _cbu,
+):
     ld = get_lang_data(lc); ldc = get_calc_lang_data(); rows = []
     _debuff_memo = {}
     mechanism_union = set()
@@ -39246,11 +39340,7 @@ def list_units():
         result['transform_alt_browse_rows'] = _build_transform_alt_browse_rows(ld, lc, stat_mode, cond_list)
     result = convert_image_urls(result)
     set_cached_response(ck, result)
-    try:
-        return jsonify_preserialized(result, ck, public=True, max_age=3600, convert_images=False)
-    finally:
-        if is_leader_u:
-            _single_flight_end(ck, flight_ev_u)
+    return jsonify_preserialized(result, ck, public=True, max_age=3600, convert_images=False)
 
 # Option part trait text → primary stat groups (matches front-end _dcParseOptionPartBonuses + TW phrasing).
 _OP_PART_STAT_INCREASE_RE = re.compile(
