@@ -3555,6 +3555,24 @@
       "id": "183d69c93bbc840b",
       "created_at": "2026-12-30T07:51:25Z",
       "ip_hash": "ip_edfeb1fe78b0ae313840131e"
+    },
+    "60a9c6fa52fd507c": {
+      "stage_id": "93010304",
+      "author": "Ss126",
+      "note": "no sp",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "60a9c6fa52fd507c",
+      "delete_hash": "212d8db6563a99d966bbf10324ebe06c1993356e0524a5e16771c66337cf1982",
+      "name_owner": true,
+      "id": "60a9c6fa52fd507c",
+      "created_at": "2026-12-30T14:33:46Z",
+      "ip_hash": "ip_6ccef7b574033c1225c8662b"
     }
   },
   "by_ip": {
@@ -3736,7 +3754,8 @@
       "2026-12-27T00:00:00Z"
     ],
     "ip_6ccef7b574033c1225c8662b": [
-      "2026-12-27T00:00:00Z"
+      "2026-12-27T00:00:00Z",
+      "2026-12-30T00:00:00Z"
     ],
     "ip_882565504b6e32db05027100": [
       "2026-12-28T00:00:00Z",
