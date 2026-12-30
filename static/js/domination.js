@@ -1049,8 +1049,8 @@
     var n = shotCount(st);
     return '<button type="button" class="dom-card" data-stage="' + esc(st.id) + '">' +
       thumbHtml(st.thumb, st.name) +
-      '<div class="dom-card-body' + (n ? ' has-shots' : '') + '">' + shotBadgeHtml(n) +
-      '<div class="dom-card-name">' + esc(st.name) + '</div>' +
+      '<div class="dom-card-body' + (n ? ' has-shots' : '') + '">' +
+      '<div class="dom-card-head"><div class="dom-card-name">' + esc(st.name) + '</div>' + shotBadgeHtml(n) + '</div>' +
       '<div class="dom-card-meta">' + esc(st.label || '') + '</div>' +
       '<div class="dom-card-meta dom-card-rec">' + recCpHtml(st.recommended_cp) + '</div>' +
       '<div class="dom-card-meta dom-card-cp">' + cpHtml(st.consume_cp, true) + '</div></div></button>';
@@ -1061,16 +1061,17 @@
     if (!root) return;
     root.querySelectorAll('.dom-card[data-stage]').forEach(function (card) {
       var body = card.querySelector('.dom-card-body');
-      if (!body) return;
+      var head = card.querySelector('.dom-card-head');
+      if (!body || !head) return;
       var n = shotCount({ id: card.getAttribute('data-stage') });
-      var badge = body.querySelector('.dom-card-shots');
+      var badge = head.querySelector('.dom-card-shots');
       body.classList.toggle('has-shots', !!n);
       if (!n) {
         if (badge) badge.remove();
         return;
       }
       if (!badge) {
-        body.insertAdjacentHTML('afterbegin', shotBadgeHtml(n));
+        head.insertAdjacentHTML('beforeend', shotBadgeHtml(n));
         return;
       }
       var num = badge.querySelector('.dom-card-shots-n');
@@ -1441,7 +1442,7 @@
     }
     if (!labels.panel_reference && !labels.panel_sortie_reference) return '';
     if (labels.panel_sortie_reference) html += shot(labels.panel_sortie_reference, labels.sortie_screen || 'Sortie screen');
-    if (labels.panel_reference) html += shot(labels.panel_reference, labels.used_formation || 'Used Formation');
+    if (labels.panel_reference) html += shot(labels.panel_reference, 'Upload');
     html += '</div>';
     return html;
   }
@@ -2942,7 +2943,7 @@
 
   function panelFormHtml(st, labels) {
     var html = '<form class="dom-form" id="domPanelForm">';
-    html += '<div class="dom-section-title">' + esc((st && st.kind === 'hq') ? (labels.used_formation || 'Used Formation') : (labels.sortie_screen || 'Sortie screen')) + '</div>';
+    html += '<div class="dom-section-title">' + esc(labels.reference_screenshots || 'Reference Screenshot') + '</div>';
     html += referenceShotsHtml(labels, st);
     ensurePanelSlots(st);
     if (expertBoss(st)) {
