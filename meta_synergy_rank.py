@@ -2191,6 +2191,12 @@ _MSY_RANKABLE_IDS = {}
 _MSY_RANKABLE_IDS_LOCK = threading.Lock()
 _MSY_CHEAP_PEAK = {}
 _MSY_CHEAP_PEAK_LOCK = threading.Lock()
+# DC candidate lists. Live Dec 30 2026: /api/meta_synergy_dc/candidates rebuilt
+# the BSP cheap-score pool on every hit (local first 10.4s, repeats 2.2s).
+# Keep this off the 200-key API LRU so unit×locale rows cannot evict browse lists.
+_MSY_DC_CAND = OrderedDict()
+_MSY_DC_CAND_LOCK = threading.Lock()
+_MSY_DC_CAND_MAX = max(64, min(1024, int(os.environ.get('MSY_DC_CAND_CACHE', '512') or '512')))
 
 _MAX_UNITS_FULL_SIM = 120
 _PREFILTER_THRESHOLD = 80
@@ -3324,7 +3330,9 @@ def _eligible_pilots_for_unit(uid, pilot_ids, exclude, same_role_only=False):
         return [bp]
     linked = _linked_character_ids()
     out = []
-    for cid in pilot_ids:
+    for i, cid in enumerate(pilot_ids):
+        if i and i % 32 == 0:
+            time.sleep(0)
         cid_n = _app().normalize_id(cid)
         if cid_n in linked:
             continue
@@ -4689,7 +4697,9 @@ def _msy_guaranteed_crit_priority_pilots(active_pilots, lc, *, cp_on=True):
         return []
     A = _app()
     out = []
-    for cid in active_pilots:
+    for i, cid in enumerate(active_pilots):
+        if i and i % 16 == 0:
+            time.sleep(0)
         cid_n = A.normalize_id(cid)
         if _char_guaranteed_crit(cid_n, lc, vigor='super', cp_on=cp_on):
             out.append(cid_n)
@@ -5606,7 +5616,16 @@ def _bsp_candidate_pilots_for_unit(uid, active, info, unit_wpn, stat_mode, lc, *
         return True
 
     def _add_scored(cids, limit):
-        scored = [(_score(cid), A.normalize_id(cid)) for cid in cids if A.normalize_id(cid) not in seen]
+        scored = []
+        n_score = 0
+        for cid in cids:
+            cid_n = A.normalize_id(cid)
+            if not cid_n or cid_n in seen:
+                continue
+            n_score += 1
+            if n_score % 16 == 0:
+                time.sleep(0)
+            scored.append((_score(cid_n), cid_n))
         scored.sort(key=lambda x: (-x[0], x[1]))
         n = 0
         for _, cid in scored:
@@ -5623,7 +5642,9 @@ def _bsp_candidate_pilots_for_unit(uid, active, info, unit_wpn, stat_mode, lc, *
     same_role = []
     support_role = []
     support_ur = []
-    for cid in active:
+    for i, cid in enumerate(active):
+        if i and i % 16 == 0:
+            time.sleep(0)
         cid_n = A.normalize_id(cid)
         ri = str((A.char_info_map.get(cid_n) or {}).get('rarity', '1'))
         rar = A.RARITY_MAP.get(ri, 'N')
@@ -5678,10 +5699,13 @@ def dc_candidate_pilots_for_unit(uid, pilot_ids, exclude, lc, *, bsp=False):
     need = max(_TOP_PILOTS_PREFILTER, 128)
     if len(active) <= _FULL_SIM_PILOT_CAP:
         return list(active)
-    cheap_scored = [
-        (_cheap_pilot_score(uid, cid, info, unit_wpn, stat_mode, lc), cid)
-        for cid in active
-    ]
+    cheap_scored = []
+    for i, cid in enumerate(active):
+        if i and i % 16 == 0:
+            time.sleep(0)
+        cheap_scored.append(
+            (_cheap_pilot_score(uid, cid, info, unit_wpn, stat_mode, lc), cid)
+        )
     cheap_scored.sort(key=lambda x: (-x[0], x[1]))
     return _cap_pilot_candidates(
         [cid for _, cid in cheap_scored], active, lc, need,
@@ -7864,16 +7888,65 @@ def unit_best_synergy_pilots_warm_payload(unit_id, pilots, kwargs):
     return {'ok': True, 'unit_id': uid, 'path': path, 'pilot_count': len(pilots)}
 
 
+def _msy_dc_candidates_cache_key(unit_id, kwargs):
+    """Stable key for one unit's DC candidate list. Unused query fields stay out."""
+    kwargs = kwargs or {}
+    uid = _app().normalize_id(unit_id)
+    roles = kwargs.get('pilot_roles')
+    if isinstance(roles, str):
+        roles = tuple(x.strip() for x in roles.split(',') if x.strip())
+    elif roles:
+        roles = tuple(roles)
+    else:
+        roles = ()
+    exclude = []
+    for pair in kwargs.get('exclude_pairs') or []:
+        if isinstance(pair, (list, tuple)) and len(pair) >= 2:
+            exclude.append((str(pair[0]), str(pair[1])))
+    blob = {
+        'uid': uid,
+        'lc': kwargs.get('lc', 'EN'),
+        'bsp': bool(kwargs.get('bsp')),
+        'pilot_rarity': kwargs.get('pilot_rarity', 'ALL'),
+        'role': kwargs.get('role') if kwargs.get('role') is not None else kwargs.get('unit_role'),
+        'pilot_roles': roles,
+        'exclude_pairs': tuple(sorted(exclude)),
+    }
+    return json.dumps(blob, sort_keys=True, default=str, separators=(',', ':'))
+
+
+def _msy_dc_cand_cache_get(key):
+    with _MSY_DC_CAND_LOCK:
+        hit = _MSY_DC_CAND.get(key)
+        if hit is None:
+            return None
+        _MSY_DC_CAND.move_to_end(key)
+        return list(hit)
+
+
+def _msy_dc_cand_cache_put(key, pilot_ids):
+    with _MSY_DC_CAND_LOCK:
+        _MSY_DC_CAND[key] = tuple(pilot_ids or ())
+        _MSY_DC_CAND.move_to_end(key)
+        while len(_MSY_DC_CAND) > _MSY_DC_CAND_MAX:
+            _MSY_DC_CAND.popitem(last=False)
+
+
 def dc_candidates_payload(unit_id, kwargs):
     """Pilot candidate IDs for one unit (DC prefilter)."""
     lc = kwargs.get('lc', 'EN')
+    uid = _app().normalize_id(unit_id)
+    ck = _msy_dc_candidates_cache_key(uid, kwargs)
+    cached = _msy_dc_cand_cache_get(ck)
+    if cached is not None:
+        return {'unit_id': uid, 'pilot_ids': cached}
     pilot_ids = _msy_pilot_ids_from_kwargs(kwargs)
     exclude = _exclude_set_from_kwargs(kwargs)
-    uid = _app().normalize_id(unit_id)
     candidates = dc_candidate_pilots_for_unit(
         uid, pilot_ids, exclude, lc, bsp=bool(kwargs.get('bsp')),
     )
-    return {'unit_id': uid, 'pilot_ids': candidates}
+    _msy_dc_cand_cache_put(ck, candidates)
+    return {'unit_id': uid, 'pilot_ids': list(candidates)}
 
 
 def dc_candidates_batch_payload(unit_ids, kwargs):

@@ -676,6 +676,15 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ unit_ids: missing })
     });
+    if (res.status === 503) {
+      await new Promise(function (resolve) { setTimeout(resolve, 300); });
+      res = await fetch('/api/meta_synergy_dc/candidates_batch?' + buildDcApiQuery(), {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ unit_ids: missing })
+      });
+    }
     if (!res.ok) return;
     var data = await res.json();
     var map = (data && data.candidates) || {};
@@ -716,6 +725,10 @@
       if (cached) pilotIds = cached;
       else {
         var candRes = await fetch(buildDcCandidatesUrl(unitId), { credentials: 'same-origin' });
+        if (candRes.status === 503) {
+          await new Promise(function (resolve) { setTimeout(resolve, 300); });
+          candRes = await fetch(buildDcCandidatesUrl(unitId), { credentials: 'same-origin' });
+        }
         if (!candRes.ok) return null;
         var candData = await candRes.json();
         pilotIds = candData.pilot_ids || [];
