@@ -25519,6 +25519,14 @@ def _msy_dc_bootstrap_cache_key(kwargs):
     return f'msy_dc_boot_{digest}'
 
 
+def _msy_dc_candidates_http_cache_key(unit_id, kwargs):
+    """HTTP/body key for one candidates payload. Matches the in-process score cache."""
+    import meta_synergy_rank as msr
+    blob = msr._msy_dc_candidates_cache_key(unit_id, kwargs)
+    digest = hashlib.sha256(blob.encode('utf-8')).hexdigest()[:24]
+    return f'msy_dc_cand_{digest}'
+
+
 @app.route('/api/meta_synergy_dc/bootstrap')
 def api_meta_synergy_dc_bootstrap():
     """Bootstrap in-browser MSY rankings (unit list + defender tiers)."""
@@ -25568,10 +25576,26 @@ def api_meta_synergy_dc_candidates():
     unit_id = request.args.get('unit_id', '').strip()
     if not unit_id:
         return jsonify({'error': 'missing_unit_id'}), 400
+    ck = _msy_dc_candidates_http_cache_key(unit_id, kwargs)
     try:
-        payload = msr.dc_candidates_payload(unit_id, kwargs)
-        ck = f'msy_dc_cand_{unit_id}_{kwargs["lc"]}_{hash(tuple(sorted(request.args.items()))) & 0xffff:x}'
-        return jsonify_cacheable(payload, ck, public=True, max_age=3600, convert_images=True)
+        # Warm body first — this handler used to rescore the BSP pool on every hit.
+        early = try_serve_preserialized(ck, public=True, max_age=3600)
+        if early is not None:
+            return early
+        is_leader, flight_ev = _single_flight_begin(ck)
+        if not is_leader:
+            return _single_flight_waiter_response(ck, flight_ev, public=True, max_age=3600)
+        try:
+            early = try_serve_preserialized(ck, public=True, max_age=3600)
+            if early is not None:
+                return early
+            payload = msr.dc_candidates_payload(unit_id, kwargs)
+            payload = convert_image_urls(payload)
+            return jsonify_preserialized(
+                payload, ck, public=True, max_age=3600, convert_images=False,
+            )
+        finally:
+            _single_flight_end(ck, flight_ev)
     except Exception as e:
         print(f'api_meta_synergy_dc/candidates failed: {e}')
         import traceback
@@ -25590,9 +25614,21 @@ def api_meta_synergy_dc_candidates_batch():
     if not unit_ids:
         return jsonify({'error': 'missing_unit_ids'}), 400
     try:
+        blob = json.dumps(
+            {
+                'ids': unit_ids,
+                'kw': msr._msy_dc_candidates_cache_key(unit_ids[0], kwargs),
+            },
+            sort_keys=True, default=str, separators=(',', ':'),
+        )
+        ck = 'msy_dc_cbatch_' + hashlib.sha256(blob.encode('utf-8')).hexdigest()[:24]
+        early = try_serve_preserialized(ck, public=True, max_age=3600)
+        if early is not None:
+            return early
         payload = msr.dc_candidates_batch_payload(unit_ids, kwargs)
-        ck = f'msy_dc_cbatch_{kwargs["lc"]}_{hash(tuple(unit_ids)) & 0xffff:x}'
-        return jsonify_cacheable(payload, ck, public=True, max_age=3600, convert_images=True)
+        return jsonify_preserialized(
+            convert_image_urls(payload), ck, public=True, max_age=3600, convert_images=False,
+        )
     except Exception as e:
         print(f'api_meta_synergy_dc/candidates_batch failed: {e}')
         import traceback

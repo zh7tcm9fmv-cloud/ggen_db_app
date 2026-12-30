@@ -722,6 +722,26 @@
     if (el) el.innerHTML = panelSubtitleHtml();
   }
 
+  async function fetchDcJson(url) {
+    var waitMs = 250;
+    for (var i = 0; i < 40; i++) {
+      var res = await fetch(url, { credentials: 'same-origin' });
+      if (res.status === 503) {
+        var warm = {};
+        try { warm = await res.json(); } catch (_) { warm = {}; }
+        if (warm && warm.error === 'warming_up') {
+          await new Promise(function (resolve) { setTimeout(resolve, waitMs); });
+          waitMs = Math.min(1500, Math.round(waitMs * 1.4));
+          continue;
+        }
+        throw new Error('HTTP 503');
+      }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    }
+    throw new Error('HTTP 503');
+  }
+
   async function ensureDefenderTiers() {
     if (state.defenderTiers) {
       syncPanelSubtitle();
@@ -731,17 +751,12 @@
     var lang = (global.S && global.S.lang) || 'EN';
     state.defenderTiersPromise = (async function () {
       try {
-        var res = await fetch('/api/meta_synergy_dc/bootstrap?lang=' + encodeURIComponent(lang)
-          + '&lb_tier=3&def_tier=3&rank_mode=super_crit&top_pilots=10&bsp=1', {
-          credentials: 'same-origin'
-        });
-        if (res.ok) {
-          var data = await res.json();
-          if (data && data.defender_tiers) {
-            state.defenderTiers = data.defender_tiers;
-            syncPanelSubtitle();
-            return state.defenderTiers;
-          }
+        var data = await fetchDcJson('/api/meta_synergy_dc/bootstrap?lang=' + encodeURIComponent(lang)
+          + '&lb_tier=3&def_tier=3&rank_mode=super_crit&top_pilots=10&bsp=1');
+        if (data && data.defender_tiers) {
+          state.defenderTiers = data.defender_tiers;
+          syncPanelSubtitle();
+          return state.defenderTiers;
         }
       } catch (_) {}
       state.defenderTiers = {
@@ -2303,18 +2318,12 @@
 
   async function loadRankingsViaDc(unitId, lang) {
     var engine = await ensureDcEngine();
-    var bootRes = await fetch('/api/meta_synergy_dc/bootstrap?' + apiQuery(), {
-      credentials: 'same-origin'
-    });
-    if (!bootRes.ok) throw new Error('HTTP ' + bootRes.status);
-    var bootstrap = await bootRes.json();
+    var bootstrap = await fetchDcJson('/api/meta_synergy_dc/bootstrap?' + apiQuery());
     if (bootstrap.error) throw new Error(bootstrap.detail || bootstrap.error);
     var defTiers = bootstrap.defender_tiers || {};
-    var candRes = await fetch('/api/meta_synergy_dc/candidates?unit_id=' + encodeURIComponent(unitId) + '&' + apiQuery(), {
-      credentials: 'same-origin'
-    });
-    if (!candRes.ok) throw new Error('HTTP ' + candRes.status);
-    var candData = await candRes.json();
+    var candData = await fetchDcJson(
+      '/api/meta_synergy_dc/candidates?unit_id=' + encodeURIComponent(unitId) + '&' + apiQuery()
+    );
     var pilotIds = candData.pilot_ids || [];
     if (!pilotIds.length) return [];
     if (bootstrap.cache_version && engine.ensureCacheVersion) {
