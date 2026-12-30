@@ -1883,6 +1883,29 @@ def _panel_rows(data) -> List[Dict[str, Any]]:
     return rows
 
 
+_SHOT_COUNTS_CACHE: Dict[str, Any] = {'mtime': None, 'counts': None}
+
+
+def listed_screenshot_counts() -> Dict[str, int]:
+    """Listed screenshot posts per stage, same visibility and cap as the stage page."""
+    data = _load_teams()
+    mtime = _TEAMS_CACHE.get('mtime')
+    if _SHOT_COUNTS_CACHE.get('counts') is not None and _SHOT_COUNTS_CACHE.get('mtime') == mtime:
+        return dict(_SHOT_COUNTS_CACHE['counts'])
+    counts: Dict[str, int] = {}
+    for row in _panel_rows(data):
+        sid = _nid(row.get('stage_id'))
+        if not sid:
+            continue
+        counts[sid] = counts.get(sid, 0) + 1
+    for sid, n in list(counts.items()):
+        if n > _MAX_TEAMS_PER_STAGE:
+            counts[sid] = _MAX_TEAMS_PER_STAGE
+    _SHOT_COUNTS_CACHE['mtime'] = mtime
+    _SHOT_COUNTS_CACHE['counts'] = dict(counts)
+    return counts
+
+
 def _author_diff_counts(lc: str, data=None) -> Dict[Tuple[str, str], int]:
     data = data if isinstance(data, dict) else _load_teams()
     meta = _stage_meta_index(lc)
@@ -3513,10 +3536,11 @@ def register_domination(flask_app):
         ggen = _app()
         try:
             lc = ggen.validate_lang_code(request.args.get('lang', ggen.DEFAULT_LANG))
-            payload = build_catalog(lc)
+            payload = dict(build_catalog(lc))
+            payload['screenshot_counts'] = listed_screenshot_counts()
             payload = ggen.convert_image_urls(payload)
             resp = jsonify(payload)
-            resp.headers['Cache-Control'] = 'private, max-age=120'
+            resp.headers['Cache-Control'] = 'private, max-age=15'
             return resp
         except Exception as e:
             return jsonify({'error': str(e)}), 500

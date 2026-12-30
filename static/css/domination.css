@@ -230,7 +230,11 @@ html[data-ui-lang="HR"] #domStageMapPopup .stage-npc-summary-title{font-size:16p
 .dom-card img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#0b1220}
 .dom-card img.dom-cp-icon,.dom-chip .dom-cp-icon{width:auto;height:18px;aspect-ratio:auto;object-fit:contain;background:transparent;flex:0 0 auto}
 .dom-card-cp .dom-cp-icon{transform:translateY(-2px)}
-.dom-card-body{padding:8px 10px 10px}
+.dom-card-body{position:relative;padding:8px 10px 10px}
+.dom-card-body.has-shots .dom-card-name{padding-right:68px}
+.dom-card-shots{position:absolute;top:8px;right:6px;display:inline-flex;align-items:center;gap:4px;pointer-events:none}
+.dom-card img.dom-shot-icon{width:40px;height:32px;aspect-ratio:auto;object-fit:contain;background:transparent;flex:0 0 auto}
+.dom-card-shots-n{color:var(--accent-gold);font-variant-numeric:tabular-nums;font-size:1rem;font-weight:700;line-height:1;min-width:1ch}
 .dom-card-name{font-weight:600;color:var(--text-primary);font-size:18px}
 .dom-card-meta{color:var(--text-secondary);font-size:.82rem;margin-top:2px}
 .dom-cp{display:inline-flex;align-items:center;gap:6px;min-width:0}

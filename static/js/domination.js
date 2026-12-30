@@ -1003,6 +1003,7 @@
       hqs.forEach(function (st) { html += cardHtml(st); });
       html += '</div>';
     }
+    refreshShotCounts();
     if (!stages.length) html += '<div class="dom-empty">' + esc(t('empty_stage') || 'No stages found') + '</div>';
     root.innerHTML = html;
     placeBackBesideShare();
@@ -1032,13 +1033,66 @@
     if (count) count.innerHTML = '<span class="result-count-num">' + stages.length + '</span> ' + esc(t('count_stage') || '');
   }
 
+  function shotCount(st) {
+    var map = (state.data && state.data.screenshot_counts) || {};
+    var n = Number(map[st && st.id] || 0);
+    return isFinite(n) && n > 0 ? Math.floor(n) : 0;
+  }
+
+  function shotBadgeHtml(n) {
+    if (!n) return '';
+    return '<span class="dom-card-shots"><img class="dom-shot-icon" src="' + esc(likeIconUrl()) + '" alt="">' +
+      '<span class="dom-card-shots-n">' + esc(String(n)) + '</span></span>';
+  }
+
   function cardHtml(st) {
+    var n = shotCount(st);
     return '<button type="button" class="dom-card" data-stage="' + esc(st.id) + '">' +
       thumbHtml(st.thumb, st.name) +
-      '<div class="dom-card-body"><div class="dom-card-name">' + esc(st.name) + '</div>' +
+      '<div class="dom-card-body' + (n ? ' has-shots' : '') + '">' + shotBadgeHtml(n) +
+      '<div class="dom-card-name">' + esc(st.name) + '</div>' +
       '<div class="dom-card-meta">' + esc(st.label || '') + '</div>' +
       '<div class="dom-card-meta dom-card-rec">' + recCpHtml(st.recommended_cp) + '</div>' +
       '<div class="dom-card-meta dom-card-cp">' + cpHtml(st.consume_cp, true) + '</div></div></button>';
+  }
+
+  function paintShotBadges() {
+    var root = document.getElementById('dominationRoot');
+    if (!root) return;
+    root.querySelectorAll('.dom-card[data-stage]').forEach(function (card) {
+      var body = card.querySelector('.dom-card-body');
+      if (!body) return;
+      var n = shotCount({ id: card.getAttribute('data-stage') });
+      var badge = body.querySelector('.dom-card-shots');
+      body.classList.toggle('has-shots', !!n);
+      if (!n) {
+        if (badge) badge.remove();
+        return;
+      }
+      if (!badge) {
+        body.insertAdjacentHTML('afterbegin', shotBadgeHtml(n));
+        return;
+      }
+      var num = badge.querySelector('.dom-card-shots-n');
+      if (num) num.textContent = String(n);
+    });
+  }
+
+  var shotCountsInflight = false;
+
+  function refreshShotCounts() {
+    var wantLang = lang();
+    if (shotCountsInflight) return;
+    shotCountsInflight = true;
+    fetch('/api/domination?lang=' + encodeURIComponent(wantLang), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        shotCountsInflight = false;
+        if (!d || !state.data || state.lang !== wantLang) return;
+        state.data.screenshot_counts = d.screenshot_counts || {};
+        if (!state.stageId) paintShotBadges();
+      })
+      .catch(function () { shotCountsInflight = false; });
   }
 
   var LONG_BASE = {
