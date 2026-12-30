@@ -3594,6 +3594,24 @@
       "id": "d07fdf2256b94b09",
       "created_at": "2026-12-30T15:12:02Z",
       "ip_hash": "ip_6baaf390641fa854d8fda3ce"
+    },
+    "2714f77a925ae88e": {
+      "stage_id": "93010701",
+      "author": "白特約雲",
+      "note": "＊ 【壓制戰S1-Normal】「STAGE 1」全開發機全免費角 新手必讀新手艦零蛋池 新手最低限無壓力機配+無腦劇本 60s輕鬆速破：\nhttps://youtu.be/A2_b4Vl9W0I",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "2714f77a925ae88e",
+      "delete_hash": "6eab515e36c73c682e49d720d3fbe6b7221127206df9596402edbc012eedb5ca",
+      "name_owner": true,
+      "id": "2714f77a925ae88e",
+      "created_at": "2026-12-30T17:05:00Z",
+      "ip_hash": "ip_8930aedba9717a876fcadc6e"
     }
   },
   "by_ip": {
@@ -3787,6 +3805,9 @@
     ],
     "ip_edfeb1fe78b0ae313840131e": [
       "2026-12-30T00:00:00Z"
+    ],
+    "ip_8930aedba9717a876fcadc6e": [
+      "2026-12-30T00:00:00Z"
     ]
   },
   "removed": {
@@ -3889,6 +3910,7 @@
     "xojan2": "08dec05933b912b737910b7c7b56a591d4095176de12bb8263ed4ee02f3bf753",
     "metalshovel": "454515ab9878390204258c85b001e469771e72f8b6544b3df11813941f0fdb16",
     "影無月": "ff1f8566c7a218ee1ed76d6e7d82ee9240f91b3bf04739238400dafd549bcaf7",
-    "one-shot-killer strat": "14261d28a33f0c1f03a1f9448f5139dc7ddc7a6e107b0322303614da349bcbf3"
+    "one-shot-killer strat": "14261d28a33f0c1f03a1f9448f5139dc7ddc7a6e107b0322303614da349bcbf3",
+    "白特約雲": "e185aaaa0d3b2c262fdb2c9626cce0101cfc8d5c940cbfb5e3db77426d75063a"
   }
 }
