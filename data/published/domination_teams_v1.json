@@ -1589,7 +1589,10 @@
       "delete_hash": "fb0b9199ddab245bd41f9be4375e1f17c7652c6bde0d20bef7f64098656b3aad",
       "id": "ff5f78e5f061fb48",
       "created_at": "2026-12-24T17:24:55Z",
-      "ip_hash": "ip_3c1427a0377f6c9350641d12"
+      "ip_hash": "ip_3c1427a0377f6c9350641d12",
+      "likes": {
+        "ip_d6a5d49391c36e30bd25c967": "2026-12-30T05:23:10Z"
+      }
     },
     "8659f75dac49f876": {
       "stage_id": "93010307",
@@ -2174,7 +2177,10 @@
       "name_owner": true,
       "id": "744d3451d700d59e",
       "created_at": "2026-12-25T10:38:51Z",
-      "ip_hash": "ip_dd094da9f8de56e0bd67c35f"
+      "ip_hash": "ip_dd094da9f8de56e0bd67c35f",
+      "likes": {
+        "ip_d6a5d49391c36e30bd25c967": "2026-12-30T05:23:13Z"
+      }
     },
     "731e51874ae925fe": {
       "stage_id": "93010304",
@@ -2347,7 +2353,10 @@
       "name_owner": true,
       "id": "aec76db633589f2a",
       "created_at": "2026-12-25T19:07:23Z",
-      "ip_hash": "ip_cfa461e61df3dc503efee088"
+      "ip_hash": "ip_cfa461e61df3dc503efee088",
+      "likes": {
+        "ip_d6a5d49391c36e30bd25c967": "2026-12-30T05:23:14Z"
+      }
     },
     "211141535c4e4ae7": {
       "stage_id": "93010309",
@@ -2560,7 +2569,10 @@
       "name_owner": true,
       "id": "2712f2c591488de8",
       "created_at": "2026-12-26T09:19:24Z",
-      "ip_hash": "ip_69d6bafb5f7750eeffaabaf2"
+      "ip_hash": "ip_69d6bafb5f7750eeffaabaf2",
+      "likes": {
+        "ip_d6a5d49391c36e30bd25c967": "2026-12-30T05:23:15Z"
+      }
     },
     "d4ea9c39beb02ad1": {
       "stage_id": "93010101",
