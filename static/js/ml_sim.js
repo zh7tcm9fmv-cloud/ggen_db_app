@@ -2450,9 +2450,32 @@
     return Promise.resolve();
   }
 
+  function fetchWarmResponse(url, opts) {
+    opts = opts || { credentials: 'same-origin' };
+    var attempt = 0;
+    var t0 = Date.now();
+    function once() {
+      attempt++;
+      return fetch(url, opts).then(function (r) {
+        if (r.status === 503 && attempt < 40 && (Date.now() - t0) < 90000) {
+          return r.clone().json().catch(function () { return null; }).then(function (body) {
+            if (body && (body.error === 'warming_up' || body.status === 'warming_up')) {
+              return new Promise(function (res) {
+                setTimeout(res, Math.min(2000, 250 * attempt));
+              }).then(once);
+            }
+            return r;
+          });
+        }
+        return r;
+      });
+    }
+    return once();
+  }
+
   function fetchJson(url) {
     if (cache[url]) return Promise.resolve(cache[url]);
-    return fetch(url, { credentials: 'same-origin' }).then(function (r) {
+    return fetchWarmResponse(url, { credentials: 'same-origin' }).then(function (r) {
       if (!r.ok) throw new Error(url + ' ' + r.status);
       return r.json();
     }).then(function (j) {
@@ -4568,7 +4591,7 @@
   }
 
   function fetchUnitPickerJson(url) {
-    return fetch(url, { credentials: 'same-origin' }).then(function (r) {
+    return fetchWarmResponse(url, { credentials: 'same-origin' }).then(function (r) {
       if (!r.ok) throw new Error('unit ' + r.status);
       return r.json();
     }).then(function (d) { return d.rows || []; });
@@ -4660,7 +4683,7 @@
       }
       url = base + (query ? ('&q=' + encodeURIComponent(query)) : '') + boost;
     }
-    return fetch(url, { credentials: 'same-origin' }).then(function (r) {
+    return fetchWarmResponse(url, { credentials: 'same-origin' }).then(function (r) {
       if (!r.ok) throw new Error(kind + ' ' + r.status);
       return r.json();
     }).then(function (d) {
@@ -5331,7 +5354,7 @@
     if (key === '1' || key === '2' || key === '3') {
       url += '&role=' + encodeURIComponent(key);
     }
-    _urPilotByRoleCache[key] = fetch(url, { credentials: 'same-origin' })
+    _urPilotByRoleCache[key] = fetchWarmResponse(url, { credentials: 'same-origin' })
       .then(function (r) {
         if (!r.ok) throw new Error('characters ' + r.status);
         return r.json();

@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 APP_PY = ROOT / "app.py"
 COLLECTIONS_JS = ROOT / "static" / "js" / "collections.js"
 APP_JS = ROOT / "static" / "js" / "app.js"
+SPI_JS = ROOT / "static" / "js" / "sp_investment.js"
+MLS_JS = ROOT / "static" / "js" / "ml_sim.js"
 
 
 class TestBrowseWarmingGuardSource(unittest.TestCase):
@@ -22,6 +24,8 @@ class TestBrowseWarmingGuardSource(unittest.TestCase):
         cls.app = APP_PY.read_text(encoding="utf-8")
         cls.collections = COLLECTIONS_JS.read_text(encoding="utf-8")
         cls.app_js = APP_JS.read_text(encoding="utf-8")
+        cls.spi = SPI_JS.read_text(encoding="utf-8")
+        cls.mls = MLS_JS.read_text(encoding="utf-8")
 
     def test_guard_does_not_wait_on_browse_event(self):
         start = self.app.index("def _browse_list_warming_guard(")
@@ -40,6 +44,26 @@ class TestBrowseWarmingGuardSource(unittest.TestCase):
         self.assertIn("warming_up", self.collections)
         self.assertIn("(Date.now() - t0) < 90000", self.collections)
         self.assertIn("/api/collections/catalog", self.collections)
+
+    def test_spi_and_mls_list_fetches_retry_warming_up(self):
+        self.assertIn("async function fetchListJsonWarm(", self.spi)
+        self.assertIn("warming_up", self.spi)
+        self.assertIn("Date.now() - t0 < 90000", self.spi)
+        self.assertIn("function fetchWarmResponse(", self.mls)
+        self.assertIn("warming_up", self.mls)
+        self.assertIn("(Date.now() - t0) < 90000", self.mls)
+
+    def test_calculator_and_team_builder_list_paging_retries_warming_up(self):
+        start = self.app_js.index("async function _dcFetchAllListRows(")
+        end = self.app_js.index("const _ggenSupporterDetailCache", start)
+        chunk = self.app_js[start:end]
+        self.assertIn("fetchJsonWithWarmupRetry", chunk)
+        self.assertNotIn("await fetch(`${base}", chunk)
+        dc = self.app_js.index("async function _dcDoPickerSearch(")
+        dc_end = self.app_js.index("function renderDcPickerList(", dc)
+        dc_chunk = self.app_js[dc:dc_end]
+        self.assertIn("warming_up", dc_chunk)
+        self.assertIn("(Date.now()-warmT0)<90000", dc_chunk)
 
 
 if __name__ == "__main__":
