@@ -3528,6 +3528,24 @@
       "id": "56182aea7659c98b",
       "created_at": "2026-12-30T04:45:58Z",
       "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
+    },
+    "7fb086c1c118a09c": {
+      "stage_id": "93010502",
+      "author": "影無月",
+      "note": "SP：獨角獸3號機、NTX\nOP零件：全部12%攻\n要賭爆擊",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "7fb086c1c118a09c",
+      "delete_hash": "a180f1f96f5fcf5bb1f3825b6a7373304aa36c8f942b35416b4e5d92da5187c3",
+      "name_owner": true,
+      "id": "7fb086c1c118a09c",
+      "created_at": "2026-12-30T06:04:58Z",
+      "ip_hash": "ip_fe24fb5ff8c9b0ec27e084ca"
     }
   },
   "by_ip": {
@@ -3715,6 +3733,9 @@
     "ip_882565504b6e32db05027100": [
       "2026-12-28T00:00:00Z",
       "2026-12-30T00:00:00Z"
+    ],
+    "ip_fe24fb5ff8c9b0ec27e084ca": [
+      "2026-12-30T00:00:00Z"
     ]
   },
   "removed": {
@@ -3813,6 +3834,7 @@
     "w71358": "d71d77967dc761f6aa1a597b3a41e0086fc6e369053a226a715b90961d757cd0",
     "romty": "cc08fd9bf455a9d72e1ef8179d073f31f603768eccbf7f547d7a59858fdd0a64",
     "xojan2": "08dec05933b912b737910b7c7b56a591d4095176de12bb8263ed4ee02f3bf753",
-    "metalshovel": "454515ab9878390204258c85b001e469771e72f8b6544b3df11813941f0fdb16"
+    "metalshovel": "454515ab9878390204258c85b001e469771e72f8b6544b3df11813941f0fdb16",
+    "影無月": "ff1f8566c7a218ee1ed76d6e7d82ee9240f91b3bf04739238400dafd549bcaf7"
   }
 }
