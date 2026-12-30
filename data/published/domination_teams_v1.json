@@ -3379,6 +3379,24 @@
       "id": "6d84efccf4c94565",
       "created_at": "2026-12-28T05:17:56Z",
       "ip_hash": "ip_882565504b6e32db05027100"
+    },
+    "3e1e039dfbd6cc46": {
+      "stage_id": "93010501",
+      "author": "w71358",
+      "note": "機體 SP SSP 無SP 300萬開單位技能 無SP\n角色 SP SP 無SP UR SP\n大天使號原來不是廢物!!",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "3e1e039dfbd6cc46",
+      "delete_hash": "a454dd69c8348df5940863b6cc7219b12dabfe89d0faf041f9e031211fc71bd0",
+      "name_owner": true,
+      "id": "3e1e039dfbd6cc46",
+      "created_at": "2026-12-30T03:15:54Z",
+      "ip_hash": "ip_6baaf390641fa854d8fda3ce"
     }
   },
   "by_ip": {
@@ -3473,7 +3491,8 @@
       "2026-12-24T00:00:00Z"
     ],
     "ip_6baaf390641fa854d8fda3ce": [
-      "2026-12-24T00:00:00Z"
+      "2026-12-24T00:00:00Z",
+      "2026-12-30T00:00:00Z"
     ],
     "ip_7c8d6e40121219a4ddc270c1": [
       "2026-12-24T00:00:00Z"
@@ -3652,6 +3671,7 @@
     "maftym": "08e259a111a7a7b8259c0219c2641cd0f5ea43fbe1c69e7ed2a511c647342843",
     "xxx": "a74367cc094f84c54964be0bea2aa2232349d391a40e2959fad7152394d8378f",
     "ss126": "204cfd7612f28efaff41b700b82ea3ba5483e9ca7d2247cf713c0c2a63c4a499",
-    "a俊": "e8a95b42faea015b244c94d5eab2effa2d4a4f716de44b139f85afad07824b64"
+    "a俊": "e8a95b42faea015b244c94d5eab2effa2d4a4f716de44b139f85afad07824b64",
+    "w71358": "d71d77967dc761f6aa1a597b3a41e0086fc6e369053a226a715b90961d757cd0"
   }
 }
