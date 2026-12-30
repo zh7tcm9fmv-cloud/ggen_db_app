@@ -287,7 +287,8 @@ body.dom-map-popup-open{overflow:hidden}
 .dom-map-unit--ally-loc.dom-map-unit--ally,.dom-map-unit--ally-loc.dom-map-unit--guest,.dom-map-unit--ally-loc.dom-map-unit--friendly{box-shadow:none}
 .dom-panel-refs{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 4px}
 .dom-panel-ref{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0;width:min(100%,520px)}
-.dom-panel-ref.is-wide{width:min(100%,720px)}
+.dom-panel-ref.is-wide{flex:0 0 auto;width:min(100%,416px);max-width:416px}
+.dom-panel-ref-break{flex:1 0 100%;width:0;height:0;margin:0;padding:0;overflow:hidden}
 .dom-panel-ref-frame{position:relative;display:block;width:100%;overflow:hidden;border:1px solid var(--border-color);border-radius:var(--radius-sm);background:rgba(8,14,28,.72)}
 .dom-panel-ref img{display:block;width:100%;height:auto}
 .dom-panel-ref figcaption{color:var(--text-secondary);font-size:18px}

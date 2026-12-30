@@ -1433,6 +1433,7 @@
         html += '</span>';
         html += '<figcaption>' + esc((state.data && state.data.hq_name) || '') + '</figcaption>';
         html += '</figure>';
+        html += '<span class="dom-panel-ref-break" aria-hidden="true"></span>';
       }
       for (i = 0; i < refs.length; i++) {
         if (refs[i]) html += shot(refs[i], caps[i] || '');
