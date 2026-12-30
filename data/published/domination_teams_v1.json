@@ -3461,6 +3461,24 @@
       "id": "8995333452157c18",
       "created_at": "2026-12-30T04:12:03Z",
       "ip_hash": "ip_dd094da9f8de56e0bd67c35f"
+    },
+    "c74789a3ee41ca46": {
+      "stage_id": "93010401",
+      "author": "romty",
+      "note": "https://www.youtube.com/watch?v=1ML3z79wY4o&t",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "c74789a3ee41ca46",
+      "delete_hash": "7f0975f29188f6a9763a1cc7577aef9742b9364316e44ac8ca10182106ded7ba",
+      "name_owner": true,
+      "id": "c74789a3ee41ca46",
+      "created_at": "2026-12-30T04:18:11Z",
+      "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
     }
   },
   "by_ip": {
@@ -3468,7 +3486,8 @@
       "2026-12-23T00:00:00Z",
       "2026-12-24T00:00:00Z",
       "2026-12-25T00:00:00Z",
-      "2026-12-26T00:00:00Z"
+      "2026-12-26T00:00:00Z",
+      "2026-12-30T00:00:00Z"
     ],
     "ip_80834c4c73a48c0a09fc920d": [
       "2026-12-24T00:00:00Z",
@@ -3740,6 +3759,7 @@
     "xxx": "a74367cc094f84c54964be0bea2aa2232349d391a40e2959fad7152394d8378f",
     "ss126": "204cfd7612f28efaff41b700b82ea3ba5483e9ca7d2247cf713c0c2a63c4a499",
     "a俊": "e8a95b42faea015b244c94d5eab2effa2d4a4f716de44b139f85afad07824b64",
-    "w71358": "d71d77967dc761f6aa1a597b3a41e0086fc6e369053a226a715b90961d757cd0"
+    "w71358": "d71d77967dc761f6aa1a597b3a41e0086fc6e369053a226a715b90961d757cd0",
+    "romty": "cc08fd9bf455a9d72e1ef8179d073f31f603768eccbf7f547d7a59858fdd0a64"
   }
 }
