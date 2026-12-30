@@ -39096,6 +39096,7 @@ def _list_units_cold_build(
     grid_skills_u, tb_boost, want_stat_bounds_u, ranking_bulk_u,
     exclude_escape_alt, release_from_d, release_to_d, _cbu,
 ):
+    _unit_valid_sorts = {'name', 'role', 'rarity', 'ATK', 'DEF', 'MOB', 'HP', 'EN', 'MOV', 'CP', 'release', 'CritAwaken', 'CritPhysical', 'CritRanged'}
     ld = get_lang_data(lc); ldc = get_calc_lang_data(); rows = []
     _debuff_memo = {}
     mechanism_union = set()
