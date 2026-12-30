@@ -27,8 +27,24 @@ class TestListScanCacheSource(unittest.TestCase):
         self.assertIn("def _list_scan_cache_put(", self.text)
         self.assertIn("def _page_units_from_scan(", self.text)
         self.assertIn("def _page_characters_from_scan(", self.text)
-        self.assertIn("cl46scan_", self.text)
-        self.assertIn("ul85scan_", self.text)
+        self.assertIn("cl47scan_", self.text)
+        self.assertIn("ul86scan_", self.text)
+        self.assertIn("def _characters_scan_view(", self.text)
+        self.assertIn("def _units_scan_view(", self.text)
+
+    def test_scan_key_does_not_include_sort(self):
+        char_line = next(
+            line for line in self.text.splitlines() if 'scan_ck = f"cl47scan_' in line
+        )
+        unit_line = next(
+            line for line in self.text.splitlines() if 'scan_ck_u = f"ul86scan_' in line
+        )
+        for line in (char_line, unit_line):
+            self.assertNotIn("_{sb}_", line)
+            self.assertNotIn("_{sd}_", line)
+            self.assertNotIn("{sort_chain_ck}", line)
+        self.assertIn("_characters_scan_view(scan_hit, sb, sd, sort_chain, want_stat_bounds)", self.text)
+        self.assertIn("_units_scan_view(", self.text)
 
     def test_scan_flight_is_not_page_keyed(self):
         self.assertIn("_single_flight_begin(scan_ck)", self.text)

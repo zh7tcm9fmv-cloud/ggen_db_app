@@ -1340,10 +1340,18 @@ def _char_pilot_dmg_bonuses(cid, uid, lc, *, cp_on=True):
     return dmg_dealt, crit_up
 
 
+_CHAR_SKILL_BONUS_CACHE = {}
+_CHAR_SKILL_BONUS_CACHE_MAX = 4096
+
+
 def _char_skill_bonuses(cid, lc):
     A = _app()
     ld = _ldc(lc)
     cid = A.normalize_id(cid)
+    cache_key = (str(cid), str(lc or 'EN'))
+    hit = _CHAR_SKILL_BONUS_CACHE.get(cache_key)
+    if hit is not None:
+        return hit
     dmg_by_base = {}
     atk_pct = 0
     fs = [x for x in A.extract_data_list(A.char_skill) if A.normalize_id(x.get('CharacterId', '')) == cid]
@@ -1371,7 +1379,12 @@ def _char_skill_bonuses(cid, lc):
             g = m.group(m.lastindex)
             if g and str(g).isdigit():
                 atk_pct = max(atk_pct, int(g))
-    return sum(dmg_by_base.values()), atk_pct
+    return _cache_put_bounded(
+        _CHAR_SKILL_BONUS_CACHE,
+        cache_key,
+        (sum(dmg_by_base.values()), atk_pct),
+        _CHAR_SKILL_BONUS_CACHE_MAX,
+    )
 
 
 def _char_active_skill_dmg_bonuses(cid, lc):
@@ -2048,14 +2061,33 @@ def _best_ex_weapon(uid, stat_mode, lc):
     return _best_ranking_weapon(uid, stat_mode, lc)
 
 
-def _unit_atk_max(uid, info, stat_mode, lc, cid, pair_ok, *, cp_on=True):
+_UNIT_ATK_BASE_CACHE = {}
+_UNIT_ATK_BASE_CACHE_MAX = 4096
+
+
+def _unit_atk_base(uid, info, stat_mode, lc, *, cp_on=True):
+    """Max-LB unit ATK before pair % — same for every pilot of this unit."""
     A = _app()
+    uid = A.normalize_id(uid)
+    key = (str(uid), str(stat_mode or ''), str(lc or 'EN'), bool(cp_on))
+    hit = _UNIT_ATK_BASE_CACHE.get(key)
+    if hit is not None:
+        return hit
     ldc = _ldc(lc)
     block = A._unit_max_lb_stat_block(uid, info, A.unit_stat_map.get(uid, {}), ldc)
     if not block:
-        return 0
-    fs = A._unit_lb_row_to_api(block, stat_mode, bool(cp_on))
-    unit_atk = float(fs.get('ATK', 0) or 0)
+        unit_atk = 0.0
+    else:
+        fs = A._unit_lb_row_to_api(block, stat_mode, bool(cp_on))
+        unit_atk = float(fs.get('ATK', 0) or 0)
+    return _cache_put_bounded(
+        _UNIT_ATK_BASE_CACHE, key, unit_atk, _UNIT_ATK_BASE_CACHE_MAX
+    )
+
+
+def _unit_atk_max(uid, info, stat_mode, lc, cid, pair_ok, *, cp_on=True):
+    A = _app()
+    unit_atk = _unit_atk_base(uid, info, stat_mode, lc, cp_on=cp_on)
     row = (A.CHAR_PAIR_UNIT_STAT_MOD_PCT.get(A.normalize_id(cid)) or {}).get(A.normalize_id(uid))
     if cp_on and pair_ok and row:
         atk_pct = int(row.get('atk_pct') or 0) if isinstance(row, dict) else (int(row) if isinstance(row, int) else 0)

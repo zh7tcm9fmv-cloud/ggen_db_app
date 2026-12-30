@@ -9279,9 +9279,9 @@ def _release_list_cold_build_slot():
 
 # Page/per_page variants used to rescan the whole catalog (live Dec 30 2026:
 # EN page 2 ~2.1s, page 3 ~4.9s, HK default ~2.8s) after the 200-key API LRU
-# evicted unpinned lists. Cache the filtered+sorted row scan without page size
-# so later pages / podium per_page=5 reuse that work. Yield during the scan so
-# /health and CSS can run on the other gthreads under one GIL.
+# evicted unpinned lists. Cache the filtered row scan without page size or sort
+# so later pages and a new sort of the same filters reuse the built rows.
+# Yield during the scan so /health and CSS can run on the other gthreads.
 _LIST_SCAN_CACHE = {}
 _LIST_SCAN_CACHE_LOCK = threading.Lock()
 try:
@@ -9348,6 +9348,72 @@ def _list_scan_page_window(rows, page, pp):
     page = min(max(1, page), tp)
     start = (page - 1) * pp
     return rows, total, tp, page, pp, start
+
+
+_UNIT_LIST_VALID_SORTS = {
+    'name', 'role', 'rarity', 'ATK', 'DEF', 'MOB', 'HP', 'EN', 'MOV', 'CP',
+    'release', 'CritAwaken', 'CritPhysical', 'CritRanged',
+}
+_CHAR_LIST_VALID_SORTS = {
+    'name', 'role', 'rarity', 'Ranged', 'Melee', 'Awaken', 'Defense',
+    'Reaction', 'CP', 'release', 'Crit',
+}
+
+
+def _characters_scan_view(scan, sb, sd, sort_chain, want_stat_bounds):
+    """Re-sort cached character rows. Scan contents do not depend on sort."""
+    rows = list((scan or {}).get('rows') or [])
+    rows, sort_priority_band = sort_rows_with_priority_band(
+        rows, sb, sd, _CHAR_LIST_VALID_SORTS, sort_chain=sort_chain,
+    )
+    meta = dict((scan or {}).get('meta') or {})
+    meta['sort'] = sb
+    meta['dir'] = sd
+    meta['stat_bounds'] = (
+        list_rows_stat_bounds(rows, sb) if want_stat_bounds else None
+    )
+    meta['sort_priority_band'] = sort_priority_band
+    return {'rows': rows, 'meta': meta}
+
+
+def _units_scan_view(scan, sb, sd, sort_chain, tb_boost, want_stat_bounds, lc, sq):
+    """Re-sort cached unit rows. Scan contents do not depend on sort."""
+    rows = list((scan or {}).get('rows') or [])
+    sort_priority_band = None
+    if tb_boost:
+        ld = get_lang_data(lc)
+
+        def _tb_unit_leader_boosted(row):
+            uid = normalize_id(row.get('id'))
+            return supporter_leader_applies_to_unit(tb_boost, uid, ld, lc, None)
+
+        def _tb_rarity_name_key(r):
+            return (-(r.get('rarity_sort') or 4), (r.get('name') or '').lower())
+
+        if sq:
+            boosted = [r for r in rows if _tb_unit_leader_boosted(r)]
+            other = [r for r in rows if not _tb_unit_leader_boosted(r)]
+            boosted.sort(key=_tb_rarity_name_key)
+            other.sort(key=_tb_rarity_name_key)
+            rows = boosted + other
+        else:
+            rows = [r for r in rows if _tb_unit_leader_boosted(r)]
+            rows.sort(key=_tb_rarity_name_key)
+    else:
+        rows, sort_priority_band = sort_rows_with_priority_band(
+            rows, sb, sd, _UNIT_LIST_VALID_SORTS, sort_chain=sort_chain,
+        )
+    meta = dict((scan or {}).get('meta') or {})
+    meta['sort'] = sb
+    meta['dir'] = sd
+    meta['stat_bounds'] = (
+        list_rows_stat_bounds(rows, sb) if want_stat_bounds else None
+    )
+    meta['sort_priority_band'] = sort_priority_band
+    view = {'rows': rows, 'meta': meta}
+    if (scan or {}).get('transform_alt_browse_rows') is not None:
+        view['transform_alt_browse_rows'] = scan.get('transform_alt_browse_rows')
+    return view
 
 
 _HTTP_JSON_BODY_CACHE = {}
@@ -38959,8 +39025,9 @@ def list_characters():
     # cl44: CP in LIST_STAT_SORT_PRIMARY (true CP order, not rarity-then-CP).
     # cl45: release_ms + release_from/release_to JST day filter + sort=release.
     # cl46: top_stat highest Ranged/Melee/Awaken filter + sort=Crit (pilot Critical Rate %).
+    # cl47scan: scan cache ignores sort/dir/chain; built rows are re-sorted per request.
     ck = f"cl46_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_sp{1 if sp_list else 0}_c{1 if cond_list else 0}_{source_ck}_{lineage_ck}_{series_ck}_{skill_ck}_{ability_ck}_lop{_cbc['lineage_combine']}_sop{_cbc['series_combine']}_skop{_cbc['skill_combine']}_abop{_cbc['trait_combine']}_gs{1 if grid_skills else 0}_{sb_ck}_{rb_ck}_{release_ck}_ts{top_stat_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
-    scan_ck = f"cl46scan_{lc}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_sp{1 if sp_list else 0}_c{1 if cond_list else 0}_{source_ck}_{lineage_ck}_{series_ck}_{skill_ck}_{ability_ck}_lop{_cbc['lineage_combine']}_sop{_cbc['series_combine']}_skop{_cbc['skill_combine']}_abop{_cbc['trait_combine']}_{sb_ck}_{rb_ck}_{release_ck}_ts{top_stat_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+    scan_ck = f"cl47scan_{lc}_{sq}_{scope_ck}_{role_ck}_{rk}_sp{1 if sp_list else 0}_c{1 if cond_list else 0}_{source_ck}_{lineage_ck}_{series_ck}_{skill_ck}_{ability_ck}_lop{_cbc['lineage_combine']}_sop{_cbc['series_combine']}_skop{_cbc['skill_combine']}_abop{_cbc['trait_combine']}_{rb_ck}_{release_ck}_ts{top_stat_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
     # Warm gzip first — avoid rebuild when api_cache was trimmed but body cache lived.
     early = try_serve_preserialized(ck, public=True, max_age=3600)
     if early is not None:
@@ -38973,7 +39040,8 @@ def list_characters():
     scan_hit = _list_scan_cache_get(scan_ck)
     if scan_hit is not None:
         return _page_characters_from_scan(
-            scan_hit, ck, page, pp, grid_skills, sp_list, lc,
+            _characters_scan_view(scan_hit, sb, sd, sort_chain, want_stat_bounds),
+            ck, page, pp, grid_skills, sp_list, lc,
         )
     is_leader, flight_ev = _single_flight_begin(scan_ck)
     if not is_leader:
@@ -38985,7 +39053,8 @@ def list_characters():
         scan_hit = _list_scan_cache_get(scan_ck)
         if scan_hit is not None:
             return _page_characters_from_scan(
-                scan_hit, ck, page, pp, grid_skills, sp_list, lc,
+                _characters_scan_view(scan_hit, sb, sd, sort_chain, want_stat_bounds),
+                ck, page, pp, grid_skills, sp_list, lc,
             )
         return _list_characters_build_response(
             ck, lc, page, pp, sb, sd, sort_chain, sq, q_scope,
@@ -39150,33 +39219,22 @@ def _list_characters_build_response(
         if ranking_bulk:
             row['ib'] = char_instant_browse_facets(cid, info, ld, lc, include_sp=bool(sp_list))
         rows.append(row)
-    rows, sort_priority_band = sort_rows_with_priority_band(
-        rows,
-        sb,
-        sd,
-        _char_valid_sorts,
-        sort_chain=sort_chain,
-    )
-    stat_bounds = list_rows_stat_bounds(rows, sb) if want_stat_bounds else None
     scan_payload = {
         'rows': rows,
         'meta': {
-            'sort': sb,
-            'dir': sd,
             'role_filter': role_arg,
             'rarity_filter': rav,
             'source_filter': source_arg,
             'lineage_filter': lineage_arg,
             'series_filter': series_arg,
             'skill_filter': skill_arg,
-            'stat_bounds': stat_bounds,
-            'sort_priority_band': sort_priority_band,
         },
     }
     if scan_ck:
         _list_scan_cache_put(scan_ck, scan_payload)
     return _page_characters_from_scan(
-        scan_payload, ck, page, pp, grid_skills, sp_list, lc,
+        _characters_scan_view(scan_payload, sb, sd, sort_chain, want_stat_bounds),
+        ck, page, pp, grid_skills, sp_list, lc,
     )
 
 
@@ -39278,10 +39336,11 @@ def list_units():
     # ul83: CP in LIST_STAT_SORT_PRIMARY (true CP order, not rarity-then-CP).
     # ul84: release_ms + release_from/release_to JST day filter + sort=release.
     # ul85: sort=CritAwaken / CritPhysical / CritRanged (max Lv5 weapon Critical).
+    # ul86scan: scan cache ignores sort/dir/chain; built rows are re-sorted per request.
     uskill_ck = 'usk1' if unit_skill_only else 'usk0'
     talt_ck = 'talt1' if transform_alt_only else 'talt0'
     ck = f"ul85_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_{map_weapon_range_ck}_{mechanism_ck}_lop{_cbu['lineage_combine']}_sop{_cbu['series_combine']}_aop{_cbu['ability_combine']}_top{_cbu['terrain_combine']}_wop{_cbu['weapon_debuff_combine']}_waop{_cbu['weapon_attr_combine']}_wrop{_cbu['weapon_range_combine']}_wrnmop{_cbu['weapon_range_non_map_combine']}_mwrop{_cbu['map_weapon_range_combine']}_mop{mechanism_combine}_gs{1 if grid_skills_u else 0}_{tb_boost_ck}_{sbu_ck}_{rb_u_ck}_{esc_alt_ck}_{release_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
-    scan_ck_u = f"ul85scan_{lc}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_{map_weapon_range_ck}_{mechanism_ck}_lop{_cbu['lineage_combine']}_sop{_cbu['series_combine']}_aop{_cbu['ability_combine']}_top{_cbu['terrain_combine']}_wop{_cbu['weapon_debuff_combine']}_waop{_cbu['weapon_attr_combine']}_wrop{_cbu['weapon_range_combine']}_wrnmop{_cbu['weapon_range_non_map_combine']}_mwrop{_cbu['map_weapon_range_combine']}_mop{mechanism_combine}_{tb_boost_ck}_{sbu_ck}_{rb_u_ck}_{esc_alt_ck}_{release_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+    scan_ck_u = f"ul86scan_{lc}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_{map_weapon_range_ck}_{mechanism_ck}_lop{_cbu['lineage_combine']}_sop{_cbu['series_combine']}_aop{_cbu['ability_combine']}_top{_cbu['terrain_combine']}_wop{_cbu['weapon_debuff_combine']}_waop{_cbu['weapon_attr_combine']}_wrop{_cbu['weapon_range_combine']}_wrnmop{_cbu['weapon_range_non_map_combine']}_mwrop{_cbu['map_weapon_range_combine']}_mop{mechanism_combine}_{tb_boost_ck}_{rb_u_ck}_{esc_alt_ck}_{release_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
     early = try_serve_preserialized(ck, public=True, max_age=3600)
     if early is not None:
         return early
@@ -39293,7 +39352,10 @@ def list_units():
     scan_hit_u = _list_scan_cache_get(scan_ck_u)
     if scan_hit_u is not None:
         return _page_units_from_scan(
-            scan_hit_u, ck, page, pp, grid_skills_u, lc, stat_mode,
+            _units_scan_view(
+                scan_hit_u, sb, sd, sort_chain, tb_boost, want_stat_bounds_u, lc, sq,
+            ),
+            ck, page, pp, grid_skills_u, lc, stat_mode,
         )
     is_leader_u, flight_ev_u = _single_flight_begin(scan_ck_u)
     if not is_leader_u:
@@ -39305,7 +39367,10 @@ def list_units():
         scan_hit_u = _list_scan_cache_get(scan_ck_u)
         if scan_hit_u is not None:
             return _page_units_from_scan(
-                scan_hit_u, ck, page, pp, grid_skills_u, lc, stat_mode,
+                _units_scan_view(
+                    scan_hit_u, sb, sd, sort_chain, tb_boost, want_stat_bounds_u, lc, sq,
+                ),
+                ck, page, pp, grid_skills_u, lc, stat_mode,
             )
         return _list_units_cold_build(
             ck, lc, page, pp, sb, sd, sort_chain, sq, q_scope,
@@ -39573,33 +39638,6 @@ def _list_units_cold_build(
             urow['ib'] = unit_instant_browse_facets(
                 uid, info, ld, lc, stat_mode, cond_list, pilot_cond_list, _debuff_memo)
         rows.append(urow)
-    sort_priority_band = None
-    if tb_boost:
-        def _tb_unit_leader_boosted(row):
-            uid = normalize_id(row.get('id'))
-            return supporter_leader_applies_to_unit(tb_boost, uid, ld, lc, None)
-
-        def _tb_rarity_name_key(r):
-            return (-(r.get('rarity_sort') or 4), (r.get('name') or '').lower())
-
-        if sq:
-            boosted = [r for r in rows if _tb_unit_leader_boosted(r)]
-            other = [r for r in rows if not _tb_unit_leader_boosted(r)]
-            boosted.sort(key=_tb_rarity_name_key)
-            other.sort(key=_tb_rarity_name_key)
-            rows = boosted + other
-        else:
-            rows = [r for r in rows if _tb_unit_leader_boosted(r)]
-            rows.sort(key=_tb_rarity_name_key)
-    else:
-        rows, sort_priority_band = sort_rows_with_priority_band(
-            rows,
-            sb,
-            sd,
-            _unit_valid_sorts,
-            sort_chain=sort_chain,
-        )
-    stat_bounds = list_rows_stat_bounds(rows, sb) if want_stat_bounds_u else None
     _wbp = sorted(WEAPON_DEBUFF_KEYS_PRESENT_UNION)
     _wb_auto_pep = sorted(weapon_debuff_auto_pep_keys())
     _wr_auto_ssp = sorted(weapon_range_non_map_auto_ssp_tiers(), key=int)
@@ -39607,14 +39645,17 @@ def _list_units_cold_build(
     _mech_rows = mechanism_list_filter_rows_from_ids(mechanism_union, ld)
     scan_payload = {
         'rows': rows,
-        'meta': {'sort': sb, 'dir': sd, 'role_filter': role_arg, 'rarity_filter': rav, 'source_filter': source_arg, 'lineage_filter': lineage_arg, 'series_filter': series_arg, 'ability_filter': ability_arg, 'ability_effect': ability_effect_arg, 'ability_effect_present_keys': sorted(ABILITY_EFFECT_KEYS_PRESENT), 'terrain_filter': terrain_arg, 'mov_filter': mov_arg, 'mov_auto_ssp_values': sorted(MOV_AUTO_SSP_VALUES), 'mov_auto_sp_values': sorted(MOV_AUTO_SP_VALUES), 'mov_auto_cond_values': sorted(MOV_AUTO_COND_VALUES), 'weapon_debuff': weapon_debuff_arg, 'weapon_range': weapon_range_arg, 'weapon_range_non_map': weapon_range_non_map_arg, 'map_weapon_range': map_weapon_range_arg, 'weapon_debuff_present_keys': _wbp, 'weapon_debuff_auto_pep_keys': _wb_auto_pep, 'weapon_range_auto_ssp_tiers': _wr_auto_ssp, 'weapon_range_auto_pep_tiers': _wr_auto_pep, 'terrain_present_tokens': sorted(UNIT_TERRAIN_FILTER_TOKENS_PRESENT), 'weapon_range_ssp_ex_present': sorted(WEAPON_RANGE_SSP_EX_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_ssp_present': sorted(WEAPON_RANGE_SSP_EX_SSP_VALUES_PRESENT, key=int), 'weapon_range_non_map_present': sorted(WEAPON_RANGE_NON_MAP_VALUES_PRESENT, key=int), 'weapon_range_non_map_ssp_present': sorted(WEAPON_RANGE_NON_MAP_SSP_VALUES_PRESENT, key=int), 'weapon_range_all_ssp_present': sorted(WEAPON_RANGE_ALL_SSP_VALUES_PRESENT, key=int), 'weapon_range_non_map_cond_present': sorted(WEAPON_RANGE_NON_MAP_COND_VALUES_PRESENT, key=int), 'weapon_range_non_map_ssp_cond_present': sorted(WEAPON_RANGE_NON_MAP_SSP_COND_VALUES_PRESENT, key=int), 'weapon_range_all_ssp_cond_present': sorted(WEAPON_RANGE_ALL_SSP_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_cond_present': sorted(WEAPON_RANGE_SSP_EX_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_ssp_cond_present': sorted(WEAPON_RANGE_SSP_EX_SSP_COND_VALUES_PRESENT, key=int), 'weapon_range_non_map_pilot_cond_present': sorted(WEAPON_RANGE_NON_MAP_PILOT_COND_VALUES_PRESENT, key=int), 'weapon_range_non_map_ssp_pilot_cond_present': sorted(WEAPON_RANGE_NON_MAP_SSP_PILOT_COND_VALUES_PRESENT, key=int), 'weapon_range_all_ssp_pilot_cond_present': sorted(WEAPON_RANGE_ALL_SSP_PILOT_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_pilot_cond_present': sorted(WEAPON_RANGE_SSP_EX_PILOT_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_ssp_pilot_cond_present': sorted(WEAPON_RANGE_SSP_EX_SSP_PILOT_COND_VALUES_PRESENT, key=int), 'weapon_range_non_map_full_cond_present': sorted(WEAPON_RANGE_NON_MAP_FULL_COND_VALUES_PRESENT, key=int), 'weapon_range_non_map_ssp_full_cond_present': sorted(WEAPON_RANGE_NON_MAP_SSP_FULL_COND_VALUES_PRESENT, key=int), 'weapon_range_all_ssp_full_cond_present': sorted(WEAPON_RANGE_ALL_SSP_FULL_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_full_cond_present': sorted(WEAPON_RANGE_SSP_EX_FULL_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_ssp_full_cond_present': sorted(WEAPON_RANGE_SSP_EX_SSP_FULL_COND_VALUES_PRESENT, key=int), 'mechanism': mechanism_arg, 'mechanism_present': _mech_rows, 'stat_bounds': stat_bounds, 'sort_priority_band': sort_priority_band},
+        'meta': {'role_filter': role_arg, 'rarity_filter': rav, 'source_filter': source_arg, 'lineage_filter': lineage_arg, 'series_filter': series_arg, 'ability_filter': ability_arg, 'ability_effect': ability_effect_arg, 'ability_effect_present_keys': sorted(ABILITY_EFFECT_KEYS_PRESENT), 'terrain_filter': terrain_arg, 'mov_filter': mov_arg, 'mov_auto_ssp_values': sorted(MOV_AUTO_SSP_VALUES), 'mov_auto_sp_values': sorted(MOV_AUTO_SP_VALUES), 'mov_auto_cond_values': sorted(MOV_AUTO_COND_VALUES), 'weapon_debuff': weapon_debuff_arg, 'weapon_range': weapon_range_arg, 'weapon_range_non_map': weapon_range_non_map_arg, 'map_weapon_range': map_weapon_range_arg, 'weapon_debuff_present_keys': _wbp, 'weapon_debuff_auto_pep_keys': _wb_auto_pep, 'weapon_range_auto_ssp_tiers': _wr_auto_ssp, 'weapon_range_auto_pep_tiers': _wr_auto_pep, 'terrain_present_tokens': sorted(UNIT_TERRAIN_FILTER_TOKENS_PRESENT), 'weapon_range_ssp_ex_present': sorted(WEAPON_RANGE_SSP_EX_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_ssp_present': sorted(WEAPON_RANGE_SSP_EX_SSP_VALUES_PRESENT, key=int), 'weapon_range_non_map_present': sorted(WEAPON_RANGE_NON_MAP_VALUES_PRESENT, key=int), 'weapon_range_non_map_ssp_present': sorted(WEAPON_RANGE_NON_MAP_SSP_VALUES_PRESENT, key=int), 'weapon_range_all_ssp_present': sorted(WEAPON_RANGE_ALL_SSP_VALUES_PRESENT, key=int), 'weapon_range_non_map_cond_present': sorted(WEAPON_RANGE_NON_MAP_COND_VALUES_PRESENT, key=int), 'weapon_range_non_map_ssp_cond_present': sorted(WEAPON_RANGE_NON_MAP_SSP_COND_VALUES_PRESENT, key=int), 'weapon_range_all_ssp_cond_present': sorted(WEAPON_RANGE_ALL_SSP_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_cond_present': sorted(WEAPON_RANGE_SSP_EX_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_ssp_cond_present': sorted(WEAPON_RANGE_SSP_EX_SSP_COND_VALUES_PRESENT, key=int), 'weapon_range_non_map_pilot_cond_present': sorted(WEAPON_RANGE_NON_MAP_PILOT_COND_VALUES_PRESENT, key=int), 'weapon_range_non_map_ssp_pilot_cond_present': sorted(WEAPON_RANGE_NON_MAP_SSP_PILOT_COND_VALUES_PRESENT, key=int), 'weapon_range_all_ssp_pilot_cond_present': sorted(WEAPON_RANGE_ALL_SSP_PILOT_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_pilot_cond_present': sorted(WEAPON_RANGE_SSP_EX_PILOT_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_ssp_pilot_cond_present': sorted(WEAPON_RANGE_SSP_EX_SSP_PILOT_COND_VALUES_PRESENT, key=int), 'weapon_range_non_map_full_cond_present': sorted(WEAPON_RANGE_NON_MAP_FULL_COND_VALUES_PRESENT, key=int), 'weapon_range_non_map_ssp_full_cond_present': sorted(WEAPON_RANGE_NON_MAP_SSP_FULL_COND_VALUES_PRESENT, key=int), 'weapon_range_all_ssp_full_cond_present': sorted(WEAPON_RANGE_ALL_SSP_FULL_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_full_cond_present': sorted(WEAPON_RANGE_SSP_EX_FULL_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_ssp_full_cond_present': sorted(WEAPON_RANGE_SSP_EX_SSP_FULL_COND_VALUES_PRESENT, key=int), 'mechanism': mechanism_arg, 'mechanism_present': _mech_rows},
     }
     if not sq:
         scan_payload['transform_alt_browse_rows'] = _build_transform_alt_browse_rows(ld, lc, stat_mode, cond_list)
     if scan_ck:
         _list_scan_cache_put(scan_ck, scan_payload)
     return _page_units_from_scan(
-        scan_payload, ck, page, pp, grid_skills_u, lc, stat_mode,
+        _units_scan_view(
+            scan_payload, sb, sd, sort_chain, tb_boost, want_stat_bounds_u, lc, sq,
+        ),
+        ck, page, pp, grid_skills_u, lc, stat_mode,
     )
 
 # Option part trait text → primary stat groups (matches front-end _dcParseOptionPartBonuses + TW phrasing).
