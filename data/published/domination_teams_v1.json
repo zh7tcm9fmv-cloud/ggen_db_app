@@ -3497,6 +3497,24 @@
       "id": "8f5745f845eeeb5c",
       "created_at": "2026-12-30T04:23:25Z",
       "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
+    },
+    "56182aea7659c98b": {
+      "stage_id": "93010401",
+      "author": "metalshovel",
+      "note": "https://www.youtube.com/watch?v=oVKMv9X2XCA",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "56182aea7659c98b",
+      "delete_hash": "94702c8ae944ad1c7f6099726a1d3f66710af43981b83a7eadb852d0dd3bab6e",
+      "name_owner": true,
+      "id": "56182aea7659c98b",
+      "created_at": "2026-12-30T04:45:58Z",
+      "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
     }
   },
   "by_ip": {
@@ -3505,7 +3523,6 @@
       "2026-12-24T00:00:00Z",
       "2026-12-25T00:00:00Z",
       "2026-12-26T00:00:00Z",
-      "2026-12-30T00:00:00Z",
       "2026-12-30T00:00:00Z",
       "2026-12-30T00:00:00Z"
     ],
@@ -3782,6 +3799,7 @@
     "a俊": "e8a95b42faea015b244c94d5eab2effa2d4a4f716de44b139f85afad07824b64",
     "w71358": "d71d77967dc761f6aa1a597b3a41e0086fc6e369053a226a715b90961d757cd0",
     "romty": "cc08fd9bf455a9d72e1ef8179d073f31f603768eccbf7f547d7a59858fdd0a64",
-    "xojan2": "08dec05933b912b737910b7c7b56a591d4095176de12bb8263ed4ee02f3bf753"
+    "xojan2": "08dec05933b912b737910b7c7b56a591d4095176de12bb8263ed4ee02f3bf753",
+    "metalshovel": "454515ab9878390204258c85b001e469771e72f8b6544b3df11813941f0fdb16"
   }
 }
