@@ -9064,6 +9064,180 @@ def _api_cache_key_pinned(cache_key):
     return bool(_API_CACHE_SOFT_PIN_LIST_RE.match(k))
 
 
+
+
+# Versioned default first-page list snapshots (chars/units rarity desc page 1).
+# Hydrated into _api_cache before browse row caches finish so cold first paint
+# can serve real rows instead of 503 warming_up. Invalidated when MasterData
+# paths/mtimes, roster counts, or the released-schedule frontier change.
+_DEFAULT_BROWSE_LIST_SNAPSHOT_READY = False
+_DEFAULT_BROWSE_LIST_SNAPSHOT_LOCK = threading.Lock()
+_DEFAULT_BROWSE_LIST_SNAPSHOT_NAME = "default_browse_list_firstpage_v1.json"
+
+
+def _default_browse_list_snapshot_path():
+    custom = (os.environ.get("GGEN_DEFAULT_LIST_SNAPSHOT_PATH") or "").strip()
+    if custom:
+        return os.path.abspath(custom)
+    vol = (
+        os.environ.get("GGEN_PERSISTENT_DIR")
+        or os.environ.get("RAILWAY_VOLUME_MOUNT_PATH")
+        or ""
+    ).strip()
+    if vol:
+        return os.path.join(vol, _DEFAULT_BROWSE_LIST_SNAPSHOT_NAME)
+    return os.path.join(
+        app_dir, "data", "persistent", _DEFAULT_BROWSE_LIST_SNAPSHOT_NAME
+    )
+
+
+def _default_browse_list_data_fingerprint():
+    """Invalidate disk snapshot when roster/MasterData/schedule frontier changes."""
+    parts = [_catalog_content_version_tag() or "0u-0c"]
+    for lc in ("EN", "TW", "JA", "HK"):
+        p = (LANG_PATHS.get(lc) if isinstance(LANG_PATHS, dict) else None) or {}
+        for key in ("base", "lang"):
+            raw = str(p.get(key) or "").rstrip("\/")
+            parts.append(f"{lc}:{key}:{os.path.basename(raw) if raw else "-"}")
+    en_base = ""
+    try:
+        en_base = str(((LANG_PATHS.get("EN") or {}).get("base")) or "")
+    except Exception:
+        en_base = ""
+    for name in ("m_unit.json", "m_character.json", "m_schedule.json"):
+        fp = os.path.join(en_base, name) if en_base else ""
+        try:
+            st = os.stat(fp)
+            parts.append(f"{name}:{int(st.st_mtime)}:{int(st.st_size)}")
+        except Exception:
+            parts.append(f"{name}:0:0")
+    now_ms = int(time.time() * 1000)
+    released = 0
+    max_start = 0
+    try:
+        items = list((schedule_start_ms_by_id or {}).items())
+    except Exception:
+        items = []
+    for _sid, sm in items:
+        try:
+            sm_i = int(sm or 0)
+        except (TypeError, ValueError):
+            sm_i = 0
+        if sm_i > 0 and sm_i <= now_ms:
+            released += 1
+            if sm_i > max_start:
+                max_start = sm_i
+    parts.append(f"rel:{released}:{max_start}")
+    raw = "|".join(parts)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:40]
+
+
+def _default_browse_list_soft_pin_char_unit(cache_key):
+    k = str(cache_key or "")
+    return bool(
+        re.match(r"^(?:cl|ul)\d+_[A-Z]{2}_1_50_rarity_desc_-__", k)
+    )
+
+
+def _mark_default_browse_list_snapshot_ready(ready=True):
+    global _DEFAULT_BROWSE_LIST_SNAPSHOT_READY
+    _DEFAULT_BROWSE_LIST_SNAPSHOT_READY = bool(ready)
+
+
+def _hydrate_default_browse_list_snapshots():
+    """Load versioned default first-page payloads into _api_cache if fingerprint matches."""
+    global _DEFAULT_BROWSE_LIST_SNAPSHOT_READY
+    path = _default_browse_list_snapshot_path()
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            blob = json.load(f)
+    except FileNotFoundError:
+        return False
+    except Exception as e:
+        print(f"Default list snapshot: load skipped ({e})", flush=True)
+        return False
+    if not isinstance(blob, dict):
+        return False
+    want = _default_browse_list_data_fingerprint()
+    got = str(blob.get("fingerprint") or "")
+    if not got or got != want:
+        print(
+            f"Default list snapshot: fingerprint mismatch (disk={got[:12]}… now={want[:12]}…)",
+            flush=True,
+        )
+        return False
+    entries = blob.get("entries") or {}
+    if not isinstance(entries, dict) or not entries:
+        return False
+    loaded = 0
+    for ck, payload in entries.items():
+        if not _default_browse_list_soft_pin_char_unit(ck):
+            continue
+        if not isinstance(payload, dict):
+            continue
+        rows = payload.get("rows")
+        if not isinstance(rows, list) or not rows:
+            continue
+        set_cached_response(ck, payload)
+        # Seed gzip/raw body cache so first hit skips jsonify under load.
+        try:
+            raw = _json_dumps_utf8_bytes(payload)
+            compressed = None
+            if raw and len(raw) > 2048:
+                import gzip as _gzip
+                compressed = _gzip.compress(raw, compresslevel=5)
+                if len(compressed) >= len(raw):
+                    compressed = None
+            etag = _api_etag_from_cache_key(ck) if _API_ETAG_ENABLED else None
+            _http_json_body_cache_put(ck, raw, compressed, etag)
+        except Exception:
+            pass
+        loaded += 1
+    if loaded:
+        _mark_default_browse_list_snapshot_ready(True)
+        print(f"Default list snapshot: hydrated {loaded} first-page response(s)", flush=True)
+        return True
+    return False
+
+
+def _persist_default_browse_list_snapshots():
+    """Write soft-pinned default char/unit first pages after a successful prewarm."""
+    entries = {}
+    with _api_cache_lock:
+        for ck, payload in list(_api_cache.items()):
+            if not _default_browse_list_soft_pin_char_unit(ck):
+                continue
+            if not isinstance(payload, dict):
+                continue
+            rows = payload.get("rows")
+            if not isinstance(rows, list) or not rows:
+                continue
+            entries[ck] = payload
+    if not entries:
+        return False
+    blob = {
+        "version": 1,
+        "fingerprint": _default_browse_list_data_fingerprint(),
+        "saved_at": int(time.time()),
+        "entries": entries,
+    }
+    path = _default_browse_list_snapshot_path()
+    try:
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(blob, f, ensure_ascii=False, separators=(",", ":"))
+        os.replace(tmp, path)
+        _mark_default_browse_list_snapshot_ready(True)
+        print(
+            f"Default list snapshot: saved {len(entries)} first-page response(s) -> {path}",
+            flush=True,
+        )
+        return True
+    except Exception as e:
+        print(f"Default list snapshot: save failed ({e})", flush=True)
+        return False
+
 def get_cached_response(cache_key):
     with _api_cache_lock:
         return _api_cache.get(cache_key)
@@ -23070,6 +23244,10 @@ def _schedule_browse_list_performance_caches():
             _build_browse_list_performance_caches()
             # Homepage first paint: characters + units only.
             _prewarm_default_browse_list_api_caches(include_stages=False)
+            try:
+                _persist_default_browse_list_snapshots()
+            except Exception as e:
+                print(f'Default list snapshot: persist failed ({e})', flush=True)
         except Exception as e:
             print(f'Browse list perf caches: build failed: {e}')
         finally:
@@ -23150,6 +23328,12 @@ def _start_browse_cache_warmup():
         _msr_adapt.start_adaptive_cache_budget()
     except Exception:
         pass
+    # Serve default first-page lists from a versioned disk snapshot (if valid)
+    # before the full browse row caches finish — first paint gets real rows.
+    try:
+        _hydrate_default_browse_list_snapshots()
+    except Exception as e:
+        print(f'Default list snapshot: hydrate failed ({e})', flush=True)
     if CHAR_BROWSE_LIST_ROW_CACHE and UNIT_BROWSE_LIST_ROW_CACHE:
         _BROWSE_LIST_CACHE_READY.set()
         return
@@ -24552,11 +24736,20 @@ def health_check():
         except (TypeError, ValueError):
             _side_rss = 0.0
         mem['rss_container_est_mb'] = round((_rss * _gw) + max(0.0, _side_rss), 1)
+    try:
+        with _api_cache_lock:
+            _has_default_lists = any(
+                _default_browse_list_soft_pin_char_unit(k) for k in _api_cache.keys()
+            )
+    except Exception:
+        _has_default_lists = False
+    default_lists_ready = bool(_DEFAULT_BROWSE_LIST_SNAPSHOT_READY or _has_default_lists)
     payload = {
         'ok': True,
         'booting': False,
         'phase': 'ready',
         'browse_ready': browse_ready,
+        'default_lists_ready': default_lists_ready,
         'browse_cache': {
             'chars': len(CHAR_BROWSE_LIST_ROW_CACHE),
             'units': len(UNIT_BROWSE_LIST_ROW_CACHE),

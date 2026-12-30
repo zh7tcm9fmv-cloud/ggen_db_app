@@ -75,16 +75,18 @@ _BOOT_HTML = """<!DOCTYPE html>
         err.textContent = d.error || 'Unknown error';
         return;
       }
-      // Wait until browse list caches are ready when the field is present — avoids
-      // opening the SPA into a storm of /api/characters|/api/units 503 warming_up.
+      // Open once default first-page lists are usable (versioned snapshot or
+      // full browse_ready). Avoids waiting for the full row-cache build when
+      // cached default pages are already warm.
       var appUp = d && d.booting === false && d.ok !== false;
       var browseOk = !d || d.browse_ready === undefined || d.browse_ready === true;
-      if (appUp && browseOk) {
+      var defaultsOk = d && d.default_lists_ready === true;
+      if (appUp && (browseOk || defaultsOk)) {
         msg.textContent = 'Ready — opening…';
         location.reload();
         return;
       }
-      if (appUp && !browseOk) {
+      if (appUp && !browseOk && !defaultsOk) {
         msg.textContent = 'Almost ready — warming browse lists…';
       }
       setTimeout(poll, 1500);
