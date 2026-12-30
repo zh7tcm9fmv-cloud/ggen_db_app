@@ -6531,6 +6531,9 @@ display:flex;flex-direction:column;gap:12px;align-items:stretch;width:100%;min-w
 .unit-map-preview-ammo-val{font-family:'RobotoMediumNumbers',monospace;font-weight:700;color:var(--accent-cyan);font-size:13px}
 .list-grid-card--map-preview .unit-map-preview{margin-top:6px;max-width:100%}
 .list-grid-card--map-preview .unit-map-preview-stack{margin-top:6px;max-width:100%}
+/* Filter-chip icons stay 40–58px. Unit-card MAP previews must show the full pattern. */
+.unit-map-preview .map-wrt-filter-icon-preview,
+.unit-map-preview .map-wrt-filter-icon-preview--toolbar{width:auto;min-width:0;height:auto;max-width:100%;overflow:visible}
 @keyframes unit-map-preview-in{to{opacity:1;transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){.unit-map-preview{animation:none;opacity:1;transform:none}}
 /* Universal viewport ceiling — absolute panels under mid-toolbar triggers still need JS fit */
