@@ -1424,7 +1424,7 @@
       var refs = labels.boss_panel_refs || [];
       var caps = bossPanelCaptions(labels);
       var i;
-      var confirmRef = expertBoss(st) ? (labels.boss_confirm_reference || '') : '';
+      var confirmRef = (st && st.kind === 'hq') ? (labels.boss_confirm_reference || '') : '';
       if (confirmRef) {
         html += '<figure class="dom-panel-ref is-wide">';
         html += '<span class="dom-panel-ref-frame">';
@@ -2891,9 +2891,8 @@
     state.panelSlot = 0;
   }
 
-  function expertBoss(st) {
-    var diff = (state.detail && state.detail.difficulty) || null;
-    return !!(st && st.kind === 'hq' && diff && String(diff.code || '') === 'expert');
+  function hqBoss(st) {
+    return !!(st && st.kind === 'hq');
   }
 
   function panelSlotCount(st) {
@@ -2908,7 +2907,7 @@
   }
 
   function panelSlotsReady(st) {
-    if (expertBoss(st) && state.panelConfirm && state.panelConfirm.blob) return true;
+    if (hqBoss(st) && state.panelConfirm && state.panelConfirm.blob) return true;
     ensurePanelSlots(st);
     var i;
     for (i = 0; i < panelSlotCount(st); i++) {
@@ -2947,7 +2946,7 @@
     html += '<div class="dom-section-title">' + esc(labels.reference_screenshots || 'Reference Screenshot') + '</div>';
     html += referenceShotsHtml(labels, st);
     ensurePanelSlots(st);
-    if (expertBoss(st)) {
+    if (hqBoss(st)) {
       html += '<div class="dom-boss-slot">';
       html += '<div class="dom-section-title">' + esc((state.data && state.data.hq_name) || '') + '</div>';
       html += panelDropHtml('confirm', labels, true);
@@ -3041,7 +3040,7 @@
     state.panelStatus = '';
     setPanelBusy('crop');
     ensurePanelReader().then(function (api) {
-      if (expertBoss(st) && api.readConfirm) {
+      if (hqBoss(st) && api.readConfirm) {
         return api.readConfirm(file).then(function (out) {
           out.confirm = true;
           return out;
@@ -3177,7 +3176,7 @@
       body.append('author', state.panelAuthor || '');
       body.append('note', state.panelNote || '');
       body.append('author_token', authorTokenFor(state.panelAuthor || ''));
-      if (expertBoss(st) && state.panelConfirm && state.panelConfirm.blob) {
+      if (hqBoss(st) && state.panelConfirm && state.panelConfirm.blob) {
         var confirmBlob = state.panelConfirm.blob;
         var confirmExt = (confirmBlob.type || '').indexOf('jpeg') >= 0 ? 'jpg' : 'webp';
         body.append('panel', confirmBlob, 'panel.' + confirmExt);

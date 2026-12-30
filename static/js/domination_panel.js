@@ -821,7 +821,7 @@
     var h = canvas.height;
     var ratio = w / Math.max(1, h);
     var data;
-    if (w < 560 || h < 300 || ratio < 1.62 || ratio > 1.95) return false;
+    if (w < 560 || h < 300 || ratio < 1.55 || ratio > 2.30) return false;
     data = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
     if (orangeFracBox(data, w, Math.floor(w * 0.74), Math.floor(h * 0.82), Math.floor(w * 0.98), Math.floor(h * 0.99)) < 0.18) return false;
     if (!regionPortraitDetail(data, w, h, Math.floor(w * 0.04), Math.floor(h * 0.20), Math.floor(w * 0.18), Math.floor(h * 0.42))) return false;

@@ -3,8 +3,8 @@
 
 Catalog comes from MasterData / LANG. Base Domination posts store one cropped
 Used Formation panel plus a credit name. HQ Battle posts store four cropped
-pages: Squad 1, Squad 2, Supporters, and one Reserve page. EXPERT HQ Battle
-also accepts one uncropped pre-sortie confirm screenshot. Durable store is GitHub branch ``banner-votes-data`` via
+pages: Squad 1, Squad 2, Supporters, and one Reserve page. HQ Battle also
+accepts one uncropped pre-sortie confirm screenshot. Durable store is GitHub branch ``banner-votes-data`` via
 ``GGEN_BANNER_VOTES_GITHUB_TOKEN``. Local ``data/persistent`` is an ephemeral cache.
 Never probe a bare Railway ``/data`` volume path. Production panel bytes are served
 from jsDelivr, not Railway.
@@ -46,7 +46,7 @@ _MAX_POSTS_PER_IP_DAY = 24
 # Off until name impersonation needs the lock. Claims and owner tokens are still recorded.
 _NAME_LOCK_DEFAULT = False
 _MAX_PANEL_BYTES = 280_000
-# Browser crops are ~30–90KB. 1MB still accepts a large PNG crop or one EXPERT HQ confirm screenshot.
+# Browser crops are ~30–90KB. 1MB still accepts a large PNG crop or one HQ confirm screenshot.
 _MAX_PANEL_UPLOAD_BYTES = 1_000_000
 _BOSS_PANEL_COUNT = 4
 _MAX_BOSS_UPLOAD_BYTES = (_MAX_PANEL_UPLOAD_BYTES * _BOSS_PANEL_COUNT) + 128_000
@@ -2978,7 +2978,7 @@ def _panel_looks_hq_confirm(im) -> bool:
     if w < 560 or h < 300:
         return False
     ratio = w / float(h or 1)
-    if ratio < 1.62 or ratio > 1.95:
+    if ratio < 1.55 or ratio > 2.30:
         return False
     if _orange_frac_box(rgb, int(w * 0.74), int(h * 0.82), int(w * 0.98), int(h * 0.99)) < 0.18:
         return False
@@ -3003,12 +3003,10 @@ def _bytes_look_hq_confirm(raw: bytes) -> bool:
     return _panel_looks_hq_confirm(im)
 
 
-def _found_expert_hq(found: Optional[Dict[str, Any]]) -> bool:
+def _found_hq(found: Optional[Dict[str, Any]]) -> bool:
     if not found:
         return False
-    if str((found.get('stage') or {}).get('kind') or '') != 'hq':
-        return False
-    return str(((found.get('difficulty') or {}).get('code') or '')) == 'expert'
+    return str((found.get('stage') or {}).get('kind') or '') == 'hq'
 
 
 def _hq_reserve_crop(im):
@@ -3148,13 +3146,13 @@ def submit_panel(stage_id, author, raw: bytes, *, ip: Optional[str], lc: str, no
     if not found:
         return None, 'unknown_stage', 404
     kind = str((found.get('stage') or {}).get('kind') or '')
-    expert_hq = _found_expert_hq(found)
-    if kind == 'hq' and not expert_hq:
+    hq = _found_hq(found)
+    if kind == 'hq' and not hq:
         return None, 'boss_panels_required', 400
     author_s = _clean_text(author, 24)
     if not _AUTHOR_RE.match(author_s):
         return None, 'author_required', 400
-    if expert_hq and not _bytes_look_hq_confirm(raw or b''):
+    if hq and not _bytes_look_hq_confirm(raw or b''):
         return None, 'boss_panels_required', 400
     if kind != 'hq' and _bytes_look_hq_confirm(raw or b''):
         return None, 'panel_missing', 400
@@ -3162,7 +3160,7 @@ def submit_panel(stage_id, author, raw: bytes, *, ip: Optional[str], lc: str, no
         panel, err = _normalize_panel_bytes(raw or b'')
     if err or not panel:
         return None, err or 'panel_invalid', 400
-    if expert_hq and not _bytes_look_hq_confirm(panel):
+    if hq and not _bytes_look_hq_confirm(panel):
         return None, 'panel_missing', 400
     delete_token = secrets.token_urlsafe(24)
     prepared = {
