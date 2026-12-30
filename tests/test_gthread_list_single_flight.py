@@ -36,7 +36,7 @@ class TestGthreadListSingleFlightSource(unittest.TestCase):
         # Leader exceptions during the catalog scan must still release the Event.
         self.assertIn("def _list_units_cold_build(", self.text)
         self.assertIn("_release_list_cold_build_slot()", self.text)
-        self.assertGreater(self.text.count("_single_flight_end(ck, flight_ev_u)"), 1)
+        self.assertGreater(self.text.count("_single_flight_end(scan_ck_u, flight_ev_u)"), 1)
 
 
 class TestGthreadWaiterOccupancyContract(unittest.TestCase):

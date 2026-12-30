@@ -9277,6 +9277,79 @@ def _release_list_cold_build_slot():
         pass
 
 
+# Page/per_page variants used to rescan the whole catalog (live Dec 30 2026:
+# EN page 2 ~2.1s, page 3 ~4.9s, HK default ~2.8s) after the 200-key API LRU
+# evicted unpinned lists. Cache the filtered+sorted row scan without page size
+# so later pages / podium per_page=5 reuse that work. Yield during the scan so
+# /health and CSS can run on the other gthreads under one GIL.
+_LIST_SCAN_CACHE = {}
+_LIST_SCAN_CACHE_LOCK = threading.Lock()
+try:
+    _LIST_SCAN_CACHE_MAX = max(
+        4, min(32, int(os.environ.get('GGEN_LIST_SCAN_CACHE_MAX', '24') or '24'))
+    )
+except (TypeError, ValueError):
+    _LIST_SCAN_CACHE_MAX = 24
+_LIST_SCAN_YIELD_EVERY = 48
+
+
+def _list_scan_maybe_yield(i):
+    if i and (int(i) % _LIST_SCAN_YIELD_EVERY) == 0:
+        time.sleep(0)
+
+
+def _list_scan_cache_get(scan_ck):
+    key = str(scan_ck or '')
+    if not key:
+        return None
+    with _LIST_SCAN_CACHE_LOCK:
+        hit = _LIST_SCAN_CACHE.get(key)
+        if hit is None:
+            return None
+        _LIST_SCAN_CACHE.pop(key, None)
+        _LIST_SCAN_CACHE[key] = hit
+        return hit
+
+
+def _list_scan_cache_put(scan_ck, payload):
+    key = str(scan_ck or '')
+    if not key or not isinstance(payload, dict):
+        return
+    with _LIST_SCAN_CACHE_LOCK:
+        _LIST_SCAN_CACHE.pop(key, None)
+        _LIST_SCAN_CACHE[key] = payload
+        while len(_LIST_SCAN_CACHE) > _LIST_SCAN_CACHE_MAX:
+            try:
+                oldest = next(iter(_LIST_SCAN_CACHE))
+            except StopIteration:
+                break
+            if oldest == key:
+                break
+            _LIST_SCAN_CACHE.pop(oldest, None)
+
+
+def _list_scan_cache_len():
+    with _LIST_SCAN_CACHE_LOCK:
+        return len(_LIST_SCAN_CACHE)
+
+
+def _list_scan_page_window(rows, page, pp):
+    rows = rows or []
+    total = len(rows)
+    try:
+        pp = max(1, int(pp or 50))
+    except (TypeError, ValueError):
+        pp = 50
+    tp = max(1, math.ceil(total / pp)) if total else 1
+    try:
+        page = int(page or 1)
+    except (TypeError, ValueError):
+        page = 1
+    page = min(max(1, page), tp)
+    start = (page - 1) * pp
+    return rows, total, tp, page, pp, start
+
+
 _HTTP_JSON_BODY_CACHE = {}
 _HTTP_JSON_BODY_CACHE_LOCK = threading.Lock()
 _HTTP_JSON_BODY_CACHE_MAX = max(8, min(64, int(os.environ.get('HTTP_JSON_BODY_CACHE_MAX', '32') or '32')))
@@ -23055,11 +23128,18 @@ def _schedule_browse_list_performance_caches():
                 _prewarm_hot_detail_bodies(unit_n=24, char_n=16)
             except Exception as e:
                 print(f'Detail dossier prewarm skipped: {e}', flush=True)
+            try:
+                _prewarm_msy_dc_bootstrap_caches()
+            except Exception as e:
+                print(f'MSY bootstrap prewarm skipped: {e}', flush=True)
             _release_free_heap_bg(force=True)
         else:
+            def _detail_and_msy_warm():
+                _prewarm_hot_detail_bodies(unit_n=24, char_n=16)
+                _prewarm_msy_dc_bootstrap_caches()
             _schedule_secondary_prewarm_retry(
                 'detail-dossier-prewarm-retry',
-                lambda: _prewarm_hot_detail_bodies(unit_n=24, char_n=16),
+                _detail_and_msy_warm,
             )
         # Do NOT prewarm /tm+/dm here. Boards are multi‑MB; boot-prewarm bloated Railway RSS
         # (~1.3GB+) and starved homepage (Oct 2026). Published gzip is served on-demand as
@@ -23199,6 +23279,60 @@ def _prewarm_hot_detail_candidate_ids(*, unit_n=24, char_n=16):
     return unit_ids, char_ids
 
 
+def _prewarm_msy_dc_bootstrap_caches():
+    """Warm rankable ids + default MSY bootstrap so unit-detail /msy opens stay cheap.
+
+    bsp=1 is the Best Pilots defender-tier probe fired from every unit detail.
+    Full bootstrap is the /msy unit-id list. Both used to rescan weapons per hit.
+    """
+    import meta_synergy_rank as msr
+    langs = []
+    for lc in _prewarm_lang_list():
+        if lc == 'JP':
+            lc = 'JA'
+        if lc in langs:
+            continue
+        if lc in ('EN', 'TW', 'JA', 'HK') or lc == DEFAULT_LANG:
+            langs.append(lc)
+        if len(langs) >= 4:
+            break
+    if not langs:
+        langs = ['EN']
+    warmed = 0
+    for lc in langs:
+        # bsp=1 is cheap and is what every unit detail fires. Warm that first.
+        bsp_path = (
+            f'/api/meta_synergy_dc/bootstrap?lang={lc}'
+            f'&lb_tier=3&def_tier=3&rank_mode=super_crit&top_pilots=10&bsp=1'
+        )
+        try:
+            with app.test_request_context(bsp_path):
+                api_meta_synergy_dc_bootstrap()
+            warmed += 1
+        except Exception as e:
+            print(f'MSY bootstrap prewarm skipped ({bsp_path}): {e}', flush=True)
+        try:
+            msr._msy_rankable_unit_ids(lc)
+        except Exception as e:
+            print(f'MSY rankable prewarm skipped ({lc}): {e}', flush=True)
+        for path in (
+            f'/api/meta_synergy_dc/bootstrap?lang={lc}',
+            (
+                f'/api/meta_synergy_dc/bootstrap?lang={lc}'
+                f'&def_tier=3&lb_tier=3&top_pilots=10&unit_q=&rank_mode=super_crit'
+            ),
+        ):
+            try:
+                with app.test_request_context(path):
+                    api_meta_synergy_dc_bootstrap()
+                warmed += 1
+            except Exception as e:
+                print(f'MSY bootstrap prewarm skipped ({path}): {e}', flush=True)
+            time.sleep(0.01)
+    if warmed:
+        print(f'MSY bootstrap prewarm: {warmed} payload(s) cached', flush=True)
+
+
 def _prewarm_hot_detail_bodies(*, unit_n=24, char_n=16):
     """Seed gzip for top rarity unit/char dossiers — secondary calm slot only.
 
@@ -23275,7 +23409,7 @@ def _prewarm_default_browse_list_api_caches(include_stages=False, stages_only=Fa
             continue
         if lc in ('EN', 'TW', 'JA', 'HK') or lc == DEFAULT_LANG:
             langs.append(lc)
-        if len(langs) >= 3:
+        if len(langs) >= 4:
             break
     if not langs:
         langs = [DEFAULT_LANG if DEFAULT_LANG in (LANG_DATA or {}) else 'EN']
@@ -24434,6 +24568,7 @@ def health_check():
             'chars': len(CHAR_BROWSE_LIST_ROW_CACHE),
             'units': len(UNIT_BROWSE_LIST_ROW_CACHE),
             'building': _BROWSE_LIST_CACHE_BUILDING,
+            'list_scan_keys': _list_scan_cache_len(),
         },
         'memory': mem,
     }
@@ -25377,15 +25512,47 @@ def api_unit_best_synergy_pilots_warm(unit_id):
         return jsonify({'error': 'best_synergy_pilots_warm_failed', 'detail': str(e)}), 500
 
 
+def _msy_dc_bootstrap_cache_key(kwargs):
+    """Key by normalized MSY kwargs so equivalent /msy and probe queries share one body."""
+    blob = json.dumps(kwargs or {}, sort_keys=True, default=str, separators=(',', ':'))
+    digest = hashlib.sha256(blob.encode('utf-8')).hexdigest()[:24]
+    return f'msy_dc_boot_{digest}'
+
+
 @app.route('/api/meta_synergy_dc/bootstrap')
 def api_meta_synergy_dc_bootstrap():
     """Bootstrap in-browser MSY rankings (unit list + defender tiers)."""
     import meta_synergy_rank as msr
     kwargs = msr._msy_dc_kwargs_from_request(request.args)
+    ck = _msy_dc_bootstrap_cache_key(kwargs)
     try:
-        payload = msr.dc_bootstrap_payload(kwargs)
-        ck = f'msy_dc_boot_{kwargs["lc"]}_{hash(tuple(sorted(request.args.items()))) & 0xffff:x}'
-        return jsonify_cacheable(payload, ck, public=True, max_age=300, convert_images=True)
+        # Warm body first — this handler used to rebuild the 1530-unit scan on
+        # every request, including unit-detail Best Pilots (bsp=1).
+        early = try_serve_preserialized(ck, public=True, max_age=300)
+        if early is not None:
+            return early
+        cached = get_cached_response(ck)
+        if cached:
+            return jsonify_preserialized(
+                cached, ck, public=True, max_age=300, convert_images=False,
+            )
+        is_leader, flight_ev = _single_flight_begin(ck)
+        if not is_leader:
+            return _single_flight_waiter_response(ck, flight_ev, public=True, max_age=300)
+        try:
+            cached = get_cached_response(ck)
+            if cached:
+                return jsonify_preserialized(
+                    cached, ck, public=True, max_age=300, convert_images=False,
+                )
+            payload = msr.dc_bootstrap_payload(kwargs)
+            payload = convert_image_urls(payload)
+            set_cached_response(ck, payload)
+            return jsonify_preserialized(
+                payload, ck, public=True, max_age=300, convert_images=False,
+            )
+        finally:
+            _single_flight_end(ck, flight_ev)
     except Exception as e:
         print(f'api_meta_synergy_dc/bootstrap failed: {e}')
         import traceback
@@ -38764,6 +38931,7 @@ def list_characters():
     # cl45: release_ms + release_from/release_to JST day filter + sort=release.
     # cl46: top_stat highest Ranged/Melee/Awaken filter + sort=Crit (pilot Critical Rate %).
     ck = f"cl46_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_sp{1 if sp_list else 0}_c{1 if cond_list else 0}_{source_ck}_{lineage_ck}_{series_ck}_{skill_ck}_{ability_ck}_lop{_cbc['lineage_combine']}_sop{_cbc['series_combine']}_skop{_cbc['skill_combine']}_abop{_cbc['trait_combine']}_gs{1 if grid_skills else 0}_{sb_ck}_{rb_ck}_{release_ck}_ts{top_stat_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+    scan_ck = f"cl46scan_{lc}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_sp{1 if sp_list else 0}_c{1 if cond_list else 0}_{source_ck}_{lineage_ck}_{series_ck}_{skill_ck}_{ability_ck}_lop{_cbc['lineage_combine']}_sop{_cbc['series_combine']}_skop{_cbc['skill_combine']}_abop{_cbc['trait_combine']}_{sb_ck}_{rb_ck}_{release_ck}_ts{top_stat_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
     # Warm gzip first — avoid rebuild when api_cache was trimmed but body cache lived.
     early = try_serve_preserialized(ck, public=True, max_age=3600)
     if early is not None:
@@ -38773,24 +38941,55 @@ def list_characters():
         return jsonify_preserialized(cached, ck, public=True, max_age=3600, convert_images=False)
     warming = _browse_list_warming_guard('char')
     if warming: return warming
-    is_leader, flight_ev = _single_flight_begin(ck)
+    scan_hit = _list_scan_cache_get(scan_ck)
+    if scan_hit is not None:
+        return _page_characters_from_scan(
+            scan_hit, ck, page, pp, grid_skills, sp_list, lc,
+        )
+    is_leader, flight_ev = _single_flight_begin(scan_ck)
     if not is_leader:
         return _single_flight_waiter_response(ck, flight_ev)
     if not _try_acquire_list_cold_build_slot():
-        _single_flight_end(ck, flight_ev)
+        _single_flight_end(scan_ck, flight_ev)
         return _gthread_warming_up_response()
     try:
+        scan_hit = _list_scan_cache_get(scan_ck)
+        if scan_hit is not None:
+            return _page_characters_from_scan(
+                scan_hit, ck, page, pp, grid_skills, sp_list, lc,
+            )
         return _list_characters_build_response(
             ck, lc, page, pp, sb, sd, sort_chain, sq, q_scope,
             role_filter, rarity_filter, sp_list, cond_list, source_filter,
             lineage_filter, series_filter, skill_filter, ability_filter, _cbc,
             grid_skills, want_stat_bounds, ranking_bulk,
             role_arg, rav, source_arg, lineage_arg, series_arg, skill_arg,
-            release_from_d, release_to_d, top_stat,
+            release_from_d, release_to_d, top_stat, scan_ck,
         )
     finally:
         _release_list_cold_build_slot()
-        _single_flight_end(ck, flight_ev)
+        _single_flight_end(scan_ck, flight_ev)
+
+
+def _page_characters_from_scan(scan, ck, page, pp, grid_skills, sp_list, lc):
+    rows, total, tp, page, pp, start = _list_scan_page_window(scan.get('rows'), page, pp)
+    pr = [dict(r) for r in rows[start:start + pp]]
+    if grid_skills:
+        ld = get_lang_data(lc)
+        for row in pr:
+            _cid = row['id']
+            _ri = row.get('rarity_id', '1')
+            _hsp = int(str(_ri)) <= 4
+            row['grid_skills'] = collect_character_grid_skills(_cid, ld, use_sp=bool(sp_list and _hsp))
+    result = dict(scan.get('meta') or {})
+    result['rows'] = pr
+    result['total'] = total
+    result['page'] = page
+    result['per_page'] = pp
+    result['total_pages'] = tp
+    result = convert_image_urls(result)
+    set_cached_response(ck, result)
+    return jsonify_preserialized(result, ck, public=True, max_age=3600, convert_images=False)
 
 
 def _list_characters_build_response(
@@ -38799,12 +38998,15 @@ def _list_characters_build_response(
     lineage_filter, series_filter, skill_filter, ability_filter, _cbc,
     grid_skills, want_stat_bounds, ranking_bulk,
     role_arg, rav, source_arg, lineage_arg, series_arg, skill_arg,
-    release_from_d=None, release_to_d=None, top_stat='',
+    release_from_d=None, release_to_d=None, top_stat='', scan_ck='',
 ):
     _char_valid_sorts = {'name', 'role', 'rarity', 'Ranged', 'Melee', 'Awaken', 'Defense', 'Reaction', 'CP', 'release', 'Crit'}
     top_stat = parse_char_top_stat_filter(top_stat)
     ld = get_lang_data(lc); ldc = get_calc_lang_data(); rows = []
+    _scan_i = 0
     for cid, info in char_info_map.items():
+        _scan_i += 1
+        _list_scan_maybe_yield(_scan_i)
         if entity_hidden_by_lr_schedule_lock(info.get('schedule_id', '0')):
             continue
         ri = info.get('rarity','1'); role_id = info.get('role','0')
@@ -38927,18 +39129,26 @@ def _list_characters_build_response(
         sort_chain=sort_chain,
     )
     stat_bounds = list_rows_stat_bounds(rows, sb) if want_stat_bounds else None
-    total = len(rows); tp = max(1, math.ceil(total / pp)); page = min(page, tp)
-    start = (page - 1) * pp; pr = rows[start:start + pp]
-    if grid_skills:
-        for row in pr:
-            _cid = row['id']
-            _ri = row.get('rarity_id', '1')
-            _hsp = int(str(_ri)) <= 4
-            row['grid_skills'] = collect_character_grid_skills(_cid, ld, use_sp=bool(sp_list and _hsp))
-    result = {'rows': pr, 'total': total, 'page': page, 'per_page': pp, 'total_pages': tp, 'sort': sb, 'dir': sd, 'role_filter': role_arg, 'rarity_filter': rav, 'source_filter': source_arg, 'lineage_filter': lineage_arg, 'series_filter': series_arg, 'skill_filter': skill_arg, 'stat_bounds': stat_bounds, 'sort_priority_band': sort_priority_band}
-    result = convert_image_urls(result)
-    set_cached_response(ck, result)
-    return jsonify_preserialized(result, ck, public=True, max_age=3600, convert_images=False)
+    scan_payload = {
+        'rows': rows,
+        'meta': {
+            'sort': sb,
+            'dir': sd,
+            'role_filter': role_arg,
+            'rarity_filter': rav,
+            'source_filter': source_arg,
+            'lineage_filter': lineage_arg,
+            'series_filter': series_arg,
+            'skill_filter': skill_arg,
+            'stat_bounds': stat_bounds,
+            'sort_priority_band': sort_priority_band,
+        },
+    }
+    if scan_ck:
+        _list_scan_cache_put(scan_ck, scan_payload)
+    return _page_characters_from_scan(
+        scan_payload, ck, page, pp, grid_skills, sp_list, lc,
+    )
 
 
 @app.route('/api/units')
@@ -39042,6 +39252,7 @@ def list_units():
     uskill_ck = 'usk1' if unit_skill_only else 'usk0'
     talt_ck = 'talt1' if transform_alt_only else 'talt0'
     ck = f"ul85_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_{map_weapon_range_ck}_{mechanism_ck}_lop{_cbu['lineage_combine']}_sop{_cbu['series_combine']}_aop{_cbu['ability_combine']}_top{_cbu['terrain_combine']}_wop{_cbu['weapon_debuff_combine']}_waop{_cbu['weapon_attr_combine']}_wrop{_cbu['weapon_range_combine']}_wrnmop{_cbu['weapon_range_non_map_combine']}_mwrop{_cbu['map_weapon_range_combine']}_mop{mechanism_combine}_gs{1 if grid_skills_u else 0}_{tb_boost_ck}_{sbu_ck}_{rb_u_ck}_{esc_alt_ck}_{release_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+    scan_ck_u = f"ul85scan_{lc}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_{map_weapon_range_ck}_{mechanism_ck}_lop{_cbu['lineage_combine']}_sop{_cbu['series_combine']}_aop{_cbu['ability_combine']}_top{_cbu['terrain_combine']}_wop{_cbu['weapon_debuff_combine']}_waop{_cbu['weapon_attr_combine']}_wrop{_cbu['weapon_range_combine']}_wrnmop{_cbu['weapon_range_non_map_combine']}_mwrop{_cbu['map_weapon_range_combine']}_mop{mechanism_combine}_{tb_boost_ck}_{sbu_ck}_{rb_u_ck}_{esc_alt_ck}_{release_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
     early = try_serve_preserialized(ck, public=True, max_age=3600)
     if early is not None:
         return early
@@ -39050,13 +39261,23 @@ def list_units():
         return jsonify_preserialized(cached, ck, public=True, max_age=3600, convert_images=False)
     warming = _browse_list_warming_guard('unit')
     if warming: return warming
-    is_leader_u, flight_ev_u = _single_flight_begin(ck)
+    scan_hit_u = _list_scan_cache_get(scan_ck_u)
+    if scan_hit_u is not None:
+        return _page_units_from_scan(
+            scan_hit_u, ck, page, pp, grid_skills_u, lc, stat_mode,
+        )
+    is_leader_u, flight_ev_u = _single_flight_begin(scan_ck_u)
     if not is_leader_u:
         return _single_flight_waiter_response(ck, flight_ev_u)
     if not _try_acquire_list_cold_build_slot():
-        _single_flight_end(ck, flight_ev_u)
+        _single_flight_end(scan_ck_u, flight_ev_u)
         return _gthread_warming_up_response()
     try:
+        scan_hit_u = _list_scan_cache_get(scan_ck_u)
+        if scan_hit_u is not None:
+            return _page_units_from_scan(
+                scan_hit_u, ck, page, pp, grid_skills_u, lc, stat_mode,
+            )
         return _list_units_cold_build(
             ck, lc, page, pp, sb, sd, sort_chain, sq, q_scope,
             role_arg, role_filter, rav, rarity_filter, stat_mode,
@@ -39072,11 +39293,33 @@ def list_units():
             map_weapon_range_arg, map_weapon_range_filter,
             mechanism_arg, mechanism_filter, mechanism_combine,
             grid_skills_u, tb_boost, want_stat_bounds_u, ranking_bulk_u,
-            exclude_escape_alt, release_from_d, release_to_d, _cbu,
+            exclude_escape_alt, release_from_d, release_to_d, _cbu, scan_ck_u,
         )
     finally:
         _release_list_cold_build_slot()
-        _single_flight_end(ck, flight_ev_u)
+        _single_flight_end(scan_ck_u, flight_ev_u)
+
+
+def _page_units_from_scan(scan, ck, page, pp, grid_skills_u, lc, stat_mode):
+    rows, total, tp, page, pp, start = _list_scan_page_window(scan.get('rows'), page, pp)
+    pr = [dict(r) for r in rows[start:start + pp]]
+    if grid_skills_u:
+        ld = get_lang_data(lc)
+        ldc = get_calc_lang_data()
+        for urow in pr:
+            _uid = urow['id']
+            urow['grid_abilities'] = collect_unit_grid_abilities(_uid, ld, ldc, lc, stat_mode)
+    result = dict(scan.get('meta') or {})
+    result['rows'] = pr
+    result['total'] = total
+    result['page'] = page
+    result['per_page'] = pp
+    result['total_pages'] = tp
+    if scan.get('transform_alt_browse_rows') is not None:
+        result['transform_alt_browse_rows'] = scan.get('transform_alt_browse_rows')
+    result = convert_image_urls(result)
+    set_cached_response(ck, result)
+    return jsonify_preserialized(result, ck, public=True, max_age=3600, convert_images=False)
 
 
 def _list_units_cold_build(
@@ -39094,13 +39337,16 @@ def _list_units_cold_build(
     map_weapon_range_arg, map_weapon_range_filter,
     mechanism_arg, mechanism_filter, mechanism_combine,
     grid_skills_u, tb_boost, want_stat_bounds_u, ranking_bulk_u,
-    exclude_escape_alt, release_from_d, release_to_d, _cbu,
+    exclude_escape_alt, release_from_d, release_to_d, _cbu, scan_ck='',
 ):
     _unit_valid_sorts = {'name', 'role', 'rarity', 'ATK', 'DEF', 'MOB', 'HP', 'EN', 'MOV', 'CP', 'release', 'CritAwaken', 'CritPhysical', 'CritRanged'}
     ld = get_lang_data(lc); ldc = get_calc_lang_data(); rows = []
     _debuff_memo = {}
     mechanism_union = set()
+    _scan_i = 0
     for uid, info in unit_info_map.items():
+        _scan_i += 1
+        _list_scan_maybe_yield(_scan_i)
         if entity_hidden_by_lr_schedule_lock(info.get('schedule_id', '0')):
             continue
         ri = info.get('rarity','1'); role_id = info.get('role','0')
@@ -39325,23 +39571,22 @@ def _list_units_cold_build(
             sort_chain=sort_chain,
         )
     stat_bounds = list_rows_stat_bounds(rows, sb) if want_stat_bounds_u else None
-    total = len(rows); tp = max(1, math.ceil(total / pp)); page = min(page, tp)
-    start = (page - 1) * pp; pr = rows[start:start + pp]
-    if grid_skills_u:
-        for urow in pr:
-            _uid = urow['id']
-            urow['grid_abilities'] = collect_unit_grid_abilities(_uid, ld, ldc, lc, stat_mode)
     _wbp = sorted(WEAPON_DEBUFF_KEYS_PRESENT_UNION)
     _wb_auto_pep = sorted(weapon_debuff_auto_pep_keys())
     _wr_auto_ssp = sorted(weapon_range_non_map_auto_ssp_tiers(), key=int)
     _wr_auto_pep = sorted(weapon_range_non_map_auto_pep_tiers(), key=int)
     _mech_rows = mechanism_list_filter_rows_from_ids(mechanism_union, ld)
-    result = {'rows': pr, 'total': total, 'page': page, 'per_page': pp, 'total_pages': tp, 'sort': sb, 'dir': sd, 'role_filter': role_arg, 'rarity_filter': rav, 'source_filter': source_arg, 'lineage_filter': lineage_arg, 'series_filter': series_arg, 'ability_filter': ability_arg, 'ability_effect': ability_effect_arg, 'ability_effect_present_keys': sorted(ABILITY_EFFECT_KEYS_PRESENT), 'terrain_filter': terrain_arg, 'mov_filter': mov_arg, 'mov_auto_ssp_values': sorted(MOV_AUTO_SSP_VALUES), 'mov_auto_sp_values': sorted(MOV_AUTO_SP_VALUES), 'mov_auto_cond_values': sorted(MOV_AUTO_COND_VALUES), 'weapon_debuff': weapon_debuff_arg, 'weapon_range': weapon_range_arg, 'weapon_range_non_map': weapon_range_non_map_arg, 'map_weapon_range': map_weapon_range_arg, 'weapon_debuff_present_keys': _wbp, 'weapon_debuff_auto_pep_keys': _wb_auto_pep, 'weapon_range_auto_ssp_tiers': _wr_auto_ssp, 'weapon_range_auto_pep_tiers': _wr_auto_pep, 'terrain_present_tokens': sorted(UNIT_TERRAIN_FILTER_TOKENS_PRESENT), 'weapon_range_ssp_ex_present': sorted(WEAPON_RANGE_SSP_EX_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_ssp_present': sorted(WEAPON_RANGE_SSP_EX_SSP_VALUES_PRESENT, key=int), 'weapon_range_non_map_present': sorted(WEAPON_RANGE_NON_MAP_VALUES_PRESENT, key=int), 'weapon_range_non_map_ssp_present': sorted(WEAPON_RANGE_NON_MAP_SSP_VALUES_PRESENT, key=int), 'weapon_range_all_ssp_present': sorted(WEAPON_RANGE_ALL_SSP_VALUES_PRESENT, key=int), 'weapon_range_non_map_cond_present': sorted(WEAPON_RANGE_NON_MAP_COND_VALUES_PRESENT, key=int), 'weapon_range_non_map_ssp_cond_present': sorted(WEAPON_RANGE_NON_MAP_SSP_COND_VALUES_PRESENT, key=int), 'weapon_range_all_ssp_cond_present': sorted(WEAPON_RANGE_ALL_SSP_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_cond_present': sorted(WEAPON_RANGE_SSP_EX_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_ssp_cond_present': sorted(WEAPON_RANGE_SSP_EX_SSP_COND_VALUES_PRESENT, key=int), 'weapon_range_non_map_pilot_cond_present': sorted(WEAPON_RANGE_NON_MAP_PILOT_COND_VALUES_PRESENT, key=int), 'weapon_range_non_map_ssp_pilot_cond_present': sorted(WEAPON_RANGE_NON_MAP_SSP_PILOT_COND_VALUES_PRESENT, key=int), 'weapon_range_all_ssp_pilot_cond_present': sorted(WEAPON_RANGE_ALL_SSP_PILOT_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_pilot_cond_present': sorted(WEAPON_RANGE_SSP_EX_PILOT_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_ssp_pilot_cond_present': sorted(WEAPON_RANGE_SSP_EX_SSP_PILOT_COND_VALUES_PRESENT, key=int), 'weapon_range_non_map_full_cond_present': sorted(WEAPON_RANGE_NON_MAP_FULL_COND_VALUES_PRESENT, key=int), 'weapon_range_non_map_ssp_full_cond_present': sorted(WEAPON_RANGE_NON_MAP_SSP_FULL_COND_VALUES_PRESENT, key=int), 'weapon_range_all_ssp_full_cond_present': sorted(WEAPON_RANGE_ALL_SSP_FULL_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_full_cond_present': sorted(WEAPON_RANGE_SSP_EX_FULL_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_ssp_full_cond_present': sorted(WEAPON_RANGE_SSP_EX_SSP_FULL_COND_VALUES_PRESENT, key=int), 'mechanism': mechanism_arg, 'mechanism_present': _mech_rows, 'stat_bounds': stat_bounds, 'sort_priority_band': sort_priority_band}
+    scan_payload = {
+        'rows': rows,
+        'meta': {'sort': sb, 'dir': sd, 'role_filter': role_arg, 'rarity_filter': rav, 'source_filter': source_arg, 'lineage_filter': lineage_arg, 'series_filter': series_arg, 'ability_filter': ability_arg, 'ability_effect': ability_effect_arg, 'ability_effect_present_keys': sorted(ABILITY_EFFECT_KEYS_PRESENT), 'terrain_filter': terrain_arg, 'mov_filter': mov_arg, 'mov_auto_ssp_values': sorted(MOV_AUTO_SSP_VALUES), 'mov_auto_sp_values': sorted(MOV_AUTO_SP_VALUES), 'mov_auto_cond_values': sorted(MOV_AUTO_COND_VALUES), 'weapon_debuff': weapon_debuff_arg, 'weapon_range': weapon_range_arg, 'weapon_range_non_map': weapon_range_non_map_arg, 'map_weapon_range': map_weapon_range_arg, 'weapon_debuff_present_keys': _wbp, 'weapon_debuff_auto_pep_keys': _wb_auto_pep, 'weapon_range_auto_ssp_tiers': _wr_auto_ssp, 'weapon_range_auto_pep_tiers': _wr_auto_pep, 'terrain_present_tokens': sorted(UNIT_TERRAIN_FILTER_TOKENS_PRESENT), 'weapon_range_ssp_ex_present': sorted(WEAPON_RANGE_SSP_EX_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_ssp_present': sorted(WEAPON_RANGE_SSP_EX_SSP_VALUES_PRESENT, key=int), 'weapon_range_non_map_present': sorted(WEAPON_RANGE_NON_MAP_VALUES_PRESENT, key=int), 'weapon_range_non_map_ssp_present': sorted(WEAPON_RANGE_NON_MAP_SSP_VALUES_PRESENT, key=int), 'weapon_range_all_ssp_present': sorted(WEAPON_RANGE_ALL_SSP_VALUES_PRESENT, key=int), 'weapon_range_non_map_cond_present': sorted(WEAPON_RANGE_NON_MAP_COND_VALUES_PRESENT, key=int), 'weapon_range_non_map_ssp_cond_present': sorted(WEAPON_RANGE_NON_MAP_SSP_COND_VALUES_PRESENT, key=int), 'weapon_range_all_ssp_cond_present': sorted(WEAPON_RANGE_ALL_SSP_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_cond_present': sorted(WEAPON_RANGE_SSP_EX_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_ssp_cond_present': sorted(WEAPON_RANGE_SSP_EX_SSP_COND_VALUES_PRESENT, key=int), 'weapon_range_non_map_pilot_cond_present': sorted(WEAPON_RANGE_NON_MAP_PILOT_COND_VALUES_PRESENT, key=int), 'weapon_range_non_map_ssp_pilot_cond_present': sorted(WEAPON_RANGE_NON_MAP_SSP_PILOT_COND_VALUES_PRESENT, key=int), 'weapon_range_all_ssp_pilot_cond_present': sorted(WEAPON_RANGE_ALL_SSP_PILOT_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_pilot_cond_present': sorted(WEAPON_RANGE_SSP_EX_PILOT_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_ssp_pilot_cond_present': sorted(WEAPON_RANGE_SSP_EX_SSP_PILOT_COND_VALUES_PRESENT, key=int), 'weapon_range_non_map_full_cond_present': sorted(WEAPON_RANGE_NON_MAP_FULL_COND_VALUES_PRESENT, key=int), 'weapon_range_non_map_ssp_full_cond_present': sorted(WEAPON_RANGE_NON_MAP_SSP_FULL_COND_VALUES_PRESENT, key=int), 'weapon_range_all_ssp_full_cond_present': sorted(WEAPON_RANGE_ALL_SSP_FULL_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_full_cond_present': sorted(WEAPON_RANGE_SSP_EX_FULL_COND_VALUES_PRESENT, key=int), 'weapon_range_ssp_ex_ssp_full_cond_present': sorted(WEAPON_RANGE_SSP_EX_SSP_FULL_COND_VALUES_PRESENT, key=int), 'mechanism': mechanism_arg, 'mechanism_present': _mech_rows, 'stat_bounds': stat_bounds, 'sort_priority_band': sort_priority_band},
+    }
     if not sq:
-        result['transform_alt_browse_rows'] = _build_transform_alt_browse_rows(ld, lc, stat_mode, cond_list)
-    result = convert_image_urls(result)
-    set_cached_response(ck, result)
-    return jsonify_preserialized(result, ck, public=True, max_age=3600, convert_images=False)
+        scan_payload['transform_alt_browse_rows'] = _build_transform_alt_browse_rows(ld, lc, stat_mode, cond_list)
+    if scan_ck:
+        _list_scan_cache_put(scan_ck, scan_payload)
+    return _page_units_from_scan(
+        scan_payload, ck, page, pp, grid_skills_u, lc, stat_mode,
+    )
 
 # Option part trait text → primary stat groups (matches front-end _dcParseOptionPartBonuses + TW phrasing).
 _OP_PART_STAT_INCREASE_RE = re.compile(

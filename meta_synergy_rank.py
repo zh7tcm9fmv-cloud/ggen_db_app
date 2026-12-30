@@ -2183,6 +2183,14 @@ _MSY_LEGACY_MASTER_CACHE_KEYS = (
 )
 _MSY_SORT_DAMAGE_INDEX = {}
 _MSY_SORT_DAMAGE_INDEX_LOCK = threading.Lock()
+# Rankable ids + cheap peak scores. Live Dec 30 2026: pressure shrinks the weapon
+# cache to 512 while bootstrap rescans ~1530 units on every unit-detail open
+# (bsp=1) and every uncached /api/meta_synergy_dc/bootstrap. Repeat calls stayed
+# 7–32s because the scan refilled and thrashed that bounded cache.
+_MSY_RANKABLE_IDS = {}
+_MSY_RANKABLE_IDS_LOCK = threading.Lock()
+_MSY_CHEAP_PEAK = {}
+_MSY_CHEAP_PEAK_LOCK = threading.Lock()
 
 _MAX_UNITS_FULL_SIM = 120
 _PREFILTER_THRESHOLD = 80
@@ -5833,16 +5841,52 @@ def _msy_dc_cache_version(lc):
     return hashlib.sha256('|'.join(parts).encode('utf-8')).hexdigest()[:16]
 
 
+def _dc_bootstrap_settings(kwargs, browse, dt, role_raw):
+    return {
+        'unit_rarity': kwargs.get('rarity') or kwargs.get('unit_rarity') or 'ALL',
+        'unit_role': role_raw,
+        'series_id': kwargs.get('series_id') or '',
+        'source': kwargs.get('source') or '',
+        'lineage_id': kwargs.get('lineage_id') or '',
+        'lineage_op': kwargs.get('lineage_op') or '',
+        'pilot_rarity': kwargs.get('pilot_rarity', 'ALL'),
+        'pilot_roles': list(_pilot_role_set_for_filters(
+            browse.get('role_filter'),
+            kwargs.get('pilot_roles'),
+        )),
+        'same_role_only': bool(kwargs.get('same_role_only')),
+        'lb_tier': int(kwargs.get('lb_tier', 3) or 3),
+        'def_tier': dt,
+        'defender_note': _settings_note(dt),
+    }
+
+
 def dc_bootstrap_payload(kwargs):
     """Bootstrap data for in-browser MSY DC rankings."""
     lc = kwargs.get('lc', 'EN')
     browse = _parse_browse_filters(kwargs, lc)
+    dt = max(1, min(4, int(kwargs.get('def_tier') or 3)))
+    role_raw = kwargs.get('role') if kwargs.get('role') is not None else kwargs.get('unit_role')
+    # Unit-detail Best Pilots only reads defender_tiers + cache_version.
+    # Skip the rankable-unit weapon scan that stalled /health for many seconds.
+    if kwargs.get('bsp'):
+        return {
+            'engine': 'dc',
+            'unit_ids': [],
+            'total': 0,
+            'pilot_ids': [],
+            'total_pilot_candidates': 0,
+            'cache_version': _msy_dc_cache_version(lc),
+            'defender_tiers': defender_tiers_public(),
+            'filtered_browse': False,
+            'def_tier': dt,
+            'metric': kwargs.get('metric', 'super_crit'),
+            'settings': _dc_bootstrap_settings(kwargs, browse, dt, role_raw),
+        }
     unit_q = kwargs.get('unit_q', '') or ''
     unit_ids = _filtered_rankable_unit_ids(lc, browse, unit_q)
     pilot_ids = _msy_pilot_ids_from_kwargs(kwargs)
     browse_active = _browse_filters_active(browse, unit_q)
-    dt = max(1, min(4, int(kwargs.get('def_tier') or 3)))
-    role_raw = kwargs.get('role') if kwargs.get('role') is not None else kwargs.get('unit_role')
     unit_ids.sort(
         key=lambda uid: (
             -_cheap_unit_peak_score(uid, lc, kwargs),
@@ -5860,23 +5904,7 @@ def dc_bootstrap_payload(kwargs):
         'filtered_browse': browse_active,
         'def_tier': dt,
         'metric': kwargs.get('metric', 'super_crit'),
-        'settings': {
-            'unit_rarity': kwargs.get('rarity') or kwargs.get('unit_rarity') or 'ALL',
-            'unit_role': role_raw,
-            'series_id': kwargs.get('series_id') or '',
-            'source': kwargs.get('source') or '',
-            'lineage_id': kwargs.get('lineage_id') or '',
-            'lineage_op': kwargs.get('lineage_op') or '',
-            'pilot_rarity': kwargs.get('pilot_rarity', 'ALL'),
-            'pilot_roles': list(_pilot_role_set_for_filters(
-                browse.get('role_filter'),
-                kwargs.get('pilot_roles'),
-            )),
-            'same_role_only': bool(kwargs.get('same_role_only')),
-            'lb_tier': int(kwargs.get('lb_tier', 3) or 3),
-            'def_tier': dt,
-            'defender_note': _settings_note(dt),
-        },
+        'settings': _dc_bootstrap_settings(kwargs, browse, dt, role_raw),
     }
 
 
@@ -8600,15 +8628,25 @@ def _msy_rankable_unit_ids(lc='EN'):
     """Playable units with a sim-eligible weapon (non-map, max power)."""
     A = _app()
     lc = lc or A.DEFAULT_LANG
+    with _MSY_RANKABLE_IDS_LOCK:
+        hit = _MSY_RANKABLE_IDS.get(lc)
+        if hit is not None:
+            return list(hit)
     out = []
+    n = 0
     for uid in sorted(A.unit_list_playable_ids):
+        n += 1
+        if n % 8 == 0:
+            time.sleep(0)
         info = A.unit_info_map.get(uid)
         if not info:
             continue
         stat_mode = _unit_stat_mode(str(info.get('rarity', '1')), info=info)
         if _cached_best_ex_weapon(uid, stat_mode, lc):
             out.append(uid)
-    return out
+    with _MSY_RANKABLE_IDS_LOCK:
+        _MSY_RANKABLE_IDS[lc] = tuple(out)
+    return list(out)
 
 
 def _bsp_cached_unit_ids_from_groups(groups):
@@ -8712,17 +8750,31 @@ def _cheap_unit_peak_score(uid, lc, kwargs):
     """Fast unit sort key for filtered browse (weapon power × unit ATK)."""
     A = _app()
     uid = A.normalize_id(uid)
+    lc = lc or A.DEFAULT_LANG
+    with _MSY_CHEAP_PEAK_LOCK:
+        bucket = _MSY_CHEAP_PEAK.get(lc)
+        if bucket is not None and uid in bucket:
+            return bucket[uid]
     info = A.unit_info_map.get(uid) or {}
     stat_mode = _unit_stat_mode(str(info.get('rarity', '1')), info=info)
     wpn = _cached_best_ex_weapon(uid, stat_mode, lc)
     if not wpn:
-        return 0
-    block = A._unit_max_lb_stat_block(uid, info, A.unit_stat_map.get(uid, {}), _ldc(lc))
-    if not block:
-        return 0
-    fs = A._unit_lb_row_to_api(block, stat_mode, True)
-    unit_atk = float(fs.get('ATK', 0) or 0)
-    return unit_atk * float(wpn.get('power') or 0)
+        score = 0
+    else:
+        block = A._unit_max_lb_stat_block(uid, info, A.unit_stat_map.get(uid, {}), _ldc(lc))
+        if not block:
+            score = 0
+        else:
+            fs = A._unit_lb_row_to_api(block, stat_mode, True)
+            unit_atk = float(fs.get('ATK', 0) or 0)
+            score = unit_atk * float(wpn.get('power') or 0)
+    with _MSY_CHEAP_PEAK_LOCK:
+        bucket = _MSY_CHEAP_PEAK.get(lc)
+        if bucket is None:
+            bucket = {}
+            _MSY_CHEAP_PEAK[lc] = bucket
+        bucket[uid] = score
+    return score
 
 
 def _unit_browse_sort_damage(g, rank_mode, def_tier=None):
