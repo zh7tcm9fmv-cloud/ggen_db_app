@@ -4001,6 +4001,24 @@
       "id": "dc21b8095bf009ad",
       "created_at": "2026-12-31T02:34:53Z",
       "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
+    },
+    "3bc10decd890b1f5": {
+      "stage_id": "93010512",
+      "author": "w71358",
+      "note": "300萬無單位技能 SP 無SP SP SP\n無SP 無SP SP SP 無SP\n不肯定非300和25%艦有沒有同效果",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "3bc10decd890b1f5",
+      "delete_hash": "8f19c18f08d1ee13caf603bcf42e75a83c11712e3ac34be39a4a8b2d9b8ed0e5",
+      "name_owner": true,
+      "id": "3bc10decd890b1f5",
+      "created_at": "2026-12-31T06:05:08Z",
+      "ip_hash": "ip_6baaf390641fa854d8fda3ce"
     }
   },
   "by_ip": {
@@ -4010,8 +4028,6 @@
       "2026-12-25T00:00:00Z",
       "2026-12-26T00:00:00Z",
       "2026-12-30T00:00:00Z",
-      "2026-12-31T00:00:00Z",
-      "2026-12-31T00:00:00Z",
       "2026-12-31T00:00:00Z"
     ],
     "ip_80834c4c73a48c0a09fc920d": [
@@ -4102,7 +4118,8 @@
     ],
     "ip_6baaf390641fa854d8fda3ce": [
       "2026-12-24T00:00:00Z",
-      "2026-12-30T00:00:00Z"
+      "2026-12-30T00:00:00Z",
+      "2026-12-31T00:00:00Z"
     ],
     "ip_7c8d6e40121219a4ddc270c1": [
       "2026-12-24T00:00:00Z"
