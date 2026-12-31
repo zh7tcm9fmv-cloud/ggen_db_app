@@ -1491,7 +1491,7 @@ def _apply_seo_and_static_cache_headers(response):
                 raw = response.get_data()
                 if raw and len(raw) > 4096:
                     import gzip as _gzip
-                    compressed = _gzip.compress(raw, compresslevel=5)
+                    compressed = _gzip.compress(raw, compresslevel=1)
                     if len(compressed) < len(raw) * 0.92:
                         response.set_data(compressed)
                         response.headers['Content-Encoding'] = 'gzip'
@@ -9074,6 +9074,8 @@ _API_CACHE_SOFT_PIN_LIST_RE = re.compile(
     r'^(?:'
     r'cl\d+_[A-Z]{2}_1_50_rarity_desc_-__'
     r'|ul\d+_[A-Z]{2}_1_50_rarity_desc_-__'
+    r'|ul\d+_[A-Z]{2}_1_50_ATK_desc_-__'
+    r'|cl\d+_[A-Z]{2}_1_50_Melee_desc_-__'
     r'|stages\d+_eternal_ALL_ALL_[A-Z]{2}_1_50__all_stage_number_asc_'
     r'|stages\d+_challenge_stage_ALL_ALL_[A-Z]{2}_1_50__all_stage_number_asc_'
     r'|stages\d+_fierce_enemy_assault_ALL_ALL_[A-Z]{2}_1_50__all_stage_number_asc_'
@@ -9157,33 +9159,56 @@ def _default_browse_list_snapshot_load_paths():
 
 
 def _default_browse_list_file_content_token(path):
-    """Stable content identity for a MasterData JSON (hash + size; not mtime)."""
+    """Stable content identity for a MasterData JSON (hash + logical size; not mtime).
+
+    Text/CSV/JSON inputs normalize CR LF so Windows vs Unix checkouts do not
+    churn the default first-page snapshot key. Binary files stay raw.
+    """
     try:
         st = os.stat(path)
         size = int(st.st_size)
     except Exception:
         return "missing:0"
     h = hashlib.sha256()
+    logical_size = 0
+    text_mode = str(path or '').lower().endswith(('.json', '.csv', '.txt', '.tsv', '.md'))
     try:
         with open(path, "rb") as f:
-            while True:
-                chunk = f.read(1024 * 1024)
-                if not chunk:
-                    break
-                h.update(chunk)
+            if not text_mode:
+                while True:
+                    chunk = f.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    h.update(chunk)
+                    logical_size += len(chunk)
+            else:
+                carry = b''
+                while True:
+                    chunk = f.read(1024 * 1024)
+                    if not chunk and not carry:
+                        break
+                    data = carry + (chunk or b'')
+                    if chunk and data.endswith(b'\r'):
+                        carry = b'\r'
+                        data = data[:-1]
+                    else:
+                        carry = b''
+                    data = data.replace(b'\r\n', b'\n').replace(b'\r', b'\n')
+                    h.update(data)
+                    logical_size += len(data)
     except Exception:
         return "missing:0"
-    return f"{h.hexdigest()[:16]}:{size}"
+    return f"{h.hexdigest()[:16]}:{logical_size if text_mode else size}"
 
 
-def _default_browse_list_data_fingerprint():
-    """Invalidate disk snapshot when roster/MasterData/schedule frontier changes."""
-    parts = [_catalog_content_version_tag() or "0u-0c"]
+def _default_browse_list_fingerprint_parts():
+    """Return ordered (key, digest) inputs that form the snapshot fingerprint."""
+    parts = [("catalog", _catalog_content_version_tag() or "0u-0c")]
     for lc in ("EN", "TW", "JA", "HK"):
         p = (LANG_PATHS.get(lc) if isinstance(LANG_PATHS, dict) else None) or {}
         for key in ("base", "lang"):
             raw = str(p.get(key) or "").rstrip("\\/")
-            parts.append(f"{lc}:{key}:{os.path.basename(raw) if raw else '-'}")
+            parts.append((f"{lc}:{key}", os.path.basename(raw) if raw else "-"))
     en_base = ""
     try:
         en_base = str(((LANG_PATHS.get("EN") or {}).get("base")) or "")
@@ -9196,7 +9221,7 @@ def _default_browse_list_data_fingerprint():
             if fp
             else "missing:0"
         )
-        parts.append(f"{name}:{token}")
+        parts.append((name, token))
     now_ms = int(time.time() * 1000)
     released = 0
     max_start = 0
@@ -9213,15 +9238,28 @@ def _default_browse_list_data_fingerprint():
             released += 1
             if sm_i > max_start:
                 max_start = sm_i
-    parts.append(f"rel:{released}:{max_start}")
-    raw = "|".join(parts)
+    parts.append(("rel", f"{released}:{max_start}"))
+    return parts
+
+
+def _default_browse_list_data_fingerprint():
+    """Invalidate disk snapshot when roster/MasterData/schedule frontier changes."""
+    parts = _default_browse_list_fingerprint_parts()
+    raw = "|".join(f"{k}:{v}" for k, v in parts)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:40]
 
 
 def _default_browse_list_soft_pin_char_unit(cache_key):
     k = str(cache_key or "")
+    u_sort = _default_unit_snapshot_sort()
+    c_sort = _default_char_snapshot_sort()
     return bool(
-        re.match(r"^(?:cl|ul)\d+_[A-Z]{2}_1_50_rarity_desc_-__", k)
+        re.match(
+            r"^(?:cl\d+_[A-Z]{2}_1_50_rarity_desc_-__|ul\d+_[A-Z]{2}_1_50_rarity_desc_-__|"
+            r"ul\d+_[A-Z]{2}_1_50_%s_desc_-__|cl\d+_[A-Z]{2}_1_50_%s_desc_-__)"
+            % (re.escape(u_sort), re.escape(c_sort)),
+            k,
+        )
     )
 
 
@@ -9245,9 +9283,37 @@ def _hydrate_default_browse_list_snapshots_from_path(path):
     want = _default_browse_list_data_fingerprint()
     got = str(blob.get("fingerprint") or "")
     if not got or got != want:
+        disk_parts = blob.get("fingerprint_parts") or []
+        now_parts = _default_browse_list_fingerprint_parts()
+        now_map = {str(k): str(v) for k, v in now_parts}
+        disk_map = {}
+        if isinstance(disk_parts, list):
+            for item in disk_parts:
+                if isinstance(item, (list, tuple)) and len(item) >= 2:
+                    disk_map[str(item[0])] = str(item[1])
+                elif isinstance(item, dict) and "key" in item:
+                    disk_map[str(item.get("key"))] = str(item.get("digest") or item.get("value") or "")
+        elif isinstance(disk_parts, dict):
+            disk_map = {str(k): str(v) for k, v in disk_parts.items()}
+        diffs = []
+        for k, v in now_parts:
+            dv = disk_map.get(str(k))
+            if dv is None:
+                diffs.append("%s=MISSING_ON_DISK/now=%s" % (k, v))
+            elif dv != v:
+                diffs.append("%s=disk:%s/now:%s" % (k, dv, v))
+        for k, v in disk_map.items():
+            if k not in now_map:
+                diffs.append("%s=EXTRA_ON_DISK:%s" % (k, v))
         print(
-            f"Default list snapshot: fingerprint mismatch "
-            f"({os.path.basename(path)} disk={got[:12] or '-'}… now={want[:12]}…)",
+            "Default list snapshot: fingerprint mismatch "
+            "(%s disk=%s… now=%s… inputs=%s)"
+            % (
+                os.path.basename(path),
+                (got[:12] or "-"),
+                want[:12],
+                ";".join(diffs) if diffs else "parts_unavailable_on_disk",
+            ),
             flush=True,
         )
         return False
@@ -9270,7 +9336,7 @@ def _hydrate_default_browse_list_snapshots_from_path(path):
             compressed = None
             if raw and len(raw) > 2048:
                 import gzip as _gzip
-                compressed = _gzip.compress(raw, compresslevel=5)
+                compressed = _gzip.compress(raw, compresslevel=1)
                 if len(compressed) >= len(raw):
                     compressed = None
             etag = _api_etag_from_cache_key(ck) if _API_ETAG_ENABLED else None
@@ -9278,11 +9344,30 @@ def _hydrate_default_browse_list_snapshots_from_path(path):
         except Exception:
             pass
         loaded += 1
+    scans = blob.get("scans") or {}
+    scan_loaded = 0
+    if isinstance(scans, dict):
+        for sk, spayload in scans.items():
+            if not _default_browse_list_is_base_scan_key(sk):
+                continue
+            if not isinstance(spayload, dict):
+                continue
+            rows = spayload.get("rows")
+            if not isinstance(rows, list) or not rows:
+                continue
+            restored = {
+                "rows": rows,
+                "meta": dict(spayload.get("meta") or {}),
+            }
+            if spayload.get("transform_alt_browse_rows") is not None:
+                restored["transform_alt_browse_rows"] = spayload.get("transform_alt_browse_rows")
+            _list_scan_cache_put(sk, restored)
+            scan_loaded += 1
     if loaded:
         _mark_default_browse_list_snapshot_ready(True)
         print(
-            f"Default list snapshot: hydrated {loaded} first-page response(s) "
-            f"from {path}",
+            "Default list snapshot: hydrated %s first-page response(s), %s base scan(s) from %s"
+            % (loaded, scan_loaded, path),
             flush=True,
         )
         return True
@@ -9296,6 +9381,31 @@ def _hydrate_default_browse_list_snapshots():
             return True
     return False
 
+
+
+def _assert_precomputed_browse_list_keys():
+    missing = []
+    langs = ("EN", "TW", "JA", "HK")
+    with _api_cache_lock:
+        keys = list(_api_cache.keys())
+    def has_shape(rx):
+        return any(re.match(rx, k) for k in keys)
+    for lc in langs:
+        if not has_shape("^ul" + chr(92) + "d+_%s_1_50_rarity_desc_-__" % lc):
+            missing.append("units:%s:rarity" % lc)
+        if not has_shape("^cl" + chr(92) + "d+_%s_1_50_rarity_desc_-__" % lc):
+            missing.append("chars:%s:rarity" % lc)
+        u_sort = _default_unit_snapshot_sort()
+        c_sort = _default_char_snapshot_sort()
+        if not has_shape("^ul" + chr(92) + "d+_%s_1_50_%s_desc_-__" % (lc, u_sort)):
+            missing.append("units:%s:%s" % (lc, u_sort))
+        if not has_shape("^cl" + chr(92) + "d+_%s_1_50_%s_desc_-__" % (lc, c_sort)):
+            missing.append("chars:%s:%s" % (lc, c_sort))
+    if missing:
+        print("precomputed_browse_assert MISSING " + ",".join(missing[:20]), flush=True)
+        return False
+    print("precomputed_browse_assert OK rarity+ATK+Melee (%d keys)" % len(keys), flush=True)
+    return True
 
 def _persist_default_browse_list_snapshots(path=None):
     """Write soft-pinned default char/unit first pages after a successful prewarm.
@@ -9316,11 +9426,41 @@ def _persist_default_browse_list_snapshots(path=None):
             entries[ck] = payload
     if not entries:
         return False
+    scans = {}
+    with _LIST_SCAN_CACHE_LOCK:
+        for sk, spayload in list(_LIST_SCAN_CACHE.items()):
+            if not _default_browse_list_is_base_scan_key(sk):
+                continue
+            if not isinstance(spayload, dict):
+                continue
+            rows = spayload.get("rows")
+            if not isinstance(rows, list) or not rows:
+                continue
+            # Keep transform_alt_browse_rows so resorted unit pages match a cold build.
+            saved = {
+                "rows": rows,
+                "meta": dict(spayload.get("meta") or {}),
+            }
+            if spayload.get("transform_alt_browse_rows") is not None:
+                saved["transform_alt_browse_rows"] = spayload.get("transform_alt_browse_rows")
+            elif str(sk).startswith("ul") and "_*sort*_*dir*_" in str(sk):
+                # Hydrated scans from an older bundle may lack the side table.
+                # Rebuild it so DEF/MOB/HP match a cold unit list response.
+                try:
+                    parts = str(sk).split("_")
+                    lc = parts[1] if len(parts) > 1 else "EN"
+                    ld = get_lang_data(lc)
+                    saved["transform_alt_browse_rows"] = _build_transform_alt_browse_rows(ld, lc, "normal", None)
+                except Exception as e:
+                    print("Default list snapshot: transform_alt rebuild failed (%s): %s" % (sk[:80], e), flush=True)
+            scans[sk] = saved
     blob = {
         "version": 1,
         "fingerprint": _default_browse_list_data_fingerprint(),
+        "fingerprint_parts": [{"key": k, "digest": v} for k, v in _default_browse_list_fingerprint_parts()],
         "saved_at": int(time.time()),
         "entries": entries,
+        "scans": scans,
     }
     path = path or _default_browse_list_runtime_snapshot_path()
     try:
@@ -9331,7 +9471,8 @@ def _persist_default_browse_list_snapshots(path=None):
         os.replace(tmp, path)
         _mark_default_browse_list_snapshot_ready(True)
         print(
-            f"Default list snapshot: saved {len(entries)} first-page response(s) -> {path}",
+            "Default list snapshot: saved %s first-page response(s), %s base scan(s) -> %s"
+            % (len(entries), len(scans), path),
             flush=True,
         )
         return True
@@ -9346,8 +9487,22 @@ def get_cached_response(cache_key):
 
 
 def set_cached_response(cache_key, data):
-    """Store API payload; evict unpinned keys when full (thread-safe vs concurrent workers)."""
+    """Store API payload; evict unpinned keys when full (thread-safe vs concurrent workers).
+
+    Only the brief pointer swap runs under _api_cache_lock — callers must finish
+    sort / JSON dumps / gzip before calling this (list cold builds already do).
+    """
+    t_lock = time.perf_counter()
     with _api_cache_lock:
+        lock_wait_ms = int((time.perf_counter() - t_lock) * 1000)
+        if lock_wait_ms >= 50:
+            try:
+                print(
+                    f"api_cache_lock_wait_ms={lock_wait_ms} key={(str(cache_key or ''))[:120]}",
+                    flush=True,
+                )
+            except Exception:
+                pass
         if cache_key in _api_cache:
             _api_cache[cache_key] = data
             return
@@ -9477,6 +9632,13 @@ try:
 except (TypeError, ValueError):
     _SINGLE_FLIGHT_WAITER_SEC = 0.15
 try:
+    _SINGLE_FLIGHT_WAITER_READY_SEC = max(
+        1.0,
+        min(30.0, float(os.environ.get('GGEN_SINGLE_FLIGHT_WAITER_READY_SEC', '10') or '10')),
+    )
+except (TypeError, ValueError):
+    _SINGLE_FLIGHT_WAITER_READY_SEC = 10.0
+try:
     _LIST_COLD_BUILD_SLOTS_N = max(
         1, min(3, int(os.environ.get('GGEN_LIST_COLD_BUILD_SLOTS', '2') or '2'))
     )
@@ -9511,22 +9673,59 @@ def _single_flight_end(cache_key, ev):
                 _SINGLE_FLIGHT.pop(key, None)
 
 
-def _gthread_warming_up_response(retry_after=1):
-    """Same 503 shape as browse-cache warming — fetchJsonWithWarmupRetry already handles it."""
+def _gthread_warming_up_response(retry_after=1, *, reason='warming_up', lock_wait_ms=None, build_ms=None, cache_key=None):
+    """503 for list cold-path. Client still retries on warming_up; reason is for logs/metrics."""
     try:
         retry_after = max(1, min(5, int(retry_after)))
     except (TypeError, ValueError):
         retry_after = 1
-    resp = jsonify({'error': 'warming_up', 'retry_after': retry_after})
+    reason = str(reason or 'warming_up')
+    payload = {'error': 'warming_up', 'retry_after': retry_after, 'reason': reason}
+    if lock_wait_ms is not None:
+        try:
+            payload['lock_wait_ms'] = int(lock_wait_ms)
+        except (TypeError, ValueError):
+            pass
+    if build_ms is not None:
+        try:
+            payload['build_ms'] = int(build_ms)
+        except (TypeError, ValueError):
+            pass
+    try:
+        print(
+            f"list_503 reason={reason} lock_wait_ms={payload.get('lock_wait_ms')} "
+            f"build_ms={payload.get('build_ms')} key={(str(cache_key or ''))[:120]}",
+            flush=True,
+        )
+    except Exception:
+        pass
+    resp = jsonify(payload)
     resp.status_code = 503
     resp.headers['Retry-After'] = str(retry_after)
     return resp
 
 
+def _browse_rows_ready_for_lists():
+    try:
+        return bool(CHAR_BROWSE_LIST_ROW_CACHE and UNIT_BROWSE_LIST_ROW_CACHE)
+    except Exception:
+        return False
+
+
+def _single_flight_wait_timeout_sec(cache_key=None):
+    if _browse_rows_ready_for_lists():
+        return float(_SINGLE_FLIGHT_WAITER_READY_SEC)
+    if cache_key and _default_browse_list_soft_pin_char_unit(cache_key):
+        return float(_SINGLE_FLIGHT_WAITER_READY_SEC)
+    return float(_SINGLE_FLIGHT_WAITER_SEC)
+
+
 def _single_flight_waiter_response(cache_key, ev, *, public=True, max_age=3600):
     """Short poll then 503. Never wait(120) on a gunicorn gthread."""
+    t0 = time.perf_counter()
     if ev is not None:
-        ev.wait(timeout=_SINGLE_FLIGHT_WAITER_SEC)
+        ev.wait(timeout=_single_flight_wait_timeout_sec(cache_key))
+    lock_wait_ms = int((time.perf_counter() - t0) * 1000)
     early = try_serve_preserialized(cache_key, public=public, max_age=max_age)
     if early is not None:
         return early
@@ -9535,11 +9734,40 @@ def _single_flight_waiter_response(cache_key, ev, *, public=True, max_age=3600):
         return jsonify_preserialized(
             cached, cache_key, public=public, max_age=max_age, convert_images=False,
         )
-    return _gthread_warming_up_response()
+    return _gthread_warming_up_response(
+        reason='duplicate_wait_timeout',
+        lock_wait_ms=lock_wait_ms,
+        cache_key=cache_key,
+    )
 
 
-def _try_acquire_list_cold_build_slot():
-    """Leave at least one of 4 gthreads free for /health and /static."""
+
+def _list_cold_build_mark_start():
+    return time.perf_counter()
+
+
+def _list_cold_build_log_done(t0, cache_key, *, ok=True):
+    try:
+        build_ms = int((time.perf_counter() - float(t0)) * 1000)
+    except Exception:
+        build_ms = -1
+    try:
+        print(
+            f"list_cold_build ok={int(bool(ok))} build_ms={build_ms} "
+            f"key={(str(cache_key or ''))[:120]}",
+            flush=True,
+        )
+    except Exception:
+        pass
+    return build_ms
+
+
+def _try_acquire_list_cold_build_slot(cache_key=None):
+    """Cap cold builds only during boot; after browse rows, never 503."""
+    if cache_key and _default_browse_list_soft_pin_char_unit(cache_key):
+        return True
+    if _browse_rows_ready_for_lists():
+        return True
     try:
         return bool(_LIST_COLD_BUILD_SLOTS.acquire(blocking=False))
     except Exception:
@@ -9608,6 +9836,61 @@ def _list_scan_cache_len():
     with _LIST_SCAN_CACHE_LOCK:
         return len(_LIST_SCAN_CACHE)
 
+
+def _scan_key_without_sort(scan_ck, sb, sd, sort_chain):
+    """Share one filtered scan across sorts when the chain does not drop rows.
+
+    Priority chains of 2+ keys keep a top/bottom band that depends on direction,
+    so those requests keep the original sort-specific scan key.
+    """
+    key = str(scan_ck or "")
+    chain = list(sort_chain or [])
+    if len(chain) >= 2:
+        return key
+    sb_s = str(sb or "")
+    sd_s = str(sd or "")
+    token = f"_{sb_s}_{sd_s}_"
+    if token in key:
+        key = key.replace(token, "_*sort*_*dir*_", 1)
+    return key
+
+
+def _resort_cached_scan(scan, sb, sd, sort_chain, valid_sorts, want_stat_bounds, tb_boost=None, lc=None, sq=""):
+    """Return a shallow scan view ordered by the requested sort (no re-enrichment)."""
+    rows = list((scan or {}).get("rows") or [])
+    sort_priority_band = None
+    if tb_boost:
+        ld = get_lang_data(lc)
+
+        def _tb_unit_leader_boosted(row):
+            uid = normalize_id(row.get("id"))
+            return supporter_leader_applies_to_unit(tb_boost, uid, ld, lc, None)
+
+        def _tb_rarity_name_key(r):
+            return (-(r.get("rarity_sort") or 4), (r.get("name") or "").lower())
+
+        if sq:
+            boosted = [r for r in rows if _tb_unit_leader_boosted(r)]
+            other = [r for r in rows if not _tb_unit_leader_boosted(r)]
+            boosted.sort(key=_tb_rarity_name_key)
+            other.sort(key=_tb_rarity_name_key)
+            rows = boosted + other
+        else:
+            rows = [r for r in rows if _tb_unit_leader_boosted(r)]
+            rows.sort(key=_tb_rarity_name_key)
+    else:
+        rows, sort_priority_band = sort_rows_with_priority_band(
+            rows, sb, sd, valid_sorts, sort_chain=sort_chain,
+        )
+    meta = dict((scan or {}).get("meta") or {})
+    meta["sort"] = sb
+    meta["dir"] = sd
+    meta["stat_bounds"] = list_rows_stat_bounds(rows, sb) if want_stat_bounds else None
+    meta["sort_priority_band"] = sort_priority_band
+    view = {"rows": rows, "meta": meta}
+    if (scan or {}).get("transform_alt_browse_rows") is not None:
+        view["transform_alt_browse_rows"] = scan.get("transform_alt_browse_rows")
+    return view
 
 def _list_scan_page_window(rows, page, pp):
     rows = rows or []
@@ -10144,7 +10427,7 @@ def jsonify_preserialized(data, cache_key, *, public=True, max_age=3600, private
         compressed = None
         if raw and len(raw) > 2048:
             import gzip as _gzip
-            compressed = _gzip.compress(raw, compresslevel=5)
+            compressed = _gzip.compress(raw, compresslevel=1)
             if len(compressed) >= len(raw):
                 compressed = None
         _http_json_body_cache_put(cache_key, raw, compressed, etag)
@@ -10159,7 +10442,7 @@ def jsonify_preserialized(data, cache_key, *, public=True, max_age=3600, private
     compressed = None
     if raw and len(raw) > 2048:
         import gzip as _gzip
-        compressed = _gzip.compress(raw, compresslevel=5)
+        compressed = _gzip.compress(raw, compresslevel=1)
         if len(compressed) >= len(raw):
             compressed = None
     if cache_key:
@@ -23675,6 +23958,47 @@ def _prewarm_hot_detail_bodies(*, unit_n=24, char_n=16):
         )
 
 
+def _seed_default_browse_list_scans(langs=None):
+    """Build sort-independent full scans for default browse filters (page 2 forces cold build).
+
+    Page-1 soft-pin hydrate fills _api_cache only; it does not populate _LIST_SCAN_CACHE.
+    One page=2 rarity request per (entity, locale) dual-puts the base scan key so DEF/MOB/HP
+    can resort without re-assembling rows.
+    """
+    if not CHAR_BROWSE_LIST_ROW_CACHE or not UNIT_BROWSE_LIST_ROW_CACHE:
+        return 0
+    if not langs:
+        langs = ["EN", "TW", "JA", "HK"]
+    built = 0
+    t0 = time.perf_counter()
+    for lc in langs:
+        for path, handler in (
+            (f"/api/units?lang={lc}&page=2&per_page=50&sort=rarity&dir=desc", list_units),
+            (f"/api/characters?lang={lc}&page=2&per_page=50&sort=rarity&dir=desc", list_characters),
+        ):
+            try:
+                with app.test_request_context(path):
+                    resp = handler()
+                status = getattr(resp, "status_code", None)
+                if status is None and isinstance(resp, tuple) and len(resp) > 1:
+                    status = resp[1]
+                if status in (None, 200):
+                    built += 1
+                else:
+                    print("Default list scan seed: %s status %s" % (path, status), flush=True)
+            except Exception as e:
+                print("Default list scan seed skipped (%s): %s" % (path, e), flush=True)
+    base_n = 0
+    with _LIST_SCAN_CACHE_LOCK:
+        base_n = sum(1 for k in _LIST_SCAN_CACHE if _default_browse_list_is_base_scan_key(k))
+    print(
+        "Default list scan seed: built %s page2, base_scan_keys=%s, %.2fs"
+        % (built, base_n, time.perf_counter() - t0),
+        flush=True,
+    )
+    return built
+
+
 def _prewarm_default_browse_list_api_caches(include_stages=False, stages_only=False):
     """Seed in-memory API cache for default first-page lists (common first paint after deploy)."""
     if not CHAR_BROWSE_LIST_ROW_CACHE or not UNIT_BROWSE_LIST_ROW_CACHE:
@@ -23696,9 +24020,13 @@ def _prewarm_default_browse_list_api_caches(include_stages=False, stages_only=Fa
     for lc in langs:
         jobs = []
         if not stages_only:
+            u_sort = _default_unit_snapshot_sort()
+            c_sort = _default_char_snapshot_sort()
             jobs.extend((
                 (f'/api/characters?lang={lc}&page=1&per_page=50&sort=rarity&dir=desc', list_characters),
                 (f'/api/units?lang={lc}&page=1&per_page=50&sort=rarity&dir=desc', list_units),
+                (f'/api/units?lang={lc}&page=1&per_page=50&sort={u_sort}&dir=desc', list_units),
+                (f'/api/characters?lang={lc}&page=1&per_page=50&sort={c_sort}&dir=desc', list_characters),
             ))
         if include_stages or stages_only:
             jobs.extend((
@@ -23727,6 +24055,14 @@ def _prewarm_default_browse_list_api_caches(include_stages=False, stages_only=Fa
                 print(f'Browse list prewarm skipped ({path}): {e}')
     if warmed:
         print(f'Browse list prewarm: {warmed} default API response(s) cached')
+    try:
+        _seed_default_browse_list_scans(langs)
+    except Exception as _e:
+        print("default list scan seed error: %s" % _e, flush=True)
+    try:
+        _assert_precomputed_browse_list_keys()
+    except Exception as _e:
+        print("precomputed_browse_assert error: %s" % _e, flush=True)
 
 
 def calculate_npc_character_self_bonus_pct(abilities, include_conditional_title_gated=False):
@@ -24412,13 +24748,94 @@ def _list_stat_sort_key(r, sort_by, sort_dir, chain=None):
     return tuple(parts)
 
 
+
+# Canonicalize list ?sort= aliases before cache / single-flight / snapshot keys.
+# Without this, sort=atk / ATK / attack are three cold builds; atk/attack also
+# miss valid_sorts and silently fall back to rarity while still occupying a slot.
+_LIST_SORT_ALIAS_MAP = {
+    # units
+    'atk': 'ATK', 'attack': 'ATK',
+    'def': 'DEF', 'defense': 'DEF',
+    'mob': 'MOB', 'mobility': 'MOB',
+    'hp': 'HP',
+    'en': 'EN',
+    'mov': 'MOV', 'move': 'MOV',
+    'cp': 'CP',
+    'critawaken': 'CritAwaken',
+    'critphysical': 'CritPhysical',
+    'critranged': 'CritRanged',
+    # characters
+    'ranged': 'Ranged',
+    'melee': 'Melee',
+    'awaken': 'Awaken',
+    'reaction': 'Reaction',
+    'crit': 'Crit',
+    # shared non-stat
+    'name': 'name',
+    'role': 'role',
+    'rarity': 'rarity',
+    'release': 'release',
+}
+
+
+def _canonicalize_list_sort(raw, valid_sorts, default='rarity'):
+    """strip + case/alias normalize so atk/ATK/attack share one cache key."""
+    s = str(raw or '').strip()
+    if not s:
+        return default
+    if s in valid_sorts:
+        return s
+    low = s.lower()
+    aliased = _LIST_SORT_ALIAS_MAP.get(low)
+    if aliased and aliased in valid_sorts:
+        return aliased
+    for v in valid_sorts:
+        if str(v).lower() == low:
+            return v
+    return default
+
+
+def _canonicalize_list_dir(raw, default='desc'):
+    d = str(raw or '').strip().lower()
+    if d in ('asc', 'desc'):
+        return d
+    return default
+
+
+# Snapshot / soft-pin / prewarm MUST use these helpers so casing never drifts
+# from live ?sort= alias canonicalization (attack/atk -> ATK, melee -> Melee).
+_UNIT_SNAPSHOT_VALID_SORTS = {
+    'name', 'role', 'rarity', 'ATK', 'DEF', 'MOB', 'HP', 'EN', 'MOV', 'CP',
+    'release', 'CritAwaken', 'CritPhysical', 'CritRanged',
+}
+_CHAR_SNAPSHOT_VALID_SORTS = {
+    'name', 'role', 'rarity', 'Ranged', 'Melee', 'Awaken', 'Defense', 'Reaction',
+    'CP', 'release', 'Crit',
+}
+
+
+def _default_unit_snapshot_sort():
+    """Canonical unit soft-pin sort token (ATK, not attack)."""
+    return _canonicalize_list_sort('ATK', _UNIT_SNAPSHOT_VALID_SORTS, default='ATK')
+
+
+def _default_char_snapshot_sort():
+    """Canonical character soft-pin sort token (Melee)."""
+    return _canonicalize_list_sort('Melee', _CHAR_SNAPSHOT_VALID_SORTS, default='Melee')
+
+
+def _default_browse_list_is_base_scan_key(scan_ck):
+    """True for sort-independent scan keys written by _scan_key_without_sort."""
+    return '_*sort*_*dir*_' in str(scan_ck or '')
+
+
 def _parse_list_sort_chain(raw, valid_sorts):
     """Parse ?sort_chain=HP,DEF,ATK into ordered unique primary-stat keys."""
     if not raw:
         return None
     out = []
     for part in str(raw).split(','):
-        k = str(part or '').strip()
+        k = _canonicalize_list_sort(str(part or '').strip(), valid_sorts, default='')
         if not k or k not in valid_sorts or k not in LIST_STAT_SORT_PRIMARY:
             continue
         if k not in out:
@@ -39211,8 +39628,9 @@ def list_characters():
         pp = request_list_per_page(default=50000, lo=10, hi=50000)
     else:
         pp = request_list_per_page(default=50, lo=10, hi=100)
-    sb = request.args.get('sort', 'rarity'); sd = request.args.get('dir', 'desc')
     _char_valid_sorts = {'name', 'role', 'rarity', 'Ranged', 'Melee', 'Awaken', 'Defense', 'Reaction', 'CP', 'release', 'Crit'}
+    sb = _canonicalize_list_sort(request.args.get('sort', 'rarity'), _char_valid_sorts, default='rarity')
+    sd = _canonicalize_list_dir(request.args.get('dir', 'desc'), default='desc')
     sort_chain = _parse_list_sort_chain(request.args.get('sort_chain', ''), _char_valid_sorts)
     sort_chain_ck = ','.join(sort_chain) if sort_chain else '-'
     sq = request.args.get('q', '').strip().lower()
@@ -39265,24 +39683,57 @@ def list_characters():
         return jsonify_preserialized(cached, ck, public=True, max_age=3600, convert_images=False)
     warming = _browse_list_warming_guard('char')
     if warming: return warming
-    scan_hit = _list_scan_cache_get(scan_ck)
+    _char_valid_sorts_h = {'name', 'role', 'rarity', 'Ranged', 'Melee', 'Awaken', 'Defense', 'Reaction', 'CP', 'release', 'Crit'}
+    base_scan_ck = _scan_key_without_sort(scan_ck, sb, sd, sort_chain)
+    def _chars_scan_lookup():
+        hit = _list_scan_cache_get(scan_ck)
+        if hit is not None:
+            return hit
+        if base_scan_ck != scan_ck:
+            base_hit = _list_scan_cache_get(base_scan_ck)
+            if base_hit is not None:
+                hit = _resort_cached_scan(
+                    base_hit, sb, sd, sort_chain, _char_valid_sorts_h,
+                    want_stat_bounds, tb_boost=None, lc=lc, sq=sq,
+                )
+                _list_scan_cache_put(scan_ck, hit)
+                return hit
+        return None
+    scan_hit = _chars_scan_lookup()
     if scan_hit is not None:
         return _page_characters_from_scan(
             scan_hit, ck, page, pp, grid_skills, sp_list, lc,
         )
-    is_leader, flight_ev = _single_flight_begin(scan_ck)
+    flight_ck = base_scan_ck
+    is_leader, flight_ev = _single_flight_begin(flight_ck)
     if not is_leader:
-        return _single_flight_waiter_response(ck, flight_ev)
-    if not _try_acquire_list_cold_build_slot():
-        _single_flight_end(scan_ck, flight_ev)
-        return _gthread_warming_up_response()
-    try:
-        scan_hit = _list_scan_cache_get(scan_ck)
+        if flight_ev is not None:
+            flight_ev.wait(timeout=_single_flight_wait_timeout_sec(ck))
+        early2 = try_serve_preserialized(ck, public=True, max_age=3600)
+        if early2 is not None:
+            return early2
+        cached2 = get_cached_response(ck)
+        if cached2:
+            return jsonify_preserialized(cached2, ck, public=True, max_age=3600, convert_images=False)
+        scan_hit = _chars_scan_lookup()
         if scan_hit is not None:
             return _page_characters_from_scan(
                 scan_hit, ck, page, pp, grid_skills, sp_list, lc,
             )
-        return _list_characters_build_response(
+        return _gthread_warming_up_response(reason='duplicate_wait_timeout', cache_key=ck)
+    if not _try_acquire_list_cold_build_slot(ck):
+        _single_flight_end(flight_ck, flight_ev)
+        return _gthread_warming_up_response(reason='build_limit_reached', cache_key=ck)
+    _cold_t0 = _list_cold_build_mark_start()
+    _cold_ok = False
+    try:
+        scan_hit = _chars_scan_lookup()
+        if scan_hit is not None:
+            _cold_ok = True
+            return _page_characters_from_scan(
+                scan_hit, ck, page, pp, grid_skills, sp_list, lc,
+            )
+        resp = _list_characters_build_response(
             ck, lc, page, pp, sb, sd, sort_chain, sq, q_scope,
             role_filter, rarity_filter, sp_list, cond_list, source_filter,
             lineage_filter, series_filter, skill_filter, ability_filter, _cbc,
@@ -39290,9 +39741,12 @@ def list_characters():
             role_arg, rav, source_arg, lineage_arg, series_arg, skill_arg,
             release_from_d, release_to_d, top_stat, scan_ck,
         )
+        _cold_ok = True
+        return resp
     finally:
+        _list_cold_build_log_done(_cold_t0, ck, ok=_cold_ok)
         _release_list_cold_build_slot()
-        _single_flight_end(scan_ck, flight_ev)
+        _single_flight_end(flight_ck, flight_ev)
 
 
 def _page_characters_from_scan(scan, ck, page, pp, grid_skills, sp_list, lc):
@@ -39470,6 +39924,9 @@ def _list_characters_build_response(
     }
     if scan_ck:
         _list_scan_cache_put(scan_ck, scan_payload)
+        _base_put = _scan_key_without_sort(scan_ck, sb, sd, sort_chain)
+        if _base_put and _base_put != scan_ck:
+            _list_scan_cache_put(_base_put, scan_payload)
     return _page_characters_from_scan(
         scan_payload, ck, page, pp, grid_skills, sp_list, lc,
     )
@@ -39478,8 +39935,9 @@ def _list_characters_build_response(
 @app.route('/api/units')
 def list_units():
     lc = validate_lang_code(request.args.get('lang', DEFAULT_LANG)); page = request_list_page()
-    sb = request.args.get('sort', 'rarity'); sd = request.args.get('dir', 'desc')
     _unit_valid_sorts = {'name', 'role', 'rarity', 'ATK', 'DEF', 'MOB', 'HP', 'EN', 'MOV', 'CP', 'release', 'CritAwaken', 'CritPhysical', 'CritRanged'}
+    sb = _canonicalize_list_sort(request.args.get('sort', 'rarity'), _unit_valid_sorts, default='rarity')
+    sd = _canonicalize_list_dir(request.args.get('dir', 'desc'), default='desc')
     sort_chain = _parse_list_sort_chain(request.args.get('sort_chain', ''), _unit_valid_sorts)
     sort_chain_ck = ','.join(sort_chain) if sort_chain else '-'
     sq = request.args.get('q', '').strip().lower()
@@ -39585,24 +40043,57 @@ def list_units():
         return jsonify_preserialized(cached, ck, public=True, max_age=3600, convert_images=False)
     warming = _browse_list_warming_guard('unit')
     if warming: return warming
-    scan_hit_u = _list_scan_cache_get(scan_ck_u)
+    _unit_valid_sorts_h = {'name', 'role', 'rarity', 'ATK', 'DEF', 'MOB', 'HP', 'EN', 'MOV', 'CP', 'release', 'CritAwaken', 'CritPhysical', 'CritRanged'}
+    base_scan_ck_u = _scan_key_without_sort(scan_ck_u, sb, sd, sort_chain)
+    def _units_scan_lookup():
+        hit = _list_scan_cache_get(scan_ck_u)
+        if hit is not None:
+            return hit
+        if base_scan_ck_u != scan_ck_u:
+            base_hit = _list_scan_cache_get(base_scan_ck_u)
+            if base_hit is not None:
+                hit = _resort_cached_scan(
+                    base_hit, sb, sd, sort_chain, _unit_valid_sorts_h,
+                    want_stat_bounds_u, tb_boost=tb_boost, lc=lc, sq=sq,
+                )
+                _list_scan_cache_put(scan_ck_u, hit)
+                return hit
+        return None
+    scan_hit_u = _units_scan_lookup()
     if scan_hit_u is not None:
         return _page_units_from_scan(
             scan_hit_u, ck, page, pp, grid_skills_u, lc, stat_mode,
         )
-    is_leader_u, flight_ev_u = _single_flight_begin(scan_ck_u)
+    flight_ck_u = base_scan_ck_u
+    is_leader_u, flight_ev_u = _single_flight_begin(flight_ck_u)
     if not is_leader_u:
-        return _single_flight_waiter_response(ck, flight_ev_u)
-    if not _try_acquire_list_cold_build_slot():
-        _single_flight_end(scan_ck_u, flight_ev_u)
-        return _gthread_warming_up_response()
-    try:
-        scan_hit_u = _list_scan_cache_get(scan_ck_u)
+        if flight_ev_u is not None:
+            flight_ev_u.wait(timeout=_single_flight_wait_timeout_sec(ck))
+        early2 = try_serve_preserialized(ck, public=True, max_age=3600)
+        if early2 is not None:
+            return early2
+        cached2 = get_cached_response(ck)
+        if cached2:
+            return jsonify_preserialized(cached2, ck, public=True, max_age=3600, convert_images=False)
+        scan_hit_u = _units_scan_lookup()
         if scan_hit_u is not None:
             return _page_units_from_scan(
                 scan_hit_u, ck, page, pp, grid_skills_u, lc, stat_mode,
             )
-        return _list_units_cold_build(
+        return _gthread_warming_up_response(reason='duplicate_wait_timeout', cache_key=ck)
+    if not _try_acquire_list_cold_build_slot(ck):
+        _single_flight_end(flight_ck_u, flight_ev_u)
+        return _gthread_warming_up_response(reason='build_limit_reached', cache_key=ck)
+    _cold_t0 = _list_cold_build_mark_start()
+    _cold_ok = False
+    try:
+        scan_hit_u = _units_scan_lookup()
+        if scan_hit_u is not None:
+            _cold_ok = True
+            return _page_units_from_scan(
+                scan_hit_u, ck, page, pp, grid_skills_u, lc, stat_mode,
+            )
+        resp = _list_units_cold_build(
             ck, lc, page, pp, sb, sd, sort_chain, sq, q_scope,
             role_arg, role_filter, rav, rarity_filter, stat_mode,
             cond_list, pilot_cond_list, unit_skill_only, transform_alt_only,
@@ -39619,9 +40110,12 @@ def list_units():
             grid_skills_u, tb_boost, want_stat_bounds_u, ranking_bulk_u,
             exclude_escape_alt, release_from_d, release_to_d, _cbu, scan_ck_u,
         )
+        _cold_ok = True
+        return resp
     finally:
+        _list_cold_build_log_done(_cold_t0, ck, ok=_cold_ok)
         _release_list_cold_build_slot()
-        _single_flight_end(scan_ck_u, flight_ev_u)
+        _single_flight_end(flight_ck_u, flight_ev_u)
 
 
 def _page_units_from_scan(scan, ck, page, pp, grid_skills_u, lc, stat_mode):
@@ -39908,6 +40402,9 @@ def _list_units_cold_build(
         scan_payload['transform_alt_browse_rows'] = _build_transform_alt_browse_rows(ld, lc, stat_mode, cond_list)
     if scan_ck:
         _list_scan_cache_put(scan_ck, scan_payload)
+        _base_put = _scan_key_without_sort(scan_ck, sb, sd, sort_chain)
+        if _base_put and _base_put != scan_ck:
+            _list_scan_cache_put(_base_put, scan_payload)
     return _page_units_from_scan(
         scan_payload, ck, page, pp, grid_skills_u, lc, stat_mode,
     )
@@ -40154,7 +40651,9 @@ def list_option_parts():
             pp = request_list_per_page(default=50000, lo=10, hi=50000)
         else:
             pp = request_list_per_page(default=50, lo=10, hi=100)
-        sb = request.args.get('sort', 'rarity'); sd = request.args.get('dir', 'desc')
+        _op_valid_sorts = {'name', 'rarity', 'details', 'tags', 'release'}
+        sb = _canonicalize_list_sort(request.args.get('sort', 'rarity'), _op_valid_sorts, default='rarity')
+        sd = _canonicalize_list_dir(request.args.get('dir', 'desc'), default='desc')
         sq = request.args.get('q', '').strip().lower()
         rav = request.args.get('rarity', '').strip()
         rarity_filter = parse_list_rarity_filter(rav)
@@ -42135,7 +42634,9 @@ def list_supporters():
             pp = request_list_per_page(default=50000, lo=10, hi=50000)
         else:
             pp = request_list_per_page(default=50, lo=10, hi=100)
-        sb = request.args.get('sort', 'rarity'); sd = request.args.get('dir', 'desc')
+        _supp_valid_sorts = {'name', 'rarity', 'series_tag', 'boost', 'release'}
+        sb = _canonicalize_list_sort(request.args.get('sort', 'rarity'), _supp_valid_sorts, default='rarity')
+        sd = _canonicalize_list_dir(request.args.get('dir', 'desc'), default='desc')
         sq = request.args.get('q', '').strip().lower()
         rav = request.args.get('rarity', '').strip(); rarity_filter = parse_list_rarity_filter(rav); rk = rarity_filter_cache_fragment(rarity_filter)
         lineage_arg = request.args.get('lineage_id', '').strip()
