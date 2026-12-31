@@ -3947,6 +3947,60 @@
       "id": "4c49f1ae91422de4",
       "created_at": "2026-12-31T02:16:29Z",
       "ip_hash": "ip_dd094da9f8de56e0bd67c35f"
+    },
+    "bb2e4e72652a7f11": {
+      "stage_id": "93010501",
+      "author": "イグアス",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "bb2e4e72652a7f11",
+      "delete_hash": "802b332952af4e32a7a989bbe571ac4012977b7615b7695d23783d345f686d22",
+      "name_owner": true,
+      "id": "bb2e4e72652a7f11",
+      "created_at": "2026-12-31T02:34:14Z",
+      "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
+    },
+    "e9aab246bad67139": {
+      "stage_id": "93010502",
+      "author": "イグアス",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "e9aab246bad67139",
+      "delete_hash": "cfb88826f0e553af94aaed5a9e7d151d4ef3a3feb7744b369957011f9b1b228f",
+      "name_owner": true,
+      "id": "e9aab246bad67139",
+      "created_at": "2026-12-31T02:34:34Z",
+      "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
+    },
+    "dc21b8095bf009ad": {
+      "stage_id": "93010503",
+      "author": "イグアス",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "dc21b8095bf009ad",
+      "delete_hash": "8fe8dc72cd5621784d514ed1a85ffbca140158dbd75b4e19898303c5506fa361",
+      "name_owner": true,
+      "id": "dc21b8095bf009ad",
+      "created_at": "2026-12-31T02:34:53Z",
+      "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
     }
   },
   "by_ip": {
@@ -3955,7 +4009,10 @@
       "2026-12-24T00:00:00Z",
       "2026-12-25T00:00:00Z",
       "2026-12-26T00:00:00Z",
-      "2026-12-30T00:00:00Z"
+      "2026-12-30T00:00:00Z",
+      "2026-12-31T00:00:00Z",
+      "2026-12-31T00:00:00Z",
+      "2026-12-31T00:00:00Z"
     ],
     "ip_80834c4c73a48c0a09fc920d": [
       "2026-12-24T00:00:00Z",
@@ -4250,6 +4307,7 @@
     "metalshovel": "454515ab9878390204258c85b001e469771e72f8b6544b3df11813941f0fdb16",
     "影無月": "ff1f8566c7a218ee1ed76d6e7d82ee9240f91b3bf04739238400dafd549bcaf7",
     "one-shot-killer strat": "14261d28a33f0c1f03a1f9448f5139dc7ddc7a6e107b0322303614da349bcbf3",
-    "白特約雲": "e185aaaa0d3b2c262fdb2c9626cce0101cfc8d5c940cbfb5e3db77426d75063a"
+    "白特約雲": "e185aaaa0d3b2c262fdb2c9626cce0101cfc8d5c940cbfb5e3db77426d75063a",
+    "イグアス": "582a940a4a5848bd935a32f1b8e95e628076d247f43e26216c8ec9415baf22d7"
   }
 }
