@@ -12578,7 +12578,7 @@ def _challenge_stage_is_hard(thumbnail_resource_id):
 
 
 _CHALLENGE_HARD_MISSION_CONDITION_TYPES = frozenset({273, 276, 281})
-_ETERNAL_EXPERT_MISSION_CONDITION_TYPES = frozenset({228, 229, 230, 263})
+_ETERNAL_EXPERT_MISSION_CONDITION_TYPES = frozenset({228, 229, 230, 263, 343})
 # Collaboration HARD missions (EXA 90800202 uses 288 + 331; keep open for future collab events).
 _COLLABORATION_HARD_MISSION_CONDITION_TYPES = frozenset({288, 331})
 # Fierce Enemy Assault home missions: TargetValue1 = boss unit id, TargetValue2 = min difficulty (1/2/3).
