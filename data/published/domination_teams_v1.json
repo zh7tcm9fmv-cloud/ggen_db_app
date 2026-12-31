@@ -3929,6 +3929,24 @@
       "id": "ae73d96199740b5c",
       "created_at": "2026-12-31T00:48:22Z",
       "ip_hash": "ip_69d6bafb5f7750eeffaabaf2"
+    },
+    "4c49f1ae91422de4": {
+      "stage_id": "93010506",
+      "author": "MAGATONMAN",
+      "note": "Unit SP: 1, 3, 4\nCharacter SP: 1\nAll ATK +12%, Except Knight Sazabi is +10%",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "4c49f1ae91422de4",
+      "delete_hash": "230ff72dec32dafc376d72d0a3eed9991aec7d50826cb606e7083d42a616fbd5",
+      "name_owner": true,
+      "id": "4c49f1ae91422de4",
+      "created_at": "2026-12-31T02:16:29Z",
+      "ip_hash": "ip_dd094da9f8de56e0bd67c35f"
     }
   },
   "by_ip": {
@@ -4053,7 +4071,8 @@
       "2026-12-24T00:00:00Z",
       "2026-12-25T00:00:00Z",
       "2026-12-26T00:00:00Z",
-      "2026-12-30T00:00:00Z"
+      "2026-12-30T00:00:00Z",
+      "2026-12-31T00:00:00Z"
     ],
     "ip_be228b5aaf9f5c7e40066db0": [
       "2026-12-24T00:00:00Z"
