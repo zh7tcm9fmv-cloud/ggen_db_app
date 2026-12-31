@@ -9024,6 +9024,27 @@ def is_ex_ability(name):
 
 _api_cache = {}
 _api_cache_lock = threading.RLock()
+_LIST_REQ_TIMING = threading.local()
+
+
+def _list_timing_reset():
+    _LIST_REQ_TIMING.lock_wait_ms = 0.0
+    _LIST_REQ_TIMING.build_ms = 0.0
+
+
+def _list_lock_wait_add(started):
+    try:
+        prev = float(getattr(_LIST_REQ_TIMING, 'lock_wait_ms', 0.0) or 0.0)
+    except Exception:
+        prev = 0.0
+    _LIST_REQ_TIMING.lock_wait_ms = prev + max(0.0, (time.perf_counter() - started) * 1000.0)
+
+
+def _list_lock_wait_ms():
+    try:
+        return float(getattr(_LIST_REQ_TIMING, 'lock_wait_ms', 0.0) or 0.0)
+    except Exception:
+        return 0.0
 # Keep modest — stage/unit detail dicts are large; uncapped growth balloons RSS.
 _CACHE_MAX_SIZE = int(os.environ.get('API_CACHE_MAX_SIZE', '200') or '200')
 # Hard-pin: survive eviction even when body cache is over the 8MB budget.
@@ -9065,13 +9086,17 @@ def _api_cache_key_pinned(cache_key):
 
 
 def get_cached_response(cache_key):
+    t0 = time.perf_counter()
     with _api_cache_lock:
+        _list_lock_wait_add(t0)
         return _api_cache.get(cache_key)
 
 
 def set_cached_response(cache_key, data):
     """Store API payload; evict unpinned keys when full (thread-safe vs concurrent workers)."""
+    t0 = time.perf_counter()
     with _api_cache_lock:
+        _list_lock_wait_add(t0)
         if cache_key in _api_cache:
             _api_cache[cache_key] = data
             return
@@ -9218,6 +9243,7 @@ def _single_flight_begin(cache_key):
         ev = _SINGLE_FLIGHT.get(key)
         if ev is None:
             ev = threading.Event()
+            ev.ggen_started = time.perf_counter()
             _SINGLE_FLIGHT[key] = ev
             return True, ev
         return False, ev
@@ -9235,12 +9261,27 @@ def _single_flight_end(cache_key, ev):
                 _SINGLE_FLIGHT.pop(key, None)
 
 
-def _gthread_warming_up_response(retry_after=1):
+def _gthread_warming_up_response(retry_after=1, *, reason='warming_up', lock_wait_ms=None, build_ms=None):
     """Same 503 shape as browse-cache warming — fetchJsonWithWarmupRetry already handles it."""
     try:
         retry_after = max(1, min(5, int(retry_after)))
     except (TypeError, ValueError):
         retry_after = 1
+    if lock_wait_ms is None:
+        lock_wait_ms = _list_lock_wait_ms()
+    if build_ms is None:
+        try:
+            build_ms = float(getattr(_LIST_REQ_TIMING, 'build_ms', 0.0) or 0.0)
+        except Exception:
+            build_ms = 0.0
+    try:
+        print(
+            f'list 503 reason={reason} lock_wait_ms={float(lock_wait_ms):.1f} '
+            f'build_ms={float(build_ms):.1f}',
+            flush=True,
+        )
+    except Exception:
+        pass
     resp = jsonify({'error': 'warming_up', 'retry_after': retry_after})
     resp.status_code = 503
     resp.headers['Retry-After'] = str(retry_after)
@@ -9251,6 +9292,9 @@ def _single_flight_waiter_response(cache_key, ev, *, public=True, max_age=3600):
     """Short poll then 503. Never wait(120) on a gunicorn gthread."""
     if ev is not None:
         ev.wait(timeout=_SINGLE_FLIGHT_WAITER_SEC)
+    started = getattr(ev, 'ggen_started', None) if ev is not None else None
+    if started is not None:
+        _LIST_REQ_TIMING.build_ms = max(0.0, (time.perf_counter() - float(started)) * 1000.0)
     early = try_serve_preserialized(cache_key, public=public, max_age=max_age)
     if early is not None:
         return early
@@ -9259,7 +9303,7 @@ def _single_flight_waiter_response(cache_key, ev, *, public=True, max_age=3600):
         return jsonify_preserialized(
             cached, cache_key, public=public, max_age=max_age, convert_images=False,
         )
-    return _gthread_warming_up_response()
+    return _gthread_warming_up_response(reason='duplicate_wait_timeout')
 
 
 def _try_acquire_list_cold_build_slot():
@@ -9302,7 +9346,9 @@ def _list_scan_cache_get(scan_ck):
     key = str(scan_ck or '')
     if not key:
         return None
+    t0 = time.perf_counter()
     with _LIST_SCAN_CACHE_LOCK:
+        _list_lock_wait_add(t0)
         hit = _LIST_SCAN_CACHE.get(key)
         if hit is None:
             return None
@@ -9315,7 +9361,9 @@ def _list_scan_cache_put(scan_ck, payload):
     key = str(scan_ck or '')
     if not key or not isinstance(payload, dict):
         return
+    t0 = time.perf_counter()
     with _LIST_SCAN_CACHE_LOCK:
+        _list_lock_wait_add(t0)
         _LIST_SCAN_CACHE.pop(key, None)
         _LIST_SCAN_CACHE[key] = payload
         while len(_LIST_SCAN_CACHE) > _LIST_SCAN_CACHE_MAX:
@@ -9348,6 +9396,192 @@ def _list_scan_page_window(rows, page, pp):
     page = min(max(1, page), tp)
     start = (page - 1) * pp
     return rows, total, tp, page, pp, start
+
+
+# Client and ad-hoc callers send atk / ATK / attack for the same unit order.
+# Canonical keys stay the sorter's valid names (ATK, Defense, …).
+_LIST_SORT_FAMILY = {
+    'atk': 'atk', 'attack': 'atk',
+    'def': 'def', 'defense': 'def',
+    'mob': 'mob', 'mobility': 'mob',
+    'hp': 'hp',
+    'en': 'en',
+    'mov': 'mov', 'movement': 'mov',
+    'cp': 'cp',
+    'ranged': 'ranged',
+    'melee': 'melee',
+    'awaken': 'awaken',
+    'reaction': 'reaction',
+    'crit': 'crit',
+    'critawaken': 'critawaken',
+    'critphysical': 'critphysical',
+    'critranged': 'critranged',
+    'name': 'name',
+    'role': 'role',
+    'rarity': 'rarity',
+    'release': 'release',
+}
+
+
+def _canonical_list_sort(raw, valid_sorts, default='rarity'):
+    """strip/lower plus alias map, then the valid sorter key."""
+    token = str(raw or '').strip().lower()
+    if not token:
+        return default
+    family = _LIST_SORT_FAMILY.get(token, token)
+    for valid in valid_sorts or ():
+        valid_s = str(valid)
+        valid_family = _LIST_SORT_FAMILY.get(valid_s.lower(), valid_s.lower())
+        if valid_family == family or valid_s.lower() == token:
+            return valid_s
+    return default
+
+
+def _canonical_list_dir(raw, default='desc'):
+    token = str(raw or '').strip().lower()
+    if token in ('asc', 'ascending'):
+        return 'asc'
+    if token in ('desc', 'descending', ''):
+        return 'desc'
+    return default
+
+
+_MASTER_CONTENT_FP_LOCK = threading.Lock()
+_MASTER_CONTENT_FP = {'stamp': None, 'value': '', 'checked_at': 0.0}
+_MASTER_CONTENT_FP_RECHECK_SEC = 5.0
+
+
+def _normalize_master_text_bytes(raw):
+    if not raw:
+        return b''
+    return raw.replace(b'\r\n', b'\n').replace(b'\r', b'\n')
+
+
+def _master_logical_files(root):
+    """Relative logical names under a master/lang root. Deploy folder is not part of the name."""
+    out = []
+    if not root or not os.path.isdir(root):
+        return out
+    for dirpath, _dirnames, filenames in os.walk(root):
+        for name in filenames:
+            low = name.lower()
+            if not low.endswith(('.json', '.csv', '.txt')):
+                continue
+            path = os.path.join(dirpath, name)
+            rel = os.path.relpath(path, root).replace('\\', '/')
+            out.append((rel, path))
+    out.sort(key=lambda item: item[0])
+    return out
+
+
+def _master_content_stamp(roots):
+    latest = 0
+    parts = []
+    for label, root in roots:
+        files = _master_logical_files(root)
+        parts.append(f'{label}:{len(files)}')
+        for rel, path in files:
+            try:
+                st = os.stat(path)
+            except OSError:
+                continue
+            latest = max(latest, int(st.st_mtime_ns))
+            parts.append(f'{label}/{rel}:{st.st_size}:{st.st_mtime_ns}')
+    return latest, '|'.join(parts)
+
+
+def _master_content_fingerprint():
+    """Hash logical file names and newline-normalized text. Cached until a file stamp changes."""
+    roots = []
+    base = globals().get('BASE_DIR')
+    if base:
+        roots.append(('master', base))
+    lang_paths = globals().get('LANG_PATHS') or {}
+    for lc in sorted(lang_paths):
+        lang_dir = (lang_paths.get(lc) or {}).get('lang')
+        if lang_dir:
+            roots.append((f'lang-{lc}', lang_dir))
+    now = time.time()
+    with _MASTER_CONTENT_FP_LOCK:
+        cached_value = _MASTER_CONTENT_FP.get('value') or ''
+        checked_at = float(_MASTER_CONTENT_FP.get('checked_at') or 0.0)
+        if cached_value and (now - checked_at) < _MASTER_CONTENT_FP_RECHECK_SEC:
+            return cached_value
+    stamp = _master_content_stamp(roots)
+    with _MASTER_CONTENT_FP_LOCK:
+        if _MASTER_CONTENT_FP.get('stamp') == stamp and _MASTER_CONTENT_FP.get('value'):
+            _MASTER_CONTENT_FP['checked_at'] = now
+            return _MASTER_CONTENT_FP['value']
+    digest = hashlib.sha256()
+    for label, root in roots:
+        for rel, path in _master_logical_files(root):
+            try:
+                with open(path, 'rb') as fh:
+                    raw = fh.read()
+            except OSError:
+                raw = b''
+            digest.update(label.encode('utf-8'))
+            digest.update(b'/')
+            digest.update(rel.encode('utf-8'))
+            digest.update(b'\0')
+            digest.update(_normalize_master_text_bytes(raw))
+            digest.update(b'\0')
+    value = digest.hexdigest()[:16]
+    with _MASTER_CONTENT_FP_LOCK:
+        _MASTER_CONTENT_FP['stamp'] = stamp
+        _MASTER_CONTENT_FP['value'] = value
+        _MASTER_CONTENT_FP['checked_at'] = time.time()
+    return value
+
+
+def _released_schedule_cache_fragment():
+    """Canonical released-schedule cutoff so an 11:00 HKT unlock rotates list caches."""
+    now_ms = int(time.time() * 1000)
+    starts = globals().get('schedule_start_ms_by_id') or {}
+    released = []
+    cutoff = 0
+    for sid, raw_ms in starts.items():
+        try:
+            start_ms = int(raw_ms or 0)
+        except (TypeError, ValueError):
+            start_ms = 0
+        if start_ms <= now_ms:
+            released.append(str(sid))
+            if start_ms > cutoff:
+                cutoff = start_ms
+    released.sort()
+    digest = hashlib.sha256(','.join(released).encode('utf-8')).hexdigest()[:12]
+    return f'rel{cutoff}_{digest}_{lr_schedule_cache_key_fragment()}'
+
+
+def _browse_list_content_key():
+    return f'{_master_content_fingerprint()}_{_released_schedule_cache_fragment()}'
+
+
+def _serve_sorted_list_page(ck, build_fn):
+    """Single-flight a missing sorted page. Sort/serialize stay off the cache locks."""
+    early = try_serve_preserialized(ck, public=True, max_age=3600)
+    if early is not None:
+        return early
+    cached = get_cached_response(ck)
+    if cached:
+        return jsonify_preserialized(cached, ck, public=True, max_age=3600, convert_images=False)
+    flight_key = 'pg_' + str(ck or '')
+    is_leader, flight_ev = _single_flight_begin(flight_key)
+    if not is_leader:
+        return _single_flight_waiter_response(ck, flight_ev)
+    t0 = time.perf_counter()
+    try:
+        early = try_serve_preserialized(ck, public=True, max_age=3600)
+        if early is not None:
+            return early
+        cached = get_cached_response(ck)
+        if cached:
+            return jsonify_preserialized(cached, ck, public=True, max_age=3600, convert_images=False)
+        return build_fn()
+    finally:
+        _LIST_REQ_TIMING.build_ms = max(0.0, (time.perf_counter() - t0) * 1000.0)
+        _single_flight_end(flight_key, flight_ev)
 
 
 _UNIT_LIST_VALID_SORTS = {
@@ -23022,6 +23256,10 @@ def _build_browse_list_performance_caches():
             wd[lc] = d2
     CHAR_BROWSE_LIST_ROW_CACHE = char_cache
     UNIT_BROWSE_LIST_ROW_CACHE = unit_cache
+    try:
+        _master_content_fingerprint()
+    except Exception as e:
+        print(f'Master content fingerprint skipped: {e}')
     _refresh_mov_auto_tier_values()
     UNIT_MECHANISM_MIDS_CACHE = mids
     UNIT_WEAPON_DEBUFF_KEYS_CACHE = wd
@@ -24198,7 +24436,7 @@ def _parse_list_sort_chain(raw, valid_sorts):
         return None
     out = []
     for part in str(raw).split(','):
-        k = str(part or '').strip()
+        k = _canonical_list_sort(part, valid_sorts, default='')
         if not k or k not in valid_sorts or k not in LIST_STAT_SORT_PRIMARY:
             continue
         if k not in out:
@@ -38975,6 +39213,7 @@ def _browse_list_panel_cp_unit(uid, stat_mode='normal'):
 
 @app.route('/api/characters')
 def list_characters():
+    _list_timing_reset()
     lc = validate_lang_code(request.args.get('lang', DEFAULT_LANG)); page = request_list_page()
     ranking_bulk = request.args.get('ranking_bulk', '').strip().lower() in ('1', 'true', 'yes')
     if ranking_bulk:
@@ -38982,8 +39221,9 @@ def list_characters():
         pp = request_list_per_page(default=50000, lo=10, hi=50000)
     else:
         pp = request_list_per_page(default=50, lo=10, hi=100)
-    sb = request.args.get('sort', 'rarity'); sd = request.args.get('dir', 'desc')
     _char_valid_sorts = {'name', 'role', 'rarity', 'Ranged', 'Melee', 'Awaken', 'Defense', 'Reaction', 'CP', 'release', 'Crit'}
+    sb = _canonical_list_sort(request.args.get('sort', 'rarity'), _char_valid_sorts)
+    sd = _canonical_list_dir(request.args.get('dir', 'desc'))
     sort_chain = _parse_list_sort_chain(request.args.get('sort_chain', ''), _char_valid_sorts)
     sort_chain_ck = ','.join(sort_chain) if sort_chain else '-'
     sq = request.args.get('q', '').strip().lower()
@@ -39026,8 +39266,9 @@ def list_characters():
     # cl45: release_ms + release_from/release_to JST day filter + sort=release.
     # cl46: top_stat highest Ranged/Melee/Awaken filter + sort=Crit (pilot Critical Rate %).
     # cl47scan: scan cache ignores sort/dir/chain; built rows are re-sorted per request.
-    ck = f"cl46_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_sp{1 if sp_list else 0}_c{1 if cond_list else 0}_{source_ck}_{lineage_ck}_{series_ck}_{skill_ck}_{ability_ck}_lop{_cbc['lineage_combine']}_sop{_cbc['series_combine']}_skop{_cbc['skill_combine']}_abop{_cbc['trait_combine']}_gs{1 if grid_skills else 0}_{sb_ck}_{rb_ck}_{release_ck}_ts{top_stat_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
-    scan_ck = f"cl47scan_{lc}_{sq}_{scope_ck}_{role_ck}_{rk}_sp{1 if sp_list else 0}_c{1 if cond_list else 0}_{source_ck}_{lineage_ck}_{series_ck}_{skill_ck}_{ability_ck}_lop{_cbc['lineage_combine']}_sop{_cbc['series_combine']}_skop{_cbc['skill_combine']}_abop{_cbc['trait_combine']}_{rb_ck}_{release_ck}_ts{top_stat_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+    content_ck = _browse_list_content_key()
+    ck = f"cl48_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_sp{1 if sp_list else 0}_c{1 if cond_list else 0}_{source_ck}_{lineage_ck}_{series_ck}_{skill_ck}_{ability_ck}_lop{_cbc['lineage_combine']}_sop{_cbc['series_combine']}_skop{_cbc['skill_combine']}_abop{_cbc['trait_combine']}_gs{1 if grid_skills else 0}_{sb_ck}_{rb_ck}_{release_ck}_ts{top_stat_ck}_{content_ck}_{npc_view_cache_key_fragment()}"
+    scan_ck = f"cl48scan_{lc}_{sq}_{scope_ck}_{role_ck}_{rk}_sp{1 if sp_list else 0}_c{1 if cond_list else 0}_{source_ck}_{lineage_ck}_{series_ck}_{skill_ck}_{ability_ck}_lop{_cbc['lineage_combine']}_sop{_cbc['series_combine']}_skop{_cbc['skill_combine']}_abop{_cbc['trait_combine']}_{rb_ck}_{release_ck}_ts{top_stat_ck}_{content_ck}_{npc_view_cache_key_fragment()}"
     # Warm gzip first — avoid rebuild when api_cache was trimmed but body cache lived.
     early = try_serve_preserialized(ck, public=True, max_age=3600)
     if early is not None:
@@ -39039,22 +39280,28 @@ def list_characters():
     if warming: return warming
     scan_hit = _list_scan_cache_get(scan_ck)
     if scan_hit is not None:
-        return _page_characters_from_scan(
-            _characters_scan_view(scan_hit, sb, sd, sort_chain, want_stat_bounds),
-            ck, page, pp, grid_skills, sp_list, lc,
+        return _serve_sorted_list_page(
+            ck,
+            lambda: _page_characters_from_scan(
+                _characters_scan_view(scan_hit, sb, sd, sort_chain, want_stat_bounds),
+                ck, page, pp, grid_skills, sp_list, lc,
+            ),
         )
     is_leader, flight_ev = _single_flight_begin(scan_ck)
     if not is_leader:
         return _single_flight_waiter_response(ck, flight_ev)
     if not _try_acquire_list_cold_build_slot():
         _single_flight_end(scan_ck, flight_ev)
-        return _gthread_warming_up_response()
+        return _gthread_warming_up_response(reason='build_limit_reached')
     try:
         scan_hit = _list_scan_cache_get(scan_ck)
         if scan_hit is not None:
-            return _page_characters_from_scan(
-                _characters_scan_view(scan_hit, sb, sd, sort_chain, want_stat_bounds),
-                ck, page, pp, grid_skills, sp_list, lc,
+            return _serve_sorted_list_page(
+                ck,
+                lambda: _page_characters_from_scan(
+                    _characters_scan_view(scan_hit, sb, sd, sort_chain, want_stat_bounds),
+                    ck, page, pp, grid_skills, sp_list, lc,
+                ),
             )
         return _list_characters_build_response(
             ck, lc, page, pp, sb, sd, sort_chain, sq, q_scope,
@@ -39240,9 +39487,11 @@ def _list_characters_build_response(
 
 @app.route('/api/units')
 def list_units():
+    _list_timing_reset()
     lc = validate_lang_code(request.args.get('lang', DEFAULT_LANG)); page = request_list_page()
-    sb = request.args.get('sort', 'rarity'); sd = request.args.get('dir', 'desc')
     _unit_valid_sorts = {'name', 'role', 'rarity', 'ATK', 'DEF', 'MOB', 'HP', 'EN', 'MOV', 'CP', 'release', 'CritAwaken', 'CritPhysical', 'CritRanged'}
+    sb = _canonical_list_sort(request.args.get('sort', 'rarity'), _unit_valid_sorts)
+    sd = _canonical_list_dir(request.args.get('dir', 'desc'))
     sort_chain = _parse_list_sort_chain(request.args.get('sort_chain', ''), _unit_valid_sorts)
     sort_chain_ck = ','.join(sort_chain) if sort_chain else '-'
     sq = request.args.get('q', '').strip().lower()
@@ -39339,8 +39588,9 @@ def list_units():
     # ul86scan: scan cache ignores sort/dir/chain; built rows are re-sorted per request.
     uskill_ck = 'usk1' if unit_skill_only else 'usk0'
     talt_ck = 'talt1' if transform_alt_only else 'talt0'
-    ck = f"ul85_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_{map_weapon_range_ck}_{mechanism_ck}_lop{_cbu['lineage_combine']}_sop{_cbu['series_combine']}_aop{_cbu['ability_combine']}_top{_cbu['terrain_combine']}_wop{_cbu['weapon_debuff_combine']}_waop{_cbu['weapon_attr_combine']}_wrop{_cbu['weapon_range_combine']}_wrnmop{_cbu['weapon_range_non_map_combine']}_mwrop{_cbu['map_weapon_range_combine']}_mop{mechanism_combine}_gs{1 if grid_skills_u else 0}_{tb_boost_ck}_{sbu_ck}_{rb_u_ck}_{esc_alt_ck}_{release_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
-    scan_ck_u = f"ul86scan_{lc}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_{map_weapon_range_ck}_{mechanism_ck}_lop{_cbu['lineage_combine']}_sop{_cbu['series_combine']}_aop{_cbu['ability_combine']}_top{_cbu['terrain_combine']}_wop{_cbu['weapon_debuff_combine']}_waop{_cbu['weapon_attr_combine']}_wrop{_cbu['weapon_range_combine']}_wrnmop{_cbu['weapon_range_non_map_combine']}_mwrop{_cbu['map_weapon_range_combine']}_mop{mechanism_combine}_{tb_boost_ck}_{rb_u_ck}_{esc_alt_ck}_{release_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+    content_ck = _browse_list_content_key()
+    ck = f"ul87_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_{map_weapon_range_ck}_{mechanism_ck}_lop{_cbu['lineage_combine']}_sop{_cbu['series_combine']}_aop{_cbu['ability_combine']}_top{_cbu['terrain_combine']}_wop{_cbu['weapon_debuff_combine']}_waop{_cbu['weapon_attr_combine']}_wrop{_cbu['weapon_range_combine']}_wrnmop{_cbu['weapon_range_non_map_combine']}_mwrop{_cbu['map_weapon_range_combine']}_mop{mechanism_combine}_gs{1 if grid_skills_u else 0}_{tb_boost_ck}_{sbu_ck}_{rb_u_ck}_{esc_alt_ck}_{release_ck}_{content_ck}_{npc_view_cache_key_fragment()}"
+    scan_ck_u = f"ul87scan_{lc}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_{map_weapon_range_ck}_{mechanism_ck}_lop{_cbu['lineage_combine']}_sop{_cbu['series_combine']}_aop{_cbu['ability_combine']}_top{_cbu['terrain_combine']}_wop{_cbu['weapon_debuff_combine']}_waop{_cbu['weapon_attr_combine']}_wrop{_cbu['weapon_range_combine']}_wrnmop{_cbu['weapon_range_non_map_combine']}_mwrop{_cbu['map_weapon_range_combine']}_mop{mechanism_combine}_{tb_boost_ck}_{rb_u_ck}_{esc_alt_ck}_{release_ck}_{content_ck}_{npc_view_cache_key_fragment()}"
     early = try_serve_preserialized(ck, public=True, max_age=3600)
     if early is not None:
         return early
@@ -39351,26 +39601,32 @@ def list_units():
     if warming: return warming
     scan_hit_u = _list_scan_cache_get(scan_ck_u)
     if scan_hit_u is not None:
-        return _page_units_from_scan(
-            _units_scan_view(
-                scan_hit_u, sb, sd, sort_chain, tb_boost, want_stat_bounds_u, lc, sq,
+        return _serve_sorted_list_page(
+            ck,
+            lambda: _page_units_from_scan(
+                _units_scan_view(
+                    scan_hit_u, sb, sd, sort_chain, tb_boost, want_stat_bounds_u, lc, sq,
+                ),
+                ck, page, pp, grid_skills_u, lc, stat_mode,
             ),
-            ck, page, pp, grid_skills_u, lc, stat_mode,
         )
     is_leader_u, flight_ev_u = _single_flight_begin(scan_ck_u)
     if not is_leader_u:
         return _single_flight_waiter_response(ck, flight_ev_u)
     if not _try_acquire_list_cold_build_slot():
         _single_flight_end(scan_ck_u, flight_ev_u)
-        return _gthread_warming_up_response()
+        return _gthread_warming_up_response(reason='build_limit_reached')
     try:
         scan_hit_u = _list_scan_cache_get(scan_ck_u)
         if scan_hit_u is not None:
-            return _page_units_from_scan(
-                _units_scan_view(
-                    scan_hit_u, sb, sd, sort_chain, tb_boost, want_stat_bounds_u, lc, sq,
+            return _serve_sorted_list_page(
+                ck,
+                lambda: _page_units_from_scan(
+                    _units_scan_view(
+                        scan_hit_u, sb, sd, sort_chain, tb_boost, want_stat_bounds_u, lc, sq,
+                    ),
+                    ck, page, pp, grid_skills_u, lc, stat_mode,
                 ),
-                ck, page, pp, grid_skills_u, lc, stat_mode,
             )
         return _list_units_cold_build(
             ck, lc, page, pp, sb, sd, sort_chain, sq, q_scope,

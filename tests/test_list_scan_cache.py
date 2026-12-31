@@ -27,17 +27,17 @@ class TestListScanCacheSource(unittest.TestCase):
         self.assertIn("def _list_scan_cache_put(", self.text)
         self.assertIn("def _page_units_from_scan(", self.text)
         self.assertIn("def _page_characters_from_scan(", self.text)
-        self.assertIn("cl47scan_", self.text)
-        self.assertIn("ul86scan_", self.text)
+        self.assertIn("cl48scan_", self.text)
+        self.assertIn("ul87scan_", self.text)
         self.assertIn("def _characters_scan_view(", self.text)
         self.assertIn("def _units_scan_view(", self.text)
 
     def test_scan_key_does_not_include_sort(self):
         char_line = next(
-            line for line in self.text.splitlines() if 'scan_ck = f"cl47scan_' in line
+            line for line in self.text.splitlines() if 'scan_ck = f"cl48scan_' in line
         )
         unit_line = next(
-            line for line in self.text.splitlines() if 'scan_ck_u = f"ul86scan_' in line
+            line for line in self.text.splitlines() if 'scan_ck_u = f"ul87scan_' in line
         )
         for line in (char_line, unit_line):
             self.assertNotIn("_{sb}_", line)
