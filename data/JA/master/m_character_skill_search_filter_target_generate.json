@@ -1249,6 +1249,54 @@
   },
   {
     "CharacterSkillTraitTypeIndex": 3,
+    "CharacterId": 1420000503,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 3,
+    "CharacterId": 1420000600,
+    "IsSp": true,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 3,
+    "CharacterId": 1420000702,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 3,
+    "CharacterId": 1420001401,
+    "IsSp": false,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 3,
+    "CharacterId": 1420002002,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 3,
+    "CharacterId": 1420002600,
+    "IsSp": false,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 3,
+    "CharacterId": 1420002601,
+    "IsSp": true,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 3,
+    "CharacterId": 1420004000,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 3,
     "CharacterId": 1430000300,
     "IsSp": true,
     "RequiredLevel": 30
@@ -1855,6 +1903,12 @@
   },
   {
     "CharacterSkillTraitTypeIndex": 4,
+    "CharacterId": 1350000500,
+    "IsSp": false,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 4,
     "CharacterId": 1370000100,
     "IsSp": false,
     "RequiredLevel": 1
@@ -1952,6 +2006,24 @@
   {
     "CharacterSkillTraitTypeIndex": 4,
     "CharacterId": 1400002603,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 4,
+    "CharacterId": 1420001901,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 4,
+    "CharacterId": 1420001902,
+    "IsSp": true,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 4,
+    "CharacterId": 1420002102,
     "IsSp": false,
     "RequiredLevel": 1
   },
@@ -2257,6 +2329,12 @@
   },
   {
     "CharacterSkillTraitTypeIndex": 5,
+    "CharacterId": 1330001100,
+    "IsSp": false,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 5,
     "CharacterId": 1330001400,
     "IsSp": true,
     "RequiredLevel": 30
@@ -2306,6 +2384,12 @@
   {
     "CharacterSkillTraitTypeIndex": 5,
     "CharacterId": 1400002101,
+    "IsSp": false,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 5,
+    "CharacterId": 1420001901,
     "IsSp": false,
     "RequiredLevel": 30
   },
@@ -2563,6 +2647,12 @@
   },
   {
     "CharacterSkillTraitTypeIndex": 6,
+    "CharacterId": 1330001100,
+    "IsSp": false,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 6,
     "CharacterId": 1330001400,
     "IsSp": true,
     "RequiredLevel": 30
@@ -2612,6 +2702,12 @@
   {
     "CharacterSkillTraitTypeIndex": 6,
     "CharacterId": 1400002101,
+    "IsSp": false,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 6,
+    "CharacterId": 1420001901,
     "IsSp": false,
     "RequiredLevel": 30
   },
@@ -3655,6 +3751,60 @@
   },
   {
     "CharacterSkillTraitTypeIndex": 7,
+    "CharacterId": 1420000102,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 7,
+    "CharacterId": 1420000503,
+    "IsSp": true,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 7,
+    "CharacterId": 1420000702,
+    "IsSp": false,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 7,
+    "CharacterId": 1420000800,
+    "IsSp": true,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 7,
+    "CharacterId": 1420001501,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 7,
+    "CharacterId": 1420001900,
+    "IsSp": false,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 7,
+    "CharacterId": 1420002300,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 7,
+    "CharacterId": 1420003700,
+    "IsSp": true,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 7,
+    "CharacterId": 1420003900,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 7,
     "CharacterId": 1430000502,
     "IsSp": false,
     "RequiredLevel": 1
@@ -4693,6 +4843,12 @@
   },
   {
     "CharacterSkillTraitTypeIndex": 8,
+    "CharacterId": 1330001100,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 8,
     "CharacterId": 1330001803,
     "IsSp": false,
     "RequiredLevel": 1
@@ -4708,6 +4864,12 @@
     "CharacterId": 1339000100,
     "IsSp": false,
     "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 8,
+    "CharacterId": 1350000500,
+    "IsSp": false,
+    "RequiredLevel": 1
   },
   {
     "CharacterSkillTraitTypeIndex": 8,
@@ -4850,6 +5012,42 @@
   {
     "CharacterSkillTraitTypeIndex": 8,
     "CharacterId": 1400002800,
+    "IsSp": true,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 8,
+    "CharacterId": 1420000100,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 8,
+    "CharacterId": 1420000800,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 8,
+    "CharacterId": 1420001401,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 8,
+    "CharacterId": 1420001900,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 8,
+    "CharacterId": 1420003800,
+    "IsSp": true,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 8,
+    "CharacterId": 1420003900,
     "IsSp": true,
     "RequiredLevel": 30
   },
@@ -5665,6 +5863,54 @@
   },
   {
     "CharacterSkillTraitTypeIndex": 9,
+    "CharacterId": 1420000102,
+    "IsSp": false,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 9,
+    "CharacterId": 1420000200,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 9,
+    "CharacterId": 1420000506,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 9,
+    "CharacterId": 1420000600,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 9,
+    "CharacterId": 1420000701,
+    "IsSp": true,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 9,
+    "CharacterId": 1420001501,
+    "IsSp": true,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 9,
+    "CharacterId": 1420002002,
+    "IsSp": true,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 9,
+    "CharacterId": 1420002102,
+    "IsSp": true,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 9,
     "CharacterId": 1430005500,
     "IsSp": false,
     "RequiredLevel": 1
@@ -6074,6 +6320,48 @@
   {
     "CharacterSkillTraitTypeIndex": 10,
     "CharacterId": 1400001900,
+    "IsSp": true,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 10,
+    "CharacterId": 1420001400,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 10,
+    "CharacterId": 1420001901,
+    "IsSp": false,
+    "RequiredLevel": 60
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 10,
+    "CharacterId": 1420001902,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 10,
+    "CharacterId": 1420002201,
+    "IsSp": true,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 10,
+    "CharacterId": 1420002300,
+    "IsSp": true,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 10,
+    "CharacterId": 1420003700,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 10,
+    "CharacterId": 1420004000,
     "IsSp": true,
     "RequiredLevel": 30
   },
@@ -6613,6 +6901,12 @@
   },
   {
     "CharacterSkillTraitTypeIndex": 12,
+    "CharacterId": 1350000500,
+    "IsSp": false,
+    "RequiredLevel": 60
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 12,
     "CharacterId": 1370001900,
     "IsSp": false,
     "RequiredLevel": 1
@@ -6658,6 +6952,12 @@
     "CharacterId": 1400003401,
     "IsSp": true,
     "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 12,
+    "CharacterId": 1420002201,
+    "IsSp": false,
+    "RequiredLevel": 1
   },
   {
     "CharacterSkillTraitTypeIndex": 12,
@@ -7213,6 +7513,12 @@
   },
   {
     "CharacterSkillTraitTypeIndex": 13,
+    "CharacterId": 1420002601,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 13,
     "CharacterId": 1430000300,
     "IsSp": false,
     "RequiredLevel": 1
@@ -7759,6 +8065,24 @@
   },
   {
     "CharacterSkillTraitTypeIndex": 14,
+    "CharacterId": 1420000102,
+    "IsSp": false,
+    "RequiredLevel": 60
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 14,
+    "CharacterId": 1420000200,
+    "IsSp": true,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 14,
+    "CharacterId": 1420000506,
+    "IsSp": false,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 14,
     "CharacterId": 1430000109,
     "IsSp": false,
     "RequiredLevel": 60
@@ -8164,6 +8488,24 @@
     "CharacterId": 1400002400,
     "IsSp": true,
     "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 15,
+    "CharacterId": 1420000102,
+    "IsSp": false,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 15,
+    "CharacterId": 1420001901,
+    "IsSp": false,
+    "RequiredLevel": 60
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 15,
+    "CharacterId": 1420003800,
+    "IsSp": false,
+    "RequiredLevel": 1
   },
   {
     "CharacterSkillTraitTypeIndex": 15,
@@ -8737,6 +9079,24 @@
   },
   {
     "CharacterSkillTraitTypeIndex": 17,
+    "CharacterId": 1420000701,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 17,
+    "CharacterId": 1420001400,
+    "IsSp": true,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 17,
+    "CharacterId": 1420002600,
+    "IsSp": false,
+    "RequiredLevel": 1
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 17,
     "CharacterId": 1430000105,
     "IsSp": false,
     "RequiredLevel": 1
@@ -8960,6 +9320,12 @@
   {
     "CharacterSkillTraitTypeIndex": 25,
     "CharacterId": 1400002002,
+    "IsSp": true,
+    "RequiredLevel": 30
+  },
+  {
+    "CharacterSkillTraitTypeIndex": 25,
+    "CharacterId": 1420000100,
     "IsSp": true,
     "RequiredLevel": 30
   },

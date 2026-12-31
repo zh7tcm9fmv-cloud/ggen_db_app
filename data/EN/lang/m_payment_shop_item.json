@@ -448,6 +448,46 @@
     "value": "[Domination Launch Celebration] Diamond Value Pack"
   },
   {
+    "id": 190122612500100001,
+    "value": "Series Clear Reward Pack (G-Reco)"
+  },
+  {
+    "id": 190122612500200001,
+    "value": "Eternal Lucky Bag 2027 [Silver]"
+  },
+  {
+    "id": 190122612500300001,
+    "value": "Eternal Lucky Bag 2027 [Gold]"
+  },
+  {
+    "id": 190122612500400001,
+    "value": "[New Year 2027] Diamond Pack A"
+  },
+  {
+    "id": 190122612500500001,
+    "value": "[New Year 2027] Diamond Pack B"
+  },
+  {
+    "id": 190122612500600001,
+    "value": "[New Year 2027] Diamond Pack C"
+  },
+  {
+    "id": 190122612500700001,
+    "value": "[Web Store-Limited] [New Year 2027] Value Pack w/ Ticket (Set A)"
+  },
+  {
+    "id": 190122612500800001,
+    "value": "[Web Store-Limited] [New Year 2027] Value Pack w/ Ticket (Set B)"
+  },
+  {
+    "id": 190122612500900001,
+    "value": "[Web Store-Limited] [New Year 2027] Value Pack w/ Ticket (Set C)"
+  },
+  {
+    "id": 190122612501000001,
+    "value": "[Web Store-Limited] [New Year 2027] Unit Assembly Ticket Gift"
+  },
+  {
     "id": 190152510500100001,
     "value": "Eternal Pass"
   },
@@ -792,6 +832,118 @@
     "value": "Diamond x500"
   },
   {
+    "id": 190162612500100001,
+    "value": "Unit Upgrade DataSSR x50 / Character Upgrade Data SSR x50 / Supporter Upgrade Data SSR x50"
+  },
+  {
+    "id": 190162612500200001,
+    "value": "AP Pack x5 / Capital x100,000"
+  },
+  {
+    "id": 190162612500300001,
+    "value": "SSR Unit Limit Break Material x1"
+  },
+  {
+    "id": 190162612500400001,
+    "value": "Diamond x500"
+  },
+  {
+    "id": 190162612500500001,
+    "value": "Weapon Upgrade Parts UR x2"
+  },
+  {
+    "id": 190162612500600001,
+    "value": "Unit Upgrade DataSSR x200 / Character Upgrade Data SSR x200 / Supporter Upgrade Data SSR x200"
+  },
+  {
+    "id": 190162612500700001,
+    "value": "Diamond x1,000 / Gift Medal x1"
+  },
+  {
+    "id": 190162612500800001,
+    "value": "Weapon Upgrade Parts UR x4"
+  },
+  {
+    "id": 190162612500900001,
+    "value": "AP Pack x10 / Capital x300,000"
+  },
+  {
+    "id": 190162612501000001,
+    "value": "Diamond x1,000"
+  },
+  {
+    "id": 190162612501100001,
+    "value": "SP Conversion Chips x50"
+  },
+  {
+    "id": 190162612501200001,
+    "value": "SP Conversion Chips x50"
+  },
+  {
+    "id": 190162612501300001,
+    "value": "Diamond x1,000"
+  },
+  {
+    "id": 190162612501400001,
+    "value": "Diamond x500"
+  },
+  {
+    "id": 190162612501500001,
+    "value": "Diamond x500"
+  },
+  {
+    "id": 190162612501600001,
+    "value": "Diamond x500"
+  },
+  {
+    "id": 190162612501700001,
+    "value": "Diamond x500"
+  },
+  {
+    "id": 190162612501800001,
+    "value": "Diamond x500"
+  },
+  {
+    "id": 190162612501900001,
+    "value": "Diamond x500"
+  },
+  {
+    "id": 190162612502000001,
+    "value": "Diamond x500"
+  },
+  {
+    "id": 190162612502100001,
+    "value": "Diamond x500"
+  },
+  {
+    "id": 190162612502200001,
+    "value": "Diamond x500"
+  },
+  {
+    "id": 190162612502300001,
+    "value": "Diamond x500"
+  },
+  {
+    "id": 190162612502400001,
+    "value": "Diamond x500"
+  },
+  {
+    "id": 190162612502500001,
+    "value": "Diamond x500"
+  },
+  {
+    "id": 190162612502600001,
+    "value": "Diamond x500"
+  },
+  {
+    "id": 190162612502700001,
+    "value": "Diamond x500"
+  },
+  {
+    "id": 190162612502800001,
+    "value": "Diamond x500"
+  },
+  {
     "id": 190210000000100001,
     "value": "Diamond x140"
   },
@@ -1110,6 +1262,30 @@
   {
     "id": 190222612300100001,
     "value": "[1-Time Only]\nDiamond Value Pack!\n\n[Pack Contents]\n- Diamond x600\n- Unit Upgrade Data SSR x5\n- Character Upgrade Data SSR x5\n- Supporter Upgrade Data SSR x5"
+  },
+  {
+    "id": 190222612500100001,
+    "value": "[1 Time Only] Pack containing Diamond x430, SSR Unit Limit Break Material x1, AP Pack x1, Development Material (G-Reco) x100, Unit Upgrade Data SSR x10, Character Upgrade Data SSR x10, and Supporter Upgrade Data SSR x10."
+  },
+  {
+    "id": 190222612500200001,
+    "value": "[1-Time Only]\nEternal Lucky Bag!\n\n[Pack Contents]\n- Diamond x3,000\n- [Lucky Bag 2027] [Domination support] 1 SSR or Higher Supporter Guaranteed Unit Assembly Ticket x1\n- SSR Supporter Limit Break Material x1\n- Supporter Upgrade Data SSR x100"
+  },
+  {
+    "id": 190222612500300001,
+    "value": "[1-Time Only]\nEternal Lucky Bag!\n\n[Pack Contents]\n- Diamond x10,000\n- [Lucky Bag 2027] 1 UR Unit Guaranteed 5-Pull Unit Assembly Ticket x1\n- Unit Upgrade Data SSR x200\n- Character Upgrade Data SSR x200\n- Supporter Upgrade Data SSR x200"
+  },
+  {
+    "id": 190222612500400001,
+    "value": "[1-Time Only]\nDiamond Value Pack!\n\n[Pack Contents]\n- Diamond x600\n- AP Pack x1"
+  },
+  {
+    "id": 190222612500500001,
+    "value": "[1-Time Only]\nDiamond Value Pack!\n\n[Pack Contents]\n- Diamond x4,000\n- AP Pack x5"
+  },
+  {
+    "id": 190222612500600001,
+    "value": "[1-Time Only]\nDiamond Value Pack!\n\n[Pack Contents]\n- Diamond x13,400\n- AP Pack x10\n- [Limited-Time] Featured Unit Assembly Ticket (12/31/2026 JST) x1"
   },
   {
     "id": 190252510500100001,

@@ -142,5 +142,11 @@
     "WeaponAttributeTypes": "1,2",
     "AttackAttributeTypes": "1",
     "WeaponTypes": ""
+  },
+  {
+    "Id": 25,
+    "WeaponAttributeTypes": "",
+    "AttackAttributeTypes": "",
+    "WeaponTypes": "Ex"
   }
 ]

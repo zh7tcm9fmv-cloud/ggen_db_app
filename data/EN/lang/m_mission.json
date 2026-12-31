@@ -2768,6 +2768,10 @@
     "value": "Clear EXPERT No.31 Gold/Veteran with 10 surviving units."
   },
   {
+    "id": 180100200010103401,
+    "value": "Clear EXPERT No.34 Reconguista in G with 10 surviving units."
+  },
+  {
     "id": 180100200010200101,
     "value": "Clear EXPERT No.1 U.C. Series with only units with the Zeon tag."
   },
@@ -2810,6 +2814,22 @@
   {
     "id": 180100200010202501,
     "value": "Clear EXPERT No.24: Gundam/Gundam Pilot with only units of SR rarity."
+  },
+  {
+    "id": 180100200010203401,
+    "value": "Clear EXPERT No.34: Reconguista in G with only units with the Amerian tag."
+  },
+  {
+    "id": 180100200010403201,
+    "value": "Clear EXPERT No.32 Alternative Series 2 with only SSR and Below units/Ultimate units."
+  },
+  {
+    "id": 180100200010403301,
+    "value": "Clear EXPERT No.33 U.C. Series 2 with only SSR and Below units/Ultimate units."
+  },
+  {
+    "id": 180100200010403401,
+    "value": "Clear EXPERT No.34 Reconguista in G with only SSR and Below units/Ultimate units."
   },
   {
     "id": 180100250110011101,
@@ -14692,6 +14712,262 @@
     "value": "Obtain a total of 30 Battle Scores."
   },
   {
+    "id": 180100261250010101,
+    "value": "Complete all missions for Step 1."
+  },
+  {
+    "id": 180100261250010102,
+    "value": "Clear any event stage 5 times. (Exc. Tactical Training / Instructor's Challenge)"
+  },
+  {
+    "id": 180100261250010103,
+    "value": "Upgrade 3 weapons."
+  },
+  {
+    "id": 180100261250010104,
+    "value": "Develop 10 units."
+  },
+  {
+    "id": 180100261250010105,
+    "value": "Clear any Main Stage 10 times."
+  },
+  {
+    "id": 180100261250010201,
+    "value": "Complete all missions for Step 2."
+  },
+  {
+    "id": 180100261250010202,
+    "value": "Raise SSR G-Self Atmospheric Pack's limit breaks to 1."
+  },
+  {
+    "id": 180100261250010203,
+    "value": "Develop SSR units 1 time."
+  },
+  {
+    "id": 180100261250010204,
+    "value": "Upgrade 5 weapons."
+  },
+  {
+    "id": 180100261250010205,
+    "value": "Clear any Main Stage 20 times."
+  },
+  {
+    "id": 180100261250010301,
+    "value": "Complete all missions for Step 3."
+  },
+  {
+    "id": 180100261250010302,
+    "value": "Raise SSR G-Self Atmospheric Pack's limit breaks to 2."
+  },
+  {
+    "id": 180100261250010303,
+    "value": "Clear a secret battle 1 time(s) on any Main Stage (skips excluded)."
+  },
+  {
+    "id": 180100261250010304,
+    "value": "Develop 20 units."
+  },
+  {
+    "id": 180100261250010305,
+    "value": "Clear any Main Stage 30 times."
+  },
+  {
+    "id": 180100261250010401,
+    "value": "Complete all missions for Step 4."
+  },
+  {
+    "id": 180100261250010402,
+    "value": "Raise SSR G-Self Atmospheric Pack's limit breaks to 3."
+  },
+  {
+    "id": 180100261250010403,
+    "value": "Develop SSR units 3 time."
+  },
+  {
+    "id": 180100261250010404,
+    "value": "Purchase an item 3 time(s) in any shop."
+  },
+  {
+    "id": 180100261250010405,
+    "value": "Clear any Main Stage 40 times."
+  },
+  {
+    "id": 180100261250010501,
+    "value": "Complete all missions for Step 5."
+  },
+  {
+    "id": 180100261250010502,
+    "value": "Reach SSR G-Self Atmospheric Pack level 90 or higher."
+  },
+  {
+    "id": 180100261250010503,
+    "value": "Clear any event stage 20 times. (Exc. Tactical Training / Instructor's Challenge)"
+  },
+  {
+    "id": 180100261250010504,
+    "value": "Make an enemy capture 15 times."
+  },
+  {
+    "id": 180100261250010505,
+    "value": "Clear any Main Stage 50 times."
+  },
+  {
+    "id": 180100261250010601,
+    "value": "Complete all missions for Step 6."
+  },
+  {
+    "id": 180100261250010602,
+    "value": "Capture a unit from \"Reconguista in G\" series 5 time(s)."
+  },
+  {
+    "id": 180100261250010603,
+    "value": "Scout 3 times."
+  },
+  {
+    "id": 180100261250010604,
+    "value": "Develop SR units from the \"Reconguista in G\" series 1 time."
+  },
+  {
+    "id": 180100261250010605,
+    "value": "Develop SSR units from the \"Reconguista in G\" series 1 time."
+  },
+  {
+    "id": 180100261250010701,
+    "value": "Complete all missions for Step 7."
+  },
+  {
+    "id": 180100261250010702,
+    "value": "Clear Hard stage 4 of the \"Reconguista in G\" series."
+  },
+  {
+    "id": 180100261250010703,
+    "value": "Capture a unit from \"Reconguista in G\" series 15 time(s)."
+  },
+  {
+    "id": 180100261250010704,
+    "value": "Develop SSR units from the \"Reconguista in G\" series 5 times."
+  },
+  {
+    "id": 180100261250010705,
+    "value": "Develop SSR G-Self Perfect Pack."
+  },
+  {
+    "id": 180100261250020001,
+    "value": "Clear all main stages (excl. HARD difficulty) from the series \"Reconguista in G.\""
+  },
+  {
+    "id": 180100261250020002,
+    "value": "Clear all main stages (excl. HARD difficulty) from the series \"Reconguista in G\" with a Battle Score of <sprite name=\"UI_Stage_Icon_BattleValuation_Normal_Enable\"><sprite name=\"UI_Stage_Icon_BattleValuation_Normal_Enable\"><sprite name=\"UI_Stage_Icon_BattleValuation_Normal_Enable\">."
+  },
+  {
+    "id": 180100261250041101,
+    "value": "Clear the Fierce Enemy Assault: \"Montero\" stage on NORMAL difficulty or higher 1 time(s)."
+  },
+  {
+    "id": 180100261250041102,
+    "value": "Clear the Fierce Enemy Assault: \"Montero\" stage on NORMAL difficulty or higher 3 time(s)."
+  },
+  {
+    "id": 180100261250041103,
+    "value": "Clear the Fierce Enemy Assault: \"Montero\" stage on NORMAL difficulty or higher 5 time(s)."
+  },
+  {
+    "id": 180100261250041201,
+    "value": "Clear the Fierce Enemy Assault: \"Montero\" stage on HARD difficulty or higher 5 time(s)."
+  },
+  {
+    "id": 180100261250041301,
+    "value": "Clear the Fierce Enemy Assault: \"Montero\" stage on EXPERT difficulty or higher 5 time(s)."
+  },
+  {
+    "id": 180100261250041302,
+    "value": "Clear the Fierce Enemy Assault: \"Montero\" stage on EXPERT difficulty or higher 20 time(s)."
+  },
+  {
+    "id": 180100261250041303,
+    "value": "Clear the Fierce Enemy Assault: \"Montero\" stage on EXPERT difficulty or higher 30 time(s)."
+  },
+  {
+    "id": 180100261250041304,
+    "value": "Clear the Fierce Enemy Assault: \"Montero\" stage on EXPERT difficulty or higher 35 time(s)."
+  },
+  {
+    "id": 180100261250041305,
+    "value": "Clear the Fierce Enemy Assault: \"Montero\" stage on EXPERT difficulty or higher 40 time(s)."
+  },
+  {
+    "id": 180100261250041401,
+    "value": "Clear the Fierce Enemy Assault: \"Montero\" stage on NORMAL difficulty or higher 10 time(s)."
+  },
+  {
+    "id": 180100261250041501,
+    "value": "Clear the Fierce Enemy Assault: \"Montero\" stage on HARD difficulty or higher 10 time(s)."
+  },
+  {
+    "id": 180100261250041601,
+    "value": "Clear the Fierce Enemy Assault: \"Montero\" stage on EXPERT difficulty or higher 15 time(s)."
+  },
+  {
+    "id": 180100261250041701,
+    "value": "Clear the Fierce Enemy Assault: \"Montero\" stage on EXPERT difficulty or higher 10 time(s)."
+  },
+  {
+    "id": 180100261250041801,
+    "value": "Clear the Fierce Enemy Assault: \"Montero\" stage on EXPERT difficulty or higher 25 time(s)."
+  },
+  {
+    "id": 180100261250080001,
+    "value": "Reach Request Rank 2 for Bellri Zenam."
+  },
+  {
+    "id": 180100261250080002,
+    "value": "Reach Request Rank 3 for Bellri Zenam."
+  },
+  {
+    "id": 180100261250080003,
+    "value": "Reach Request Rank 4 for Bellri Zenam."
+  },
+  {
+    "id": 180100261250080004,
+    "value": "Reach Request Rank 5 for Bellri Zenam."
+  },
+  {
+    "id": 180100261250080005,
+    "value": "Reach Request Rank 2 for Mask."
+  },
+  {
+    "id": 180100261250080006,
+    "value": "Reach Request Rank 3 for Mask."
+  },
+  {
+    "id": 180100261250080007,
+    "value": "Reach Request Rank 4 for Mask."
+  },
+  {
+    "id": 180100261250080008,
+    "value": "Reach Request Rank 5 for Mask."
+  },
+  {
+    "id": 180100261250080009,
+    "value": "Reach Request Rank 2 for Aida Surugan."
+  },
+  {
+    "id": 180100261250080010,
+    "value": "Reach Request Rank 3 for Aida Surugan."
+  },
+  {
+    "id": 180100261250080011,
+    "value": "Reach Request Rank 4 for Aida Surugan."
+  },
+  {
+    "id": 180100261250080012,
+    "value": "Reach Request Rank 5 for Aida Surugan."
+  },
+  {
+    "id": 180100261250090001,
+    "value": "Get all Development Diagrams from series \"Reconguista in G\" to one hundred percent."
+  },
+  {
     "id": 180100300010200101,
     "value": "Clear Challenge Main Stage Mobile Suit Gundam HARD STAGE 1 with only units with the EFSF (U.C.) tag. (incl. Secret Battle)"
   },
@@ -15193,6 +15469,18 @@
   },
   {
     "id": 180200200010003301,
+    "value": ""
+  },
+  {
+    "id": 180200200010103401,
+    "value": ""
+  },
+  {
+    "id": 180200200010203401,
+    "value": ""
+  },
+  {
+    "id": 180200200010403401,
     "value": ""
   }
 ]

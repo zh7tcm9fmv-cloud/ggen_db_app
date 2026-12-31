@@ -11,5 +11,18 @@
     "TargetTraitConditionSetId": 0,
     "TargetWeaponConditionId": 0,
     "OverrideTraitActionTimingTypeIndex": 0
+  },
+  {
+    "Id": 14200005060101,
+    "CharacterSubSkillId": 142000050601,
+    "NameLanguageId": 142214200005060101,
+    "DescriptionLanguageId": 142314200005060101,
+    "BuffIconImageName": "trait_10090101",
+    "TraitTypeIndex": 2,
+    "TraitValue": 10,
+    "BuffLabelColorTypeIndex": 3,
+    "TargetTraitConditionSetId": 0,
+    "TargetWeaponConditionId": 0,
+    "OverrideTraitActionTimingTypeIndex": 0
   }
 ]

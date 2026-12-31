@@ -217,6 +217,12 @@
   },
   {
     "SupporterActiveSkillTraitTypeIndex": 3,
+    "SupporterId": 1300000850,
+    "RequiredLevel": 1,
+    "ScheduleId": 2612509901
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 3,
     "SupporterId": 1305000350,
     "RequiredLevel": 1,
     "ScheduleId": 2602209901
@@ -274,6 +280,12 @@
     "SupporterId": 1400000150,
     "RequiredLevel": 1,
     "ScheduleId": 2602409901
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 3,
+    "SupporterId": 1420000350,
+    "RequiredLevel": 1,
+    "ScheduleId": 2612509901
   },
   {
     "SupporterActiveSkillTraitTypeIndex": 3,
@@ -550,6 +562,12 @@
     "SupporterId": 1400000250,
     "RequiredLevel": 1,
     "ScheduleId": 2602409901
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 4,
+    "SupporterId": 1420000250,
+    "RequiredLevel": 1,
+    "ScheduleId": 2612509901
   },
   {
     "SupporterActiveSkillTraitTypeIndex": 4,
@@ -997,6 +1015,12 @@
   },
   {
     "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1300000850,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612509901
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
     "SupporterId": 1305000150,
     "RequiredLevel": 45,
     "ScheduleId": 2612309902
@@ -1099,6 +1123,18 @@
   },
   {
     "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1420000250,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612509901
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
+    "SupporterId": 1420000350,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612509901
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 6,
     "SupporterId": 1430000150,
     "RequiredLevel": 45,
     "ScheduleId": 2612309902
@@ -1119,7 +1155,7 @@
     "SupporterActiveSkillTraitTypeIndex": 6,
     "SupporterId": 1430000450,
     "RequiredLevel": 45,
-    "ScheduleId": 2612309902
+    "ScheduleId": 2601209901
   },
   {
     "SupporterActiveSkillTraitTypeIndex": 6,
@@ -1216,5 +1252,23 @@
     "SupporterId": 1370000550,
     "RequiredLevel": 1,
     "ScheduleId": 2603609901
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 8,
+    "SupporterId": 1420000150,
+    "RequiredLevel": 1,
+    "ScheduleId": 2612509901
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 9,
+    "SupporterId": 1420000150,
+    "RequiredLevel": 1,
+    "ScheduleId": 2612509901
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 11,
+    "SupporterId": 1420000150,
+    "RequiredLevel": 45,
+    "ScheduleId": 2612509901
   }
 ]

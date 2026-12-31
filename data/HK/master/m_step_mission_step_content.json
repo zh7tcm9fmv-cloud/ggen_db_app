@@ -208,5 +208,215 @@
     "SortOrder": 5,
     "MissionId": 260950010705,
     "TransitionId": 21000000000000
+  },
+  {
+    "StepMissionStepId": 2612500101,
+    "SortOrder": 1,
+    "MissionId": 261250010101,
+    "TransitionId": 0
+  },
+  {
+    "StepMissionStepId": 2612500101,
+    "SortOrder": 2,
+    "MissionId": 261250010102,
+    "TransitionId": 29000000000001
+  },
+  {
+    "StepMissionStepId": 2612500101,
+    "SortOrder": 3,
+    "MissionId": 261250010103,
+    "TransitionId": 15000000000000
+  },
+  {
+    "StepMissionStepId": 2612500101,
+    "SortOrder": 4,
+    "MissionId": 261250010104,
+    "TransitionId": 23000000000000
+  },
+  {
+    "StepMissionStepId": 2612500101,
+    "SortOrder": 5,
+    "MissionId": 261250010105,
+    "TransitionId": 19000000000000
+  },
+  {
+    "StepMissionStepId": 2612500102,
+    "SortOrder": 1,
+    "MissionId": 261250010201,
+    "TransitionId": 0
+  },
+  {
+    "StepMissionStepId": 2612500102,
+    "SortOrder": 2,
+    "MissionId": 261250010202,
+    "TransitionId": 15000000000000
+  },
+  {
+    "StepMissionStepId": 2612500102,
+    "SortOrder": 3,
+    "MissionId": 261250010203,
+    "TransitionId": 23000000000000
+  },
+  {
+    "StepMissionStepId": 2612500102,
+    "SortOrder": 4,
+    "MissionId": 261250010204,
+    "TransitionId": 15000000000000
+  },
+  {
+    "StepMissionStepId": 2612500102,
+    "SortOrder": 5,
+    "MissionId": 261250010205,
+    "TransitionId": 19000000000000
+  },
+  {
+    "StepMissionStepId": 2612500103,
+    "SortOrder": 1,
+    "MissionId": 261250010301,
+    "TransitionId": 0
+  },
+  {
+    "StepMissionStepId": 2612500103,
+    "SortOrder": 2,
+    "MissionId": 261250010302,
+    "TransitionId": 15000000000000
+  },
+  {
+    "StepMissionStepId": 2612500103,
+    "SortOrder": 3,
+    "MissionId": 261250010303,
+    "TransitionId": 19000000000000
+  },
+  {
+    "StepMissionStepId": 2612500103,
+    "SortOrder": 4,
+    "MissionId": 261250010304,
+    "TransitionId": 23000000000000
+  },
+  {
+    "StepMissionStepId": 2612500103,
+    "SortOrder": 5,
+    "MissionId": 261250010305,
+    "TransitionId": 19000000000000
+  },
+  {
+    "StepMissionStepId": 2612500104,
+    "SortOrder": 1,
+    "MissionId": 261250010401,
+    "TransitionId": 0
+  },
+  {
+    "StepMissionStepId": 2612500104,
+    "SortOrder": 2,
+    "MissionId": 261250010402,
+    "TransitionId": 15000000000000
+  },
+  {
+    "StepMissionStepId": 2612500104,
+    "SortOrder": 3,
+    "MissionId": 261250010403,
+    "TransitionId": 23000000000000
+  },
+  {
+    "StepMissionStepId": 2612500104,
+    "SortOrder": 4,
+    "MissionId": 261250010404,
+    "TransitionId": 31000000000000
+  },
+  {
+    "StepMissionStepId": 2612500104,
+    "SortOrder": 5,
+    "MissionId": 261250010405,
+    "TransitionId": 19000000000000
+  },
+  {
+    "StepMissionStepId": 2612500105,
+    "SortOrder": 1,
+    "MissionId": 261250010501,
+    "TransitionId": 0
+  },
+  {
+    "StepMissionStepId": 2612500105,
+    "SortOrder": 2,
+    "MissionId": 261250010502,
+    "TransitionId": 15000000000000
+  },
+  {
+    "StepMissionStepId": 2612500105,
+    "SortOrder": 3,
+    "MissionId": 261250010503,
+    "TransitionId": 29000000000001
+  },
+  {
+    "StepMissionStepId": 2612500105,
+    "SortOrder": 4,
+    "MissionId": 261250010504,
+    "TransitionId": 19000000000000
+  },
+  {
+    "StepMissionStepId": 2612500105,
+    "SortOrder": 5,
+    "MissionId": 261250010505,
+    "TransitionId": 19000000000000
+  },
+  {
+    "StepMissionStepId": 2612500106,
+    "SortOrder": 1,
+    "MissionId": 261250010601,
+    "TransitionId": 0
+  },
+  {
+    "StepMissionStepId": 2612500106,
+    "SortOrder": 2,
+    "MissionId": 261250010602,
+    "TransitionId": 19000000004200
+  },
+  {
+    "StepMissionStepId": 2612500106,
+    "SortOrder": 3,
+    "MissionId": 261250010603,
+    "TransitionId": 18000000000000
+  },
+  {
+    "StepMissionStepId": 2612500106,
+    "SortOrder": 4,
+    "MissionId": 261250010604,
+    "TransitionId": 39000000004200
+  },
+  {
+    "StepMissionStepId": 2612500106,
+    "SortOrder": 5,
+    "MissionId": 261250010605,
+    "TransitionId": 39000000004200
+  },
+  {
+    "StepMissionStepId": 2612500107,
+    "SortOrder": 1,
+    "MissionId": 261250010701,
+    "TransitionId": 0
+  },
+  {
+    "StepMissionStepId": 2612500107,
+    "SortOrder": 2,
+    "MissionId": 261250010702,
+    "TransitionId": 19000000004200
+  },
+  {
+    "StepMissionStepId": 2612500107,
+    "SortOrder": 3,
+    "MissionId": 261250010703,
+    "TransitionId": 19000000004200
+  },
+  {
+    "StepMissionStepId": 2612500107,
+    "SortOrder": 4,
+    "MissionId": 261250010704,
+    "TransitionId": 39000000004200
+  },
+  {
+    "StepMissionStepId": 2612500107,
+    "SortOrder": 5,
+    "MissionId": 261250010705,
+    "TransitionId": 39000000004200
   }
 ]

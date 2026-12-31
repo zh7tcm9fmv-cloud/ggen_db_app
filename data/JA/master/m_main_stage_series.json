@@ -216,6 +216,18 @@
     "GuestStageStatusBuffId": 0
   },
   {
+    "Id": 4200,
+    "ScenarioStageSeriesId": 4200,
+    "ScheduleId": 2612501801,
+    "ReleaseConditionStageId": 17502002,
+    "SeriesClearRewardSetId": 291420001000,
+    "CompleteRewardSetId": 291420002000,
+    "ReleaseRewardSetId": 291420003000,
+    "SeriesGroupFormationStageStatusBuffId": 10001,
+    "FreeGroupFormationStageStatusBuffId": 0,
+    "GuestStageStatusBuffId": 0
+  },
+  {
     "Id": 4300,
     "ScenarioStageSeriesId": 4300,
     "ScheduleId": 0,

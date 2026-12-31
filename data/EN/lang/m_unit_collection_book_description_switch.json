@@ -86,5 +86,21 @@
   {
     "id": 110200001376000900,
     "value": "A GN-X II modified for close-quarters combat.\nA large GN Buster Sword is attached to its left shoulder hardpoint.\nThe GN Buster Sword's blade can generate a GN Field to be used as a shield, greatly improving the unit's offensive and defensive capabilities in close-quarters combat.\nThis model was used in the battle at the missile base in Africa, where it fought against the anti-UN allied Gundam Astraea Type-F2."
+  },
+  {
+    "id": 110200001420003800,
+    "value": "A mobile armor developed at the G-IT Laboratory.\nIt doubles as a unit for long-range cruising and external armor for the assault mobile suit Dahack.\nIt was piloted by Klim Nick after being transported aboard the Crescent Ship and handed over to the Amerian Army."
+  },
+  {
+    "id": 110200001420003900,
+    "value": "A mobile suit that serves as the core unit for the Dharma.\nThe Dharma is merely external armor for the Dahack, which was designed to operate the Dharma during combat.\nIts loadout excels in close combat and includes four Armed Arms and Plunders that absorb beam energy."
+  },
+  {
+    "id": 110200001420006560,
+    "value": "One of the G-Type mobile suits built using the records passed down to the Rayhunton family from the space colony nation on the far side of the moon, Towasanga.\nG-System is a general term for high-performance units manufactured based on the G-Series of Rose of Hermes's blueprints.\nAs a legacy from the Universal Century, the exact outlook of the mobile suit remains unknown.\nThe photon armor is incorporated with photon batteries that supply energy to the frame.\nThe unit has a light-emitting exterior and automatically converts the unit's color depending on the backpack equipped onto it.\nThe machine is equipped with the Atmospheric Pack, which enables high-power flight in the atmosphere.\nIn addition, to find the descendants of the Rayhunton family before descending to Earth, the developers implemented the Rayhunton Code, a biometric authentication necessary for activation of the unit.\nAs a result, only those from the Rayhunton lineage can operate the unit with the exception of Raraiya Akuparl, the original pilot."
+  },
+  {
+    "id": 110200001420006660,
+    "value": "A backpack developed in secret at the Amerian Army's Caribbean Marine Laboratory to serve as a general-use booster for G-Series mobile suits in the coming space war.\nIts formal designation is BPAM-02.\nIt was supposed to undergo operational testing with the G-Arcane, a G-Series prototype mobile suit.\nHowever, it was equipped by the G-Self that was seized by Captain Cahill of the Pirate Corps just before the planned tests.\nIt demonstrated impressive performance and was deployed in the operation to steal photon batteries."
   }
 ]

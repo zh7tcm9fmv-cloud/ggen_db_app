@@ -2192,6 +2192,14 @@
     "IsLimitedTime": false
   },
   {
+    "Id": 11330007010,
+    "RewardTypeIndex": 3,
+    "RewardTargetId": 1330007010,
+    "LimitBreakStep": 0,
+    "Level": 1,
+    "IsLimitedTime": false
+  },
+  {
     "Id": 11336000150,
     "RewardTypeIndex": 3,
     "RewardTargetId": 1336000150,
@@ -2214,6 +2222,14 @@
     "LimitBreakStep": 0,
     "Level": 1,
     "IsLimitedTime": false
+  },
+  {
+    "Id": 11350000550,
+    "RewardTypeIndex": 3,
+    "RewardTargetId": 1350000550,
+    "LimitBreakStep": 0,
+    "Level": 1,
+    "IsLimitedTime": true
   },
   {
     "Id": 11370000150,
@@ -2664,6 +2680,14 @@
     "IsLimitedTime": false
   },
   {
+    "Id": 11420000850,
+    "RewardTypeIndex": 3,
+    "RewardTargetId": 1420000850,
+    "LimitBreakStep": 0,
+    "Level": 1,
+    "IsLimitedTime": true
+  },
+  {
     "Id": 11420001810,
     "RewardTypeIndex": 3,
     "RewardTargetId": 1420001810,
@@ -2675,6 +2699,46 @@
     "Id": 11420001910,
     "RewardTypeIndex": 3,
     "RewardTargetId": 1420001910,
+    "LimitBreakStep": 0,
+    "Level": 1,
+    "IsLimitedTime": false
+  },
+  {
+    "Id": 11420002010,
+    "RewardTypeIndex": 3,
+    "RewardTargetId": 1420002010,
+    "LimitBreakStep": 0,
+    "Level": 1,
+    "IsLimitedTime": false
+  },
+  {
+    "Id": 11420002250,
+    "RewardTypeIndex": 3,
+    "RewardTargetId": 1420002250,
+    "LimitBreakStep": 0,
+    "Level": 1,
+    "IsLimitedTime": false
+  },
+  {
+    "Id": 11420002710,
+    "RewardTypeIndex": 3,
+    "RewardTargetId": 1420002710,
+    "LimitBreakStep": 0,
+    "Level": 1,
+    "IsLimitedTime": false
+  },
+  {
+    "Id": 11420003610,
+    "RewardTypeIndex": 3,
+    "RewardTargetId": 1420003610,
+    "LimitBreakStep": 0,
+    "Level": 1,
+    "IsLimitedTime": false
+  },
+  {
+    "Id": 11420004610,
+    "RewardTypeIndex": 3,
+    "RewardTargetId": 1420004610,
     "LimitBreakStep": 0,
     "Level": 1,
     "IsLimitedTime": false
@@ -2723,6 +2787,14 @@
     "Id": 11420005910,
     "RewardTypeIndex": 3,
     "RewardTargetId": 1420005910,
+    "LimitBreakStep": 0,
+    "Level": 1,
+    "IsLimitedTime": false
+  },
+  {
+    "Id": 11420006010,
+    "RewardTypeIndex": 3,
+    "RewardTargetId": 1420006010,
     "LimitBreakStep": 0,
     "Level": 1,
     "IsLimitedTime": false
@@ -3784,6 +3856,14 @@
     "IsLimitedTime": false
   },
   {
+    "Id": 21300000850,
+    "RewardTypeIndex": 21,
+    "RewardTargetId": 1300000850,
+    "LimitBreakStep": 0,
+    "Level": 1,
+    "IsLimitedTime": false
+  },
+  {
     "Id": 21305000150,
     "RewardTypeIndex": 21,
     "RewardTargetId": 1305000150,
@@ -3907,6 +3987,30 @@
     "Id": 21400000250,
     "RewardTypeIndex": 21,
     "RewardTargetId": 1400000250,
+    "LimitBreakStep": 0,
+    "Level": 1,
+    "IsLimitedTime": false
+  },
+  {
+    "Id": 21420000150,
+    "RewardTypeIndex": 21,
+    "RewardTargetId": 1420000150,
+    "LimitBreakStep": 0,
+    "Level": 1,
+    "IsLimitedTime": true
+  },
+  {
+    "Id": 21420000250,
+    "RewardTypeIndex": 21,
+    "RewardTargetId": 1420000250,
+    "LimitBreakStep": 0,
+    "Level": 1,
+    "IsLimitedTime": false
+  },
+  {
+    "Id": 21420000350,
+    "RewardTypeIndex": 21,
+    "RewardTargetId": 1420000350,
     "LimitBreakStep": 0,
     "Level": 1,
     "IsLimitedTime": false

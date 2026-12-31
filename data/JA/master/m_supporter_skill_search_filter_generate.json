@@ -17,7 +17,7 @@
     "SupporterActiveSkillTraitTypeIndex": 6,
     "NameLanguageId": 141900000000000004,
     "IconResourceId": "trait_10150101",
-    "ScheduleId": 2612309902,
+    "ScheduleId": 2601209901,
     "SortOrder": 4
   },
   {
@@ -26,5 +26,19 @@
     "IconResourceId": "trait_10510101",
     "ScheduleId": 2603609901,
     "SortOrder": 3
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 9,
+    "NameLanguageId": 141900000000000005,
+    "IconResourceId": "trait_10120701",
+    "ScheduleId": 2612509901,
+    "SortOrder": 5
+  },
+  {
+    "SupporterActiveSkillTraitTypeIndex": 11,
+    "NameLanguageId": 141900000000000006,
+    "IconResourceId": "trait_10020501",
+    "ScheduleId": 2612509901,
+    "SortOrder": 6
   }
 ]

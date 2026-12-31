@@ -100,6 +100,10 @@
     "value": "Tank/Soldier"
   },
   {
+    "id": 130100000090500032,
+    "value": "Reconguista in G"
+  },
+  {
     "id": 130100000090510001,
     "value": "U.C. Series"
   },
@@ -244,6 +248,10 @@
     "value": "Gouf/Zeon"
   },
   {
+    "id": 130100000090510041,
+    "value": "Reconguista in G"
+  },
+  {
     "id": 130100000090520001,
     "value": "U.C. Series"
   },
@@ -370,5 +378,9 @@
   {
     "id": 130100000090520035,
     "value": "U.C. Series 2"
+  },
+  {
+    "id": 130100000090520036,
+    "value": "Reconguista in G"
   }
 ]

@@ -1536,6 +1536,30 @@
     "SupporterActiveSkillId": 1300000760
   },
   {
+    "SupporterId": 1300000850,
+    "LimitBreakStep": 0,
+    "SupporterLeaderSkillId": 130000085000,
+    "SupporterActiveSkillId": 1300000850100
+  },
+  {
+    "SupporterId": 1300000850,
+    "LimitBreakStep": 1,
+    "SupporterLeaderSkillId": 130000085001,
+    "SupporterActiveSkillId": 1300000850100
+  },
+  {
+    "SupporterId": 1300000850,
+    "LimitBreakStep": 2,
+    "SupporterLeaderSkillId": 130000085002,
+    "SupporterActiveSkillId": 1300000850100
+  },
+  {
+    "SupporterId": 1300000850,
+    "LimitBreakStep": 3,
+    "SupporterLeaderSkillId": 130000085003,
+    "SupporterActiveSkillId": 1300000850100
+  },
+  {
     "SupporterId": 1305000150,
     "LimitBreakStep": 0,
     "SupporterLeaderSkillId": 130500015000,
@@ -1942,6 +1966,78 @@
     "LimitBreakStep": 3,
     "SupporterLeaderSkillId": 140000025003,
     "SupporterActiveSkillId": 1400000250
+  },
+  {
+    "SupporterId": 1420000150,
+    "LimitBreakStep": 0,
+    "SupporterLeaderSkillId": 142000015000,
+    "SupporterActiveSkillId": 1420000150100
+  },
+  {
+    "SupporterId": 1420000150,
+    "LimitBreakStep": 1,
+    "SupporterLeaderSkillId": 142000015001,
+    "SupporterActiveSkillId": 1420000150100
+  },
+  {
+    "SupporterId": 1420000150,
+    "LimitBreakStep": 2,
+    "SupporterLeaderSkillId": 142000015002,
+    "SupporterActiveSkillId": 1420000150100
+  },
+  {
+    "SupporterId": 1420000150,
+    "LimitBreakStep": 3,
+    "SupporterLeaderSkillId": 142000015003,
+    "SupporterActiveSkillId": 1420000150100
+  },
+  {
+    "SupporterId": 1420000250,
+    "LimitBreakStep": 0,
+    "SupporterLeaderSkillId": 142000025000,
+    "SupporterActiveSkillId": 1420000250100
+  },
+  {
+    "SupporterId": 1420000250,
+    "LimitBreakStep": 1,
+    "SupporterLeaderSkillId": 142000025001,
+    "SupporterActiveSkillId": 1420000250100
+  },
+  {
+    "SupporterId": 1420000250,
+    "LimitBreakStep": 2,
+    "SupporterLeaderSkillId": 142000025002,
+    "SupporterActiveSkillId": 1420000250100
+  },
+  {
+    "SupporterId": 1420000250,
+    "LimitBreakStep": 3,
+    "SupporterLeaderSkillId": 142000025003,
+    "SupporterActiveSkillId": 1420000250100
+  },
+  {
+    "SupporterId": 1420000350,
+    "LimitBreakStep": 0,
+    "SupporterLeaderSkillId": 142000035000,
+    "SupporterActiveSkillId": 1420000350100
+  },
+  {
+    "SupporterId": 1420000350,
+    "LimitBreakStep": 1,
+    "SupporterLeaderSkillId": 142000035001,
+    "SupporterActiveSkillId": 1420000350100
+  },
+  {
+    "SupporterId": 1420000350,
+    "LimitBreakStep": 2,
+    "SupporterLeaderSkillId": 142000035002,
+    "SupporterActiveSkillId": 1420000350100
+  },
+  {
+    "SupporterId": 1420000350,
+    "LimitBreakStep": 3,
+    "SupporterLeaderSkillId": 142000035003,
+    "SupporterActiveSkillId": 1420000350100
   },
   {
     "SupporterId": 1430000150,

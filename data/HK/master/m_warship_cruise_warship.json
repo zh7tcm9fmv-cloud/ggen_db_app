@@ -180,6 +180,15 @@
     "ScheduleId": 2602409901
   },
   {
+    "Id": 2420000100,
+    "ReleaseConditionScenarioStageId": 42001603,
+    "SeriesId": 4200,
+    "NameLanguageId": 110100002420000100,
+    "ProfileLanguageId": 110200002420000100,
+    "ResourceId": "g4200w00100",
+    "ScheduleId": 2612509901
+  },
+  {
     "Id": 2430000100,
     "ReleaseConditionScenarioStageId": 43001302,
     "SeriesId": 4300,

@@ -2390,6 +2390,156 @@
     "MessageLanguageId": 100811400002002052
   },
   {
+    "CharacterOfferMessageSetId": 1142000010401,
+    "SortOrder": 1,
+    "MessageLanguageId": 100811420000104011
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000010401,
+    "SortOrder": 2,
+    "MessageLanguageId": 100811420000104012
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000010402,
+    "SortOrder": 1,
+    "MessageLanguageId": 100811420000104021
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000010402,
+    "SortOrder": 2,
+    "MessageLanguageId": 100811420000104022
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000010403,
+    "SortOrder": 1,
+    "MessageLanguageId": 100811420000104031
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000010403,
+    "SortOrder": 2,
+    "MessageLanguageId": 100811420000104032
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000010404,
+    "SortOrder": 1,
+    "MessageLanguageId": 100811420000104041
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000010404,
+    "SortOrder": 2,
+    "MessageLanguageId": 100811420000104042
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000010405,
+    "SortOrder": 1,
+    "MessageLanguageId": 100811420000104051
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000010405,
+    "SortOrder": 2,
+    "MessageLanguageId": 100811420000104052
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000020001,
+    "SortOrder": 1,
+    "MessageLanguageId": 100811420000200011
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000020001,
+    "SortOrder": 2,
+    "MessageLanguageId": 100811420000200012
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000020002,
+    "SortOrder": 1,
+    "MessageLanguageId": 100811420000200021
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000020002,
+    "SortOrder": 2,
+    "MessageLanguageId": 100811420000200022
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000020003,
+    "SortOrder": 1,
+    "MessageLanguageId": 100811420000200031
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000020003,
+    "SortOrder": 2,
+    "MessageLanguageId": 100811420000200032
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000020004,
+    "SortOrder": 1,
+    "MessageLanguageId": 100811420000200041
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000020004,
+    "SortOrder": 2,
+    "MessageLanguageId": 100811420000200042
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000020005,
+    "SortOrder": 1,
+    "MessageLanguageId": 100811420000200051
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000020005,
+    "SortOrder": 2,
+    "MessageLanguageId": 100811420000200052
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000190001,
+    "SortOrder": 1,
+    "MessageLanguageId": 100811420001900011
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000190001,
+    "SortOrder": 2,
+    "MessageLanguageId": 100811420001900012
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000190002,
+    "SortOrder": 1,
+    "MessageLanguageId": 100811420001900021
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000190002,
+    "SortOrder": 2,
+    "MessageLanguageId": 100811420001900022
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000190003,
+    "SortOrder": 1,
+    "MessageLanguageId": 100811420001900031
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000190003,
+    "SortOrder": 2,
+    "MessageLanguageId": 100811420001900032
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000190004,
+    "SortOrder": 1,
+    "MessageLanguageId": 100811420001900041
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000190004,
+    "SortOrder": 2,
+    "MessageLanguageId": 100811420001900042
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000190005,
+    "SortOrder": 1,
+    "MessageLanguageId": 100811420001900051
+  },
+  {
+    "CharacterOfferMessageSetId": 1142000190005,
+    "SortOrder": 2,
+    "MessageLanguageId": 100811420001900052
+  },
+  {
     "CharacterOfferMessageSetId": 1143000010001,
     "SortOrder": 1,
     "MessageLanguageId": 100811430000100011
@@ -5228,6 +5378,156 @@
     "CharacterOfferMessageSetId": 2140000200205,
     "SortOrder": 2,
     "MessageLanguageId": 100821400002002052
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000010401,
+    "SortOrder": 1,
+    "MessageLanguageId": 100821420000104011
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000010401,
+    "SortOrder": 2,
+    "MessageLanguageId": 100821420000104012
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000010402,
+    "SortOrder": 1,
+    "MessageLanguageId": 100821420000104021
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000010402,
+    "SortOrder": 2,
+    "MessageLanguageId": 100821420000104022
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000010403,
+    "SortOrder": 1,
+    "MessageLanguageId": 100821420000104031
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000010403,
+    "SortOrder": 2,
+    "MessageLanguageId": 100821420000104032
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000010404,
+    "SortOrder": 1,
+    "MessageLanguageId": 100821420000104041
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000010404,
+    "SortOrder": 2,
+    "MessageLanguageId": 100821420000104042
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000010405,
+    "SortOrder": 1,
+    "MessageLanguageId": 100821420000104051
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000010405,
+    "SortOrder": 2,
+    "MessageLanguageId": 100821420000104052
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000020001,
+    "SortOrder": 1,
+    "MessageLanguageId": 100821420000200011
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000020001,
+    "SortOrder": 2,
+    "MessageLanguageId": 100821420000200012
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000020002,
+    "SortOrder": 1,
+    "MessageLanguageId": 100821420000200021
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000020002,
+    "SortOrder": 2,
+    "MessageLanguageId": 100821420000200022
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000020003,
+    "SortOrder": 1,
+    "MessageLanguageId": 100821420000200031
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000020003,
+    "SortOrder": 2,
+    "MessageLanguageId": 100821420000200032
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000020004,
+    "SortOrder": 1,
+    "MessageLanguageId": 100821420000200041
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000020004,
+    "SortOrder": 2,
+    "MessageLanguageId": 100821420000200042
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000020005,
+    "SortOrder": 1,
+    "MessageLanguageId": 100821420000200051
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000020005,
+    "SortOrder": 2,
+    "MessageLanguageId": 100821420000200052
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000190001,
+    "SortOrder": 1,
+    "MessageLanguageId": 100821420001900011
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000190001,
+    "SortOrder": 2,
+    "MessageLanguageId": 100821420001900012
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000190002,
+    "SortOrder": 1,
+    "MessageLanguageId": 100821420001900021
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000190002,
+    "SortOrder": 2,
+    "MessageLanguageId": 100821420001900022
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000190003,
+    "SortOrder": 1,
+    "MessageLanguageId": 100821420001900031
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000190003,
+    "SortOrder": 2,
+    "MessageLanguageId": 100821420001900032
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000190004,
+    "SortOrder": 1,
+    "MessageLanguageId": 100821420001900041
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000190004,
+    "SortOrder": 2,
+    "MessageLanguageId": 100821420001900042
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000190005,
+    "SortOrder": 1,
+    "MessageLanguageId": 100821420001900051
+  },
+  {
+    "CharacterOfferMessageSetId": 2142000190005,
+    "SortOrder": 2,
+    "MessageLanguageId": 100821420001900052
   },
   {
     "CharacterOfferMessageSetId": 2143000010001,

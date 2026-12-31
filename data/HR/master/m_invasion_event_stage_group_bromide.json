@@ -998,5 +998,45 @@
     "InvasionTopMovePositionX": 10,
     "InvasionTopMovePositionY": 100,
     "InvasionTopScaleRatePercent": 80
+  },
+  {
+    "InvasionEventStageGroupId": 90200027,
+    "SlotIndex": 0,
+    "EventTopMovePositionX": 0,
+    "EventTopMovePositionY": 0,
+    "EventTopScaleRatePercent": 168,
+    "InvasionTopMovePositionX": 0,
+    "InvasionTopMovePositionY": 0,
+    "InvasionTopScaleRatePercent": 80
+  },
+  {
+    "InvasionEventStageGroupId": 90200027,
+    "SlotIndex": 1,
+    "EventTopMovePositionX": 125,
+    "EventTopMovePositionY": 150,
+    "EventTopScaleRatePercent": 155,
+    "InvasionTopMovePositionX": 0,
+    "InvasionTopMovePositionY": 0,
+    "InvasionTopScaleRatePercent": 80
+  },
+  {
+    "InvasionEventStageGroupId": 90200027,
+    "SlotIndex": 2,
+    "EventTopMovePositionX": -60,
+    "EventTopMovePositionY": 100,
+    "EventTopScaleRatePercent": 155,
+    "InvasionTopMovePositionX": 0,
+    "InvasionTopMovePositionY": 0,
+    "InvasionTopScaleRatePercent": 80
+  },
+  {
+    "InvasionEventStageGroupId": 90200027,
+    "SlotIndex": 3,
+    "EventTopMovePositionX": -150,
+    "EventTopMovePositionY": 30,
+    "EventTopScaleRatePercent": 115,
+    "InvasionTopMovePositionX": 0,
+    "InvasionTopMovePositionY": 0,
+    "InvasionTopScaleRatePercent": 80
   }
 ]

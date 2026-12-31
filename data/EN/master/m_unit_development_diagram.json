@@ -429,6 +429,28 @@
     "ReleaseConditionDevelopmentDiagramId": 0
   },
   {
+    "Id": 142001,
+    "UnitDevelopmentSeriesId": 4200,
+    "BackgroundResourceId": "ui_developtree_tabbanner_01",
+    "LogoResourceId": "",
+    "NameLanguageId": 210100000000142001,
+    "ScheduleId": 2612501801,
+    "SortOrder": 1,
+    "IsUltimateDevelopmentDiagram": false,
+    "ReleaseConditionDevelopmentDiagramId": 0
+  },
+  {
+    "Id": 142002,
+    "UnitDevelopmentSeriesId": 4200,
+    "BackgroundResourceId": "ui_developtree_tabbanner_02",
+    "LogoResourceId": "",
+    "NameLanguageId": 210100000000142002,
+    "ScheduleId": 2612501801,
+    "SortOrder": 2,
+    "IsUltimateDevelopmentDiagram": false,
+    "ReleaseConditionDevelopmentDiagramId": 0
+  },
+  {
     "Id": 143001,
     "UnitDevelopmentSeriesId": 4300,
     "BackgroundResourceId": "ui_developtree_tabbanner_01",

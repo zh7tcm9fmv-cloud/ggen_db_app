@@ -4680,6 +4680,10 @@
     "value": "Infinite Justice Gundam (METEOR)"
   },
   {
+    "id": 110100001330007010,
+    "value": "Heine Westenfluss's Destiny Gundam"
+  },
+  {
     "id": 110100001333000100,
     "value": "Destiny Impulse"
   },
@@ -4746,6 +4750,10 @@
   {
     "id": 110100001350000210,
     "value": "Rising Freedom Gundam [Flight Mode]"
+  },
+  {
+    "id": 110100001350000550,
+    "value": "Destiny Gundam Spec II (EX)"
   },
   {
     "id": 110100001370000100,
@@ -5672,40 +5680,304 @@
     "value": "Genoace Fox Custom"
   },
   {
+    "id": 110100001420000100,
+    "value": "G-Self"
+  },
+  {
     "id": 110100001420000110,
     "value": "G-Self"
+  },
+  {
+    "id": 110100001420000200,
+    "value": "G-Self Space Pack"
+  },
+  {
+    "id": 110100001420000300,
+    "value": "G-Self Atmospheric Pack"
+  },
+  {
+    "id": 110100001420000400,
+    "value": "G-Self Assault Pack"
+  },
+  {
+    "id": 110100001420000500,
+    "value": "G-Self High Torque Pack"
+  },
+  {
+    "id": 110100001420000600,
+    "value": "G-Self Tricky Pack"
+  },
+  {
+    "id": 110100001420000700,
+    "value": "G-Self Reflector Pack"
+  },
+  {
+    "id": 110100001420000800,
+    "value": "G-Self Perfect Pack"
+  },
+  {
+    "id": 110100001420000850,
+    "value": "G-Self Perfect Pack (EX)"
+  },
+  {
+    "id": 110100001420000900,
+    "value": "Armorzagan"
+  },
+  {
+    "id": 110100001420001000,
+    "value": "Armorzagan [Flight Mode]"
+  },
+  {
+    "id": 110100001420001100,
+    "value": "Wuxia"
+  },
+  {
+    "id": 110100001420001200,
+    "value": "Elf Bull"
+  },
+  {
+    "id": 110100001420001300,
+    "value": "Elf Bull [Flight Mode]"
+  },
+  {
+    "id": 110100001420001500,
+    "value": "Elf Bullock"
+  },
+  {
+    "id": 110100001420001600,
+    "value": "Elf Bullock [Flight Mode]"
+  },
+  {
+    "id": 110100001420001800,
+    "value": "Mask's Elf Bullock"
   },
   {
     "id": 110100001420001810,
     "value": "Elf Bullock (Mask Custom)"
   },
   {
+    "id": 110100001420001900,
+    "value": "Mask's Elf Bullock [Flight Mode]"
+  },
+  {
     "id": 110100001420001910,
     "value": "Elf Bullock (Mask Custom) [Flight Mode]"
+  },
+  {
+    "id": 110100001420002010,
+    "value": "Gaitrash"
+  },
+  {
+    "id": 110100001420002100,
+    "value": "Catsith"
+  },
+  {
+    "id": 110100001420002200,
+    "value": "Kabakali"
+  },
+  {
+    "id": 110100001420002250,
+    "value": "Kabakali (EX)"
+  },
+  {
+    "id": 110100001420002300,
+    "value": "Grimoire"
+  },
+  {
+    "id": 110100001420002400,
+    "value": "Conque de Venus"
+  },
+  {
+    "id": 110100001420002500,
+    "value": "Zacks"
+  },
+  {
+    "id": 110100001420002600,
+    "value": "Zansgatt"
+  },
+  {
+    "id": 110100001420002710,
+    "value": "Kerbes's Zansgatt"
+  },
+  {
+    "id": 110100001420002800,
+    "value": "G-Arcane"
+  },
+  {
+    "id": 110100001420002900,
+    "value": "G-Arcane Full Dress"
+  },
+  {
+    "id": 110100001420003000,
+    "value": "G-Rach"
+  },
+  {
+    "id": 110100001420003100,
+    "value": "G-Lucifer"
+  },
+  {
+    "id": 110100001420003200,
+    "value": "Gaeon"
+  },
+  {
+    "id": 110100001420003300,
+    "value": "Gastima"
+  },
+  {
+    "id": 110100001420003400,
+    "value": "Jahannam"
+  },
+  {
+    "id": 110100001420003500,
+    "value": "Space Jahannam"
+  },
+  {
+    "id": 110100001420003610,
+    "value": "Klim Nick's Space Jahannam"
+  },
+  {
+    "id": 110100001420003700,
+    "value": "Grod"
+  },
+  {
+    "id": 110100001420003800,
+    "value": "Dharma"
+  },
+  {
+    "id": 110100001420003900,
+    "value": "Dahack"
+  },
+  {
+    "id": 110100001420004000,
+    "value": "Trinity"
+  },
+  {
+    "id": 110100001420004100,
+    "value": "Neodu"
+  },
+  {
+    "id": 110100001420004200,
+    "value": "Bifron"
+  },
+  {
+    "id": 110100001420004300,
+    "value": "Hecate"
+  },
+  {
+    "id": 110100001420004400,
+    "value": "Poligit"
+  },
+  {
+    "id": 110100001420004500,
+    "value": "Mazraster"
+  },
+  {
+    "id": 110100001420004600,
+    "value": "Mask's Mack Knife"
+  },
+  {
+    "id": 110100001420004610,
+    "value": "Mask's Mack Knife"
+  },
+  {
+    "id": 110100001420004700,
+    "value": "Barara's Mack Knife"
   },
   {
     "id": 110100001420004710,
     "value": "Barara's Mack Knife"
   },
   {
+    "id": 110100001420004800,
+    "value": "Mack Knife"
+  },
+  {
+    "id": 110100001420004900,
+    "value": "Rockpie's Moran"
+  },
+  {
     "id": 110100001420004910,
     "value": "Rockpie's Moran"
   },
   {
+    "id": 110100001420005000,
+    "value": "Moran"
+  },
+  {
+    "id": 110100001420005100,
+    "value": "Elmoran"
+  },
+  {
+    "id": 110100001420005200,
+    "value": "Montero"
+  },
+  {
+    "id": 110100001420005300,
+    "value": "Montero Mass-Production Type"
+  },
+  {
     "id": 110100001420005310,
-    "value": "Montero (Mass Production Type)"
+    "value": "Montero Mass-Production Type"
+  },
+  {
+    "id": 110100001420005400,
+    "value": "Yggdrasill"
+  },
+  {
+    "id": 110100001420005500,
+    "value": "Re G-IT"
+  },
+  {
+    "id": 110100001420005600,
+    "value": "Recten"
+  },
+  {
+    "id": 110100001420005700,
+    "value": "Recten Instructor Type"
   },
   {
     "id": 110100001420005710,
-    "value": "Recten (Instructor Type)"
+    "value": "Recten Instructor Type"
+  },
+  {
+    "id": 110100001420005800,
+    "value": "Recksnow"
   },
   {
     "id": 110100001420005810,
     "value": "Recksnow"
   },
   {
+    "id": 110100001420005900,
+    "value": "Moran & Alincato"
+  },
+  {
     "id": 110100001420005910,
     "value": "Moran & Alincato"
+  },
+  {
+    "id": 110100001420006010,
+    "value": "Wuxia & Langebein"
+  },
+  {
+    "id": 110100001420006100,
+    "value": "Z'Goggy"
+  },
+  {
+    "id": 110100001420006260,
+    "value": "-"
+  },
+  {
+    "id": 110100001420006360,
+    "value": "-"
+  },
+  {
+    "id": 110100001420006560,
+    "value": "G-Self Atmospheric Pack"
+  },
+  {
+    "id": 110100001420006660,
+    "value": "G-Self Space Pack"
   },
   {
     "id": 110100001430000100,
@@ -6948,6 +7220,10 @@
     "value": "Gold Haro"
   },
   {
+    "id": 110100001850004610,
+    "value": "Gold Haro"
+  },
+  {
     "id": 110100001850004700,
     "value": "Platinum Haro"
   },
@@ -7490,6 +7766,26 @@
   {
     "id": 110100002400000500,
     "value": "Fa Bose"
+  },
+  {
+    "id": 110100002420000100,
+    "value": "Megafauna"
+  },
+  {
+    "id": 110100002420000200,
+    "value": "Knossos"
+  },
+  {
+    "id": 110100002420000300,
+    "value": "Garanden"
+  },
+  {
+    "id": 110100002420000400,
+    "value": "Salamandra"
+  },
+  {
+    "id": 110100002420000500,
+    "value": "Rattle-Python"
   },
   {
     "id": 110100002430000100,
@@ -11700,6 +11996,10 @@
     "value": "An enhanced form of the Infinite Justice Gundam.\nThis is the result of the Infinite Justice Gundam docking with the large armament module METEOR.\nThe METEOR's basic specifications are essentially the same as those used during the last great war, and it offers extremely high firepower through its multiple high-energy Beam Cannons and many other heavy weapons.\nWhen undocked, the METEOR module can dock itself with the Eternal, a ship designed specifically to support the ZGMF-X Series, and serve as a gun turret."
   },
   {
+    "id": 110200001330007000,
+    "value": "One of the Second Stage series mobile suits commissioned by the order of Gilbert Dullindal, chairman of the PLANT Supreme Council.\nPiloted by Shinn Asuka, the ZGMF-X42S Destiny was used in the final stages of war with the Earth Alliance.\nIt was thought to be the only mobile suit of this model until the release of historical materials in recent years revealed the existence of similar machines.\nThese machines were assigned to an elite special forces team known as the Concluders made up of ace pilots chosen to bring down the Alliance's core strength and battle spirit.\nHeine Westenfluss was one of the pilots selected for this team, and a Destiny was specially constructed and tuned for his use, but he was killed just before it was completed.\nIt remained in storage, waiting for its time to come."
+  },
+  {
     "id": 110200001333000100,
     "value": "One of the Impulse Gundam's parts-swapped configurations.\nIt uses the Destiny Silhouette, an all-purpose armament developed to be able to handle any situation in a battle.\nParts of the suit itself also have added improvements.\nIt has all the features of the Force, Sword, and Blast Silhouettes combined, along with a Beam Shield generator on the back of its hand for defense, giving it incredible offensive and defensive capabilities.\nHowever, its heavy equipment is taxing on the machine.\nIt uses Beam Weapons like the Telescopic Barrel Extension Type Beam Turret, which requires multiple deuterium recharges in a single battle.\nDue to this, development and production were suspended after producing just four prototypes.\nInstead, its name and concepts were carried over to the newly-developed Destiny Gundams."
   },
@@ -11766,6 +12066,10 @@
   {
     "id": 110200001350000200,
     "value": "-"
+  },
+  {
+    "id": 110200001350000550,
+    "value": "An upgraded version of the Destiny Gundam.\nAlongside a different color scheme resulting from its enhanced power system, the cockpit has also been refitted with the same panoramic monitor as the Strike Freedom Gundam Type II.\nIt is equipped with VPS Armor."
   },
   {
     "id": 110200001370000100,
@@ -12545,27 +12849,227 @@
   },
   {
     "id": 110200001420000100,
-    "value": "A versatile mobile suit dubbed G-Self (as in \"G itself\") after the G-series design concept which it strongly reflects.\nIt has specific activation conditions, and only three pilots can operate it: Bellri and Aida, who are authorized by the Rayhunton Code, and Raraiya, who is officially registered.\n"
+    "value": "A versatile mobile suit dubbed G-Self (meaning \"G itself\") for its strong reflection of the G-Series design concept.\nIt has specific activation conditions, and only three pilots can operate it: Bellri and Aida, who are authorized by the Rayhunton Code, and Raraiya, who is officially registered.\nIt is equipped with photon armor, which is lighter and more durable than Gundarium alloy.\nIt uses photon batteries for its energy supply, and its powerful thrusters give it jaw-dropping mobility.\nThe machine can use a variety of backpacks, allowing it to adapt to different situations.\nThe mobile suit's color also changes depending on the backpack."
+  },
+  {
+    "id": 110200001420000200,
+    "value": "A backpack developed in secret at the Amerian Army's Caribbean Marine Laboratory to serve as a general-use booster for G-Series mobile suits in the coming space war.\nIts formal designation is BPAM-02.\nIt was supposed to undergo operational testing with the G-Arcane, a G-Series prototype mobile suit.\nHowever, it was equipped by the G-Self that was seized by Captain Cahill of the Pirate Corps just before the planned tests.\nIt demonstrated impressive performance and was deployed in the operation to steal photon batteries."
+  },
+  {
+    "id": 110200001420000300,
+    "value": "One of the G-Type mobile suits built using the records passed down to the Rayhunton family from the space colony nation on the far side of the moon, Towasanga.\nG-System is a general term for high-performance units manufactured based on the G-Series of Rose of Hermes's blueprints.\nAs a legacy from the Universal Century, the exact outlook of the mobile suit remains unknown.\nThe photon armor is incorporated with photon batteries that supply energy to the frame.\nThe unit has a light-emitting exterior and automatically converts the unit's color depending on the backpack equipped onto it.\nThe machine is equipped with the Atmospheric Pack, which enables high-power flight in the atmosphere.\nIn addition, to find the descendants of the Rayhunton family before descending to Earth, the developers implemented the Rayhunton Code, a biometric authentication necessary for activation of the unit.\nAs a result, only those from the Rayhunton lineage can operate the unit with the exception of Raraiya Akuparl, the original pilot."
+  },
+  {
+    "id": 110200001420000400,
+    "value": "A backpack for long-range combat developed in Ameria to enable a single mobile suit to perform preemptive strikes with beams and missiles from a distance.\nIts formal designation is BPAM-05.\nWhen equipped, the mobile suit takes on a red color scheme.\nThrough the application of core technologies such as photon eyes and AI image processing, the accuracy of its optical aiming has been greatly improved.\nAlthough its large beam cannons and missile pods make it considerably heavy, using this equipment as a form of large booster enables this unit to go on long-distance, solo incursions."
+  },
+  {
+    "id": 110200001420000500,
+    "value": "A backpack designed for high mobility and close combat.\nIt was built by the Capital Army, but since they did not have a mobile suit that could utilize it, it was neglected until Kerbes Yoh brought it out of retirement."
+  },
+  {
+    "id": 110200001420000600,
+    "value": "A backpack for specialized combat built in Ameria for G-Series mobile suits.\nWhen equipped, the mobile suit takes on a pink color scheme.\nIt was developed to explore disorienting attacks that would prove effective on the battlefield, and through the application of an I-Field, it can cause dizziness in pilots and interference with electronic components."
+  },
+  {
+    "id": 110200001420000700,
+    "value": "A backpack built at the Amerian Army's Caribbean Marine Laboratory based on a secretly distributed technical database known as the Rose of Hermes's Blueprints.\nWhen equipped, the mobile suit takes on a bluish violet color scheme.\nThe panels, which remain folded under normal conditions, can be deployed to reflect, absorb, or neutralize enemy beam weapons."
+  },
+  {
+    "id": 110200001420000800,
+    "value": "The G-Self with a new equipment, Perfect Pack, made out of Venus Globe technology and materials.\nThe greatest feature of this unit is the integration of all existing backpacks' abilities.\nTherefore, it is capable of demonstrating its performance of atmospheric reentry or high mobility regardless of the environment.\nBesides the backpacks' abilities, it boasts powerful weaponry such as the Tractor Beam that restricts an enemy's movement by interfering with its control system and the Photon Torpedo that generates photon energy to hollow out enemy armor.\nIt is a formidable unit capable of single-handedly affecting the course of war."
+  },
+  {
+    "id": 110200001420000850,
+    "value": "The G-Self with a new equipment, Perfect Pack, made out of Venus Globe technology and materials.\nThe greatest feature of this unit is the integration of all existing backpacks' abilities.\nTherefore, it is capable of demonstrating its performance of atmospheric reentry or high mobility regardless of the environment.\nBesides the backpacks' abilities, it boasts powerful weaponry such as the Tractor Beam that restricts an enemy's movement by interfering with its control system and the Photon Torpedo that generates photon energy to hollow out enemy armor.\nIt is a formidable unit capable of single-handedly affecting the course of war."
+  },
+  {
+    "id": 110200001420000900,
+    "value": "A large mobile armor built in Ameria and transported to the Megafauna.\nIt is equipped with a transformation mechanism, allowing it to change into flight mode.\nAlthough it is a test model, it was deployed on the battlefield for practical testing with Mick serving as its pilot."
+  },
+  {
+    "id": 110200001420001000,
+    "value": "-"
+  },
+  {
+    "id": 110200001420001100,
+    "value": "A mass-produced mobile suit developed after the Elf Bullock.\nIt was designed to be operated in space, but when the pursuit of the Megafauna led to ground combat, the strong thrust of its backpack demonstrated high maneuverability."
+  },
+  {
+    "id": 110200001420001200,
+    "value": "A transformable mobile suit manufactured as a prototype of the Elf Bullock by the Capital Army.\nDellensen served as its test pilot.\nIt is equipped with a transformation mechanism to change into flight mode, and with additional boosters, it can also perform long-distance operations."
+  },
+  {
+    "id": 110200001420001300,
+    "value": "-"
+  },
+  {
+    "id": 110200001420001500,
+    "value": "A mass-produced transformable mobile suit that uses data from the Elf Bull.\nUniquely, all of its weapons are built-in, and the output of its beam cannon and beam saber is set to high, taking advantage of the Capital Army's ample supply of photon batteries."
+  },
+  {
+    "id": 110200001420001600,
+    "value": "-"
   },
   {
     "id": 110200001420001800,
-    "value": "The Capital Army, a newly established military organization in Capital Territory, required mobile suits that could withstand long-range attacks.\nElf Bullock, an upgraded mobile suit based on the data collected from the prototype Elf Bull, was deployed to various squads beginning with the Mask's Squadron, but that came at a considerable cost due to its large size."
+    "value": "The Capital Army, a newly established military organization in Capital Territory, required mobile suits capable of carrying out sustained long-range operations.\nIt is capable of long-distance flights without depending on the F-Rug and is versatile enough for use in atmosphere and space alike. The Elf Bullock is a transformable unit with high firepower.\nAn upgraded mobile suit based on the data collected from the prototype Elf Bull, the Elf Bullock was deployed to various squads beginning with the Mask Squadron, but that came at a considerable cost due to its large size."
   },
   {
     "id": 110200001420001900,
     "value": "-"
   },
   {
+    "id": 110200001420002000,
+    "value": "A new mobile suit model deployed by the Dorette Fleet.\nAlthough the sash-like Beam Mantle emitted from the ring-shaped beam generator on its head can be used as a shield, it is both an offensive and defensive weapon that can perform a variety of functions by adjusting its output and shape."
+  },
+  {
+    "id": 110200001420002100,
+    "value": "An aerial mobile suit developed upon the establishment of the Capital Army.\nIt is equipped with a gigantic pair of wings on its back, granting it excellent maneuverability in aerial combat.\nIt is rumored that Gondwan provided technical cooperation during its development, but to what extent remains unknown."
+  },
+  {
+    "id": 110200001420002200,
+    "value": "A G-Type mobile suit capable of operating a variety of unique weapons developed by the Venus Globe's Technology Conservation Bureau, G-IT Laboratory in preparation for the Reconguista operation.\nIt was originally developed as a flagship unit for the G-IT.\nHowever, with the death of the designated pilot, Kia Mbeki, it is transferred to the Mask Squadron.\nIt is known as the strongest mobile suit developed in the G-IT Laboratory.\nIt is capable of entering Earth's atmosphere unaided and Minovsky flight.\nThe main armaments of the unit are the Beam Saber built into the arm, Beam Shotgun that can fire either straight or diffuse beams, and Beam Ring, a yoyo-type special weapon that can also be used for long-, medium-, and short-range attacks.\nThe name of the mobile suit was given by Mask when it was handed over to him.\nKaba is a place in his hometown where the Kuntalas' souls rest, and Kali is their guardian angel."
+  },
+  {
+    "id": 110200001420002250,
+    "value": "A G-Type mobile suit capable of operating a variety of unique weapons developed by the Venus Globe's Technology Conservation Bureau, G-IT Laboratory in preparation for the Reconguista operation.\nIt was originally developed as a flagship unit for the G-IT.\nHowever, with the death of the designated pilot, Kia Mbeki, it is transferred to the Mask Squadron.\nIt is known as the strongest mobile suit developed in the G-IT Laboratory.\nIt is capable of entering Earth's atmosphere unaided and Minovsky flight.\nThe main armaments of the unit are the Beam Saber built into the arm, Beam Shotgun that can fire either straight or diffuse beams, and Beam Ring, a yoyo-type special weapon that can also be used for long-, medium-, and short-range attacks.\nThe name of the mobile suit was given by Mask when it was handed over to him.\nKaba is a place in his hometown where the Kuntalas' souls rest, and Kali is their guardian angel."
+  },
+  {
+    "id": 110200001420002300,
+    "value": "A mass-produced mobile suit deployed by the Pirate Corps.\nThe spherical cockpit block in its torso can also be used as an escape pod in case of emergency.\nAlthough it was developed for a clandestine squad, the Pirate Corps demonstrated exceptional versatility, leading to its official adoption by the regular forces."
+  },
+  {
+    "id": 110200001420002400,
+    "value": "A giant mobile armor developed at the G-IT Laboratory.\nIts entire frame is armed with an array of large beam weapons, an I-Field, and a special electromagnetic wave weapon called the Oven.\nThe docking hole on the top side enables a mobile suit to control it when docked, a mechanism Kia used in the Gaeon.\nIt was subsequently scuttled to plug a hole at the bottom of the Sea Desk."
+  },
+  {
+    "id": 110200001420002500,
+    "value": "A general-purpose mobile suit mainly used by the Towasanga garrison.\nIts feet have special hand-like mechanisms that enable them to grasp objects by extending their claws."
+  },
+  {
+    "id": 110200001420002600,
+    "value": "A Venus Globe general-purpose, mass-produced mobile suit.\nA number of Zansgatts and Poligits escorted the Megafauna."
+  },
+  {
+    "id": 110200001420002700,
+    "value": "A Venus Globe general-purpose, mass-produced mobile suit.\nKerbes pilots the unit that was brought aboard the Megafauna and repainted red."
+  },
+  {
+    "id": 110200001420002800,
+    "value": "A mobile suit manufactured by the Amerian Army based on the G-Series design utilizing the mobile suit technology it had accumulated.\nIt was sent to the Pirate Corps for testing, becoming Aida's cherished machine.\nIn addition to weapons like a high-output anti-ship beam rifle, it is also equipped with a sensor burner, a diffuse laser built into its shield for both offense and defense."
+  },
+  {
+    "id": 110200001420002900,
+    "value": "One of the G-Type mobile suits developed by the army of the continental nation of the Earth, Ameria, using the technology accumulated from past mobile suit development.\nG-System is a general term for high-performance units manufactured based on the G-Series of Rose of Hermes's blueprints.\nAs a legacy of the Universal Century, the exact outlook of the mobile suit remains unknown.\nThe unit was built with the technology the Amerian Army possesses.\nVarious backpacks that may have been part of the G-System were produced at the same time.\nHowever, with Earth's technology and precision, the parts made were not up to the intended potential of the blueprints.\nHence, many parts were unusable.\nThe main armament is an Anti-Ship Beam Rifle that is effective for sniping and large targets, and it can be used as a beam sword during close-combat battle.\nThe most prominent feature is the skirt-type armament connected to eight independent movable laser cannons mounted to the waist called Full Dress Unit.\nIt enhances the firepower and also diffuses the laser, which makes it a great defense barrier against enemy laser beams."
+  },
+  {
+    "id": 110200001420003000,
+    "value": "A mobile armor developed at the G-IT Laboratory.\nAfter it fell into the Megafauna's hands, Manny brought it back to Mask and served as its pilot.\nIn addition to the beam cannons mounted across its frame, it boasts a versatile loadout that includes an I-Field, Bifrost bits, and Centipedes that generate beam blades reminiscent of centipede legs."
+  },
+  {
+    "id": 110200001420003100,
+    "value": "An advanced G-Type mobile suit stolen by Megafauna from Venus Globe's Technology Conservation Bureau, G-IT Laboratory.\nG-System is a general term for high-performance units manufactured based on the G-Series of Rose of Hermes's blueprints.\nAs a legacy of the Universal Century, the exact outlook of the mobile suit remains unknown.\nDespite having a most advanced design, it is still in the testing phase, which explains the three-seater cockpit used for various operation and checking purposes.\nWhen transported by the Megafauna, one person was piloting and maneuvering the unit while the other took charge of controlling and navigating the Skirt Funnel.\nThe unit features the three Skirt Funnels mounted on its waist with six Beam Cannons equipped on the side and a Mega Cannon in the center of each funnel, giving it all-range attack potential and doubling as its main thrusters.\nIn addition, it can be deployed as a defensive wall by taking a triangular pyramid shape in front of the unit."
+  },
+  {
+    "id": 110200001420003200,
+    "value": "A G-series mobile suit developed at Venus Globe's G-IT Laboratory.\nIt was piloted by Kia, leader of the G-IT Corps.\nIt is equipped with a high-performance photon battery, and its multifunctional backpack—the Big Arm Unit—delivers high performance whether used offensively or defensively."
+  },
+  {
+    "id": 110200001420003300,
+    "value": "A G-series mobile suit developed at the G-IT Laboratory.\nIt was piloted by Chickara of the G-IT Corps.\nLike the Gaeon, it is equipped with a high-performance photon battery, as well as a beam rifle, beam saber, and beam shield that harness that high output."
+  },
+  {
+    "id": 110200001420003400,
+    "value": "A mass-produced mobile suit officially adopted by the Amerian Army.\nIn addition to standard equipment, it is equipped with a variety of optional equipment, enabling it to carry out a broad range of missions.\nThe cross sensor system, the spherical sensor on its head, indicates its line of sight at the point where the two lines intersect.\nIn order to fully utilize this sensor in climates with dusty conditions such as deserts, the lid will occasionally blink to wipe the surface of the visor clean."
+  },
+  {
+    "id": 110200001420003500,
+    "value": "A mobile suit modified for use in space, built from the basic design of the land-type Jahannam.\nThe color scheme of this mass-produced machine also follows that of its predecessor."
+  },
+  {
+    "id": 110200001420003600,
+    "value": "A new mobile suit model developed by the Amerian Army in preparation for space warfare, built from the basic design of the Jahannam.\nCompared to its land-type predecessor, its body, armor, and other features are significantly different.\nNotably, the space-type Jahannam piloted by Klim is painted blue and has an officer's blade antenna installed on its head."
+  },
+  {
+    "id": 110200001420003700,
+    "value": "A G-series mobile armor developed at the G-IT Laboratory.\nWith Bite Bits as well as wire-guided arms that operate freely in space, it excels in all-range attacks.\nThe Grod pursued the Conque de Venus and scuttled along with it to plug a hole at the bottom of the Sea Desk."
+  },
+  {
+    "id": 110200001420003800,
+    "value": "A mobile armor developed at the G-IT Laboratory.\nIt doubles as a unit for long-range cruising and external armor for the assault mobile suit Dahack.\nIt was piloted by Klim Nick after being transported aboard the Crescent Ship and handed over to the Amerian Army."
+  },
+  {
+    "id": 110200001420003900,
+    "value": "A mobile suit that serves as the core unit for the Dharma.\nThe Dharma is merely external armor for the Dahack, which was designed to operate the Dharma during combat.\nIts loadout excels in close combat and includes four Armed Arms and Plunders that absorb beam energy."
+  },
+  {
+    "id": 110200001420004000,
+    "value": "A G-IT Laboratory space-type mobile suit that was handed over to the Amerian Army.\nMick served as its pilot during the final battle.\nBoth of its arms and all three of its legs are wired funnels, requiring a highly skilled pilot to operate the suit."
+  },
+  {
+    "id": 110200001420004100,
+    "value": "A multipurpose mobile suit developed from a Towasanga work MS.\nOriginally a rugged machine long used for work such as space colony construction, its dedicated welder doubles as a beam rifle."
+  },
+  {
+    "id": 110200001420004200,
+    "value": "An unusual mobile suit provided to the Mask Squadron by the Dorette Fleet.\nBarara served as its test pilot.\nWith giant legs integrated with a booster and two pairs of arms, its peculiar appearance and structure resemble an insect."
+  },
+  {
+    "id": 110200001420004300,
+    "value": "A new mobile suit model developed by the Amerian Army.\nIn order to test this machine, Mick carried out a transport mission to the Megafauna.\nIts main weapon, the Gatling Cannon, generates a beam blade from its tip, forming the plasma scythe for close combat.\nIn addition, the optional Block Bit (also called Coffin Bit) for space combat can also be used as a beam shield."
+  },
+  {
+    "id": 110200001420004400,
+    "value": "A mass-produced mobile suit operated by the security force Ten Police in Rosario Ten, the Ocean Ring's central city.\nIts signature large shield is mounted on its back when not in use.\nNotably, a number of pilots and their Poligits escorted the Megafauna."
+  },
+  {
+    "id": 110200001420004500,
+    "value": "A state-of-the-art mobile suit developed at G-IT Laboratory.\nKun served as the pilot after she lost her Grod.\nIts primary armament is a whip-like weapon called the Beam Whip.\nThis unique close-combat weapon is not only tricky to defend against, but also boasts cutting power that vastly outperforms the Montero's Beam Javelin."
+  },
+  {
+    "id": 110200001420004600,
+    "value": "The Mack Knife is a mobile suit developed by the Capital Army specializing in space combat.\nLacking a standard-issue beam rifle, it instead relies on built-in weapons for all of its offensive capabilities; a design concept inherited from its predecessor, the Elf Bullock.\nDespite its high-output built-in weaponry, it is a compact mobile suit in the 16-meter class. It can also transform into a flight mode that minimizes its frontal profile to reduce the likelihood of being hit, allowing it to weave through barrages and engage the enemy at close range.\nSince a machine of such mobility requires high skill, it is a unit designed for seasoned soldiers."
+  },
+  {
     "id": 110200001420004700,
-    "value": "The Mack Knife piloted by Barara Peor, a lieutenant in the Mask's Squadron.\nThe Mack Knife is a new mobile suit model developed by the Capital Army for space combat.\nThe machine that Barara pilots is a command version with twin eye sensors on its head."
+    "value": "The Mack Knife piloted by Barara Peor, a second-in-command in the Mask's Squadron.\nThe Mack Knife is a new mobile suit model developed by the Capital Army for space combat.\nThe machine that Barara pilots is a commander version with twin eye sensors on its head.\nThis compact unit with plenty of equipment possesses remarkable firepower and mobility, making it a main strength for the Mask Squadron."
+  },
+  {
+    "id": 110200001420004800,
+    "value": "A transformable mobile suit developed for space combat.\nIt inherited its design concept from the Elf Bullock and was successfully miniaturized.\nDesigned to dodge enemy fire and engage in close combat, its operation requires highly skilled pilots such as Mask."
   },
   {
     "id": 110200001420004900,
-    "value": "A general-purpose mobile suit deployed by the Dorette Fleet.\nIts weapons differ depending on affiliation and rank, and ace pilot Rockpie's machine sports a unique color scheme.\nIn addition, Ringo's machine, which was captured by the Megafauna, is painted red for identification."
+    "value": "A general-purpose mobile suit deployed by the Dorette Fleet.\nIts weapons differ depending on affiliation and rank, and ace pilot Rockpie's machine sports a unique color scheme.\nIn addition, Ringo's machine, which was captured by the Megafauna, is painted red for clearer identification."
+  },
+  {
+    "id": 110200001420005000,
+    "value": "A general-purpose mobile suit deployed by the Dorette Fleet.\nRegular units do not come equipped with blade antennas, and their equipment is relatively modest as well."
+  },
+  {
+    "id": 110200001420005100,
+    "value": "A general-purpose mobile suit deployed by the Dorette Fleet.\nDespite its heavy armor and armament, it has multiple large thrusters built in, making it highly maneuverable.\nIt is better suited for defensive missions than the Moran."
+  },
+  {
+    "id": 110200001420005200,
+    "value": "A blue mobile suit piloted by Klim of the Pirate Corps.\nIn addition to a beam rifle with built-in beam wire, it comes armed with a unique weapon called Beam Javelin.\nIts shoulder armor, which doubles as its wings, has powerful thrusters built in for flight, making it highly maneuverable."
   },
   {
     "id": 110200001420005300,
     "value": "A mobile suit designed for solo long-range assaults.\nWith large thrusters built into the wings mounted on both its shoulders, it boasts high maneuverability in the atmosphere.\nIt was initially designed solely for Klim, but was later mass-produced for deployment in the stratosphere."
+  },
+  {
+    "id": 110200001420005400,
+    "value": "A giant, pyramid-shaped mobile armor.\nBarara served as the main pilot after the G-IT Corps gave the Yggdrasill to its newfound ally, the Mask Squadron.\nThe Tender Beam, a cannon capable of both long- and wide-range attacks, can also branch its beam out like tree branches to strike multiple targets at once."
+  },
+  {
+    "id": 110200001420005500,
+    "value": "A general-purpose mobile suit developed at the G-IT Laboratory.\nWhile its armaments are minimal, the front of its legs is equipped with heavy armor, and large thrusters are installed across its frame, including the shoulders.\nThe G-IT Corps operated several Re G-ITs."
+  },
+  {
+    "id": 110200001420005600,
+    "value": "A work mobile suit used to perform various tasks, including maintenance inspections of Capital Tower and training at the academy.\nIt can be equipped with a booster pod on its back and special arms on its waist.\nAdditionally, an unofficial manual details how to use its tools as weapons, such as using its welder as a beam rifle."
   },
   {
     "id": 110200001420005700,
@@ -12573,11 +13077,35 @@
   },
   {
     "id": 110200001420005800,
-    "value": "A mobile suit modified for combat based on the work mobile suit Recten.\nIt is equipped with a fixed beam rifle on its shoulder and hover units on its legs, and it was deployed to bolster defense."
+    "value": "A mobile suit modified for combat based on the work mobile suit Recten.\nIt is equipped with a fixed beam rifle on its shoulder and hover units on its legs, and deployed as part of the defensive forces."
   },
   {
     "id": 110200001420005900,
     "value": "The Moran is a general-purpose mobile suit that pilots the Alincato, a mobile suit-operated support unit deployed by the Dorette Fleet.\nThe Alincato is equipped with a high-output beam cannon and large claws."
+  },
+  {
+    "id": 110200001420006000,
+    "value": "Developed by the Capital Army. The Langebein is a mobile suit support unit that the Wuxia straddles like a motorcycle."
+  },
+  {
+    "id": 110200001420006100,
+    "value": "A mobile suit designed for underwater operations within the Ocean Ring.\nIt is also capable of operating on land or in space, and its head and limbs transform while cruising.\nIt is reminiscent of the Z'Gok, an amphibious mobile suit developed during the Universal Century, in both name and appearance."
+  },
+  {
+    "id": 110200001420006260,
+    "value": "-"
+  },
+  {
+    "id": 110200001420006360,
+    "value": "-"
+  },
+  {
+    "id": 110200001420006560,
+    "value": "One of the G-Type mobile suits built using the records passed down to the Rayhunton family from the space colony nation on the far side of the moon, Towasanga.\nG-System is a general term for high-performance units manufactured based on the G-Series of Rose of Hermes's blueprints.\nAs a legacy from the Universal Century, the exact outlook of the mobile suit remains unknown.\nThe photon armor is incorporated with photon batteries that supply energy to the frame.\nThe unit has a light-emitting exterior and automatically converts the unit's color depending on the backpack equipped onto it.\nThe machine is equipped with the Atmospheric Pack, which enables high-power flight in the atmosphere.\nIn addition, to find the descendants of the Rayhunton family before descending to Earth, the developers implemented the Rayhunton Code, a biometric authentication necessary for activation of the unit.\nAs a result, only those from the Rayhunton lineage can operate the unit with the exception of Raraiya Akuparl, the original pilot."
+  },
+  {
+    "id": 110200001420006660,
+    "value": "A backpack developed in secret at the Amerian Army's Caribbean Marine Laboratory to serve as a general-use booster for G-Series mobile suits in the coming space war.\nIts formal designation is BPAM-02.\nIt was supposed to undergo operational testing with the G-Arcane, a G-Series prototype mobile suit.\nHowever, it was equipped by the G-Self that was seized by Captain Cahill of the Pirate Corps just before the planned tests.\nIt demonstrated impressive performance and was deployed in the operation to steal photon batteries."
   },
   {
     "id": 110200001430000100,
@@ -14237,6 +14765,26 @@
   },
   {
     "id": 110200002400000500,
+    "value": "-"
+  },
+  {
+    "id": 110200002420000100,
+    "value": "As the mother ship of the Pirate Corps, it is equipped with a main battery, among other weapons.\nAn enhanced model of the Nick Space, a newly constructed Amerian ship whose production was halted, the Megafauna's performance is rated highly by the Capital as well.\nDisguised initially as a civilian transport vessel, its home port was located in Amerian territory, at Bequest Island in the Caribbean, and it was tasked with retaking photon batteries.\nDonyell has decorated his seat with artwork of a beautiful woman."
+  },
+  {
+    "id": 110200002420000200,
+    "value": "-"
+  },
+  {
+    "id": 110200002420000300,
+    "value": "-"
+  },
+  {
+    "id": 110200002420000400,
+    "value": "-"
+  },
+  {
+    "id": 110200002420000500,
     "value": "-"
   },
   {
@@ -18996,6 +19544,10 @@
     "value": "Infinite Justice Gundam (METEOR)"
   },
   {
+    "id": 110300001330007010,
+    "value": "Heine Westenfluss's Destiny Gundam"
+  },
+  {
     "id": 110300001333000100,
     "value": "Destiny Impulse"
   },
@@ -19062,6 +19614,10 @@
   {
     "id": 110300001350000210,
     "value": "Rising Freedom Gundam [Flight Mode]"
+  },
+  {
+    "id": 110300001350000550,
+    "value": "Destiny Gundam Spec II (EX)"
   },
   {
     "id": 110300001370000100,
@@ -19988,40 +20544,304 @@
     "value": "Genoace Fox Custom"
   },
   {
+    "id": 110300001420000100,
+    "value": "G-Self"
+  },
+  {
     "id": 110300001420000110,
     "value": "G-Self"
+  },
+  {
+    "id": 110300001420000200,
+    "value": "G-Self Space Pack"
+  },
+  {
+    "id": 110300001420000300,
+    "value": "G-Self Atmospheric Pack"
+  },
+  {
+    "id": 110300001420000400,
+    "value": "G-Self Assault Pack"
+  },
+  {
+    "id": 110300001420000500,
+    "value": "G-Self High Torque Pack"
+  },
+  {
+    "id": 110300001420000600,
+    "value": "G-Self Tricky Pack"
+  },
+  {
+    "id": 110300001420000700,
+    "value": "G-Self Reflector Pack"
+  },
+  {
+    "id": 110300001420000800,
+    "value": "G-Self Perfect Pack"
+  },
+  {
+    "id": 110300001420000850,
+    "value": "G-Self Perfect Pack (EX)"
+  },
+  {
+    "id": 110300001420000900,
+    "value": "Armorzagan"
+  },
+  {
+    "id": 110300001420001000,
+    "value": "Armorzagan [Flight Mode]"
+  },
+  {
+    "id": 110300001420001100,
+    "value": "Wuxia"
+  },
+  {
+    "id": 110300001420001200,
+    "value": "Elf Bull"
+  },
+  {
+    "id": 110300001420001300,
+    "value": "Elf Bull [Flight Mode]"
+  },
+  {
+    "id": 110300001420001500,
+    "value": "Elf Bullock"
+  },
+  {
+    "id": 110300001420001600,
+    "value": "Elf Bullock [Flight Mode]"
+  },
+  {
+    "id": 110300001420001800,
+    "value": "Mask's Elf Bullock"
   },
   {
     "id": 110300001420001810,
     "value": "Elf Bullock (Mask Custom)"
   },
   {
+    "id": 110300001420001900,
+    "value": "Mask's Elf Bullock [Flight Mode]"
+  },
+  {
     "id": 110300001420001910,
     "value": "Elf Bullock (Mask Custom) [Flight Mode]"
+  },
+  {
+    "id": 110300001420002010,
+    "value": "Gaitrash"
+  },
+  {
+    "id": 110300001420002100,
+    "value": "Catsith"
+  },
+  {
+    "id": 110300001420002200,
+    "value": "Kabakali"
+  },
+  {
+    "id": 110300001420002250,
+    "value": "Kabakali (EX)"
+  },
+  {
+    "id": 110300001420002300,
+    "value": "Grimoire"
+  },
+  {
+    "id": 110300001420002400,
+    "value": "Conque de Venus"
+  },
+  {
+    "id": 110300001420002500,
+    "value": "Zacks"
+  },
+  {
+    "id": 110300001420002600,
+    "value": "Zansgatt"
+  },
+  {
+    "id": 110300001420002710,
+    "value": "Kerbes's Zansgatt"
+  },
+  {
+    "id": 110300001420002800,
+    "value": "G-Arcane"
+  },
+  {
+    "id": 110300001420002900,
+    "value": "G-Arcane Full Dress"
+  },
+  {
+    "id": 110300001420003000,
+    "value": "G-Rach"
+  },
+  {
+    "id": 110300001420003100,
+    "value": "G-Lucifer"
+  },
+  {
+    "id": 110300001420003200,
+    "value": "Gaeon"
+  },
+  {
+    "id": 110300001420003300,
+    "value": "Gastima"
+  },
+  {
+    "id": 110300001420003400,
+    "value": "Jahannam"
+  },
+  {
+    "id": 110300001420003500,
+    "value": "Space Jahannam"
+  },
+  {
+    "id": 110300001420003610,
+    "value": "Klim Nick's Space Jahannam"
+  },
+  {
+    "id": 110300001420003700,
+    "value": "Grod"
+  },
+  {
+    "id": 110300001420003800,
+    "value": "Dharma"
+  },
+  {
+    "id": 110300001420003900,
+    "value": "Dahack"
+  },
+  {
+    "id": 110300001420004000,
+    "value": "Trinity"
+  },
+  {
+    "id": 110300001420004100,
+    "value": "Neodu"
+  },
+  {
+    "id": 110300001420004200,
+    "value": "Bifron"
+  },
+  {
+    "id": 110300001420004300,
+    "value": "Hecate"
+  },
+  {
+    "id": 110300001420004400,
+    "value": "Poligit"
+  },
+  {
+    "id": 110300001420004500,
+    "value": "Mazraster"
+  },
+  {
+    "id": 110300001420004600,
+    "value": "Mask's Mack Knife"
+  },
+  {
+    "id": 110300001420004610,
+    "value": "Mask's Mack Knife"
+  },
+  {
+    "id": 110300001420004700,
+    "value": "Barara's Mack Knife"
   },
   {
     "id": 110300001420004710,
     "value": "Barara's Mack Knife"
   },
   {
+    "id": 110300001420004800,
+    "value": "Mack Knife"
+  },
+  {
+    "id": 110300001420004900,
+    "value": "Rockpie's Moran"
+  },
+  {
     "id": 110300001420004910,
     "value": "Rockpie's Moran"
   },
   {
+    "id": 110300001420005000,
+    "value": "Moran"
+  },
+  {
+    "id": 110300001420005100,
+    "value": "Elmoran"
+  },
+  {
+    "id": 110300001420005200,
+    "value": "Montero"
+  },
+  {
+    "id": 110300001420005300,
+    "value": "Montero Mass-Production Type"
+  },
+  {
     "id": 110300001420005310,
-    "value": "Montero (Mass Production Type)"
+    "value": "Montero Mass-Production Type"
+  },
+  {
+    "id": 110300001420005400,
+    "value": "Yggdrasill"
+  },
+  {
+    "id": 110300001420005500,
+    "value": "Re G-IT"
+  },
+  {
+    "id": 110300001420005600,
+    "value": "Recten"
+  },
+  {
+    "id": 110300001420005700,
+    "value": "Recten Instructor Type"
   },
   {
     "id": 110300001420005710,
     "value": "Recten (Instructor Type)"
   },
   {
+    "id": 110300001420005800,
+    "value": "Recksnow"
+  },
+  {
     "id": 110300001420005810,
     "value": "Recksnow"
   },
   {
+    "id": 110300001420005900,
+    "value": "Moran & Alincato"
+  },
+  {
     "id": 110300001420005910,
     "value": "Moran & Alincato"
+  },
+  {
+    "id": 110300001420006010,
+    "value": "Wuxia & Langebein"
+  },
+  {
+    "id": 110300001420006100,
+    "value": "Z'Goggy"
+  },
+  {
+    "id": 110300001420006260,
+    "value": "-"
+  },
+  {
+    "id": 110300001420006360,
+    "value": "-"
+  },
+  {
+    "id": 110300001420006560,
+    "value": "G-Self Atmospheric Pack"
+  },
+  {
+    "id": 110300001420006660,
+    "value": "G-Self Space Pack"
   },
   {
     "id": 110300001430000100,
@@ -21264,6 +22084,10 @@
     "value": "Gold Haro"
   },
   {
+    "id": 110300001850004610,
+    "value": "Gold Haro"
+  },
+  {
     "id": 110300001850004700,
     "value": "Platinum Haro"
   },
@@ -21806,6 +22630,26 @@
   {
     "id": 110300002400000500,
     "value": "Fa Bose"
+  },
+  {
+    "id": 110300002420000100,
+    "value": "Megafauna"
+  },
+  {
+    "id": 110300002420000200,
+    "value": "Knossos"
+  },
+  {
+    "id": 110300002420000300,
+    "value": "Garanden"
+  },
+  {
+    "id": 110300002420000400,
+    "value": "Salamandra"
+  },
+  {
+    "id": 110300002420000500,
+    "value": "Rattle-Python"
   },
   {
     "id": 110300002430000100,
@@ -26564,6 +27408,10 @@
     "value": "Infinite Justice Gundam (METEOR)"
   },
   {
+    "id": 110400001330007010,
+    "value": "Heine Westenfluss's Destiny Gundam"
+  },
+  {
     "id": 110400001333000100,
     "value": "Destiny Impulse"
   },
@@ -26630,6 +27478,10 @@
   {
     "id": 110400001350000210,
     "value": "Rising Freedom Gundam [Flight Mode]"
+  },
+  {
+    "id": 110400001350000550,
+    "value": "Destiny Gundam Spec II (EX)"
   },
   {
     "id": 110400001370000100,
@@ -27556,40 +28408,304 @@
     "value": "Genoace Fox Custom"
   },
   {
+    "id": 110400001420000100,
+    "value": "G-Self"
+  },
+  {
     "id": 110400001420000110,
     "value": "G-Self"
+  },
+  {
+    "id": 110400001420000200,
+    "value": "G-Self Space Pack"
+  },
+  {
+    "id": 110400001420000300,
+    "value": "G-Self Atmospheric Pack"
+  },
+  {
+    "id": 110400001420000400,
+    "value": "G-Self Assault Pack"
+  },
+  {
+    "id": 110400001420000500,
+    "value": "G-Self High Torque Pack"
+  },
+  {
+    "id": 110400001420000600,
+    "value": "G-Self Tricky Pack"
+  },
+  {
+    "id": 110400001420000700,
+    "value": "G-Self Reflector Pack"
+  },
+  {
+    "id": 110400001420000800,
+    "value": "G-Self Perfect Pack"
+  },
+  {
+    "id": 110400001420000850,
+    "value": "G-Self Perfect Pack (EX)"
+  },
+  {
+    "id": 110400001420000900,
+    "value": "Armorzagan"
+  },
+  {
+    "id": 110400001420001000,
+    "value": "Armorzagan [Flight Mode]"
+  },
+  {
+    "id": 110400001420001100,
+    "value": "Wuxia"
+  },
+  {
+    "id": 110400001420001200,
+    "value": "Elf Bull"
+  },
+  {
+    "id": 110400001420001300,
+    "value": "Elf Bull [Flight Mode]"
+  },
+  {
+    "id": 110400001420001500,
+    "value": "Elf Bullock"
+  },
+  {
+    "id": 110400001420001600,
+    "value": "Elf Bullock [Flight Mode]"
+  },
+  {
+    "id": 110400001420001800,
+    "value": "Mask's Elf Bullock"
   },
   {
     "id": 110400001420001810,
     "value": "Elf Bullock (Mask Custom)"
   },
   {
+    "id": 110400001420001900,
+    "value": "Mask's Elf Bullock"
+  },
+  {
     "id": 110400001420001910,
     "value": "Elf Bullock (Mask Custom) [Flight Mode]"
+  },
+  {
+    "id": 110400001420002010,
+    "value": "Gaitrash"
+  },
+  {
+    "id": 110400001420002100,
+    "value": "Catsith"
+  },
+  {
+    "id": 110400001420002200,
+    "value": "Kabakali"
+  },
+  {
+    "id": 110400001420002250,
+    "value": "Kabakali (EX)"
+  },
+  {
+    "id": 110400001420002300,
+    "value": "Grimoire"
+  },
+  {
+    "id": 110400001420002400,
+    "value": "Conque de Venus"
+  },
+  {
+    "id": 110400001420002500,
+    "value": "Zacks"
+  },
+  {
+    "id": 110400001420002600,
+    "value": "Zansgatt"
+  },
+  {
+    "id": 110400001420002710,
+    "value": "Kerbes's Zansgatt"
+  },
+  {
+    "id": 110400001420002800,
+    "value": "G-Arcane"
+  },
+  {
+    "id": 110400001420002900,
+    "value": "G-Arcane Full Dress"
+  },
+  {
+    "id": 110400001420003000,
+    "value": "G-Rach"
+  },
+  {
+    "id": 110400001420003100,
+    "value": "G-Lucifer"
+  },
+  {
+    "id": 110400001420003200,
+    "value": "Gaeon"
+  },
+  {
+    "id": 110400001420003300,
+    "value": "Gastima"
+  },
+  {
+    "id": 110400001420003400,
+    "value": "Jahannam"
+  },
+  {
+    "id": 110400001420003500,
+    "value": "Space Jahannam"
+  },
+  {
+    "id": 110400001420003610,
+    "value": "Klim Nick's Space Jahannam"
+  },
+  {
+    "id": 110400001420003700,
+    "value": "Grod"
+  },
+  {
+    "id": 110400001420003800,
+    "value": "Dharma"
+  },
+  {
+    "id": 110400001420003900,
+    "value": "Dahack"
+  },
+  {
+    "id": 110400001420004000,
+    "value": "Trinity"
+  },
+  {
+    "id": 110400001420004100,
+    "value": "Neodu"
+  },
+  {
+    "id": 110400001420004200,
+    "value": "Bifron"
+  },
+  {
+    "id": 110400001420004300,
+    "value": "Hecate"
+  },
+  {
+    "id": 110400001420004400,
+    "value": "Poligit"
+  },
+  {
+    "id": 110400001420004500,
+    "value": "Mazraster"
+  },
+  {
+    "id": 110400001420004600,
+    "value": "Mask's Mack Knife"
+  },
+  {
+    "id": 110400001420004610,
+    "value": "Mask's Mack Knife"
+  },
+  {
+    "id": 110400001420004700,
+    "value": "Barara's Mack Knife"
   },
   {
     "id": 110400001420004710,
     "value": "Barara's Mack Knife"
   },
   {
+    "id": 110400001420004800,
+    "value": "Mack Knife"
+  },
+  {
+    "id": 110400001420004900,
+    "value": "Rockpie's Moran"
+  },
+  {
     "id": 110400001420004910,
     "value": "Rockpie's Moran"
   },
   {
+    "id": 110400001420005000,
+    "value": "Moran"
+  },
+  {
+    "id": 110400001420005100,
+    "value": "Elmoran"
+  },
+  {
+    "id": 110400001420005200,
+    "value": "Montero"
+  },
+  {
+    "id": 110400001420005300,
+    "value": "Montero Mass-Production Type"
+  },
+  {
     "id": 110400001420005310,
-    "value": "Montero (Mass Production Type)"
+    "value": "Montero Mass-Production Type"
+  },
+  {
+    "id": 110400001420005400,
+    "value": "Yggdrasill"
+  },
+  {
+    "id": 110400001420005500,
+    "value": "Re G-IT"
+  },
+  {
+    "id": 110400001420005600,
+    "value": "Recten"
+  },
+  {
+    "id": 110400001420005700,
+    "value": "Recten Instructor Type"
   },
   {
     "id": 110400001420005710,
-    "value": "Recten (Instructor Type)"
+    "value": "Recten Instructor Type"
+  },
+  {
+    "id": 110400001420005800,
+    "value": "Recksnow"
   },
   {
     "id": 110400001420005810,
     "value": "Recksnow"
   },
   {
+    "id": 110400001420005900,
+    "value": "Moran & Alincato"
+  },
+  {
     "id": 110400001420005910,
     "value": "Moran & Alincato"
+  },
+  {
+    "id": 110400001420006010,
+    "value": "Wuxia & Langebein"
+  },
+  {
+    "id": 110400001420006100,
+    "value": "Z'Goggy"
+  },
+  {
+    "id": 110400001420006260,
+    "value": "-"
+  },
+  {
+    "id": 110400001420006360,
+    "value": "-"
+  },
+  {
+    "id": 110400001420006560,
+    "value": "G-Self Atmospheric Pack"
+  },
+  {
+    "id": 110400001420006660,
+    "value": "G-Self Space Pack"
   },
   {
     "id": 110400001430000100,
@@ -28832,6 +29948,10 @@
     "value": "Gold Haro"
   },
   {
+    "id": 110400001850004610,
+    "value": "Gold Haro"
+  },
+  {
     "id": 110400001850004700,
     "value": "Platinum Haro"
   },
@@ -29374,6 +30494,26 @@
   {
     "id": 110400002400000500,
     "value": "Fa Bose"
+  },
+  {
+    "id": 110400002420000100,
+    "value": "Megafauna"
+  },
+  {
+    "id": 110400002420000200,
+    "value": "Knossos"
+  },
+  {
+    "id": 110400002420000300,
+    "value": "Garanden"
+  },
+  {
+    "id": 110400002420000400,
+    "value": "Salamandra"
+  },
+  {
+    "id": 110400002420000500,
+    "value": "Rattle-Python"
   },
   {
     "id": 110400002430000100,

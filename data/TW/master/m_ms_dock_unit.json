@@ -594,6 +594,28 @@
     "SortOrder": 40000019
   },
   {
+    "Id": 1420000800,
+    "ResourceId": "g4200u00800",
+    "NameLanguageId": 110100001420000800,
+    "ProfileLanguageId": 110200001420000800,
+    "AlphabetNameLanguageId": 0,
+    "SeriesId": 4200,
+    "ModelNumber": "YG-111",
+    "ScheduleId": 2612509901,
+    "SortOrder": 42000015
+  },
+  {
+    "Id": 1420002200,
+    "ResourceId": "g4200u02200",
+    "NameLanguageId": 110100001420002200,
+    "ProfileLanguageId": 110200001420002200,
+    "AlphabetNameLanguageId": 0,
+    "SeriesId": 4200,
+    "ModelNumber": "VGMM-Git01",
+    "ScheduleId": 2612509901,
+    "SortOrder": 42000031
+  },
+  {
     "Id": 1430000200,
     "ResourceId": "g4300u00200",
     "NameLanguageId": 110100001430000200,

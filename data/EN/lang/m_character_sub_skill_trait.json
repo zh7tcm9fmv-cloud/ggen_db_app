@@ -4,7 +4,15 @@
     "value": "[Sub] High Speed"
   },
   {
+    "id": 142214200005060101,
+    "value": "[Sub] Ranged Boost"
+  },
+  {
     "id": 142313360007000101,
-    "value": "Increase MOV by 1 (1 turn(s))."
+    "value": "During the next movement after activating the effect, increase MOV by 1.\n(Once per battle)"
+  },
+  {
+    "id": 142314200005060101,
+    "value": "During the next combat after activating the effect,\nincrease Ranged by 10% (1 turn(s)).\n(Once per battle)"
   }
 ]

@@ -2372,6 +2372,10 @@
     "value": "When executing a counter or Support Counter,\nincrease ATK by 10%."
   },
   {
+    "id": 141200000101160301,
+    "value": "When executing a counter or Support Counter,\nincrease ATK by 15%."
+  },
+  {
     "id": 141200000101160401,
     "value": "When executing a counter or Support Counter,\nincrease ATK by 20%."
   },
@@ -3180,6 +3184,14 @@
     "value": ""
   },
   {
+    "id": 141200000101750101,
+    "value": "When Vigor is \"Supercharged\" or greater,\nincrease own ATK by 5%\nand own MOV by 1."
+  },
+  {
+    "id": 141200000101750102,
+    "value": ""
+  },
+  {
     "id": 141200000101750301,
     "value": "When Vigor is \"Supercharged\" or greater,\nincrease ATK by 10%\nand MOV by 1."
   },
@@ -3260,12 +3272,72 @@
     "value": ""
   },
   {
+    "id": 141200000101870201,
+    "value": "When attacking in a combat,\nincrease own ATK by 10%.\n*Excluding Counter, Support Attack, and Counter Support."
+  },
+  {
     "id": 141200000101870301,
     "value": "When attacking in a combat,\nincrease own ATK by 15%.\n*Excluding Counter, Support Attack, and Counter Support."
   },
   {
     "id": 141200000101880101,
     "value": "When Vigor is \"Supercharged\" or greater, \nincrease movement range for Support Defense by 1."
+  },
+  {
+    "id": 141200000101900201,
+    "value": "When combating enemies from a specified series, increase own ATK and DEF by 20%."
+  },
+  {
+    "id": 141200000101900202,
+    "value": ""
+  },
+  {
+    "id": 141200000101900301,
+    "value": "When combating enemies from a specified series, increase own ATK and DEF by 25%."
+  },
+  {
+    "id": 141200000101900302,
+    "value": ""
+  },
+  {
+    "id": 141200000101900401,
+    "value": "When combating enemies from a specified series, increase own ATK and DEF by 30%."
+  },
+  {
+    "id": 141200000101900402,
+    "value": ""
+  },
+  {
+    "id": 141200000101910301,
+    "value": "When enemies attack with a beam weapon,\nreduce damage taken by 20%."
+  },
+  {
+    "id": 141200000101910302,
+    "value": "After taking Beam Weapon damage during combat,\nrestore own EN by 5% at the end of combat."
+  },
+  {
+    "id": 141200000101910303,
+    "value": ""
+  },
+  {
+    "id": 141200000101910501,
+    "value": "When enemies attack with a beam weapon,\nreduce damage taken by 30%."
+  },
+  {
+    "id": 141200000101910502,
+    "value": "After taking Beam Weapon damage during combat,\nrestore own EN by 10% at the end of combat."
+  },
+  {
+    "id": 141200000101910503,
+    "value": ""
+  },
+  {
+    "id": 141200000101920101,
+    "value": "When attacking an enemy from 4 or more spaces away,\nincrease ATK by 10%."
+  },
+  {
+    "id": 141200000101930201,
+    "value": "When Vigor is \"Supercharged\" or greater,\nincrease ATK by 10%."
   },
   {
     "id": 141200000101940101,
@@ -3289,6 +3361,30 @@
   },
   {
     "id": 141200000101940302,
+    "value": ""
+  },
+  {
+    "id": 141200000102090301,
+    "value": "When enemies attack with a beam weapon,\nreduce damage taken by 20%."
+  },
+  {
+    "id": 141200000102090302,
+    "value": "After taking Beam Weapon damage during combat,\nrestore own EN by 5% at the end of combat."
+  },
+  {
+    "id": 141200000102090303,
+    "value": ""
+  },
+  {
+    "id": 141200000102090501,
+    "value": "When enemies attack with a beam weapon,\nreduce damage taken by 30%."
+  },
+  {
+    "id": 141200000102090502,
+    "value": "After taking Beam Weapon damage during combat,\nrestore own EN by 10% at the end of combat."
+  },
+  {
+    "id": 141200000102090503,
     "value": ""
   },
   {
@@ -9476,6 +9572,54 @@
     "value": "When piloting units that have the [Condition 1] tag,\nincrease own ATK by 2% (up to 10%) for each unit\nin the same squad that has the [Condition 2] tag (On battle start)."
   },
   {
+    "id": 141200000203330101,
+    "value": "When piloting units from specified series,\nChance Step +1 time(s)"
+  },
+  {
+    "id": 141200000203340101,
+    "value": "When piloting units from specified series,\nSupport Attack/Counter +1 time(s)"
+  },
+  {
+    "id": 141200000203350101,
+    "value": "When piloting units from specified series,\nSupport Defense +1 time(s)."
+  },
+  {
+    "id": 141200000203360101,
+    "value": "When piloting units with specified tags,\nincrease damage dealt to enemies by 5%\nand reduce damage taken by 5%."
+  },
+  {
+    "id": 141200000203360102,
+    "value": ""
+  },
+  {
+    "id": 141200000203360201,
+    "value": "When piloting units with specified tags,\nincrease damage dealt to enemies by 10%\nand reduce damage taken by 10%."
+  },
+  {
+    "id": 141200000203360202,
+    "value": ""
+  },
+  {
+    "id": 141200000203370101,
+    "value": "When piloting units with specified tags,\nincrease damage dealt to enemies by 5%\nand reduce damage taken by 5%."
+  },
+  {
+    "id": 141200000203370102,
+    "value": ""
+  },
+  {
+    "id": 141200000203370201,
+    "value": "When piloting units with specified tags,\nincrease damage dealt to enemies by 10%\nand reduce damage taken by 10%."
+  },
+  {
+    "id": 141200000203370202,
+    "value": ""
+  },
+  {
+    "id": 141200000203390201,
+    "value": "When piloting units from specified series,\nincrease own ATK by 15% when countering."
+  },
+  {
     "id": 141200000203400101,
     "value": "When piloting units with specified tags,\nincrease damage dealt to enemies by 5%\nand reduce damage taken by 5%."
   },
@@ -9514,6 +9658,122 @@
   {
     "id": 141200000203400502,
     "value": ""
+  },
+  {
+    "id": 141200000203410201,
+    "value": "When piloting units from specified series,\nincrease own Ranged, Melee, and Reaction by 7%."
+  },
+  {
+    "id": 141200000203410202,
+    "value": ""
+  },
+  {
+    "id": 141200000203410203,
+    "value": ""
+  },
+  {
+    "id": 141200000203410301,
+    "value": "When piloting units from specified series,\nincrease own Ranged, Melee, and Reaction by 10%."
+  },
+  {
+    "id": 141200000203410302,
+    "value": ""
+  },
+  {
+    "id": 141200000203410303,
+    "value": ""
+  },
+  {
+    "id": 141200000203410501,
+    "value": "When piloting units from specified series,\nincrease own Ranged, Melee, and Reaction by 15%."
+  },
+  {
+    "id": 141200000203410502,
+    "value": ""
+  },
+  {
+    "id": 141200000203410503,
+    "value": ""
+  },
+  {
+    "id": 141200000203420101,
+    "value": "Units in your squad with specified tags\ngain increased ATK and DEF 3% (permanent) (On battle start)."
+  },
+  {
+    "id": 141200000203420102,
+    "value": ""
+  },
+  {
+    "id": 141200000203420103,
+    "value": "Increase ATK by 3%."
+  },
+  {
+    "id": 141200000203420104,
+    "value": "Increase DEF by 3%."
+  },
+  {
+    "id": 141200000203430101,
+    "value": "Chance Step +1 time(s)."
+  },
+  {
+    "id": 141200000203430102,
+    "value": "When piloting units with specified tags,\nreduce damage taken by 15%."
+  },
+  {
+    "id": 141200000203430103,
+    "value": "When piloting units with specified tags,\nincrease own Weapon Power by 10%."
+  },
+  {
+    "id": 141200000203440101,
+    "value": "Support Attack/Counter +1 time(s)."
+  },
+  {
+    "id": 141200000203440102,
+    "value": "When piloting units from specified series,\nincrease own MP by 5\nand increase damage dealt to enemies by 15%."
+  },
+  {
+    "id": 141200000203440103,
+    "value": ""
+  },
+  {
+    "id": 141200000203440104,
+    "value": "When piloting units with a specified tag and Vigor is \"Supercharged\" or greater,\nincrease own Critical Rate by 25%\nand increase own Ranged and Melee by 15%."
+  },
+  {
+    "id": 141200000203440105,
+    "value": ""
+  },
+  {
+    "id": 141200000203440106,
+    "value": ""
+  },
+  {
+    "id": 141200000203440107,
+    "value": "When piloting the Destiny Gundam Spec II (EX) and own Vigor is \"Supercharged\" or greater,\nadd 5% to the weapon effect value for Increased Special Weapon Damage Taken."
+  },
+  {
+    "id": 141200000203450101,
+    "value": "When piloting the Kabakali (EX),\nincrease own MOV by 1\nand reduce own weapon MP consumption by 3."
+  },
+  {
+    "id": 141200000203450102,
+    "value": ""
+  },
+  {
+    "id": 141200000203450103,
+    "value": "When piloting units from specified series,\nincrease own MP by 6,\nincrease damage dealt to enemies by 15%,\nand reduce own damage taken by 15%."
+  },
+  {
+    "id": 141200000203450104,
+    "value": ""
+  },
+  {
+    "id": 141200000203450105,
+    "value": ""
+  },
+  {
+    "id": 141200000203460101,
+    "value": "When piloting units with specified tags,\nChance Step +1 time(s)."
   },
   {
     "id": 141200000300010101,
@@ -11780,6 +12040,42 @@
     "value": ""
   },
   {
+    "id": 141200000310530101,
+    "value": "When this unit attacks, reduce enemy's DEF by 2% for this attack."
+  },
+  {
+    "id": 141200000310530201,
+    "value": "When this unit attacks, reduce enemy's DEF by 5% for this attack."
+  },
+  {
+    "id": 141200000310530301,
+    "value": "When this unit attacks, reduce enemy's DEF by 10% for this attack."
+  },
+  {
+    "id": 141200000310530401,
+    "value": "When this unit attacks, reduce enemy's DEF by 15% for this attack."
+  },
+  {
+    "id": 141200000310530501,
+    "value": "When this unit attacks, reduce enemy's DEF by 20% for this attack."
+  },
+  {
+    "id": 141200000310530601,
+    "value": "When this unit attacks, reduce enemy's DEF by 25% for this attack."
+  },
+  {
+    "id": 141200000310530701,
+    "value": "When this unit attacks, reduce enemy's DEF by 30% for this attack."
+  },
+  {
+    "id": 141200000310530801,
+    "value": "When this unit attacks, reduce enemy's DEF by 35% for this attack."
+  },
+  {
+    "id": 141200000310530901,
+    "value": "When this unit attacks, reduce enemy's DEF by 40% for this attack."
+  },
+  {
     "id": 141200000320030101,
     "value": "ATK Down {0}%."
   },
@@ -12390,6 +12686,42 @@
   {
     "id": 141200000320390901,
     "value": "The higher your MP is, the greater Weapon Power increases (up to 9%)."
+  },
+  {
+    "id": 141200000320540101,
+    "value": "Weapon Effect Value Up (& DEF Down 1%)"
+  },
+  {
+    "id": 141200000320540201,
+    "value": "Weapon Effect Value Up (& DEF Down 2%)"
+  },
+  {
+    "id": 141200000320540301,
+    "value": "Weapon Effect Value Up (& DEF Down 3%)"
+  },
+  {
+    "id": 141200000320540401,
+    "value": "Weapon Effect Value Up (& DEF Down 4%)"
+  },
+  {
+    "id": 141200000320540501,
+    "value": "Weapon Effect Value Up (& DEF Down 5%)"
+  },
+  {
+    "id": 141200000320540601,
+    "value": "Weapon Effect Value Up (& DEF Down 6%)"
+  },
+  {
+    "id": 141200000320540701,
+    "value": "Weapon Effect Value Up (& DEF Down 7%)"
+  },
+  {
+    "id": 141200000320540801,
+    "value": "Weapon Effect Value Up (& DEF Down 8%)"
+  },
+  {
+    "id": 141200000320540901,
+    "value": "Weapon Effect Value Up (& DEF Down 9%)"
   },
   {
     "id": 141200000350100101,
@@ -16092,6 +16424,90 @@
     "value": "Increase DEF by 12%."
   },
   {
+    "id": 141200000407380101,
+    "value": "Increase DEF by 250."
+  },
+  {
+    "id": 141200000407380102,
+    "value": "Decrease Mobility by 50."
+  },
+  {
+    "id": 141200000407390101,
+    "value": "Increase Max HP by 2000."
+  },
+  {
+    "id": 141200000407400101,
+    "value": "Increase Mobility by 8%."
+  },
+  {
+    "id": 141200000407410101,
+    "value": "Increase ATK by 8%."
+  },
+  {
+    "id": 141200000407420101,
+    "value": "Increase DEF by 200."
+  },
+  {
+    "id": 141200000407430101,
+    "value": "Increase ATK by 200."
+  },
+  {
+    "id": 141200000407440101,
+    "value": "Increase DEF by 8%."
+  },
+  {
+    "id": 141200000407450101,
+    "value": "Increase ATK by 8%."
+  },
+  {
+    "id": 141200000407460101,
+    "value": "Increase Mobility by 200."
+  },
+  {
+    "id": 141200000407470101,
+    "value": "Increase ATK by 250."
+  },
+  {
+    "id": 141200000407470102,
+    "value": "Decrease Mobility by 50."
+  },
+  {
+    "id": 141200000407480101,
+    "value": "Increase Max HP by 8%."
+  },
+  {
+    "id": 141200000407490101,
+    "value": "Increase ATK by 8%."
+  },
+  {
+    "id": 141200000407500101,
+    "value": "Increase own ATK by 10%.\nAlso, ignores the enemy's \"Fixed Max Damage Taken (Max 1 Damage / Critical Effective)\" effect during combat."
+  },
+  {
+    "id": 141200000407500102,
+    "value": ""
+  },
+  {
+    "id": 141200000407510101,
+    "value": "Increase ATK by 5%."
+  },
+  {
+    "id": 141200000407510102,
+    "value": "When equipped to Montero,\nincrease ATK by 2%."
+  },
+  {
+    "id": 141200000407520101,
+    "value": "Increase DEF by 8%."
+  },
+  {
+    "id": 141200000407520102,
+    "value": "When equipped to Montero,\nincrease DEF by 2%."
+  },
+  {
+    "id": 141200000407530101,
+    "value": "Increase ATK by 12%."
+  },
+  {
     "id": 141200000407540101,
     "value": "Increase Max HP by 8600."
   },
@@ -17217,43 +17633,43 @@
   },
   {
     "id": 141200000510760101,
-    "value": "When enemies attack from within 3 space(s),\nincrease ATK by 30%."
+    "value": "When attacking enemies within 3 space(s),\nincrease own ATK by 30%."
   },
   {
     "id": 141200000510760201,
-    "value": "When enemies attack from within 3 space(s),\nincrease ATK by 60%."
+    "value": "When attacking enemies within 3 space(s),\nincrease own ATK by 60%."
   },
   {
     "id": 141200000510760301,
-    "value": "When enemies attack from within 3 space(s),\nincrease ATK by 90%."
+    "value": "When attacking enemies within 3 space(s),\nincrease own ATK by 90%."
   },
   {
     "id": 141200000510760401,
-    "value": "When enemies attack from within 3 space(s),\nincrease ATK by 120%."
+    "value": "When attacking enemies within 3 space(s),\nincrease own ATK by 120%."
   },
   {
     "id": 141200000510760501,
-    "value": "When enemies attack from within 3 space(s),\nincrease ATK by 150%."
+    "value": "When attacking enemies within 3 space(s),\nincrease own ATK by 150%."
   },
   {
     "id": 141200000510760601,
-    "value": "When enemies attack from within 3 space(s),\nincrease ATK by 180%."
+    "value": "When attacking enemies within 3 space(s),\nincrease own ATK by 180%."
   },
   {
     "id": 141200000510760701,
-    "value": "When enemies attack from within 3 space(s),\nincrease ATK by 210%."
+    "value": "When attacking enemies within 3 space(s),\nincrease own ATK by 210%."
   },
   {
     "id": 141200000510760801,
-    "value": "When enemies attack from within 3 space(s),\nincrease ATK by 240%."
+    "value": "When attacking enemies within 3 space(s),\nincrease own ATK by 240%."
   },
   {
     "id": 141200000510760901,
-    "value": "When enemies attack from within 3 space(s),\nincrease ATK by 270%."
+    "value": "When attacking enemies within 3 space(s),\nincrease own ATK by 270%."
   },
   {
     "id": 141200000510761001,
-    "value": "When enemies attack from within 3 space(s),\nincrease ATK by 300%."
+    "value": "When attacking enemies within 3 space(s),\nincrease own ATK by 300%."
   },
   {
     "id": 141200000510770101,
@@ -17986,6 +18402,26 @@
   {
     "id": 141200000511780101,
     "value": "When HP is 50% or below,\nincrease own ATK by 100%."
+  },
+  {
+    "id": 141200000511801001,
+    "value": "When enemies attack with beam weapons in a combat,\ndecrease enemies' beam Weapon Power by 100%."
+  },
+  {
+    "id": 141200000511810101,
+    "value": "Applies “Fixed Max Damage Taken (Max 1 Damage / Critical Effective)” to self."
+  },
+  {
+    "id": 141200000511810102,
+    "value": "When taking damage, the damage cannot exceed 1. (Critical effective)"
+  },
+  {
+    "id": 141200000511820102,
+    "value": "When taking damage, the damage cannot exceed 2026."
+  },
+  {
+    "id": 141200000511830102,
+    "value": "When taking damage, the damage cannot exceed 2027."
   },
   {
     "id": 141200000512910101,
@@ -21038,6 +21474,58 @@
   {
     "id": 141200000613340101,
     "value": "When Rey Za Burrel in your squad is defeated, Increase own DEF by 100%."
+  },
+  {
+    "id": 141200000613350101,
+    "value": "Increase Mobility by 5%."
+  },
+  {
+    "id": 141200000613360201,
+    "value": "Increase Mobility by 5%\nfor squad units piloted by Klim Nick."
+  },
+  {
+    "id": 141200000613370101,
+    "value": "Increase DEF by 500%\nfor squad units piloted by Barara Peor"
+  },
+  {
+    "id": 141200000613370102,
+    "value": "Increase DEF by 500%."
+  },
+  {
+    "id": 141200000613380101,
+    "value": "Increase DEF by 500%\nfor squad units piloted by Manny Ambassada"
+  },
+  {
+    "id": 141200000613380102,
+    "value": "Increase DEF by 500%."
+  },
+  {
+    "id": 141200000613390101,
+    "value": "Increase ATK by 200%\nfor squad units piloted by Rockpie Getty"
+  },
+  {
+    "id": 141200000613390102,
+    "value": "Increase ATK by 200%."
+  },
+  {
+    "id": 141200000613400101,
+    "value": "Increase ATK by 100%\nfor squad units piloted by Mashner Hume"
+  },
+  {
+    "id": 141200000613400102,
+    "value": "Increase ATK by 100%."
+  },
+  {
+    "id": 141200000613410101,
+    "value": "Prioritize attacking enemies that have been attacked by enemy [Mask]."
+  },
+  {
+    "id": 141200000613420101,
+    "value": "Prioritize attacking enemies that have been attacked by enemy [Manny Ambassada]."
+  },
+  {
+    "id": 141200000613430101,
+    "value": "Chance Step will trigger 1 time(s) at the end of combat regardless of whether or not enemies have been defeated."
   },
   {
     "id": 141200000699000101,

@@ -5410,6 +5410,436 @@
     "BeforeUnitDevelopmentPieceId": 0
   },
   {
+    "Id": 142001000000,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 0,
+    "ColNumber": 0,
+    "UnitId": 1420005000,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 50,
+    "BeforeUnitDevelopmentPieceId": 0
+  },
+  {
+    "Id": 142001000004,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 4,
+    "ColNumber": 0,
+    "UnitId": 1420002300,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 50,
+    "BeforeUnitDevelopmentPieceId": 0
+  },
+  {
+    "Id": 142001002000,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 0,
+    "ColNumber": 2,
+    "UnitId": 1420005100,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 50,
+    "BeforeUnitDevelopmentPieceId": 142001000000
+  },
+  {
+    "Id": 142001002002,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 2,
+    "ColNumber": 2,
+    "UnitId": 1420004100,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 50,
+    "BeforeUnitDevelopmentPieceId": 142001000000
+  },
+  {
+    "Id": 142001002004,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 4,
+    "ColNumber": 2,
+    "UnitId": 1420000100,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 50,
+    "BeforeUnitDevelopmentPieceId": 142001000004
+  },
+  {
+    "Id": 142001002014,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 14,
+    "ColNumber": 2,
+    "UnitId": 1420003400,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 50,
+    "BeforeUnitDevelopmentPieceId": 142001000004
+  },
+  {
+    "Id": 142001004000,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 0,
+    "ColNumber": 4,
+    "UnitId": 1420002500,
+    "IsMultipleUnitDevelopment": true,
+    "InitialLevel": 55,
+    "BeforeUnitDevelopmentPieceId": 142001002000
+  },
+  {
+    "Id": 142001004004,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 4,
+    "ColNumber": 4,
+    "UnitId": 1420002800,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 55,
+    "BeforeUnitDevelopmentPieceId": 142001002004
+  },
+  {
+    "Id": 142001004006,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 6,
+    "ColNumber": 4,
+    "UnitId": 1420000300,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 55,
+    "BeforeUnitDevelopmentPieceId": 142001002004
+  },
+  {
+    "Id": 142001004010,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 10,
+    "ColNumber": 4,
+    "UnitId": 1420000200,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 55,
+    "BeforeUnitDevelopmentPieceId": 142001002004
+  },
+  {
+    "Id": 142001004014,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 14,
+    "ColNumber": 4,
+    "UnitId": 1420000900,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 55,
+    "BeforeUnitDevelopmentPieceId": 142001002014
+  },
+  {
+    "Id": 142001004016,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 16,
+    "ColNumber": 4,
+    "UnitId": 1420003500,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 55,
+    "BeforeUnitDevelopmentPieceId": 142001002014
+  },
+  {
+    "Id": 142001006014,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 14,
+    "ColNumber": 6,
+    "UnitId": 1420004300,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 55,
+    "BeforeUnitDevelopmentPieceId": 142001004014
+  },
+  {
+    "Id": 142001006016,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 16,
+    "ColNumber": 6,
+    "UnitId": 1420005300,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 55,
+    "BeforeUnitDevelopmentPieceId": 142001004016
+  },
+  {
+    "Id": 142001008000,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 0,
+    "ColNumber": 8,
+    "UnitId": 1420003100,
+    "IsMultipleUnitDevelopment": true,
+    "InitialLevel": 60,
+    "BeforeUnitDevelopmentPieceId": 142001004004
+  },
+  {
+    "Id": 142001008004,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 4,
+    "ColNumber": 8,
+    "UnitId": 1420002900,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 60,
+    "BeforeUnitDevelopmentPieceId": 142001004004
+  },
+  {
+    "Id": 142001008006,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 6,
+    "ColNumber": 8,
+    "UnitId": 1420000500,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 60,
+    "BeforeUnitDevelopmentPieceId": 142001004006
+  },
+  {
+    "Id": 142001008008,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 8,
+    "ColNumber": 8,
+    "UnitId": 1420000600,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 60,
+    "BeforeUnitDevelopmentPieceId": 142001004006
+  },
+  {
+    "Id": 142001008010,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 10,
+    "ColNumber": 8,
+    "UnitId": 1420000700,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 60,
+    "BeforeUnitDevelopmentPieceId": 142001004010
+  },
+  {
+    "Id": 142001008012,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 12,
+    "ColNumber": 8,
+    "UnitId": 1420000400,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 60,
+    "BeforeUnitDevelopmentPieceId": 142001004010
+  },
+  {
+    "Id": 142001008014,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 14,
+    "ColNumber": 8,
+    "UnitId": 1420004000,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 60,
+    "BeforeUnitDevelopmentPieceId": 142001006014
+  },
+  {
+    "Id": 142001008016,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 16,
+    "ColNumber": 8,
+    "UnitId": 1420003800,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 60,
+    "BeforeUnitDevelopmentPieceId": 142001006016
+  },
+  {
+    "Id": 142001010006,
+    "UnitDevelopmentDiagramId": 142001,
+    "RowNumber": 6,
+    "ColNumber": 10,
+    "UnitId": 1420000800,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 65,
+    "BeforeUnitDevelopmentPieceId": 142001008012
+  },
+  {
+    "Id": 142002000000,
+    "UnitDevelopmentDiagramId": 142002,
+    "RowNumber": 0,
+    "ColNumber": 0,
+    "UnitId": 1420005600,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 50,
+    "BeforeUnitDevelopmentPieceId": 0
+  },
+  {
+    "Id": 142002000004,
+    "UnitDevelopmentDiagramId": 142002,
+    "RowNumber": 4,
+    "ColNumber": 0,
+    "UnitId": 1420004400,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 50,
+    "BeforeUnitDevelopmentPieceId": 0
+  },
+  {
+    "Id": 142002002000,
+    "UnitDevelopmentDiagramId": 142002,
+    "RowNumber": 0,
+    "ColNumber": 2,
+    "UnitId": 1420002100,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 50,
+    "BeforeUnitDevelopmentPieceId": 142002000000
+  },
+  {
+    "Id": 142002002002,
+    "UnitDevelopmentDiagramId": 142002,
+    "RowNumber": 2,
+    "ColNumber": 2,
+    "UnitId": 1420005800,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 50,
+    "BeforeUnitDevelopmentPieceId": 142002000000
+  },
+  {
+    "Id": 142002004000,
+    "UnitDevelopmentDiagramId": 142002,
+    "RowNumber": 0,
+    "ColNumber": 4,
+    "UnitId": 1420001200,
+    "IsMultipleUnitDevelopment": true,
+    "InitialLevel": 50,
+    "BeforeUnitDevelopmentPieceId": 142002002000
+  },
+  {
+    "Id": 142002006000,
+    "UnitDevelopmentDiagramId": 142002,
+    "RowNumber": 0,
+    "ColNumber": 6,
+    "UnitId": 1420001500,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 50,
+    "BeforeUnitDevelopmentPieceId": 142002004000
+  },
+  {
+    "Id": 142002006004,
+    "UnitDevelopmentDiagramId": 142002,
+    "RowNumber": 4,
+    "ColNumber": 6,
+    "UnitId": 1420002600,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 50,
+    "BeforeUnitDevelopmentPieceId": 142002000004
+  },
+  {
+    "Id": 142002008000,
+    "UnitDevelopmentDiagramId": 142002,
+    "RowNumber": 0,
+    "ColNumber": 8,
+    "UnitId": 1420001100,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 55,
+    "BeforeUnitDevelopmentPieceId": 142002006000
+  },
+  {
+    "Id": 142002008002,
+    "UnitDevelopmentDiagramId": 142002,
+    "RowNumber": 2,
+    "ColNumber": 8,
+    "UnitId": 1420004800,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 50,
+    "BeforeUnitDevelopmentPieceId": 142002006000
+  },
+  {
+    "Id": 142002008004,
+    "UnitDevelopmentDiagramId": 142002,
+    "RowNumber": 4,
+    "ColNumber": 8,
+    "UnitId": 1420005500,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 55,
+    "BeforeUnitDevelopmentPieceId": 142002006004
+  },
+  {
+    "Id": 142002008006,
+    "UnitDevelopmentDiagramId": 142002,
+    "RowNumber": 6,
+    "ColNumber": 8,
+    "UnitId": 1420003700,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 55,
+    "BeforeUnitDevelopmentPieceId": 142002006004
+  },
+  {
+    "Id": 142002008008,
+    "UnitDevelopmentDiagramId": 142002,
+    "RowNumber": 8,
+    "ColNumber": 8,
+    "UnitId": 1420006100,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 55,
+    "BeforeUnitDevelopmentPieceId": 142002006004
+  },
+  {
+    "Id": 142002010000,
+    "UnitDevelopmentDiagramId": 142002,
+    "RowNumber": 0,
+    "ColNumber": 10,
+    "UnitId": 1420004200,
+    "IsMultipleUnitDevelopment": true,
+    "InitialLevel": 55,
+    "BeforeUnitDevelopmentPieceId": 142002008002
+  },
+  {
+    "Id": 142002010006,
+    "UnitDevelopmentDiagramId": 142002,
+    "RowNumber": 6,
+    "ColNumber": 10,
+    "UnitId": 1420002400,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 55,
+    "BeforeUnitDevelopmentPieceId": 142002008006
+  },
+  {
+    "Id": 142002010008,
+    "UnitDevelopmentDiagramId": 142002,
+    "RowNumber": 8,
+    "ColNumber": 10,
+    "UnitId": 1420004500,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 55,
+    "BeforeUnitDevelopmentPieceId": 142002008008
+  },
+  {
+    "Id": 142002010010,
+    "UnitDevelopmentDiagramId": 142002,
+    "RowNumber": 10,
+    "ColNumber": 10,
+    "UnitId": 1420003300,
+    "IsMultipleUnitDevelopment": false,
+    "InitialLevel": 55,
+    "BeforeUnitDevelopmentPieceId": 142002008008
+  },
+  {
+    "Id": 142002012004,
+    "UnitDevelopmentDiagramId": 142002,
+    "RowNumber": 4,
+    "ColNumber": 12,
+    "UnitId": 1420002200,
+    "IsMultipleUnitDevelopment": true,
+    "InitialLevel": 60,
+    "BeforeUnitDevelopmentPieceId": 142002008004
+  },
+  {
+    "Id": 142002012006,
+    "UnitDevelopmentDiagramId": 142002,
+    "RowNumber": 6,
+    "ColNumber": 12,
+    "UnitId": 1420005400,
+    "IsMultipleUnitDevelopment": true,
+    "InitialLevel": 60,
+    "BeforeUnitDevelopmentPieceId": 142002010006
+  },
+  {
+    "Id": 142002012008,
+    "UnitDevelopmentDiagramId": 142002,
+    "RowNumber": 8,
+    "ColNumber": 12,
+    "UnitId": 1420003000,
+    "IsMultipleUnitDevelopment": true,
+    "InitialLevel": 60,
+    "BeforeUnitDevelopmentPieceId": 142002010008
+  },
+  {
+    "Id": 142002012010,
+    "UnitDevelopmentDiagramId": 142002,
+    "RowNumber": 10,
+    "ColNumber": 12,
+    "UnitId": 1420003200,
+    "IsMultipleUnitDevelopment": true,
+    "InitialLevel": 60,
+    "BeforeUnitDevelopmentPieceId": 142002010010
+  },
+  {
     "Id": 143001000011,
     "UnitDevelopmentDiagramId": 143001,
     "RowNumber": 11,

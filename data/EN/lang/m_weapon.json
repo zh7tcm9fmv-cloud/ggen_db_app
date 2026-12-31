@@ -6761,7 +6761,7 @@
   },
   {
     "id": 120100110000015003,
-    "value": "Diffuse Mega Particle Cannon"
+    "value": "Diffuse Mega Particle Cannon (Focused)"
   },
   {
     "id": 120100110000015004,
@@ -6769,7 +6769,7 @@
   },
   {
     "id": 120100110000015005,
-    "value": "Diffuse Mega Particle Cannon"
+    "value": "Diffuse Mega Particle Cannon (Focused)"
   },
   {
     "id": 120100110000015006,
@@ -17716,6 +17716,38 @@
     "value": "Barrage SSP"
   },
   {
+    "id": 120100133000701001,
+    "value": "MMI-X340 Palma Fiocina Palm Beam Cannon"
+  },
+  {
+    "id": 120100133000701002,
+    "value": "MMI-714 Arondight Beam Sword"
+  },
+  {
+    "id": 120100133000701003,
+    "value": "Extreme Blast Mode"
+  },
+  {
+    "id": 120100133000701004,
+    "value": "RQM60F Flash Edge 2 Beam Boomerang"
+  },
+  {
+    "id": 120100133000701005,
+    "value": "MA-BAR-73/S High-Energy Beam Rifle"
+  },
+  {
+    "id": 120100133000701006,
+    "value": "M2000GX High-Energy Long-Range Beam Cannon"
+  },
+  {
+    "id": 120100133000701007,
+    "value": "M2000GX High-Energy Long-Range Beam Cannon"
+  },
+  {
+    "id": 120100133000701090,
+    "value": "Extreme Blast Mode SSP"
+  },
+  {
     "id": 120100133300010001,
     "value": "MMI-710 Excalibur Laser Anti-Ship Sword"
   },
@@ -18022,6 +18054,26 @@
   {
     "id": 120100135000021090,
     "value": "MMI-M2020 Viper 3 Railgun SSP"
+  },
+  {
+    "id": 120100135000055001,
+    "value": "MMI-714 Arondight Beam Sword"
+  },
+  {
+    "id": 120100135000055002,
+    "value": "MMI-X340 Palma Fiocina Palm Beam Cannon"
+  },
+  {
+    "id": 120100135000055003,
+    "value": "Experimental Type 35 Kai Railgun & M2000GX High-Energy Long-Range Beam Cannon"
+  },
+  {
+    "id": 120100135000055004,
+    "value": "Zeus Silhouette EX"
+  },
+  {
+    "id": 120100135000055005,
+    "value": "Snipe"
   },
   {
     "id": 120100137000010001,
@@ -21624,6 +21676,22 @@
     "value": "Fox Beam SSP"
   },
   {
+    "id": 120100142000010001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100142000010002,
+    "value": "Vulcan Cannon"
+  },
+  {
+    "id": 120100142000010003,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000010090,
+    "value": "Beam Rifle SSP"
+  },
+  {
     "id": 120100142000011001,
     "value": "Beam Saber"
   },
@@ -21638,6 +21706,298 @@
   {
     "id": 120100142000011090,
     "value": "Beam Saber SSP"
+  },
+  {
+    "id": 120100142000020001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100142000020002,
+    "value": "Vulcan Cannon"
+  },
+  {
+    "id": 120100142000020003,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000020090,
+    "value": "Beam Rifle SSP"
+  },
+  {
+    "id": 120100142000030001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100142000030002,
+    "value": "Vulcan Cannon"
+  },
+  {
+    "id": 120100142000030003,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000030004,
+    "value": "Omnidirectional Laser"
+  },
+  {
+    "id": 120100142000030005,
+    "value": "Omnidirectional Laser"
+  },
+  {
+    "id": 120100142000030090,
+    "value": "Omnidirectional Laser SSP"
+  },
+  {
+    "id": 120100142000040001,
+    "value": "Large Beam Saber"
+  },
+  {
+    "id": 120100142000040002,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000040003,
+    "value": "Missile Pod"
+  },
+  {
+    "id": 120100142000040004,
+    "value": "Large Beam Cannon"
+  },
+  {
+    "id": 120100142000040005,
+    "value": "Large Beam Cannon"
+  },
+  {
+    "id": 120100142000040090,
+    "value": "Large Beam Cannon SSP"
+  },
+  {
+    "id": 120100142000050001,
+    "value": "Vulcan Cannon"
+  },
+  {
+    "id": 120100142000050002,
+    "value": "High-Torque Punch"
+  },
+  {
+    "id": 120100142000050003,
+    "value": "Purge Attack"
+  },
+  {
+    "id": 120100142000050004,
+    "value": "High-Torque Punch"
+  },
+  {
+    "id": 120100142000050090,
+    "value": "Purge Attack SSP"
+  },
+  {
+    "id": 120100142000060001,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000060002,
+    "value": "Illusion Funnels"
+  },
+  {
+    "id": 120100142000060003,
+    "value": "Reconguista in Tricky"
+  },
+  {
+    "id": 120100142000060004,
+    "value": "Flash Attack"
+  },
+  {
+    "id": 120100142000060090,
+    "value": "Reconguista in Tricky SSP"
+  },
+  {
+    "id": 120100142000070001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100142000070002,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000070003,
+    "value": "Beam Rifle (High Power)"
+  },
+  {
+    "id": 120100142000070090,
+    "value": "Beam Rifle (High Power) SSP"
+  },
+  {
+    "id": 120100142000080001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100142000080002,
+    "value": "High-Torque Punch"
+  },
+  {
+    "id": 120100142000080003,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000080004,
+    "value": "Omnidirectional Laser"
+  },
+  {
+    "id": 120100142000080005,
+    "value": "Photon Torpedo"
+  },
+  {
+    "id": 120100142000080006,
+    "value": "Assault Mode"
+  },
+  {
+    "id": 120100142000080007,
+    "value": "Assault Mode"
+  },
+  {
+    "id": 120100142000080090,
+    "value": "Beam Rifle SSP"
+  },
+  {
+    "id": 120100142000085001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100142000085002,
+    "value": "High-Torque Punch"
+  },
+  {
+    "id": 120100142000085003,
+    "value": "Omnidirectional Laser"
+  },
+  {
+    "id": 120100142000085004,
+    "value": "Assault Mode"
+  },
+  {
+    "id": 120100142000085005,
+    "value": "Photon Torpedo"
+  },
+  {
+    "id": 120100142000085006,
+    "value": "Perfect Attack EX"
+  },
+  {
+    "id": 120100142000085007,
+    "value": "Photon Torpedo"
+  },
+  {
+    "id": 120100142000090001,
+    "value": "Plasma Stick"
+  },
+  {
+    "id": 120100142000090002,
+    "value": "Vulcan Cannon"
+  },
+  {
+    "id": 120100142000090003,
+    "value": "Beam Cannon"
+  },
+  {
+    "id": 120100142000090004,
+    "value": "Beam Cannon"
+  },
+  {
+    "id": 120100142000090090,
+    "value": "Beam Cannon SSP"
+  },
+  {
+    "id": 120100142000100001,
+    "value": "Vulcan Cannon"
+  },
+  {
+    "id": 120100142000100002,
+    "value": "Beam Cannon"
+  },
+  {
+    "id": 120100142000100003,
+    "value": "Beam Cannon"
+  },
+  {
+    "id": 120100142000100090,
+    "value": "Beam Cannon SSP"
+  },
+  {
+    "id": 120100142000110001,
+    "value": "Beam Claw"
+  },
+  {
+    "id": 120100142000110002,
+    "value": "Arm-Mounted Beam Vulcan"
+  },
+  {
+    "id": 120100142000110003,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000110090,
+    "value": "Beam Rifle SSP"
+  },
+  {
+    "id": 120100142000120001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100142000120002,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000120003,
+    "value": "Homing Beam"
+  },
+  {
+    "id": 120100142000120090,
+    "value": "Beam Cannon SSP"
+  },
+  {
+    "id": 120100142000130001,
+    "value": "Homing Beam"
+  },
+  {
+    "id": 120100142000130090,
+    "value": "Beam Cannon SSP"
+  },
+  {
+    "id": 120100142000150001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100142000150002,
+    "value": "Finger-Mounted Beam Cannon"
+  },
+  {
+    "id": 120100142000150003,
+    "value": "Beam Cannon"
+  },
+  {
+    "id": 120100142000150090,
+    "value": "Beam Cannon SSP"
+  },
+  {
+    "id": 120100142000160001,
+    "value": "Grenade Launcher"
+  },
+  {
+    "id": 120100142000160090,
+    "value": "Beam Cannon SSP"
+  },
+  {
+    "id": 120100142000180001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100142000180002,
+    "value": "Finger-Mounted Beam Cannon"
+  },
+  {
+    "id": 120100142000180003,
+    "value": "Beam Cannon"
   },
   {
     "id": 120100142000181001,
@@ -21656,6 +22016,14 @@
     "value": "Beam Cannon SSP"
   },
   {
+    "id": 120100142000190001,
+    "value": "Vulcan Cannon"
+  },
+  {
+    "id": 120100142000190002,
+    "value": "Beam Cannon"
+  },
+  {
     "id": 120100142000191001,
     "value": "Vulcan Cannon"
   },
@@ -21666,6 +22034,542 @@
   {
     "id": 120100142000191090,
     "value": "Beam Cannon SSP"
+  },
+  {
+    "id": 120100142000201001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100142000201002,
+    "value": "Missile Launcher"
+  },
+  {
+    "id": 120100142000201003,
+    "value": "Pulse Beam Cannon"
+  },
+  {
+    "id": 120100142000201004,
+    "value": "Kick"
+  },
+  {
+    "id": 120100142000201090,
+    "value": "Kick SSP"
+  },
+  {
+    "id": 120100142000210001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100142000210002,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000210090,
+    "value": "Beam Rifle SSP"
+  },
+  {
+    "id": 120100142000220001,
+    "value": "Beam Saver"
+  },
+  {
+    "id": 120100142000220002,
+    "value": "Beam Ring"
+  },
+  {
+    "id": 120100142000220003,
+    "value": "Photon Laser Cannon"
+  },
+  {
+    "id": 120100142000220004,
+    "value": "Beam Shotgun"
+  },
+  {
+    "id": 120100142000220005,
+    "value": "Shoulder-Mounted Beam Cannon"
+  },
+  {
+    "id": 120100142000220090,
+    "value": "Beam Ring SSP"
+  },
+  {
+    "id": 120100142000225001,
+    "value": "Beam Saver"
+  },
+  {
+    "id": 120100142000225002,
+    "value": "Beam Ring"
+  },
+  {
+    "id": 120100142000225003,
+    "value": "Photon Laser Cannon"
+  },
+  {
+    "id": 120100142000225004,
+    "value": "Beam Shotgun"
+  },
+  {
+    "id": 120100142000225005,
+    "value": "Beam Ring EX"
+  },
+  {
+    "id": 120100142000225006,
+    "value": "Beam Shotgun"
+  },
+  {
+    "id": 120100142000230001,
+    "value": "Plasma Knife"
+  },
+  {
+    "id": 120100142000230002,
+    "value": "Submachine Gun (Projectile)"
+  },
+  {
+    "id": 120100142000230090,
+    "value": "Submachine Gun (Projectile) SSP"
+  },
+  {
+    "id": 120100142000240001,
+    "value": "Large Beam Cannon"
+  },
+  {
+    "id": 120100142000240002,
+    "value": "Heat Filler"
+  },
+  {
+    "id": 120100142000240003,
+    "value": "Oven"
+  },
+  {
+    "id": 120100142000240090,
+    "value": "Large Beam Cannon SSP"
+  },
+  {
+    "id": 120100142000250001,
+    "value": "Beam Burner"
+  },
+  {
+    "id": 120100142000250002,
+    "value": "Large Claw"
+  },
+  {
+    "id": 120100142000250003,
+    "value": "Beam Gun"
+  },
+  {
+    "id": 120100142000250004,
+    "value": "Net Unit"
+  },
+  {
+    "id": 120100142000250090,
+    "value": "Large Claw SSP"
+  },
+  {
+    "id": 120100142000260001,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000260002,
+    "value": "Pin Bullet"
+  },
+  {
+    "id": 120100142000260090,
+    "value": "Pin Bullet SSP"
+  },
+  {
+    "id": 120100142000271001,
+    "value": "Beam Pata"
+  },
+  {
+    "id": 120100142000271002,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000271003,
+    "value": "Pin Bullet"
+  },
+  {
+    "id": 120100142000271090,
+    "value": "Pin Bullet SSP"
+  },
+  {
+    "id": 120100142000280001,
+    "value": "Beam Sword"
+  },
+  {
+    "id": 120100142000280002,
+    "value": "Beam Wire"
+  },
+  {
+    "id": 120100142000280003,
+    "value": "Head Vulcan"
+  },
+  {
+    "id": 120100142000280004,
+    "value": "Anti Ship Beam Rifle"
+  },
+  {
+    "id": 120100142000280005,
+    "value": "Snipe"
+  },
+  {
+    "id": 120100142000280090,
+    "value": "Anti Ship Beam Rifle SSP"
+  },
+  {
+    "id": 120100142000290001,
+    "value": "Beam Sword"
+  },
+  {
+    "id": 120100142000290002,
+    "value": "Vulcan Cannon"
+  },
+  {
+    "id": 120100142000290003,
+    "value": "Anti Ship Beam Rifle"
+  },
+  {
+    "id": 120100142000290004,
+    "value": "Full Dress Unit"
+  },
+  {
+    "id": 120100142000290005,
+    "value": "Snipe"
+  },
+  {
+    "id": 120100142000290090,
+    "value": "Anti Ship Beam Rifle SSP"
+  },
+  {
+    "id": 120100142000300001,
+    "value": "Centipede"
+  },
+  {
+    "id": 120100142000300002,
+    "value": "Beam Cannon"
+  },
+  {
+    "id": 120100142000300003,
+    "value": "Bifrost Bit"
+  },
+  {
+    "id": 120100142000300004,
+    "value": "Barrage"
+  },
+  {
+    "id": 120100142000300090,
+    "value": "Bifrost Bit SSP"
+  },
+  {
+    "id": 120100142000310001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100142000310002,
+    "value": "Vulcan Cannon"
+  },
+  {
+    "id": 120100142000310003,
+    "value": "Skirt Funnel"
+  },
+  {
+    "id": 120100142000310004,
+    "value": "Mega Cannon"
+  },
+  {
+    "id": 120100142000310005,
+    "value": "Skirt Funnel"
+  },
+  {
+    "id": 120100142000310090,
+    "value": "Skirt Funnel SSP"
+  },
+  {
+    "id": 120100142000320001,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000320002,
+    "value": "Sword Funnel"
+  },
+  {
+    "id": 120100142000320003,
+    "value": "Big Arm Unit"
+  },
+  {
+    "id": 120100142000320090,
+    "value": "Big Arm Unit SSP"
+  },
+  {
+    "id": 120100142000330001,
+    "value": "Extra Large Beam Saber"
+  },
+  {
+    "id": 120100142000330002,
+    "value": "Funnel Missiles"
+  },
+  {
+    "id": 120100142000330003,
+    "value": "Diffuse Beam Cannon"
+  },
+  {
+    "id": 120100142000330004,
+    "value": "Funnel Missiles"
+  },
+  {
+    "id": 120100142000330080,
+    "value": "Funnel Missiles"
+  },
+  {
+    "id": 120100142000330090,
+    "value": "Extra Large Beam Saber SSP"
+  },
+  {
+    "id": 120100142000340001,
+    "value": "Plasma Axe"
+  },
+  {
+    "id": 120100142000340002,
+    "value": "Head Vulcan"
+  },
+  {
+    "id": 120100142000340003,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000340090,
+    "value": "Plasma Axe SSP"
+  },
+  {
+    "id": 120100142000350001,
+    "value": "Beam Axe"
+  },
+  {
+    "id": 120100142000350002,
+    "value": "Shoulder-Mounted Vulcan"
+  },
+  {
+    "id": 120100142000350003,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000350090,
+    "value": "Beam Rifle SSP"
+  },
+  {
+    "id": 120100142000361001,
+    "value": "Beam Axe"
+  },
+  {
+    "id": 120100142000361002,
+    "value": "Missile Pod"
+  },
+  {
+    "id": 120100142000361003,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000361090,
+    "value": "Beam Rifle SSP"
+  },
+  {
+    "id": 120100142000370001,
+    "value": "Large Photon Laser Cannon"
+  },
+  {
+    "id": 120100142000370002,
+    "value": "Bite Bits"
+  },
+  {
+    "id": 120100142000370003,
+    "value": "Wired Beam Cannon"
+  },
+  {
+    "id": 120100142000370004,
+    "value": "Large Photon Laser Cannon"
+  },
+  {
+    "id": 120100142000370090,
+    "value": "Bite Bits SSP"
+  },
+  {
+    "id": 120100142000380001,
+    "value": "Diffuse Beam Cannon"
+  },
+  {
+    "id": 120100142000380002,
+    "value": "Beam Cannon"
+  },
+  {
+    "id": 120100142000380003,
+    "value": "Beam Cannon"
+  },
+  {
+    "id": 120100142000380090,
+    "value": "Beam Cannon SSP"
+  },
+  {
+    "id": 120100142000390001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100142000390002,
+    "value": "Beam Cannon"
+  },
+  {
+    "id": 120100142000390003,
+    "value": "Armed Arm Beam Saber (Berserk)"
+  },
+  {
+    "id": 120100142000400001,
+    "value": "Wired Arm Funnels"
+  },
+  {
+    "id": 120100142000400002,
+    "value": "Beam Cannon"
+  },
+  {
+    "id": 120100142000400003,
+    "value": "Wired Leg Funnels"
+  },
+  {
+    "id": 120100142000400004,
+    "value": "Wired Leg Funnels"
+  },
+  {
+    "id": 120100142000400090,
+    "value": "Wired Leg Funnels SSP"
+  },
+  {
+    "id": 120100142000410001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100142000410002,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000410090,
+    "value": "Beam Rifle SSP"
+  },
+  {
+    "id": 120100142000420001,
+    "value": "Beam Dagger"
+  },
+  {
+    "id": 120100142000420002,
+    "value": "Double Beam Rifle"
+  },
+  {
+    "id": 120100142000420003,
+    "value": "Four-Armed Unification Attack"
+  },
+  {
+    "id": 120100142000420004,
+    "value": "Mine"
+  },
+  {
+    "id": 120100142000420090,
+    "value": "Four-Armed Unification Attack SSP"
+  },
+  {
+    "id": 120100142000430001,
+    "value": "Plasma Chainsaw"
+  },
+  {
+    "id": 120100142000430002,
+    "value": "Gatling Gun"
+  },
+  {
+    "id": 120100142000430003,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000430004,
+    "value": "Block Bit"
+  },
+  {
+    "id": 120100142000430005,
+    "value": "Block Bit"
+  },
+  {
+    "id": 120100142000430090,
+    "value": "Gatling Gun SSP"
+  },
+  {
+    "id": 120100142000440001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100142000440002,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000440090,
+    "value": "Beam Rifle SSP"
+  },
+  {
+    "id": 120100142000450001,
+    "value": "Beam Whip"
+  },
+  {
+    "id": 120100142000450002,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000450090,
+    "value": "Beam Whip SSP"
+  },
+  {
+    "id": 120100142000460001,
+    "value": "Plasma Claw"
+  },
+  {
+    "id": 120100142000460002,
+    "value": "Beam Vulcan"
+  },
+  {
+    "id": 120100142000460003,
+    "value": "Photon Bomb"
+  },
+  {
+    "id": 120100142000460004,
+    "value": "Grenade Launcher"
+  },
+  {
+    "id": 120100142000461001,
+    "value": "Plasma Claw"
+  },
+  {
+    "id": 120100142000461002,
+    "value": "Beam Vulcan"
+  },
+  {
+    "id": 120100142000461003,
+    "value": "Photon Bomb"
+  },
+  {
+    "id": 120100142000461004,
+    "value": "Grenade Launcher"
+  },
+  {
+    "id": 120100142000461090,
+    "value": "Photon Bomb SSP"
+  },
+  {
+    "id": 120100142000470001,
+    "value": "Plasma Claw"
+  },
+  {
+    "id": 120100142000470002,
+    "value": "Beam Vulcan"
+  },
+  {
+    "id": 120100142000470003,
+    "value": "Photon Bomb"
+  },
+  {
+    "id": 120100142000470004,
+    "value": "Grenade Launcher"
   },
   {
     "id": 120100142000471001,
@@ -21688,6 +22592,34 @@
     "value": "Photon Bomb SSP"
   },
   {
+    "id": 120100142000480001,
+    "value": "Plasma Claw"
+  },
+  {
+    "id": 120100142000480002,
+    "value": "Beam Vulcan"
+  },
+  {
+    "id": 120100142000480003,
+    "value": "Grenade Launcher"
+  },
+  {
+    "id": 120100142000480090,
+    "value": "Grenade Launcher SSP"
+  },
+  {
+    "id": 120100142000490001,
+    "value": "Beam Sword"
+  },
+  {
+    "id": 120100142000490002,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000490003,
+    "value": "Revolving Launcher"
+  },
+  {
     "id": 120100142000491001,
     "value": "Beam Sword"
   },
@@ -21702,6 +22634,78 @@
   {
     "id": 120100142000491090,
     "value": "Beam Rifle SSP"
+  },
+  {
+    "id": 120100142000500001,
+    "value": "Beam Dagger"
+  },
+  {
+    "id": 120100142000500002,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000500003,
+    "value": "8-Tube Missile Launcher"
+  },
+  {
+    "id": 120100142000500090,
+    "value": "8-Tube Missile Launcher SSP"
+  },
+  {
+    "id": 120100142000510001,
+    "value": "Beam Sword"
+  },
+  {
+    "id": 120100142000510002,
+    "value": "8-Tube Missile Launcher"
+  },
+  {
+    "id": 120100142000510003,
+    "value": "Bazooka"
+  },
+  {
+    "id": 120100142000510090,
+    "value": "Bazooka SSP"
+  },
+  {
+    "id": 120100142000520001,
+    "value": "Beam Javelin"
+  },
+  {
+    "id": 120100142000520002,
+    "value": "Beam Wire"
+  },
+  {
+    "id": 120100142000520003,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000520004,
+    "value": "Missile"
+  },
+  {
+    "id": 120100142000520005,
+    "value": "Beam Wire Spinning Attack"
+  },
+  {
+    "id": 120100142000520090,
+    "value": "Beam Javelin SSP"
+  },
+  {
+    "id": 120100142000530001,
+    "value": "Beam Javelin"
+  },
+  {
+    "id": 120100142000530002,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000530003,
+    "value": "Missile"
+  },
+  {
+    "id": 120100142000530090,
+    "value": "Beam Javelin SSP"
   },
   {
     "id": 120100142000531001,
@@ -21720,6 +22724,50 @@
     "value": "Missile SSP"
   },
   {
+    "id": 120100142000540001,
+    "value": "Tender Beam"
+  },
+  {
+    "id": 120100142000540002,
+    "value": "Tender Beam"
+  },
+  {
+    "id": 120100142000540090,
+    "value": "Tender Beam SSP"
+  },
+  {
+    "id": 120100142000550001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100142000550002,
+    "value": "Beam Machine Gun"
+  },
+  {
+    "id": 120100142000550090,
+    "value": "Beam Machine Gun SSP"
+  },
+  {
+    "id": 120100142000560001,
+    "value": "Big Arm"
+  },
+  {
+    "id": 120100142000560002,
+    "value": "Power Weld"
+  },
+  {
+    "id": 120100142000560090,
+    "value": "Power Weld SSP"
+  },
+  {
+    "id": 120100142000570001,
+    "value": "Big Arm"
+  },
+  {
+    "id": 120100142000570002,
+    "value": "Power Weld"
+  },
+  {
     "id": 120100142000571001,
     "value": "Big Arm"
   },
@@ -21732,12 +22780,28 @@
     "value": "Power Weld SSP"
   },
   {
+    "id": 120100142000580001,
+    "value": "Large Cannon"
+  },
+  {
+    "id": 120100142000580090,
+    "value": "Large Cannon SSP"
+  },
+  {
     "id": 120100142000581001,
     "value": "Large Cannon"
   },
   {
     "id": 120100142000581090,
     "value": "Large Cannon SSP"
+  },
+  {
+    "id": 120100142000590001,
+    "value": "Large Claw"
+  },
+  {
+    "id": 120100142000590002,
+    "value": "High-Output Beam Cannon"
   },
   {
     "id": 120100142000591001,
@@ -21750,6 +22814,70 @@
   {
     "id": 120100142000591090,
     "value": "High-Output Beam Cannon SSP"
+  },
+  {
+    "id": 120100142000601001,
+    "value": "Mega Launcher"
+  },
+  {
+    "id": 120100142000601002,
+    "value": "Mega Launcher"
+  },
+  {
+    "id": 120100142000601090,
+    "value": "Mega Launcher SSP"
+  },
+  {
+    "id": 120100142000610001,
+    "value": "Melee"
+  },
+  {
+    "id": 120100142000610002,
+    "value": "Beam Cannon"
+  },
+  {
+    "id": 120100142000610090,
+    "value": "Beam Cannon SSP"
+  },
+  {
+    "id": 120100142000626001,
+    "value": "不要"
+  },
+  {
+    "id": 120100142000636001,
+    "value": "-"
+  },
+  {
+    "id": 120100142000656001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100142000656002,
+    "value": "Vulcan Cannon"
+  },
+  {
+    "id": 120100142000656003,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000656090,
+    "value": "Beam Rifle SSP"
+  },
+  {
+    "id": 120100142000666001,
+    "value": "Beam Saber"
+  },
+  {
+    "id": 120100142000666002,
+    "value": "Vulcan Cannon"
+  },
+  {
+    "id": 120100142000666003,
+    "value": "Beam Rifle"
+  },
+  {
+    "id": 120100142000666090,
+    "value": "Beam Rifle SSP"
   },
   {
     "id": 120100143000010001,
@@ -27185,6 +28313,62 @@
   },
   {
     "id": 120100240000050001,
+    "value": "Bombardment"
+  },
+  {
+    "id": 120100242000010001,
+    "value": "Anti-Air Attack"
+  },
+  {
+    "id": 120100242000010002,
+    "value": "Bombardment"
+  },
+  {
+    "id": 120100242000010003,
+    "value": "Minovsky Particle Diffuser"
+  },
+  {
+    "id": 120100242000020001,
+    "value": "Anti-Air Attack"
+  },
+  {
+    "id": 120100242000020002,
+    "value": "Bombardment"
+  },
+  {
+    "id": 120100242000020003,
+    "value": "Minovsky Particle Diffuser"
+  },
+  {
+    "id": 120100242000030001,
+    "value": "Anti-Air Attack"
+  },
+  {
+    "id": 120100242000030002,
+    "value": "Bombardment"
+  },
+  {
+    "id": 120100242000030003,
+    "value": "Minovsky Particle Diffuser"
+  },
+  {
+    "id": 120100242000040001,
+    "value": "Anti-Air Attack"
+  },
+  {
+    "id": 120100242000040002,
+    "value": "Bombardment"
+  },
+  {
+    "id": 120100242000040003,
+    "value": "Minovsky Particle Diffuser"
+  },
+  {
+    "id": 120100242000050001,
+    "value": "Anti-Air Attack"
+  },
+  {
+    "id": 120100242000050002,
     "value": "Bombardment"
   },
   {

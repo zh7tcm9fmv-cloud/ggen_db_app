@@ -301,6 +301,24 @@
   },
   {
     "ProfileAchievementRecordId": 1,
+    "TargetId": 4200,
+    "AchievementGradeIndex": 1,
+    "Threshold": 22
+  },
+  {
+    "ProfileAchievementRecordId": 1,
+    "TargetId": 4200,
+    "AchievementGradeIndex": 2,
+    "Threshold": 35
+  },
+  {
+    "ProfileAchievementRecordId": 1,
+    "TargetId": 4200,
+    "AchievementGradeIndex": 3,
+    "Threshold": 43
+  },
+  {
+    "ProfileAchievementRecordId": 1,
     "TargetId": 4300,
     "AchievementGradeIndex": 1,
     "Threshold": 25
@@ -637,6 +655,24 @@
   },
   {
     "ProfileAchievementRecordId": 2,
+    "TargetId": 4200,
+    "AchievementGradeIndex": 1,
+    "Threshold": 22
+  },
+  {
+    "ProfileAchievementRecordId": 2,
+    "TargetId": 4200,
+    "AchievementGradeIndex": 2,
+    "Threshold": 35
+  },
+  {
+    "ProfileAchievementRecordId": 2,
+    "TargetId": 4200,
+    "AchievementGradeIndex": 3,
+    "Threshold": 43
+  },
+  {
+    "ProfileAchievementRecordId": 2,
     "TargetId": 4300,
     "AchievementGradeIndex": 1,
     "Threshold": 25
@@ -970,6 +1006,24 @@
     "TargetId": 4000,
     "AchievementGradeIndex": 2,
     "Threshold": 33
+  },
+  {
+    "ProfileAchievementRecordId": 3,
+    "TargetId": 4200,
+    "AchievementGradeIndex": 1,
+    "Threshold": 22
+  },
+  {
+    "ProfileAchievementRecordId": 3,
+    "TargetId": 4200,
+    "AchievementGradeIndex": 2,
+    "Threshold": 35
+  },
+  {
+    "ProfileAchievementRecordId": 3,
+    "TargetId": 4200,
+    "AchievementGradeIndex": 3,
+    "Threshold": 43
   },
   {
     "ProfileAchievementRecordId": 3,

@@ -204,6 +204,12 @@
     "GroupFormationNumber": 1
   },
   {
+    "Id": 682384333,
+    "GroupFormationTypeIndex": 17,
+    "ContentTargetId": 99000120,
+    "GroupFormationNumber": 1
+  },
+  {
     "Id": 691138253,
     "GroupFormationTypeIndex": 22,
     "ContentTargetId": 93010501,
@@ -225,6 +231,12 @@
     "Id": 755702030,
     "GroupFormationTypeIndex": 22,
     "ContentTargetId": 93010311,
+    "GroupFormationNumber": 1
+  },
+  {
+    "Id": 768914691,
+    "GroupFormationTypeIndex": 2,
+    "ContentTargetId": 90500032,
     "GroupFormationNumber": 1
   },
   {
@@ -261,6 +273,12 @@
     "Id": 863017656,
     "GroupFormationTypeIndex": 15,
     "ContentTargetId": 900014,
+    "GroupFormationNumber": 1
+  },
+  {
+    "Id": 868915758,
+    "GroupFormationTypeIndex": 17,
+    "ContentTargetId": 99000121,
     "GroupFormationNumber": 1
   },
   {
@@ -450,6 +468,12 @@
     "GroupFormationNumber": 1
   },
   {
+    "Id": 1656463619,
+    "GroupFormationTypeIndex": 1,
+    "ContentTargetId": 4200,
+    "GroupFormationNumber": 1
+  },
+  {
     "Id": 1685711797,
     "GroupFormationTypeIndex": 23,
     "ContentTargetId": 93010201,
@@ -525,6 +549,12 @@
     "Id": 1972737508,
     "GroupFormationTypeIndex": 22,
     "ContentTargetId": 93010519,
+    "GroupFormationNumber": 1
+  },
+  {
+    "Id": 1982592186,
+    "GroupFormationTypeIndex": 2,
+    "ContentTargetId": 90510041,
     "GroupFormationNumber": 1
   },
   {
@@ -996,6 +1026,12 @@
     "GroupFormationNumber": 1
   },
   {
+    "Id": 3094929909,
+    "GroupFormationTypeIndex": 2,
+    "ContentTargetId": 90520036,
+    "GroupFormationNumber": 1
+  },
+  {
     "Id": 3104731603,
     "GroupFormationTypeIndex": 17,
     "ContentTargetId": 99000108,
@@ -1275,6 +1311,12 @@
     "Id": 3873154849,
     "GroupFormationTypeIndex": 7,
     "ContentTargetId": 0,
+    "GroupFormationNumber": 1
+  },
+  {
+    "Id": 3874547827,
+    "GroupFormationTypeIndex": 17,
+    "ContentTargetId": 99000122,
     "GroupFormationNumber": 1
   },
   {

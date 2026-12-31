@@ -40,5 +40,47 @@
     "StepMissionId": 26095001,
     "StepNumber": 7,
     "AvailableScheduleId": 2609502707
+  },
+  {
+    "Id": 2612500101,
+    "StepMissionId": 26125001,
+    "StepNumber": 1,
+    "AvailableScheduleId": 2612502701
+  },
+  {
+    "Id": 2612500102,
+    "StepMissionId": 26125001,
+    "StepNumber": 2,
+    "AvailableScheduleId": 2612502702
+  },
+  {
+    "Id": 2612500103,
+    "StepMissionId": 26125001,
+    "StepNumber": 3,
+    "AvailableScheduleId": 2612502703
+  },
+  {
+    "Id": 2612500104,
+    "StepMissionId": 26125001,
+    "StepNumber": 4,
+    "AvailableScheduleId": 2612502704
+  },
+  {
+    "Id": 2612500105,
+    "StepMissionId": 26125001,
+    "StepNumber": 5,
+    "AvailableScheduleId": 2612502705
+  },
+  {
+    "Id": 2612500106,
+    "StepMissionId": 26125001,
+    "StepNumber": 6,
+    "AvailableScheduleId": 2612502706
+  },
+  {
+    "Id": 2612500107,
+    "StepMissionId": 26125001,
+    "StepNumber": 7,
+    "AvailableScheduleId": 2612502707
   }
 ]

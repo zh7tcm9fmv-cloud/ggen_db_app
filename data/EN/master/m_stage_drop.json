@@ -9642,6 +9642,396 @@
     "LotteryCount": 1
   },
   {
+    "Id": 304200020301,
+    "StageDropSetId": 3042000203,
+    "StageDropContentSetId": 304200020301,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200020302,
+    "StageDropSetId": 3042000203,
+    "StageDropContentSetId": 304200020304,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200020303,
+    "StageDropSetId": 3042000203,
+    "StageDropContentSetId": 304200020300,
+    "LotteryCount": 2
+  },
+  {
+    "Id": 304200030301,
+    "StageDropSetId": 3042000303,
+    "StageDropContentSetId": 304200030301,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200030302,
+    "StageDropSetId": 3042000303,
+    "StageDropContentSetId": 304200030304,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200030303,
+    "StageDropSetId": 3042000303,
+    "StageDropContentSetId": 304200030300,
+    "LotteryCount": 2
+  },
+  {
+    "Id": 304200040301,
+    "StageDropSetId": 3042000403,
+    "StageDropContentSetId": 304200040301,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200040302,
+    "StageDropSetId": 3042000403,
+    "StageDropContentSetId": 304200040304,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200040303,
+    "StageDropSetId": 3042000403,
+    "StageDropContentSetId": 304200040300,
+    "LotteryCount": 2
+  },
+  {
+    "Id": 304200050301,
+    "StageDropSetId": 3042000503,
+    "StageDropContentSetId": 304200050301,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200050302,
+    "StageDropSetId": 3042000503,
+    "StageDropContentSetId": 304200050304,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200050303,
+    "StageDropSetId": 3042000503,
+    "StageDropContentSetId": 304200050300,
+    "LotteryCount": 2
+  },
+  {
+    "Id": 304200060301,
+    "StageDropSetId": 3042000603,
+    "StageDropContentSetId": 304200060301,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200060302,
+    "StageDropSetId": 3042000603,
+    "StageDropContentSetId": 304200060304,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200060303,
+    "StageDropSetId": 3042000603,
+    "StageDropContentSetId": 304200060300,
+    "LotteryCount": 2
+  },
+  {
+    "Id": 304200070301,
+    "StageDropSetId": 3042000703,
+    "StageDropContentSetId": 304200070301,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200070302,
+    "StageDropSetId": 3042000703,
+    "StageDropContentSetId": 304200070304,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200070303,
+    "StageDropSetId": 3042000703,
+    "StageDropContentSetId": 304200070300,
+    "LotteryCount": 2
+  },
+  {
+    "Id": 304200080301,
+    "StageDropSetId": 3042000803,
+    "StageDropContentSetId": 304200080301,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200080302,
+    "StageDropSetId": 3042000803,
+    "StageDropContentSetId": 304200080304,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200080303,
+    "StageDropSetId": 3042000803,
+    "StageDropContentSetId": 304200080300,
+    "LotteryCount": 2
+  },
+  {
+    "Id": 304200090301,
+    "StageDropSetId": 3042000903,
+    "StageDropContentSetId": 304200090301,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200090302,
+    "StageDropSetId": 3042000903,
+    "StageDropContentSetId": 304200090304,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200090303,
+    "StageDropSetId": 3042000903,
+    "StageDropContentSetId": 304200090300,
+    "LotteryCount": 2
+  },
+  {
+    "Id": 304200100301,
+    "StageDropSetId": 3042001003,
+    "StageDropContentSetId": 304200100301,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200100302,
+    "StageDropSetId": 3042001003,
+    "StageDropContentSetId": 304200100304,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200100303,
+    "StageDropSetId": 3042001003,
+    "StageDropContentSetId": 304200100300,
+    "LotteryCount": 2
+  },
+  {
+    "Id": 304200110201,
+    "StageDropSetId": 3042001102,
+    "StageDropContentSetId": 304200110201,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200110202,
+    "StageDropSetId": 3042001102,
+    "StageDropContentSetId": 304200110204,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200110203,
+    "StageDropSetId": 3042001102,
+    "StageDropContentSetId": 304200110200,
+    "LotteryCount": 2
+  },
+  {
+    "Id": 304200120301,
+    "StageDropSetId": 3042001203,
+    "StageDropContentSetId": 304200120301,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200120302,
+    "StageDropSetId": 3042001203,
+    "StageDropContentSetId": 304200120304,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200120303,
+    "StageDropSetId": 3042001203,
+    "StageDropContentSetId": 304200120300,
+    "LotteryCount": 2
+  },
+  {
+    "Id": 304200130301,
+    "StageDropSetId": 3042001303,
+    "StageDropContentSetId": 304200130301,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200130302,
+    "StageDropSetId": 3042001303,
+    "StageDropContentSetId": 304200130304,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200130303,
+    "StageDropSetId": 3042001303,
+    "StageDropContentSetId": 304200130300,
+    "LotteryCount": 2
+  },
+  {
+    "Id": 304200140301,
+    "StageDropSetId": 3042001403,
+    "StageDropContentSetId": 304200140301,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200140302,
+    "StageDropSetId": 3042001403,
+    "StageDropContentSetId": 304200140304,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200140303,
+    "StageDropSetId": 3042001403,
+    "StageDropContentSetId": 304200140300,
+    "LotteryCount": 2
+  },
+  {
+    "Id": 304200150301,
+    "StageDropSetId": 3042001503,
+    "StageDropContentSetId": 304200150301,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200150302,
+    "StageDropSetId": 3042001503,
+    "StageDropContentSetId": 304200150304,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200150303,
+    "StageDropSetId": 3042001503,
+    "StageDropContentSetId": 304200150300,
+    "LotteryCount": 2
+  },
+  {
+    "Id": 304200160301,
+    "StageDropSetId": 3042001603,
+    "StageDropContentSetId": 304200160301,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200160302,
+    "StageDropSetId": 3042001603,
+    "StageDropContentSetId": 304200160304,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200160303,
+    "StageDropSetId": 3042001603,
+    "StageDropContentSetId": 304200160300,
+    "LotteryCount": 2
+  },
+  {
+    "Id": 304200170101,
+    "StageDropSetId": 3042001701,
+    "StageDropContentSetId": 304200170101,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200170102,
+    "StageDropSetId": 3042001701,
+    "StageDropContentSetId": 304200170104,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200170103,
+    "StageDropSetId": 3042001701,
+    "StageDropContentSetId": 304200170100,
+    "LotteryCount": 3
+  },
+  {
+    "Id": 304200170104,
+    "StageDropSetId": 3042001701,
+    "StageDropContentSetId": 304200170105,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200180101,
+    "StageDropSetId": 3042001801,
+    "StageDropContentSetId": 304200180101,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200180102,
+    "StageDropSetId": 3042001801,
+    "StageDropContentSetId": 304200180104,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200180103,
+    "StageDropSetId": 3042001801,
+    "StageDropContentSetId": 304200180100,
+    "LotteryCount": 3
+  },
+  {
+    "Id": 304200180104,
+    "StageDropSetId": 3042001801,
+    "StageDropContentSetId": 304200180105,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200190101,
+    "StageDropSetId": 3042001901,
+    "StageDropContentSetId": 304200190101,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200190102,
+    "StageDropSetId": 3042001901,
+    "StageDropContentSetId": 304200190104,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200190103,
+    "StageDropSetId": 3042001901,
+    "StageDropContentSetId": 304200190100,
+    "LotteryCount": 3
+  },
+  {
+    "Id": 304200190104,
+    "StageDropSetId": 3042001901,
+    "StageDropContentSetId": 304200190105,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200200101,
+    "StageDropSetId": 3042002001,
+    "StageDropContentSetId": 304200200101,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200200102,
+    "StageDropSetId": 3042002001,
+    "StageDropContentSetId": 304200200104,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200200103,
+    "StageDropSetId": 3042002001,
+    "StageDropContentSetId": 304200200100,
+    "LotteryCount": 3
+  },
+  {
+    "Id": 304200200104,
+    "StageDropSetId": 3042002001,
+    "StageDropContentSetId": 304200200105,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200210101,
+    "StageDropSetId": 3042002101,
+    "StageDropContentSetId": 304200210101,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200210102,
+    "StageDropSetId": 3042002101,
+    "StageDropContentSetId": 304200210104,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 304200210103,
+    "StageDropSetId": 3042002101,
+    "StageDropContentSetId": 304200210100,
+    "LotteryCount": 3
+  },
+  {
+    "Id": 304200210104,
+    "StageDropSetId": 3042002101,
+    "StageDropContentSetId": 304200210105,
+    "LotteryCount": 1
+  },
+  {
     "Id": 304300010501,
     "StageDropSetId": 3043000105,
     "StageDropContentSetId": 304300010502,
@@ -11478,6 +11868,18 @@
     "LotteryCount": 1
   },
   {
+    "Id": 309020002701,
+    "StageDropSetId": 3090200027,
+    "StageDropContentSetId": 309020002701,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 309020002702,
+    "StageDropSetId": 3090200027,
+    "StageDropContentSetId": 309020002702,
+    "LotteryCount": 1
+  },
+  {
     "Id": 309021000101,
     "StageDropSetId": 3090210001,
     "StageDropContentSetId": 309021000101,
@@ -11928,6 +12330,24 @@
     "LotteryCount": 1
   },
   {
+    "Id": 309021002701,
+    "StageDropSetId": 3090210027,
+    "StageDropContentSetId": 309021002701,
+    "LotteryCount": 3
+  },
+  {
+    "Id": 309021002702,
+    "StageDropSetId": 3090210027,
+    "StageDropContentSetId": 309021002702,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 309021002703,
+    "StageDropSetId": 3090210027,
+    "StageDropContentSetId": 309021002703,
+    "LotteryCount": 1
+  },
+  {
     "Id": 309022000101,
     "StageDropSetId": 3090220001,
     "StageDropContentSetId": 309022000101,
@@ -12375,6 +12795,24 @@
     "Id": 309022002603,
     "StageDropSetId": 3090220026,
     "StageDropContentSetId": 309022002603,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 309022002701,
+    "StageDropSetId": 3090220027,
+    "StageDropContentSetId": 309022002701,
+    "LotteryCount": 5
+  },
+  {
+    "Id": 309022002702,
+    "StageDropSetId": 3090220027,
+    "StageDropContentSetId": 309022002702,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 309022002703,
+    "StageDropSetId": 3090220027,
+    "StageDropContentSetId": 309022002703,
     "LotteryCount": 1
   },
   {
@@ -17067,6 +17505,54 @@
     "Id": 314000530102,
     "StageDropSetId": 3140005301,
     "StageDropContentSetId": 314000530100,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 314200170101,
+    "StageDropSetId": 3142001701,
+    "StageDropContentSetId": 314200170104,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 314200170102,
+    "StageDropSetId": 3142001701,
+    "StageDropContentSetId": 314200170100,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 314200180101,
+    "StageDropSetId": 3142001801,
+    "StageDropContentSetId": 314200180104,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 314200180102,
+    "StageDropSetId": 3142001801,
+    "StageDropContentSetId": 314200180100,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 314200190101,
+    "StageDropSetId": 3142001901,
+    "StageDropContentSetId": 314200190104,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 314200190102,
+    "StageDropSetId": 3142001901,
+    "StageDropContentSetId": 314200190100,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 314200200101,
+    "StageDropSetId": 3142002001,
+    "StageDropContentSetId": 314200200104,
+    "LotteryCount": 1
+  },
+  {
+    "Id": 314200200102,
+    "StageDropSetId": 3142002001,
+    "StageDropContentSetId": 314200200100,
     "LotteryCount": 1
   },
   {

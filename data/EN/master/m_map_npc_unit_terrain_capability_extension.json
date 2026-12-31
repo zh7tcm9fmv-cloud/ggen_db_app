@@ -5664,6 +5664,78 @@
     "TerrainCapabilityTypeIndex": 1
   },
   {
+    "MapNpcId": 420000500302000006,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 420000500302000007,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 420000500302000008,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 420000500302000009,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 420000500302000010,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 420000500302000011,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 420000500302000012,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 420000500302000013,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 420000500302000014,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 420000600302000004,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 420000600302000032,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 420000600302000035,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
     "MapNpcId": 430002400202000033,
     "Number": 0,
     "TerrainTypeIndex": 4,
@@ -5730,6 +5802,486 @@
     "TerrainCapabilityTypeIndex": 1
   },
   {
+    "MapNpcId": 902000002702000004,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000004,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000004,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000004,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000004,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000005,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000005,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000005,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000005,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000005,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000006,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000006,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000006,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000006,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000006,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000007,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000007,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000007,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000007,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000007,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000008,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000008,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000008,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000008,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000008,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000009,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000009,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000009,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000009,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000009,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000010,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000010,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000010,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000010,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000010,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000011,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000011,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000011,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000011,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000011,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000012,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000012,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000012,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000012,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000012,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000013,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000013,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000013,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000013,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000013,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000014,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000014,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000014,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000014,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000014,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000015,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000015,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000015,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000015,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000015,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000016,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000016,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000016,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000016,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000016,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000017,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000017,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000017,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000017,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000017,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000018,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000018,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000018,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000018,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000018,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000019,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000019,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902000002702000019,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000019,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902000002702000019,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
     "MapNpcId": 902100000902000002,
     "Number": 0,
     "TerrainTypeIndex": 2,
@@ -5785,6 +6337,486 @@
   },
   {
     "MapNpcId": 902100000902000005,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000004,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000004,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000004,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000004,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000004,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000005,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000005,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000005,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000005,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000005,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000006,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000006,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000006,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000006,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000006,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000007,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000007,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000007,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000007,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000007,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000008,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000008,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000008,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000008,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000008,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000009,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000009,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000009,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000009,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000009,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000010,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000010,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000010,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000010,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000010,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000011,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000011,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000011,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000011,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000011,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000012,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000012,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000012,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000012,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000012,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000013,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000013,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000013,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000013,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000013,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000014,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000014,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000014,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000014,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000014,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000015,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000015,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000015,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000015,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000015,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000016,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000016,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000016,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000016,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000016,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000017,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000017,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000017,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000017,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000017,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000018,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000018,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000018,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000018,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000018,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000019,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000019,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902100002702000019,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000019,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902100002702000019,
     "Number": 0,
     "TerrainTypeIndex": 6,
     "TerrainCapabilityTypeIndex": 1
@@ -5850,6 +6882,606 @@
     "TerrainCapabilityTypeIndex": 1
   },
   {
+    "MapNpcId": 902200002702000004,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000004,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000004,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000004,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000004,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000005,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000005,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000005,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000005,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000005,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000006,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000006,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000006,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000006,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000006,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000007,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000007,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000007,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000007,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000007,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000008,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000008,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000008,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000008,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000008,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000009,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000009,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000009,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000009,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000009,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000010,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000010,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000010,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000010,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000010,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000011,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000011,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000011,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000011,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000011,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000012,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000012,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000012,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000012,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000012,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000013,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000013,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000013,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000013,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000013,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000014,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000014,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000014,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000014,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000014,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000015,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000015,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000015,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000015,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000015,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000016,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000016,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000016,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000016,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000016,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000017,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000017,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000017,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000017,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000017,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000018,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000018,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000018,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000018,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000018,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000019,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000019,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000019,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000019,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000019,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000020,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000020,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000020,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000020,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000020,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000021,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000021,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000021,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000021,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000021,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000022,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000022,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000022,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000022,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000022,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000023,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000023,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902200002702000023,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000023,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902200002702000023,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
     "MapNpcId": 902300000902000002,
     "Number": 0,
     "TerrainTypeIndex": 2,
@@ -5905,6 +7537,606 @@
   },
   {
     "MapNpcId": 902300000902000005,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000004,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000004,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000004,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000004,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000004,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000005,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000005,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000005,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000005,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000005,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000006,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000006,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000006,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000006,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000006,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000007,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000007,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000007,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000007,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000007,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000008,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000008,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000008,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000008,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000008,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000009,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000009,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000009,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000009,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000009,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000010,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000010,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000010,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000010,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000010,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000011,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000011,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000011,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000011,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000011,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000012,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000012,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000012,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000012,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000012,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000013,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000013,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000013,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000013,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000013,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000014,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000014,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000014,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000014,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000014,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000015,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000015,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000015,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000015,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000015,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000016,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000016,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000016,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000016,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000016,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000017,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000017,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000017,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000017,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000017,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000018,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000018,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000018,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000018,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000018,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000019,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000019,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000019,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000019,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000019,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000020,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000020,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000020,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000020,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000020,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000021,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000021,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000021,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000021,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000021,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000022,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000022,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000022,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000022,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000022,
+    "Number": 0,
+    "TerrainTypeIndex": 6,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000023,
+    "Number": 0,
+    "TerrainTypeIndex": 2,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000023,
+    "Number": 0,
+    "TerrainTypeIndex": 3,
+    "TerrainCapabilityTypeIndex": 3
+  },
+  {
+    "MapNpcId": 902300002702000023,
+    "Number": 0,
+    "TerrainTypeIndex": 4,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000023,
+    "Number": 0,
+    "TerrainTypeIndex": 5,
+    "TerrainCapabilityTypeIndex": 1
+  },
+  {
+    "MapNpcId": 902300002702000023,
     "Number": 0,
     "TerrainTypeIndex": 6,
     "TerrainCapabilityTypeIndex": 1

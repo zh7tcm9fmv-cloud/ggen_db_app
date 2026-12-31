@@ -4,5 +4,11 @@
     "SortOrder": 1,
     "CharacterSubSkillId": 133600070001,
     "RequiredLevel": 1
+  },
+  {
+    "CharacterId": 1420000506,
+    "SortOrder": 1,
+    "CharacterSubSkillId": 142000050601,
+    "RequiredLevel": 1
   }
 ]

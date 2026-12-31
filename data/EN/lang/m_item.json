@@ -56,6 +56,10 @@
     "value": "Commander Type-Tag Unit Upgrade Data SSR"
   },
   {
+    "id": 150100110126125001,
+    "value": "Reconguista in G Series Unit Upgrade Data SSR"
+  },
+  {
     "id": 150100120000000001,
     "value": "Character Upgrade Data R"
   },
@@ -4004,6 +4008,10 @@
     "value": "SSR Infinite Justice Gundam (METEOR) Limit Break Material"
   },
   {
+    "id": 150100171330007010,
+    "value": "SSR Heine Westenfluss's Destiny Gundam Limit Break Material"
+  },
+  {
     "id": 150100171333000100,
     "value": "SSR Destiny Impulse Limit Break Material"
   },
@@ -4054,6 +4062,10 @@
   {
     "id": 150100171350000110,
     "value": "SSR Rising Freedom Gundam Limit Break Material"
+  },
+  {
+    "id": 150100171350000550,
+    "value": "UR Destiny Gundam Spec II (EX) Limit Break Material"
   },
   {
     "id": 150100171370000100,
@@ -4772,8 +4784,60 @@
     "value": "R Genoace Fox Custom Limit Break Material"
   },
   {
+    "id": 150100171420000100,
+    "value": "R G-Self Limit Break Material"
+  },
+  {
     "id": 150100171420000110,
     "value": "SSR G-Self Limit Break Material"
+  },
+  {
+    "id": 150100171420000200,
+    "value": "SR G-Self Space Pack Limit Break Material"
+  },
+  {
+    "id": 150100171420000300,
+    "value": "SR G-Self Atmospheric Pack Limit Break Material"
+  },
+  {
+    "id": 150100171420000400,
+    "value": "SSR G-Self Assault Pack Limit Break Material"
+  },
+  {
+    "id": 150100171420000500,
+    "value": "SSR G-Self High Torque Pack Limit Break Material"
+  },
+  {
+    "id": 150100171420000600,
+    "value": "SSR G-Self Tricky Pack Limit Break Material"
+  },
+  {
+    "id": 150100171420000700,
+    "value": "SSR G-Self Reflector Pack Limit Break Material"
+  },
+  {
+    "id": 150100171420000800,
+    "value": "SSR G-Self Perfect Pack Limit Break Material"
+  },
+  {
+    "id": 150100171420000850,
+    "value": "UR G-Self Perfect Pack (EX) Limit Break Material"
+  },
+  {
+    "id": 150100171420000900,
+    "value": "SR Armorzagan Limit Break Material"
+  },
+  {
+    "id": 150100171420001100,
+    "value": "SR Wuxia Limit Break Material"
+  },
+  {
+    "id": 150100171420001200,
+    "value": "R Elf Bull Limit Break Material"
+  },
+  {
+    "id": 150100171420001500,
+    "value": "R Elf Bullock Limit Break Material"
   },
   {
     "id": 150100171420001810,
@@ -4784,20 +4848,164 @@
     "value": "SR Elf Bullock (Mask Custom) [Flight Mode] Limit Break Material"
   },
   {
+    "id": 150100171420002010,
+    "value": "SSR Gaitrash Limit Break Material"
+  },
+  {
+    "id": 150100171420002100,
+    "value": "R Catsith Limit Break Material"
+  },
+  {
+    "id": 150100171420002200,
+    "value": "SSR Kabakali Limit Break Material"
+  },
+  {
+    "id": 150100171420002250,
+    "value": "UR Kabakali (EX) Limit Break Material"
+  },
+  {
+    "id": 150100171420002300,
+    "value": "N Grimoire Limit Break Material"
+  },
+  {
+    "id": 150100171420002400,
+    "value": "SR Conque de Venus Limit Break Material"
+  },
+  {
+    "id": 150100171420002500,
+    "value": "SR Zacks Limit Break Material"
+  },
+  {
+    "id": 150100171420002600,
+    "value": "R Zansgatt Limit Break Material"
+  },
+  {
+    "id": 150100171420002710,
+    "value": "SSR Kerbes's Zansgatt Limit Break Material"
+  },
+  {
+    "id": 150100171420002800,
+    "value": "SR G-Arcane Limit Break Material"
+  },
+  {
+    "id": 150100171420002900,
+    "value": "SSR G-Arcane Full Dress Limit Break Material"
+  },
+  {
+    "id": 150100171420003000,
+    "value": "SSR G-Rach Limit Break Material"
+  },
+  {
+    "id": 150100171420003100,
+    "value": "SSR G-Lucifer Limit Break Material"
+  },
+  {
+    "id": 150100171420003200,
+    "value": "SSR Gaeon Limit Break Material"
+  },
+  {
+    "id": 150100171420003300,
+    "value": "SR Gastima Limit Break Material"
+  },
+  {
+    "id": 150100171420003400,
+    "value": "R Jahannam Limit Break Material"
+  },
+  {
+    "id": 150100171420003500,
+    "value": "SR Space Jahannam Limit Break Material"
+  },
+  {
+    "id": 150100171420003610,
+    "value": "SSR Klim Nick's Space Jahannam Limit Break Material"
+  },
+  {
+    "id": 150100171420003700,
+    "value": "SR Grod Limit Break Material"
+  },
+  {
+    "id": 150100171420003800,
+    "value": "SSR Dharma Limit Break Material"
+  },
+  {
+    "id": 150100171420004000,
+    "value": "SSR Trinity Limit Break Material"
+  },
+  {
+    "id": 150100171420004100,
+    "value": "R Neodu Limit Break Material"
+  },
+  {
+    "id": 150100171420004200,
+    "value": "SR Bifron Limit Break Material"
+  },
+  {
+    "id": 150100171420004300,
+    "value": "SR Hecate Limit Break Material"
+  },
+  {
+    "id": 150100171420004400,
+    "value": "N Poligit Limit Break Material"
+  },
+  {
+    "id": 150100171420004500,
+    "value": "SR Mazraster Limit Break Material"
+  },
+  {
+    "id": 150100171420004610,
+    "value": "SSR Mask's Mack Knife Limit Break Material"
+  },
+  {
     "id": 150100171420004710,
     "value": "SSR Mack Knife (Barara Use) Limit Break Material"
+  },
+  {
+    "id": 150100171420004800,
+    "value": "SR Mack Knife Limit Break Material"
   },
   {
     "id": 150100171420004910,
     "value": "SR Moran (Rockpie Use) Limit Break Material"
   },
   {
+    "id": 150100171420005000,
+    "value": "N Moran Limit Break Material"
+  },
+  {
+    "id": 150100171420005100,
+    "value": "R Elmoran Limit Break Material"
+  },
+  {
+    "id": 150100171420005200,
+    "value": "SSR Montero Limit Break Material"
+  },
+  {
+    "id": 150100171420005300,
+    "value": "SR Montero Mass-Production Type Limit Break Material"
+  },
+  {
     "id": 150100171420005310,
-    "value": "SR Montero (Mass Production Type) Limit Break Material"
+    "value": "SR Montero Mass-Production Type Limit Break Material"
+  },
+  {
+    "id": 150100171420005400,
+    "value": "SSR Yggdrasill Limit Break Material"
+  },
+  {
+    "id": 150100171420005500,
+    "value": "SR Re G-IT Limit Break Material"
+  },
+  {
+    "id": 150100171420005600,
+    "value": "N Recten Limit Break Material"
   },
   {
     "id": 150100171420005710,
-    "value": "R Recten (Instructor Type) Limit Break Material"
+    "value": "R Recten Instructor Type Limit Break Material"
+  },
+  {
+    "id": 150100171420005800,
+    "value": "R Recksnow Limit Break Material"
   },
   {
     "id": 150100171420005810,
@@ -4806,6 +5014,18 @@
   {
     "id": 150100171420005910,
     "value": "SR Moran & Alincato Limit Break Material"
+  },
+  {
+    "id": 150100171420006010,
+    "value": "SR Wuxia & Langebein Limit Break Material"
+  },
+  {
+    "id": 150100171420006100,
+    "value": "SR Z'Goggy Limit Break Material"
+  },
+  {
+    "id": 150100171420006560,
+    "value": "SSR G-Self Atmospheric Pack Limit Break Material"
   },
   {
     "id": 150100171430000100,
@@ -5808,6 +6028,10 @@
     "value": "Development Material (AGE)"
   },
   {
+    "id": 150100180000004200,
+    "value": "Development Material (G-Reco)"
+  },
+  {
     "id": 150100180000004300,
     "value": "Development Material (Iron-Blooded Orphans)"
   },
@@ -6432,6 +6656,58 @@
     "value": "Gundam AGE-2 Artimes Technical Journal"
   },
   {
+    "id": 150100181420000400,
+    "value": "G-Self Assault Pack's Technical Journal"
+  },
+  {
+    "id": 150100181420000500,
+    "value": "G-Self High Torque Pack's Technical Journal"
+  },
+  {
+    "id": 150100181420000600,
+    "value": "G-Self Tricky Pack's Technical Journal"
+  },
+  {
+    "id": 150100181420000700,
+    "value": "G-Self Reflector Pack's Technical Journal"
+  },
+  {
+    "id": 150100181420000800,
+    "value": "G-Self Perfect Pack's Technical Journal"
+  },
+  {
+    "id": 150100181420002200,
+    "value": "Kabakali's Technical Journal"
+  },
+  {
+    "id": 150100181420002900,
+    "value": "G-Arcane Full Dress's Technical Journal"
+  },
+  {
+    "id": 150100181420003000,
+    "value": "G-Rach's Technical Journal"
+  },
+  {
+    "id": 150100181420003100,
+    "value": "G-Lucifer's Technical Journal"
+  },
+  {
+    "id": 150100181420003200,
+    "value": "Gaeon's Technical Journal"
+  },
+  {
+    "id": 150100181420003800,
+    "value": "Dharma's Technical Journal"
+  },
+  {
+    "id": 150100181420004000,
+    "value": "Trinity's Technical Journal"
+  },
+  {
+    "id": 150100181420005400,
+    "value": "Yggdrasill's Technical Journal"
+  },
+  {
     "id": 150100181430000300,
     "value": "Gundam Barbatos 6th Form's Technical Journal"
   },
@@ -6608,6 +6884,10 @@
     "value": "[Limited-Time] Featured Unit Assembly Ticket (11/30/2026 JST)"
   },
   {
+    "id": 150100191100000023,
+    "value": "[Limited-Time] Featured Unit Assembly Ticket (12/31/2026 JST)"
+  },
+  {
     "id": 150100191200000001,
     "value": "SR or Higher Guaranteed Unit Assembly Ticket"
   },
@@ -6646,6 +6926,14 @@
   {
     "id": 150100191300000010,
     "value": "[Limited-Time] Domination Unit Assembly Ticket (SEASON 1)"
+  },
+  {
+    "id": 150100191300000011,
+    "value": "[Lucky Bag 2027] [Domination support] 1 SSR or Higher Supporter Guaranteed Unit Assembly Ticket"
+  },
+  {
+    "id": 150100191300000012,
+    "value": "[Domination support] 1 SSR or Higher Supporter Guaranteed Unit Assembly Ticket"
   },
   {
     "id": 150100191400000001,
@@ -6706,6 +6994,10 @@
   {
     "id": 150100191400000015,
     "value": "[Limited-Time] Domination UR Unit Guaranteed Unit Assembly Ticket (SEASON 1)"
+  },
+  {
+    "id": 150100191400000016,
+    "value": "[Lucky Bag 2027] 1 UR Unit Guaranteed 5-Pull Unit Assembly Ticket"
   },
   {
     "id": 150100200000000001,
@@ -6924,6 +7216,10 @@
     "value": "Map Medal"
   },
   {
+    "id": 150100223000000001,
+    "value": "Gift Medal"
+  },
+  {
     "id": 150100230000210021,
     "value": "Map Medal"
   },
@@ -7056,6 +7352,10 @@
     "value": "Mobile Suit Gundam AGE Series SP Conversion Chips"
   },
   {
+    "id": 150100240000014200,
+    "value": "Reconguista in G SP Conversion Chips"
+  },
+  {
     "id": 150100240000015010,
     "value": "Mobile Suit Gundam the Witch from Mercury Series SP Conversion Chips"
   },
@@ -7170,6 +7470,10 @@
   {
     "id": 150100241370005660,
     "value": "Graham's Union Flag Custom II \"GN Flag\" SP Conversion Chips"
+  },
+  {
+    "id": 150100241420000800,
+    "value": "G-Self Perfect Pack SP Conversion Chips"
   },
   {
     "id": 150100250000010290,
@@ -7292,12 +7596,28 @@
     "value": "Jachin Due Area"
   },
   {
+    "id": 150100270001330005,
+    "value": "P.L.A.N.T. (Space)"
+  },
+  {
     "id": 150100270001370001,
     "value": "AEU Military Training Grounds Area"
   },
   {
     "id": 150100270001370023,
     "value": "Celestial Being Area"
+  },
+  {
+    "id": 150100270001420009,
+    "value": "Crescent Ship"
+  },
+  {
+    "id": 150100270001999909,
+    "value": "Z.A.F.T. Base (Live Stage)"
+  },
+  {
+    "id": 150100270001999910,
+    "value": "New Year's Stage"
   },
   {
     "id": 150100280126043001,
@@ -7430,6 +7750,10 @@
   {
     "id": 150200110126123005,
     "value": "Usable on units from the tag above.\nAn item that can grant a large amount of EXP to units when used to level them up."
+  },
+  {
+    "id": 150200110126125001,
+    "value": "Usable on units from the series above.\nAn item that can grant a large amount of EXP to units when used to level them up."
   },
   {
     "id": 150200120000000001,
@@ -11380,6 +11704,10 @@
     "value": "An item used to perform Limit Break on SSR Infinite Justice Gundam (METEOR)"
   },
   {
+    "id": 150200171330007010,
+    "value": "An item used to perform Limit Break on SSR Heine Westenfluss's Destiny Gundam"
+  },
+  {
     "id": 150200171333000100,
     "value": "An item used to perform Limit Break on SSR Destiny Impulse"
   },
@@ -11430,6 +11758,10 @@
   {
     "id": 150200171350000110,
     "value": "An item used to perform Limit Break on SSR Rising Freedom Gundam"
+  },
+  {
+    "id": 150200171350000550,
+    "value": "An item used to perform Limit Break on UR Destiny Gundam Spec II (EX)"
   },
   {
     "id": 150200171370000100,
@@ -12148,8 +12480,60 @@
     "value": "An item used to perform Limit Break on R Genoace Fox Custom"
   },
   {
+    "id": 150200171420000100,
+    "value": "An item used to perform Limit Break on R G-Self"
+  },
+  {
     "id": 150200171420000110,
     "value": "An item used to perform Limit Break on SSR G-Self"
+  },
+  {
+    "id": 150200171420000200,
+    "value": "An item used to perform Limit Break on SR G-Self Space Pack"
+  },
+  {
+    "id": 150200171420000300,
+    "value": "An item used to perform Limit Break on SR G-Self Atmospheric Pack"
+  },
+  {
+    "id": 150200171420000400,
+    "value": "An item used to perform Limit Break on SSR G-Self Assault Pack"
+  },
+  {
+    "id": 150200171420000500,
+    "value": "An item used to perform Limit Break on SSR G-Self High Torque Pack"
+  },
+  {
+    "id": 150200171420000600,
+    "value": "An item used to perform Limit Break on SSR G-Self Tricky Pack"
+  },
+  {
+    "id": 150200171420000700,
+    "value": "An item used to perform Limit Break on SSR G-Self Reflector Pack"
+  },
+  {
+    "id": 150200171420000800,
+    "value": "An item used to perform Limit Break on SSR G-Self Perfect Pack"
+  },
+  {
+    "id": 150200171420000850,
+    "value": "An item used to perform Limit Break on UR G-Self Perfect Pack (EX)"
+  },
+  {
+    "id": 150200171420000900,
+    "value": "An item used to perform Limit Break on SR Armorzagan"
+  },
+  {
+    "id": 150200171420001100,
+    "value": "An item used to perform Limit Break on SR Wuxia"
+  },
+  {
+    "id": 150200171420001200,
+    "value": "An item used to perform Limit Break on R Elf Bull"
+  },
+  {
+    "id": 150200171420001500,
+    "value": "An item used to perform Limit Break on R Elf Bullock"
   },
   {
     "id": 150200171420001810,
@@ -12160,20 +12544,164 @@
     "value": "An item used to perform Limit Break on SR Elf Bullock (Mask Custom) [Flight Mode]"
   },
   {
+    "id": 150200171420002010,
+    "value": "An item used to perform Limit Break on SSR Gaitrash"
+  },
+  {
+    "id": 150200171420002100,
+    "value": "An item used to perform Limit Break on R Catsith"
+  },
+  {
+    "id": 150200171420002200,
+    "value": "An item used to perform Limit Break on SSR Kabakali"
+  },
+  {
+    "id": 150200171420002250,
+    "value": "An item used to perform Limit Break on UR Kabakali (EX)"
+  },
+  {
+    "id": 150200171420002300,
+    "value": "An item used to perform Limit Break on N Grimoire"
+  },
+  {
+    "id": 150200171420002400,
+    "value": "An item used to perform Limit Break on SR Conque de Venus"
+  },
+  {
+    "id": 150200171420002500,
+    "value": "An item used to perform Limit Break on SR Zacks"
+  },
+  {
+    "id": 150200171420002600,
+    "value": "An item used to perform Limit Break on R Zansgatt"
+  },
+  {
+    "id": 150200171420002710,
+    "value": "An item used to perform Limit Break on SSR Kerbes's Zansgatt"
+  },
+  {
+    "id": 150200171420002800,
+    "value": "An item used to perform Limit Break on SR G-Arcane"
+  },
+  {
+    "id": 150200171420002900,
+    "value": "An item used to perform Limit Break on SSR G-Arcane Full Dress"
+  },
+  {
+    "id": 150200171420003000,
+    "value": "An item used to perform Limit Break on SSR G-Rach"
+  },
+  {
+    "id": 150200171420003100,
+    "value": "An item used to perform Limit Break on SSR G-Lucifer"
+  },
+  {
+    "id": 150200171420003200,
+    "value": "An item used to perform Limit Break on SSR Gaeon"
+  },
+  {
+    "id": 150200171420003300,
+    "value": "An item used to perform Limit Break on SR Gastima"
+  },
+  {
+    "id": 150200171420003400,
+    "value": "An item used to perform Limit Break on R Jahannam"
+  },
+  {
+    "id": 150200171420003500,
+    "value": "An item used to perform Limit Break on SR Space Jahannam"
+  },
+  {
+    "id": 150200171420003610,
+    "value": "An item used to perform Limit Break on SSR Klim Nick's Space Jahannam"
+  },
+  {
+    "id": 150200171420003700,
+    "value": "An item used to perform Limit Break on SR Grod"
+  },
+  {
+    "id": 150200171420003800,
+    "value": "An item used to perform Limit Break on SSR Dharma"
+  },
+  {
+    "id": 150200171420004000,
+    "value": "An item used to perform Limit Break on SSR Trinity"
+  },
+  {
+    "id": 150200171420004100,
+    "value": "An item used to perform Limit Break on R Neodu"
+  },
+  {
+    "id": 150200171420004200,
+    "value": "An item used to perform Limit Break on SR Bifron"
+  },
+  {
+    "id": 150200171420004300,
+    "value": "An item used to perform Limit Break on SR Hecate"
+  },
+  {
+    "id": 150200171420004400,
+    "value": "An item used to perform Limit Break on N Poligit"
+  },
+  {
+    "id": 150200171420004500,
+    "value": "An item used to perform Limit Break on SR Mazraster"
+  },
+  {
+    "id": 150200171420004610,
+    "value": "An item used to perform Limit Break on SSR Mask's Mack Knife"
+  },
+  {
     "id": 150200171420004710,
     "value": "An item used to perform Limit Break on SSR Mack Knife (Barara Use)"
+  },
+  {
+    "id": 150200171420004800,
+    "value": "An item used to perform Limit Break on SR Mack Knife"
   },
   {
     "id": 150200171420004910,
     "value": "An item used to perform Limit Break on SR Moran (Rockpie Use)"
   },
   {
+    "id": 150200171420005000,
+    "value": "An item used to perform Limit Break on N Moran"
+  },
+  {
+    "id": 150200171420005100,
+    "value": "An item used to perform Limit Break on R Elmoran"
+  },
+  {
+    "id": 150200171420005200,
+    "value": "An item used to perform Limit Break on SSR Montero"
+  },
+  {
+    "id": 150200171420005300,
+    "value": "An item used to perform Limit Break on SR Montero Mass-Production Type"
+  },
+  {
     "id": 150200171420005310,
-    "value": "An item used to perform Limit Break on SR Montero (Mass Production Type)"
+    "value": "An item used to perform Limit Break on SR Montero Mass-Production Type"
+  },
+  {
+    "id": 150200171420005400,
+    "value": "An item used to perform Limit Break on SSR Yggdrasill"
+  },
+  {
+    "id": 150200171420005500,
+    "value": "An item used to perform Limit Break on SR Re G-IT"
+  },
+  {
+    "id": 150200171420005600,
+    "value": "An item used to perform Limit Break on N Recten"
   },
   {
     "id": 150200171420005710,
-    "value": "An item used to perform Limit Break on R Recten (Instructor Type)"
+    "value": "An item used to perform Limit Break on R Recten Instructor Type"
+  },
+  {
+    "id": 150200171420005800,
+    "value": "An item used to perform Limit Break on R Recksnow"
   },
   {
     "id": 150200171420005810,
@@ -12182,6 +12710,18 @@
   {
     "id": 150200171420005910,
     "value": "An item used to perform Limit Break on SR Moran & Alincato"
+  },
+  {
+    "id": 150200171420006010,
+    "value": "An item used to perform Limit Break on SR Wuxia & Langebein"
+  },
+  {
+    "id": 150200171420006100,
+    "value": "An item used to perform Limit Break on SR Z'Goggy"
+  },
+  {
+    "id": 150200171420006560,
+    "value": "An item used to perform Limit Break on SSR G-Self Atmospheric Pack"
   },
   {
     "id": 150200171430000100,
@@ -13184,6 +13724,10 @@
     "value": "Material required for developing units that appear in the Development Diagram of [Mobile Suit Gundam AGE]."
   },
   {
+    "id": 150200180000004200,
+    "value": "Material required for developing units that appear on the [Reconguista in G] diagram."
+  },
+  {
     "id": 150200180000004300,
     "value": "Material required for developing units that appear on the [Mobile Suit Gundam Iron-Blooded Orphans] diagram."
   },
@@ -13808,6 +14352,58 @@
     "value": "Material required to develop Gundam AGE-2 Artimes appearing in the Development Diagram."
   },
   {
+    "id": 150200181420000400,
+    "value": "Material required to develop G-Self Assault Pack appearing in the Development Diagram."
+  },
+  {
+    "id": 150200181420000500,
+    "value": "Material required to develop G-Self High Torque Pack appearing in the Development Diagram."
+  },
+  {
+    "id": 150200181420000600,
+    "value": "Material required to develop G-Self Tricky Pack appearing in the Development Diagram."
+  },
+  {
+    "id": 150200181420000700,
+    "value": "Material required to develop G-Self Reflector Pack appearing in the Development Diagram."
+  },
+  {
+    "id": 150200181420000800,
+    "value": "Material required to develop G-Self Perfect Pack appearing in the Development Diagram."
+  },
+  {
+    "id": 150200181420002200,
+    "value": "Material required to develop Kabakali appearing in the Development Diagram."
+  },
+  {
+    "id": 150200181420002900,
+    "value": "Material required to develop G-Arcane Full Dress appearing in the Development Diagram."
+  },
+  {
+    "id": 150200181420003000,
+    "value": "Material required to develop G-Rach appearing in the Development Diagram."
+  },
+  {
+    "id": 150200181420003100,
+    "value": "Material required to develop G-Lucifer appearing in the Development Diagram."
+  },
+  {
+    "id": 150200181420003200,
+    "value": "Material required to develop Gaeon appearing in the Development Diagram."
+  },
+  {
+    "id": 150200181420003800,
+    "value": "Material required to develop Dharma appearing in the Development Diagram."
+  },
+  {
+    "id": 150200181420004000,
+    "value": "Material required to develop Trinity appearing in the Development Diagram."
+  },
+  {
+    "id": 150200181420005400,
+    "value": "Material required to develop Yggdrasill appearing in the Development Diagram."
+  },
+  {
     "id": 150200181430000300,
     "value": "Material required to develop Gundam Barbatos 6th Form appearing in the Development Diagram."
   },
@@ -13984,6 +14580,10 @@
     "value": "A ticket that lets you pull from the ticket-only Unit Assembly featuring the Todesritter(EX) and Annerose Rosenheim's Quin Mantha (EX)."
   },
   {
+    "id": 150200191100000023,
+    "value": "A ticket that lets you pull from the ticket-only Unit Assembly featuring the Destiny Gundam Spec II (EX) and G-Self Perfect Pack (EX) and Kabakali (EX)."
+  },
+  {
     "id": 150200191200000001,
     "value": "A ticket that lets you use the SR or Higher Guaranteed Unit Assembly."
   },
@@ -14022,6 +14622,14 @@
   {
     "id": 150200191300000010,
     "value": "A ticket that lets you use the Domination Unit Assembly (SEASON 1)."
+  },
+  {
+    "id": 150200191300000011,
+    "value": "A ticket that lets you use the [Lucky Bag 2027] [Domination support] 1 SSR or Higher Supporter Guaranteed Unit Assembly."
+  },
+  {
+    "id": 150200191300000012,
+    "value": "A ticket that lets you use the [Domination support] 1 SSR or Higher Supporter Guaranteed Unit Assembly."
   },
   {
     "id": 150200191400000001,
@@ -14082,6 +14690,10 @@
   {
     "id": 150200191400000015,
     "value": "A ticket that lets you use the Domination UR Unit Guaranteed Unit Assembly (SEASON 1)."
+  },
+  {
+    "id": 150200191400000016,
+    "value": "A ticket that lets you use the [Lucky Bag 2027] 1 UR Unit Guaranteed 5-Pull Unit Assembly."
   },
   {
     "id": 150200200000000001,
@@ -14300,6 +14912,10 @@
     "value": "Medal that can be acquired in map events.\nCan be used in the Exchange."
   },
   {
+    "id": 150200223000000001,
+    "value": "Can be used in the Gift Medal Shop."
+  },
+  {
     "id": 150200230000210021,
     "value": "Medal that can be acquired in map events.\nCan be used in the Shop."
   },
@@ -14432,6 +15048,10 @@
     "value": "Usable on non-UR units from the specified series.\nAn SP conversion item that boosts stats and raises Max Level to 100."
   },
   {
+    "id": 150200240000014200,
+    "value": "Usable on non-UR units from the specified series.\nAn SP conversion item that boosts stats and raises Max Level to 100."
+  },
+  {
     "id": 150200240000015010,
     "value": "Usable on non-UR units from the specified series.\nAn SP conversion item that boosts stats and raises Max Level to 100."
   },
@@ -14546,6 +15166,10 @@
   {
     "id": 150200241370005660,
     "value": "Usable on Graham's Union Flag Custom II \"GN Flag\" (SSR / Attack / Mobile Suit Gundam 00).\nAn SP conversion item that boosts stats and raises Max Level to 100."
+  },
+  {
+    "id": 150200241420000800,
+    "value": "Usable on G-Self Perfect Pack (SSR / Attack / Reconguista in G).\nAn SP conversion item that boosts stats and raises Max Level to 100."
   },
   {
     "id": 150200250000010290,
@@ -14668,11 +15292,27 @@
     "value": "Battle maps that can be set as Home screen backgrounds."
   },
   {
+    "id": 150200270001330005,
+    "value": "Battle maps that can be set as Home screen backgrounds."
+  },
+  {
     "id": 150200270001370001,
     "value": "Battle maps that can be set as Home screen backgrounds."
   },
   {
     "id": 150200270001370023,
+    "value": "Battle maps that can be set as Home screen backgrounds."
+  },
+  {
+    "id": 150200270001420009,
+    "value": "Battle maps that can be set as Home screen backgrounds."
+  },
+  {
+    "id": 150200270001999909,
+    "value": "Battle maps that can be set as Home screen backgrounds."
+  },
+  {
+    "id": 150200270001999910,
     "value": "Battle maps that can be set as Home screen backgrounds."
   },
   {

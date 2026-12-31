@@ -1,0 +1,17 @@
+[
+  {
+    "StageKillBonusDropId": 42002101001,
+    "MapNpcId": 420002100102000011,
+    "AcquisitionRatePermil": 1000
+  },
+  {
+    "StageKillBonusDropId": 42002101001,
+    "MapNpcId": 420002100102000012,
+    "AcquisitionRatePermil": 500
+  },
+  {
+    "StageKillBonusDropId": 42002101001,
+    "MapNpcId": 420002100102000013,
+    "AcquisitionRatePermil": 150
+  }
+]

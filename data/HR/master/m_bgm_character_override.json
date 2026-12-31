@@ -1575,6 +1575,181 @@
     "IsBgmHighestPriority": true
   },
   {
+    "Id": 1420000100,
+    "CharacterId": 1420000100,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000001,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420000102,
+    "CharacterId": 1420000102,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000001,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420000200,
+    "CharacterId": 1420000200,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000006,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420000503,
+    "CharacterId": 1420000503,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000006,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420000506,
+    "CharacterId": 1420000506,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000006,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420000600,
+    "CharacterId": 1420000600,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000006,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420000701,
+    "CharacterId": 1420000701,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000006,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420000702,
+    "CharacterId": 1420000702,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000006,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420000800,
+    "CharacterId": 1420000800,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000006,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420001400,
+    "CharacterId": 1420001400,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000011,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420001401,
+    "CharacterId": 1420001401,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000011,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420001501,
+    "CharacterId": 1420001501,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000006,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420001900,
+    "CharacterId": 1420001900,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000009,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420001901,
+    "CharacterId": 1420001901,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000009,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420001902,
+    "CharacterId": 1420001902,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000009,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420002002,
+    "CharacterId": 1420002002,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000009,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420002102,
+    "CharacterId": 1420002102,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000009,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420002201,
+    "CharacterId": 1420002201,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000009,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420002300,
+    "CharacterId": 1420002300,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000009,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420002600,
+    "CharacterId": 1420002600,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000010,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420002601,
+    "CharacterId": 1420002601,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000010,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420003700,
+    "CharacterId": 1420003700,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000007,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420003800,
+    "CharacterId": 1420003800,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000007,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420003900,
+    "CharacterId": 1420003900,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000007,
+    "IsBgmHighestPriority": true
+  },
+  {
+    "Id": 1420004000,
+    "CharacterId": 1420004000,
+    "ScheduleId": 2612509903,
+    "CharacterBgmId": 142000007,
+    "IsBgmHighestPriority": true
+  },
+  {
     "Id": 1500000500,
     "CharacterId": 1500000500,
     "ScheduleId": 2512409902,

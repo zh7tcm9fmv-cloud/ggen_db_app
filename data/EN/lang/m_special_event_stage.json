@@ -72,6 +72,18 @@
     "value": "Zanspine (EX) Special Stage"
   },
   {
+    "id": 130100000099000120,
+    "value": "Guntank Day"
+  },
+  {
+    "id": 130100000099000121,
+    "value": "New Year 2027 Special Stage I"
+  },
+  {
+    "id": 130100000099000122,
+    "value": "New Year 2027 Special Stage II"
+  },
+  {
     "id": 310200000099000101,
     "value": "September 2nd is Gouf Day!\nA special stage that can only be attempted during the event."
   },
@@ -142,5 +154,17 @@
   {
     "id": 310200000099000119,
     "value": "A special stage that can only be attempted during the event."
+  },
+  {
+    "id": 310200000099000120,
+    "value": "January 1st is Guntank Day!\nA special stage that can only be attempted during the event."
+  },
+  {
+    "id": 310200000099000121,
+    "value": "Happy New Year！\nA special stage that can only be attempted during the event."
+  },
+  {
+    "id": 310200000099000122,
+    "value": "Happy New Year！\nA special stage that can only be attempted during the event."
   }
 ]

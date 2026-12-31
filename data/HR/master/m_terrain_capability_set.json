@@ -550,5 +550,29 @@
     "GroundIndex": 3,
     "SurfaceIndex": 1,
     "UnderwaterIndex": 3
+  },
+  {
+    "Id": 71,
+    "SpaceIndex": 3,
+    "AtmosphericIndex": 2,
+    "GroundIndex": 3,
+    "SurfaceIndex": 1,
+    "UnderwaterIndex": 1
+  },
+  {
+    "Id": 72,
+    "SpaceIndex": 1,
+    "AtmosphericIndex": 2,
+    "GroundIndex": 3,
+    "SurfaceIndex": 1,
+    "UnderwaterIndex": 3
+  },
+  {
+    "Id": 73,
+    "SpaceIndex": 2,
+    "AtmosphericIndex": 2,
+    "GroundIndex": 3,
+    "SurfaceIndex": 1,
+    "UnderwaterIndex": 3
   }
 ]

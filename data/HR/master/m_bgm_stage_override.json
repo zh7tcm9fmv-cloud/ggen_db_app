@@ -1784,6 +1784,134 @@
     "StageBgmId": 0
   },
   {
+    "Id": 42000103,
+    "StageId": 42000103,
+    "ScheduleId": 2612509903,
+    "DuringVictoryConditionStageBattleBgmId": 10286,
+    "DuringHistoricMomentStageBattleBgmId": 0,
+    "StageBgmId": 0
+  },
+  {
+    "Id": 42000203,
+    "StageId": 42000203,
+    "ScheduleId": 2612509903,
+    "DuringVictoryConditionStageBattleBgmId": 10287,
+    "DuringHistoricMomentStageBattleBgmId": 0,
+    "StageBgmId": 0
+  },
+  {
+    "Id": 42000303,
+    "StageId": 42000303,
+    "ScheduleId": 2612509903,
+    "DuringVictoryConditionStageBattleBgmId": 10288,
+    "DuringHistoricMomentStageBattleBgmId": 0,
+    "StageBgmId": 0
+  },
+  {
+    "Id": 42000403,
+    "StageId": 42000403,
+    "ScheduleId": 2612509903,
+    "DuringVictoryConditionStageBattleBgmId": 10289,
+    "DuringHistoricMomentStageBattleBgmId": 10289,
+    "StageBgmId": 0
+  },
+  {
+    "Id": 42000503,
+    "StageId": 42000503,
+    "ScheduleId": 2612509903,
+    "DuringVictoryConditionStageBattleBgmId": 10290,
+    "DuringHistoricMomentStageBattleBgmId": 0,
+    "StageBgmId": 0
+  },
+  {
+    "Id": 42000603,
+    "StageId": 42000603,
+    "ScheduleId": 2612509903,
+    "DuringVictoryConditionStageBattleBgmId": 10291,
+    "DuringHistoricMomentStageBattleBgmId": 10289,
+    "StageBgmId": 0
+  },
+  {
+    "Id": 42000703,
+    "StageId": 42000703,
+    "ScheduleId": 2612509903,
+    "DuringVictoryConditionStageBattleBgmId": 10292,
+    "DuringHistoricMomentStageBattleBgmId": 0,
+    "StageBgmId": 0
+  },
+  {
+    "Id": 42000803,
+    "StageId": 42000803,
+    "ScheduleId": 2612509903,
+    "DuringVictoryConditionStageBattleBgmId": 10293,
+    "DuringHistoricMomentStageBattleBgmId": 0,
+    "StageBgmId": 0
+  },
+  {
+    "Id": 42000903,
+    "StageId": 42000903,
+    "ScheduleId": 2612509903,
+    "DuringVictoryConditionStageBattleBgmId": 10293,
+    "DuringHistoricMomentStageBattleBgmId": 0,
+    "StageBgmId": 0
+  },
+  {
+    "Id": 42001003,
+    "StageId": 42001003,
+    "ScheduleId": 2612509903,
+    "DuringVictoryConditionStageBattleBgmId": 10289,
+    "DuringHistoricMomentStageBattleBgmId": 0,
+    "StageBgmId": 0
+  },
+  {
+    "Id": 42001102,
+    "StageId": 42001102,
+    "ScheduleId": 2612509903,
+    "DuringVictoryConditionStageBattleBgmId": 10290,
+    "DuringHistoricMomentStageBattleBgmId": 10290,
+    "StageBgmId": 0
+  },
+  {
+    "Id": 42001203,
+    "StageId": 42001203,
+    "ScheduleId": 2612509903,
+    "DuringVictoryConditionStageBattleBgmId": 10289,
+    "DuringHistoricMomentStageBattleBgmId": 0,
+    "StageBgmId": 0
+  },
+  {
+    "Id": 42001303,
+    "StageId": 42001303,
+    "ScheduleId": 2612509903,
+    "DuringVictoryConditionStageBattleBgmId": 10293,
+    "DuringHistoricMomentStageBattleBgmId": 0,
+    "StageBgmId": 0
+  },
+  {
+    "Id": 42001403,
+    "StageId": 42001403,
+    "ScheduleId": 2612509903,
+    "DuringVictoryConditionStageBattleBgmId": 10289,
+    "DuringHistoricMomentStageBattleBgmId": 0,
+    "StageBgmId": 0
+  },
+  {
+    "Id": 42001503,
+    "StageId": 42001503,
+    "ScheduleId": 2612509903,
+    "DuringVictoryConditionStageBattleBgmId": 10289,
+    "DuringHistoricMomentStageBattleBgmId": 0,
+    "StageBgmId": 0
+  },
+  {
+    "Id": 42001603,
+    "StageId": 42001603,
+    "ScheduleId": 2612509903,
+    "DuringVictoryConditionStageBattleBgmId": 10291,
+    "DuringHistoricMomentStageBattleBgmId": 0,
+    "StageBgmId": 0
+  },
+  {
     "Id": 50100105,
     "StageId": 50100105,
     "ScheduleId": 2512409902,

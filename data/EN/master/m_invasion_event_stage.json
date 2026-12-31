@@ -175,6 +175,13 @@
     "StageDifficultyTypeIndex": 1
   },
   {
+    "Id": 90200027,
+    "InvasionEventStageGroupId": 90200027,
+    "SortOrder": 4,
+    "StageId": 90200027,
+    "StageDifficultyTypeIndex": 1
+  },
+  {
     "Id": 90210001,
     "InvasionEventStageGroupId": 90200001,
     "SortOrder": 3,
@@ -347,6 +354,13 @@
     "InvasionEventStageGroupId": 90200026,
     "SortOrder": 3,
     "StageId": 90210026,
+    "StageDifficultyTypeIndex": 2
+  },
+  {
+    "Id": 90210027,
+    "InvasionEventStageGroupId": 90200027,
+    "SortOrder": 3,
+    "StageId": 90210027,
     "StageDifficultyTypeIndex": 2
   },
   {
@@ -525,6 +539,13 @@
     "StageDifficultyTypeIndex": 3
   },
   {
+    "Id": 90220027,
+    "InvasionEventStageGroupId": 90200027,
+    "SortOrder": 2,
+    "StageId": 90220027,
+    "StageDifficultyTypeIndex": 3
+  },
+  {
     "Id": 90230001,
     "InvasionEventStageGroupId": 90200001,
     "SortOrder": 1,
@@ -697,6 +718,13 @@
     "InvasionEventStageGroupId": 90200026,
     "SortOrder": 1,
     "StageId": 90230026,
+    "StageDifficultyTypeIndex": 6
+  },
+  {
+    "Id": 90230027,
+    "InvasionEventStageGroupId": 90200027,
+    "SortOrder": 1,
+    "StageId": 90230027,
     "StageDifficultyTypeIndex": 6
   }
 ]

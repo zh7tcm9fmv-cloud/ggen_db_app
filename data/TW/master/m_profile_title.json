@@ -350,6 +350,20 @@
     "IsSimpleThumbnail": false
   },
   {
+    "Id": 10100004000027,
+    "ProfileTitleTypeIndex": 2,
+    "ProfileTitleRarityTypeIndex": 5,
+    "BackgroundResourceId": "profile_title_10100004000027",
+    "TitleImageDisplayLanguageId": 0,
+    "TitleNameLanguageId": 240210100004000027,
+    "AcquisitionRouteLanguageId": 240310100004000027,
+    "SortOrder": 26125001,
+    "ScheduleId": 0,
+    "BaseBackgroundResourceId": "profile_title_localization_invasion",
+    "RarityTypeIndex": 4,
+    "IsSimpleThumbnail": false
+  },
+  {
     "Id": 10110001000001,
     "ProfileTitleTypeIndex": 2,
     "ProfileTitleRarityTypeIndex": 5,
@@ -4312,6 +4326,34 @@
     "IsSimpleThumbnail": false
   },
   {
+    "Id": 11420000000001,
+    "ProfileTitleTypeIndex": 1,
+    "ProfileTitleRarityTypeIndex": 1,
+    "BackgroundResourceId": "",
+    "TitleImageDisplayLanguageId": 240111420000000001,
+    "TitleNameLanguageId": 240211420000000001,
+    "AcquisitionRouteLanguageId": 240311420000000001,
+    "SortOrder": 110000039,
+    "ScheduleId": 2612509902,
+    "BaseBackgroundResourceId": "",
+    "RarityTypeIndex": 2,
+    "IsSimpleThumbnail": false
+  },
+  {
+    "Id": 11420000000002,
+    "ProfileTitleTypeIndex": 1,
+    "ProfileTitleRarityTypeIndex": 2,
+    "BackgroundResourceId": "",
+    "TitleImageDisplayLanguageId": 240111420000000002,
+    "TitleNameLanguageId": 240211420000000002,
+    "AcquisitionRouteLanguageId": 240311420000000002,
+    "SortOrder": 110000040,
+    "ScheduleId": 2612509902,
+    "BaseBackgroundResourceId": "",
+    "RarityTypeIndex": 3,
+    "IsSimpleThumbnail": false
+  },
+  {
     "Id": 11430000000001,
     "ProfileTitleTypeIndex": 1,
     "ProfileTitleRarityTypeIndex": 1,
@@ -4587,6 +4629,20 @@
     "AcquisitionRouteLanguageId": 240312370000000001,
     "SortOrder": 120000014,
     "ScheduleId": 2603609903,
+    "BaseBackgroundResourceId": "",
+    "RarityTypeIndex": 4,
+    "IsSimpleThumbnail": false
+  },
+  {
+    "Id": 12420000000001,
+    "ProfileTitleTypeIndex": 1,
+    "ProfileTitleRarityTypeIndex": 3,
+    "BackgroundResourceId": "",
+    "TitleImageDisplayLanguageId": 240112420000000001,
+    "TitleNameLanguageId": 240212420000000001,
+    "AcquisitionRouteLanguageId": 240312420000000001,
+    "SortOrder": 120000019,
+    "ScheduleId": 2612509902,
     "BaseBackgroundResourceId": "",
     "RarityTypeIndex": 4,
     "IsSimpleThumbnail": false
@@ -5292,6 +5348,48 @@
     "IsSimpleThumbnail": false
   },
   {
+    "Id": 13142000010401,
+    "ProfileTitleTypeIndex": 1,
+    "ProfileTitleRarityTypeIndex": 3,
+    "BackgroundResourceId": "",
+    "TitleImageDisplayLanguageId": 240113142000010401,
+    "TitleNameLanguageId": 240213142000010401,
+    "AcquisitionRouteLanguageId": 240313142000010401,
+    "SortOrder": 130420001,
+    "ScheduleId": 2612509902,
+    "BaseBackgroundResourceId": "",
+    "RarityTypeIndex": 4,
+    "IsSimpleThumbnail": false
+  },
+  {
+    "Id": 13142000020001,
+    "ProfileTitleTypeIndex": 1,
+    "ProfileTitleRarityTypeIndex": 3,
+    "BackgroundResourceId": "",
+    "TitleImageDisplayLanguageId": 240113142000020001,
+    "TitleNameLanguageId": 240213142000020001,
+    "AcquisitionRouteLanguageId": 240313142000020001,
+    "SortOrder": 130420003,
+    "ScheduleId": 2612509902,
+    "BaseBackgroundResourceId": "",
+    "RarityTypeIndex": 4,
+    "IsSimpleThumbnail": false
+  },
+  {
+    "Id": 13142000190001,
+    "ProfileTitleTypeIndex": 1,
+    "ProfileTitleRarityTypeIndex": 3,
+    "BackgroundResourceId": "",
+    "TitleImageDisplayLanguageId": 240113142000190001,
+    "TitleNameLanguageId": 240213142000190001,
+    "AcquisitionRouteLanguageId": 240313142000190001,
+    "SortOrder": 130420002,
+    "ScheduleId": 2612509902,
+    "BaseBackgroundResourceId": "",
+    "RarityTypeIndex": 4,
+    "IsSimpleThumbnail": false
+  },
+  {
     "Id": 13143000010001,
     "ProfileTitleTypeIndex": 1,
     "ProfileTitleRarityTypeIndex": 3,
@@ -5861,6 +5959,20 @@
     "AcquisitionRouteLanguageId": 240316905200280001,
     "SortOrder": 160000012,
     "ScheduleId": 2604501201,
+    "BaseBackgroundResourceId": "",
+    "RarityTypeIndex": 5,
+    "IsSimpleThumbnail": true
+  },
+  {
+    "Id": 16905200360001,
+    "ProfileTitleTypeIndex": 1,
+    "ProfileTitleRarityTypeIndex": 5,
+    "BackgroundResourceId": "profile_title_16905200360001",
+    "TitleImageDisplayLanguageId": 240116905200360001,
+    "TitleNameLanguageId": 240216905200360001,
+    "AcquisitionRouteLanguageId": 240316905200360001,
+    "SortOrder": 160000034,
+    "ScheduleId": 2612501201,
     "BaseBackgroundResourceId": "",
     "RarityTypeIndex": 5,
     "IsSimpleThumbnail": true

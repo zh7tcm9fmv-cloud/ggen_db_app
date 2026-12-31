@@ -188,5 +188,55 @@
     "Width": 2,
     "Height": 1,
     "ReinforcementConditionTypeIndex": 0
+  },
+  {
+    "Id": 4200210101,
+    "StageId": 42002101,
+    "ReinforcementLimit": 1,
+    "X": 6,
+    "Y": 11,
+    "Width": 13,
+    "Height": 10,
+    "ReinforcementConditionTypeIndex": 1
+  },
+  {
+    "Id": 4200210102,
+    "StageId": 42002101,
+    "ReinforcementLimit": 1,
+    "X": 6,
+    "Y": 11,
+    "Width": 13,
+    "Height": 10,
+    "ReinforcementConditionTypeIndex": 1
+  },
+  {
+    "Id": 4200210103,
+    "StageId": 42002101,
+    "ReinforcementLimit": 1,
+    "X": 6,
+    "Y": 11,
+    "Width": 13,
+    "Height": 10,
+    "ReinforcementConditionTypeIndex": 1
+  },
+  {
+    "Id": 4200210104,
+    "StageId": 42002101,
+    "ReinforcementLimit": 1,
+    "X": 6,
+    "Y": 11,
+    "Width": 13,
+    "Height": 10,
+    "ReinforcementConditionTypeIndex": 1
+  },
+  {
+    "Id": 4200210105,
+    "StageId": 42002101,
+    "ReinforcementLimit": 2,
+    "X": 6,
+    "Y": 11,
+    "Width": 13,
+    "Height": 10,
+    "ReinforcementConditionTypeIndex": 1
   }
 ]

@@ -75,6 +75,11 @@
     "CurrencyTypeIndex": 1
   },
   {
+    "ShopId": 20000001,
+    "ItemId": 223000000001,
+    "CurrencyTypeIndex": 8
+  },
+  {
     "ShopId": 90000001,
     "ItemId": 0,
     "CurrencyTypeIndex": 4

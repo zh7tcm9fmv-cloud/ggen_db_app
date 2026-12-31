@@ -486,6 +486,33 @@
     "CharacterOfferGroupSetId": 1400002002
   },
   {
+    "CharacterId": 1420000104,
+    "ReleaseScenarioStageId": 42000103,
+    "BeforeCharacterOfferMessageSetListId": 11420000104,
+    "AfterCharacterOfferMessageSetListId": 21420000104,
+    "BackgroundResourceId": "bg_req_00152",
+    "ScheduleId": 2612509902,
+    "CharacterOfferGroupSetId": 1420000104
+  },
+  {
+    "CharacterId": 1420000200,
+    "ReleaseScenarioStageId": 42000803,
+    "BeforeCharacterOfferMessageSetListId": 11420000200,
+    "AfterCharacterOfferMessageSetListId": 21420000200,
+    "BackgroundResourceId": "bg_req_00104",
+    "ScheduleId": 2612509902,
+    "CharacterOfferGroupSetId": 1420000200
+  },
+  {
+    "CharacterId": 1420001900,
+    "ReleaseScenarioStageId": 42001603,
+    "BeforeCharacterOfferMessageSetListId": 11420001900,
+    "AfterCharacterOfferMessageSetListId": 21420001900,
+    "BackgroundResourceId": "bg_req_01400",
+    "ScheduleId": 2612509902,
+    "CharacterOfferGroupSetId": 1420001900
+  },
+  {
     "CharacterId": 1430000100,
     "ReleaseScenarioStageId": 43000105,
     "BeforeCharacterOfferMessageSetListId": 11430000100,

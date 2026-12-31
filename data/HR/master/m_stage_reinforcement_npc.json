@@ -58,5 +58,45 @@
   {
     "StageReinforcementAreaId": 170600304,
     "MapNpcId": 17006000302000032
+  },
+  {
+    "StageReinforcementAreaId": 4200210101,
+    "MapNpcId": 420002100102000012
+  },
+  {
+    "StageReinforcementAreaId": 4200210101,
+    "MapNpcId": 420002100102000013
+  },
+  {
+    "StageReinforcementAreaId": 4200210102,
+    "MapNpcId": 420002100102000012
+  },
+  {
+    "StageReinforcementAreaId": 4200210102,
+    "MapNpcId": 420002100102000013
+  },
+  {
+    "StageReinforcementAreaId": 4200210103,
+    "MapNpcId": 420002100102000012
+  },
+  {
+    "StageReinforcementAreaId": 4200210103,
+    "MapNpcId": 420002100102000013
+  },
+  {
+    "StageReinforcementAreaId": 4200210104,
+    "MapNpcId": 420002100102000011
+  },
+  {
+    "StageReinforcementAreaId": 4200210104,
+    "MapNpcId": 420002100102000012
+  },
+  {
+    "StageReinforcementAreaId": 4200210105,
+    "MapNpcId": 420002100102000012
+  },
+  {
+    "StageReinforcementAreaId": 4200210105,
+    "MapNpcId": 420002100102000013
   }
 ]

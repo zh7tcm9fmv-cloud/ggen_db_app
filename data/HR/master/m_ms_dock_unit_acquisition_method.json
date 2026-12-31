@@ -324,6 +324,18 @@
     "IsDisplayWhenNotAcquired": true
   },
   {
+    "MsDockUnitId": 1420000800,
+    "AcquisitionMethodTypeIndex": 13,
+    "TargetId": 42001605,
+    "IsDisplayWhenNotAcquired": true
+  },
+  {
+    "MsDockUnitId": 1420002200,
+    "AcquisitionMethodTypeIndex": 12,
+    "TargetId": 4200,
+    "IsDisplayWhenNotAcquired": true
+  },
+  {
     "MsDockUnitId": 1430000200,
     "AcquisitionMethodTypeIndex": 13,
     "TargetId": 43001303,

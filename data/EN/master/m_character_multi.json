@@ -9,5 +9,16 @@
     "SubCharacterCutInSetId": 1336000700,
     "MainNameLanguageId": 100400001336000400,
     "SubNameLanguageId": 0
+  },
+  {
+    "CharacterId": 1420000506,
+    "CharacterMultiRelationshipTypeIndex": 2,
+    "MainResourceId": "g4200c00504",
+    "MainCutInResourceId": "g4200c00504",
+    "MainCharacterCutInSetId": 1420000506,
+    "SubCutInResourceId": "g4200c00301",
+    "SubCharacterCutInSetId": 1420000506,
+    "MainNameLanguageId": 100400001420000504,
+    "SubNameLanguageId": 0
   }
 ]

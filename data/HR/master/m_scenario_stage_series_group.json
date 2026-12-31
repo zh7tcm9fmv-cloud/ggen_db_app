@@ -110,6 +110,11 @@
     "CompleteRewardSetId": 294000002000
   },
   {
+    "Id": 420001,
+    "ClearRewardSetId": 291420001000,
+    "CompleteRewardSetId": 291420002000
+  },
+  {
     "Id": 430001,
     "ClearRewardSetId": 294300001000,
     "CompleteRewardSetId": 294300002000

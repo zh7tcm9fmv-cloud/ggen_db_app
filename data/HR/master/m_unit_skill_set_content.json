@@ -42,6 +42,12 @@
     "ReleaseConditionTypeIndex": 0
   },
   {
+    "UnitId": 1350000550,
+    "SortOrder": 1,
+    "UnitSkillId": 135000055000,
+    "ReleaseConditionTypeIndex": 0
+  },
+  {
     "UnitId": 1370005950,
     "SortOrder": 1,
     "UnitSkillId": 137000595000,
@@ -57,6 +63,18 @@
     "UnitId": 1370011150,
     "SortOrder": 1,
     "UnitSkillId": 137001115000,
+    "ReleaseConditionTypeIndex": 0
+  },
+  {
+    "UnitId": 1420000800,
+    "SortOrder": 1,
+    "UnitSkillId": 142000080000,
+    "ReleaseConditionTypeIndex": 1
+  },
+  {
+    "UnitId": 1420000850,
+    "SortOrder": 1,
+    "UnitSkillId": 142000085000,
     "ReleaseConditionTypeIndex": 0
   }
 ]

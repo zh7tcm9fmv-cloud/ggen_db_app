@@ -4020,6 +4020,312 @@
     "RequiredLevel": 60
   },
   {
+    "Id": 14200100001,
+    "StartUnitDevelopmentPieceId": 142001000000,
+    "EndUnitDevelopmentPieceId": 142001002000,
+    "RequiredLevel": 50
+  },
+  {
+    "Id": 14200100002,
+    "StartUnitDevelopmentPieceId": 142001002000,
+    "EndUnitDevelopmentPieceId": 142001004000,
+    "RequiredLevel": 55
+  },
+  {
+    "Id": 14200100003,
+    "StartUnitDevelopmentPieceId": 142001004000,
+    "EndUnitDevelopmentPieceId": 142001008000,
+    "RequiredLevel": 60
+  },
+  {
+    "Id": 14200100004,
+    "StartUnitDevelopmentPieceId": 142001002002,
+    "EndUnitDevelopmentPieceId": 142001004000,
+    "RequiredLevel": 55
+  },
+  {
+    "Id": 14200100005,
+    "StartUnitDevelopmentPieceId": 142001000000,
+    "EndUnitDevelopmentPieceId": 142001002002,
+    "RequiredLevel": 50
+  },
+  {
+    "Id": 14200100006,
+    "StartUnitDevelopmentPieceId": 142001004004,
+    "EndUnitDevelopmentPieceId": 142001008000,
+    "RequiredLevel": 60
+  },
+  {
+    "Id": 14200100007,
+    "StartUnitDevelopmentPieceId": 142001004004,
+    "EndUnitDevelopmentPieceId": 142001008004,
+    "RequiredLevel": 60
+  },
+  {
+    "Id": 14200100008,
+    "StartUnitDevelopmentPieceId": 142001002004,
+    "EndUnitDevelopmentPieceId": 142001004004,
+    "RequiredLevel": 55
+  },
+  {
+    "Id": 14200100009,
+    "StartUnitDevelopmentPieceId": 142001000004,
+    "EndUnitDevelopmentPieceId": 142001002004,
+    "RequiredLevel": 50
+  },
+  {
+    "Id": 14200100010,
+    "StartUnitDevelopmentPieceId": 142001004006,
+    "EndUnitDevelopmentPieceId": 142001008006,
+    "RequiredLevel": 60
+  },
+  {
+    "Id": 14200100011,
+    "StartUnitDevelopmentPieceId": 142001008006,
+    "EndUnitDevelopmentPieceId": 142001010006,
+    "RequiredLevel": 65
+  },
+  {
+    "Id": 14200100012,
+    "StartUnitDevelopmentPieceId": 142001008008,
+    "EndUnitDevelopmentPieceId": 142001010006,
+    "RequiredLevel": 65
+  },
+  {
+    "Id": 14200100013,
+    "StartUnitDevelopmentPieceId": 142001008010,
+    "EndUnitDevelopmentPieceId": 142001010006,
+    "RequiredLevel": 65
+  },
+  {
+    "Id": 14200100014,
+    "StartUnitDevelopmentPieceId": 142001008012,
+    "EndUnitDevelopmentPieceId": 142001010006,
+    "RequiredLevel": 65
+  },
+  {
+    "Id": 14200100015,
+    "StartUnitDevelopmentPieceId": 142001004010,
+    "EndUnitDevelopmentPieceId": 142001008010,
+    "RequiredLevel": 60
+  },
+  {
+    "Id": 14200100016,
+    "StartUnitDevelopmentPieceId": 142001004010,
+    "EndUnitDevelopmentPieceId": 142001008012,
+    "RequiredLevel": 60
+  },
+  {
+    "Id": 14200100017,
+    "StartUnitDevelopmentPieceId": 142001004006,
+    "EndUnitDevelopmentPieceId": 142001008008,
+    "RequiredLevel": 60
+  },
+  {
+    "Id": 14200100018,
+    "StartUnitDevelopmentPieceId": 142001002004,
+    "EndUnitDevelopmentPieceId": 142001004006,
+    "RequiredLevel": 55
+  },
+  {
+    "Id": 14200100019,
+    "StartUnitDevelopmentPieceId": 142001002004,
+    "EndUnitDevelopmentPieceId": 142001004010,
+    "RequiredLevel": 55
+  },
+  {
+    "Id": 14200100020,
+    "StartUnitDevelopmentPieceId": 142001002014,
+    "EndUnitDevelopmentPieceId": 142001004014,
+    "RequiredLevel": 55
+  },
+  {
+    "Id": 14200100021,
+    "StartUnitDevelopmentPieceId": 142001004014,
+    "EndUnitDevelopmentPieceId": 142001006014,
+    "RequiredLevel": 55
+  },
+  {
+    "Id": 14200100022,
+    "StartUnitDevelopmentPieceId": 142001006014,
+    "EndUnitDevelopmentPieceId": 142001008014,
+    "RequiredLevel": 60
+  },
+  {
+    "Id": 14200100023,
+    "StartUnitDevelopmentPieceId": 142001006016,
+    "EndUnitDevelopmentPieceId": 142001008016,
+    "RequiredLevel": 60
+  },
+  {
+    "Id": 14200100024,
+    "StartUnitDevelopmentPieceId": 142001004016,
+    "EndUnitDevelopmentPieceId": 142001006016,
+    "RequiredLevel": 55
+  },
+  {
+    "Id": 14200100025,
+    "StartUnitDevelopmentPieceId": 142001002014,
+    "EndUnitDevelopmentPieceId": 142001004016,
+    "RequiredLevel": 55
+  },
+  {
+    "Id": 14200100026,
+    "StartUnitDevelopmentPieceId": 142001000004,
+    "EndUnitDevelopmentPieceId": 142001002014,
+    "RequiredLevel": 50
+  },
+  {
+    "Id": 14200200001,
+    "StartUnitDevelopmentPieceId": 142002000000,
+    "EndUnitDevelopmentPieceId": 142002002000,
+    "RequiredLevel": 50
+  },
+  {
+    "Id": 14200200002,
+    "StartUnitDevelopmentPieceId": 142002000000,
+    "EndUnitDevelopmentPieceId": 142002002002,
+    "RequiredLevel": 50
+  },
+  {
+    "Id": 14200200003,
+    "StartUnitDevelopmentPieceId": 142002002000,
+    "EndUnitDevelopmentPieceId": 142002004000,
+    "RequiredLevel": 50
+  },
+  {
+    "Id": 14200200004,
+    "StartUnitDevelopmentPieceId": 142002002002,
+    "EndUnitDevelopmentPieceId": 142002004000,
+    "RequiredLevel": 50
+  },
+  {
+    "Id": 14200200005,
+    "StartUnitDevelopmentPieceId": 142002004000,
+    "EndUnitDevelopmentPieceId": 142002006000,
+    "RequiredLevel": 50
+  },
+  {
+    "Id": 14200200006,
+    "StartUnitDevelopmentPieceId": 142002006000,
+    "EndUnitDevelopmentPieceId": 142002008000,
+    "RequiredLevel": 55
+  },
+  {
+    "Id": 14200200007,
+    "StartUnitDevelopmentPieceId": 142002008000,
+    "EndUnitDevelopmentPieceId": 142002010000,
+    "RequiredLevel": 55
+  },
+  {
+    "Id": 14200200008,
+    "StartUnitDevelopmentPieceId": 142002008002,
+    "EndUnitDevelopmentPieceId": 142002010000,
+    "RequiredLevel": 55
+  },
+  {
+    "Id": 14200200009,
+    "StartUnitDevelopmentPieceId": 142002010000,
+    "EndUnitDevelopmentPieceId": 142002012006,
+    "RequiredLevel": 60
+  },
+  {
+    "Id": 14200200010,
+    "StartUnitDevelopmentPieceId": 142002008004,
+    "EndUnitDevelopmentPieceId": 142002012004,
+    "RequiredLevel": 60
+  },
+  {
+    "Id": 14200200011,
+    "StartUnitDevelopmentPieceId": 142002008002,
+    "EndUnitDevelopmentPieceId": 142002012004,
+    "RequiredLevel": 60
+  },
+  {
+    "Id": 14200200012,
+    "StartUnitDevelopmentPieceId": 142002006004,
+    "EndUnitDevelopmentPieceId": 142002008004,
+    "RequiredLevel": 55
+  },
+  {
+    "Id": 14200200013,
+    "StartUnitDevelopmentPieceId": 142002006000,
+    "EndUnitDevelopmentPieceId": 142002008002,
+    "RequiredLevel": 50
+  },
+  {
+    "Id": 14200200014,
+    "StartUnitDevelopmentPieceId": 142002000004,
+    "EndUnitDevelopmentPieceId": 142002006004,
+    "RequiredLevel": 50
+  },
+  {
+    "Id": 14200200015,
+    "StartUnitDevelopmentPieceId": 142002006004,
+    "EndUnitDevelopmentPieceId": 142002008006,
+    "RequiredLevel": 55
+  },
+  {
+    "Id": 14200200016,
+    "StartUnitDevelopmentPieceId": 142002006004,
+    "EndUnitDevelopmentPieceId": 142002008008,
+    "RequiredLevel": 55
+  },
+  {
+    "Id": 14200200017,
+    "StartUnitDevelopmentPieceId": 142002008006,
+    "EndUnitDevelopmentPieceId": 142002010006,
+    "RequiredLevel": 55
+  },
+  {
+    "Id": 14200200018,
+    "StartUnitDevelopmentPieceId": 142002008008,
+    "EndUnitDevelopmentPieceId": 142002010008,
+    "RequiredLevel": 55
+  },
+  {
+    "Id": 14200200019,
+    "StartUnitDevelopmentPieceId": 142002010008,
+    "EndUnitDevelopmentPieceId": 142002012008,
+    "RequiredLevel": 60
+  },
+  {
+    "Id": 14200200020,
+    "StartUnitDevelopmentPieceId": 142002010006,
+    "EndUnitDevelopmentPieceId": 142002012006,
+    "RequiredLevel": 60
+  },
+  {
+    "Id": 14200200021,
+    "StartUnitDevelopmentPieceId": 142002008008,
+    "EndUnitDevelopmentPieceId": 142002010010,
+    "RequiredLevel": 55
+  },
+  {
+    "Id": 14200200022,
+    "StartUnitDevelopmentPieceId": 142002010010,
+    "EndUnitDevelopmentPieceId": 142002012010,
+    "RequiredLevel": 60
+  },
+  {
+    "Id": 14200200023,
+    "StartUnitDevelopmentPieceId": 142002010006,
+    "EndUnitDevelopmentPieceId": 142002012008,
+    "RequiredLevel": 60
+  },
+  {
+    "Id": 14200200024,
+    "StartUnitDevelopmentPieceId": 142002010006,
+    "EndUnitDevelopmentPieceId": 142002012010,
+    "RequiredLevel": 60
+  },
+  {
+    "Id": 14200200025,
+    "StartUnitDevelopmentPieceId": 142002010008,
+    "EndUnitDevelopmentPieceId": 142002012010,
+    "RequiredLevel": 60
+  },
+  {
     "Id": 14300100001,
     "StartUnitDevelopmentPieceId": 143001010017,
     "EndUnitDevelopmentPieceId": 143001014019,

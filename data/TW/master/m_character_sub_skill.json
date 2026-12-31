@@ -9,5 +9,16 @@
     "Duration": 1,
     "UsageLimit": 1,
     "TensionTypes": ""
+  },
+  {
+    "Id": 142000050601,
+    "NameLanguageId": 142000142000050601,
+    "DescriptionLanguageId": 142100142000050601,
+    "IconImageName": "trait_10090801",
+    "StartEffectName": "",
+    "LoopEffectName": "",
+    "Duration": 1,
+    "UsageLimit": 1,
+    "TensionTypes": ""
   }
 ]

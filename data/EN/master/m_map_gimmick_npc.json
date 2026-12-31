@@ -2698,5 +2698,775 @@
     "InitStandbyTypeIndex": 0,
     "IsScriptPlaced": false,
     "Name": ""
+  },
+  {
+    "Id": 9900001021001,
+    "X": 6,
+    "Y": 20,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021002,
+    "X": 7,
+    "Y": 20,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021003,
+    "X": 8,
+    "Y": 20,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021004,
+    "X": 10,
+    "Y": 20,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021005,
+    "X": 11,
+    "Y": 20,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021006,
+    "X": 12,
+    "Y": 20,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021007,
+    "X": 14,
+    "Y": 20,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021008,
+    "X": 15,
+    "Y": 20,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021009,
+    "X": 16,
+    "Y": 20,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021010,
+    "X": 8,
+    "Y": 19,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021011,
+    "X": 10,
+    "Y": 19,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021012,
+    "X": 12,
+    "Y": 19,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021013,
+    "X": 16,
+    "Y": 19,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021014,
+    "X": 8,
+    "Y": 18,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021015,
+    "X": 10,
+    "Y": 18,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021016,
+    "X": 12,
+    "Y": 18,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021017,
+    "X": 16,
+    "Y": 18,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021018,
+    "X": 6,
+    "Y": 17,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021019,
+    "X": 7,
+    "Y": 17,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021020,
+    "X": 8,
+    "Y": 17,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021021,
+    "X": 10,
+    "Y": 17,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021022,
+    "X": 12,
+    "Y": 17,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021023,
+    "X": 14,
+    "Y": 17,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021024,
+    "X": 15,
+    "Y": 17,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021025,
+    "X": 16,
+    "Y": 17,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021026,
+    "X": 6,
+    "Y": 16,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021027,
+    "X": 10,
+    "Y": 16,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021028,
+    "X": 12,
+    "Y": 16,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021029,
+    "X": 14,
+    "Y": 16,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021030,
+    "X": 6,
+    "Y": 15,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021031,
+    "X": 10,
+    "Y": 15,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021032,
+    "X": 12,
+    "Y": 15,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021033,
+    "X": 14,
+    "Y": 15,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021034,
+    "X": 6,
+    "Y": 14,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021035,
+    "X": 7,
+    "Y": 14,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021036,
+    "X": 8,
+    "Y": 14,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021037,
+    "X": 10,
+    "Y": 14,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021038,
+    "X": 11,
+    "Y": 14,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021039,
+    "X": 12,
+    "Y": 14,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021040,
+    "X": 14,
+    "Y": 14,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021041,
+    "X": 15,
+    "Y": 14,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001021042,
+    "X": 16,
+    "Y": 14,
+    "MapStageId": 990000102102000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022001,
+    "X": 4,
+    "Y": 15,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022002,
+    "X": 5,
+    "Y": 15,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022003,
+    "X": 6,
+    "Y": 15,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022004,
+    "X": 8,
+    "Y": 15,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022005,
+    "X": 9,
+    "Y": 15,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022006,
+    "X": 10,
+    "Y": 15,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022007,
+    "X": 12,
+    "Y": 15,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022008,
+    "X": 13,
+    "Y": 15,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022009,
+    "X": 14,
+    "Y": 15,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022010,
+    "X": 6,
+    "Y": 14,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022011,
+    "X": 8,
+    "Y": 14,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022012,
+    "X": 10,
+    "Y": 14,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022013,
+    "X": 14,
+    "Y": 14,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022014,
+    "X": 4,
+    "Y": 13,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022015,
+    "X": 5,
+    "Y": 13,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022016,
+    "X": 6,
+    "Y": 13,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022017,
+    "X": 8,
+    "Y": 13,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022018,
+    "X": 10,
+    "Y": 13,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022019,
+    "X": 12,
+    "Y": 13,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022020,
+    "X": 13,
+    "Y": 13,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022021,
+    "X": 14,
+    "Y": 13,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022022,
+    "X": 4,
+    "Y": 12,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022023,
+    "X": 8,
+    "Y": 12,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022024,
+    "X": 10,
+    "Y": 12,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022025,
+    "X": 12,
+    "Y": 12,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022026,
+    "X": 4,
+    "Y": 11,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022027,
+    "X": 5,
+    "Y": 11,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022028,
+    "X": 6,
+    "Y": 11,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022029,
+    "X": 8,
+    "Y": 11,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022030,
+    "X": 9,
+    "Y": 11,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022031,
+    "X": 10,
+    "Y": 11,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022032,
+    "X": 12,
+    "Y": 11,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022033,
+    "X": 13,
+    "Y": 11,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022034,
+    "X": 14,
+    "Y": 11,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
+  },
+  {
+    "Id": 9900001022035,
+    "X": 1,
+    "Y": 17,
+    "MapStageId": 990000102202000000,
+    "InitDirectionTypeIndex": 4,
+    "InitStandbyTypeIndex": 0,
+    "IsScriptPlaced": false,
+    "Name": ""
   }
 ]

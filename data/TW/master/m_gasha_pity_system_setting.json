@@ -173,5 +173,15 @@
     "GashaId": 2612100302,
     "FixCount": 50,
     "GashaContentSetId": 261210030203
+  },
+  {
+    "GashaId": 2612500301,
+    "FixCount": 100,
+    "GashaContentSetId": 261250030103
+  },
+  {
+    "GashaId": 2612500406,
+    "FixCount": 100,
+    "GashaContentSetId": 261250040603
   }
 ]

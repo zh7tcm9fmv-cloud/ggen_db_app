@@ -78,6 +78,12 @@
     "DamagedEffectId": "ef_mpd_0001_001_beamrifle"
   },
   {
+    "Id": 100023,
+    "WeaponEffectPrefabPairSetId": 100023,
+    "WeaponEffectId": "ef_mpa_0001_007_beamrifle_greco",
+    "DamagedEffectId": "ef_mpd_0001_001_beamrifle"
+  },
+  {
     "Id": 100028,
     "WeaponEffectPrefabPairSetId": 100028,
     "WeaponEffectId": "ef_mpa_0001_004_beamrifle_mercury",
@@ -135,6 +141,30 @@
     "Id": 100052,
     "WeaponEffectPrefabPairSetId": 100052,
     "WeaponEffectId": "ef_mpa_0001_015_beamrifle",
+    "DamagedEffectId": "ef_mpd_0001_001_beamrifle"
+  },
+  {
+    "Id": 100053,
+    "WeaponEffectPrefabPairSetId": 100053,
+    "WeaponEffectId": "ef_mpa_0001_011_beamrifle_greco",
+    "DamagedEffectId": "ef_mpd_0001_001_beamrifle"
+  },
+  {
+    "Id": 100054,
+    "WeaponEffectPrefabPairSetId": 100054,
+    "WeaponEffectId": "ef_mpa_0001_013_beamrifle_greco",
+    "DamagedEffectId": "ef_mpd_0001_001_beamrifle"
+  },
+  {
+    "Id": 100055,
+    "WeaponEffectPrefabPairSetId": 100055,
+    "WeaponEffectId": "ef_mpa_0001_014_beamrifle_greco",
+    "DamagedEffectId": "ef_mpd_0001_001_beamrifle"
+  },
+  {
+    "Id": 100056,
+    "WeaponEffectPrefabPairSetId": 100056,
+    "WeaponEffectId": "ef_mpa_0001_015_beamrifle_greco",
     "DamagedEffectId": "ef_mpd_0001_001_beamrifle"
   },
   {
@@ -220,6 +250,12 @@
     "WeaponEffectPrefabPairSetId": 110025,
     "WeaponEffectId": "ef_mpa_0002_001_beamcanon_greco",
     "DamagedEffectId": "ef_mpd_0002_001_beamcanon"
+  },
+  {
+    "Id": 110026,
+    "WeaponEffectPrefabPairSetId": 110026,
+    "WeaponEffectId": "ef_mpa_0002_002_beamcanon_greco",
+    "DamagedEffectId": "ef_mpd_0002_002_beamcanon"
   },
   {
     "Id": 110034,
@@ -342,6 +378,12 @@
     "DamagedEffectId": "ef_mpd_0003_001_beambuster"
   },
   {
+    "Id": 120030,
+    "WeaponEffectPrefabPairSetId": 120030,
+    "WeaponEffectId": "ef_mpa_0003_003_beambuster_greco",
+    "DamagedEffectId": "ef_mpd_0003_003_beambuster_greco"
+  },
+  {
     "Id": 130002,
     "WeaponEffectPrefabPairSetId": 130002,
     "WeaponEffectId": "ef_mpa_0004_002_spreadbeam",
@@ -372,6 +414,12 @@
     "DamagedEffectId": "ef_mpd_0004_001_spreadbeam"
   },
   {
+    "Id": 130011,
+    "WeaponEffectPrefabPairSetId": 130011,
+    "WeaponEffectId": "ef_mpa_0004_003_spreadbeam_greco",
+    "DamagedEffectId": "ef_mpd_0004_003_spreadbeam"
+  },
+  {
     "Id": 130017,
     "WeaponEffectPrefabPairSetId": 130017,
     "WeaponEffectId": "ef_mpa_0004_006_spreadbeam_age",
@@ -399,6 +447,12 @@
     "Id": 150002,
     "WeaponEffectPrefabPairSetId": 150002,
     "WeaponEffectId": "ef_mpa_0006_002_harmonica",
+    "DamagedEffectId": "ef_mpd_0001_001_beamrifle"
+  },
+  {
+    "Id": 150003,
+    "WeaponEffectPrefabPairSetId": 150003,
+    "WeaponEffectId": "ef_mpa_0006_003_harmonica",
     "DamagedEffectId": "ef_mpd_0001_001_beamrifle"
   },
   {
@@ -618,6 +672,36 @@
     "DamagedEffectId": "ef_mpd_0010_006_bulcan"
   },
   {
+    "Id": 190039,
+    "WeaponEffectPrefabPairSetId": 190039,
+    "WeaponEffectId": "ef_mpa_0010_001_bulcan_greco",
+    "DamagedEffectId": "ef_mpd_0010_001_bulcan_greco"
+  },
+  {
+    "Id": 190040,
+    "WeaponEffectPrefabPairSetId": 190040,
+    "WeaponEffectId": "ef_mpa_0010_002_bulcan_greco",
+    "DamagedEffectId": "ef_mpd_0010_002_bulcan_greco"
+  },
+  {
+    "Id": 190041,
+    "WeaponEffectPrefabPairSetId": 190041,
+    "WeaponEffectId": "ef_mpa_0010_003_bulcan_greco",
+    "DamagedEffectId": "ef_mpd_0010_003_bulcan_greco"
+  },
+  {
+    "Id": 190042,
+    "WeaponEffectPrefabPairSetId": 190042,
+    "WeaponEffectId": "ef_mpa_0010_004_bulcan_greco",
+    "DamagedEffectId": "ef_mpd_0010_004_bulcan_greco"
+  },
+  {
+    "Id": 190043,
+    "WeaponEffectPrefabPairSetId": 190043,
+    "WeaponEffectId": "ef_mpa_0010_005_bulcan_greco",
+    "DamagedEffectId": "ef_mpd_0010_005_bulcan_greco"
+  },
+  {
     "Id": 200001,
     "WeaponEffectPrefabPairSetId": 200001,
     "WeaponEffectId": "ef_mpa_0011_001_missile",
@@ -816,6 +900,18 @@
     "DamagedEffectId": "ef_mpd_0015_002_cmnslashhit"
   },
   {
+    "Id": 240028,
+    "WeaponEffectPrefabPairSetId": 240028,
+    "WeaponEffectId": "ef_mpa_0015_003_beamsaber_greco",
+    "DamagedEffectId": "ef_mpd_0015_003_cmnslashhit"
+  },
+  {
+    "Id": 240032,
+    "WeaponEffectPrefabPairSetId": 240032,
+    "WeaponEffectId": "ef_mpa_0015_007_beamsaber_greco",
+    "DamagedEffectId": "ef_mpd_0015_007_cmnslashhit"
+  },
+  {
     "Id": 240035,
     "WeaponEffectPrefabPairSetId": 240035,
     "WeaponEffectId": "ef_mpa_0015_002_beamsaber_hathaway",
@@ -844,6 +940,48 @@
     "WeaponEffectPrefabPairSetId": 240043,
     "WeaponEffectId": "ef_mpa_0015_013_beamsaber",
     "DamagedEffectId": "ef_mpd_0015_013_cmnslashhit"
+  },
+  {
+    "Id": 240044,
+    "WeaponEffectPrefabPairSetId": 240044,
+    "WeaponEffectId": "ef_mpa_0015_011_beamsaber_greco",
+    "DamagedEffectId": "ef_mpd_0015_001_cmnslashhit"
+  },
+  {
+    "Id": 240045,
+    "WeaponEffectPrefabPairSetId": 240045,
+    "WeaponEffectId": "ef_mpa_0015_013_beamsaber_greco",
+    "DamagedEffectId": "ef_mpd_0015_003_cmnslashhit"
+  },
+  {
+    "Id": 240046,
+    "WeaponEffectPrefabPairSetId": 240046,
+    "WeaponEffectId": "ef_mpa_0015_014_beamsaber_greco",
+    "DamagedEffectId": "ef_mpd_0015_004_cmnslashhit"
+  },
+  {
+    "Id": 240047,
+    "WeaponEffectPrefabPairSetId": 240047,
+    "WeaponEffectId": "ef_mpa_0015_015_beamsaber_greco",
+    "DamagedEffectId": "ef_mpd_0015_005_cmnslashhit"
+  },
+  {
+    "Id": 240048,
+    "WeaponEffectPrefabPairSetId": 240048,
+    "WeaponEffectId": "ef_mpa_0015_003_beambigsaber_greco",
+    "DamagedEffectId": "ef_mpd_0015_003_cmnslashhit"
+  },
+  {
+    "Id": 240049,
+    "WeaponEffectPrefabPairSetId": 240049,
+    "WeaponEffectId": "ef_mpa_0015_005_beambigsaber_greco",
+    "DamagedEffectId": "ef_mpd_0015_005_cmnslashhit"
+  },
+  {
+    "Id": 240050,
+    "WeaponEffectPrefabPairSetId": 240050,
+    "WeaponEffectId": "ef_mpa_0015_007_beambigsaber_greco",
+    "DamagedEffectId": "ef_mpd_0015_007_cmnslashhit"
   },
   {
     "Id": 250001,
@@ -1170,6 +1308,18 @@
     "DamagedEffectId": "ef_mpd_0023_000_dodsrifle"
   },
   {
+    "Id": 290013,
+    "WeaponEffectPrefabPairSetId": 290013,
+    "WeaponEffectId": "ef_mpa_0023_000_photontorpedo",
+    "DamagedEffectId": "ef_mpd_0023_000_photontorpedo"
+  },
+  {
+    "Id": 290014,
+    "WeaponEffectPrefabPairSetId": 290014,
+    "WeaponEffectId": "ef_mpa_0023_000_tenderbeam",
+    "DamagedEffectId": "ef_mpd_0023_000_tenderbeam"
+  },
+  {
     "Id": 290016,
     "WeaponEffectPrefabPairSetId": 290016,
     "WeaponEffectId": "ef_mpa_0023_006_thunder",
@@ -1384,6 +1534,12 @@
     "WeaponEffectPrefabPairSetId": 290054,
     "WeaponEffectId": "ef_mpa_0023_000_dragonslash",
     "DamagedEffectId": "ef_mpd_0023_000_dragonslash"
+  },
+  {
+    "Id": 290055,
+    "WeaponEffectPrefabPairSetId": 290055,
+    "WeaponEffectId": "ef_mpa_0023_004_palma",
+    "DamagedEffectId": "ef_mpd_0023_000_palma"
   },
   {
     "Id": 290056,
@@ -2172,6 +2328,60 @@
     "DamagedEffectId": "ef_mpd_0023_000_twinaguni"
   },
   {
+    "Id": 290189,
+    "WeaponEffectPrefabPairSetId": 290189,
+    "WeaponEffectId": "ef_mpa_0023_000_beamcannon_elfbull",
+    "DamagedEffectId": "ef_mpd_0001_001_beamrifle"
+  },
+  {
+    "Id": 290190,
+    "WeaponEffectPrefabPairSetId": 290190,
+    "WeaponEffectId": "ef_mpa_0023_000_fulldressunit_garcane",
+    "DamagedEffectId": "ef_mpd_0023_000_fulldressunit_garcane"
+  },
+  {
+    "Id": 290191,
+    "WeaponEffectPrefabPairSetId": 290191,
+    "WeaponEffectId": "ef_mpa_0023_000_multipleburst_destinyspec2",
+    "DamagedEffectId": "ef_mpd_0023_000_multipleburst_destinyspec2"
+  },
+  {
+    "Id": 290192,
+    "WeaponEffectPrefabPairSetId": 290192,
+    "WeaponEffectId": "ef_mpa_0023_000_assaultmode_gselfperfectpack",
+    "DamagedEffectId": "ef_mpd_0023_000_assaultmode_gselfperfectpack"
+  },
+  {
+    "Id": 290193,
+    "WeaponEffectPrefabPairSetId": 290193,
+    "WeaponEffectId": "ef_mpa_0023_000_gselfspreadbeam_gselfperfectpack",
+    "DamagedEffectId": "ef_mpd_0023_000_gselfspreadbeam_gselfperfectpack"
+  },
+  {
+    "Id": 290194,
+    "WeaponEffectPrefabPairSetId": 290194,
+    "WeaponEffectId": "ef_mpa_0023_000_funnelmissile_gastima",
+    "DamagedEffectId": "ef_mpd_0000_000_cmnexplosionhit"
+  },
+  {
+    "Id": 290195,
+    "WeaponEffectPrefabPairSetId": 290195,
+    "WeaponEffectId": "ef_mpa_0023_000_centipede_grach",
+    "DamagedEffectId": "ef_mpd_0023_000_centipede_grach"
+  },
+  {
+    "Id": 290196,
+    "WeaponEffectPrefabPairSetId": 290196,
+    "WeaponEffectId": "ef_mpa_0023_000_missileburst_zeus",
+    "DamagedEffectId": "ef_mpd_0000_000_cmnexplosionhit"
+  },
+  {
+    "Id": 290197,
+    "WeaponEffectPrefabPairSetId": 290197,
+    "WeaponEffectId": "ef_mpa_0023_000_linearcannon_zeus",
+    "DamagedEffectId": "ef_mpd_0023_000_linearcannon_zeus"
+  },
+  {
     "Id": 310001,
     "WeaponEffectPrefabPairSetId": 310001,
     "WeaponEffectId": "ef_mpa_0029_001_funnelbeam",
@@ -2298,6 +2508,12 @@
     "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
   },
   {
+    "Id": 310058,
+    "WeaponEffectPrefabPairSetId": 310058,
+    "WeaponEffectId": "ef_mpa_0029_002_funnelbeam_greco",
+    "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
+  },
+  {
     "Id": 310059,
     "WeaponEffectPrefabPairSetId": 310059,
     "WeaponEffectId": "ef_mpa_0024_015_funnel_legend_a",
@@ -2308,6 +2524,54 @@
     "WeaponEffectPrefabPairSetId": 310060,
     "WeaponEffectId": "ef_mpa_0024_015_funnel_legend_b",
     "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 310061,
+    "WeaponEffectPrefabPairSetId": 310061,
+    "WeaponEffectId": "ef_mpa_0029_003_funnelbeam_gaeon",
+    "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
+  },
+  {
+    "Id": 310062,
+    "WeaponEffectPrefabPairSetId": 310062,
+    "WeaponEffectId": "ef_mpa_0029_007_funnelbeam_greco",
+    "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
+  },
+  {
+    "Id": 310063,
+    "WeaponEffectPrefabPairSetId": 310063,
+    "WeaponEffectId": "ef_mpa_0029_003_funnelbeam_grach",
+    "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
+  },
+  {
+    "Id": 310064,
+    "WeaponEffectPrefabPairSetId": 310064,
+    "WeaponEffectId": "ef_mpa_0029_005_funnelbeam_hecate",
+    "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
+  },
+  {
+    "Id": 310065,
+    "WeaponEffectPrefabPairSetId": 310065,
+    "WeaponEffectId": "ef_mpa_0029_003_funnelbeam_grod",
+    "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
+  },
+  {
+    "Id": 310066,
+    "WeaponEffectPrefabPairSetId": 310066,
+    "WeaponEffectId": "ef_mpa_0026_003_funnelbeam_glucifer",
+    "DamagedEffectId": "ef_mpd_0026_003_funnelbeam_glucifer"
+  },
+  {
+    "Id": 310067,
+    "WeaponEffectPrefabPairSetId": 310067,
+    "WeaponEffectId": "ef_mpa_0029_004_funnelbeam_trinity",
+    "DamagedEffectId": "ef_mpd_0029_004_funnelbeam_trinity"
+  },
+  {
+    "Id": 310068,
+    "WeaponEffectPrefabPairSetId": 310068,
+    "WeaponEffectId": "ef_mpa_0029_003_funnelbeam_grod_wire",
+    "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
   },
   {
     "Id": 320006,
@@ -3102,6 +3366,30 @@
     "DamagedEffectId": "ef_mpd_0024_015_funnel_legend"
   },
   {
+    "Id": 340058,
+    "WeaponEffectPrefabPairSetId": 340058,
+    "WeaponEffectId": "ef_mpa_0024_002_funnel_gselftricky",
+    "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
+  },
+  {
+    "Id": 340059,
+    "WeaponEffectPrefabPairSetId": 340059,
+    "WeaponEffectId": "ef_mpa_0024_003_funnel_gaeon",
+    "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
+  },
+  {
+    "Id": 340060,
+    "WeaponEffectPrefabPairSetId": 340060,
+    "WeaponEffectId": "ef_mpa_0024_007_funnel_gelse",
+    "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
+  },
+  {
+    "Id": 340061,
+    "WeaponEffectPrefabPairSetId": 340061,
+    "WeaponEffectId": "ef_mpa_0024_003_funnel_grod",
+    "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
+  },
+  {
     "Id": 350001,
     "WeaponEffectPrefabPairSetId": 350001,
     "WeaponEffectId": "ef_mpa_0025_002_funnel_newtypeusegmjuggler",
@@ -3348,6 +3636,24 @@
     "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
   },
   {
+    "Id": 350042,
+    "WeaponEffectPrefabPairSetId": 350042,
+    "WeaponEffectId": "ef_mpa_0025_005_funnel_hecate",
+    "DamagedEffectId": "ef_mpa_0029_005_funnelbeam_hecate"
+  },
+  {
+    "Id": 350043,
+    "WeaponEffectPrefabPairSetId": 350043,
+    "WeaponEffectId": "ef_mpa_0025_004_funnel_trinity",
+    "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
+  },
+  {
+    "Id": 350044,
+    "WeaponEffectPrefabPairSetId": 350044,
+    "WeaponEffectId": "ef_mpa_0025_003_funnel_grod_wire",
+    "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
+  },
+  {
     "Id": 360001,
     "WeaponEffectPrefabPairSetId": 360001,
     "WeaponEffectId": "ef_mpa_0026_002_funnel_phenix",
@@ -3363,6 +3669,24 @@
     "Id": 360003,
     "WeaponEffectPrefabPairSetId": 360003,
     "WeaponEffectId": "ef_mpa_0026_006_funnel_greatzeong",
+    "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
+  },
+  {
+    "Id": 360004,
+    "WeaponEffectPrefabPairSetId": 360004,
+    "WeaponEffectId": "ef_mpa_0026_003_funnel_glucifer_custom",
+    "DamagedEffectId": "ef_mpd_0026_003_funnelbeam_glucifer"
+  },
+  {
+    "Id": 360005,
+    "WeaponEffectPrefabPairSetId": 360004,
+    "WeaponEffectId": "ef_mpa_0026_003_funnel_glucifer",
+    "DamagedEffectId": "ef_mpd_0026_003_funnelbeam_glucifer"
+  },
+  {
+    "Id": 360006,
+    "WeaponEffectPrefabPairSetId": 360006,
+    "WeaponEffectId": "ef_mpa_0026_003_funnel_grach",
     "DamagedEffectId": "ef_mpd_0029_001_funnelbeam"
   },
   {
@@ -3460,6 +3784,18 @@
     "WeaponEffectPrefabPairSetId": 370016,
     "WeaponEffectId": "ef_mpa_0027_000_funnel_devilgundamjr",
     "DamagedEffectId": "ef_mpd_0000_000_cmnhit"
+  },
+  {
+    "Id": 370017,
+    "WeaponEffectPrefabPairSetId": 370017,
+    "WeaponEffectId": "ef_mpa_0027_000_funnel_trinity",
+    "DamagedEffectId": "ef_mpd_0000_000_cmnhit"
+  },
+  {
+    "Id": 370018,
+    "WeaponEffectPrefabPairSetId": 370018,
+    "WeaponEffectId": "ef_mpa_0027_000_funnel_kabakali",
+    "DamagedEffectId": "ef_mpd_0027_000_funnel_kabakali"
   },
   {
     "Id": 380001,
@@ -3654,6 +3990,18 @@
     "DamagedEffectId": "ef_mpd_0037_001_twinbeamrifle_wide"
   },
   {
+    "Id": 470022,
+    "WeaponEffectPrefabPairSetId": 470022,
+    "WeaponEffectId": "ef_mpa_0037_003_twinbeamrifle_wide_greco",
+    "DamagedEffectId": "ef_mpd_0037_001_twinbeamrifle_wide"
+  },
+  {
+    "Id": 470023,
+    "WeaponEffectPrefabPairSetId": 470023,
+    "WeaponEffectId": "ef_mpa_0037_004_twinbeamrifle_greco",
+    "DamagedEffectId": "ef_mpd_0037_001_twinbeamrifle"
+  },
+  {
     "Id": 480002,
     "WeaponEffectPrefabPairSetId": 480002,
     "WeaponEffectId": "ef_mpa_0038_002_twinbeamcanon",
@@ -3672,10 +4020,28 @@
     "DamagedEffectId": "ef_mpd_0038_015_twinbeamcanon"
   },
   {
+    "Id": 480009,
+    "WeaponEffectPrefabPairSetId": 480009,
+    "WeaponEffectId": "ef_mpa_0038_005_twinbeamcanon_greco",
+    "DamagedEffectId": "ef_mpd_0038_005_twinbeamcanon"
+  },
+  {
+    "Id": 480010,
+    "WeaponEffectPrefabPairSetId": 480010,
+    "WeaponEffectId": "ef_mpa_0038_007_twinbeamcanon_greco",
+    "DamagedEffectId": "ef_mpd_0038_007_twinbeamcanon"
+  },
+  {
     "Id": 490006,
     "WeaponEffectPrefabPairSetId": 490006,
     "WeaponEffectId": "ef_mpa_0039_006_twinbeambuster",
     "DamagedEffectId": "ef_mpd_0039_006_twinbeambuster"
+  },
+  {
+    "Id": 490008,
+    "WeaponEffectPrefabPairSetId": 490008,
+    "WeaponEffectId": "ef_mpa_0039_003_twinbeambuster_greco",
+    "DamagedEffectId": "ef_mpd_0039_003_twinbeambuster_greco"
   },
   {
     "Id": 520001,
@@ -3798,6 +4164,18 @@
     "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
   },
   {
+    "Id": 900021,
+    "WeaponEffectPrefabPairSetId": 900021,
+    "WeaponEffectId": "ef_mpw_012_01_gselfspreadbeam",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900022,
+    "WeaponEffectPrefabPairSetId": 900022,
+    "WeaponEffectId": "ef_mpw_013_01_tenderbeam",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
     "Id": 900025,
     "WeaponEffectPrefabPairSetId": 900025,
     "WeaponEffectId": "ef_mpw_015_06_mediumspreadbeam",
@@ -3909,6 +4287,18 @@
     "Id": 900050,
     "WeaponEffectPrefabPairSetId": 900050,
     "WeaponEffectId": "ef_mpw_036_01_recoveryparticle",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900051,
+    "WeaponEffectPrefabPairSetId": 900051,
+    "WeaponEffectId": "ef_mpw_037_01_photontorpedo",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900052,
+    "WeaponEffectPrefabPairSetId": 900052,
+    "WeaponEffectId": "ef_mpw_038_01_oven",
     "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
   },
   {
@@ -5016,15 +5406,93 @@
     "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
   },
   {
+    "Id": 900255,
+    "WeaponEffectPrefabPairSetId": 900255,
+    "WeaponEffectId": "ef_mpw_115_00_twinbeamcannon_gself",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900256,
+    "WeaponEffectPrefabPairSetId": 900256,
+    "WeaponEffectId": "ef_mpw_116_00_sweepbeamaguni",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900257,
+    "WeaponEffectPrefabPairSetId": 900257,
+    "WeaponEffectId": "ef_mpw_018_66_multipleburst_grach",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900258,
+    "WeaponEffectPrefabPairSetId": 900258,
+    "WeaponEffectId": "ef_mpw_018_67_multipleburst_dharma",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900259,
+    "WeaponEffectPrefabPairSetId": 900259,
+    "WeaponEffectId": "ef_mpw_117_00_fourlinemegabeam_grod",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
     "Id": 900260,
     "WeaponEffectPrefabPairSetId": 900260,
     "WeaponEffectId": "ef_mpw_080_17_funnel_legend",
     "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
   },
   {
+    "Id": 900261,
+    "WeaponEffectPrefabPairSetId": 900261,
+    "WeaponEffectId": "ef_mpw_118_00_flashattack_gself",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900262,
+    "WeaponEffectPrefabPairSetId": 900261,
+    "WeaponEffectId": "ef_mpa_118_00_flashattack_gself",
+    "DamagedEffectId": "ef_mpd_118_00_flashattack_gself"
+  },
+  {
+    "Id": 900263,
+    "WeaponEffectPrefabPairSetId": 900263,
+    "WeaponEffectId": "ef_mpw_061_14_tackle",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900264,
+    "WeaponEffectPrefabPairSetId": 900264,
+    "WeaponEffectId": "ef_mpw_018_00_multipleburst_grach",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900265,
+    "WeaponEffectPrefabPairSetId": 900265,
+    "WeaponEffectId": "ef_mpw_119_00_funnelmissile_gastima",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900266,
+    "WeaponEffectPrefabPairSetId": 900266,
+    "WeaponEffectId": "ef_mpw_003_05_snipe",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
     "Id": 900267,
     "WeaponEffectPrefabPairSetId": 900267,
     "WeaponEffectId": "ef_mpw_080_18_funnel_nugundam_double_normal",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900268,
+    "WeaponEffectPrefabPairSetId": 900268,
+    "WeaponEffectId": "ef_mpw_120_00_assaultmode_gselfperfectpack",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900269,
+    "WeaponEffectPrefabPairSetId": 900269,
+    "WeaponEffectId": "ef_mpw_080_19_funnel_glucifer",
     "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
   },
   {
@@ -5046,6 +5514,48 @@
     "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
   },
   {
+    "Id": 900273,
+    "WeaponEffectPrefabPairSetId": 900273,
+    "WeaponEffectId": "ef_mpw_080_20_funnel_hecate",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900274,
+    "WeaponEffectPrefabPairSetId": 900274,
+    "WeaponEffectId": "ef_mpw_121_00_threelinemegabeam_wuxialangebein",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900275,
+    "WeaponEffectPrefabPairSetId": 900275,
+    "WeaponEffectId": "ef_mpw_061_15_tackle",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900276,
+    "WeaponEffectPrefabPairSetId": 900276,
+    "WeaponEffectId": "ef_mpw_122_00_beamshotgun_kabakali",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900277,
+    "WeaponEffectPrefabPairSetId": 900269,
+    "WeaponEffectId": "ef_mpw_080_19_funnel_glucifer_custom",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900278,
+    "WeaponEffectPrefabPairSetId": 900278,
+    "WeaponEffectId": "ef_mpw_080_21_funnel_trinity",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
+    "Id": 900282,
+    "WeaponEffectPrefabPairSetId": 900282,
+    "WeaponEffectId": "ef_mpw_124_00_threelinecannon_armorzagan",
+    "DamagedEffectId": "ef_mpd_0026_01_mapweapon"
+  },
+  {
     "Id": 900283,
     "WeaponEffectPrefabPairSetId": 900283,
     "WeaponEffectId": "ef_mpw_125_00_psychofield",
@@ -5056,6 +5566,12 @@
     "WeaponEffectPrefabPairSetId": 80000,
     "WeaponEffectId": "ef_mpa_1000_000_se_pharact",
     "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8000010,
+    "WeaponEffectPrefabPairSetId": 80099,
+    "WeaponEffectId": "ef_mpa_1000_000_bit_gselfperfectpack_left",
+    "DamagedEffectId": "ef_mpd_1000_000_bit_gselfperfectpack"
   },
   {
     "Id": 8000101,
@@ -10726,6 +11242,228 @@
     "WeaponEffectPrefabPairSetId": 80097,
     "WeaponEffectId": "ef_mpa_1000_000_finishbeam_legend",
     "DamagedEffectId": "ef_mpd_1000_000_finishbeam_legend"
+  },
+  {
+    "Id": 8009801,
+    "WeaponEffectPrefabPairSetId": 80098,
+    "WeaponEffectId": "ef_mpa_1000_000_kick_kabakali_ex1",
+    "DamagedEffectId": "ef_mpd_1000_000_kick_kabakali_ex1"
+  },
+  {
+    "Id": 8009802,
+    "WeaponEffectPrefabPairSetId": 80098,
+    "WeaponEffectId": "ef_mpa_1000_000_kick_kabakali_ex2",
+    "DamagedEffectId": "ef_mpd_1000_000_kick_kabakali_ex2"
+  },
+  {
+    "Id": 8009803,
+    "WeaponEffectPrefabPairSetId": 80098,
+    "WeaponEffectId": "ef_mpa_1000_000_shotgun_kabakali",
+    "DamagedEffectId": "ef_mpd_1000_000_shotgun_kabakali"
+  },
+  {
+    "Id": 8009804,
+    "WeaponEffectPrefabPairSetId": 80098,
+    "WeaponEffectId": "ef_mpa_1000_000_headshot_kabakali",
+    "DamagedEffectId": "ef_mpd_1000_000_headshot_kabakali"
+  },
+  {
+    "Id": 8009805,
+    "WeaponEffectPrefabPairSetId": 80098,
+    "WeaponEffectId": "ef_mpa_1000_000_chestbeam_kabakali",
+    "DamagedEffectId": "ef_mpd_1000_000_chestbeam_kabakali"
+  },
+  {
+    "Id": 8009806,
+    "WeaponEffectPrefabPairSetId": 80098,
+    "WeaponEffectId": "ef_mpa_1000_000_chakram_kabakali_ex1",
+    "DamagedEffectId": "ef_mpd_1000_000_chakram_kabakali_ex1"
+  },
+  {
+    "Id": 8009807,
+    "WeaponEffectPrefabPairSetId": 80098,
+    "WeaponEffectId": "ef_mpa_1000_000_chakram_kabakali_ex2",
+    "DamagedEffectId": "ef_mpd_1000_000_chakram_kabakali_ex2"
+  },
+  {
+    "Id": 8009808,
+    "WeaponEffectPrefabPairSetId": 80098,
+    "WeaponEffectId": "ef_mpa_1000_000_pose_kabakali",
+    "DamagedEffectId": "ef_mpd_1000_000_null"
+  },
+  {
+    "Id": 8009809,
+    "WeaponEffectPrefabPairSetId": 80098,
+    "WeaponEffectId": "ef_mpa_1000_000_slash_kabakali",
+    "DamagedEffectId": "ef_mpd_1000_000_slash_kabakali"
+  },
+  {
+    "Id": 8009901,
+    "WeaponEffectPrefabPairSetId": 80099,
+    "WeaponEffectId": "ef_mpa_1000_000_trail_gselfperfectpack",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8009902,
+    "WeaponEffectPrefabPairSetId": 80099,
+    "WeaponEffectId": "ef_mpa_1000_000_smoke_gselfperfectpack",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8009903,
+    "WeaponEffectPrefabPairSetId": 80099,
+    "WeaponEffectId": "ef_mpsc_1000_000_smoke_gselfperfectpack",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8009904,
+    "WeaponEffectPrefabPairSetId": 80099,
+    "WeaponEffectId": "ef_mpa_1000_000_beamrifle_gselfperfectpack",
+    "DamagedEffectId": "ef_mpd_1000_000_beamrifle_gselfperfectpack"
+  },
+  {
+    "Id": 8009905,
+    "WeaponEffectPrefabPairSetId": 80099,
+    "WeaponEffectId": "ef_mpa_1000_000_twinbeambuster_gselfperfectpack",
+    "DamagedEffectId": "ef_mpd_1000_000_twinbeambuster_gselfperfectpack"
+  },
+  {
+    "Id": 8009906,
+    "WeaponEffectPrefabPairSetId": 80099,
+    "WeaponEffectId": "ef_mpa_1000_000_shieldhit_gselfperfectpack",
+    "DamagedEffectId": "ef_mpd_1000_000_shieldhit_gselfperfectpack"
+  },
+  {
+    "Id": 8009907,
+    "WeaponEffectPrefabPairSetId": 80099,
+    "WeaponEffectId": "ef_mpa_1000_000_kick_gselfperfectpack",
+    "DamagedEffectId": "ef_mpd_1000_000_kick_gselfperfectpack"
+  },
+  {
+    "Id": 8009908,
+    "WeaponEffectPrefabPairSetId": 80099,
+    "WeaponEffectId": "ef_mpa_1000_000_punch_gselfperfectpack",
+    "DamagedEffectId": "ef_mpd_1000_000_punch_gselfperfectpack"
+  },
+  {
+    "Id": 8009909,
+    "WeaponEffectPrefabPairSetId": 80099,
+    "WeaponEffectId": "ef_mpa_1000_000_bit_gselfperfectpack_right",
+    "DamagedEffectId": "ef_mpd_1000_000_bit_gselfperfectpack"
+  },
+  {
+    "Id": 8009911,
+    "WeaponEffectPrefabPairSetId": 80099,
+    "WeaponEffectId": "ef_mpa_1000_000_bit_gselfperfectpack_left",
+    "DamagedEffectId": "ef_mpd_1000_000_bit_gselfperfectpack"
+  },
+  {
+    "Id": 8009912,
+    "WeaponEffectPrefabPairSetId": 80099,
+    "WeaponEffectId": "ef_mpa_1000_000_crossslash_gselfperfectpack",
+    "DamagedEffectId": "ef_mpd_1000_000_crossslash_gselfperfectpack"
+  },
+  {
+    "Id": 8009913,
+    "WeaponEffectPrefabPairSetId": 80099,
+    "WeaponEffectId": "ef_mpa_1000_000_beamsaber_gselfperfectpack_ex1",
+    "DamagedEffectId": "ef_mpd_1000_000_beamsaber_gselfperfectpack_ex1"
+  },
+  {
+    "Id": 8009914,
+    "WeaponEffectPrefabPairSetId": 80099,
+    "WeaponEffectId": "ef_mpa_1000_000_beamsaber_gselfperfectpack_ex2",
+    "DamagedEffectId": "ef_mpd_1000_000_beamsaber_gselfperfectpack_ex2"
+  },
+  {
+    "Id": 8009915,
+    "WeaponEffectPrefabPairSetId": 80099,
+    "WeaponEffectId": "ef_mpa_1000_000_spreadlaser_gselfperfectpack",
+    "DamagedEffectId": "ef_mpd_1000_000_spreadlaser_gselfperfectpack"
+  },
+  {
+    "Id": 8009916,
+    "WeaponEffectPrefabPairSetId": 80099,
+    "WeaponEffectId": "ef_mpa_1000_000_photontorpedo_gselfperfectpack",
+    "DamagedEffectId": "ef_mpd_1000_000_photontorpedo_gselfperfectpack"
+  },
+  {
+    "Id": 8009917,
+    "WeaponEffectPrefabPairSetId": 80099,
+    "WeaponEffectId": "ef_mpa_1000_000_null",
+    "DamagedEffectId": "ef_mpd_1000_000_null"
+  },
+  {
+    "Id": 8010001,
+    "WeaponEffectPrefabPairSetId": 80100,
+    "WeaponEffectId": "ef_mpa_1000_000_trail_destinyspec2",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8010002,
+    "WeaponEffectPrefabPairSetId": 80100,
+    "WeaponEffectId": "ef_mpa_1000_000_pose_destinyspec2",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8010003,
+    "WeaponEffectPrefabPairSetId": 80100,
+    "WeaponEffectId": "ef_mpa_1000_000_particle_destinyspec2",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8010004,
+    "WeaponEffectPrefabPairSetId": 80100,
+    "WeaponEffectId": "ef_mpa_1000_000_multiple_destinyspec2",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8010005,
+    "WeaponEffectPrefabPairSetId": 80100,
+    "WeaponEffectId": "ef_mpa_1000_000_palma_destinyspec2",
+    "DamagedEffectId": "ef_mpd_1000_000_palma_destinyspec2"
+  },
+  {
+    "Id": 8010006,
+    "WeaponEffectPrefabPairSetId": 80100,
+    "WeaponEffectId": "ef_mpa_1000_000_slash_destinyspec2",
+    "DamagedEffectId": "ef_mpd_1000_000_slash_destinyspec2"
+  },
+  {
+    "Id": 8010007,
+    "WeaponEffectPrefabPairSetId": 80100,
+    "WeaponEffectId": "ef_mpa_1000_000_slashhit_destinyspec2",
+    "DamagedEffectId": "ef_mpd_1000_000_slashhit_destinyspec2"
+  },
+  {
+    "Id": 8010008,
+    "WeaponEffectPrefabPairSetId": 80100,
+    "WeaponEffectId": "ef_mpa_1000_000_beamboomerang_destinyspec2_ex1",
+    "DamagedEffectId": "ef_mpd_1000_000_beamboomerang_destinyspec2"
+  },
+  {
+    "Id": 8010009,
+    "WeaponEffectPrefabPairSetId": 80100,
+    "WeaponEffectId": "ef_mpa_1000_000_beamboomerang_destinyspec2_ex2",
+    "DamagedEffectId": "ef_mpd_1000_000_beamboomerang_destinyspec2"
+  },
+  {
+    "Id": 8010010,
+    "WeaponEffectPrefabPairSetId": 80100,
+    "WeaponEffectId": "ef_mpa_1000_000_railgun_destinyspec2",
+    "DamagedEffectId": "ef_mpd_1000_000_railgun_destinyspec2"
+  },
+  {
+    "Id": 8010011,
+    "WeaponEffectPrefabPairSetId": 80100,
+    "WeaponEffectId": "ef_mpa_1000_000_se_destinyspec2",
+    "DamagedEffectId": "ef_mpd_0000_000_null"
+  },
+  {
+    "Id": 8010012,
+    "WeaponEffectPrefabPairSetId": 80100,
+    "WeaponEffectId": "ef_mpa_1000_000_null",
+    "DamagedEffectId": "ef_mpd_1000_000_null"
   },
   {
     "Id": 99999990,

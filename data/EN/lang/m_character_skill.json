@@ -516,6 +516,26 @@
     "value": "Heavy Boost Critical LV 4"
   },
   {
+    "id": 140500000430320101,
+    "value": "Melee Boost & Save EN LV 1"
+  },
+  {
+    "id": 140500000430320201,
+    "value": "Melee Boost & Save EN LV 2"
+  },
+  {
+    "id": 140500000430320301,
+    "value": "Melee Boost & Save EN LV 3"
+  },
+  {
+    "id": 140500000430320401,
+    "value": "Melee Boost & Save EN LV 4"
+  },
+  {
+    "id": 140500000430320501,
+    "value": "Melee Boost & Save EN LV 5"
+  },
+  {
     "id": 140500000900000006,
     "value": "Transmission"
   },
@@ -1054,6 +1074,26 @@
   {
     "id": 140600000420310401,
     "value": "Increase Critical Rate by 75% (1 turn(s))."
+  },
+  {
+    "id": 140600000430320101,
+    "value": "Increase Melee by 5% (1 turn(s))\nand reduce weapons EN consumption by 5% (1 turn(s))."
+  },
+  {
+    "id": 140600000430320201,
+    "value": "Increase Melee by 10% (1 turn(s))\nand reduce weapons EN consumption by 10% (1 turn(s))."
+  },
+  {
+    "id": 140600000430320301,
+    "value": "Increase Melee by 15% (1 turn(s))\nand reduce weapons EN consumption by 15% (1 turn(s))."
+  },
+  {
+    "id": 140600000430320401,
+    "value": "Increase Melee by 20% (1 turn(s))\nand reduce weapons EN consumption by 20% (1 turn(s))."
+  },
+  {
+    "id": 140600000430320501,
+    "value": "Increase Melee by 25% (1 turn(s))\nand reduce weapons EN consumption by 25% (1 turn(s))."
   },
   {
     "id": 140600000900000009,

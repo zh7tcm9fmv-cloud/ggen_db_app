@@ -2675,6 +2675,216 @@
     "ConsumeCount": 3
   },
   {
+    "DevelopMaterialSetId": 1420000200,
+    "ItemId": 180000004200,
+    "ConsumeCount": 13
+  },
+  {
+    "DevelopMaterialSetId": 1420000300,
+    "ItemId": 180000004200,
+    "ConsumeCount": 13
+  },
+  {
+    "DevelopMaterialSetId": 1420000400,
+    "ItemId": 180000004200,
+    "ConsumeCount": 15
+  },
+  {
+    "DevelopMaterialSetId": 1420000400,
+    "ItemId": 181420000400,
+    "ConsumeCount": 3
+  },
+  {
+    "DevelopMaterialSetId": 1420000500,
+    "ItemId": 180000004200,
+    "ConsumeCount": 15
+  },
+  {
+    "DevelopMaterialSetId": 1420000500,
+    "ItemId": 181420000500,
+    "ConsumeCount": 3
+  },
+  {
+    "DevelopMaterialSetId": 1420000600,
+    "ItemId": 180000004200,
+    "ConsumeCount": 15
+  },
+  {
+    "DevelopMaterialSetId": 1420000600,
+    "ItemId": 181420000600,
+    "ConsumeCount": 3
+  },
+  {
+    "DevelopMaterialSetId": 1420000700,
+    "ItemId": 180000004200,
+    "ConsumeCount": 15
+  },
+  {
+    "DevelopMaterialSetId": 1420000700,
+    "ItemId": 181420000700,
+    "ConsumeCount": 3
+  },
+  {
+    "DevelopMaterialSetId": 1420000800,
+    "ItemId": 181420000800,
+    "ConsumeCount": 10
+  },
+  {
+    "DevelopMaterialSetId": 1420000900,
+    "ItemId": 180000004200,
+    "ConsumeCount": 13
+  },
+  {
+    "DevelopMaterialSetId": 1420001100,
+    "ItemId": 180000004200,
+    "ConsumeCount": 13
+  },
+  {
+    "DevelopMaterialSetId": 1420002200,
+    "ItemId": 180000004200,
+    "ConsumeCount": 13
+  },
+  {
+    "DevelopMaterialSetId": 1420002200,
+    "ItemId": 181420002200,
+    "ConsumeCount": 3
+  },
+  {
+    "DevelopMaterialSetId": 1420002400,
+    "ItemId": 180000004200,
+    "ConsumeCount": 13
+  },
+  {
+    "DevelopMaterialSetId": 1420002500,
+    "ItemId": 180000004200,
+    "ConsumeCount": 10
+  },
+  {
+    "DevelopMaterialSetId": 1420002800,
+    "ItemId": 180000004200,
+    "ConsumeCount": 13
+  },
+  {
+    "DevelopMaterialSetId": 1420002900,
+    "ItemId": 180000004200,
+    "ConsumeCount": 15
+  },
+  {
+    "DevelopMaterialSetId": 1420002900,
+    "ItemId": 181420002900,
+    "ConsumeCount": 3
+  },
+  {
+    "DevelopMaterialSetId": 1420003000,
+    "ItemId": 180000004200,
+    "ConsumeCount": 13
+  },
+  {
+    "DevelopMaterialSetId": 1420003000,
+    "ItemId": 181420003000,
+    "ConsumeCount": 3
+  },
+  {
+    "DevelopMaterialSetId": 1420003100,
+    "ItemId": 180000004200,
+    "ConsumeCount": 13
+  },
+  {
+    "DevelopMaterialSetId": 1420003100,
+    "ItemId": 181420003100,
+    "ConsumeCount": 3
+  },
+  {
+    "DevelopMaterialSetId": 1420003200,
+    "ItemId": 180000004200,
+    "ConsumeCount": 13
+  },
+  {
+    "DevelopMaterialSetId": 1420003200,
+    "ItemId": 181420003200,
+    "ConsumeCount": 3
+  },
+  {
+    "DevelopMaterialSetId": 1420003300,
+    "ItemId": 180000004200,
+    "ConsumeCount": 13
+  },
+  {
+    "DevelopMaterialSetId": 1420003500,
+    "ItemId": 180000004200,
+    "ConsumeCount": 13
+  },
+  {
+    "DevelopMaterialSetId": 1420003700,
+    "ItemId": 180000004200,
+    "ConsumeCount": 13
+  },
+  {
+    "DevelopMaterialSetId": 1420003800,
+    "ItemId": 180000004200,
+    "ConsumeCount": 15
+  },
+  {
+    "DevelopMaterialSetId": 1420003800,
+    "ItemId": 181420003800,
+    "ConsumeCount": 3
+  },
+  {
+    "DevelopMaterialSetId": 1420004000,
+    "ItemId": 180000004200,
+    "ConsumeCount": 15
+  },
+  {
+    "DevelopMaterialSetId": 1420004000,
+    "ItemId": 181420004000,
+    "ConsumeCount": 3
+  },
+  {
+    "DevelopMaterialSetId": 1420004200,
+    "ItemId": 180000004200,
+    "ConsumeCount": 13
+  },
+  {
+    "DevelopMaterialSetId": 1420004300,
+    "ItemId": 180000004200,
+    "ConsumeCount": 13
+  },
+  {
+    "DevelopMaterialSetId": 1420004500,
+    "ItemId": 180000004200,
+    "ConsumeCount": 13
+  },
+  {
+    "DevelopMaterialSetId": 1420004800,
+    "ItemId": 180000004200,
+    "ConsumeCount": 13
+  },
+  {
+    "DevelopMaterialSetId": 1420005300,
+    "ItemId": 180000004200,
+    "ConsumeCount": 13
+  },
+  {
+    "DevelopMaterialSetId": 1420005400,
+    "ItemId": 180000004200,
+    "ConsumeCount": 12
+  },
+  {
+    "DevelopMaterialSetId": 1420005400,
+    "ItemId": 181420005400,
+    "ConsumeCount": 3
+  },
+  {
+    "DevelopMaterialSetId": 1420005500,
+    "ItemId": 180000004200,
+    "ConsumeCount": 13
+  },
+  {
+    "DevelopMaterialSetId": 1420006100,
+    "ItemId": 180000004200,
+    "ConsumeCount": 13
+  },
+  {
     "DevelopMaterialSetId": 1430000200,
     "ItemId": 180000004300,
     "ConsumeCount": 16

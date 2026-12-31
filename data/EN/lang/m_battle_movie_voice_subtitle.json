@@ -27092,6 +27092,114 @@
     "value": "Got you!"
   },
   {
+    "id": 101000135000050001,
+    "value": "Stay out of the way!"
+  },
+  {
+    "id": 101000135000050002,
+    "value": "No, you don't!"
+  },
+  {
+    "id": 101000135000050003,
+    "value": "I'll stop you here and now!"
+  },
+  {
+    "id": 101000135000050004,
+    "value": "I'll keep everyone and everything safe!"
+  },
+  {
+    "id": 101000135000050005,
+    "value": "I can pilot anything, even the Justice!"
+  },
+  {
+    "id": 101000135000050006,
+    "value": "No one can beat me when I'm in the Destiny!"
+  },
+  {
+    "id": 101000135000050007,
+    "value": "Haaah!"
+  },
+  {
+    "id": 101000135000050008,
+    "value": "Go DOWN!"
+  },
+  {
+    "id": 101000135000050009,
+    "value": "GOOO!"
+  },
+  {
+    "id": 101000135000050010,
+    "value": "Eat this!"
+  },
+  {
+    "id": 101000135000050011,
+    "value": "Rgh!"
+  },
+  {
+    "id": 101000135000050012,
+    "value": "What the hell?!"
+  },
+  {
+    "id": 101000135000050013,
+    "value": "You think a lazy attack like that'll take me down?"
+  },
+  {
+    "id": 101000135000050014,
+    "value": "I lost?!\nDamn it all!!!"
+  },
+  {
+    "id": 101000135000050015,
+    "value": "Sighted! There you are!"
+  },
+  {
+    "id": 101000135000050016,
+    "value": "Funnels! There!"
+  },
+  {
+    "id": 101000135000050017,
+    "value": "Fangs! Fly!"
+  },
+  {
+    "id": 101000135000050018,
+    "value": "Trans-Am!"
+  },
+  {
+    "id": 101000135000050019,
+    "value": "This should punch a hole in you!"
+  },
+  {
+    "id": 101000135000050020,
+    "value": "C'mon! Take 'em down!"
+  },
+  {
+    "id": 101000135000050021,
+    "value": "This fist of mine burns red!\nIts roar tells me to seize victory!"
+  },
+  {
+    "id": 101000135000050022,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000135000050023,
+    "value": "Grahhh! HEAT END!"
+  },
+  {
+    "id": 101000135000050024,
+    "value": "It don't matter who's facing me!\nThere's no way I can lose!"
+  },
+  {
+    "id": 101000135000050025,
+    "value": "Try this on for size!"
+  },
+  {
+    "id": 101000135000050026,
+    "value": "This is how you fight—with clones!"
+  },
+  {
+    "id": 101000135000050027,
+    "value": "I'll keep everyone safe!\nI'll guard the future!"
+  },
+  {
     "id": 101000137000010001,
     "value": "People will die in this fight, but...!"
   },
@@ -32534,6 +32642,2306 @@
   {
     "id": 101000140000340123,
     "value": "Feel Vagan's might, you weaklings from Earth!"
+  },
+  {
+    "id": 101000142000010001,
+    "value": "I didn't take up a weapon just for the hell of it!"
+  },
+  {
+    "id": 101000142000010002,
+    "value": "I need to do more than defend to win!"
+  },
+  {
+    "id": 101000142000010003,
+    "value": "You'd better not die! Or I'll shoot you!"
+  },
+  {
+    "id": 101000142000010004,
+    "value": "Surrender!"
+  },
+  {
+    "id": 101000142000010005,
+    "value": "I can't miss with the Assault Pack,\neven from here!"
+  },
+  {
+    "id": 101000142000010006,
+    "value": "High Torque Pack, let's go!"
+  },
+  {
+    "id": 101000142000010007,
+    "value": "The Tricky Pack's too clunky!"
+  },
+  {
+    "id": 101000142000010008,
+    "value": "Reflectors should do the job!"
+  },
+  {
+    "id": 101000142000010009,
+    "value": "I gotta fight!"
+  },
+  {
+    "id": 101000142000010010,
+    "value": "GO!!!"
+  },
+  {
+    "id": 101000142000010011,
+    "value": "Graaah!"
+  },
+  {
+    "id": 101000142000010012,
+    "value": "You're open!"
+  },
+  {
+    "id": 101000142000010013,
+    "value": "Rgh!"
+  },
+  {
+    "id": 101000142000010014,
+    "value": "This can't be good!"
+  },
+  {
+    "id": 101000142000010015,
+    "value": "K-Keep it together..."
+  },
+  {
+    "id": 101000142000010016,
+    "value": "Rayhunton!"
+  },
+  {
+    "id": 101000142000010017,
+    "value": "What is this?! I see the enemy!"
+  },
+  {
+    "id": 101000142000010018,
+    "value": "I'll use funnels!"
+  },
+  {
+    "id": 101000142000010019,
+    "value": "I've got Fangs!"
+  },
+  {
+    "id": 101000142000010020,
+    "value": "Trans-Am!"
+  },
+  {
+    "id": 101000142000010021,
+    "value": "Don't miss! There's your target!"
+  },
+  {
+    "id": 101000142000010022,
+    "value": "This fist of mine burns red!\nIts roar tells me to seize victory!"
+  },
+  {
+    "id": 101000142000010023,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000142000010024,
+    "value": "Heat End!"
+  },
+  {
+    "id": 101000142000010025,
+    "value": "Just destroy the weapons and stop the fighting!"
+  },
+  {
+    "id": 101000142000010026,
+    "value": "I'll end the battle before anyone dies!"
+  },
+  {
+    "id": 101000142000010027,
+    "value": "I'll use the photon torpedoes!"
+  },
+  {
+    "id": 101000142000010028,
+    "value": "I really shouldn't be using this..."
+  },
+  {
+    "id": 101000142000010029,
+    "value": "I highly suggest you stop resisting!"
+  },
+  {
+    "id": 101000142000010030,
+    "value": "Does EVERYONE wear a mask!?"
+  },
+  {
+    "id": 101000142000010031,
+    "value": "Omnidirectional Laser!"
+  },
+  {
+    "id": 101000142000010032,
+    "value": "High Torque Mode... engaging!"
+  },
+  {
+    "id": 101000142000010033,
+    "value": "If you won't listen... maybe THIS will do!"
+  },
+  {
+    "id": 101000142000010034,
+    "value": "I'll stop you! No matter what!"
+  },
+  {
+    "id": 101000142000010035,
+    "value": "Hold back? I'm not skilled enough to do that!"
+  },
+  {
+    "id": 101000142000010036,
+    "value": "Using Assault Mode!"
+  },
+  {
+    "id": 101000142000010037,
+    "value": "Going all in!"
+  },
+  {
+    "id": 101000142000010038,
+    "value": "There!"
+  },
+  {
+    "id": 101000142000010039,
+    "value": "Oh no you don't!"
+  },
+  {
+    "id": 101000142000010040,
+    "value": "You came at me first!"
+  },
+  {
+    "id": 101000142000010041,
+    "value": "Machine control compromised...?"
+  },
+  {
+    "id": 101000142000010042,
+    "value": "Wh-What the!?"
+  },
+  {
+    "id": 101000142000010043,
+    "value": "Excuse me!?"
+  },
+  {
+    "id": 101000142000010044,
+    "value": "Why is this happening!?"
+  },
+  {
+    "id": 101000142000010045,
+    "value": "Not looking good..."
+  },
+  {
+    "id": 101000142000010046,
+    "value": "Oh, this is BAD!"
+  },
+  {
+    "id": 101000142000010047,
+    "value": "Oh, geez! What am I even doing!?"
+  },
+  {
+    "id": 101000142000010048,
+    "value": "Soar!"
+  },
+  {
+    "id": 101000142000010049,
+    "value": "Mm... Over-the-top stuff like this feels goood!"
+  },
+  {
+    "id": 101000142000010050,
+    "value": "With this... I'm going to circle the globe!"
+  },
+  {
+    "id": 101000142000010051,
+    "value": "SU-Cord!"
+  },
+  {
+    "id": 101000142000010052,
+    "value": "Destroying a foe is a terrible thing! Can't you see this!?"
+  },
+  {
+    "id": 101000142000010053,
+    "value": "The Perfect Backpack isn't just for show!"
+  },
+  {
+    "id": 101000142000020001,
+    "value": "Commencing attack!"
+  },
+  {
+    "id": 101000142000020002,
+    "value": "The world isn't square, you know!"
+  },
+  {
+    "id": 101000142000020003,
+    "value": "I'm more than capable of this!"
+  },
+  {
+    "id": 101000142000020004,
+    "value": "I'll shoot you out of the sky!"
+  },
+  {
+    "id": 101000142000020005,
+    "value": "Hit!"
+  },
+  {
+    "id": 101000142000020006,
+    "value": "There!"
+  },
+  {
+    "id": 101000142000020007,
+    "value": "You won't get away!"
+  },
+  {
+    "id": 101000142000020008,
+    "value": "I don't think so!"
+  },
+  {
+    "id": 101000142000020009,
+    "value": "Eek!"
+  },
+  {
+    "id": 101000142000020010,
+    "value": "I've been targeted?!"
+  },
+  {
+    "id": 101000142000020011,
+    "value": "I'm outpowered!"
+  },
+  {
+    "id": 101000142000020012,
+    "value": "Way to go, Aida! You got yourself shot down!"
+  },
+  {
+    "id": 101000142000020013,
+    "value": "I won't miss! I've got eyes on the target!"
+  },
+  {
+    "id": 101000142000020014,
+    "value": "Funnels! Get 'em!"
+  },
+  {
+    "id": 101000142000020015,
+    "value": "Fly! Fangs!"
+  },
+  {
+    "id": 101000142000020016,
+    "value": "Trans-Am!"
+  },
+  {
+    "id": 101000142000020017,
+    "value": "This is how it's done!"
+  },
+  {
+    "id": 101000142000020018,
+    "value": "This fist of mine burns red!\nIts roar tells me to seize victory!"
+  },
+  {
+    "id": 101000142000020019,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000142000020020,
+    "value": "What were they thinking when they made this?"
+  },
+  {
+    "id": 101000142000020021,
+    "value": "I'll silence every enemy in my line of fire!"
+  },
+  {
+    "id": 101000142000020022,
+    "value": "I'll put an end to the fighting."
+  },
+  {
+    "id": 101000142000020023,
+    "value": "I am NOT going to die here!"
+  },
+  {
+    "id": 101000142000020024,
+    "value": "The Full Dress is QUITE dazzling!"
+  },
+  {
+    "id": 101000142000020025,
+    "value": "There's much I can do for the sake of my friends!"
+  },
+  {
+    "id": 101000142000020026,
+    "value": "A moment's carelessness gives me an equally momentary opening!"
+  },
+  {
+    "id": 101000142000020027,
+    "value": "I'll put a stop to your reign of terror!"
+  },
+  {
+    "id": 101000142000020028,
+    "value": "Arcane, lend me your power!"
+  },
+  {
+    "id": 101000142000020029,
+    "value": "Haah!"
+  },
+  {
+    "id": 101000142000020030,
+    "value": "I can handle this!"
+  },
+  {
+    "id": 101000142000020031,
+    "value": "I won't miss!"
+  },
+  {
+    "id": 101000142000020032,
+    "value": "Take this!"
+  },
+  {
+    "id": 101000142000020033,
+    "value": "Ngh..."
+  },
+  {
+    "id": 101000142000020034,
+    "value": "Eek!"
+  },
+  {
+    "id": 101000142000020035,
+    "value": "Any more, and I'm finished..."
+  },
+  {
+    "id": 101000142000020036,
+    "value": "How could I commit such a grave error!?"
+  },
+  {
+    "id": 101000142000020037,
+    "value": "Am I just not strong enough...?"
+  },
+  {
+    "id": 101000142000020038,
+    "value": "I know how to use this!"
+  },
+  {
+    "id": 101000142000020039,
+    "value": "How can you treat life so frivolously!?"
+  },
+  {
+    "id": 101000142000020040,
+    "value": "Turn against me, and I see no reason to hold back!"
+  },
+  {
+    "id": 101000142000050001,
+    "value": "It's me! Me, got that?!"
+  },
+  {
+    "id": 101000142000050002,
+    "value": "Deploy! D-E-P-L-O-Y!"
+  },
+  {
+    "id": 101000142000050003,
+    "value": "Can I really do this, Chuchumy?"
+  },
+  {
+    "id": 101000142000050004,
+    "value": "Ahahah! Wham!"
+  },
+  {
+    "id": 101000142000050005,
+    "value": "There!"
+  },
+  {
+    "id": 101000142000050006,
+    "value": "Chuchumy!"
+  },
+  {
+    "id": 101000142000050007,
+    "value": "Tee-hee!"
+  },
+  {
+    "id": 101000142000050008,
+    "value": "Hyah!"
+  },
+  {
+    "id": 101000142000050009,
+    "value": "Yaaah!"
+  },
+  {
+    "id": 101000142000050010,
+    "value": "Ow!"
+  },
+  {
+    "id": 101000142000050011,
+    "value": "Ungh... Stop it!"
+  },
+  {
+    "id": 101000142000050012,
+    "value": "No! Chuchumy!!!"
+  },
+  {
+    "id": 101000142000050013,
+    "value": "I see 'em... I can see 'em!"
+  },
+  {
+    "id": 101000142000050014,
+    "value": "Chuchumy! Funnels!"
+  },
+  {
+    "id": 101000142000050015,
+    "value": "Fwoosh, fwoosh, FWOOSH!"
+  },
+  {
+    "id": 101000142000050016,
+    "value": "Trans-Am!"
+  },
+  {
+    "id": 101000142000050017,
+    "value": "Ahaha, look at all of 'em!"
+  },
+  {
+    "id": 101000142000050018,
+    "value": "Whoa!\nThis fist of mine, it's glowing!"
+  },
+  {
+    "id": 101000142000050019,
+    "value": "Burning...Finger!"
+  },
+  {
+    "id": 101000142000050020,
+    "value": "Ahahah, ka-blooey!"
+  },
+  {
+    "id": 101000142000050021,
+    "value": "Chuchumy!\nAll-out...ATTACK!"
+  },
+  {
+    "id": 101000142000050022,
+    "value": "We won, we won!\nChuchumy, we won!!!"
+  },
+  {
+    "id": 101000142000050023,
+    "value": "You ready?\nG...G-Lucifer!!!"
+  },
+  {
+    "id": 101000142000050024,
+    "value": "Hahaha!\nG, G...G!!!"
+  },
+  {
+    "id": 101000142000050301,
+    "value": "I won't go easy on you if you try to resist!"
+  },
+  {
+    "id": 101000142000050302,
+    "value": "I listen to no orders!"
+  },
+  {
+    "id": 101000142000050303,
+    "value": "Situation confirmed! Leave it to me!"
+  },
+  {
+    "id": 101000142000050304,
+    "value": "I will not...run away from any threats!"
+  },
+  {
+    "id": 101000142000050305,
+    "value": "Now!"
+  },
+  {
+    "id": 101000142000050306,
+    "value": "I won't let you escape!"
+  },
+  {
+    "id": 101000142000050307,
+    "value": "Hit it!"
+  },
+  {
+    "id": 101000142000050308,
+    "value": "Take this!"
+  },
+  {
+    "id": 101000142000050309,
+    "value": "Please stop...!"
+  },
+  {
+    "id": 101000142000050310,
+    "value": "Urgh...!?"
+  },
+  {
+    "id": 101000142000050311,
+    "value": "I can't let this goes on...!"
+  },
+  {
+    "id": 101000142000050312,
+    "value": "What!? It can't be...!"
+  },
+  {
+    "id": 101000142000050313,
+    "value": "Is this...the end...!?"
+  },
+  {
+    "id": 101000142000050314,
+    "value": "I can use it well!"
+  },
+  {
+    "id": 101000142000050315,
+    "value": "I'll attack with funnels!"
+  },
+  {
+    "id": 101000142000050316,
+    "value": "Fly, my Fangs!"
+  },
+  {
+    "id": 101000142000050317,
+    "value": "Trans-Am!"
+  },
+  {
+    "id": 101000142000050318,
+    "value": "I'm going all-out!"
+  },
+  {
+    "id": 101000142000050319,
+    "value": "This fist of mine burns red!\nIts roar tells me to seize victory!"
+  },
+  {
+    "id": 101000142000050320,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000142000050321,
+    "value": "Heat End!"
+  },
+  {
+    "id": 101000142000050322,
+    "value": "You guys don't know what it means to wield power."
+  },
+  {
+    "id": 101000142000050323,
+    "value": "Weapons are not toys!"
+  },
+  {
+    "id": 101000142000050324,
+    "value": "Lucifer will open a path!"
+  },
+  {
+    "id": 101000142000050325,
+    "value": "I'll do whatever I have to!"
+  },
+  {
+    "id": 101000142000050326,
+    "value": "I sure am glad you're backing me up, Noredo!"
+  },
+  {
+    "id": 101000142000050601,
+    "value": "I won't go easy on you if you try to resist!"
+  },
+  {
+    "id": 101000142000050602,
+    "value": "I listen to no orders!"
+  },
+  {
+    "id": 101000142000050603,
+    "value": "Situation confirmed! Leave it to me!"
+  },
+  {
+    "id": 101000142000050604,
+    "value": "I will not...run away from any threats!"
+  },
+  {
+    "id": 101000142000050605,
+    "value": "Now!"
+  },
+  {
+    "id": 101000142000050606,
+    "value": "I won't let you escape!"
+  },
+  {
+    "id": 101000142000050607,
+    "value": "Hit it!"
+  },
+  {
+    "id": 101000142000050608,
+    "value": "Take this!"
+  },
+  {
+    "id": 101000142000050609,
+    "value": "Please stop...!"
+  },
+  {
+    "id": 101000142000050610,
+    "value": "Urgh...!?"
+  },
+  {
+    "id": 101000142000050611,
+    "value": "I can't let this goes on...!"
+  },
+  {
+    "id": 101000142000050612,
+    "value": "What!? It can't be...!"
+  },
+  {
+    "id": 101000142000050613,
+    "value": "Is this...the end...!?"
+  },
+  {
+    "id": 101000142000050614,
+    "value": "I can use it well!"
+  },
+  {
+    "id": 101000142000050615,
+    "value": "I'll attack with funnels!"
+  },
+  {
+    "id": 101000142000050616,
+    "value": "Fly, my Fangs!"
+  },
+  {
+    "id": 101000142000050617,
+    "value": "Trans-Am!"
+  },
+  {
+    "id": 101000142000050618,
+    "value": "I'm going all-out!"
+  },
+  {
+    "id": 101000142000050619,
+    "value": "This fist of mine burns red!\nIts roar tells me to seize victory!"
+  },
+  {
+    "id": 101000142000050620,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000142000050621,
+    "value": "Heat End!"
+  },
+  {
+    "id": 101000142000050622,
+    "value": "You guys don't know what it means to wield power."
+  },
+  {
+    "id": 101000142000050623,
+    "value": "Weapons are not toys!"
+  },
+  {
+    "id": 101000142000050624,
+    "value": "Lucifer will open a path!"
+  },
+  {
+    "id": 101000142000050625,
+    "value": "I sure am glad you're backing me up, Noredo!"
+  },
+  {
+    "id": 101000142000050626,
+    "value": "You rock, Raraiya!"
+  },
+  {
+    "id": 101000142000060001,
+    "value": "I'll handle this!"
+  },
+  {
+    "id": 101000142000060002,
+    "value": "It's hostile! I'll shoot it down, then!"
+  },
+  {
+    "id": 101000142000060003,
+    "value": "Looks like you've got some skill!"
+  },
+  {
+    "id": 101000142000060004,
+    "value": "Sorry, but I'll have to destroy you."
+  },
+  {
+    "id": 101000142000060005,
+    "value": "There!"
+  },
+  {
+    "id": 101000142000060006,
+    "value": "Not a chance!"
+  },
+  {
+    "id": 101000142000060007,
+    "value": "Got you!"
+  },
+  {
+    "id": 101000142000060008,
+    "value": "You're going down!"
+  },
+  {
+    "id": 101000142000060009,
+    "value": "Ungh!"
+  },
+  {
+    "id": 101000142000060010,
+    "value": "Dammit!"
+  },
+  {
+    "id": 101000142000060011,
+    "value": "Looks like I blew it..."
+  },
+  {
+    "id": 101000142000060012,
+    "value": "Aaargh!"
+  },
+  {
+    "id": 101000142000060013,
+    "value": "Enemy sighted... Engaging!"
+  },
+  {
+    "id": 101000142000060014,
+    "value": "Funnels! There's your target!"
+  },
+  {
+    "id": 101000142000060015,
+    "value": "Fly! Fangs!"
+  },
+  {
+    "id": 101000142000060016,
+    "value": "Trans-Am!"
+  },
+  {
+    "id": 101000142000060017,
+    "value": "You're not escaping this!"
+  },
+  {
+    "id": 101000142000060018,
+    "value": "This fist of mine burns red!\nIts roar tells me to seize victory!"
+  },
+  {
+    "id": 101000142000060019,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000142000060020,
+    "value": "Heat End!"
+  },
+  {
+    "id": 101000142000060021,
+    "value": "Even if it costs me my life!"
+  },
+  {
+    "id": 101000142000060022,
+    "value": "I can't just stand on the sidelines!"
+  },
+  {
+    "id": 101000142000070101,
+    "value": "I'll bring them down before they attack!"
+  },
+  {
+    "id": 101000142000070102,
+    "value": "Stay back or I'll shoot!"
+  },
+  {
+    "id": 101000142000070103,
+    "value": "I'll show you what I'm made of!"
+  },
+  {
+    "id": 101000142000070104,
+    "value": "I've got my pride as an instructor!"
+  },
+  {
+    "id": 101000142000070105,
+    "value": "A hit!"
+  },
+  {
+    "id": 101000142000070106,
+    "value": "Here I come!"
+  },
+  {
+    "id": 101000142000070107,
+    "value": "There!"
+  },
+  {
+    "id": 101000142000070108,
+    "value": "Go!"
+  },
+  {
+    "id": 101000142000070109,
+    "value": "Ungh!"
+  },
+  {
+    "id": 101000142000070110,
+    "value": "Damn it!"
+  },
+  {
+    "id": 101000142000070111,
+    "value": "I won't go down that easy."
+  },
+  {
+    "id": 101000142000070112,
+    "value": "Guess I pushed my luck!"
+  },
+  {
+    "id": 101000142000070113,
+    "value": "So that's how you do it!"
+  },
+  {
+    "id": 101000142000070114,
+    "value": "Funnels, there's your target!"
+  },
+  {
+    "id": 101000142000070115,
+    "value": "Fangs, there's the enemy!"
+  },
+  {
+    "id": 101000142000070116,
+    "value": "Trans-Am!"
+  },
+  {
+    "id": 101000142000070117,
+    "value": "No way I'll miss! I'm taking you down in one shot!"
+  },
+  {
+    "id": 101000142000070118,
+    "value": "This fist of mine burns red!\nIts roar tells me to seize victory!"
+  },
+  {
+    "id": 101000142000070119,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000142000070120,
+    "value": "Heat End!"
+  },
+  {
+    "id": 101000142000070121,
+    "value": "I can't make the students do all the fighting!"
+  },
+  {
+    "id": 101000142000070122,
+    "value": "As an instructor, I've got to set an example."
+  },
+  {
+    "id": 101000142000080001,
+    "value": "What the hell did you guys come here for?!"
+  },
+  {
+    "id": 101000142000080002,
+    "value": "You shouldn't have rushed me like some hot shot!"
+  },
+  {
+    "id": 101000142000080003,
+    "value": "So you're the bastard who escalated the war!"
+  },
+  {
+    "id": 101000142000080004,
+    "value": "I'll put a stop to you!"
+  },
+  {
+    "id": 101000142000080005,
+    "value": "There!"
+  },
+  {
+    "id": 101000142000080006,
+    "value": "Go!"
+  },
+  {
+    "id": 101000142000080007,
+    "value": "Hit!"
+  },
+  {
+    "id": 101000142000080008,
+    "value": "Hah!"
+  },
+  {
+    "id": 101000142000080009,
+    "value": "Agh!"
+  },
+  {
+    "id": 101000142000080010,
+    "value": "Dammit!"
+  },
+  {
+    "id": 101000142000080011,
+    "value": "C-Can't take much more!"
+  },
+  {
+    "id": 101000142000080012,
+    "value": "This can't be happening!"
+  },
+  {
+    "id": 101000142000080013,
+    "value": "Land! Come on, land!"
+  },
+  {
+    "id": 101000142000080014,
+    "value": "Funnels!"
+  },
+  {
+    "id": 101000142000080015,
+    "value": "Sic 'em, Fangs!"
+  },
+  {
+    "id": 101000142000080016,
+    "value": "Trans-Am!"
+  },
+  {
+    "id": 101000142000080017,
+    "value": "I'll settle this with a single volley!"
+  },
+  {
+    "id": 101000142000080018,
+    "value": "This fist of mine burns red!\nIts roar tells me to seize victory!"
+  },
+  {
+    "id": 101000142000080019,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000142000080020,
+    "value": "Heat End!"
+  },
+  {
+    "id": 101000142000080021,
+    "value": "I'll win, for Raraiya!"
+  },
+  {
+    "id": 101000142000080022,
+    "value": "I'll always be Raraiya's guardian angel!"
+  },
+  {
+    "id": 101000142000140001,
+    "value": "I'm a genius, I'm telling you!"
+  },
+  {
+    "id": 101000142000140002,
+    "value": "I'll keep them in check here!"
+  },
+  {
+    "id": 101000142000140003,
+    "value": "Float like a butterfly, sting like a bee!"
+  },
+  {
+    "id": 101000142000140004,
+    "value": "I'll teach you bastards a lesson!"
+  },
+  {
+    "id": 101000142000140005,
+    "value": "Let me show you the Montero's performance!"
+  },
+  {
+    "id": 101000142000140006,
+    "value": "Now this is how you throw a javelin!"
+  },
+  {
+    "id": 101000142000140007,
+    "value": "Meet the Jahannam, made in Ameria!"
+  },
+  {
+    "id": 101000142000140008,
+    "value": "Let's see how good Venus Globe performance is!"
+  },
+  {
+    "id": 101000142000140009,
+    "value": "Too slow!"
+  },
+  {
+    "id": 101000142000140010,
+    "value": "You want a fight?!"
+  },
+  {
+    "id": 101000142000140011,
+    "value": "You asked for it!"
+  },
+  {
+    "id": 101000142000140012,
+    "value": "Pests!"
+  },
+  {
+    "id": 101000142000140013,
+    "value": "WHAT?!"
+  },
+  {
+    "id": 101000142000140014,
+    "value": "Impossible!"
+  },
+  {
+    "id": 101000142000140015,
+    "value": "Guess I got a little careless."
+  },
+  {
+    "id": 101000142000140016,
+    "value": "I can't afford to go down! Not here, not now!"
+  },
+  {
+    "id": 101000142000140017,
+    "value": "They haven't made a weapon I can't handle!"
+  },
+  {
+    "id": 101000142000140018,
+    "value": "Let me show you my funnels!"
+  },
+  {
+    "id": 101000142000140019,
+    "value": "I'll show you how powerful Fangs are!"
+  },
+  {
+    "id": 101000142000140020,
+    "value": "Trans-Am!"
+  },
+  {
+    "id": 101000142000140021,
+    "value": "I can't miss... There!"
+  },
+  {
+    "id": 101000142000140022,
+    "value": "This fist of mine burns red!\nIts roar tells me to seize victory!"
+  },
+  {
+    "id": 101000142000140023,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000142000140024,
+    "value": "This calls for Heat End!"
+  },
+  {
+    "id": 101000142000140025,
+    "value": "Let's go! The victory will be ours!"
+  },
+  {
+    "id": 101000142000140026,
+    "value": "See?! I really am a genius!"
+  },
+  {
+    "id": 101000142000140027,
+    "value": "If I can just get the hang of this Dahack..."
+  },
+  {
+    "id": 101000142000140028,
+    "value": "A genius is a genius, right?"
+  },
+  {
+    "id": 101000142000150101,
+    "value": "That's what you get for taking your eyes off me!"
+  },
+  {
+    "id": 101000142000150102,
+    "value": "I'm not letting even one of you get past me!"
+  },
+  {
+    "id": 101000142000150103,
+    "value": "I've already found your weakness!"
+  },
+  {
+    "id": 101000142000150104,
+    "value": "I'll show you just how good I am!"
+  },
+  {
+    "id": 101000142000150105,
+    "value": "I guess the Hecate's up to the job!"
+  },
+  {
+    "id": 101000142000150106,
+    "value": "Let's go, Trinity!"
+  },
+  {
+    "id": 101000142000150107,
+    "value": "You sure got some nerve!"
+  },
+  {
+    "id": 101000142000150108,
+    "value": "Down you go!"
+  },
+  {
+    "id": 101000142000150109,
+    "value": "Wretched pests!"
+  },
+  {
+    "id": 101000142000150110,
+    "value": "Ahahah!"
+  },
+  {
+    "id": 101000142000150111,
+    "value": "Rgh!"
+  },
+  {
+    "id": 101000142000150112,
+    "value": "That was a mistake!"
+  },
+  {
+    "id": 101000142000150113,
+    "value": "I left myself open!"
+  },
+  {
+    "id": 101000142000150114,
+    "value": "I-I was too reckless!"
+  },
+  {
+    "id": 101000142000150115,
+    "value": "I'll take you all down!"
+  },
+  {
+    "id": 101000142000150116,
+    "value": "Funnels! Stop them!"
+  },
+  {
+    "id": 101000142000150117,
+    "value": "Fangs, there!"
+  },
+  {
+    "id": 101000142000150118,
+    "value": "Trans-Am!"
+  },
+  {
+    "id": 101000142000150119,
+    "value": "Just take a hike!!!"
+  },
+  {
+    "id": 101000142000150120,
+    "value": "This fist of mine burns red!\nIts roar tells me to seize victory!"
+  },
+  {
+    "id": 101000142000150121,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000142000150122,
+    "value": "Heat End!"
+  },
+  {
+    "id": 101000142000150123,
+    "value": "Only an insect would fly into a flame!"
+  },
+  {
+    "id": 101000142000150124,
+    "value": "I cleared the obstacles in our way, Klim!"
+  },
+  {
+    "id": 101000142000190001,
+    "value": "Just one more push and we've got them!"
+  },
+  {
+    "id": 101000142000190002,
+    "value": "There's my opening!"
+  },
+  {
+    "id": 101000142000190003,
+    "value": "Do you really think you can escape me?!"
+  },
+  {
+    "id": 101000142000190004,
+    "value": "I'll take all of you down together!"
+  },
+  {
+    "id": 101000142000190005,
+    "value": "You can't beat the Elf Bullock's moves..."
+  },
+  {
+    "id": 101000142000190006,
+    "value": "This is when the Mack Knife's performance shines!"
+  },
+  {
+    "id": 101000142000190007,
+    "value": "Murderer... You can die!"
+  },
+  {
+    "id": 101000142000190008,
+    "value": "There, huh!"
+  },
+  {
+    "id": 101000142000190009,
+    "value": "Too easy!"
+  },
+  {
+    "id": 101000142000190010,
+    "value": "Out of my sight!"
+  },
+  {
+    "id": 101000142000190011,
+    "value": "Amateur!"
+  },
+  {
+    "id": 101000142000190012,
+    "value": "Murderer!"
+  },
+  {
+    "id": 101000142000190013,
+    "value": "Not yet!"
+  },
+  {
+    "id": 101000142000190014,
+    "value": "Don't mess with me!"
+  },
+  {
+    "id": 101000142000190015,
+    "value": "My system's down, but it's not out!"
+  },
+  {
+    "id": 101000142000190016,
+    "value": "Guess I'm licked... Retreating."
+  },
+  {
+    "id": 101000142000190017,
+    "value": "There! Disappear!"
+  },
+  {
+    "id": 101000142000190018,
+    "value": "Funnels! Hit my enemies!"
+  },
+  {
+    "id": 101000142000190019,
+    "value": "End this! Fangs!"
+  },
+  {
+    "id": 101000142000190020,
+    "value": "Trans-Am!"
+  },
+  {
+    "id": 101000142000190021,
+    "value": "Just try and dodge this attack!"
+  },
+  {
+    "id": 101000142000190022,
+    "value": "This Kuntala blood of mine is roaring\nfor me to destroy you!"
+  },
+  {
+    "id": 101000142000190023,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000142000190024,
+    "value": "Burn to ashes!!!"
+  },
+  {
+    "id": 101000142000190025,
+    "value": "On my honor as a Kuntala!"
+  },
+  {
+    "id": 101000142000190026,
+    "value": "I have a mission I must see through to the end!"
+  },
+  {
+    "id": 101000142000190027,
+    "value": "This Beam Ring is laser-guided!"
+  },
+  {
+    "id": 101000142000190028,
+    "value": "This is simply how I do things!"
+  },
+  {
+    "id": 101000142000190029,
+    "value": "Go! Beam Saver!"
+  },
+  {
+    "id": 101000142000190030,
+    "value": "How could they let someone as pathetic as you on the killing fields?"
+  },
+  {
+    "id": 101000142000190031,
+    "value": "You're using forbidden tech, just the same as I am!"
+  },
+  {
+    "id": 101000142000190032,
+    "value": "Nothing would shame me more as a Kuntala than for you to live!"
+  },
+  {
+    "id": 101000142000190033,
+    "value": "If you're in the way, I'm afraid I'll need you to die!"
+  },
+  {
+    "id": 101000142000190034,
+    "value": "Show them what you can do, G-Self!"
+  },
+  {
+    "id": 101000142000190035,
+    "value": "Gwah!"
+  },
+  {
+    "id": 101000142000190036,
+    "value": "HAHAHAHA!"
+  },
+  {
+    "id": 101000142000190037,
+    "value": "There!"
+  },
+  {
+    "id": 101000142000190038,
+    "value": "Tremble with fear! Then run, coward!"
+  },
+  {
+    "id": 101000142000190039,
+    "value": "You dare to strike me!?"
+  },
+  {
+    "id": 101000142000190040,
+    "value": "Nrrgh..."
+  },
+  {
+    "id": 101000142000190041,
+    "value": "What is the meaning of this!?"
+  },
+  {
+    "id": 101000142000190042,
+    "value": "Curse your damned impertinence!"
+  },
+  {
+    "id": 101000142000190043,
+    "value": "Utterly mortifying... Utterly insulting...\nHow could this happen to me!?"
+  },
+  {
+    "id": 101000142000190044,
+    "value": "Time to bring this Psycho weapon to bear!"
+  },
+  {
+    "id": 101000142000190045,
+    "value": "EEERUPTING! BURNING! FINGER!"
+  },
+  {
+    "id": 101000142000190046,
+    "value": "Say your farewells to this world!"
+  },
+  {
+    "id": 101000142000190047,
+    "value": "I will not fall! For the glory of all Kuntala!"
+  },
+  {
+    "id": 101000142000190048,
+    "value": "Let the fire within burn... Trans-Am!"
+  },
+  {
+    "id": 101000142000190049,
+    "value": "Are you joking!?"
+  },
+  {
+    "id": 101000142000190050,
+    "value": "This is what really makes this machine special!"
+  },
+  {
+    "id": 101000142000190051,
+    "value": "You just breathed your last!"
+  },
+  {
+    "id": 101000142000190201,
+    "value": "It's time I showed you who's number one!"
+  },
+  {
+    "id": 101000142000190202,
+    "value": "No one looks down on me!"
+  },
+  {
+    "id": 101000142000190203,
+    "value": "I hope it's just like they taught us..."
+  },
+  {
+    "id": 101000142000190204,
+    "value": "Just stay cool! You've got this!"
+  },
+  {
+    "id": 101000142000190205,
+    "value": "Let's see you keep up with the Elf Bullock!"
+  },
+  {
+    "id": 101000142000190206,
+    "value": "I'll take you down with the Mack Knife!"
+  },
+  {
+    "id": 101000142000190207,
+    "value": "There!"
+  },
+  {
+    "id": 101000142000190208,
+    "value": "A hit!"
+  },
+  {
+    "id": 101000142000190209,
+    "value": "You're not getting away!"
+  },
+  {
+    "id": 101000142000190210,
+    "value": "Go down!"
+  },
+  {
+    "id": 101000142000190211,
+    "value": "Agh!"
+  },
+  {
+    "id": 101000142000190212,
+    "value": "Dammit!"
+  },
+  {
+    "id": 101000142000190213,
+    "value": "Not like this!"
+  },
+  {
+    "id": 101000142000190214,
+    "value": "I'm not ready to die now!"
+  },
+  {
+    "id": 101000142000190215,
+    "value": "Aha! Now I've got you!"
+  },
+  {
+    "id": 101000142000190216,
+    "value": "Funnels! Don't miss!"
+  },
+  {
+    "id": 101000142000190217,
+    "value": "I'll rip my way through with Fangs!"
+  },
+  {
+    "id": 101000142000190218,
+    "value": "Trans-Am!"
+  },
+  {
+    "id": 101000142000190219,
+    "value": "Go! Send them running!"
+  },
+  {
+    "id": 101000142000190220,
+    "value": "This fist of mine burns red!\nIts roar tells me to seize victory!"
+  },
+  {
+    "id": 101000142000190221,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000142000190222,
+    "value": "Heat End!"
+  },
+  {
+    "id": 101000142000190223,
+    "value": "It's a fight! A real one!"
+  },
+  {
+    "id": 101000142000190224,
+    "value": "I can't let that grade skipper keep showing me up."
+  },
+  {
+    "id": 101000142000190225,
+    "value": "Guardian Angel of Kaba...give me strength!"
+  },
+  {
+    "id": 101000142000190226,
+    "value": "As a Kuntala, I can't afford to lose!"
+  },
+  {
+    "id": 101000142000200201,
+    "value": "I didn't practice that hard for nothing!"
+  },
+  {
+    "id": 101000142000200202,
+    "value": "Luin is counting on me!"
+  },
+  {
+    "id": 101000142000200203,
+    "value": "I'm not about to lose either!"
+  },
+  {
+    "id": 101000142000200204,
+    "value": "Move it or I'll shoot you down!"
+  },
+  {
+    "id": 101000142000200205,
+    "value": "With the G-Rach, I can win this!"
+  },
+  {
+    "id": 101000142000200206,
+    "value": "There!"
+  },
+  {
+    "id": 101000142000200207,
+    "value": "Here I come!"
+  },
+  {
+    "id": 101000142000200208,
+    "value": "Out of my way!"
+  },
+  {
+    "id": 101000142000200209,
+    "value": "You're toast!"
+  },
+  {
+    "id": 101000142000200210,
+    "value": "I messed up!"
+  },
+  {
+    "id": 101000142000200211,
+    "value": "Unghhh..."
+  },
+  {
+    "id": 101000142000200212,
+    "value": "I gotta step up fast!"
+  },
+  {
+    "id": 101000142000200213,
+    "value": "Luin! I'm so sorry!"
+  },
+  {
+    "id": 101000142000200214,
+    "value": "I know where the enemy's at!"
+  },
+  {
+    "id": 101000142000200215,
+    "value": "Funnels! Come on!"
+  },
+  {
+    "id": 101000142000200216,
+    "value": "Now, Fangs!"
+  },
+  {
+    "id": 101000142000200217,
+    "value": "Trans-Am should do it!"
+  },
+  {
+    "id": 101000142000200218,
+    "value": "No way this'll miss!"
+  },
+  {
+    "id": 101000142000200219,
+    "value": "This fist of mine burns red!\nIts roar tells me to defeat Luin's enemies!"
+  },
+  {
+    "id": 101000142000200220,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000142000200221,
+    "value": "I'll defeat Luin's enemies!"
+  },
+  {
+    "id": 101000142000200222,
+    "value": "Do Luin a favor and beat it!"
+  },
+  {
+    "id": 101000142000200223,
+    "value": "Hey, I did it! Ahahah, all right!"
+  },
+  {
+    "id": 101000142000210201,
+    "value": "Let's go! Now watch this!"
+  },
+  {
+    "id": 101000142000210202,
+    "value": "I'll take 'em out, just as planned!"
+  },
+  {
+    "id": 101000142000210203,
+    "value": "If you want to get shot down that bad, then fine!"
+  },
+  {
+    "id": 101000142000210204,
+    "value": "That'll teach you to keep your guard up!"
+  },
+  {
+    "id": 101000142000210205,
+    "value": "Let's see how good Towasanga mobile suits are!"
+  },
+  {
+    "id": 101000142000210206,
+    "value": "Yggdrasill, tell me my fortune!"
+  },
+  {
+    "id": 101000142000210207,
+    "value": "Don't you mess with me!"
+  },
+  {
+    "id": 101000142000210208,
+    "value": "Hyah!"
+  },
+  {
+    "id": 101000142000210209,
+    "value": "Moron!"
+  },
+  {
+    "id": 101000142000210210,
+    "value": "Too slow!"
+  },
+  {
+    "id": 101000142000210211,
+    "value": "Murderer!"
+  },
+  {
+    "id": 101000142000210212,
+    "value": "What the—?!"
+  },
+  {
+    "id": 101000142000210213,
+    "value": "Argh!"
+  },
+  {
+    "id": 101000142000210214,
+    "value": "Did I slip up, or are they just that good?!"
+  },
+  {
+    "id": 101000142000210215,
+    "value": "I'm out of here!"
+  },
+  {
+    "id": 101000142000210216,
+    "value": "I can see everything!"
+  },
+  {
+    "id": 101000142000210217,
+    "value": "Four-Armed Unification Attack!"
+  },
+  {
+    "id": 101000142000210218,
+    "value": "Tender Beam, fire!"
+  },
+  {
+    "id": 101000142000210219,
+    "value": "Funnels, hit them!"
+  },
+  {
+    "id": 101000142000210220,
+    "value": "Destroy them, Fangs!"
+  },
+  {
+    "id": 101000142000210221,
+    "value": "Trans-Am!"
+  },
+  {
+    "id": 101000142000210222,
+    "value": "I said you're not getting way!"
+  },
+  {
+    "id": 101000142000210223,
+    "value": "This fist of mine burns red!\nIts roar tells me to seize victory!"
+  },
+  {
+    "id": 101000142000210224,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000142000210225,
+    "value": "Heat End!"
+  },
+  {
+    "id": 101000142000210226,
+    "value": "When you challenge me, this is what you get!"
+  },
+  {
+    "id": 101000142000210227,
+    "value": "I'm flawless as a pilot!"
+  },
+  {
+    "id": 101000142000220101,
+    "value": "If you don't want to get shot down, surrender!"
+  },
+  {
+    "id": 101000142000220102,
+    "value": "Do you realize how many of us you've killed?!"
+  },
+  {
+    "id": 101000142000220103,
+    "value": "Resist and I'll take you down!"
+  },
+  {
+    "id": 101000142000220104,
+    "value": "No mercy for the enemy!"
+  },
+  {
+    "id": 101000142000220105,
+    "value": "You're mine!"
+  },
+  {
+    "id": 101000142000220106,
+    "value": "Take this!"
+  },
+  {
+    "id": 101000142000220107,
+    "value": "Drop dead!"
+  },
+  {
+    "id": 101000142000220108,
+    "value": "Nuisance!"
+  },
+  {
+    "id": 101000142000220109,
+    "value": "Rgh!"
+  },
+  {
+    "id": 101000142000220110,
+    "value": "Bastard!"
+  },
+  {
+    "id": 101000142000220111,
+    "value": "Wh-What in the hell?!"
+  },
+  {
+    "id": 101000142000220112,
+    "value": "I didn't think I'd get shot down in this battle!"
+  },
+  {
+    "id": 101000142000220113,
+    "value": "I won't miss a single shot!"
+  },
+  {
+    "id": 101000142000220114,
+    "value": "Funnels, take them down!"
+  },
+  {
+    "id": 101000142000220115,
+    "value": "Fangs, crush the enemy!"
+  },
+  {
+    "id": 101000142000220116,
+    "value": "Trans-Am!"
+  },
+  {
+    "id": 101000142000220117,
+    "value": "You've got a lot to learn!"
+  },
+  {
+    "id": 101000142000220118,
+    "value": "This fist of mine burns red!\nIts roar tells me to seize victory!"
+  },
+  {
+    "id": 101000142000220119,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000142000220120,
+    "value": "Heat End!"
+  },
+  {
+    "id": 101000142000220121,
+    "value": "Come on, I'll teach you how to fight!"
+  },
+  {
+    "id": 101000142000220122,
+    "value": "I hope you're taking notes."
+  },
+  {
+    "id": 101000142000230001,
+    "value": "Do I look like a pushover to you?!"
+  },
+  {
+    "id": 101000142000230002,
+    "value": "Stay out of this, you bastard!"
+  },
+  {
+    "id": 101000142000230003,
+    "value": "Finally, a machine after my own heart!"
+  },
+  {
+    "id": 101000142000230004,
+    "value": "I like it! Let's show them, huh?!"
+  },
+  {
+    "id": 101000142000230005,
+    "value": "Idiot!"
+  },
+  {
+    "id": 101000142000230006,
+    "value": "Eat this!"
+  },
+  {
+    "id": 101000142000230007,
+    "value": "Why you little—!"
+  },
+  {
+    "id": 101000142000230008,
+    "value": "Die!"
+  },
+  {
+    "id": 101000142000230009,
+    "value": "What?!"
+  },
+  {
+    "id": 101000142000230010,
+    "value": "Grah!"
+  },
+  {
+    "id": 101000142000230011,
+    "value": "Wh-What the hell happened?!"
+  },
+  {
+    "id": 101000142000230012,
+    "value": "I-I'm going down!!!"
+  },
+  {
+    "id": 101000142000230013,
+    "value": "Like hell I'll miss!"
+  },
+  {
+    "id": 101000142000230014,
+    "value": "Funnels, crush them!"
+  },
+  {
+    "id": 101000142000230015,
+    "value": "Fangs, fly!"
+  },
+  {
+    "id": 101000142000230016,
+    "value": "This calls for TRANS-AM!"
+  },
+  {
+    "id": 101000142000230017,
+    "value": "Do me a favor and go down, will ya?!"
+  },
+  {
+    "id": 101000142000230018,
+    "value": "This fist of mine burns red!\nIts roar tells me to seize victory!"
+  },
+  {
+    "id": 101000142000230019,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000142000230020,
+    "value": "I'm a threat in close combat too!"
+  },
+  {
+    "id": 101000142000230021,
+    "value": "Time to show them what the Capital Army can do!"
+  },
+  {
+    "id": 101000142000230022,
+    "value": "You should've just stayed out of this!"
+  },
+  {
+    "id": 101000142000260001,
+    "value": "Who are you to try and resist me?!"
+  },
+  {
+    "id": 101000142000260002,
+    "value": "Who the hell is this?!"
+  },
+  {
+    "id": 101000142000260003,
+    "value": "I'll get closer and end this in one hit!"
+  },
+  {
+    "id": 101000142000260004,
+    "value": "If you bastards won't stop, I'll make you!"
+  },
+  {
+    "id": 101000142000260005,
+    "value": "If I just push the Gaitrash to the max..."
+  },
+  {
+    "id": 101000142000260006,
+    "value": "Damn you!"
+  },
+  {
+    "id": 101000142000260007,
+    "value": "It's over!"
+  },
+  {
+    "id": 101000142000260008,
+    "value": "You're finished!"
+  },
+  {
+    "id": 101000142000260009,
+    "value": "Eat this!"
+  },
+  {
+    "id": 101000142000260010,
+    "value": "I've been targeted?!"
+  },
+  {
+    "id": 101000142000260011,
+    "value": "Screw this!"
+  },
+  {
+    "id": 101000142000260012,
+    "value": "D-Don't think you've won!"
+  },
+  {
+    "id": 101000142000260013,
+    "value": "Mashner, HELP!"
+  },
+  {
+    "id": 101000142000260014,
+    "value": "You won't get away again!"
+  },
+  {
+    "id": 101000142000260015,
+    "value": "You're no match for Funnels!"
+  },
+  {
+    "id": 101000142000260016,
+    "value": "Fangs! Teach them a lesson!"
+  },
+  {
+    "id": 101000142000260017,
+    "value": "This calls for Trans-Am!"
+  },
+  {
+    "id": 101000142000260018,
+    "value": "Now this is how it's done!"
+  },
+  {
+    "id": 101000142000260019,
+    "value": "This fist of mine burns red!\nIts roar tells me to seize victory!"
+  },
+  {
+    "id": 101000142000260020,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000142000260021,
+    "value": "Heat End!"
+  },
+  {
+    "id": 101000142000260022,
+    "value": "It's a difference in mobile suit power!"
+  },
+  {
+    "id": 101000142000260023,
+    "value": "Mashner! Did you see that?!"
+  },
+  {
+    "id": 101000142000370001,
+    "value": "I'll just kill those vermin!"
+  },
+  {
+    "id": 101000142000370002,
+    "value": "I'll take your mobile suit and examine it myself!"
+  },
+  {
+    "id": 101000142000370003,
+    "value": "Behold the G-IT Laboratory's technical prowess!"
+  },
+  {
+    "id": 101000142000370004,
+    "value": "I'll clear a path!"
+  },
+  {
+    "id": 101000142000370005,
+    "value": "Let me show you the Gaeon's full loadout!"
+  },
+  {
+    "id": 101000142000370006,
+    "value": "Just watch me roast the pilot alive!"
+  },
+  {
+    "id": 101000142000370007,
+    "value": "There!"
+  },
+  {
+    "id": 101000142000370008,
+    "value": "You're pathetic!"
+  },
+  {
+    "id": 101000142000370009,
+    "value": "It's over!"
+  },
+  {
+    "id": 101000142000370010,
+    "value": "This'll do it!"
+  },
+  {
+    "id": 101000142000370011,
+    "value": "What?!"
+  },
+  {
+    "id": 101000142000370012,
+    "value": "Argh!"
+  },
+  {
+    "id": 101000142000370013,
+    "value": "Tch, a system malfunction?!"
+  },
+  {
+    "id": 101000142000370014,
+    "value": "The Reconguista is...in your hands now..."
+  },
+  {
+    "id": 101000142000370015,
+    "value": "I've got my eyes on you! Targeted and firing!"
+  },
+  {
+    "id": 101000142000370016,
+    "value": "Funnels, go!"
+  },
+  {
+    "id": 101000142000370017,
+    "value": "Punish them, Fangs!"
+  },
+  {
+    "id": 101000142000370018,
+    "value": "Trans-Am!"
+  },
+  {
+    "id": 101000142000370019,
+    "value": "You can run but you can't hide!"
+  },
+  {
+    "id": 101000142000370020,
+    "value": "This fist of mine is roaring for me to\nfulfill the dream of Reconguista!"
+  },
+  {
+    "id": 101000142000370021,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000142000370022,
+    "value": "Heat End!"
+  },
+  {
+    "id": 101000142000370023,
+    "value": "I'll show you how you need to fight for the world!"
+  },
+  {
+    "id": 101000142000370024,
+    "value": "I won't lose—not with Reconguista on the line!"
+  },
+  {
+    "id": 101000142000380001,
+    "value": "I won't show any mercy to anyone in our way!"
+  },
+  {
+    "id": 101000142000380002,
+    "value": "Grovel before Venus Globe's technology!"
+  },
+  {
+    "id": 101000142000380003,
+    "value": "Show them...what you're made of!"
+  },
+  {
+    "id": 101000142000380004,
+    "value": "Try to block Reconguista and I'll take you down!"
+  },
+  {
+    "id": 101000142000380005,
+    "value": "The Grod was designed to take out mobile suits!"
+  },
+  {
+    "id": 101000142000380006,
+    "value": "The Mazraster can handle this!"
+  },
+  {
+    "id": 101000142000380007,
+    "value": "You brat!"
+  },
+  {
+    "id": 101000142000380008,
+    "value": "I'll stop you here!"
+  },
+  {
+    "id": 101000142000380009,
+    "value": "Hah!"
+  },
+  {
+    "id": 101000142000380010,
+    "value": "Out of the way!"
+  },
+  {
+    "id": 101000142000380011,
+    "value": "Rgh!"
+  },
+  {
+    "id": 101000142000380012,
+    "value": "Dammit!"
+  },
+  {
+    "id": 101000142000380013,
+    "value": "What did I hesitate for?!"
+  },
+  {
+    "id": 101000142000380014,
+    "value": "Did I...lose?"
+  },
+  {
+    "id": 101000142000380015,
+    "value": "The enemy's over there!"
+  },
+  {
+    "id": 101000142000380016,
+    "value": "See if you can dodge this! Funnels!"
+  },
+  {
+    "id": 101000142000380017,
+    "value": "End this! Fangs!"
+  },
+  {
+    "id": 101000142000380018,
+    "value": "Trans-Am!"
+  },
+  {
+    "id": 101000142000380019,
+    "value": "Now to put an end to this!"
+  },
+  {
+    "id": 101000142000380020,
+    "value": "This fist of mine burns red!\nIts roar tells me to seize victory!"
+  },
+  {
+    "id": 101000142000380021,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000142000380022,
+    "value": "Heat End!"
+  },
+  {
+    "id": 101000142000380023,
+    "value": "The dream I shared with Commander Kia awaits!"
+  },
+  {
+    "id": 101000142000380024,
+    "value": "I'll clear the path for Reconguista!"
+  },
+  {
+    "id": 101000142000390001,
+    "value": "I can read your every move! Now to cut you in two!"
+  },
+  {
+    "id": 101000142000390002,
+    "value": "I'll hack, slash, and cut you down!"
+  },
+  {
+    "id": 101000142000390003,
+    "value": "Go on, stop me if you can!"
+  },
+  {
+    "id": 101000142000390004,
+    "value": "Your bluster won't work on me!"
+  },
+  {
+    "id": 101000142000390005,
+    "value": "Leave this to the Gastima!"
+  },
+  {
+    "id": 101000142000390006,
+    "value": "Get out of the way!"
+  },
+  {
+    "id": 101000142000390007,
+    "value": "I'll take out the enemy!"
+  },
+  {
+    "id": 101000142000390008,
+    "value": "Hmph!"
+  },
+  {
+    "id": 101000142000390009,
+    "value": "You're open!"
+  },
+  {
+    "id": 101000142000390010,
+    "value": "Gngh!"
+  },
+  {
+    "id": 101000142000390011,
+    "value": "What?!"
+  },
+  {
+    "id": 101000142000390012,
+    "value": "This is bad... We're getting pushed back..."
+  },
+  {
+    "id": 101000142000390013,
+    "value": "Commander Kia!!!"
+  },
+  {
+    "id": 101000142000390014,
+    "value": "You're wide open!"
+  },
+  {
+    "id": 101000142000390015,
+    "value": "C'mon, Funnels!"
+  },
+  {
+    "id": 101000142000390016,
+    "value": "This calls for Fangs!"
+  },
+  {
+    "id": 101000142000390017,
+    "value": "Trans-Am!"
+  },
+  {
+    "id": 101000142000390018,
+    "value": "I'll end it with this!"
+  },
+  {
+    "id": 101000142000390019,
+    "value": "This fist of mine burns red!\nIts roar tells me to seize victory!"
+  },
+  {
+    "id": 101000142000390020,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000142000390021,
+    "value": "Heat End!"
+  },
+  {
+    "id": 101000142000390022,
+    "value": "G-IT Corps technology is constantly evolving!"
+  },
+  {
+    "id": 101000142000390023,
+    "value": "The G-IT Corps stands as one!"
+  },
+  {
+    "id": 101000142000400001,
+    "value": "I'll show you how a G-IT Corps suit performs."
+  },
+  {
+    "id": 101000142000400002,
+    "value": "You're going to take me on in a toy like that?"
+  },
+  {
+    "id": 101000142000400003,
+    "value": "You're way out of your league!"
+  },
+  {
+    "id": 101000142000400004,
+    "value": "Ugh, stop getting in our way."
+  },
+  {
+    "id": 101000142000400005,
+    "value": "The Z'Goggy isn't just for show!"
+  },
+  {
+    "id": 101000142000400006,
+    "value": "I'll stop you!"
+  },
+  {
+    "id": 101000142000400007,
+    "value": "Got you!"
+  },
+  {
+    "id": 101000142000400008,
+    "value": "Move it!"
+  },
+  {
+    "id": 101000142000400009,
+    "value": "Not cute at all."
+  },
+  {
+    "id": 101000142000400010,
+    "value": "What?!"
+  },
+  {
+    "id": 101000142000400011,
+    "value": "That hurts!"
+  },
+  {
+    "id": 101000142000400012,
+    "value": "Now I'm getting mad!"
+  },
+  {
+    "id": 101000142000400013,
+    "value": "I can't keep up with combat fanatics!"
+  },
+  {
+    "id": 101000142000400014,
+    "value": "Eheheh, I see you!"
+  },
+  {
+    "id": 101000142000400015,
+    "value": "Funnels!"
+  },
+  {
+    "id": 101000142000400016,
+    "value": "Fangs! Chew them up!"
+  },
+  {
+    "id": 101000142000400017,
+    "value": "Trans-Am!"
+  },
+  {
+    "id": 101000142000400018,
+    "value": "That'll teach you!"
+  },
+  {
+    "id": 101000142000400019,
+    "value": "This fist of mine burns red!\nIts roar tells me to seize victory!"
+  },
+  {
+    "id": 101000142000400020,
+    "value": "Erupting! Burning Finger!"
+  },
+  {
+    "id": 101000142000400021,
+    "value": "Heat End!"
+  },
+  {
+    "id": 101000142000400022,
+    "value": "If you mean to stand in the way of our dream..."
+  },
+  {
+    "id": 101000142000400023,
+    "value": "The G-IT Corps doesn't know the meaning of defeat!"
   },
   {
     "id": 101000143000010001,
@@ -42058,6 +44466,14 @@
   {
     "id": 101500001336000500,
     "value": "Sol Lyne Lange"
+  },
+  {
+    "id": 101500001420000300,
+    "value": "Noredo Nug"
+  },
+  {
+    "id": 101500001420000503,
+    "value": "Raraiya Akuparl"
   },
   {
     "id": 101500002144000400,

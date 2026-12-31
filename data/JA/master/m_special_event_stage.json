@@ -250,5 +250,47 @@
     "ConsumeSpecialEventStageTicketAmount": 0,
     "DisplayScheduleId": 0,
     "DisplayIfHasTicket": false
+  },
+  {
+    "Id": 99000120,
+    "SpecialEventGroupId": 220015,
+    "StageId": 99000120,
+    "Priority": 1,
+    "StageNameLanguageId": 130100000099000120,
+    "ThumbnailResourceId": "sp_stage_event_thum_99000120",
+    "DescriptionLanguageId": 310200000099000120,
+    "HomeBannerResourceId": "sp_stage_event_home_banner_99000120",
+    "ConsumeSpecialEventStageTicketId": 0,
+    "ConsumeSpecialEventStageTicketAmount": 0,
+    "DisplayScheduleId": 0,
+    "DisplayIfHasTicket": false
+  },
+  {
+    "Id": 99000121,
+    "SpecialEventGroupId": 220015,
+    "StageId": 99000121,
+    "Priority": 2,
+    "StageNameLanguageId": 130100000099000121,
+    "ThumbnailResourceId": "sp_stage_event_thum_99000121",
+    "DescriptionLanguageId": 310200000099000121,
+    "HomeBannerResourceId": "sp_stage_event_home_banner_99000120",
+    "ConsumeSpecialEventStageTicketId": 0,
+    "ConsumeSpecialEventStageTicketAmount": 0,
+    "DisplayScheduleId": 0,
+    "DisplayIfHasTicket": false
+  },
+  {
+    "Id": 99000122,
+    "SpecialEventGroupId": 220015,
+    "StageId": 99000122,
+    "Priority": 3,
+    "StageNameLanguageId": 130100000099000122,
+    "ThumbnailResourceId": "sp_stage_event_thum_99000122",
+    "DescriptionLanguageId": 310200000099000122,
+    "HomeBannerResourceId": "sp_stage_event_home_banner_99000120",
+    "ConsumeSpecialEventStageTicketId": 0,
+    "ConsumeSpecialEventStageTicketAmount": 0,
+    "DisplayScheduleId": 0,
+    "DisplayIfHasTicket": false
   }
 ]

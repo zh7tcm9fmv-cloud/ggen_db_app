@@ -1,0 +1,14 @@
+[
+  {
+    "StageId": 99000103,
+    "SpecialEventStageFirstTimeRewardGroupId": 99000120,
+    "FirstTimeRewardSetId": 20990001200000,
+    "ExperiencedFirstClearRewardSetId": 20990001200001
+  },
+  {
+    "StageId": 99000120,
+    "SpecialEventStageFirstTimeRewardGroupId": 99000120,
+    "FirstTimeRewardSetId": 20990001200000,
+    "ExperiencedFirstClearRewardSetId": 20990001200001
+  }
+]

@@ -1128,6 +1128,46 @@
     "value": "Boost Range (Range) LV 3"
   },
   {
+    "id": 141300000430320101,
+    "value": "Melee Boost LV 1"
+  },
+  {
+    "id": 141300000430320102,
+    "value": "Save EN LV 1"
+  },
+  {
+    "id": 141300000430320201,
+    "value": "Melee Boost LV 2"
+  },
+  {
+    "id": 141300000430320202,
+    "value": "Save EN LV 2"
+  },
+  {
+    "id": 141300000430320301,
+    "value": "Melee Boost LV 3"
+  },
+  {
+    "id": 141300000430320302,
+    "value": "Save EN LV 3"
+  },
+  {
+    "id": 141300000430320401,
+    "value": "Melee Boost LV 4"
+  },
+  {
+    "id": 141300000430320402,
+    "value": "Save EN LV 4"
+  },
+  {
+    "id": 141300000430320501,
+    "value": "Melee Boost LV 5"
+  },
+  {
+    "id": 141300000430320502,
+    "value": "Save EN LV 5"
+  },
+  {
     "id": 141400000270130101,
     "value": "Increase Accuracy by 15% (1 turn(s))."
   },
@@ -1230,5 +1270,45 @@
   {
     "id": 141400000410300301,
     "value": "Increase max range of weapons of allies within range by 3 (1 time(s))."
+  },
+  {
+    "id": 141400000430320101,
+    "value": "Increase Melee by 5% (1 turn(s))."
+  },
+  {
+    "id": 141400000430320102,
+    "value": "Reduce weapons EN consumption by 5% (1 turn(s))."
+  },
+  {
+    "id": 141400000430320201,
+    "value": "Increase Melee by 10% (1 turn(s))."
+  },
+  {
+    "id": 141400000430320202,
+    "value": "Reduce weapons EN consumption by 10% (1 turn(s))."
+  },
+  {
+    "id": 141400000430320301,
+    "value": "Increase Melee by 15% (1 turn(s))."
+  },
+  {
+    "id": 141400000430320302,
+    "value": "Reduce weapons EN consumption by 15% (1 turn(s))."
+  },
+  {
+    "id": 141400000430320401,
+    "value": "Increase Melee by 20% (1 turn(s))."
+  },
+  {
+    "id": 141400000430320402,
+    "value": "Reduce weapons EN consumption by 20% (1 turn(s))."
+  },
+  {
+    "id": 141400000430320501,
+    "value": "Increase Melee by 25% (1 turn(s))."
+  },
+  {
+    "id": 141400000430320502,
+    "value": "Reduce weapons EN consumption by 25% (1 turn(s))."
   }
 ]

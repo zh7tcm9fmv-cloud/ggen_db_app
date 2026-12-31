@@ -2688,6 +2688,174 @@
     "value": "6: Development Requests"
   },
   {
+    "id": 100901142000010401,
+    "value": "1: Squad Enhancements"
+  },
+  {
+    "id": 100901142000010402,
+    "value": "1: Mobile Suit Delivery"
+  },
+  {
+    "id": 100901142000010403,
+    "value": "2: Squad Enhancements"
+  },
+  {
+    "id": 100901142000010404,
+    "value": "2: Mobile Suit Delivery"
+  },
+  {
+    "id": 100901142000010405,
+    "value": "3: Squad Enhancements"
+  },
+  {
+    "id": 100901142000010406,
+    "value": "3: Mobile Suit Delivery"
+  },
+  {
+    "id": 100901142000010407,
+    "value": "4: Squad Enhancements"
+  },
+  {
+    "id": 100901142000010408,
+    "value": "4: Mobile Suit Delivery"
+  },
+  {
+    "id": 100901142000010409,
+    "value": "5: Squad Enhancements"
+  },
+  {
+    "id": 100901142000010410,
+    "value": "5: Mobile Suit Delivery"
+  },
+  {
+    "id": 100901142000010411,
+    "value": "6: Squad Enhancements"
+  },
+  {
+    "id": 100901142000010412,
+    "value": "6: Mobile Suit Delivery"
+  },
+  {
+    "id": 100901142000010413,
+    "value": "6: Raise Funds"
+  },
+  {
+    "id": 100901142000010414,
+    "value": "6: Development Requests"
+  },
+  {
+    "id": 100901142000020001,
+    "value": "1: Sortie Requests"
+  },
+  {
+    "id": 100901142000020002,
+    "value": "1: Raise Funds"
+  },
+  {
+    "id": 100901142000020003,
+    "value": "2: Sortie Requests"
+  },
+  {
+    "id": 100901142000020004,
+    "value": "2: Raise Funds"
+  },
+  {
+    "id": 100901142000020005,
+    "value": "3: Sortie Requests"
+  },
+  {
+    "id": 100901142000020006,
+    "value": "3: Raise Funds"
+  },
+  {
+    "id": 100901142000020007,
+    "value": "4: Sortie Requests"
+  },
+  {
+    "id": 100901142000020008,
+    "value": "4: Raise Funds"
+  },
+  {
+    "id": 100901142000020009,
+    "value": "5: Sortie Requests"
+  },
+  {
+    "id": 100901142000020010,
+    "value": "5: Raise Funds"
+  },
+  {
+    "id": 100901142000020011,
+    "value": "6: Squad Enhancements"
+  },
+  {
+    "id": 100901142000020012,
+    "value": "6: Mobile Suit Delivery"
+  },
+  {
+    "id": 100901142000020013,
+    "value": "6: Raise Funds"
+  },
+  {
+    "id": 100901142000020014,
+    "value": "6: Development Requests"
+  },
+  {
+    "id": 100901142000190001,
+    "value": "1: Development Requests"
+  },
+  {
+    "id": 100901142000190002,
+    "value": "1: Mobile Suit Delivery"
+  },
+  {
+    "id": 100901142000190003,
+    "value": "2: Development Requests"
+  },
+  {
+    "id": 100901142000190004,
+    "value": "2: Mobile Suit Delivery"
+  },
+  {
+    "id": 100901142000190005,
+    "value": "3: Development Requests"
+  },
+  {
+    "id": 100901142000190006,
+    "value": "3: Mobile Suit Delivery"
+  },
+  {
+    "id": 100901142000190007,
+    "value": "4: Development Requests"
+  },
+  {
+    "id": 100901142000190008,
+    "value": "4: Mobile Suit Delivery"
+  },
+  {
+    "id": 100901142000190009,
+    "value": "5: Development Requests"
+  },
+  {
+    "id": 100901142000190010,
+    "value": "5: Mobile Suit Delivery"
+  },
+  {
+    "id": 100901142000190011,
+    "value": "6: Squad Enhancements"
+  },
+  {
+    "id": 100901142000190012,
+    "value": "6: Mobile Suit Delivery"
+  },
+  {
+    "id": 100901142000190013,
+    "value": "6: Raise Funds"
+  },
+  {
+    "id": 100901142000190014,
+    "value": "6: Development Requests"
+  },
+  {
     "id": 100901143000010001,
     "value": "1: Squad Enhancements"
   },
@@ -3982,6 +4150,66 @@
   {
     "id": 100902140000200205,
     "value": "5: Special Request from Asemu"
+  },
+  {
+    "id": 100902142000010401,
+    "value": "1: Special Request from Bellri"
+  },
+  {
+    "id": 100902142000010402,
+    "value": "2: Special Request from Bellri"
+  },
+  {
+    "id": 100902142000010403,
+    "value": "3: Special Request from Bellri"
+  },
+  {
+    "id": 100902142000010404,
+    "value": "4: Special Request from Bellri"
+  },
+  {
+    "id": 100902142000010405,
+    "value": "5: Special Request from Bellri"
+  },
+  {
+    "id": 100902142000020001,
+    "value": "1: Special Request from Aida"
+  },
+  {
+    "id": 100902142000020002,
+    "value": "2: Special Request from Aida"
+  },
+  {
+    "id": 100902142000020003,
+    "value": "3: Special Request from Aida"
+  },
+  {
+    "id": 100902142000020004,
+    "value": "4: Special Request from Aida"
+  },
+  {
+    "id": 100902142000020005,
+    "value": "5: Special Request from Aida"
+  },
+  {
+    "id": 100902142000190001,
+    "value": "1: Special Request from Mask"
+  },
+  {
+    "id": 100902142000190002,
+    "value": "2: Special Request from Mask"
+  },
+  {
+    "id": 100902142000190003,
+    "value": "3: Special Request from Mask"
+  },
+  {
+    "id": 100902142000190004,
+    "value": "4: Special Request from Mask"
+  },
+  {
+    "id": 100902142000190005,
+    "value": "5: Special Request from Mask"
   },
   {
     "id": 100902143000010001,
@@ -6848,6 +7076,174 @@
     "value": "Develop units from the \"Mobile Suit Gundam AGE\" series 3 times."
   },
   {
+    "id": 101301142000010401,
+    "value": "Use 1 Unit Upgrade Data to upgrade \"Reconguista in G\" series units."
+  },
+  {
+    "id": 101301142000010402,
+    "value": "Transfer \"[N] Grimoire.\""
+  },
+  {
+    "id": 101301142000010403,
+    "value": "Use 2 Unit Upgrade Data to upgrade \"Reconguista in G\" series units."
+  },
+  {
+    "id": 101301142000010404,
+    "value": "Transfer \"[R] Jahannam.\""
+  },
+  {
+    "id": 101301142000010405,
+    "value": "Use 3 Unit Upgrade Data to upgrade \"Reconguista in G\" series units."
+  },
+  {
+    "id": 101301142000010406,
+    "value": "Transfer \"[R] G-Self.\""
+  },
+  {
+    "id": 101301142000010407,
+    "value": "Use 4 Unit Upgrade Data to upgrade \"Reconguista in G\" series units."
+  },
+  {
+    "id": 101301142000010408,
+    "value": "Transfer \"[SR] Armorzagan.\""
+  },
+  {
+    "id": 101301142000010409,
+    "value": "Use 5 Unit Upgrade Data to upgrade \"Reconguista in G\" series units."
+  },
+  {
+    "id": 101301142000010410,
+    "value": "Transfer \"[SR] G-Self Space Pack.\""
+  },
+  {
+    "id": 101301142000010411,
+    "value": "Use 5 Unit Upgrade Data to upgrade \"Reconguista in G\" series units."
+  },
+  {
+    "id": 101301142000010412,
+    "value": "Transfer \"[SR] G-Self Atmospheric Pack.\""
+  },
+  {
+    "id": 101301142000010413,
+    "value": "Transfer 5000 Capital."
+  },
+  {
+    "id": 101301142000010414,
+    "value": "Develop units from the \"Reconguista in G\" series 3 times."
+  },
+  {
+    "id": 101301142000020001,
+    "value": "Clear a stage from series \"Reconguista in G\" 1 time."
+  },
+  {
+    "id": 101301142000020002,
+    "value": "Transfer 1000 Capital."
+  },
+  {
+    "id": 101301142000020003,
+    "value": "Clear a stage from series \"Reconguista in G\" 2 times."
+  },
+  {
+    "id": 101301142000020004,
+    "value": "Transfer 1500 Capital."
+  },
+  {
+    "id": 101301142000020005,
+    "value": "Clear a stage from series \"Reconguista in G\" 3 times."
+  },
+  {
+    "id": 101301142000020006,
+    "value": "Transfer 2000 Capital."
+  },
+  {
+    "id": 101301142000020007,
+    "value": "Clear a stage from series \"Reconguista in G\" 4 times."
+  },
+  {
+    "id": 101301142000020008,
+    "value": "Transfer 3000 Capital."
+  },
+  {
+    "id": 101301142000020009,
+    "value": "Clear a stage from series \"Reconguista in G\" 5 times."
+  },
+  {
+    "id": 101301142000020010,
+    "value": "Transfer 4000 Capital."
+  },
+  {
+    "id": 101301142000020011,
+    "value": "Use 5 Unit Upgrade Data to upgrade \"Reconguista in G\" series units."
+  },
+  {
+    "id": 101301142000020012,
+    "value": "Transfer \"[SR] G-Arcane.\""
+  },
+  {
+    "id": 101301142000020013,
+    "value": "Transfer 5000 Capital."
+  },
+  {
+    "id": 101301142000020014,
+    "value": "Develop units from the \"Reconguista in G\" series 3 times."
+  },
+  {
+    "id": 101301142000190001,
+    "value": "Develop units from the \"Reconguista in G\" series 1 time."
+  },
+  {
+    "id": 101301142000190002,
+    "value": "Transfer \"[N] Poligit.\""
+  },
+  {
+    "id": 101301142000190003,
+    "value": "Develop units from the \"Reconguista in G\" series 2 times."
+  },
+  {
+    "id": 101301142000190004,
+    "value": "Transfer \"[R] Catsith.\""
+  },
+  {
+    "id": 101301142000190005,
+    "value": "Develop units from the \"Reconguista in G\" series 3 times."
+  },
+  {
+    "id": 101301142000190006,
+    "value": "Transfer \"[R] Zansgatt.\""
+  },
+  {
+    "id": 101301142000190007,
+    "value": "Develop units from the \"Reconguista in G\" series 4 times."
+  },
+  {
+    "id": 101301142000190008,
+    "value": "Transfer \"[SR] Grod.\""
+  },
+  {
+    "id": 101301142000190009,
+    "value": "Develop units from the \"Reconguista in G\" series 5 times."
+  },
+  {
+    "id": 101301142000190010,
+    "value": "Transfer \"[SR] Re G-IT.\""
+  },
+  {
+    "id": 101301142000190011,
+    "value": "Use 5 Unit Upgrade Data to upgrade \"Reconguista in G\" series units."
+  },
+  {
+    "id": 101301142000190012,
+    "value": "Transfer \"[SR] Mack Knife.\""
+  },
+  {
+    "id": 101301142000190013,
+    "value": "Transfer 5000 Capital."
+  },
+  {
+    "id": 101301142000190014,
+    "value": "Develop units from the \"Reconguista in G\" series 3 times."
+  },
+  {
     "id": 101301143000010001,
     "value": "Use 1 Unit Upgrade Data to upgrade \"Mobile Suit Gundam Iron-Blooded Orphans\" series units."
   },
@@ -8142,6 +8538,66 @@
   {
     "id": 101302140000200205,
     "value": "Transfer \"[SSR] Gundam AGE-2 Double Bullet.\""
+  },
+  {
+    "id": 101302142000010401,
+    "value": "Transfer \"[R] G-Self.\""
+  },
+  {
+    "id": 101302142000010402,
+    "value": "Transfer \"[R] Neodu.\""
+  },
+  {
+    "id": 101302142000010403,
+    "value": "Transfer \"[SR] G-Self Atmospheric Pack.\""
+  },
+  {
+    "id": 101302142000010404,
+    "value": "Transfer \"[SR] Hecate.\""
+  },
+  {
+    "id": 101302142000010405,
+    "value": "Transfer \"[SSR] G-Self Assault Pack.\""
+  },
+  {
+    "id": 101302142000020001,
+    "value": "Transfer \"[N] Moran.\""
+  },
+  {
+    "id": 101302142000020002,
+    "value": "Transfer \"[R] G-Self.\""
+  },
+  {
+    "id": 101302142000020003,
+    "value": "Transfer \"[SR] G-Arcane.\""
+  },
+  {
+    "id": 101302142000020004,
+    "value": "Transfer \"[SR] Zacks.\""
+  },
+  {
+    "id": 101302142000020005,
+    "value": "Transfer \"[SSR] G-Arcane Full Dress.\""
+  },
+  {
+    "id": 101302142000190001,
+    "value": "Transfer \"[N] Recten.\""
+  },
+  {
+    "id": 101302142000190002,
+    "value": "Transfer \"[R] Elf Bull.\""
+  },
+  {
+    "id": 101302142000190003,
+    "value": "Transfer \"[SR] Mack Knife.\""
+  },
+  {
+    "id": 101302142000190004,
+    "value": "Transfer \"[SR] Wuxia.\""
+  },
+  {
+    "id": 101302142000190005,
+    "value": "Transfer \"[SSR] Kabakali.\""
   },
   {
     "id": 101302143000010001,

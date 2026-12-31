@@ -222,5 +222,75 @@
     "StoreTypeIndex": 4,
     "PaidDiamondCount": 50,
     "BonusRewardSetId": 0
+  },
+  {
+    "Id": 22612500203,
+    "PaymentShopItemId": 226125002,
+    "StoreTypeIndex": 3,
+    "PaidDiamondCount": 240,
+    "BonusRewardSetId": 0
+  },
+  {
+    "Id": 22612500204,
+    "PaymentShopItemId": 226125002,
+    "StoreTypeIndex": 4,
+    "PaidDiamondCount": 240,
+    "BonusRewardSetId": 0
+  },
+  {
+    "Id": 22612500303,
+    "PaymentShopItemId": 226125003,
+    "StoreTypeIndex": 3,
+    "PaidDiamondCount": 800,
+    "BonusRewardSetId": 0
+  },
+  {
+    "Id": 22612500304,
+    "PaymentShopItemId": 226125003,
+    "StoreTypeIndex": 4,
+    "PaidDiamondCount": 800,
+    "BonusRewardSetId": 0
+  },
+  {
+    "Id": 22612500403,
+    "PaymentShopItemId": 226125004,
+    "StoreTypeIndex": 3,
+    "PaidDiamondCount": 50,
+    "BonusRewardSetId": 0
+  },
+  {
+    "Id": 22612500404,
+    "PaymentShopItemId": 226125004,
+    "StoreTypeIndex": 4,
+    "PaidDiamondCount": 50,
+    "BonusRewardSetId": 0
+  },
+  {
+    "Id": 22612500503,
+    "PaymentShopItemId": 226125005,
+    "StoreTypeIndex": 3,
+    "PaidDiamondCount": 300,
+    "BonusRewardSetId": 0
+  },
+  {
+    "Id": 22612500504,
+    "PaymentShopItemId": 226125005,
+    "StoreTypeIndex": 4,
+    "PaidDiamondCount": 300,
+    "BonusRewardSetId": 0
+  },
+  {
+    "Id": 22612500603,
+    "PaymentShopItemId": 226125006,
+    "StoreTypeIndex": 3,
+    "PaidDiamondCount": 1100,
+    "BonusRewardSetId": 0
+  },
+  {
+    "Id": 22612500604,
+    "PaymentShopItemId": 226125006,
+    "StoreTypeIndex": 4,
+    "PaidDiamondCount": 1100,
+    "BonusRewardSetId": 0
   }
 ]

@@ -168,6 +168,14 @@
     "value": "Rebirth"
   },
   {
+    "id": 240111420000000001,
+    "value": "The Mysterious Mobile Suit"
+  },
+  {
+    "id": 240111420000000002,
+    "value": "Rising on Earth"
+  },
+  {
     "id": 240111430000000001,
     "value": "Iron and Blood"
   },
@@ -246,6 +254,10 @@
   {
     "id": 240112370000000001,
     "value": "Mobile Suit Gundam 00 Expert"
+  },
+  {
+    "id": 240112420000000001,
+    "value": "Reconguista in G Expert"
   },
   {
     "id": 240112430000000001,
@@ -448,6 +460,18 @@
     "value": "Friend of Asemu Asuno"
   },
   {
+    "id": 240113142000010401,
+    "value": "Friend of Bellri Zenam"
+  },
+  {
+    "id": 240113142000020001,
+    "value": "Friend of Aida Surugan"
+  },
+  {
+    "id": 240113142000190001,
+    "value": "Friend of Mask"
+  },
+  {
     "id": 240113143000010001,
     "value": "Friend of Mikazuki Augus"
   },
@@ -584,6 +608,10 @@
     "value": "NT-D"
   },
   {
+    "id": 240116905200360001,
+    "value": "Amerian Army"
+  },
+  {
     "id": 240210100004000001,
     "value": "Red Gundam(0085)"
   },
@@ -682,6 +710,10 @@
   {
     "id": 240210100004000026,
     "value": "Destiny Impulse R"
+  },
+  {
+    "id": 240210100004000027,
+    "value": "Montero"
   },
   {
     "id": 240210110001000001,
@@ -984,6 +1016,14 @@
     "value": "Rebirth"
   },
   {
+    "id": 240211420000000001,
+    "value": "The Mysterious Mobile Suit"
+  },
+  {
+    "id": 240211420000000002,
+    "value": "Rising on Earth"
+  },
+  {
     "id": 240211430000000001,
     "value": "Iron and Blood"
   },
@@ -1062,6 +1102,10 @@
   {
     "id": 240212370000000001,
     "value": "Mobile Suit Gundam 00 Expert"
+  },
+  {
+    "id": 240212420000000001,
+    "value": "Reconguista in G Expert"
   },
   {
     "id": 240212430000000001,
@@ -1264,6 +1308,18 @@
     "value": "Friend of Asemu Asuno"
   },
   {
+    "id": 240213142000010401,
+    "value": "Friend of Bellri Zenam"
+  },
+  {
+    "id": 240213142000020001,
+    "value": "Friend of Aida Surugan"
+  },
+  {
+    "id": 240213142000190001,
+    "value": "Friend of Mask"
+  },
+  {
     "id": 240213143000010001,
     "value": "Friend of Mikazuki Augus"
   },
@@ -1428,6 +1484,10 @@
     "value": "NT-D"
   },
   {
+    "id": 240216905200360001,
+    "value": "Amerian Army"
+  },
+  {
     "id": 240310100004000001,
     "value": "Fierce Enemy Assault Red Gundam(0085) CHALLENGE LV12 First-Clear Reward"
   },
@@ -1526,6 +1586,10 @@
   {
     "id": 240310100004000026,
     "value": "Fierce Enemy Assault Destiny Impulse R CHALLENGE LV12 First-Clear Reward"
+  },
+  {
+    "id": 240310100004000027,
+    "value": "Fierce Enemy Assault Montero CHALLENGE LV12 First-Clear Reward"
   },
   {
     "id": 240310110001000001,
@@ -2660,6 +2724,14 @@
     "value": "Clear all main stages (excl. HARD difficulty) from the series \"Mobile Suit Gundam 00\" with a Battle Score of <sprite name=\"UI_Stage_Icon_BattleValuation_Normal_Enable\"><sprite name=\"UI_Stage_Icon_BattleValuation_Normal_Enable\"><sprite name=\"UI_Stage_Icon_BattleValuation_Normal_Enable\">."
   },
   {
+    "id": 240311420000000001,
+    "value": "Clear all main stages (excl. HARD difficulty) from the series \"Reconguista in G\"."
+  },
+  {
+    "id": 240311420000000002,
+    "value": "Clear all main stages (excl. HARD difficulty) from the series \"Reconguista in G\" with a Battle Score of <sprite name=\"UI_Stage_Icon_BattleValuation_Normal_Enable\"><sprite name=\"UI_Stage_Icon_BattleValuation_Normal_Enable\"><sprite name=\"UI_Stage_Icon_BattleValuation_Normal_Enable\">."
+  },
+  {
     "id": 240311430000000001,
     "value": "Clear all main stages (excl. HARD difficulty) from the series \"Mobile Suit Gundam: Iron-Blooded Orphans.\""
   },
@@ -2738,6 +2810,10 @@
   {
     "id": 240312370000000001,
     "value": "Get all Development Diagrams from the main stages in \"Mobile Suit Gundam 00\" to one hundred percent."
+  },
+  {
+    "id": 240312420000000001,
+    "value": "Get all Development Diagrams from the main stages in \"Reconguista in G\" to 100%."
   },
   {
     "id": 240312430000000001,
@@ -2940,6 +3016,18 @@
     "value": "Reach a rank of 5 for Asemu Asuno's request."
   },
   {
+    "id": 240313142000010401,
+    "value": "Reach a rank of 5 for Bellri Zenam's request."
+  },
+  {
+    "id": 240313142000020001,
+    "value": "Reach a rank of 5 for Aida Surugan's request."
+  },
+  {
+    "id": 240313142000190001,
+    "value": "Reach a rank of 5 for Mask's request."
+  },
+  {
     "id": 240313143000010001,
     "value": "Reach a rank of 5 for Mikazuki Augus's request."
   },
@@ -3102,6 +3190,10 @@
   {
     "id": 240316905200280001,
     "value": "Clear EXPERT No.25: Mobile Suit Gundam Narrative with only units with the NT-D tag."
+  },
+  {
+    "id": 240316905200360001,
+    "value": "Clear EXPERT No.34: Reconguista in G with only units with the Amerian tag."
   },
   {
     "id": 290500000090700120,

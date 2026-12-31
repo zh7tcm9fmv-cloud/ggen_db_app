@@ -214,5 +214,13 @@
   {
     "IngameCoefficientConfigTypeIndex": 56,
     "Value": 25
+  },
+  {
+    "IngameCoefficientConfigTypeIndex": 57,
+    "Value": 50
+  },
+  {
+    "IngameCoefficientConfigTypeIndex": 58,
+    "Value": 50
   }
 ]

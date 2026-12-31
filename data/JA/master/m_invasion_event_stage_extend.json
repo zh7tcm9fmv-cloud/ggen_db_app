@@ -3998,5 +3998,165 @@
     "BuffRate": 200,
     "ReleaseConditionInvasionEventStageExtendId": 9023002616,
     "FirstClearRewardSetId": 20902300260020
+  },
+  {
+    "Id": 9023002701,
+    "InvasionEventStageGroupId": 90200027,
+    "Level": 1,
+    "BuffRate": 10,
+    "ReleaseConditionInvasionEventStageExtendId": 0,
+    "FirstClearRewardSetId": 20902300270001
+  },
+  {
+    "Id": 9023002702,
+    "InvasionEventStageGroupId": 90200027,
+    "Level": 2,
+    "BuffRate": 20,
+    "ReleaseConditionInvasionEventStageExtendId": 0,
+    "FirstClearRewardSetId": 20902300270002
+  },
+  {
+    "Id": 9023002703,
+    "InvasionEventStageGroupId": 90200027,
+    "Level": 3,
+    "BuffRate": 30,
+    "ReleaseConditionInvasionEventStageExtendId": 0,
+    "FirstClearRewardSetId": 20902300270003
+  },
+  {
+    "Id": 9023002704,
+    "InvasionEventStageGroupId": 90200027,
+    "Level": 4,
+    "BuffRate": 40,
+    "ReleaseConditionInvasionEventStageExtendId": 0,
+    "FirstClearRewardSetId": 20902300270004
+  },
+  {
+    "Id": 9023002705,
+    "InvasionEventStageGroupId": 90200027,
+    "Level": 5,
+    "BuffRate": 50,
+    "ReleaseConditionInvasionEventStageExtendId": 9023002704,
+    "FirstClearRewardSetId": 20902300270005
+  },
+  {
+    "Id": 9023002706,
+    "InvasionEventStageGroupId": 90200027,
+    "Level": 6,
+    "BuffRate": 60,
+    "ReleaseConditionInvasionEventStageExtendId": 9023002704,
+    "FirstClearRewardSetId": 20902300270006
+  },
+  {
+    "Id": 9023002707,
+    "InvasionEventStageGroupId": 90200027,
+    "Level": 7,
+    "BuffRate": 70,
+    "ReleaseConditionInvasionEventStageExtendId": 9023002704,
+    "FirstClearRewardSetId": 20902300270007
+  },
+  {
+    "Id": 9023002708,
+    "InvasionEventStageGroupId": 90200027,
+    "Level": 8,
+    "BuffRate": 80,
+    "ReleaseConditionInvasionEventStageExtendId": 9023002704,
+    "FirstClearRewardSetId": 20902300270008
+  },
+  {
+    "Id": 9023002709,
+    "InvasionEventStageGroupId": 90200027,
+    "Level": 9,
+    "BuffRate": 90,
+    "ReleaseConditionInvasionEventStageExtendId": 9023002708,
+    "FirstClearRewardSetId": 20902300270009
+  },
+  {
+    "Id": 9023002710,
+    "InvasionEventStageGroupId": 90200027,
+    "Level": 10,
+    "BuffRate": 100,
+    "ReleaseConditionInvasionEventStageExtendId": 9023002708,
+    "FirstClearRewardSetId": 20902300270010
+  },
+  {
+    "Id": 9023002711,
+    "InvasionEventStageGroupId": 90200027,
+    "Level": 11,
+    "BuffRate": 110,
+    "ReleaseConditionInvasionEventStageExtendId": 9023002708,
+    "FirstClearRewardSetId": 20902300270011
+  },
+  {
+    "Id": 9023002712,
+    "InvasionEventStageGroupId": 90200027,
+    "Level": 12,
+    "BuffRate": 120,
+    "ReleaseConditionInvasionEventStageExtendId": 9023002708,
+    "FirstClearRewardSetId": 20902300270012
+  },
+  {
+    "Id": 9023002713,
+    "InvasionEventStageGroupId": 90200027,
+    "Level": 13,
+    "BuffRate": 130,
+    "ReleaseConditionInvasionEventStageExtendId": 9023002712,
+    "FirstClearRewardSetId": 20902300270013
+  },
+  {
+    "Id": 9023002714,
+    "InvasionEventStageGroupId": 90200027,
+    "Level": 14,
+    "BuffRate": 140,
+    "ReleaseConditionInvasionEventStageExtendId": 9023002712,
+    "FirstClearRewardSetId": 20902300270014
+  },
+  {
+    "Id": 9023002715,
+    "InvasionEventStageGroupId": 90200027,
+    "Level": 15,
+    "BuffRate": 150,
+    "ReleaseConditionInvasionEventStageExtendId": 9023002712,
+    "FirstClearRewardSetId": 20902300270015
+  },
+  {
+    "Id": 9023002716,
+    "InvasionEventStageGroupId": 90200027,
+    "Level": 16,
+    "BuffRate": 160,
+    "ReleaseConditionInvasionEventStageExtendId": 9023002712,
+    "FirstClearRewardSetId": 20902300270016
+  },
+  {
+    "Id": 9023002717,
+    "InvasionEventStageGroupId": 90200027,
+    "Level": 17,
+    "BuffRate": 170,
+    "ReleaseConditionInvasionEventStageExtendId": 9023002716,
+    "FirstClearRewardSetId": 20902300270017
+  },
+  {
+    "Id": 9023002718,
+    "InvasionEventStageGroupId": 90200027,
+    "Level": 18,
+    "BuffRate": 180,
+    "ReleaseConditionInvasionEventStageExtendId": 9023002716,
+    "FirstClearRewardSetId": 20902300270018
+  },
+  {
+    "Id": 9023002719,
+    "InvasionEventStageGroupId": 90200027,
+    "Level": 19,
+    "BuffRate": 190,
+    "ReleaseConditionInvasionEventStageExtendId": 9023002716,
+    "FirstClearRewardSetId": 20902300270019
+  },
+  {
+    "Id": 9023002720,
+    "InvasionEventStageGroupId": 90200027,
+    "Level": 20,
+    "BuffRate": 200,
+    "ReleaseConditionInvasionEventStageExtendId": 9023002716,
+    "FirstClearRewardSetId": 20902300270020
   }
 ]

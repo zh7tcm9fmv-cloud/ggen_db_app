@@ -130,6 +130,16 @@
     "TargetCurrencyItemId": 291000130001
   },
   {
+    "Id": 20000001,
+    "NameLanguageId": 190300000020000001,
+    "ResourceId": "shop_exchange_item_0001",
+    "ShopTypeIndex": 14,
+    "SortOrder": 8,
+    "ScheduleId": 2612501903,
+    "LineupManualUpdateCurrencyTypeIndex": 8,
+    "TargetCurrencyItemId": 223000000001
+  },
+  {
     "Id": 90000001,
     "NameLanguageId": 0,
     "ResourceId": "shop_01",

@@ -1876,6 +1876,34 @@
     "SortOrder": 1
   },
   {
+    "SupporterLeaderSkillContentSetId": 130000085000,
+    "SupporterLeaderSkillTraitSetId": 100180,
+    "DescriptionLanguageId": 160700000000100180,
+    "TraitConditionSetId": 1000647,
+    "SortOrder": 1
+  },
+  {
+    "SupporterLeaderSkillContentSetId": 130000085001,
+    "SupporterLeaderSkillTraitSetId": 100220,
+    "DescriptionLanguageId": 160700000000100220,
+    "TraitConditionSetId": 1000647,
+    "SortOrder": 1
+  },
+  {
+    "SupporterLeaderSkillContentSetId": 130000085002,
+    "SupporterLeaderSkillTraitSetId": 100240,
+    "DescriptionLanguageId": 160700000000100240,
+    "TraitConditionSetId": 1000647,
+    "SortOrder": 1
+  },
+  {
+    "SupporterLeaderSkillContentSetId": 130000085003,
+    "SupporterLeaderSkillTraitSetId": 100260,
+    "DescriptionLanguageId": 160700000000100260,
+    "TraitConditionSetId": 1000647,
+    "SortOrder": 1
+  },
+  {
     "SupporterLeaderSkillContentSetId": 130500015000,
     "SupporterLeaderSkillTraitSetId": 100180,
     "DescriptionLanguageId": 160700000000100180,
@@ -2461,6 +2489,118 @@
     "SupporterLeaderSkillTraitSetId": 100260,
     "DescriptionLanguageId": 160700000000100260,
     "TraitConditionSetId": 1000473,
+    "SortOrder": 1
+  },
+  {
+    "SupporterLeaderSkillContentSetId": 142000015000,
+    "SupporterLeaderSkillTraitSetId": 100250,
+    "DescriptionLanguageId": 160700000000100250,
+    "TraitConditionSetId": 1000744,
+    "SortOrder": 2
+  },
+  {
+    "SupporterLeaderSkillContentSetId": 142000015000,
+    "SupporterLeaderSkillTraitSetId": 100300,
+    "DescriptionLanguageId": 160700000000100300,
+    "TraitConditionSetId": 1000204,
+    "SortOrder": 1
+  },
+  {
+    "SupporterLeaderSkillContentSetId": 142000015001,
+    "SupporterLeaderSkillTraitSetId": 100300,
+    "DescriptionLanguageId": 160700000000100300,
+    "TraitConditionSetId": 1000744,
+    "SortOrder": 2
+  },
+  {
+    "SupporterLeaderSkillContentSetId": 142000015001,
+    "SupporterLeaderSkillTraitSetId": 100360,
+    "DescriptionLanguageId": 160700000000100360,
+    "TraitConditionSetId": 1000204,
+    "SortOrder": 1
+  },
+  {
+    "SupporterLeaderSkillContentSetId": 142000015002,
+    "SupporterLeaderSkillTraitSetId": 100330,
+    "DescriptionLanguageId": 160700000000100330,
+    "TraitConditionSetId": 1000744,
+    "SortOrder": 2
+  },
+  {
+    "SupporterLeaderSkillContentSetId": 142000015002,
+    "SupporterLeaderSkillTraitSetId": 100400,
+    "DescriptionLanguageId": 160700000000100400,
+    "TraitConditionSetId": 1000204,
+    "SortOrder": 1
+  },
+  {
+    "SupporterLeaderSkillContentSetId": 142000015003,
+    "SupporterLeaderSkillTraitSetId": 100360,
+    "DescriptionLanguageId": 160700000000100360,
+    "TraitConditionSetId": 1000744,
+    "SortOrder": 2
+  },
+  {
+    "SupporterLeaderSkillContentSetId": 142000015003,
+    "SupporterLeaderSkillTraitSetId": 100440,
+    "DescriptionLanguageId": 160700000000100440,
+    "TraitConditionSetId": 1000204,
+    "SortOrder": 1
+  },
+  {
+    "SupporterLeaderSkillContentSetId": 142000025000,
+    "SupporterLeaderSkillTraitSetId": 100180,
+    "DescriptionLanguageId": 160700000000100180,
+    "TraitConditionSetId": 1000155,
+    "SortOrder": 1
+  },
+  {
+    "SupporterLeaderSkillContentSetId": 142000025001,
+    "SupporterLeaderSkillTraitSetId": 100220,
+    "DescriptionLanguageId": 160700000000100220,
+    "TraitConditionSetId": 1000155,
+    "SortOrder": 1
+  },
+  {
+    "SupporterLeaderSkillContentSetId": 142000025002,
+    "SupporterLeaderSkillTraitSetId": 100240,
+    "DescriptionLanguageId": 160700000000100240,
+    "TraitConditionSetId": 1000155,
+    "SortOrder": 1
+  },
+  {
+    "SupporterLeaderSkillContentSetId": 142000025003,
+    "SupporterLeaderSkillTraitSetId": 100260,
+    "DescriptionLanguageId": 160700000000100260,
+    "TraitConditionSetId": 1000155,
+    "SortOrder": 1
+  },
+  {
+    "SupporterLeaderSkillContentSetId": 142000035000,
+    "SupporterLeaderSkillTraitSetId": 100180,
+    "DescriptionLanguageId": 160700000000100180,
+    "TraitConditionSetId": 1000744,
+    "SortOrder": 1
+  },
+  {
+    "SupporterLeaderSkillContentSetId": 142000035001,
+    "SupporterLeaderSkillTraitSetId": 100220,
+    "DescriptionLanguageId": 160700000000100220,
+    "TraitConditionSetId": 1000744,
+    "SortOrder": 1
+  },
+  {
+    "SupporterLeaderSkillContentSetId": 142000035002,
+    "SupporterLeaderSkillTraitSetId": 100240,
+    "DescriptionLanguageId": 160700000000100240,
+    "TraitConditionSetId": 1000744,
+    "SortOrder": 1
+  },
+  {
+    "SupporterLeaderSkillContentSetId": 142000035003,
+    "SupporterLeaderSkillTraitSetId": 100260,
+    "DescriptionLanguageId": 160700000000100260,
+    "TraitConditionSetId": 1000744,
     "SortOrder": 1
   },
   {

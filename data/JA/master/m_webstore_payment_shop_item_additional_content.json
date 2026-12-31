@@ -110,5 +110,40 @@
     "StoreTypeIndex": 4,
     "PaidDiamondCount": 0,
     "BonusRewardSetId": 18020226123001
+  },
+  {
+    "Id": 22612500204,
+    "PaymentShopItemId": 226125002,
+    "StoreTypeIndex": 4,
+    "PaidDiamondCount": 0,
+    "BonusRewardSetId": 18020226125002
+  },
+  {
+    "Id": 22612500304,
+    "PaymentShopItemId": 226125003,
+    "StoreTypeIndex": 4,
+    "PaidDiamondCount": 0,
+    "BonusRewardSetId": 18020226125003
+  },
+  {
+    "Id": 22612500404,
+    "PaymentShopItemId": 226125004,
+    "StoreTypeIndex": 4,
+    "PaidDiamondCount": 0,
+    "BonusRewardSetId": 18020226125004
+  },
+  {
+    "Id": 22612500504,
+    "PaymentShopItemId": 226125005,
+    "StoreTypeIndex": 4,
+    "PaidDiamondCount": 0,
+    "BonusRewardSetId": 18020226125005
+  },
+  {
+    "Id": 22612500604,
+    "PaymentShopItemId": 226125006,
+    "StoreTypeIndex": 4,
+    "PaidDiamondCount": 0,
+    "BonusRewardSetId": 18020226125006
   }
 ]

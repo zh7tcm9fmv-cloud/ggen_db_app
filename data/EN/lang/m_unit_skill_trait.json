@@ -64,6 +64,22 @@
     "value": "Increased MP"
   },
   {
+    "id": 141500135000055011,
+    "value": "Increased ATK (1 turn(s))"
+  },
+  {
+    "id": 141500135000055012,
+    "value": "Increased MOB (1 turn(s))"
+  },
+  {
+    "id": 141500135000055013,
+    "value": "Inflict Decrease DEF (1 turn(s))"
+  },
+  {
+    "id": 141500135000055014,
+    "value": "Inflict Increased Beam Damage (1 turn(s))"
+  },
+  {
     "id": 141500137000595011,
     "value": "Increased ATK"
   },
@@ -78,6 +94,30 @@
   {
     "id": 141500137001115012,
     "value": "Increased MOB"
+  },
+  {
+    "id": 141500142000080011,
+    "value": "Beam Barrier Effect"
+  },
+  {
+    "id": 141500142000080012,
+    "value": "Increased ATK (1 turn(s))"
+  },
+  {
+    "id": 141500142000080013,
+    "value": "Increased Max Range (1 turn(s))"
+  },
+  {
+    "id": 141500142000085011,
+    "value": "Increased MP"
+  },
+  {
+    "id": 141500142000085012,
+    "value": "Damage Reduction (2 turn(s))."
+  },
+  {
+    "id": 141500142000085013,
+    "value": "Increased Damage Dealt (2 turn(s))."
   },
   {
     "id": 141500200020100001,
@@ -180,6 +220,22 @@
     "value": "Increase own MP by 3 (1 time(s))."
   },
   {
+    "id": 141600135000055011,
+    "value": "Increase ATK by 15% (1 turn(s))."
+  },
+  {
+    "id": 141600135000055012,
+    "value": "Increase own MOB by 15% (1 turn(s))."
+  },
+  {
+    "id": 141600135000055013,
+    "value": "Grant \"Decrease DEF by 25%\" effect to own EX Weapon (1 turn(s))."
+  },
+  {
+    "id": 141600135000055014,
+    "value": "Grant \"Increase Damage Taken from Beam Weapons by 25%\" effect to own EX Weapon (1 turn(s))."
+  },
+  {
     "id": 141600137000595011,
     "value": "Increase ATK by 25% (1 turn(s))."
   },
@@ -194,6 +250,30 @@
   {
     "id": 141600137001115012,
     "value": "Increase MOB by 15%(1 turn(s))."
+  },
+  {
+    "id": 141600142000080011,
+    "value": "Barrier that absorbs damage from beam weapons up to 30% of own Max HP."
+  },
+  {
+    "id": 141600142000080012,
+    "value": "Increase ATK by 10% (1 turn(s))."
+  },
+  {
+    "id": 141600142000080013,
+    "value": "Iincrease max range of weapons by 1 (1 turn(s))."
+  },
+  {
+    "id": 141600142000085011,
+    "value": "Increase own MP by 3."
+  },
+  {
+    "id": 141600142000085012,
+    "value": "reduce  own damage taken by 15% (2 turn(s))."
+  },
+  {
+    "id": 141600142000085013,
+    "value": "Increase damage dealt to enemies by 15% (2 turn(s))."
   },
   {
     "id": 141600200020100001,
@@ -234,5 +314,29 @@
   {
     "id": 141600200130100001,
     "value": "Increase MP by 6."
+  },
+  {
+    "id": 142400142000080011,
+    "value": "Grant a barrier that absorbs damage from beam weapons up to 30% of own Max HP.\n(Once per battle)"
+  },
+  {
+    "id": 142400142000080012,
+    "value": "When the piloting character has the specified tags,\nincrease own ATK by 10% (1 turn(s)),\nand increase max range of own weapons by 1 (1 turn(s)).\n(Once per battle)"
+  },
+  {
+    "id": 142400142000080013,
+    "value": ""
+  },
+  {
+    "id": 142400142000085011,
+    "value": "Increase own MP by 3.\n(Once per battle)"
+  },
+  {
+    "id": 142400142000085012,
+    "value": "Reduce  own damage taken by 15% (2 turn(s)).\n(Once per battle)"
+  },
+  {
+    "id": 142400142000085013,
+    "value": "When piloting characters with specified tags,\nIncrease damage dealt to enemies by 15% (2 turn(s)).\n(Once per battle)"
   }
 ]

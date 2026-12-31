@@ -323,5 +323,18 @@
     "BromideInvasionTopMovePositionY": 0,
     "BromideInvasionTopScaleRatePercent": 0,
     "ExtendStageId": 90230026
+  },
+  {
+    "Id": 90200027,
+    "Priority": 270,
+    "UnitId": 1420005200,
+    "ScheduleId": 2612501003,
+    "BromideMovePositionX": 0,
+    "BromideMovePositionY": 0,
+    "BromideScaleRatePercent": 0,
+    "BromideInvasionTopMovePositionX": 0,
+    "BromideInvasionTopMovePositionY": 0,
+    "BromideInvasionTopScaleRatePercent": 0,
+    "ExtendStageId": 90230027
   }
 ]

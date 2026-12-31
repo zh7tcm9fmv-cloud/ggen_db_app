@@ -444,12 +444,20 @@
     "CharacterId": 1330002200
   },
   {
+    "GashaContentDetailId": 11330007010,
+    "CharacterId": 1330001100
+  },
+  {
     "GashaContentDetailId": 11336000150,
     "CharacterId": 1336000100
   },
   {
     "GashaContentDetailId": 11339000150,
     "CharacterId": 1339000100
+  },
+  {
+    "GashaContentDetailId": 11350000550,
+    "CharacterId": 1350000500
   },
   {
     "GashaContentDetailId": 11370000150,
@@ -526,6 +534,30 @@
   {
     "GashaContentDetailId": 11408000410,
     "CharacterId": 1400002200
+  },
+  {
+    "GashaContentDetailId": 11420000850,
+    "CharacterId": 1420000102
+  },
+  {
+    "GashaContentDetailId": 11420002010,
+    "CharacterId": 1420002600
+  },
+  {
+    "GashaContentDetailId": 11420002250,
+    "CharacterId": 1420001901
+  },
+  {
+    "GashaContentDetailId": 11420002710,
+    "CharacterId": 1420000702
+  },
+  {
+    "GashaContentDetailId": 11420003610,
+    "CharacterId": 1420001401
+  },
+  {
+    "GashaContentDetailId": 11420004610,
+    "CharacterId": 1420001900
   },
   {
     "GashaContentDetailId": 11430000350,

@@ -275,6 +275,17 @@
     "MapBgOffsetY": 0
   },
   {
+    "StageId": 90500032,
+    "StageDifficultyTypeIndex": 1,
+    "StageNumber": 26,
+    "DisplayUnitId": 1420002010,
+    "StageNameLanguageId": 130100000090500032,
+    "StrategyInfoScheduleId": 0,
+    "InitialMinimapPosY": 0,
+    "MapBgOffsetX": 0,
+    "MapBgOffsetY": 0
+  },
+  {
     "StageId": 90510001,
     "StageDifficultyTypeIndex": 2,
     "StageNumber": 1,
@@ -671,6 +682,17 @@
     "MapBgOffsetY": 0
   },
   {
+    "StageId": 90510041,
+    "StageDifficultyTypeIndex": 2,
+    "StageNumber": 37,
+    "DisplayUnitId": 1420005400,
+    "StageNameLanguageId": 130100000090510041,
+    "StrategyInfoScheduleId": 0,
+    "InitialMinimapPosY": 0,
+    "MapBgOffsetX": 0,
+    "MapBgOffsetY": 0
+  },
+  {
     "StageId": 90520001,
     "StageDifficultyTypeIndex": 3,
     "StageNumber": 1,
@@ -1028,6 +1050,17 @@
     "StageNumber": 33,
     "DisplayUnitId": 1007001160,
     "StageNameLanguageId": 130100000090520035,
+    "StrategyInfoScheduleId": 0,
+    "InitialMinimapPosY": 0,
+    "MapBgOffsetX": 0,
+    "MapBgOffsetY": 0
+  },
+  {
+    "StageId": 90520036,
+    "StageDifficultyTypeIndex": 3,
+    "StageNumber": 34,
+    "DisplayUnitId": 1420005400,
+    "StageNameLanguageId": 130100000090520036,
     "StrategyInfoScheduleId": 0,
     "InitialMinimapPosY": 0,
     "MapBgOffsetX": 0,

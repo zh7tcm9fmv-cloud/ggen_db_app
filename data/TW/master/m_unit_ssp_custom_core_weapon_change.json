@@ -4900,6 +4900,11 @@
     "AfterWeaponId": 133000690090
   },
   {
+    "Id": 133000701001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 133000701090
+  },
+  {
     "Id": 133300010001,
     "BeforeWeaponId": 0,
     "AfterWeaponId": 133300010090
@@ -5940,9 +5945,84 @@
     "AfterWeaponId": 140900070090
   },
   {
+    "Id": 142000010001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000010090
+  },
+  {
     "Id": 142000011001,
     "BeforeWeaponId": 0,
     "AfterWeaponId": 142000011090
+  },
+  {
+    "Id": 142000020001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000020090
+  },
+  {
+    "Id": 142000030001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000030090
+  },
+  {
+    "Id": 142000040001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000040090
+  },
+  {
+    "Id": 142000050001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000050090
+  },
+  {
+    "Id": 142000060001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000060090
+  },
+  {
+    "Id": 142000070001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000070090
+  },
+  {
+    "Id": 142000080001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000080090
+  },
+  {
+    "Id": 142000090001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000090090
+  },
+  {
+    "Id": 142000100001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000100090
+  },
+  {
+    "Id": 142000110001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000110090
+  },
+  {
+    "Id": 142000120001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000120090
+  },
+  {
+    "Id": 142000130001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000130090
+  },
+  {
+    "Id": 142000150001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000150090
+  },
+  {
+    "Id": 142000160001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000160090
   },
   {
     "Id": 142000181001,
@@ -5955,9 +6035,149 @@
     "AfterWeaponId": 142000191090
   },
   {
+    "Id": 142000201001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000201090
+  },
+  {
+    "Id": 142000210001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000210090
+  },
+  {
+    "Id": 142000220001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000220090
+  },
+  {
+    "Id": 142000230001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000230090
+  },
+  {
+    "Id": 142000240001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000240090
+  },
+  {
+    "Id": 142000250001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000250090
+  },
+  {
+    "Id": 142000260001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000260090
+  },
+  {
+    "Id": 142000271001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000271090
+  },
+  {
+    "Id": 142000280001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000280090
+  },
+  {
+    "Id": 142000290001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000290090
+  },
+  {
+    "Id": 142000300001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000300090
+  },
+  {
+    "Id": 142000310001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000310090
+  },
+  {
+    "Id": 142000320001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000320090
+  },
+  {
+    "Id": 142000330001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000330090
+  },
+  {
+    "Id": 142000330002,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000330080
+  },
+  {
+    "Id": 142000340001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000340090
+  },
+  {
+    "Id": 142000350001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000350090
+  },
+  {
+    "Id": 142000361001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000361090
+  },
+  {
+    "Id": 142000370001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000370090
+  },
+  {
+    "Id": 142000380001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000380090
+  },
+  {
+    "Id": 142000400001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000400090
+  },
+  {
+    "Id": 142000410001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000410090
+  },
+  {
+    "Id": 142000420001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000420090
+  },
+  {
+    "Id": 142000430001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000430090
+  },
+  {
+    "Id": 142000440001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000440090
+  },
+  {
+    "Id": 142000450001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000450090
+  },
+  {
+    "Id": 142000461001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000461090
+  },
+  {
     "Id": 142000471001,
     "BeforeWeaponId": 0,
     "AfterWeaponId": 142000471090
+  },
+  {
+    "Id": 142000480001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000480090
   },
   {
     "Id": 142000491001,
@@ -5965,14 +6185,54 @@
     "AfterWeaponId": 142000491090
   },
   {
+    "Id": 142000500001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000500090
+  },
+  {
+    "Id": 142000510001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000510090
+  },
+  {
+    "Id": 142000520001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000520090
+  },
+  {
+    "Id": 142000530001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000530090
+  },
+  {
     "Id": 142000531001,
     "BeforeWeaponId": 0,
     "AfterWeaponId": 142000531090
   },
   {
+    "Id": 142000540001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000540090
+  },
+  {
+    "Id": 142000550001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000550090
+  },
+  {
+    "Id": 142000560001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000560090
+  },
+  {
     "Id": 142000571001,
     "BeforeWeaponId": 0,
     "AfterWeaponId": 142000571090
+  },
+  {
+    "Id": 142000580001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000580090
   },
   {
     "Id": 142000581001,
@@ -5983,6 +6243,26 @@
     "Id": 142000591001,
     "BeforeWeaponId": 0,
     "AfterWeaponId": 142000591090
+  },
+  {
+    "Id": 142000601001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000601090
+  },
+  {
+    "Id": 142000610001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000610090
+  },
+  {
+    "Id": 142000656001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000656090
+  },
+  {
+    "Id": 142000666001,
+    "BeforeWeaponId": 0,
+    "AfterWeaponId": 142000666090
   },
   {
     "Id": 143000010001,

@@ -9932,6 +9932,38 @@
     "LineageId": 1111
   },
   {
+    "CharacterId": 1330001100,
+    "LineageId": 1002
+  },
+  {
+    "CharacterId": 1330001100,
+    "LineageId": 1021
+  },
+  {
+    "CharacterId": 1330001100,
+    "LineageId": 1089
+  },
+  {
+    "CharacterId": 1330001100,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1330001100,
+    "LineageId": 1103
+  },
+  {
+    "CharacterId": 1330001100,
+    "LineageId": 1104
+  },
+  {
+    "CharacterId": 1330001100,
+    "LineageId": 1106
+  },
+  {
+    "CharacterId": 1330001100,
+    "LineageId": 1111
+  },
+  {
     "CharacterId": 1330001101,
     "LineageId": 1002
   },
@@ -10502,6 +10534,30 @@
   {
     "CharacterId": 1339000100,
     "LineageId": 1105
+  },
+  {
+    "CharacterId": 1350000500,
+    "LineageId": 1002
+  },
+  {
+    "CharacterId": 1350000500,
+    "LineageId": 1089
+  },
+  {
+    "CharacterId": 1350000500,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1350000500,
+    "LineageId": 1103
+  },
+  {
+    "CharacterId": 1350000500,
+    "LineageId": 1105
+  },
+  {
+    "CharacterId": 1350000500,
+    "LineageId": 1111
   },
   {
     "CharacterId": 1370000100,
@@ -11970,6 +12026,542 @@
   {
     "CharacterId": 1400003401,
     "LineageId": 1104
+  },
+  {
+    "CharacterId": 1420000100,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420000100,
+    "LineageId": 1005
+  },
+  {
+    "CharacterId": 1420000100,
+    "LineageId": 1100
+  },
+  {
+    "CharacterId": 1420000100,
+    "LineageId": 1102
+  },
+  {
+    "CharacterId": 1420000100,
+    "LineageId": 1105
+  },
+  {
+    "CharacterId": 1420000100,
+    "LineageId": 1140
+  },
+  {
+    "CharacterId": 1420000101,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420000101,
+    "LineageId": 1005
+  },
+  {
+    "CharacterId": 1420000101,
+    "LineageId": 1102
+  },
+  {
+    "CharacterId": 1420000101,
+    "LineageId": 1105
+  },
+  {
+    "CharacterId": 1420000101,
+    "LineageId": 1140
+  },
+  {
+    "CharacterId": 1420000102,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420000102,
+    "LineageId": 1005
+  },
+  {
+    "CharacterId": 1420000102,
+    "LineageId": 1102
+  },
+  {
+    "CharacterId": 1420000102,
+    "LineageId": 1105
+  },
+  {
+    "CharacterId": 1420000102,
+    "LineageId": 1140
+  },
+  {
+    "CharacterId": 1420000103,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420000103,
+    "LineageId": 1005
+  },
+  {
+    "CharacterId": 1420000103,
+    "LineageId": 1102
+  },
+  {
+    "CharacterId": 1420000103,
+    "LineageId": 1105
+  },
+  {
+    "CharacterId": 1420000103,
+    "LineageId": 1140
+  },
+  {
+    "CharacterId": 1420000200,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420000200,
+    "LineageId": 1105
+  },
+  {
+    "CharacterId": 1420000200,
+    "LineageId": 1108
+  },
+  {
+    "CharacterId": 1420000200,
+    "LineageId": 1140
+  },
+  {
+    "CharacterId": 1420000201,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420000201,
+    "LineageId": 1105
+  },
+  {
+    "CharacterId": 1420000201,
+    "LineageId": 1108
+  },
+  {
+    "CharacterId": 1420000201,
+    "LineageId": 1140
+  },
+  {
+    "CharacterId": 1420000202,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420000202,
+    "LineageId": 1105
+  },
+  {
+    "CharacterId": 1420000202,
+    "LineageId": 1108
+  },
+  {
+    "CharacterId": 1420000202,
+    "LineageId": 1140
+  },
+  {
+    "CharacterId": 1420000204,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420000205,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420000205,
+    "LineageId": 1105
+  },
+  {
+    "CharacterId": 1420000205,
+    "LineageId": 1108
+  },
+  {
+    "CharacterId": 1420000205,
+    "LineageId": 1140
+  },
+  {
+    "CharacterId": 1420000500,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420000500,
+    "LineageId": 1105
+  },
+  {
+    "CharacterId": 1420000500,
+    "LineageId": 1140
+  },
+  {
+    "CharacterId": 1420000503,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420000503,
+    "LineageId": 1105
+  },
+  {
+    "CharacterId": 1420000503,
+    "LineageId": 1106
+  },
+  {
+    "CharacterId": 1420000503,
+    "LineageId": 1140
+  },
+  {
+    "CharacterId": 1420000504,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420000504,
+    "LineageId": 1105
+  },
+  {
+    "CharacterId": 1420000504,
+    "LineageId": 1106
+  },
+  {
+    "CharacterId": 1420000504,
+    "LineageId": 1140
+  },
+  {
+    "CharacterId": 1420000506,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420000506,
+    "LineageId": 1102
+  },
+  {
+    "CharacterId": 1420000506,
+    "LineageId": 1105
+  },
+  {
+    "CharacterId": 1420000506,
+    "LineageId": 1106
+  },
+  {
+    "CharacterId": 1420000506,
+    "LineageId": 1140
+  },
+  {
+    "CharacterId": 1420000600,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420000600,
+    "LineageId": 1103
+  },
+  {
+    "CharacterId": 1420000701,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420000701,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1420000701,
+    "LineageId": 1103
+  },
+  {
+    "CharacterId": 1420000702,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420000702,
+    "LineageId": 1103
+  },
+  {
+    "CharacterId": 1420000800,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420000900,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420001400,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420001400,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1420001400,
+    "LineageId": 1106
+  },
+  {
+    "CharacterId": 1420001400,
+    "LineageId": 1107
+  },
+  {
+    "CharacterId": 1420001401,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420001401,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1420001401,
+    "LineageId": 1106
+  },
+  {
+    "CharacterId": 1420001401,
+    "LineageId": 1107
+  },
+  {
+    "CharacterId": 1420001501,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420001501,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1420001900,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420001900,
+    "LineageId": 1006
+  },
+  {
+    "CharacterId": 1420001900,
+    "LineageId": 1099
+  },
+  {
+    "CharacterId": 1420001900,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1420001900,
+    "LineageId": 1102
+  },
+  {
+    "CharacterId": 1420001900,
+    "LineageId": 1104
+  },
+  {
+    "CharacterId": 1420001900,
+    "LineageId": 1108
+  },
+  {
+    "CharacterId": 1420001901,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420001901,
+    "LineageId": 1006
+  },
+  {
+    "CharacterId": 1420001901,
+    "LineageId": 1099
+  },
+  {
+    "CharacterId": 1420001901,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1420001901,
+    "LineageId": 1102
+  },
+  {
+    "CharacterId": 1420001901,
+    "LineageId": 1104
+  },
+  {
+    "CharacterId": 1420001901,
+    "LineageId": 1108
+  },
+  {
+    "CharacterId": 1420001902,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420001902,
+    "LineageId": 1006
+  },
+  {
+    "CharacterId": 1420001902,
+    "LineageId": 1100
+  },
+  {
+    "CharacterId": 1420001902,
+    "LineageId": 1102
+  },
+  {
+    "CharacterId": 1420002002,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420002002,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1420002002,
+    "LineageId": 1102
+  },
+  {
+    "CharacterId": 1420002002,
+    "LineageId": 1106
+  },
+  {
+    "CharacterId": 1420002002,
+    "LineageId": 1107
+  },
+  {
+    "CharacterId": 1420002101,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420002101,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1420002101,
+    "LineageId": 1108
+  },
+  {
+    "CharacterId": 1420002102,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420002102,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1420002102,
+    "LineageId": 1108
+  },
+  {
+    "CharacterId": 1420002200,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420002200,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1420002200,
+    "LineageId": 1103
+  },
+  {
+    "CharacterId": 1420002200,
+    "LineageId": 1104
+  },
+  {
+    "CharacterId": 1420002200,
+    "LineageId": 1108
+  },
+  {
+    "CharacterId": 1420002201,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420002201,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1420002201,
+    "LineageId": 1103
+  },
+  {
+    "CharacterId": 1420002201,
+    "LineageId": 1104
+  },
+  {
+    "CharacterId": 1420002201,
+    "LineageId": 1108
+  },
+  {
+    "CharacterId": 1420002300,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420002300,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1420002300,
+    "LineageId": 1103
+  },
+  {
+    "CharacterId": 1420002300,
+    "LineageId": 1104
+  },
+  {
+    "CharacterId": 1420002600,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420002600,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1420002601,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420002601,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1420002700,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420002700,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1420002900,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420002900,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1420003700,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420003700,
+    "LineageId": 1103
+  },
+  {
+    "CharacterId": 1420003700,
+    "LineageId": 1104
+  },
+  {
+    "CharacterId": 1420003700,
+    "LineageId": 1107
+  },
+  {
+    "CharacterId": 1420003800,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420003800,
+    "LineageId": 1107
+  },
+  {
+    "CharacterId": 1420003900,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420004000,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 1420004000,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 1420004000,
+    "LineageId": 1106
   },
   {
     "CharacterId": 1430000100,
@@ -14130,5 +14722,41 @@
   {
     "CharacterId": 2400000300,
     "LineageId": 1002
+  },
+  {
+    "CharacterId": 2420000100,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 2420000100,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 2420000200,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 2420000200,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 2420000300,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 2420000300,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 2420000400,
+    "LineageId": 1001
+  },
+  {
+    "CharacterId": 2420000400,
+    "LineageId": 1101
+  },
+  {
+    "CharacterId": 2420000500,
+    "LineageId": 1001
   }
 ]

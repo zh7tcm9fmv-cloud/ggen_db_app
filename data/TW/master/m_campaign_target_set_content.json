@@ -5439,6 +5439,13 @@
     "TransitionId": 35000000000000
   },
   {
+    "Id": 12612500101,
+    "CampaignTargetSetId": 126125001,
+    "CampaignTargetTypeIndex": 2,
+    "TargetId": 4200,
+    "TransitionId": 20000042000103
+  },
+  {
     "Id": 42510500101,
     "CampaignTargetSetId": 425105001,
     "CampaignTargetTypeIndex": 4,

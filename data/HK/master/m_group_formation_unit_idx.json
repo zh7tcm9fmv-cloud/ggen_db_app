@@ -48,6 +48,12 @@
     "PositionNumber": 4
   },
   {
+    "Id": 19430160,
+    "GroupFormationIdxId": 3874547827,
+    "ForceNumber": 1,
+    "PositionNumber": 1
+  },
+  {
     "Id": 21406118,
     "GroupFormationIdxId": 1562189401,
     "ForceNumber": 2,
@@ -156,6 +162,12 @@
     "PositionNumber": 2
   },
   {
+    "Id": 52985398,
+    "GroupFormationIdxId": 3874547827,
+    "ForceNumber": 1,
+    "PositionNumber": 3
+  },
+  {
     "Id": 53230128,
     "GroupFormationIdxId": 2787611883,
     "ForceNumber": 1,
@@ -220,6 +232,12 @@
     "GroupFormationIdxId": 2701790721,
     "ForceNumber": 4,
     "PositionNumber": 1
+  },
+  {
+    "Id": 69763017,
+    "GroupFormationIdxId": 3874547827,
+    "ForceNumber": 1,
+    "PositionNumber": 2
   },
   {
     "Id": 70007747,
@@ -288,6 +306,12 @@
     "PositionNumber": 4
   },
   {
+    "Id": 86540636,
+    "GroupFormationIdxId": 3874547827,
+    "ForceNumber": 1,
+    "PositionNumber": 5
+  },
+  {
     "Id": 86785366,
     "GroupFormationIdxId": 2787611883,
     "ForceNumber": 1,
@@ -340,6 +364,12 @@
     "GroupFormationIdxId": 1983958562,
     "ForceNumber": 2,
     "PositionNumber": 5
+  },
+  {
+    "Id": 103318255,
+    "GroupFormationIdxId": 3874547827,
+    "ForceNumber": 1,
+    "PositionNumber": 4
   },
   {
     "Id": 104481360,
@@ -1554,6 +1584,12 @@
     "PositionNumber": 3
   },
   {
+    "Id": 551158299,
+    "GroupFormationIdxId": 868915758,
+    "ForceNumber": 2,
+    "PositionNumber": 1
+  },
+  {
     "Id": 555526159,
     "GroupFormationIdxId": 2631113009,
     "ForceNumber": 1,
@@ -1590,10 +1626,22 @@
     "PositionNumber": 2
   },
   {
+    "Id": 567935918,
+    "GroupFormationIdxId": 868915758,
+    "ForceNumber": 2,
+    "PositionNumber": 2
+  },
+  {
     "Id": 571174816,
     "GroupFormationIdxId": 4090240189,
     "ForceNumber": 2,
     "PositionNumber": 4
+  },
+  {
+    "Id": 573700568,
+    "GroupFormationIdxId": 1656463619,
+    "ForceNumber": 1,
+    "PositionNumber": 1
   },
   {
     "Id": 574198934,
@@ -1624,6 +1672,12 @@
     "GroupFormationIdxId": 2026256561,
     "ForceNumber": 1,
     "PositionNumber": 2
+  },
+  {
+    "Id": 584713537,
+    "GroupFormationIdxId": 868915758,
+    "ForceNumber": 2,
+    "PositionNumber": 3
   },
   {
     "Id": 584998520,
@@ -1668,6 +1722,12 @@
     "PositionNumber": 1
   },
   {
+    "Id": 601491156,
+    "GroupFormationIdxId": 868915758,
+    "ForceNumber": 2,
+    "PositionNumber": 4
+  },
+  {
     "Id": 601588536,
     "GroupFormationIdxId": 2700214790,
     "ForceNumber": 1,
@@ -1684,6 +1744,12 @@
     "GroupFormationIdxId": 3233522548,
     "ForceNumber": 2,
     "PositionNumber": 5
+  },
+  {
+    "Id": 607255806,
+    "GroupFormationIdxId": 1656463619,
+    "ForceNumber": 1,
+    "PositionNumber": 3
   },
   {
     "Id": 607754172,
@@ -1710,6 +1776,12 @@
     "PositionNumber": 3
   },
   {
+    "Id": 618268775,
+    "GroupFormationIdxId": 868915758,
+    "ForceNumber": 2,
+    "PositionNumber": 5
+  },
+  {
     "Id": 618366155,
     "GroupFormationIdxId": 2700214790,
     "ForceNumber": 1,
@@ -1731,6 +1803,12 @@
     "Id": 621719804,
     "GroupFormationIdxId": 3233522548,
     "ForceNumber": 2,
+    "PositionNumber": 2
+  },
+  {
+    "Id": 624033425,
+    "GroupFormationIdxId": 1656463619,
+    "ForceNumber": 1,
     "PositionNumber": 2
   },
   {
@@ -1802,6 +1880,12 @@
   {
     "Id": 640735960,
     "GroupFormationIdxId": 1871718493,
+    "ForceNumber": 1,
+    "PositionNumber": 5
+  },
+  {
+    "Id": 640811044,
+    "GroupFormationIdxId": 1656463619,
     "ForceNumber": 1,
     "PositionNumber": 5
   },
@@ -1892,6 +1976,12 @@
   {
     "Id": 657513579,
     "GroupFormationIdxId": 1871718493,
+    "ForceNumber": 1,
+    "PositionNumber": 4
+  },
+  {
+    "Id": 657588663,
+    "GroupFormationIdxId": 1656463619,
     "ForceNumber": 1,
     "PositionNumber": 4
   },
@@ -2244,6 +2334,12 @@
     "PositionNumber": 3
   },
   {
+    "Id": 709121760,
+    "GroupFormationIdxId": 3094929909,
+    "ForceNumber": 2,
+    "PositionNumber": 1
+  },
+  {
     "Id": 711605786,
     "GroupFormationIdxId": 2537035417,
     "ForceNumber": 2,
@@ -2442,6 +2538,12 @@
     "PositionNumber": 1
   },
   {
+    "Id": 742676998,
+    "GroupFormationIdxId": 3094929909,
+    "ForceNumber": 2,
+    "PositionNumber": 3
+  },
+  {
     "Id": 743265938,
     "GroupFormationIdxId": 3404702261,
     "ForceNumber": 2,
@@ -2511,6 +2613,12 @@
     "Id": 758179293,
     "GroupFormationIdxId": 1871718493,
     "ForceNumber": 1,
+    "PositionNumber": 2
+  },
+  {
+    "Id": 759454617,
+    "GroupFormationIdxId": 3094929909,
+    "ForceNumber": 2,
     "PositionNumber": 2
   },
   {
@@ -2598,6 +2706,12 @@
     "PositionNumber": 5
   },
   {
+    "Id": 776232236,
+    "GroupFormationIdxId": 3094929909,
+    "ForceNumber": 2,
+    "PositionNumber": 5
+  },
+  {
     "Id": 777050025,
     "GroupFormationIdxId": 1178028835,
     "ForceNumber": 1,
@@ -2674,6 +2788,12 @@
     "GroupFormationIdxId": 416730114,
     "ForceNumber": 2,
     "PositionNumber": 2
+  },
+  {
+    "Id": 793009855,
+    "GroupFormationIdxId": 3094929909,
+    "ForceNumber": 2,
+    "PositionNumber": 4
   },
   {
     "Id": 793827644,
@@ -4008,6 +4128,12 @@
     "PositionNumber": 1
   },
   {
+    "Id": 1201664096,
+    "GroupFormationIdxId": 682384333,
+    "ForceNumber": 1,
+    "PositionNumber": 4
+  },
+  {
     "Id": 1203116463,
     "GroupFormationIdxId": 4216127742,
     "ForceNumber": 1,
@@ -4048,6 +4174,12 @@
     "GroupFormationIdxId": 2753740332,
     "ForceNumber": 1,
     "PositionNumber": 4
+  },
+  {
+    "Id": 1218441715,
+    "GroupFormationIdxId": 682384333,
+    "ForceNumber": 1,
+    "PositionNumber": 5
   },
   {
     "Id": 1224108560,
@@ -4206,6 +4338,12 @@
     "PositionNumber": 1
   },
   {
+    "Id": 1275277360,
+    "GroupFormationIdxId": 868915758,
+    "ForceNumber": 1,
+    "PositionNumber": 3
+  },
+  {
     "Id": 1277123655,
     "GroupFormationIdxId": 2667449108,
     "ForceNumber": 1,
@@ -4230,6 +4368,12 @@
     "PositionNumber": 3
   },
   {
+    "Id": 1285552191,
+    "GroupFormationIdxId": 682384333,
+    "ForceNumber": 1,
+    "PositionNumber": 1
+  },
+  {
     "Id": 1286196273,
     "GroupFormationIdxId": 2988607872,
     "ForceNumber": 2,
@@ -4240,6 +4384,12 @@
     "GroupFormationIdxId": 2400899109,
     "ForceNumber": 2,
     "PositionNumber": 3
+  },
+  {
+    "Id": 1292054979,
+    "GroupFormationIdxId": 868915758,
+    "ForceNumber": 1,
+    "PositionNumber": 2
   },
   {
     "Id": 1297761405,
@@ -4260,10 +4410,22 @@
     "PositionNumber": 2
   },
   {
+    "Id": 1302329810,
+    "GroupFormationIdxId": 682384333,
+    "ForceNumber": 1,
+    "PositionNumber": 2
+  },
+  {
     "Id": 1308576949,
     "GroupFormationIdxId": 2400899109,
     "ForceNumber": 2,
     "PositionNumber": 2
+  },
+  {
+    "Id": 1308832598,
+    "GroupFormationIdxId": 868915758,
+    "ForceNumber": 1,
+    "PositionNumber": 1
   },
   {
     "Id": 1311784526,
@@ -4302,6 +4464,12 @@
     "PositionNumber": 1
   },
   {
+    "Id": 1319107429,
+    "GroupFormationIdxId": 682384333,
+    "ForceNumber": 1,
+    "PositionNumber": 3
+  },
+  {
     "Id": 1320708480,
     "GroupFormationIdxId": 3052485068,
     "ForceNumber": 2,
@@ -4318,6 +4486,12 @@
     "GroupFormationIdxId": 90474718,
     "ForceNumber": 1,
     "PositionNumber": 4
+  },
+  {
+    "Id": 1326127800,
+    "GroupFormationIdxId": 3094929909,
+    "ForceNumber": 1,
+    "PositionNumber": 2
   },
   {
     "Id": 1328562145,
@@ -4360,6 +4534,12 @@
     "GroupFormationIdxId": 90474718,
     "ForceNumber": 1,
     "PositionNumber": 5
+  },
+  {
+    "Id": 1342905419,
+    "GroupFormationIdxId": 3094929909,
+    "ForceNumber": 1,
+    "PositionNumber": 3
   },
   {
     "Id": 1345339764,
@@ -4434,6 +4614,18 @@
     "PositionNumber": 5
   },
   {
+    "Id": 1375943074,
+    "GroupFormationIdxId": 868915758,
+    "ForceNumber": 1,
+    "PositionNumber": 5
+  },
+  {
+    "Id": 1376460657,
+    "GroupFormationIdxId": 3094929909,
+    "ForceNumber": 1,
+    "PositionNumber": 1
+  },
+  {
     "Id": 1376470233,
     "GroupFormationIdxId": 1741284444,
     "ForceNumber": 2,
@@ -4468,6 +4660,12 @@
     "GroupFormationIdxId": 1413552796,
     "ForceNumber": 1,
     "PositionNumber": 3
+  },
+  {
+    "Id": 1392720693,
+    "GroupFormationIdxId": 868915758,
+    "ForceNumber": 1,
+    "PositionNumber": 4
   },
   {
     "Id": 1393247852,
@@ -4510,6 +4708,12 @@
     "GroupFormationIdxId": 1561946141,
     "ForceNumber": 2,
     "PositionNumber": 3
+  },
+  {
+    "Id": 1402208432,
+    "GroupFormationIdxId": 1982592186,
+    "ForceNumber": 1,
+    "PositionNumber": 1
   },
   {
     "Id": 1404596575,
@@ -4584,6 +4788,12 @@
     "PositionNumber": 3
   },
   {
+    "Id": 1426793514,
+    "GroupFormationIdxId": 3094929909,
+    "ForceNumber": 1,
+    "PositionNumber": 4
+  },
+  {
     "Id": 1427493374,
     "GroupFormationIdxId": 3562182878,
     "ForceNumber": 2,
@@ -4620,6 +4830,12 @@
     "PositionNumber": 5
   },
   {
+    "Id": 1435763670,
+    "GroupFormationIdxId": 1982592186,
+    "ForceNumber": 1,
+    "PositionNumber": 3
+  },
+  {
     "Id": 1436103132,
     "GroupFormationIdxId": 2428964254,
     "ForceNumber": 2,
@@ -4648,6 +4864,12 @@
     "GroupFormationIdxId": 1908856156,
     "ForceNumber": 2,
     "PositionNumber": 4
+  },
+  {
+    "Id": 1443571133,
+    "GroupFormationIdxId": 3094929909,
+    "ForceNumber": 1,
+    "PositionNumber": 5
   },
   {
     "Id": 1443580709,
@@ -4698,6 +4920,12 @@
     "PositionNumber": 5
   },
   {
+    "Id": 1452541289,
+    "GroupFormationIdxId": 1982592186,
+    "ForceNumber": 1,
+    "PositionNumber": 2
+  },
+  {
     "Id": 1458720094,
     "GroupFormationIdxId": 3948800231,
     "ForceNumber": 2,
@@ -4740,6 +4968,12 @@
     "PositionNumber": 4
   },
   {
+    "Id": 1469318908,
+    "GroupFormationIdxId": 1982592186,
+    "ForceNumber": 1,
+    "PositionNumber": 5
+  },
+  {
     "Id": 1469658370,
     "GroupFormationIdxId": 2428964254,
     "ForceNumber": 2,
@@ -4748,6 +4982,12 @@
   {
     "Id": 1477826231,
     "GroupFormationIdxId": 3562182878,
+    "ForceNumber": 2,
+    "PositionNumber": 4
+  },
+  {
+    "Id": 1478694592,
+    "GroupFormationIdxId": 768914691,
     "ForceNumber": 2,
     "PositionNumber": 4
   },
@@ -4762,6 +5002,12 @@
     "GroupFormationIdxId": 2026256561,
     "ForceNumber": 2,
     "PositionNumber": 3
+  },
+  {
+    "Id": 1486096527,
+    "GroupFormationIdxId": 1982592186,
+    "ForceNumber": 1,
+    "PositionNumber": 4
   },
   {
     "Id": 1486435989,
@@ -4780,6 +5026,12 @@
     "GroupFormationIdxId": 2817644434,
     "ForceNumber": 1,
     "PositionNumber": 3
+  },
+  {
+    "Id": 1495472211,
+    "GroupFormationIdxId": 768914691,
+    "ForceNumber": 2,
+    "PositionNumber": 5
   },
   {
     "Id": 1496131432,
@@ -5010,6 +5262,12 @@
     "PositionNumber": 4
   },
   {
+    "Id": 1562582687,
+    "GroupFormationIdxId": 768914691,
+    "ForceNumber": 2,
+    "PositionNumber": 1
+  },
+  {
     "Id": 1569217773,
     "GroupFormationIdxId": 2545584958,
     "ForceNumber": 1,
@@ -5026,6 +5284,12 @@
     "GroupFormationIdxId": 2146633699,
     "ForceNumber": 2,
     "PositionNumber": 5
+  },
+  {
+    "Id": 1579360306,
+    "GroupFormationIdxId": 768914691,
+    "ForceNumber": 2,
+    "PositionNumber": 2
   },
   {
     "Id": 1580019527,
@@ -5074,6 +5338,12 @@
     "GroupFormationIdxId": 439349952,
     "ForceNumber": 2,
     "PositionNumber": 1
+  },
+  {
+    "Id": 1596137925,
+    "GroupFormationIdxId": 768914691,
+    "ForceNumber": 2,
+    "PositionNumber": 3
   },
   {
     "Id": 1596797146,
@@ -8154,6 +8424,12 @@
     "PositionNumber": 3
   },
   {
+    "Id": 2512999822,
+    "GroupFormationIdxId": 682384333,
+    "ForceNumber": 2,
+    "PositionNumber": 5
+  },
+  {
     "Id": 2518754258,
     "GroupFormationIdxId": 2677060513,
     "ForceNumber": 1,
@@ -8196,6 +8472,12 @@
     "PositionNumber": 2
   },
   {
+    "Id": 2529777441,
+    "GroupFormationIdxId": 682384333,
+    "ForceNumber": 2,
+    "PositionNumber": 4
+  },
+  {
     "Id": 2538307343,
     "GroupFormationIdxId": 3545286182,
     "ForceNumber": 2,
@@ -8236,6 +8518,12 @@
     "GroupFormationIdxId": 906300052,
     "ForceNumber": 1,
     "PositionNumber": 5
+  },
+  {
+    "Id": 2546555060,
+    "GroupFormationIdxId": 682384333,
+    "ForceNumber": 2,
+    "PositionNumber": 3
   },
   {
     "Id": 2555084962,
@@ -8290,6 +8578,12 @@
     "GroupFormationIdxId": 906300052,
     "ForceNumber": 1,
     "PositionNumber": 4
+  },
+  {
+    "Id": 2563332679,
+    "GroupFormationIdxId": 682384333,
+    "ForceNumber": 2,
+    "PositionNumber": 2
   },
   {
     "Id": 2564327992,
@@ -8350,6 +8644,12 @@
     "GroupFormationIdxId": 386697563,
     "ForceNumber": 2,
     "PositionNumber": 4
+  },
+  {
+    "Id": 2580110298,
+    "GroupFormationIdxId": 682384333,
+    "ForceNumber": 2,
+    "PositionNumber": 1
   },
   {
     "Id": 2581105611,
@@ -9006,6 +9306,12 @@
     "PositionNumber": 4
   },
   {
+    "Id": 2773525672,
+    "GroupFormationIdxId": 3874547827,
+    "ForceNumber": 2,
+    "PositionNumber": 2
+  },
+  {
     "Id": 2773818572,
     "GroupFormationIdxId": 3333869352,
     "ForceNumber": 2,
@@ -9078,6 +9384,18 @@
     "PositionNumber": 3
   },
   {
+    "Id": 2790030318,
+    "GroupFormationIdxId": 768914691,
+    "ForceNumber": 1,
+    "PositionNumber": 5
+  },
+  {
+    "Id": 2790303291,
+    "GroupFormationIdxId": 3874547827,
+    "ForceNumber": 2,
+    "PositionNumber": 3
+  },
+  {
     "Id": 2790596191,
     "GroupFormationIdxId": 3333869352,
     "ForceNumber": 2,
@@ -9100,6 +9418,12 @@
     "GroupFormationIdxId": 2146633699,
     "ForceNumber": 1,
     "PositionNumber": 1
+  },
+  {
+    "Id": 2801358032,
+    "GroupFormationIdxId": 1656463619,
+    "ForceNumber": 2,
+    "PositionNumber": 2
   },
   {
     "Id": 2804243911,
@@ -9132,6 +9456,12 @@
     "PositionNumber": 2
   },
   {
+    "Id": 2806807937,
+    "GroupFormationIdxId": 768914691,
+    "ForceNumber": 1,
+    "PositionNumber": 4
+  },
+  {
     "Id": 2808511700,
     "GroupFormationIdxId": 2819495416,
     "ForceNumber": 1,
@@ -9156,6 +9486,12 @@
     "PositionNumber": 1
   },
   {
+    "Id": 2818135651,
+    "GroupFormationIdxId": 1656463619,
+    "ForceNumber": 2,
+    "PositionNumber": 3
+  },
+  {
     "Id": 2821346038,
     "GroupFormationIdxId": 2130542441,
     "ForceNumber": 2,
@@ -9170,6 +9506,18 @@
   {
     "Id": 2822937358,
     "GroupFormationIdxId": 139609251,
+    "ForceNumber": 2,
+    "PositionNumber": 1
+  },
+  {
+    "Id": 2823585556,
+    "GroupFormationIdxId": 768914691,
+    "ForceNumber": 1,
+    "PositionNumber": 3
+  },
+  {
+    "Id": 2823858529,
+    "GroupFormationIdxId": 3874547827,
     "ForceNumber": 2,
     "PositionNumber": 1
   },
@@ -9213,6 +9561,12 @@
     "Id": 2839533239,
     "GroupFormationIdxId": 262747204,
     "ForceNumber": 2,
+    "PositionNumber": 2
+  },
+  {
+    "Id": 2840363175,
+    "GroupFormationIdxId": 768914691,
+    "ForceNumber": 1,
     "PositionNumber": 2
   },
   {
@@ -9264,6 +9618,12 @@
     "PositionNumber": 2
   },
   {
+    "Id": 2851690889,
+    "GroupFormationIdxId": 1656463619,
+    "ForceNumber": 2,
+    "PositionNumber": 1
+  },
+  {
     "Id": 2853182456,
     "GroupFormationIdxId": 2701004346,
     "ForceNumber": 1,
@@ -9285,6 +9645,12 @@
     "Id": 2856310858,
     "GroupFormationIdxId": 262747204,
     "ForceNumber": 2,
+    "PositionNumber": 1
+  },
+  {
+    "Id": 2857140794,
+    "GroupFormationIdxId": 768914691,
+    "ForceNumber": 1,
     "PositionNumber": 1
   },
   {
@@ -9342,6 +9708,12 @@
     "PositionNumber": 5
   },
   {
+    "Id": 2874191386,
+    "GroupFormationIdxId": 3874547827,
+    "ForceNumber": 2,
+    "PositionNumber": 4
+  },
+  {
     "Id": 2874543580,
     "GroupFormationIdxId": 1829756235,
     "ForceNumber": 1,
@@ -9390,6 +9762,12 @@
     "PositionNumber": 5
   },
   {
+    "Id": 2890969005,
+    "GroupFormationIdxId": 3874547827,
+    "ForceNumber": 2,
+    "PositionNumber": 5
+  },
+  {
     "Id": 2891321199,
     "GroupFormationIdxId": 1829756235,
     "ForceNumber": 1,
@@ -9406,6 +9784,12 @@
     "GroupFormationIdxId": 2717781965,
     "ForceNumber": 1,
     "PositionNumber": 3
+  },
+  {
+    "Id": 2902023746,
+    "GroupFormationIdxId": 1656463619,
+    "ForceNumber": 2,
+    "PositionNumber": 4
   },
   {
     "Id": 2905234133,
@@ -9448,6 +9832,12 @@
     "GroupFormationIdxId": 2215368101,
     "ForceNumber": 1,
     "PositionNumber": 3
+  },
+  {
+    "Id": 2918801365,
+    "GroupFormationIdxId": 1656463619,
+    "ForceNumber": 2,
+    "PositionNumber": 5
   },
   {
     "Id": 2924876437,
@@ -13938,6 +14328,12 @@
     "PositionNumber": 4
   },
   {
+    "Id": 4156303944,
+    "GroupFormationIdxId": 1982592186,
+    "ForceNumber": 2,
+    "PositionNumber": 2
+  },
+  {
     "Id": 4159812470,
     "GroupFormationIdxId": 1595882284,
     "ForceNumber": 2,
@@ -14008,6 +14404,12 @@
     "GroupFormationIdxId": 2192398639,
     "ForceNumber": 1,
     "PositionNumber": 5
+  },
+  {
+    "Id": 4173081563,
+    "GroupFormationIdxId": 1982592186,
+    "ForceNumber": 2,
+    "PositionNumber": 3
   },
   {
     "Id": 4176137688,
@@ -14122,6 +14524,12 @@
     "GroupFormationIdxId": 2096210272,
     "ForceNumber": 2,
     "PositionNumber": 5
+  },
+  {
+    "Id": 4206636801,
+    "GroupFormationIdxId": 1982592186,
+    "ForceNumber": 2,
+    "PositionNumber": 1
   },
   {
     "Id": 4207918824,
@@ -14262,6 +14670,12 @@
     "PositionNumber": 5
   },
   {
+    "Id": 4256969658,
+    "GroupFormationIdxId": 1982592186,
+    "ForceNumber": 2,
+    "PositionNumber": 4
+  },
+  {
     "Id": 4258353356,
     "GroupFormationIdxId": 4166951322,
     "ForceNumber": 1,
@@ -14314,6 +14728,12 @@
     "GroupFormationIdxId": 580670367,
     "ForceNumber": 2,
     "PositionNumber": 4
+  },
+  {
+    "Id": 4273747277,
+    "GroupFormationIdxId": 1982592186,
+    "ForceNumber": 2,
+    "PositionNumber": 5
   },
   {
     "Id": 4274959312,

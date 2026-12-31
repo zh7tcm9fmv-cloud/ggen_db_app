@@ -960,6 +960,21 @@
     "SupporterActiveSkillId": 1300000760300
   },
   {
+    "SupporterId": 1300000850,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1300000850100
+  },
+  {
+    "SupporterId": 1300000850,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1300000850200
+  },
+  {
+    "SupporterId": 1300000850,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1300000850300
+  },
+  {
     "SupporterId": 1305000150,
     "RequiredLevel": 1,
     "SupporterActiveSkillId": 1305000150100
@@ -1213,6 +1228,51 @@
     "SupporterId": 1400000250,
     "RequiredLevel": 80,
     "SupporterActiveSkillId": 1400000250300
+  },
+  {
+    "SupporterId": 1420000150,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1420000150100
+  },
+  {
+    "SupporterId": 1420000150,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1420000150200
+  },
+  {
+    "SupporterId": 1420000150,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1420000150300
+  },
+  {
+    "SupporterId": 1420000250,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1420000250100
+  },
+  {
+    "SupporterId": 1420000250,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1420000250200
+  },
+  {
+    "SupporterId": 1420000250,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1420000250300
+  },
+  {
+    "SupporterId": 1420000350,
+    "RequiredLevel": 1,
+    "SupporterActiveSkillId": 1420000350100
+  },
+  {
+    "SupporterId": 1420000350,
+    "RequiredLevel": 45,
+    "SupporterActiveSkillId": 1420000350200
+  },
+  {
+    "SupporterId": 1420000350,
+    "RequiredLevel": 80,
+    "SupporterActiveSkillId": 1420000350300
   },
   {
     "SupporterId": 1430000150,

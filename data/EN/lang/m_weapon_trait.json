@@ -7608,6 +7608,66 @@
     "value": "Collateral Damage LV 6"
   },
   {
+    "id": 140700000301280401,
+    "value": "Absolute Hit"
+  },
+  {
+    "id": 140700000301280402,
+    "value": "Scaling Weapon Power(More Remaining HP) LV 4"
+  },
+  {
+    "id": 140700000301280403,
+    "value": "Preemptive Strike"
+  },
+  {
+    "id": 140700000301280501,
+    "value": "Absolute Hit"
+  },
+  {
+    "id": 140700000301280502,
+    "value": "Scaling Weapon Power(More Remaining HP) LV 5"
+  },
+  {
+    "id": 140700000301280503,
+    "value": "Preemptive Strike"
+  },
+  {
+    "id": 140700000301280601,
+    "value": "Absolute Hit"
+  },
+  {
+    "id": 140700000301280602,
+    "value": "Scaling Weapon Power(More Remaining HP) LV 6"
+  },
+  {
+    "id": 140700000301280603,
+    "value": "Preemptive Strike"
+  },
+  {
+    "id": 140700000301290301,
+    "value": "Absolute Hit"
+  },
+  {
+    "id": 140700000301290302,
+    "value": "Piercing"
+  },
+  {
+    "id": 140700000301290401,
+    "value": "Absolute Hit"
+  },
+  {
+    "id": 140700000301290402,
+    "value": "Piercing"
+  },
+  {
+    "id": 140700000301290501,
+    "value": "Absolute Hit"
+  },
+  {
+    "id": 140700000301290502,
+    "value": "Piercing"
+  },
+  {
     "id": 140700000301310301,
     "value": "Absolute Hit LV 3"
   },
@@ -9056,6 +9116,42 @@
     "value": "Able to move after use"
   },
   {
+    "id": 140700000310530101,
+    "value": "Piercing LV 1"
+  },
+  {
+    "id": 140700000310530201,
+    "value": "Piercing LV 2"
+  },
+  {
+    "id": 140700000310530301,
+    "value": "Piercing LV 3"
+  },
+  {
+    "id": 140700000310530401,
+    "value": "Piercing LV 4"
+  },
+  {
+    "id": 140700000310530501,
+    "value": "Piercing LV 5"
+  },
+  {
+    "id": 140700000310530601,
+    "value": "Piercing LV 6"
+  },
+  {
+    "id": 140700000310530701,
+    "value": "Piercing LV 7"
+  },
+  {
+    "id": 140700000310530801,
+    "value": "Piercing LV 8"
+  },
+  {
+    "id": 140700000310530901,
+    "value": "Piercing LV 9"
+  },
+  {
     "id": 140700000320030101,
     "value": "Decreased ATK (1 turn(s)) LV 1"
   },
@@ -9706,6 +9802,42 @@
   {
     "id": 140700000320490502,
     "value": "MOV Down (1 turn(s)) LV 5"
+  },
+  {
+    "id": 140700000320540101,
+    "value": "Piercing LV 1"
+  },
+  {
+    "id": 140700000320540201,
+    "value": "Piercing LV 2"
+  },
+  {
+    "id": 140700000320540301,
+    "value": "Piercing LV 3"
+  },
+  {
+    "id": 140700000320540401,
+    "value": "Piercing LV 4"
+  },
+  {
+    "id": 140700000320540501,
+    "value": "Piercing LV 5"
+  },
+  {
+    "id": 140700000320540601,
+    "value": "Piercing LV 6"
+  },
+  {
+    "id": 140700000320540701,
+    "value": "Piercing LV 7"
+  },
+  {
+    "id": 140700000320540801,
+    "value": "Piercing LV 8"
+  },
+  {
+    "id": 140700000320540901,
+    "value": "Piercing LV 9"
   },
   {
     "id": 140700000350100001,
@@ -19120,6 +19252,66 @@
     "value": "When attacking a 1x1-sized enemy,\ndeal 20% Collateral Damage to enemies within 1 spaces of the target."
   },
   {
+    "id": 140800000301280401,
+    "value": "Absolute Hit\nNullify Weapon Attribute & Weapon Type Damage Reduction"
+  },
+  {
+    "id": 140800000301280402,
+    "value": "The higher own remaining HP, the greater Weapon Power increases (up to 12% increase)."
+  },
+  {
+    "id": 140800000301280403,
+    "value": "Preemptive Strike"
+  },
+  {
+    "id": 140800000301280501,
+    "value": "Absolute Hit\nNullify Weapon Attribute & Weapon Type Damage Reduction"
+  },
+  {
+    "id": 140800000301280502,
+    "value": "The higher own remaining HP, the greater Weapon Power increases (up to 15% increase)."
+  },
+  {
+    "id": 140800000301280503,
+    "value": "Preemptive Strike"
+  },
+  {
+    "id": 140800000301280601,
+    "value": "Absolute Hit\nNullify Weapon Attribute & Weapon Type Damage Reduction"
+  },
+  {
+    "id": 140800000301280602,
+    "value": "The higher own remaining HP, the greater Weapon Power increases (up to 17% increase)."
+  },
+  {
+    "id": 140800000301280603,
+    "value": "Preemptive Strike"
+  },
+  {
+    "id": 140800000301290301,
+    "value": "Absolute Hit"
+  },
+  {
+    "id": 140800000301290302,
+    "value": "When this unit attacks, reduce enemy's DEF by 10% for this attack."
+  },
+  {
+    "id": 140800000301290401,
+    "value": "Absolute Hit"
+  },
+  {
+    "id": 140800000301290402,
+    "value": "When this unit attacks, reduce enemy's DEF by 15% for this attack."
+  },
+  {
+    "id": 140800000301290501,
+    "value": "Absolute Hit"
+  },
+  {
+    "id": 140800000301290502,
+    "value": "When this unit attacks, reduce enemy's DEF by 20% for this attack."
+  },
+  {
     "id": 140800000301310301,
     "value": "Absolute Hit\nNullify Weapon Attribute & Weapon Type Damage Reduction"
   },
@@ -20568,6 +20760,42 @@
     "value": "Able to move after use"
   },
   {
+    "id": 140800000310530101,
+    "value": "When this unit attacks, reduce enemy's DEF by 2% for this attack."
+  },
+  {
+    "id": 140800000310530201,
+    "value": "When this unit attacks, reduce enemy's DEF by 5% for this attack."
+  },
+  {
+    "id": 140800000310530301,
+    "value": "When this unit attacks, reduce enemy's DEF by 10% for this attack."
+  },
+  {
+    "id": 140800000310530401,
+    "value": "When this unit attacks, reduce enemy's DEF by 15% for this attack."
+  },
+  {
+    "id": 140800000310530501,
+    "value": "When this unit attacks, reduce enemy's DEF by 20% for this attack."
+  },
+  {
+    "id": 140800000310530601,
+    "value": "When this unit attacks, reduce enemy's DEF by 25% for this attack."
+  },
+  {
+    "id": 140800000310530701,
+    "value": "When this unit attacks, reduce enemy's DEF by 30% for this attack."
+  },
+  {
+    "id": 140800000310530801,
+    "value": "When this unit attacks, reduce enemy's DEF by 35% for this attack."
+  },
+  {
+    "id": 140800000310530901,
+    "value": "When this unit attacks, reduce enemy's DEF by 40% for this attack."
+  },
+  {
     "id": 140800000320030101,
     "value": "Weapon Effect Value Up (& ATK Down 1%)"
   },
@@ -21218,6 +21446,42 @@
   {
     "id": 140800000320490502,
     "value": "Decrease own MOV by5."
+  },
+  {
+    "id": 140800000320540101,
+    "value": "Weapon Effect Value Up (& DEF Down 1%)"
+  },
+  {
+    "id": 140800000320540201,
+    "value": "Weapon Effect Value Up (& DEF Down 2%)"
+  },
+  {
+    "id": 140800000320540301,
+    "value": "Weapon Effect Value Up (& DEF Down 3%)"
+  },
+  {
+    "id": 140800000320540401,
+    "value": "Weapon Effect Value Up (& DEF Down 4%)"
+  },
+  {
+    "id": 140800000320540501,
+    "value": "Weapon Effect Value Up (& DEF Down 5%)"
+  },
+  {
+    "id": 140800000320540601,
+    "value": "Weapon Effect Value Up (& DEF Down 6%)"
+  },
+  {
+    "id": 140800000320540701,
+    "value": "Weapon Effect Value Up (& DEF Down 7%)"
+  },
+  {
+    "id": 140800000320540801,
+    "value": "Weapon Effect Value Up (& DEF Down 8%)"
+  },
+  {
+    "id": 140800000320540901,
+    "value": "Weapon Effect Value Up (& DEF Down 9%)"
   },
   {
     "id": 140800000350100001,

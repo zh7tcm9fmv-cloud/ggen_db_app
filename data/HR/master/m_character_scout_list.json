@@ -1890,6 +1890,118 @@
     "ScheduleId": 2602409901
   },
   {
+    "CharacterId": 1420000200,
+    "RegisterConditionTypeIndex": 2,
+    "TargetId": 42000403,
+    "ScoutCapital": 3000,
+    "ScheduleId": 2612509901
+  },
+  {
+    "CharacterId": 1420000503,
+    "RegisterConditionTypeIndex": 2,
+    "TargetId": 42000903,
+    "ScoutCapital": 3000,
+    "ScheduleId": 2612509901
+  },
+  {
+    "CharacterId": 1420000600,
+    "RegisterConditionTypeIndex": 2,
+    "TargetId": 42000203,
+    "ScoutCapital": 3000,
+    "ScheduleId": 2612509901
+  },
+  {
+    "CharacterId": 1420000701,
+    "RegisterConditionTypeIndex": 2,
+    "TargetId": 42000703,
+    "ScoutCapital": 3000,
+    "ScheduleId": 2612509901
+  },
+  {
+    "CharacterId": 1420000800,
+    "RegisterConditionTypeIndex": 2,
+    "TargetId": 42000803,
+    "ScoutCapital": 3000,
+    "ScheduleId": 2612509901
+  },
+  {
+    "CharacterId": 1420001400,
+    "RegisterConditionTypeIndex": 2,
+    "TargetId": 42000303,
+    "ScoutCapital": 3000,
+    "ScheduleId": 2612509901
+  },
+  {
+    "CharacterId": 1420001501,
+    "RegisterConditionTypeIndex": 2,
+    "TargetId": 42000603,
+    "ScoutCapital": 3000,
+    "ScheduleId": 2612509901
+  },
+  {
+    "CharacterId": 1420001902,
+    "RegisterConditionTypeIndex": 2,
+    "TargetId": 42001603,
+    "ScoutCapital": 3000,
+    "ScheduleId": 2612509901
+  },
+  {
+    "CharacterId": 1420002002,
+    "RegisterConditionTypeIndex": 2,
+    "TargetId": 42001503,
+    "ScoutCapital": 3000,
+    "ScheduleId": 2612509901
+  },
+  {
+    "CharacterId": 1420002102,
+    "RegisterConditionTypeIndex": 2,
+    "TargetId": 42001203,
+    "ScoutCapital": 3000,
+    "ScheduleId": 2612509901
+  },
+  {
+    "CharacterId": 1420002300,
+    "RegisterConditionTypeIndex": 2,
+    "TargetId": 42000703,
+    "ScoutCapital": 3000,
+    "ScheduleId": 2612509901
+  },
+  {
+    "CharacterId": 1420002601,
+    "RegisterConditionTypeIndex": 2,
+    "TargetId": 42001303,
+    "ScoutCapital": 3000,
+    "ScheduleId": 2612509901
+  },
+  {
+    "CharacterId": 1420003700,
+    "RegisterConditionTypeIndex": 2,
+    "TargetId": 42001102,
+    "ScoutCapital": 3000,
+    "ScheduleId": 2612509901
+  },
+  {
+    "CharacterId": 1420003800,
+    "RegisterConditionTypeIndex": 2,
+    "TargetId": 42001003,
+    "ScoutCapital": 3000,
+    "ScheduleId": 2612509901
+  },
+  {
+    "CharacterId": 1420003900,
+    "RegisterConditionTypeIndex": 2,
+    "TargetId": 42001003,
+    "ScoutCapital": 3000,
+    "ScheduleId": 2612509901
+  },
+  {
+    "CharacterId": 1420004000,
+    "RegisterConditionTypeIndex": 2,
+    "TargetId": 42001102,
+    "ScoutCapital": 3000,
+    "ScheduleId": 2612509901
+  },
+  {
     "CharacterId": 1430000101,
     "RegisterConditionTypeIndex": 2,
     "TargetId": 43000704,

@@ -1760,6 +1760,10 @@
     "value": "(Action: Counter) Increased ATK LV 2"
   },
   {
+    "id": 140100000101160301,
+    "value": "(Action: Counter) Increased ATK LV 3"
+  },
+  {
     "id": 140100000101160401,
     "value": "(Action: Counter) Increased ATK LV 4"
   },
@@ -2212,6 +2216,10 @@
     "value": "(Cond: Combat) Increased ATK & DEF LV 3"
   },
   {
+    "id": 140100000101750100,
+    "value": "(Cond: Vigor) Increased ATK & MOV LV 1"
+  },
+  {
     "id": 140100000101750300,
     "value": "(Cond: Vigor) Increased ATK & MOV LV 3"
   },
@@ -2272,12 +2280,44 @@
     "value": "(Cond: EN) Increased ATK & Increased EN Cost LV 2"
   },
   {
+    "id": 140100000101870201,
+    "value": "(Cond: Combat) Increased ATK LV 2"
+  },
+  {
     "id": 140100000101870301,
     "value": "(Cond: Combat) Increased ATK LV 3"
   },
   {
     "id": 140100000101880101,
     "value": "(Cond: Vigor) Increased Support Defense Range LV 1"
+  },
+  {
+    "id": 140100000101900200,
+    "value": "Advantage: Reconguista in G LV 2"
+  },
+  {
+    "id": 140100000101900300,
+    "value": "Advantage: Reconguista in G LV 3"
+  },
+  {
+    "id": 140100000101900400,
+    "value": "Advantage: Reconguista in G LV 4"
+  },
+  {
+    "id": 140100000101910300,
+    "value": "Reflector Pack LV 3"
+  },
+  {
+    "id": 140100000101910500,
+    "value": "Reflector Pack LV 5"
+  },
+  {
+    "id": 140100000101920101,
+    "value": "(Cond: Range) Increased ATK LV 1"
+  },
+  {
+    "id": 140100000101930201,
+    "value": "(Cond: Vigor) Increased ATK LV 2"
   },
   {
     "id": 140100000101940100,
@@ -2290,6 +2330,22 @@
   {
     "id": 140100000101940300,
     "value": "(Cond: Squad) Increased Max HP & ATK LV 3"
+  },
+  {
+    "id": 140100000102090300,
+    "value": "Reflector Mode LV 3"
+  },
+  {
+    "id": 140100000102090303,
+    "value": "Reflector Mode LV 3"
+  },
+  {
+    "id": 140100000102090500,
+    "value": "Reflector Mode LV 5"
+  },
+  {
+    "id": 140100000102090503,
+    "value": "Reflector Mode LV 5"
   },
   {
     "id": 140100000200010101,
@@ -5612,6 +5668,38 @@
     "value": "(Cond: Squad) Increased ATK LV 1"
   },
   {
+    "id": 140100000203330101,
+    "value": "(Cond: Series) Chance Step Increase LV 1"
+  },
+  {
+    "id": 140100000203340101,
+    "value": "(Cond: Series) Support Attack / Counter Support LV 1"
+  },
+  {
+    "id": 140100000203350101,
+    "value": "(Cond: Series) Support Defense LV 1"
+  },
+  {
+    "id": 140100000203360100,
+    "value": "Affinity: Amerian LV 1"
+  },
+  {
+    "id": 140100000203360200,
+    "value": "Affinity: Amerian LV 2"
+  },
+  {
+    "id": 140100000203370100,
+    "value": "Affinity: Capital Territory LV 1"
+  },
+  {
+    "id": 140100000203370200,
+    "value": "Affinity: Capital Territory LV 2"
+  },
+  {
+    "id": 140100000203390201,
+    "value": "(Cond: Series) Increased ATK When Countering LV 2"
+  },
+  {
     "id": 140100000203400100,
     "value": "Affinity: Wing Series LV 1"
   },
@@ -5630,6 +5718,46 @@
   {
     "id": 140100000203400500,
     "value": "Affinity: Wing Series LV 5"
+  },
+  {
+    "id": 140100000203410200,
+    "value": "Newtype (G-Reco) LV 2"
+  },
+  {
+    "id": 140100000203410300,
+    "value": "Newtype (G-Reco) LV 3"
+  },
+  {
+    "id": 140100000203410500,
+    "value": "Newtype (G-Reco) LV 5"
+  },
+  {
+    "id": 140100000203420100,
+    "value": "(Cond: Tag) Apply Increased ATK & DEF LV 1"
+  },
+  {
+    "id": 140100000203420103,
+    "value": "(Cond: Tag) Increased ATK LV 1"
+  },
+  {
+    "id": 140100000203420104,
+    "value": "(Cond: Tag) Increased DEF LV 1"
+  },
+  {
+    "id": 140100000203430100,
+    "value": "EX Character Ability"
+  },
+  {
+    "id": 140100000203440100,
+    "value": "EX Character Ability"
+  },
+  {
+    "id": 140100000203450100,
+    "value": "EX Character Ability"
+  },
+  {
+    "id": 140100000203460101,
+    "value": "(Cond: Tag) Chance Step Increase LV 1"
   },
   {
     "id": 140100000300010101,
@@ -7896,6 +8024,42 @@
     "value": "Increased Physical Damage Taken (1 turn(s)) LV 9"
   },
   {
+    "id": 140100000310530101,
+    "value": "Piercing LV 1"
+  },
+  {
+    "id": 140100000310530201,
+    "value": "Piercing LV 2"
+  },
+  {
+    "id": 140100000310530301,
+    "value": "Piercing LV 3"
+  },
+  {
+    "id": 140100000310530401,
+    "value": "Piercing LV 4"
+  },
+  {
+    "id": 140100000310530501,
+    "value": "Piercing LV 5"
+  },
+  {
+    "id": 140100000310530601,
+    "value": "Piercing LV 6"
+  },
+  {
+    "id": 140100000310530701,
+    "value": "Piercing LV 7"
+  },
+  {
+    "id": 140100000310530801,
+    "value": "Piercing LV 8"
+  },
+  {
+    "id": 140100000310530901,
+    "value": "Piercing LV 9"
+  },
+  {
     "id": 140100000320030101,
     "value": "Decreased ATK (1 turn(s)) LV 1"
   },
@@ -8530,6 +8694,42 @@
   {
     "id": 140100000320410501,
     "value": "MOV Down (1 turn(s)) LV 5"
+  },
+  {
+    "id": 140100000320540101,
+    "value": "Piercing LV 1"
+  },
+  {
+    "id": 140100000320540201,
+    "value": "Piercing LV 2"
+  },
+  {
+    "id": 140100000320540301,
+    "value": "Piercing LV 3"
+  },
+  {
+    "id": 140100000320540401,
+    "value": "Piercing LV 4"
+  },
+  {
+    "id": 140100000320540501,
+    "value": "Piercing LV 5"
+  },
+  {
+    "id": 140100000320540601,
+    "value": "Piercing LV 6"
+  },
+  {
+    "id": 140100000320540701,
+    "value": "Piercing LV 7"
+  },
+  {
+    "id": 140100000320540801,
+    "value": "Piercing LV 8"
+  },
+  {
+    "id": 140100000320540901,
+    "value": "Piercing LV 9"
   },
   {
     "id": 140100000350100101,
@@ -11536,6 +11736,70 @@
     "value": "Reinforced Armor SSR (Mobile Suit Z Gundam)"
   },
   {
+    "id": 140100000407380100,
+    "value": "Heavyweight Defense Boost R (Reconguista in G)"
+  },
+  {
+    "id": 140100000407390101,
+    "value": "Add-On Armor R (Reconguista in G)"
+  },
+  {
+    "id": 140100000407400101,
+    "value": "Booster Parts SR (Amerian)"
+  },
+  {
+    "id": 140100000407410101,
+    "value": "Limiter OFF SR (Amerian)"
+  },
+  {
+    "id": 140100000407420101,
+    "value": "Reinforced Armor R (Reconguista in G)"
+  },
+  {
+    "id": 140100000407430101,
+    "value": "Limiter OFF R (Reconguista in G)"
+  },
+  {
+    "id": 140100000407440101,
+    "value": "Reinforced Armor SR"
+  },
+  {
+    "id": 140100000407450101,
+    "value": "Limiter OFF SR"
+  },
+  {
+    "id": 140100000407460101,
+    "value": "Booster Parts R (Reconguista in G)"
+  },
+  {
+    "id": 140100000407470100,
+    "value": "Heavyweight Attack Boost R (Reconguista in G)"
+  },
+  {
+    "id": 140100000407480101,
+    "value": "Add-On Armor SR (Genetic Authentication System)"
+  },
+  {
+    "id": 140100000407490101,
+    "value": "Limiter OFF SR (Genetic Authentication System)"
+  },
+  {
+    "id": 140100000407500100,
+    "value": "Auxiliary Chip SSR (Attack) (Reconguista in G)"
+  },
+  {
+    "id": 140100000407510100,
+    "value": "Limiter OFF SR (Fierce Enemy Assault)"
+  },
+  {
+    "id": 140100000407520100,
+    "value": "Reinforced Armor SSR (Fierce Enemy Assault)"
+  },
+  {
+    "id": 140100000407530101,
+    "value": "Limiter OFF SSR (Reconguista in G)"
+  },
+  {
     "id": 140100000407540100,
     "value": "White Haro [Holiday] (White)"
   },
@@ -13222,6 +13486,26 @@
   {
     "id": 140100000511780101,
     "value": "(Cond: HP) Increased ATK LV 10"
+  },
+  {
+    "id": 140100000511801001,
+    "value": "(Cond: Combat) Decreased Beam Weapon Power"
+  },
+  {
+    "id": 140100000511810101,
+    "value": "Fixed Max Damage Taken (Max 1 Damage / Critical Effective)"
+  },
+  {
+    "id": 140100000511810102,
+    "value": "Fixed Max Damage Taken (Max 1 Damage / Critical Effective)"
+  },
+  {
+    "id": 140100000511820102,
+    "value": "Limit Damage Taken (max 2026 damage)"
+  },
+  {
+    "id": 140100000511830102,
+    "value": "Limit Damage Taken (max 2027 damage)"
   },
   {
     "id": 140100000530010100,
@@ -15594,6 +15878,58 @@
   {
     "id": 140100000613330101,
     "value": "(Cond: HP & Vigor & Tag) HP Restoration & Support Defense LV 1"
+  },
+  {
+    "id": 140100000613350101,
+    "value": "Increased MOB"
+  },
+  {
+    "id": 140100000613360201,
+    "value": "(Cond: Character) Increased MOB"
+  },
+  {
+    "id": 140100000613370101,
+    "value": "(Cond: Character) Increased DEF"
+  },
+  {
+    "id": 140100000613370102,
+    "value": "Increased DEF"
+  },
+  {
+    "id": 140100000613380101,
+    "value": "(Cond: Character) Increased DEF"
+  },
+  {
+    "id": 140100000613380102,
+    "value": "Increased DEF"
+  },
+  {
+    "id": 140100000613390101,
+    "value": "(Cond: Character) Increased ATK"
+  },
+  {
+    "id": 140100000613390102,
+    "value": "Increased ATK"
+  },
+  {
+    "id": 140100000613400101,
+    "value": "(Cond: Character) Increased ATK"
+  },
+  {
+    "id": 140100000613400102,
+    "value": "Increased ATK"
+  },
+  {
+    "id": 140100000613410101,
+    "value": "Action Pattern"
+  },
+  {
+    "id": 140100000613420101,
+    "value": "Action Pattern"
+  },
+  {
+    "id": 140100000613430101,
+    "value": "Auto Chance Step LV 1"
   },
   {
     "id": 140100000699000101,

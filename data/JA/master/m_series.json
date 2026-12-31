@@ -951,9 +951,9 @@
     "NameLanguageId": 200100000000004200,
     "DescriptionLanguageId": 200200000000004200,
     "ResourceId": "series_4200",
-    "SortOrder": 18500,
+    "SortOrder": 375,
     "ScheduleId": 0,
-    "ScenarioStageSeriesId": 0,
+    "ScenarioStageSeriesId": 4200,
     "FilterNameLanguageId": 200300000000004200
   },
   {

@@ -54,6 +54,12 @@
     "Bgm": "bgm_4000_0001"
   },
   {
+    "Id": 4200,
+    "ScenarioStageSeriesId": 4200,
+    "ScheduleId": 2612509903,
+    "Bgm": "bgm_4200_0001"
+  },
+  {
     "Id": 5010,
     "ScenarioStageSeriesId": 5010,
     "ScheduleId": 2512409902,

@@ -1,0 +1,16 @@
+[
+  {
+    "Id": 1001,
+    "LabelTitleLanguageId": 131300000000001001,
+    "LabelDescriptionLanguageId": 131400000000001001,
+    "LabelIconImageName": "strategy_hint_0000",
+    "InfoButtonTypeIndex": 69
+  },
+  {
+    "Id": 1002,
+    "LabelTitleLanguageId": 131300000000001002,
+    "LabelDescriptionLanguageId": 131400000000001002,
+    "LabelIconImageName": "strategy_hint_label_0008",
+    "InfoButtonTypeIndex": 69
+  }
+]

@@ -150,6 +150,12 @@
     "TargetId": 4000
   },
   {
+    "ItemId": 240000014200,
+    "TargetIndex": 1,
+    "TargetTypeIndex": 2,
+    "TargetId": 4200
+  },
+  {
     "ItemId": 240000015010,
     "TargetIndex": 1,
     "TargetTypeIndex": 2,
@@ -286,5 +292,11 @@
     "TargetIndex": 1,
     "TargetTypeIndex": 1,
     "TargetId": 1370005660
+  },
+  {
+    "ItemId": 241420000800,
+    "TargetIndex": 1,
+    "TargetTypeIndex": 1,
+    "TargetId": 1420000800
   }
 ]

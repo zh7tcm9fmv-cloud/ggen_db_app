@@ -824,9 +824,29 @@
     "TransitionId": 28002612300601,
     "DestinationTypeIndex": 1,
     "DestinationId": 2612300601,
-    "SortOrder": 1001,
+    "SortOrder": 1035,
     "ResourceId": "gasha_2612300601",
     "ScheduleId": 2612301702,
+    "BannerResourceTypeIndex": 0
+  },
+  {
+    "Id": 2612500101,
+    "TransitionId": 28002612500301,
+    "DestinationTypeIndex": 1,
+    "DestinationId": 2612500301,
+    "SortOrder": 1045,
+    "ResourceId": "gasha_2612500301",
+    "ScheduleId": 2612501701,
+    "BannerResourceTypeIndex": 0
+  },
+  {
+    "Id": 2612500406,
+    "TransitionId": 28002612500406,
+    "DestinationTypeIndex": 1,
+    "DestinationId": 2612500406,
+    "SortOrder": 1040,
+    "ResourceId": "gasha_2612500406",
+    "ScheduleId": 2612501704,
     "BannerResourceTypeIndex": 0
   }
 ]

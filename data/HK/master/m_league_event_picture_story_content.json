@@ -1115,8 +1115,38 @@
     "SceneShotResourceId": "ml_picture_story_300023_00",
     "VoiceResourceId": "",
     "SubtitleLanguageId": 0,
-    "SortOrder": 1,
+    "SortOrder": 4,
     "IsShowTag": true,
     "TagPositionAdjustValueY": 236
+  },
+  {
+    "Id": 3000220202,
+    "LeagueEventPictureStoryGroupId": 30002202,
+    "SceneShotResourceId": "ml_picture_story_300010_02",
+    "VoiceResourceId": "vc_masterleague_0001_adv_0110",
+    "SubtitleLanguageId": 250500003000100202,
+    "SortOrder": 1,
+    "IsShowTag": false,
+    "TagPositionAdjustValueY": 0
+  },
+  {
+    "Id": 3000220203,
+    "LeagueEventPictureStoryGroupId": 30002202,
+    "SceneShotResourceId": "ml_picture_story_300010_02",
+    "VoiceResourceId": "vc_masterleague_0001_adv_0130",
+    "SubtitleLanguageId": 250500003000100203,
+    "SortOrder": 2,
+    "IsShowTag": false,
+    "TagPositionAdjustValueY": 0
+  },
+  {
+    "Id": 3000220204,
+    "LeagueEventPictureStoryGroupId": 30002202,
+    "SceneShotResourceId": "ml_picture_story_300010_04",
+    "VoiceResourceId": "vc_masterleague_0001_adv_0140",
+    "SubtitleLanguageId": 250500003000100204,
+    "SortOrder": 3,
+    "IsShowTag": false,
+    "TagPositionAdjustValueY": 0
   }
 ]

@@ -7854,6 +7854,17 @@
     "CampaignTargetUserTypeTargetId": 0
   },
   {
+    "Id": 126125001,
+    "TargetUserTypeIndex": 1,
+    "CampaignTargetSetId": 126125001,
+    "CampaignEffectId": 126123041,
+    "ScheduleId": 2612502101,
+    "SortOrder": 54,
+    "DescriptionLanguageId": 250200000126125001,
+    "CampaignTargetUserTypeIndex": 1,
+    "CampaignTargetUserTypeTargetId": 0
+  },
+  {
     "Id": 260140001,
     "TargetUserTypeIndex": 1,
     "CampaignTargetSetId": 260140001,

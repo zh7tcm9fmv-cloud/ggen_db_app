@@ -7395,6 +7395,366 @@
     "StageId": 40005301
   },
   {
+    "ScenarioStageId": 42000103,
+    "SortOrder": 1,
+    "StageId": 42000101
+  },
+  {
+    "ScenarioStageId": 42000103,
+    "SortOrder": 2,
+    "StageId": 42000102
+  },
+  {
+    "ScenarioStageId": 42000103,
+    "SortOrder": 3,
+    "StageId": 42000103
+  },
+  {
+    "ScenarioStageId": 42000103,
+    "SortOrder": 4,
+    "StageId": 42000104
+  },
+  {
+    "ScenarioStageId": 42000203,
+    "SortOrder": 1,
+    "StageId": 42000201
+  },
+  {
+    "ScenarioStageId": 42000203,
+    "SortOrder": 2,
+    "StageId": 42000202
+  },
+  {
+    "ScenarioStageId": 42000203,
+    "SortOrder": 3,
+    "StageId": 42000203
+  },
+  {
+    "ScenarioStageId": 42000203,
+    "SortOrder": 4,
+    "StageId": 42000204
+  },
+  {
+    "ScenarioStageId": 42000303,
+    "SortOrder": 1,
+    "StageId": 42000301
+  },
+  {
+    "ScenarioStageId": 42000303,
+    "SortOrder": 2,
+    "StageId": 42000302
+  },
+  {
+    "ScenarioStageId": 42000303,
+    "SortOrder": 3,
+    "StageId": 42000303
+  },
+  {
+    "ScenarioStageId": 42000303,
+    "SortOrder": 4,
+    "StageId": 42000304
+  },
+  {
+    "ScenarioStageId": 42000403,
+    "SortOrder": 1,
+    "StageId": 42000401
+  },
+  {
+    "ScenarioStageId": 42000403,
+    "SortOrder": 2,
+    "StageId": 42000402
+  },
+  {
+    "ScenarioStageId": 42000403,
+    "SortOrder": 3,
+    "StageId": 42000403
+  },
+  {
+    "ScenarioStageId": 42000403,
+    "SortOrder": 4,
+    "StageId": 42000404
+  },
+  {
+    "ScenarioStageId": 42000503,
+    "SortOrder": 1,
+    "StageId": 42000501
+  },
+  {
+    "ScenarioStageId": 42000503,
+    "SortOrder": 2,
+    "StageId": 42000502
+  },
+  {
+    "ScenarioStageId": 42000503,
+    "SortOrder": 3,
+    "StageId": 42000503
+  },
+  {
+    "ScenarioStageId": 42000503,
+    "SortOrder": 4,
+    "StageId": 42000504
+  },
+  {
+    "ScenarioStageId": 42000503,
+    "SortOrder": 5,
+    "StageId": 42000505
+  },
+  {
+    "ScenarioStageId": 42000603,
+    "SortOrder": 1,
+    "StageId": 42000601
+  },
+  {
+    "ScenarioStageId": 42000603,
+    "SortOrder": 2,
+    "StageId": 42000602
+  },
+  {
+    "ScenarioStageId": 42000603,
+    "SortOrder": 3,
+    "StageId": 42000603
+  },
+  {
+    "ScenarioStageId": 42000603,
+    "SortOrder": 4,
+    "StageId": 42000604
+  },
+  {
+    "ScenarioStageId": 42000603,
+    "SortOrder": 5,
+    "StageId": 42000605
+  },
+  {
+    "ScenarioStageId": 42000703,
+    "SortOrder": 1,
+    "StageId": 42000701
+  },
+  {
+    "ScenarioStageId": 42000703,
+    "SortOrder": 2,
+    "StageId": 42000702
+  },
+  {
+    "ScenarioStageId": 42000703,
+    "SortOrder": 3,
+    "StageId": 42000703
+  },
+  {
+    "ScenarioStageId": 42000703,
+    "SortOrder": 4,
+    "StageId": 42000704
+  },
+  {
+    "ScenarioStageId": 42000803,
+    "SortOrder": 1,
+    "StageId": 42000801
+  },
+  {
+    "ScenarioStageId": 42000803,
+    "SortOrder": 2,
+    "StageId": 42000802
+  },
+  {
+    "ScenarioStageId": 42000803,
+    "SortOrder": 3,
+    "StageId": 42000803
+  },
+  {
+    "ScenarioStageId": 42000803,
+    "SortOrder": 4,
+    "StageId": 42000804
+  },
+  {
+    "ScenarioStageId": 42000903,
+    "SortOrder": 1,
+    "StageId": 42000901
+  },
+  {
+    "ScenarioStageId": 42000903,
+    "SortOrder": 2,
+    "StageId": 42000902
+  },
+  {
+    "ScenarioStageId": 42000903,
+    "SortOrder": 3,
+    "StageId": 42000903
+  },
+  {
+    "ScenarioStageId": 42000903,
+    "SortOrder": 4,
+    "StageId": 42000904
+  },
+  {
+    "ScenarioStageId": 42001003,
+    "SortOrder": 1,
+    "StageId": 42001001
+  },
+  {
+    "ScenarioStageId": 42001003,
+    "SortOrder": 2,
+    "StageId": 42001002
+  },
+  {
+    "ScenarioStageId": 42001003,
+    "SortOrder": 3,
+    "StageId": 42001003
+  },
+  {
+    "ScenarioStageId": 42001003,
+    "SortOrder": 4,
+    "StageId": 42001004
+  },
+  {
+    "ScenarioStageId": 42001102,
+    "SortOrder": 1,
+    "StageId": 42001101
+  },
+  {
+    "ScenarioStageId": 42001102,
+    "SortOrder": 2,
+    "StageId": 42001102
+  },
+  {
+    "ScenarioStageId": 42001102,
+    "SortOrder": 3,
+    "StageId": 42001103
+  },
+  {
+    "ScenarioStageId": 42001102,
+    "SortOrder": 4,
+    "StageId": 42001104
+  },
+  {
+    "ScenarioStageId": 42001203,
+    "SortOrder": 1,
+    "StageId": 42001201
+  },
+  {
+    "ScenarioStageId": 42001203,
+    "SortOrder": 2,
+    "StageId": 42001202
+  },
+  {
+    "ScenarioStageId": 42001203,
+    "SortOrder": 3,
+    "StageId": 42001203
+  },
+  {
+    "ScenarioStageId": 42001203,
+    "SortOrder": 4,
+    "StageId": 42001204
+  },
+  {
+    "ScenarioStageId": 42001303,
+    "SortOrder": 1,
+    "StageId": 42001301
+  },
+  {
+    "ScenarioStageId": 42001303,
+    "SortOrder": 2,
+    "StageId": 42001302
+  },
+  {
+    "ScenarioStageId": 42001303,
+    "SortOrder": 3,
+    "StageId": 42001303
+  },
+  {
+    "ScenarioStageId": 42001303,
+    "SortOrder": 4,
+    "StageId": 42001304
+  },
+  {
+    "ScenarioStageId": 42001403,
+    "SortOrder": 1,
+    "StageId": 42001401
+  },
+  {
+    "ScenarioStageId": 42001403,
+    "SortOrder": 2,
+    "StageId": 42001402
+  },
+  {
+    "ScenarioStageId": 42001403,
+    "SortOrder": 3,
+    "StageId": 42001403
+  },
+  {
+    "ScenarioStageId": 42001403,
+    "SortOrder": 4,
+    "StageId": 42001404
+  },
+  {
+    "ScenarioStageId": 42001503,
+    "SortOrder": 1,
+    "StageId": 42001501
+  },
+  {
+    "ScenarioStageId": 42001503,
+    "SortOrder": 2,
+    "StageId": 42001502
+  },
+  {
+    "ScenarioStageId": 42001503,
+    "SortOrder": 3,
+    "StageId": 42001503
+  },
+  {
+    "ScenarioStageId": 42001503,
+    "SortOrder": 4,
+    "StageId": 42001504
+  },
+  {
+    "ScenarioStageId": 42001603,
+    "SortOrder": 1,
+    "StageId": 42001601
+  },
+  {
+    "ScenarioStageId": 42001603,
+    "SortOrder": 2,
+    "StageId": 42001602
+  },
+  {
+    "ScenarioStageId": 42001603,
+    "SortOrder": 3,
+    "StageId": 42001603
+  },
+  {
+    "ScenarioStageId": 42001603,
+    "SortOrder": 4,
+    "StageId": 42001604
+  },
+  {
+    "ScenarioStageId": 42001603,
+    "SortOrder": 5,
+    "StageId": 42001605
+  },
+  {
+    "ScenarioStageId": 42001701,
+    "SortOrder": 1,
+    "StageId": 42001701
+  },
+  {
+    "ScenarioStageId": 42001801,
+    "SortOrder": 1,
+    "StageId": 42001801
+  },
+  {
+    "ScenarioStageId": 42001901,
+    "SortOrder": 1,
+    "StageId": 42001901
+  },
+  {
+    "ScenarioStageId": 42002001,
+    "SortOrder": 1,
+    "StageId": 42002001
+  },
+  {
+    "ScenarioStageId": 42002101,
+    "SortOrder": 1,
+    "StageId": 42002101
+  },
+  {
     "ScenarioStageId": 43000105,
     "SortOrder": 1,
     "StageId": 43000101

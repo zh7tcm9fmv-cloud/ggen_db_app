@@ -110,6 +110,11 @@
     "ImageResourceId": "tips_150006"
   },
   {
+    "Id": 150107,
+    "ContentLanguageId": 170800000000150107,
+    "ImageResourceId": "tips_150301"
+  },
+  {
     "Id": 150201,
     "ContentLanguageId": 170800000000150201,
     "ImageResourceId": "tips_150011"
@@ -123,6 +128,31 @@
     "Id": 150203,
     "ContentLanguageId": 170800000000150203,
     "ImageResourceId": "tips_150013"
+  },
+  {
+    "Id": 150301,
+    "ContentLanguageId": 170800000000150301,
+    "ImageResourceId": "tips_150301"
+  },
+  {
+    "Id": 150302,
+    "ContentLanguageId": 170800000000150302,
+    "ImageResourceId": "tips_150302"
+  },
+  {
+    "Id": 150303,
+    "ContentLanguageId": 170800000000150303,
+    "ImageResourceId": "tips_150303"
+  },
+  {
+    "Id": 150401,
+    "ContentLanguageId": 170800000000150401,
+    "ImageResourceId": "tips_150302"
+  },
+  {
+    "Id": 150402,
+    "ContentLanguageId": 170800000000150402,
+    "ImageResourceId": "tips_150303"
   },
   {
     "Id": 160101,

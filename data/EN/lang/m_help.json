@@ -316,6 +316,10 @@
     "value": "Challenge Main Stages"
   },
   {
+    "id": 170200000001091081,
+    "value": "Expert Stages"
+  },
+  {
     "id": 170200000001101011,
     "value": "Upgrade Stages"
   },
@@ -445,7 +449,7 @@
   },
   {
     "id": 170300000001001091,
-    "value": "Here are the different shop types found in the game:\n\n- Capital Shop\nItems can be purchased with Capital.\n\n- G-Shop\nItems can be purchased with G-Shop Pts.\n\n- Premium Shop\nItems can be purchased with diamonds .\n\n- Rare Medal Shop\nItems can be purchased with rare medals."
+    "value": "Here are the different shop types found in the game:\n\n- Capital Shop\nItems can be purchased with Capital.\n\n- G-Shop\nItems can be purchased with G-Shop Pts.\n\n- Premium Shop\nItems can be purchased with diamonds .\n\n- Rare Medal Shop\nItems can be purchased with rare medals.\n\n- Gift Medal Shop\nA shop where you can use Gift Medals to make purchases."
   },
   {
     "id": 170300000001001101,
@@ -726,6 +730,10 @@
   {
     "id": 170300000001091071,
     "value": "Challenge Main Stages allow you to attempt higher-difficulty versions of the series' Main Stages.\nThe enemies you face are stronger, and all your squad formations are restricted according to the series.\n\nBy advancing through the Challenge Main Stages, you can acquire units, characters, and rare items."
+  },
+  {
+    "id": 170300000001091081,
+    "value": "Expert Stages are high-difficulty stages included within the Main Stages.\nThe units you can deploy are limited to those from specific series.\n\nExpert Stages are unlocked by fully completing the Main Stages of certain series on both Normal and Hard difficulties.\n\nDefeating certain enemy units during these stages increases your chances of encountering bonus units.\nThe type and number of bonus units that appear are randomized with each attempt.\n\nDefeating bonus units increases your chances of receiving bonus rewards.\nA bonus reward is guaranteed once the chance reaches 100%. If the chance exceeds 100%, you have a chance to receive an additional reward.\nFor example, raising it to 120% guarantees one bonus reward and grants a 20% chance of receiving an additional one."
   },
   {
     "id": 170300000001101011,

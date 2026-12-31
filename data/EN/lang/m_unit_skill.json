@@ -28,12 +28,24 @@
     "value": "Unit Skill [V2 Assault Buster Gundam (EX)]"
   },
   {
+    "id": 141300135000055000,
+    "value": "Unit Skill [Destiny Gundam Spec II (EX)]"
+  },
+  {
     "id": 141300137000595000,
     "value": "Unit Skill [00 Raiser Final Battle Type (EX)]"
   },
   {
     "id": 141300137001115000,
     "value": "Unit Skill [Reborns Gundam (EX)]"
+  },
+  {
+    "id": 141300142000080000,
+    "value": "Unit Skill [G-Self Perfect Pack]"
+  },
+  {
+    "id": 141300142000085000,
+    "value": "Unit Skill [G-Self Perfect Pack (EX)]"
   },
   {
     "id": 141300200020100001,
@@ -104,12 +116,24 @@
     "value": "Increase own MP by 3 (1 time(s)).\nIncrease own MOV by 1 (1 time(s)).\nIncrease own MOB by 10% (1 turn(s)).\nWhen enemies attack with a beam weapon,\nreduce damage taken by 20% (1 turn(s)).\n(Once per battle)"
   },
   {
+    "id": 141400135000055000,
+    "value": "Only usable when own Vigor is \"Supercharged.\"\nIncrease own ATK by 15% (1 turn(s)).\nIncrease own MOB by 15% (1 turn(s)).\n\nGrant \"Decrease DEF by 25%\" effect to own EX Weapon (1 turn(s)).\nGrant \"Increase Damage Taken from Beam Weapons by 25%\" effect to own EX Weapon (1 turn(s)).\n(Once per battle)"
+  },
+  {
     "id": 141400137000595000,
     "value": "Increase ATK by 25% (1 turn(s)).\nIncrease DEF by 15% (1 turn(s)).\nLimit of 1 time(s) per battle."
   },
   {
     "id": 141400137001115000,
     "value": "Increase ATK by 25% (1 turn(s)).\nIncrease MOB by 15% (1 turn(s)).\n(Once per battle)"
+  },
+  {
+    "id": 141400142000080000,
+    "value": "Grant a barrier that absorbs damage from beam weapons up to 30% of own Max HP.\nWhen the piloting character has the Genetic Authentication System tag,\nincrease own ATK by 10% (1 turn(s)),\nand increase max range of own weapons by 1 (1 turn(s)).\n(Once per battle)"
+  },
+  {
+    "id": 141400142000085000,
+    "value": "Increase own MP by 3,\nand reduce own damage taken by 15% (2 turn(s)).\nWhen the piloting character has the Genetic Authentication System tag,\nincrease damage dealt to enemies by 15% (2 turn(s)).\n(Once per battle)"
   },
   {
     "id": 141400200020100001,

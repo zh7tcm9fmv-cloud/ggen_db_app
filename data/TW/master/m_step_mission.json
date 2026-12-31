@@ -10,5 +10,17 @@
     "InformationId": 2026093009,
     "TabResourceId": "sm_banner_26095001",
     "ProgressRewardResourceId": "stm_c_banner_26095001"
+  },
+  {
+    "Id": 26125001,
+    "SortOrder": 999810011,
+    "DescriptionLanguageId": 180600000261250011,
+    "AvailableScheduleId": 2612502701,
+    "ReceivableScheduleId": 2612502708,
+    "HomeBannerResourceId": "thum_step_mission_26125001",
+    "HomeBannerLanguageId": 180500000261250011,
+    "InformationId": 2026123104,
+    "TabResourceId": "sm_banner_26125001",
+    "ProgressRewardResourceId": "stm_c_banner_26125001"
   }
 ]

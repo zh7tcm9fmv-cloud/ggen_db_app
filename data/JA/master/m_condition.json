@@ -130,6 +130,11 @@
     "TargetValue": 100303
   },
   {
+    "Id": 1800022612500101,
+    "ConditionTypeIndex": 5,
+    "TargetValue": 2612500201
+  },
+  {
     "Id": 1800122504101101,
     "ConditionTypeIndex": 1,
     "TargetValue": 101402
@@ -530,6 +535,11 @@
     "TargetValue": 1800122611100102
   },
   {
+    "Id": 1800122612500101,
+    "ConditionTypeIndex": 1,
+    "TargetValue": 42001603
+  },
+  {
     "Id": 1910000001002201,
     "ConditionTypeIndex": 2,
     "TargetValue": 20
@@ -906,6 +916,11 @@
   },
   {
     "Id": 9908261050000101,
+    "ConditionTypeIndex": 1,
+    "TargetValue": 100202
+  },
+  {
+    "Id": 9908261250000101,
     "ConditionTypeIndex": 1,
     "TargetValue": 100202
   },

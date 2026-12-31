@@ -126,6 +126,15 @@
     "ThumbnailResourceId": "hbm_map_bg_0057_01"
   },
   {
+    "MapId": 1330005,
+    "ReleaseConditionTypeIndex": 1,
+    "TargetId": 270001330005,
+    "ScheduleId": 2612503203,
+    "SortOrder": 33003,
+    "NameLanguageId": 150100270001330005,
+    "ThumbnailResourceId": "hbm_map_bg_0181_01"
+  },
+  {
     "MapId": 1330012,
     "ReleaseConditionTypeIndex": 0,
     "TargetId": 0,
@@ -153,6 +162,15 @@
     "ThumbnailResourceId": "hbm_map_bg_0262_01"
   },
   {
+    "MapId": 1420009,
+    "ReleaseConditionTypeIndex": 1,
+    "TargetId": 270001420009,
+    "ScheduleId": 2612503204,
+    "SortOrder": 42001,
+    "NameLanguageId": 150100270001420009,
+    "ThumbnailResourceId": "hbm_map_bg_0147_01"
+  },
+  {
     "MapId": 1901001,
     "ReleaseConditionTypeIndex": 0,
     "TargetId": 0,
@@ -178,5 +196,23 @@
     "SortOrder": 4,
     "NameLanguageId": 370100000001999907,
     "ThumbnailResourceId": "hbm_map_bg_0039_01"
+  },
+  {
+    "MapId": 1999909,
+    "ReleaseConditionTypeIndex": 1,
+    "TargetId": 270001999909,
+    "ScheduleId": 2612503201,
+    "SortOrder": 7,
+    "NameLanguageId": 150100270001999909,
+    "ThumbnailResourceId": "hbm_map_bg_0265_01"
+  },
+  {
+    "MapId": 1999910,
+    "ReleaseConditionTypeIndex": 1,
+    "TargetId": 270001999910,
+    "ScheduleId": 2612503202,
+    "SortOrder": 8,
+    "NameLanguageId": 150100270001999910,
+    "ThumbnailResourceId": "hbm_map_bg_0268_01"
   }
 ]
