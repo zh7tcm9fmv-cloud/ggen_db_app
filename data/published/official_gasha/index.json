@@ -576,7 +576,7 @@
         },
         {
           "gasha_id": 2611200501,
-          "name": "Featured Unit Assembly (11/17/2026 JST)",
+          "name": "",
           "file": "gasha_proportion_2611200501_2.json",
           "detail_url": "https://web.gl.eternal.channel.or.jp/en/gasha/detail.html?gasha_id=2611200501"
         },
@@ -588,7 +588,7 @@
         },
         {
           "gasha_id": 2611400301,
-          "name": "New Limited UR Unit! Limited UR Unit Returns! Featured Unit Assembly",
+          "name": "",
           "file": "gasha_proportion_2611400301_2.json",
           "detail_url": "https://web.gl.eternal.channel.or.jp/en/gasha/detail.html?gasha_id=2611400301"
         },
@@ -600,7 +600,7 @@
         },
         {
           "gasha_id": 2612100302,
-          "name": "New Unit Featured Unit Assembly",
+          "name": "",
           "file": "gasha_proportion_2612100302_2.json",
           "detail_url": "https://web.gl.eternal.channel.or.jp/en/gasha/detail.html?gasha_id=2612100302"
         },
@@ -645,6 +645,42 @@
           "name": "One UR Unit Guaranteed! Select & Keep Free Unit Assembly",
           "file": "gasha_proportion_2612300601_2.json",
           "detail_url": "https://web.gl.eternal.channel.or.jp/en/gasha/detail.html?gasha_id=2612300601"
+        },
+        {
+          "gasha_id": 2612500301,
+          "name": "New Limited UR Unit & New Limited UR Supporter! New Year 2027 Featured Unit Assembly",
+          "file": "gasha_proportion_2612500301_2.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/en/gasha/detail.html?gasha_id=2612500301"
+        },
+        {
+          "gasha_id": 2612500406,
+          "name": "Limited UR Unit & Limited UR Supporter Returns! New Year 2027 Featured Unit Assembly",
+          "file": "gasha_proportion_2612500406_2.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/en/gasha/detail.html?gasha_id=2612500406"
+        },
+        {
+          "gasha_id": 2612500501,
+          "name": "[Domination support] 1 SSR or Higher Supporter Guaranteed Unit Assembly",
+          "file": "gasha_proportion_2612500501_2.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/en/gasha/detail.html?gasha_id=2612500501"
+        },
+        {
+          "gasha_id": 2612500502,
+          "name": "[Lucky Bag 2027] [Domination support] 1 SSR or Higher Supporter Guaranteed Unit Assembly",
+          "file": "gasha_proportion_2612500502_2.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/en/gasha/detail.html?gasha_id=2612500502"
+        },
+        {
+          "gasha_id": 2612500503,
+          "name": "[Lucky Bag 2027] 1 UR Unit Guaranteed 5-Pull Unit Assembly",
+          "file": "gasha_proportion_2612500503_2.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/en/gasha/detail.html?gasha_id=2612500503"
+        },
+        {
+          "gasha_id": 2612500504,
+          "name": "Featured Unit Assembly (12/31/2026 JST)",
+          "file": "gasha_proportion_2612500504_2.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/en/gasha/detail.html?gasha_id=2612500504"
         }
       ]
     },
@@ -1223,7 +1259,7 @@
         },
         {
           "gasha_id": 2611200501,
-          "name": "ピックアップガシャ(2026/11/17)",
+          "name": "",
           "file": "gasha_proportion_2611200501_1.json",
           "detail_url": "https://web.gl.eternal.channel.or.jp/ja/gasha/detail.html?gasha_id=2611200501"
         },
@@ -1235,7 +1271,7 @@
         },
         {
           "gasha_id": 2611400301,
-          "name": "新限定URユニット追加＆限定URユニット再登場！ピックアップガシャ",
+          "name": "",
           "file": "gasha_proportion_2611400301_1.json",
           "detail_url": "https://web.gl.eternal.channel.or.jp/ja/gasha/detail.html?gasha_id=2611400301"
         },
@@ -1247,7 +1283,7 @@
         },
         {
           "gasha_id": 2612100302,
-          "name": "新ユニット追加！ピックアップガシャ",
+          "name": "",
           "file": "gasha_proportion_2612100302_1.json",
           "detail_url": "https://web.gl.eternal.channel.or.jp/ja/gasha/detail.html?gasha_id=2612100302"
         },
@@ -1292,6 +1328,42 @@
           "name": "URユニット1体確定！選んでキープ無料ガシャ",
           "file": "gasha_proportion_2612300601_1.json",
           "detail_url": "https://web.gl.eternal.channel.or.jp/ja/gasha/detail.html?gasha_id=2612300601"
+        },
+        {
+          "gasha_id": 2612500301,
+          "name": "新限定URユニット＆新限定URサポーター追加！ニューイヤー2027 ピックアップガシャ",
+          "file": "gasha_proportion_2612500301_1.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/ja/gasha/detail.html?gasha_id=2612500301"
+        },
+        {
+          "gasha_id": 2612500406,
+          "name": "限定URユニット＆限定URサポーター再登場！ニューイヤー2027 ピックアップガシャ",
+          "file": "gasha_proportion_2612500406_1.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/ja/gasha/detail.html?gasha_id=2612500406"
+        },
+        {
+          "gasha_id": 2612500501,
+          "name": "[制圧戦応援]SSR以上サポーター1体確定ガシャ",
+          "file": "gasha_proportion_2612500501_1.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/ja/gasha/detail.html?gasha_id=2612500501"
+        },
+        {
+          "gasha_id": 2612500502,
+          "name": "[福袋2027][制圧戦応援]SSR以上サポーター1体確定ガシャ",
+          "file": "gasha_proportion_2612500502_1.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/ja/gasha/detail.html?gasha_id=2612500502"
+        },
+        {
+          "gasha_id": 2612500503,
+          "name": "[福袋2027]URユニット1体確定5連ガシャ",
+          "file": "gasha_proportion_2612500503_1.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/ja/gasha/detail.html?gasha_id=2612500503"
+        },
+        {
+          "gasha_id": 2612500504,
+          "name": "ピックアップガシャ(2026/12/31)",
+          "file": "gasha_proportion_2612500504_1.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/ja/gasha/detail.html?gasha_id=2612500504"
         }
       ]
     },
@@ -1767,6 +1839,18 @@
           "detail_url": "https://web.gl.eternal.channel.or.jp/tw/gasha/detail.html?gasha_id=2607300501"
         },
         {
+          "gasha_id": 2607500301,
+          "name": "",
+          "file": "gasha_proportion_2607500301_3.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/tw/gasha/detail.html?gasha_id=2607500301"
+        },
+        {
+          "gasha_id": 2608200301,
+          "name": "",
+          "file": "gasha_proportion_2608200301_3.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/tw/gasha/detail.html?gasha_id=2608200301"
+        },
+        {
           "gasha_id": 2608200501,
           "name": "",
           "file": "gasha_proportion_2608200501_3.json",
@@ -1858,7 +1942,7 @@
         },
         {
           "gasha_id": 2611200501,
-          "name": "精選機體補給（2026/11/17 JST）",
+          "name": "",
           "file": "gasha_proportion_2611200501_3.json",
           "detail_url": "https://web.gl.eternal.channel.or.jp/tw/gasha/detail.html?gasha_id=2611200501"
         },
@@ -1870,7 +1954,7 @@
         },
         {
           "gasha_id": 2611400301,
-          "name": "追加新限定UR單位＆限定UR單位復刻登場！精選機體補給",
+          "name": "",
           "file": "gasha_proportion_2611400301_3.json",
           "detail_url": "https://web.gl.eternal.channel.or.jp/tw/gasha/detail.html?gasha_id=2611400301"
         },
@@ -1882,7 +1966,7 @@
         },
         {
           "gasha_id": 2612100302,
-          "name": "追加新單位！精選機體補給",
+          "name": "",
           "file": "gasha_proportion_2612100302_3.json",
           "detail_url": "https://web.gl.eternal.channel.or.jp/tw/gasha/detail.html?gasha_id=2612100302"
         },
@@ -1927,6 +2011,42 @@
           "name": "保證獲得1架UR單位！可選可保留免費機體補給",
           "file": "gasha_proportion_2612300601_3.json",
           "detail_url": "https://web.gl.eternal.channel.or.jp/tw/gasha/detail.html?gasha_id=2612300601"
+        },
+        {
+          "gasha_id": 2612500301,
+          "name": "追加新限定UR單位＆新限定UR支援人員！新年2027精選機體補給",
+          "file": "gasha_proportion_2612500301_3.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/tw/gasha/detail.html?gasha_id=2612500301"
+        },
+        {
+          "gasha_id": 2612500406,
+          "name": "限定UR單位＆限定UR支援人員復刻登場！新年2027精選機體補給",
+          "file": "gasha_proportion_2612500406_3.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/tw/gasha/detail.html?gasha_id=2612500406"
+        },
+        {
+          "gasha_id": 2612500501,
+          "name": "〔壓制戰支援〕保證獲得1架SSR以上支援人員機體補給",
+          "file": "gasha_proportion_2612500501_3.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/tw/gasha/detail.html?gasha_id=2612500501"
+        },
+        {
+          "gasha_id": 2612500502,
+          "name": "〔福袋2027〕〔壓制戰支援〕保證獲得1架SSR以上支援人員機體補給",
+          "file": "gasha_proportion_2612500502_3.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/tw/gasha/detail.html?gasha_id=2612500502"
+        },
+        {
+          "gasha_id": 2612500503,
+          "name": "〔福袋2027〕保證獲得1架UR單位5連機體補給",
+          "file": "gasha_proportion_2612500503_3.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/tw/gasha/detail.html?gasha_id=2612500503"
+        },
+        {
+          "gasha_id": 2612500504,
+          "name": "精選機體補給（2026/12/31 JST）",
+          "file": "gasha_proportion_2612500504_3.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/tw/gasha/detail.html?gasha_id=2612500504"
         }
       ]
     },
@@ -2505,7 +2625,7 @@
         },
         {
           "gasha_id": 2611200501,
-          "name": "精選機體補給（17/11/2026 JST）",
+          "name": "",
           "file": "gasha_proportion_2611200501_4.json",
           "detail_url": "https://web.gl.eternal.channel.or.jp/hk/gasha/detail.html?gasha_id=2611200501"
         },
@@ -2517,7 +2637,7 @@
         },
         {
           "gasha_id": 2611400301,
-          "name": "追加新限定UR單位＆限定UR單位復刻登場！精選機體補給",
+          "name": "",
           "file": "gasha_proportion_2611400301_4.json",
           "detail_url": "https://web.gl.eternal.channel.or.jp/hk/gasha/detail.html?gasha_id=2611400301"
         },
@@ -2529,7 +2649,7 @@
         },
         {
           "gasha_id": 2612100302,
-          "name": "追加新單位！精選機體補給",
+          "name": "",
           "file": "gasha_proportion_2612100302_4.json",
           "detail_url": "https://web.gl.eternal.channel.or.jp/hk/gasha/detail.html?gasha_id=2612100302"
         },
@@ -2574,6 +2694,42 @@
           "name": "保證獲得1架UR單位！可選可保留免費機體補給",
           "file": "gasha_proportion_2612300601_4.json",
           "detail_url": "https://web.gl.eternal.channel.or.jp/hk/gasha/detail.html?gasha_id=2612300601"
+        },
+        {
+          "gasha_id": 2612500301,
+          "name": "追加新限定UR單位＆新限定UR支援人員！新年2027精選機體補給",
+          "file": "gasha_proportion_2612500301_4.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/hk/gasha/detail.html?gasha_id=2612500301"
+        },
+        {
+          "gasha_id": 2612500406,
+          "name": "限定UR單位＆限定UR支援人員復刻登場！新年2027精選機體補給",
+          "file": "gasha_proportion_2612500406_4.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/hk/gasha/detail.html?gasha_id=2612500406"
+        },
+        {
+          "gasha_id": 2612500501,
+          "name": "〔壓制戰支援〕保證獲得1架SSR以上支援人員機體補給",
+          "file": "gasha_proportion_2612500501_4.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/hk/gasha/detail.html?gasha_id=2612500501"
+        },
+        {
+          "gasha_id": 2612500502,
+          "name": "〔福袋2027〕〔壓制戰支援〕保證獲得1架SSR以上支援人員機體補給",
+          "file": "gasha_proportion_2612500502_4.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/hk/gasha/detail.html?gasha_id=2612500502"
+        },
+        {
+          "gasha_id": 2612500503,
+          "name": "〔福袋2027〕保證獲得1架UR單位5連機體補給",
+          "file": "gasha_proportion_2612500503_4.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/hk/gasha/detail.html?gasha_id=2612500503"
+        },
+        {
+          "gasha_id": 2612500504,
+          "name": "精選機體補給（31/12/2026 JST）",
+          "file": "gasha_proportion_2612500504_4.json",
+          "detail_url": "https://web.gl.eternal.channel.or.jp/hk/gasha/detail.html?gasha_id=2612500504"
         }
       ]
     }

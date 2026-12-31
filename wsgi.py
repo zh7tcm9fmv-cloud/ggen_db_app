@@ -245,9 +245,122 @@ try:
 except Exception as _maxcp_sidecar_boot_err:
     print(f'wsgi: maxcp sidecar start skipped: {_maxcp_sidecar_boot_err}', flush=True)
 
+
+# Local only: `python wsgi.py` loads MasterData once, at startup, and the
+# reloader is off. When a newer MasterData_* folder lands in GGen_Database while
+# localhost keeps running, /new and the lists keep serving the previous pack
+# until someone restarts the server by hand. Watch the folders the app actually
+# loaded and restart this local server once a newer, fully copied pack appears.
+# gunicorn imports this module (production), so this never runs on live.
+def _folder_settled(path, marker=None, quiet_s=60.0):
+    """True when the folder is non-empty and nothing in it changed recently."""
+    try:
+        names = os.listdir(path)
+        if marker is not None and marker not in names:
+            return False
+        if not names:
+            return False
+        newest = os.path.getmtime(path)
+        for name in names:
+            try:
+                newest = max(newest, os.path.getmtime(os.path.join(path, name)))
+            except OSError:
+                return False
+        return (time.time() - newest) >= quiet_s
+    except OSError:
+        return False
+
+
+def _local_master_changed(app_mod):
+    """Describe a newer settled EN MasterData/Lang folder than the one the app loaded.
+
+    Only EN is compared: other languages can be remapped to bundled folders
+    (HK uses data/HK/master), which would look different on every check.
+    """
+    root = r'C:\Users\Mikew0911\Desktop\GGen_Database'
+    paths = getattr(app_mod, 'LANG_PATHS', None) or {}
+    pick = getattr(app_mod, 'get_latest_folder', None)
+    if not callable(pick) or not os.path.isdir(root):
+        return None
+    en = paths.get('EN') or {}
+    for key, prefix, marker in (('base', 'MasterData_', 'm_unit.json'), ('lang', 'Lang_MasterData_', None)):
+        loaded = en.get(key)
+        newest = pick(root, prefix)
+        if not loaded or not newest:
+            continue
+        if os.path.normcase(os.path.abspath(newest)) == os.path.normcase(os.path.abspath(loaded)):
+            continue
+        if not _folder_settled(newest, marker):
+            continue
+        return f'EN {key}: loaded {os.path.basename(loaded)}, newest {os.path.basename(newest)}'
+    return None
+
+
+def _relaunch_local_server(port):
+    """Start a detached helper that waits for this port to close, then runs wsgi.py again."""
+    import subprocess
+    helper = (
+        'import os, socket, subprocess, sys, time\n'
+        'port = int(sys.argv[1]); cwd = sys.argv[2]\n'
+        'deadline = time.time() + 120\n'
+        'while time.time() < deadline:\n'
+        '    s = socket.socket(); s.settimeout(0.5)\n'
+        '    try:\n'
+        '        s.connect(("127.0.0.1", port)); s.close(); time.sleep(0.5)\n'
+        '    except OSError:\n'
+        '        break\n'
+        'flags = 0\n'
+        'if os.name == "nt":\n'
+        '    flags = subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.DETACHED_PROCESS\n'
+        'import tempfile\n'
+        'log = open(os.path.join(tempfile.gettempdir(), "ggen_local_wsgi_restart.log"), "a", encoding="utf-8")\n'
+        'subprocess.Popen([sys.executable, "wsgi.py"], cwd=cwd, env=os.environ.copy(), '
+        'stdout=log, stderr=log, creationflags=flags, close_fds=True)\n'
+    )
+    env = os.environ.copy()
+    env['PORT'] = str(port)
+    flags = 0
+    if os.name == 'nt':
+        flags = subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.DETACHED_PROCESS
+    subprocess.Popen(
+        [sys.executable, '-c', helper, str(port), os.getcwd()],
+        cwd=os.getcwd(), env=env, creationflags=flags, close_fds=True,
+    )
+
+
+def _start_local_master_watch(port, interval_s=20.0):
+    if (os.environ.get('GGEN_LOCAL_MASTER_WATCH') or '1').strip() == '0':
+        return
+    if not os.path.isdir(r'C:\Users\Mikew0911\Desktop\GGen_Database'):
+        return
+
+    def _run():
+        while True:
+            time.sleep(interval_s)
+            try:
+                if _STATE.get('phase') != 'ready':
+                    continue
+                app_mod = sys.modules.get('app')
+                if app_mod is None or not getattr(app_mod, 'IS_LOCAL', False):
+                    continue
+                why = _local_master_changed(app_mod)
+                if not why:
+                    continue
+                print(f'wsgi: newer MasterData detected ({why}); restarting local server to load it', flush=True)
+                _relaunch_local_server(port)
+                time.sleep(0.5)
+                os._exit(0)
+            except Exception as e:
+                print(f'wsgi: MasterData watch error: {e}', flush=True)
+
+    threading.Thread(target=_run, name='ggen-local-master-watch', daemon=True).start()
+    print('wsgi: watching GGen_Database for newer MasterData (local only)', flush=True)
+
+
 # Local convenience: `python wsgi.py` (production uses gunicorn wsgi:application)
 if __name__ == '__main__':
     port = int(os.environ.get('PORT') or os.environ.get('FLASK_PORT') or '5000')
     # werkzeug server can host the dispatcher directly
     from werkzeug.serving import run_simple
+    _start_local_master_watch(port)
     run_simple('0.0.0.0', port, application, use_reloader=False, threaded=True)

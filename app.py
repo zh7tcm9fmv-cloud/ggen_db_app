@@ -4477,7 +4477,7 @@ def _recommend_pilot_id_for_unit(uid):
 
 def _collect_pilot_tag_weapon_stat_bonuses(uid, ld, lc, stat_mode='normal'):
     """Recommend pilot: ACC/Crit when piloting units with matching tags or series."""
-    out = {'acc': 0, 'crit': 0}
+    out = {'acc': 0, 'crit': 0, 'power': 0}
     rc = _recommend_pilot_id_for_unit(uid)
     if rc == '0':
         return out
@@ -4497,9 +4497,41 @@ def _collect_pilot_tag_weapon_stat_bonuses(uid, ld, lc, stat_mode='normal'):
                 req_tags = _collect_detail_lineage_tag_names(d2)
                 if req_tags and _unit_has_any_lineage_tag(uid, lc, req_tags):
                     row = _extract_pilot_weapon_stat_pct_from_text(txt)
+            elif rc_ur != '0' and _ability_text_implies_pilot_tag_affinity_weapon_power(txt):
+                req_tags = _collect_detail_lineage_tag_names(d2)
+                if req_tags and _unit_has_any_lineage_tag(uid, lc, req_tags):
+                    row = {'acc': 0, 'crit': 0, 'power': _extract_pilot_weapon_power_pct_from_text(txt)}
             out['acc'] = max(out['acc'], row.get('acc') or 0)
             out['crit'] = max(out['crit'], row.get('crit') or 0)
+            out['power'] = max(out['power'], row.get('power') or 0)
     return out
+
+
+
+def _extract_pilot_weapon_power_pct_from_text(txt):
+    """Weapon Power % from a pilot tag-affinity line (Bellri EX: own Weapon Power +10%)."""
+    s = str(txt or '')
+    pats = (
+        r'increase\s+own\s+Weapon\s+Power\s+by\s+(\d+)\s*%',
+        r'武装POWERが(\d+)%上昇',
+        r'武裝POWER提升(\d+)%',
+        r'무장\s*POWER가\s*(\d+)\s*%\s*상승',
+    )
+    best = 0
+    for pat in pats:
+        m = re.search(pat, s, re.I)
+        if m:
+            best = max(best, int(m.group(1) or 0))
+    return best
+
+
+def _ability_text_implies_pilot_tag_affinity_weapon_power(txt):
+    """Tag-affinity PEP that raises own Weapon Power on the unit weapon sheet."""
+    if not txt or not isinstance(txt, str):
+        return False
+    if not _ability_text_has_pilot_tag_affinity_prefix(txt):
+        return False
+    return _extract_pilot_weapon_power_pct_from_text(txt) > 0
 
 
 def _ability_text_implies_pilot_tag_affinity_weapon_stat(txt):
@@ -4893,6 +4925,7 @@ def _unit_has_pilot_cond_passive(uid, ld, lc, stat_mode='normal', include_flat_m
                 _ability_text_implies_pilot_tag_affinity_weapon_stat(txt)
                 or _ability_text_implies_pilot_tag_affinity_en_consumption(txt)
                 or _ability_text_implies_pilot_tag_affinity_pilot_stat(txt)
+                or _ability_text_implies_pilot_tag_affinity_weapon_power(txt)
             ):
                 req_tags = _collect_detail_lineage_tag_names(d2) if isinstance(d2, dict) else []
                 if req_tags and _unit_has_any_lineage_tag(uid, lc, req_tags):
