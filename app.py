@@ -9202,13 +9202,14 @@ def _default_browse_list_file_content_token(path):
 
 
 def _default_browse_list_fingerprint_parts():
-    """Return ordered (key, digest) inputs that form the snapshot fingerprint."""
+    """Return ordered (key, digest) inputs that form the snapshot fingerprint.
+
+    Keys are content-based only: catalog roster tag, MasterData file content
+    hashes, and released-schedule frontier. Folder basenames (MasterData_* vs
+    master/lang) are ignored so the same published snapshot hydrates locally
+    and on Railway.
+    """
     parts = [("catalog", _catalog_content_version_tag() or "0u-0c")]
-    for lc in ("EN", "TW", "JA", "HK"):
-        p = (LANG_PATHS.get(lc) if isinstance(LANG_PATHS, dict) else None) or {}
-        for key in ("base", "lang"):
-            raw = str(p.get(key) or "").rstrip("\\/")
-            parts.append((f"{lc}:{key}", os.path.basename(raw) if raw else "-"))
     en_base = ""
     try:
         en_base = str(((LANG_PATHS.get("EN") or {}).get("base")) or "")
