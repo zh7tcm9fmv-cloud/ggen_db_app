@@ -9068,14 +9068,26 @@ def _api_cache_key_pinned(cache_key):
 
 # Versioned default first-page list snapshots (chars/units rarity desc page 1).
 # Hydrated into _api_cache before browse row caches finish so cold first paint
-# can serve real rows instead of 503 warming_up. Invalidated when MasterData
-# paths/mtimes, roster counts, or the released-schedule frontier change.
+# can serve real rows instead of 503 warming_up. Committed seed lives in
+# data/published/ (survives Railway redeploys without a volume). Runtime may
+# also keep a fresher copy under data/persistent/ or a volume mount.
+# Invalidated when MasterData *contents*, roster counts, or the released-
+# schedule frontier change (content hashes — not file mtimes, so a fresh
+# checkout/deploy does not falsely reject a valid committed snapshot).
 _DEFAULT_BROWSE_LIST_SNAPSHOT_READY = False
 _DEFAULT_BROWSE_LIST_SNAPSHOT_LOCK = threading.Lock()
 _DEFAULT_BROWSE_LIST_SNAPSHOT_NAME = "default_browse_list_firstpage_v1.json"
 
 
-def _default_browse_list_snapshot_path():
+def _default_browse_list_published_snapshot_path():
+    """Committed seed path shipped in the deploy artifact (no Railway volume)."""
+    return os.path.join(
+        app_dir, "data", "published", _DEFAULT_BROWSE_LIST_SNAPSHOT_NAME
+    )
+
+
+def _default_browse_list_runtime_snapshot_path():
+    """Writable runtime path (env override, volume, or local data/persistent/)."""
     custom = (os.environ.get("GGEN_DEFAULT_LIST_SNAPSHOT_PATH") or "").strip()
     if custom:
         return os.path.abspath(custom)
@@ -9091,14 +9103,54 @@ def _default_browse_list_snapshot_path():
     )
 
 
+def _default_browse_list_snapshot_path():
+    """Backward-compatible alias: runtime write path."""
+    return _default_browse_list_runtime_snapshot_path()
+
+
+def _default_browse_list_snapshot_load_paths():
+    """Prefer runtime/volume copy, then committed published seed."""
+    custom = (os.environ.get("GGEN_DEFAULT_LIST_SNAPSHOT_PATH") or "").strip()
+    if custom:
+        return [os.path.abspath(custom)]
+    paths = []
+    for p in (
+        _default_browse_list_runtime_snapshot_path(),
+        _default_browse_list_published_snapshot_path(),
+    ):
+        if p and p not in paths:
+            paths.append(p)
+    return paths
+
+
+def _default_browse_list_file_content_token(path):
+    """Stable content identity for a MasterData JSON (hash + size; not mtime)."""
+    try:
+        st = os.stat(path)
+        size = int(st.st_size)
+    except Exception:
+        return "missing:0"
+    h = hashlib.sha256()
+    try:
+        with open(path, "rb") as f:
+            while True:
+                chunk = f.read(1024 * 1024)
+                if not chunk:
+                    break
+                h.update(chunk)
+    except Exception:
+        return "missing:0"
+    return f"{h.hexdigest()[:16]}:{size}"
+
+
 def _default_browse_list_data_fingerprint():
     """Invalidate disk snapshot when roster/MasterData/schedule frontier changes."""
     parts = [_catalog_content_version_tag() or "0u-0c"]
     for lc in ("EN", "TW", "JA", "HK"):
         p = (LANG_PATHS.get(lc) if isinstance(LANG_PATHS, dict) else None) or {}
         for key in ("base", "lang"):
-            raw = str(p.get(key) or "").rstrip("\/")
-            parts.append(f"{lc}:{key}:{os.path.basename(raw) if raw else "-"}")
+            raw = str(p.get(key) or "").rstrip("\\/")
+            parts.append(f"{lc}:{key}:{os.path.basename(raw) if raw else '-'}")
     en_base = ""
     try:
         en_base = str(((LANG_PATHS.get("EN") or {}).get("base")) or "")
@@ -9106,11 +9158,12 @@ def _default_browse_list_data_fingerprint():
         en_base = ""
     for name in ("m_unit.json", "m_character.json", "m_schedule.json"):
         fp = os.path.join(en_base, name) if en_base else ""
-        try:
-            st = os.stat(fp)
-            parts.append(f"{name}:{int(st.st_mtime)}:{int(st.st_size)}")
-        except Exception:
-            parts.append(f"{name}:0:0")
+        token = (
+            _default_browse_list_file_content_token(fp)
+            if fp
+            else "missing:0"
+        )
+        parts.append(f"{name}:{token}")
     now_ms = int(time.time() * 1000)
     released = 0
     max_start = 0
@@ -9144,17 +9197,15 @@ def _mark_default_browse_list_snapshot_ready(ready=True):
     _DEFAULT_BROWSE_LIST_SNAPSHOT_READY = bool(ready)
 
 
-def _hydrate_default_browse_list_snapshots():
-    """Load versioned default first-page payloads into _api_cache if fingerprint matches."""
-    global _DEFAULT_BROWSE_LIST_SNAPSHOT_READY
-    path = _default_browse_list_snapshot_path()
+def _hydrate_default_browse_list_snapshots_from_path(path):
+    """Load one snapshot file into _api_cache when fingerprint matches."""
     try:
         with open(path, "r", encoding="utf-8") as f:
             blob = json.load(f)
     except FileNotFoundError:
         return False
     except Exception as e:
-        print(f"Default list snapshot: load skipped ({e})", flush=True)
+        print(f"Default list snapshot: load skipped ({path}: {e})", flush=True)
         return False
     if not isinstance(blob, dict):
         return False
@@ -9162,7 +9213,8 @@ def _hydrate_default_browse_list_snapshots():
     got = str(blob.get("fingerprint") or "")
     if not got or got != want:
         print(
-            f"Default list snapshot: fingerprint mismatch (disk={got[:12]}… now={want[:12]}…)",
+            f"Default list snapshot: fingerprint mismatch "
+            f"({os.path.basename(path)} disk={got[:12] or '-'}… now={want[:12]}…)",
             flush=True,
         )
         return False
@@ -9195,13 +9247,29 @@ def _hydrate_default_browse_list_snapshots():
         loaded += 1
     if loaded:
         _mark_default_browse_list_snapshot_ready(True)
-        print(f"Default list snapshot: hydrated {loaded} first-page response(s)", flush=True)
+        print(
+            f"Default list snapshot: hydrated {loaded} first-page response(s) "
+            f"from {path}",
+            flush=True,
+        )
         return True
     return False
 
 
-def _persist_default_browse_list_snapshots():
-    """Write soft-pinned default char/unit first pages after a successful prewarm."""
+def _hydrate_default_browse_list_snapshots():
+    """Load versioned default first-page payloads into _api_cache if fingerprint matches."""
+    for path in _default_browse_list_snapshot_load_paths():
+        if _hydrate_default_browse_list_snapshots_from_path(path):
+            return True
+    return False
+
+
+def _persist_default_browse_list_snapshots(path=None):
+    """Write soft-pinned default char/unit first pages after a successful prewarm.
+
+    Default path is the runtime/persistent location. Pass an explicit path
+    (e.g. published seed) from the regenerate script before committing.
+    """
     entries = {}
     with _api_cache_lock:
         for ck, payload in list(_api_cache.items()):
@@ -9221,7 +9289,7 @@ def _persist_default_browse_list_snapshots():
         "saved_at": int(time.time()),
         "entries": entries,
     }
-    path = _default_browse_list_snapshot_path()
+    path = path or _default_browse_list_runtime_snapshot_path()
     try:
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
         tmp = path + ".tmp"
@@ -9237,6 +9305,7 @@ def _persist_default_browse_list_snapshots():
     except Exception as e:
         print(f"Default list snapshot: save failed ({e})", flush=True)
         return False
+
 
 def get_cached_response(cache_key):
     with _api_cache_lock:

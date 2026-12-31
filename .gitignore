@@ -70,6 +70,7 @@ data/persistent/*
 !data/published/sp_investment_votes.json
 !data/published/sp_investment_v1.json
 !data/published/tier_mockup_v2.json
+!data/published/default_browse_list_firstpage_v1.json
 !data/published/msy_*.json.gz
 !data/published/msy__*.json.gz
 !data/published/bsp_shards/
