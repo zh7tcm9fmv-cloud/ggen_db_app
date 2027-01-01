@@ -32,7 +32,7 @@
     c.height = Math.max(1, Math.round(h * scale));
     var ctx = c.getContext('2d', { willReadFrequently: true });
     ctx.drawImage(img, 0, 0, c.width, c.height);
-    return { canvas: c, ctx: ctx, scale: scale, srcW: w, srcH: h };
+    return { canvas: c, ctx: ctx, scale: scale, srcW: w, srcH: h, image: img };
   }
 
   function verticalEdges(data, w, h) {
@@ -985,12 +985,28 @@
   var SORTIE_FRAME_H = 471;
   var SORTIE_CROP = { x: 528, y: 62, w: 419, h: 327 };
 
+  function sortieColumnsOnReferenceFrame(shot) {
+    var srcW = shot.srcW;
+    var srcH = shot.srcH;
+    var source = shot.image || shot.canvas;
+    if (!srcW || srcW <= 1280 || !source) return false;
+    var scale = SORTIE_FRAME_W / srcW;
+    var c = document.createElement('canvas');
+    c.width = SORTIE_FRAME_W;
+    c.height = Math.max(1, Math.round(srcH * scale));
+    var ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(source, 0, 0, c.width, c.height);
+    var data = ctx.getImageData(0, 0, c.width, c.height).data;
+    return !!sortieCardColumns(data, c.width, c.height);
+  }
+
   function looksLikeSortieScreen(shot) {
     var w = shot.canvas.width;
     var h = shot.canvas.height;
     if ((w / Math.max(1, h)) <= 1.55) return false;
     var data = shot.ctx.getImageData(0, 0, w, h).data;
-    return !!sortieCardColumns(data, w, h);
+    if (sortieCardColumns(data, w, h)) return true;
+    return sortieColumnsOnReferenceFrame(shot);
   }
 
   function standardSortieBox(shot) {
