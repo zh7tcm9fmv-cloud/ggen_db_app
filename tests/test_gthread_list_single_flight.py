@@ -29,8 +29,9 @@ class TestGthreadListSingleFlightSource(unittest.TestCase):
         self.assertIn("def _gthread_warming_up_response(", self.text)
         self.assertIn("def _try_acquire_list_cold_build_slot(", self.text)
         self.assertIn("_LIST_COLD_BUILD_SLOTS", self.text)
-        self.assertIn("return _single_flight_waiter_response(ck, flight_ev)", self.text)
-        self.assertIn("return _single_flight_waiter_response(ck, flight_ev_u)", self.text)
+        self.assertIn("return _single_flight_waiter_response(", self.text)
+        self.assertIn("scan_fallback=_char_waiter_scan_fallback", self.text)
+        self.assertIn("scan_fallback=_unit_waiter_scan_fallback", self.text)
 
     def test_units_cold_build_ends_flight_in_handler_finally(self):
         # Leader exceptions during the catalog scan must still release the Event.

@@ -9590,10 +9590,38 @@ def _gthread_warming_up_response(retry_after=1):
     return resp
 
 
-def _single_flight_waiter_response(cache_key, ev, *, public=True, max_age=3600):
-    """Short poll then 503. Never wait(120) on a gunicorn gthread."""
+def _log_warming_up_branch(branch, **fields):
+    """One structured line per post-boot 503 warming_up, naming the branch that fired."""
+    try:
+        parts = [f"warming_up branch={branch}"]
+        for k, v in fields.items():
+            parts.append(f"{k}={v}")
+        msg = " ".join(parts)
+        print(msg, flush=True)
+        try:
+            app.logger.warning(msg)
+        except Exception:
+            pass
+    except Exception:
+        pass
+
+
+def _single_flight_waiter_response(
+    cache_key, ev, *, scan_fallback=None, log_ctx=None, public=True, max_age=3600,
+):
+    """Short poll then 503. Never wait(120) on a gunicorn gthread.
+
+    List waiters pass scan_fallback: a non-blocking lookup of the scan the leader
+    builds (keyed without page). The leader stores that scan and only its own
+    page response before ending the flight, so a waiter for another page used to
+    miss cache_key and return 503 even though the scan was ready. If the scan is
+    present after the wait, slice this page from it and return 200. The fallback
+    must not start a build or take a cold-build slot.
+    """
+    t0 = time.perf_counter()
+    signaled = True
     if ev is not None:
-        ev.wait(timeout=_SINGLE_FLIGHT_WAITER_SEC)
+        signaled = bool(ev.wait(timeout=_SINGLE_FLIGHT_WAITER_SEC))
     early = try_serve_preserialized(cache_key, public=public, max_age=max_age)
     if early is not None:
         return early
@@ -9602,6 +9630,35 @@ def _single_flight_waiter_response(cache_key, ev, *, public=True, max_age=3600):
         return jsonify_preserialized(
             cached, cache_key, public=public, max_age=max_age, convert_images=False,
         )
+    scan_present = 'n/a'
+    if scan_fallback is not None:
+        scan_present = False
+        try:
+            from_scan = scan_fallback()
+        except Exception as e:
+            print(f'list waiter scan fallback skipped: {e}', flush=True)
+            from_scan = None
+        if from_scan is not None:
+            return from_scan
+        # Fallback returned None: either the scan is absent, or it was present
+        # and paging failed. Re-check without building so the log is accurate.
+        scan_ck = (log_ctx or {}).get('scan_ck') if isinstance(log_ctx, dict) else None
+        if scan_ck:
+            try:
+                scan_present = _list_scan_cache_get(scan_ck) is not None
+            except Exception:
+                scan_present = False
+    elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
+    reason = "wait_timeout" if not signaled else "wait_signaled_miss"
+    scan_ck = (log_ctx or {}).get('scan_ck') if isinstance(log_ctx, dict) else None
+    _log_warming_up_branch(
+        reason,
+        ck=cache_key,
+        scan_ck=scan_ck if scan_ck else '-',
+        elapsed_ms=elapsed_ms,
+        scan_present_after_wait=scan_present,
+        waiter_limit_s=_SINGLE_FLIGHT_WAITER_SEC,
+    )
     return _gthread_warming_up_response()
 
 
@@ -18051,6 +18108,7 @@ def _browse_list_warming_guard(kind, wait_s=90.0):
             _start_browse_cache_warmup()
         except Exception:
             pass
+    _log_warming_up_branch('empty_rows', kind=kind, scan_ck='-', ck='-')
     resp = jsonify({'error': 'warming_up', 'retry_after': 2})
     resp.status_code = 503
     resp.headers['Retry-After'] = '2'
@@ -39392,9 +39450,26 @@ def list_characters():
         )
     is_leader, flight_ev = _single_flight_begin(scan_ck)
     if not is_leader:
-        return _single_flight_waiter_response(ck, flight_ev)
+        def _char_waiter_scan_fallback():
+            # Non-blocking lookup only. Never builds and never takes a cold-build slot.
+            hit = _list_scan_cache_get(scan_ck)
+            if hit is None:
+                return None
+            return _page_characters_from_scan(
+                hit, ck, page, pp, grid_skills, sp_list, lc,
+            )
+        return _single_flight_waiter_response(
+            ck, flight_ev,
+            scan_fallback=_char_waiter_scan_fallback,
+            log_ctx={'scan_ck': scan_ck},
+        )
     if not _try_acquire_list_cold_build_slot():
         _single_flight_end(scan_ck, flight_ev)
+        _log_warming_up_branch(
+            'build_slots_full', ck=ck, scan_ck=scan_ck, kind='char',
+            scan_present_after_wait=(_list_scan_cache_get(scan_ck) is not None),
+            slots=_LIST_COLD_BUILD_SLOTS_N,
+        )
         return _gthread_warming_up_response()
     try:
         scan_hit = _list_scan_cache_get(scan_ck)
@@ -39780,9 +39855,26 @@ def list_units():
                     print(f'units sort-from-rarity-scan skipped ({sb}): {e}', flush=True)
     is_leader_u, flight_ev_u = _single_flight_begin(scan_ck_u)
     if not is_leader_u:
-        return _single_flight_waiter_response(ck, flight_ev_u)
+        def _unit_waiter_scan_fallback():
+            # Non-blocking lookup only. Never builds and never takes a cold-build slot.
+            hit = _list_scan_cache_get(scan_ck_u)
+            if hit is None:
+                return None
+            return _page_units_from_scan(
+                hit, ck, page, pp, grid_skills_u, lc, stat_mode,
+            )
+        return _single_flight_waiter_response(
+            ck, flight_ev_u,
+            scan_fallback=_unit_waiter_scan_fallback,
+            log_ctx={'scan_ck': scan_ck_u},
+        )
     if not _try_acquire_list_cold_build_slot():
         _single_flight_end(scan_ck_u, flight_ev_u)
+        _log_warming_up_branch(
+            'build_slots_full', ck=ck, scan_ck=scan_ck_u, kind='unit',
+            scan_present_after_wait=(_list_scan_cache_get(scan_ck_u) is not None),
+            slots=_LIST_COLD_BUILD_SLOTS_N,
+        )
         return _gthread_warming_up_response()
     try:
         scan_hit_u = _list_scan_cache_get(scan_ck_u)
