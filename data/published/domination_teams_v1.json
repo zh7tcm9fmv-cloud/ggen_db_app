@@ -4229,6 +4229,24 @@
       "id": "947a193b019d74b3",
       "created_at": "2027-01-01T10:21:50Z",
       "ip_hash": "ip_6baaf390641fa854d8fda3ce"
+    },
+    "b3f7a5c2467f6dd2": {
+      "stage_id": "93010512",
+      "author": "w71358",
+      "note": "300萬改MAX無單位技能 SP 無SP SP SP\n無SP 無SP 無SP SP 無SP\n3號位目測隨便一個支援吉翁公國都可\n不肯定非300萬和非30%艦有沒有同效果",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "b3f7a5c2467f6dd2",
+      "delete_hash": "731e6ad6c3ddfc54a03dd655a2b186c7b50a29be2b59349a2e07e4310b4e5efd",
+      "name_owner": true,
+      "id": "b3f7a5c2467f6dd2",
+      "created_at": "2027-01-01T10:24:36Z",
+      "ip_hash": "ip_6baaf390641fa854d8fda3ce"
     }
   },
   "by_ip": {
@@ -4333,6 +4351,7 @@
       "2026-12-24T00:00:00Z",
       "2026-12-30T00:00:00Z",
       "2026-12-31T00:00:00Z",
+      "2027-01-01T00:00:00Z",
       "2027-01-01T00:00:00Z",
       "2027-01-01T00:00:00Z"
     ],
