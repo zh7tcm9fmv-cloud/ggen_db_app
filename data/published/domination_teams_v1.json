@@ -4153,6 +4153,24 @@
       "id": "f6b244ee9a46405f",
       "created_at": "2027-01-01T04:06:38Z",
       "ip_hash": "ip_6baaf390641fa854d8fda3ce"
+    },
+    "8f36aa444951960e": {
+      "stage_id": "93010503",
+      "author": "ROSA",
+      "note": "",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "8f36aa444951960e",
+      "delete_hash": "9750f158e1af1c86059bde6d393db8812e2168070fef22d9daaf3e81c295bf3f",
+      "name_owner": true,
+      "id": "8f36aa444951960e",
+      "created_at": "2027-01-01T07:01:11Z",
+      "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
     }
   },
   "by_ip": {
@@ -4163,6 +4181,7 @@
       "2026-12-26T00:00:00Z",
       "2026-12-30T00:00:00Z",
       "2026-12-31T00:00:00Z",
+      "2027-01-01T00:00:00Z",
       "2027-01-01T00:00:00Z"
     ],
     "ip_80834c4c73a48c0a09fc920d": [
@@ -4470,6 +4489,7 @@
     "影無月": "ff1f8566c7a218ee1ed76d6e7d82ee9240f91b3bf04739238400dafd549bcaf7",
     "one-shot-killer strat": "14261d28a33f0c1f03a1f9448f5139dc7ddc7a6e107b0322303614da349bcbf3",
     "白特約雲": "e185aaaa0d3b2c262fdb2c9626cce0101cfc8d5c940cbfb5e3db77426d75063a",
-    "イグアス": "582a940a4a5848bd935a32f1b8e95e628076d247f43e26216c8ec9415baf22d7"
+    "イグアス": "582a940a4a5848bd935a32f1b8e95e628076d247f43e26216c8ec9415baf22d7",
+    "rosa": "e6b2380c7522faa2558e9ab29af9573fe3ca839e6452ecb23ea42db229719b2e"
   }
 }
