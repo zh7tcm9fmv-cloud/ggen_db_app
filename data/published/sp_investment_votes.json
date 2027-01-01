@@ -21962,7 +21962,8 @@
     "ip_262a8a66a53f0feb5530c1e17a35da29:character:1420000702:sp": "up",
     "ip_5ff92bd1ae1ca049064f6ac22bd2f6f8:unit:1420000800:sp": "up",
     "ip_5ff92bd1ae1ca049064f6ac22bd2f6f8:unit:1420000800:ssp": "up",
-    "ip_05459d8861ac5f1567e9e0e7dd7ff683:unit:1370005900:ssp": "up"
+    "ip_05459d8861ac5f1567e9e0e7dd7ff683:unit:1370005900:ssp": "up",
+    "ip_b12bf27627978487baacd3dc35dbeb93:unit:1420000800:ssp": "up"
   },
   "targets": {
     "unit:1155000700:sp": {
@@ -33706,7 +33707,7 @@
       "down": 0
     },
     "unit:1420000800:ssp": {
-      "up": 2,
+      "up": 3,
       "down": 0
     },
     "unit:1420005400:ssp": {
