@@ -1274,6 +1274,9 @@ def _app_js_bundle_version_tag():
         ('js', 'ggen_15.js'),
         ('js', 'ny2027_countdown.js'),
         ('js', 'nav_tabs_auto_hide.js'),
+        ('js', 'ui_motion.js'),
+        ('js', 'ggen_motion_fx.js'),
+        ('js', 'ggen_trial_search.js'),
         ('js', 'tag_matrix.js'),
         ('js', 'debuff_matrix.js'),
         ('js', 'gacha_sim.js'),
@@ -1296,6 +1299,7 @@ def _app_js_bundle_version_tag():
         ('css', 'ggen_15.css'),
         ('css', 'ny2027_countdown.css'),
         ('css', 'dossier_film.css'),
+        ('css', 'ggen_trial.css'),
         ('css', 'ggen_teko.css'),
         ('css', 'develop.css'),
         ('js', 'develop.js'),
@@ -1369,6 +1373,47 @@ _STATIC_CACHEABLE_EXT = frozenset(
 )
 _STATIC_CACHE_MAX_AGE = int(os.environ.get('STATIC_CACHE_MAX_AGE', '31536000') or '0')
 _STATIC_FONT_EXT = frozenset(('.woff2', '.woff', '.ttf', '.otf', '.eot'))
+# Precompressed bodies for the two largest same-origin bundles (gzip level 5).
+# Built once per process; content bytes stay identical to on-the-fly compresslevel=5.
+_STATIC_GZIP_BODY_CACHE = {}
+_STATIC_GZIP_BODY_PATHS = frozenset((
+    '/static/js/app.min.js',
+    '/static/js/app.js',
+    '/static/css/app_shell_bundle.min.css',
+    '/static/css/app_shell.css',
+))
+# Versioned same-origin CSS/JS that templates bust with ?v={{ app_js_version }}.
+# Flask 3 sets Cache-Control: no-cache when SEND_FILE_MAX_AGE_DEFAULT is None;
+# after_request must overwrite (not setdefault) or browsers revalidate every open.
+_STATIC_IMMUTABLE_SUFFIXES = (
+    '/js/app.js',
+    '/js/app.min.js',
+    '/js/msy_dc_engine.js',
+    '/js/msy_dc_engine.min.js',
+    '/js/msy_dc_worker.js',
+    '/js/msy_dc_worker.min.js',
+    '/js/ml_sim.js',
+    '/js/ml_sim.min.js',
+    '/js/ml_sim_rules.js',
+    '/js/ml_sim_rules.min.js',
+    '/js/unit_best_pilots.js',
+    '/js/ui_motion.js',
+    '/js/ggen_motion_fx.js',
+    '/js/nav_tabs_auto_hide.js',
+    '/js/ggen_trial_search.js',
+    '/js/ggen_15.js',
+    '/js/ny2027_countdown.js',
+    '/js/domination.js',
+    '/js/domination_formation.js',
+    '/css/app_shell.css',
+    '/css/app_shell_bundle.min.css',
+    '/css/ggen_15.css',
+    '/css/ny2027_countdown.css',
+    '/css/dossier_film.css',
+    '/css/ggen_trial.css',
+    '/css/ggen_teko.css',
+    '/css/domination.css',
+)
 # Rewritten CSS body cache: (path, etag_or_len, cdn_prefix) -> utf-8 bytes
 _CSS_CDN_REWRITE_CACHE = {}
 
@@ -1491,8 +1536,32 @@ def _apply_seo_and_static_cache_headers(response):
                 raw = response.get_data()
                 if raw and len(raw) > 4096:
                     import gzip as _gzip
-                    compressed = _gzip.compress(raw, compresslevel=5)
-                    if len(compressed) < len(raw) * 0.92:
+                    compressed = None
+                    if path in _STATIC_GZIP_BODY_PATHS:
+                        etag = response.headers.get('ETag') or ''
+                        cache_hit = _STATIC_GZIP_BODY_CACHE.get(path)
+                        if (
+                            cache_hit is not None
+                            and cache_hit.get('raw_len') == len(raw)
+                            and cache_hit.get('etag') == etag
+                            and cache_hit.get('gzip')
+                        ):
+                            compressed = cache_hit['gzip']
+                        else:
+                            compressed = _gzip.compress(raw, compresslevel=5)
+                            if len(compressed) < len(raw) * 0.92:
+                                _STATIC_GZIP_BODY_CACHE[path] = {
+                                    'raw_len': len(raw),
+                                    'etag': etag,
+                                    'gzip': compressed,
+                                }
+                            else:
+                                compressed = None
+                    else:
+                        compressed = _gzip.compress(raw, compresslevel=5)
+                        if len(compressed) >= len(raw) * 0.92:
+                            compressed = None
+                    if compressed is not None and len(compressed) < len(raw) * 0.92:
                         response.set_data(compressed)
                         response.headers['Content-Encoding'] = 'gzip'
                         response.headers['Content-Length'] = str(len(compressed))
@@ -1510,22 +1579,9 @@ def _apply_seo_and_static_cache_headers(response):
     if path.endswith('/js/profile.js') or path.endswith('/css/profile.css'):
         response.headers['Cache-Control'] = 'no-store'
         return response
-    if (
-        path.endswith('/js/app.js')
-        or path.endswith('/js/app.min.js')
-        or path.endswith('/js/msy_dc_engine.js')
-        or path.endswith('/js/msy_dc_engine.min.js')
-        or path.endswith('/js/msy_dc_worker.js')
-        or path.endswith('/js/msy_dc_worker.min.js')
-        or path.endswith('/js/ml_sim.js')
-        or path.endswith('/js/ml_sim.min.js')
-        or path.endswith('/js/ml_sim_rules.js')
-        or path.endswith('/js/ml_sim_rules.min.js')
-        or path.endswith('/js/unit_best_pilots.js')
-        or path.endswith('/css/app_shell.css')
-        or path.endswith('/css/app_shell_bundle.min.css')
-    ):
-        # Templates always bust with ?v={{ app_js_version }}; long-cache is safe and cuts repeat TBT.
+    if any(path.endswith(suf) for suf in _STATIC_IMMUTABLE_SUFFIXES):
+        # Templates / lazy loader bust with ?v={{ app_js_version }}; long-cache is safe.
+        # Overwrite Flask's default no-cache (SEND_FILE_MAX_AGE_DEFAULT is None).
         response.headers['Cache-Control'] = f'public, max-age={_STATIC_CACHE_MAX_AGE}, immutable'
         return response
     # Brand fonts: same-origin + long cache (GitHub Pages CDN only allows max-age=600 → re-download loop).
@@ -9561,11 +9617,13 @@ def _release_list_cold_build_slot():
 _LIST_SCAN_CACHE = {}
 _LIST_SCAN_CACHE_LOCK = threading.Lock()
 try:
+    # 48: keep default sorts + common rarity/mechanism filters warm without ballooning RSS.
     _LIST_SCAN_CACHE_MAX = max(
-        4, min(32, int(os.environ.get('GGEN_LIST_SCAN_CACHE_MAX', '24') or '24'))
+        8, min(64, int(os.environ.get('GGEN_LIST_SCAN_CACHE_MAX', '48') or '48'))
     )
 except (TypeError, ValueError):
-    _LIST_SCAN_CACHE_MAX = 24
+    _LIST_SCAN_CACHE_MAX = 48
+_LIST_SCAN_CACHE_PINNED = set()
 _LIST_SCAN_YIELD_EVERY = 48
 
 
@@ -9587,21 +9645,43 @@ def _list_scan_cache_get(scan_ck):
         return hit
 
 
-def _list_scan_cache_put(scan_ck, payload):
+def _list_scan_cache_mark_pinned(scan_ck):
+    key = str(scan_ck or '')
+    if not key:
+        return
+    with _LIST_SCAN_CACHE_LOCK:
+        _LIST_SCAN_CACHE_PINNED.add(key)
+
+
+def _list_scan_cache_pin_all_current():
+    """After startup prewarm, keep every warmed scan until it is replaced."""
+    with _LIST_SCAN_CACHE_LOCK:
+        _LIST_SCAN_CACHE_PINNED.update(_LIST_SCAN_CACHE.keys())
+
+
+def _list_scan_cache_put(scan_ck, payload, *, pin=False):
     key = str(scan_ck or '')
     if not key or not isinstance(payload, dict):
         return
     with _LIST_SCAN_CACHE_LOCK:
         _LIST_SCAN_CACHE.pop(key, None)
         _LIST_SCAN_CACHE[key] = payload
+        if pin:
+            _LIST_SCAN_CACHE_PINNED.add(key)
         while len(_LIST_SCAN_CACHE) > _LIST_SCAN_CACHE_MAX:
-            try:
-                oldest = next(iter(_LIST_SCAN_CACHE))
-            except StopIteration:
+            victim = None
+            for cand in _LIST_SCAN_CACHE:
+                if cand == key:
+                    continue
+                if cand in _LIST_SCAN_CACHE_PINNED:
+                    continue
+                victim = cand
                 break
-            if oldest == key:
+            if victim is None:
+                # All remaining entries are pinned — stop rather than thrash them.
                 break
-            _LIST_SCAN_CACHE.pop(oldest, None)
+            _LIST_SCAN_CACHE.pop(victim, None)
+            _LIST_SCAN_CACHE_PINNED.discard(victim)
 
 
 def _list_scan_cache_len():
@@ -23698,8 +23778,30 @@ def _prewarm_default_browse_list_api_caches(include_stages=False, stages_only=Fa
         if not stages_only:
             jobs.extend((
                 (f'/api/characters?lang={lc}&page=1&per_page=50&sort=rarity&dir=desc', list_characters),
+                (f'/api/characters?lang={lc}&page=1&per_page=50&sort=Defense&dir=desc', list_characters),
                 (f'/api/units?lang={lc}&page=1&per_page=50&sort=rarity&dir=desc', list_units),
             ))
+            # Common sorts users open from the units header — keep scans warm.
+            for _sort in ('ATK', 'DEF', 'MOB', 'HP'):
+                jobs.append(
+                    (f'/api/units?lang={lc}&page=1&per_page=50&sort={_sort}&dir=desc', list_units)
+                )
+            # Common rarity chips.
+            for _rar in ('UR', 'SSR', 'SR', 'R', 'N'):
+                jobs.append(
+                    (
+                        f'/api/units?lang={lc}&page=1&per_page=50&sort=rarity&dir=desc&rarity={_rar}',
+                        list_units,
+                    )
+                )
+            # Common mechanism fragment ids (MECH_MAP_TABLE values).
+            for _mech in ('1', '2', '4', '5', '6', '7', '8'):
+                jobs.append(
+                    (
+                        f'/api/units?lang={lc}&page=1&per_page=50&sort=rarity&dir=desc&mechanism={_mech}',
+                        list_units,
+                    )
+                )
         if include_stages or stages_only:
             jobs.extend((
                 (
@@ -23726,7 +23828,14 @@ def _prewarm_default_browse_list_api_caches(include_stages=False, stages_only=Fa
             except Exception as e:
                 print(f'Browse list prewarm skipped ({path}): {e}')
     if warmed:
-        print(f'Browse list prewarm: {warmed} default API response(s) cached')
+        try:
+            _list_scan_cache_pin_all_current()
+        except Exception:
+            pass
+        print(
+            f'Browse list prewarm: {warmed} default API response(s) cached '
+            f'(list_scan_keys={_list_scan_cache_len()}, pinned={len(_LIST_SCAN_CACHE_PINNED)})'
+        )
 
 
 def calculate_npc_character_self_bonus_pct(abilities, include_conditional_title_gated=False):
@@ -39590,6 +39699,74 @@ def list_units():
         return _page_units_from_scan(
             scan_hit_u, ck, page, pp, grid_skills_u, lc, stat_mode,
         )
+    # Sort-only reuse: re-order the default rarity scan instead of walking every unit.
+    # Same filters/lang/stat_mode; only primary sort differs.
+    if (
+        sb in ('ATK', 'DEF', 'MOB', 'HP')
+        and (sort_chain_ck == '-' or not sort_chain)
+        and not sq
+        and not role_filter
+        and not rarity_filter
+        and not source_filter
+        and not lineage_filter
+        and not series_filter
+        and not ability_filter
+        and not ability_effect_filter
+        and not terrain_filter
+        and not mov_filter
+        and not weapon_debuff_filter
+        and not weapon_attr_filter
+        and not weapon_range_filter
+        and not weapon_range_non_map_filter
+        and not map_weapon_range_filter
+        and not mechanism_filter
+        and not cond_list
+        and not pilot_cond_list
+        and not unit_skill_only
+        and not transform_alt_only
+        and not tb_boost
+        and not ranking_bulk_u
+        and not exclude_escape_alt
+        and release_from_d is None
+        and release_to_d is None
+        and stat_mode == 'normal'
+    ):
+        base_scan_ck = scan_ck_u.replace(
+            f'scan_{lc}_{sb}_{sd}_', f'scan_{lc}_rarity_{sd}_', 1
+        )
+        if base_scan_ck != scan_ck_u:
+            base_hit = _list_scan_cache_get(base_scan_ck)
+            if base_hit is not None and isinstance(base_hit.get('rows'), list):
+                try:
+                    rows = [dict(r) for r in base_hit['rows']]
+                    rows, sort_priority_band = sort_rows_with_priority_band(
+                        rows, sb, sd, _unit_valid_sorts, sort_chain=sort_chain,
+                    )
+                    stat_bounds = (
+                        list_rows_stat_bounds(rows, sb) if want_stat_bounds_u else None
+                    )
+                    scan_payload = {
+                        'rows': rows,
+                        'meta': {
+                            'sort': sb,
+                            'dir': sd,
+                            'role_filter': role_arg,
+                            'rarity_filter': rav,
+                            'source_filter': source_arg,
+                            'lineage_filter': lineage_arg,
+                            'series_filter': series_arg,
+                            'ability_filter': ability_arg,
+                            'stat_bounds': stat_bounds,
+                            'sort_priority_band': sort_priority_band,
+                            'from_rarity_scan': True,
+                        },
+                    }
+                    _list_scan_cache_put(scan_ck_u, scan_payload, pin=True)
+                    return _page_units_from_scan(
+                        scan_payload, ck, page, pp, grid_skills_u, lc, stat_mode,
+                    )
+                except Exception as e:
+                    print(f'units sort-from-rarity-scan skipped ({sb}): {e}', flush=True)
     is_leader_u, flight_ev_u = _single_flight_begin(scan_ck_u)
     if not is_leader_u:
         return _single_flight_waiter_response(ck, flight_ev_u)
