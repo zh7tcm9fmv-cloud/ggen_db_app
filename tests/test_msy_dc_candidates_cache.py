@@ -57,6 +57,18 @@ class TestMsyDcCandidatesCacheSource(unittest.TestCase):
         start = self.msr.index("def _bsp_candidate_pilots_for_unit(")
         chunk = self.msr[start:start + 2200]
         self.assertIn("time.sleep(0)", chunk)
+        self.assertIn("cheap_cache", chunk)
+
+    def test_first_hit_reuses_unit_atk_and_skill_bonuses(self):
+        self.assertIn("def _unit_atk_base(", self.msr)
+        self.assertIn("_UNIT_ATK_BASE_CACHE", self.msr)
+        start = self.msr.index("def _unit_atk_max(")
+        chunk = self.msr[start:start + 700]
+        self.assertIn("_unit_atk_base(", chunk)
+        self.assertNotIn("_unit_max_lb_stat_block(", chunk)
+        skill = self.msr.index("def _char_skill_bonuses(")
+        skill_chunk = self.msr[skill:skill + 500]
+        self.assertIn("_CHAR_SKILL_BONUS_CACHE", skill_chunk)
 
     def test_unit_detail_dc_fallback_retries_warming_up(self):
         self.assertIn("async function fetchDcJson(url)", self.ubp)
