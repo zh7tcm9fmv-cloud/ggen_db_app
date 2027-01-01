@@ -6525,16 +6525,26 @@ display:flex;flex-direction:column;gap:12px;align-items:stretch;width:100%;min-w
 #unitWeaponRangeNonMapFilterBody,#rankUnitWeaponRangeNonMapFilterBody{padding:2px 0 6px;box-sizing:border-box}
 .map-wrt-filter-panel{min-width:min(96vw,360px)!important;max-width:min(96vw,400px);width:min(96vw,380px);box-sizing:border-box}
 .map-wrt-filter-panel:not([hidden]){overflow-y:visible;max-height:none}
-.unit-map-preview{display:flex;align-items:center;gap:10px;margin-top:8px;padding:6px 8px;border-radius:8px;border:1px solid rgba(56,189,248,.22);background:rgba(15,23,42,.55);max-width:max-content;opacity:0;transform:translateY(6px);animation:unit-map-preview-in .38s ease forwards}
-.unit-map-preview-stack{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:8px;max-width:max-content}
+.unit-map-preview{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin-top:8px;padding:6px 8px;border-radius:8px;border:1px solid rgba(56,189,248,.22);background:rgba(15,23,42,.55);max-width:100%;width:100%;box-sizing:border-box;opacity:0;transform:translateY(6px);animation:unit-map-preview-in .38s ease forwards}
+.unit-map-preview-stack{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:8px;max-width:100%;width:100%;box-sizing:border-box}
 .unit-map-preview-stack .unit-map-preview{margin-top:0}
-.unit-map-preview-ammo{display:inline-flex;align-items:baseline;gap:4px;font-size:11px;line-height:1.2;color:var(--text-secondary)}
-.unit-map-preview-ammo-val{font-family:'RobotoMediumNumbers',monospace;font-weight:700;color:var(--accent-cyan);font-size:13px}
-.list-grid-card--map-preview .unit-map-preview{margin-top:6px;max-width:100%}
-.list-grid-card--map-preview .unit-map-preview-stack{margin-top:6px;max-width:100%}
-/* Filter-chip icons stay 40–58px. Unit-card MAP previews must show the full pattern. */
+.unit-map-preview-ammo{display:inline-flex;align-items:baseline;justify-content:center;gap:6px;font-size:11px;line-height:1.2;color:var(--text-secondary);white-space:nowrap;flex-shrink:0;max-width:100%}
+.unit-map-preview-ammo-label{flex-shrink:0}
+.unit-map-preview-ammo-val{font-family:'RobotoMediumNumbers',monospace;font-weight:700;color:var(--accent-cyan);font-size:13px;flex-shrink:0}
+.list-grid-card--map-preview .unit-map-preview{margin-top:6px;max-width:100%;width:100%;padding-bottom:8px}
+.list-grid-card--map-preview .unit-map-preview-stack{margin-top:6px;max-width:100%;width:100%}
+.list-grid-card--map-preview,
+.list-grid-card--map-preview .list-grid-card-main-row,
+.list-grid-card--map-preview .list-grid-card-char-col,
+.list-grid-card--map-preview .list-grid-card-body{overflow:visible}
+.list-grid-card--map-preview .unit-map-preview-ammo{margin-top:2px;padding:0 2px}
+/* Filter-chip icons stay 40–58px. Unit-card MAP previews must show the full centered pattern without sideways crop. */
 .unit-map-preview .map-wrt-filter-icon-preview,
-.unit-map-preview .map-wrt-filter-icon-preview--toolbar{width:auto;min-width:0;height:auto;max-width:100%;overflow:visible}
+.unit-map-preview .map-wrt-filter-icon-preview--toolbar{width:100%;min-width:0;height:auto;max-width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.unit-map-preview .map-wrt-filter-icon-grid-wrap,
+.unit-map-preview .weapon-map-high-vis.weapon-map-grid-wrap{max-width:100%;width:max-content;margin-left:auto;margin-right:auto;overflow:visible}
+.unit-map-preview .weapon-map-grid{max-width:100%}
+.unit-map-preview .weapon-map-grid .map-pou-2x2-marker{left:-1px;top:-1px}
 @keyframes unit-map-preview-in{to{opacity:1;transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){.unit-map-preview{animation:none;opacity:1;transform:none}}
 /* Universal viewport ceiling — absolute panels under mid-toolbar triggers still need JS fit */

@@ -6613,7 +6613,7 @@ function renderCharGridStats(data){const grid=document.getElementById('charGrid'
 function renderCharGridSkills(data){const grid=document.getElementById('charGrid'),th=gridListThumbSize(),cmpLbl=escAttr(t('cmp_compare'));grid.innerHTML=data.rows.map((r,idx)=>{const strip=renderCharGridSkillStrip(r.grid_skills||[],3);const shellId=r.is_schedule_shell?`<div class="name-id-flag">${esc(String(r.id))} · ${esc(t('schedule_shell_flag'))}</div>`:'';return`<div class="list-grid-card list-grid-card--cmp list-grid-card--skills list-grid-card--char-skills-v2" data-detail-type="character" data-detail-id="${escAttr(String(r.id))}" onclick="openDetail('character','${r.id}')"><div class="list-grid-card-main-row"><div class="list-grid-card-char-col"><div class="list-grid-card-thumb">${renderListThumb(r,'char',th,{eager:idx<BROWSE_THUMB_EAGER_COUNT})}</div><div class="list-grid-card-body"><div class="list-grid-card-name">${esc(r.name)}</div>${shellId}${browseCritSortBadge(r,'characters')}</div><div class="list-grid-card-skills-hr">${strip}</div></div></div><div class="list-grid-cmp-wrap" onclick="event.stopPropagation()" title="${cmpLbl}"><span class="list-grid-cmp-inner"><input type="checkbox" class="cmp-cb cmp-cb-grid" data-cmp-id="${escAttr(String(r.id))}" aria-label="${cmpLbl}"></span></div></div>`}).join('');wireGridCompareCheckboxes('charGrid','character')}
 function renderCharT(data){const tb=document.getElementById('charBody'),em=document.getElementById('charEmpty');if(!data.rows||!data.rows.length){tb.innerHTML='';const g=document.getElementById('charGrid');if(g)g.innerHTML='';em.style.display='block';return}em.style.display='none';if(getListViewMode('characters')==='grid'){tb.innerHTML='';renderCharGrid(data)}else{const g=document.getElementById('charGrid');if(g)g.innerHTML='';renderCharTable(data)}_updateBrowseNavCache('character',data,S.characters.page||1);decorateBrowseEntityLinks(document.getElementById('charBody'));decorateBrowseEntityLinks(document.getElementById('charGrid'))}
 function unitMapWeaponPreviewActive(){const pfx=S.currentTab==='ranking'&&S.ranking&&S.ranking.mode==='units'?'rankUnit':'unit';const mwrKey=unitMapWeaponRangeStateKey();let mwr=Array.isArray(S[mwrKey])?S[mwrKey]:[];return mapWeaponFilterActiveForPfx(pfx)||mwr.length>0}
-function renderUnitMapPreviewBlock(p,r){if(!p)return '';const weapon={map_coords:p.map_coords||[],shooting_coords:p.shooting_coords||[],is_dash:!!p.is_dash,map_single_pou:!!p.map_single_pou,map_dash_dual_wide:!!p.map_dash_dual_wide,map_dash_dual_end_coords:p.map_dash_dual_end_coords||[]};const unitData={is_large:!!(p.is_large||p.map_dash_dual_wide||Number(p.occupied_area_id)===2),id:r.id,main_unit_id:r.id};const grid=renderMapGrid(weapon,unitData,{iconPreview:true,compact:false});const ammoVal=p.ammo!=null&&p.ammo!==''?Number(p.ammo):null;const ammo=(ammoVal!=null&&!Number.isNaN(ammoVal))?`<span class="unit-map-preview-ammo"><span class="unit-map-preview-ammo-label">${esc(t('unit_map_preview_ammo'))}</span><span class="unit-map-preview-ammo-val">${esc(String(ammoVal))}</span></span>`:'';return `<div class="unit-map-preview unit-map-preview--reveal">${grid}${ammo}</div>`}
+function renderUnitMapPreviewBlock(p,r){if(!p)return '';const weapon={map_coords:p.map_coords||[],shooting_coords:p.shooting_coords||[],is_dash:!!p.is_dash,map_single_pou:!!p.map_single_pou,map_dash_dual_wide:!!p.map_dash_dual_wide,map_dash_dual_end_coords:p.map_dash_dual_end_coords||[],map_range_type:p.map_range_type||p.map_weapon_range_type||''};const unitData={is_large:!!(p.is_large||p.map_dash_dual_wide||Number(p.occupied_area_id)===2||(r&&(r.is_large||Number(r.occupied_area_id)===2))),occupied_area_id:(p.occupied_area_id!=null?p.occupied_area_id:(r&&r.occupied_area_id)),id:r.id,main_unit_id:r.id};const grid=renderMapGrid(weapon,unitData,{iconPreview:true,compact:false});const ammoVal=p.ammo!=null&&p.ammo!==''?Number(p.ammo):null;const ammo=(ammoVal!=null&&!Number.isNaN(ammoVal))?`<span class="unit-map-preview-ammo"><span class="unit-map-preview-ammo-label">${esc(t('unit_map_preview_ammo'))}</span><span class="unit-map-preview-ammo-val">${esc(String(ammoVal))}</span></span>`:'';return `<div class="unit-map-preview unit-map-preview--reveal">${grid}${ammo}</div>`}
 function renderUnitMapPreviewHtml(r){if(!unitMapWeaponPreviewActive())return '';const previews=unitMapPreviewListForRow(r);if(!previews.length)return '';if(previews.length===1)return renderUnitMapPreviewBlock(previews[0],r);return `<div class="unit-map-preview-stack">${previews.map(p=>renderUnitMapPreviewBlock(p,r)).join('')}</div>`}
 function renderUnitTable(data){buildTableHeaders();const thSz=tableListThumbSize();browseKeyedReplace(document.getElementById('unitBody'),data.rows,(r,idx)=>`<tr data-detail-type="unit" data-detail-id="${escAttr(String(r.id))}" onclick="openDetail('unit','${r.id}')"><td class="col-thum">${renderListThumb(r,'unit',thSz,{eager:idx<BROWSE_THUMB_EAGER_COUNT})}</td><td class="col-name"><div class="name-cell"><span class="name-text">${esc(r.name)}</span><span class="name-special-icons">${(r.special_icons||[]).filter(ic=>ic&&!String(ic).includes('Source')).map(ic=>pictureRasterHtml(ic,{cls:'name-special-icon',loading:'lazy',alt:'',onerror:"this.style.display='none'",lazy:false})).join('')}</span></div>${renderScheduleShellBrowseIdHtml(r)}${renderUnitMapPreviewHtml(r)}</td>${browseReleaseTdHtml(r,'unit')}<td class="col-stat"><span class="stat-value">${fmtN(r.HP)}</span></td><td class="col-stat"><span class="stat-value">${fmtN(r.EN)}</span></td><td class="col-stat"><span class="stat-value">${fmtN(r.ATK)}</span></td><td class="col-stat"><span class="stat-value">${fmtN(r.DEF)}</span></td><td class="col-stat"><span class="stat-value">${fmtN(r.MOB)}</span></td><td class="col-stat"><span class="stat-value">${fmtN(r.MOV)}</span></td><td class="col-stat col-cp"><span class="stat-value">${fmtN(r.CP)}</span></td>${(S.units.sort==='CritAwaken'||S.units.sort==='CritPhysical'||S.units.sort==='CritRanged')?`<td class="col-stat"><span class="stat-value">${fmtN(r[S.units.sort])}</span></td>`:''}</tr>`,browseUnitRowPaintSig)}
 function renderUnitGrid(data){if(getListGridVariant('units')===2)return renderUnitGridSkills(data);return renderUnitGridStats(data)}
@@ -14780,41 +14780,72 @@ function renderMapGrid(weapon,unitData,opts){
 
   // Frame size from effect bbox. Same pad for every mid/large AoE (aw+4) so a 7-wide
   // diamond does not get aw*3 (=21) while a 9-wide only gets aw+4 (=13).
+  // Card/list icon previews use a tighter frame centered on the effect, so 2x2
+  // footprints do not shove the pattern high/left inside the small card viewport.
   let aw=mxx-mnx+1,fc=0;
-  if(aw<3){fc=9}
-  else{fc=aw+4}
-  let hpad=fc-aw;
-  let padL=Math.ceil(hpad/2),padR=Math.floor(hpad/2);
-  let fmnx=mnx-padL,fmxx=mxx+padR;
-  let ah2=mxy-mny+1,py=Math.max(Math.floor(ah2/2),2);
-  let fmny=mny-py,fmxy=mxy+py,fr=fmxy-fmny+1;
-
+  let hpad=0,padL=0,padR=0,ah2=mxy-mny+1,py=2,fmnx=mnx,fmxx=mxx,fmny=mny,fmxy=mxy,fr=ah2;
   let uxMin=mnx,uxMax=mxx,uyMin=mny,uyMax=mxy;
   const MAP_GRID_CAP=25;
-  if(fc>MAP_GRID_CAP){
-    if(aw<=MAP_GRID_CAP){
-      fc=MAP_GRID_CAP;
-      hpad=fc-aw;
-      padL=Math.ceil(hpad/2);padR=Math.floor(hpad/2);
-      fmnx=mnx-padL;fmxx=mxx+padR;
+  if(iconPreview){
+    const effPts=[];
+    if(t2){
+      ec.forEach(e=>effPts.push({x:e.x+sx,y:e.y+sy}));
+      sc.forEach(s=>effPts.push({x:s.x,y:s.y}));
+    }else if(t3){
+      ec.forEach(e=>effPts.push({x:e.x,y:e.y}));
+      sc.forEach(s=>effPts.push({x:s.x,y:s.y}));
+      if(dashEndCells&&dashEndCells.length) dashEndCells.forEach(c=>effPts.push({x:c.x,y:c.y}));
+      else if(!mapDashDualWide) dashEndCols.forEach(dx=>effPts.push({x:dx,y:ey}));
     }else{
-      fc=aw;
-      fmnx=mnx;
-      fmxx=mxx;
+      ec.forEach(e=>effPts.push({x:e.x,y:e.y}));
     }
+    const allPts=effPts.slice();
+    fpOcc.forEach(p=>allPts.push({x:p.x,y:p.y}));
+    // Large 2x2 previews: center on effect+footprint together so the use-point is not shifted to the directional/behind footprint.
+    const centerPts=(isLarge&&allPts.length)?allPts:(effPts.length?effPts:allPts);
+    let cnx=Infinity,cxx=-Infinity,cny=Infinity,cxy=-Infinity;
+    centerPts.forEach(p=>{if(p.x<cnx)cnx=p.x;if(p.x>cxx)cxx=p.x;if(p.y<cny)cny=p.y;if(p.y>cxy)cxy=p.y});
+    const ecx=(cnx+cxx)/2, ecy=(cny+cxy)/2;
+    let rad=0;
+    allPts.forEach(p=>{rad=Math.max(rad, Math.abs(p.x-ecx), Math.abs(p.y-ecy))});
+    rad=Math.max(2, Math.ceil(rad)+1);
+    fmnx=Math.floor(ecx-rad); fmxx=Math.ceil(ecx+rad);
+    fmny=Math.floor(ecy-rad); fmxy=Math.ceil(ecy+rad);
+    fc=fmxx-fmnx+1; fr=fmxy-fmny+1;
+    if(fc>MAP_GRID_CAP){const d=fc-MAP_GRID_CAP;const a=Math.floor(d/2),b=d-a;fmnx+=a;fmxx-=b;fc=MAP_GRID_CAP}
+    if(fr>MAP_GRID_CAP){const d=fr-MAP_GRID_CAP;const a=Math.floor(d/2),b=d-a;fmny+=a;fmxy-=b;fr=MAP_GRID_CAP}
+  }else{
+    if(aw<3){fc=9}
+    else{fc=aw+4}
+    hpad=fc-aw;
+    padL=Math.ceil(hpad/2);padR=Math.floor(hpad/2);
+    fmnx=mnx-padL;fmxx=mxx+padR;
+    py=Math.max(Math.floor(ah2/2),2);
+    fmny=mny-py;fmxy=mxy+py;fr=fmxy-fmny+1;
+    if(fc>MAP_GRID_CAP){
+      if(aw<=MAP_GRID_CAP){
+        fc=MAP_GRID_CAP;
+        hpad=fc-aw;
+        padL=Math.ceil(hpad/2);padR=Math.floor(hpad/2);
+        fmnx=mnx-padL;fmxx=mxx+padR;
+      }else{
+        fc=aw;
+        fmnx=mnx;
+        fmxx=mxx;
+      }
+    }
+    if(fr>MAP_GRID_CAP){let df=fr-MAP_GRID_CAP;let cb=Math.ceil(df/2),ct=Math.floor(df/2);cb=Math.min(cb,Math.max(0,uyMin-fmny));ct=Math.min(ct,Math.max(0,fmxy-uyMax));fmny+=cb;fmxy-=ct;fr=MAP_GRID_CAP}
+    let mapSpanTmp=Math.max(fc,fr);
+    if(mapSpanTmp<=12)py=Math.max(Math.floor(ah2/2),2);
+    else if(mapSpanTmp<=16)py=Math.max(Math.floor(ah2*0.42),2);
+    else py=Math.max(Math.floor(ah2/3),1);
+    fmny=mny-py;fmxy=mxy+py;fr=fmxy-fmny+1;
+    if(fr>MAP_GRID_CAP){let df=fr-MAP_GRID_CAP;let cb=Math.ceil(df/2),ct=Math.floor(df/2);cb=Math.min(cb,Math.max(0,uyMin-fmny));ct=Math.min(ct,Math.max(0,fmxy-uyMax));fmny+=cb;fmxy-=ct;fr=MAP_GRID_CAP}
   }
-  if(fr>MAP_GRID_CAP){let df=fr-MAP_GRID_CAP;let cb=Math.ceil(df/2),ct=Math.floor(df/2);cb=Math.min(cb,Math.max(0,uyMin-fmny));ct=Math.min(ct,Math.max(0,fmxy-uyMax));fmny+=cb;fmxy-=ct;fr=MAP_GRID_CAP}
-
   let mapSpan=Math.max(fc,fr);
-  if(mapSpan<=12)py=Math.max(Math.floor(ah2/2),2);
-  else if(mapSpan<=16)py=Math.max(Math.floor(ah2*0.42),2);
-  else py=Math.max(Math.floor(ah2/3),1);
-  fmny=mny-py;fmxy=mxy+py;fr=fmxy-fmny+1;
-  if(fr>MAP_GRID_CAP){let df=fr-MAP_GRID_CAP;let cb=Math.ceil(df/2),ct=Math.floor(df/2);cb=Math.min(cb,Math.max(0,uyMin-fmny));ct=Math.min(ct,Math.max(0,fmxy-uyMax));fmny+=cb;fmxy-=ct;fr=MAP_GRID_CAP}
-  mapSpan=Math.max(fc,fr);
   const mapUid=unitData?String(unitData.main_unit_id||unitData.id||'').trim():'';
   const MAP_TRIM_LEFT_ONE_COL={1370004800:1,1009000300:1,1009000310:1};
-  if(MAP_TRIM_LEFT_ONE_COL[mapUid]&&fc>aw&&fc-1>=aw){
+  if(!iconPreview&&MAP_TRIM_LEFT_ONE_COL[mapUid]&&fc>aw&&fc-1>=aw){
     const nfmnx=fmnx+1,nfc=fc-1,fxMax=nfmnx+nfc-1;
     const footOk=fpOcc.every(p=>p.x>=nfmnx&&p.x<=fxMax&&p.y>=fmny&&p.y<=fmxy);
     if(footOk){fmnx=nfmnx;fc=nfc}
@@ -14836,6 +14867,11 @@ function renderMapGrid(weapon,unitData,opts){
   else if(mapSpan<=22)mapCell=20;
   else mapCell=18
   if(iconPreview&&fc>=7)mapCell=iconCompact?5:6;
+  if(iconPreview&&!iconCompact){
+    if(mapSpan>=18)mapCell=4;
+    else if(mapSpan>=14)mapCell=5;
+    else if(fc>=7)mapCell=6;
+  }
   if(mapHighVisInit&&!iconPreview)mapCell=Math.min(44,Math.round(mapCell*1.24))
   const pouCard=[[-1,0],[1,0],[0,-1],[0,1]];
   const pouWraps=t1?pouCard.every(([wx,wy])=>ec.some(e=>e.x===wx&&e.y===wy)):(t2&&pouCard.every(([wx,wy])=>ec.some(e=>e.x+sx===wx&&e.y+sy===wy)));
