@@ -3604,7 +3604,10 @@
       "name_owner": true,
       "id": "2714f77a925ae88e",
       "created_at": "2026-12-30T17:05:00Z",
-      "ip_hash": "ip_8930aedba9717a876fcadc6e"
+      "ip_hash": "ip_8930aedba9717a876fcadc6e",
+      "likes": {
+        "ip_cf0ae6c34e9c1e01ec9c985f": "2027-01-01T12:46:23Z"
+      }
     },
     "76ebd3a472015e9c": {
       "stage_id": "93010702",
