@@ -10442,7 +10442,7 @@ if(/^mob$/i.test(p))keys.add('mob_dn');
 if(/^acc$/i.test(p))keys.add('acc_dn');
 if(/beam.*damage taken|damage taken.*beam|ビーム武装被ダメージ/i.test(p+s))keys.add('dmg_beam');
 if(/physical.*damage taken|damage taken.*physical|物理武装被ダメージ/i.test(p+s))keys.add('dmg_phys');
-if(/special.*damage taken|damage taken.*special|特殊武装被ダメージ|特殊被ダメージ|特殊損傷|特殊损伤/i.test(p+s))keys.add('dmg_spec');
+if(/special.*damage taken|damage taken.*special|特殊武装被ダメージ|特殊被ダメージ|特殊損傷|特殊损伤|特殊武裝攻擊時所受損傷提升|特殊武装攻击时所受损伤提升|특수\s*무장으로\s*받는\s*대미지/i.test(p+s))keys.add('dmg_spec');
 if(/def|防御力|防禦力/.test(p+s)&&/decrease|down|減少/.test(p+s))keys.add('def_dn');
 if(/atk|attack|攻撃力|攻擊力/.test(p+s)&&/decrease|down|減少/.test(p+s))keys.add('atk_dn');
 if(/mob|mobility|機動力/.test(p+s)&&/decrease|down|減少/.test(p+s))keys.add('mob_dn');
@@ -10504,6 +10504,18 @@ const pct=parseInt(m[2],10)||0;
 if(!pct)continue;
 _abilityPhraseToWeaponEffectKeys(m[1]).forEach(k=>bonuses.set(k,Math.max(bonuses.get(k)||0,pct)));
 }
+const reEn3=/add\s+(\d+)\s*%\s+to the weapon effect value for\s+(.+?)(?:\.|$)/gi;
+while((m=reEn3.exec(s))!==null){
+const pct=parseInt(m[1],10)||0;
+if(!pct)continue;
+_abilityPhraseToWeaponEffectKeys(m[2]).forEach(k=>bonuses.set(k,Math.max(bonuses.get(k)||0,pct)));
+}
+const reKr=/(.+?)\s*무장\s*효과\s*(?:치|수치)?\s*[가이]?\s*(\d+)\s*%\s*가산/g;
+while((m=reKr.exec(s))!==null){
+const pct=parseInt(m[2],10)||0;
+if(!pct)continue;
+_abilityPhraseToWeaponEffectKeys(m[1]).forEach(k=>bonuses.set(k,Math.max(bonuses.get(k)||0,pct)));
+}
 return bonuses;
 }
 function _collectPilotWeaponEffectAdditiveBonuses(ud){
@@ -10524,13 +10536,13 @@ const tx=(typeof d2==='object'?d2.text:d2)||'';
 if(!tx)return;
 const phrase=_pilotExclusiveAbilityPilotPhrase(tx);
 if(phrase&&_pilotTextTargetsUnit(ud,phrase))abilityTargetsUnit=true;
-if(!/when piloting|搭乘|搭乗|weapon effects by|武装効果値が\d+%加算|武裝效果值增加\d+%|武裝效果.*?增加\d+%|additively\s+increase/i.test(tx))return;
+if(!/when piloting|搭乘|搭乗|탑승|weapon effects by|weapon effect value|武装効果値が\d+%加算|武裝效果值增加\d+%|武裝效果.*?增加\d+%|additively\s+increase|무장\s*효과.*가산/i.test(tx))return;
 let row=_parsePilotWeaponEffectAdditiveFromText(tx,ud);
-if(!row.size&&abilityTargetsUnit&&/weapon effects by|武装効果値が\d+%加算|武裝效果值增加\d+%|additively\s+increase/i.test(tx)){
+if(!row.size&&abilityTargetsUnit&&/weapon effects by|weapon effect value|武装効果値が\d+%加算|武裝效果值增加\d+%|additively\s+increase|무장\s*효과.*가산/i.test(tx)){
 row=_parsePilotWeaponEffectAdditiveFromText(tx,ud,{skipUnitGate:true});
 }
 if(row.size)row.forEach((v,k)=>merged.set(k,Math.max(merged.get(k)||0,v)));
-else if(/weapon effects by|武装効果値が\d+%加算|武裝效果值增加\d+%|additively\s+increase/i.test(tx))pending.push(tx);
+else if(/weapon effects by|weapon effect value|武装効果値が\d+%加算|武裝效果值增加\d+%|additively\s+increase|무장\s*효과.*가산/i.test(tx))pending.push(tx);
 });
 if(abilityTargetsUnit){
 pending.forEach(tx=>{
@@ -10541,7 +10553,7 @@ _parsePilotWeaponEffectAdditiveFromText(tx,ud,{skipUnitGate:true}).forEach((v,k)
 return merged;
 }
 function _textImpliesPilotingTagAffinity(tx){
-return /piloting units with (?:the )?specified tags(?:\s+or\s+series)?|指定.*?タグ|指定.*?標籤|指定.*?标签|含有上述「標籤」|含有上述「標籤／系列」|搭乘單位含有上述「標籤」|搭乘單位含有上述「標籤／系列」|上記の「タグ」|搭乗ユニットが上記の「タグ」|탑승\s*유닛이\s*위\s*'태그'|탑승\s*캐릭터가\s*위\s*'태그'|탑승캐릭터\s*위\s*'태그'|critical rate|暴擊率|暴击率|爆擊率|명중률|크리티컬|EN consumption|消費EN|消耗EN|damage dealt|与ダメージ|造成的損傷/i.test(String(tx||''));
+return /piloting units with (?:(?:the|a) )?specified tags?(?:\s+or\s+series)?|指定.*?タグ|指定.*?標籤|指定.*?标签|含有上述「標籤」|含有上述「標籤／系列」|搭乘單位含有上述「標籤」|搭乘單位含有上述「標籤／系列」|上記の「タグ」|搭乗ユニットが上記の「タグ」|탑승\s*유닛이\s*위\s*'태그'|탑승\s*캐릭터가\s*위\s*'태그'|탑승캐릭터\s*위\s*'태그'|critical rate|暴擊率|暴击率|爆擊率|명중률|크리티컬|EN consumption|消費EN|消耗EN|damage dealt|与ダメージ|造成的損傷/i.test(String(tx||''));
 }
 function _textImpliesPilotingSeriesAffinity(tx){
 return /piloting units with (?:the\s+)?specified series|piloting units with (?:the )?specified tags or series|指定.*?シリーズ|指定.*?系列|上記の「シリーズ」|搭乗ユニットが上記の「シリーズ」|「タグ」または「シリーズ」|搭乘單位含有上述「系列」|含有上述「系列」|含有上述「標籤／系列」|搭乘單位含有上述「標籤／系列」|탑승\s*유닛이\s*위\s*'시리즈'/i.test(String(tx||''));
@@ -24031,8 +24043,27 @@ cd
 )|0;
 }
 
+function _dcPilotPepCalcBonuses(){
+const cd=S.dc&&S.dc.atkCharData;
+if(!cd||cd._manual)return{critRate:0,dmgSpecFx:0};
+const b=_dcParsePilotAbilBonuses(cd);
+return{critRate:b.critRate||0,dmgSpecFx:b.dmgSpecFx||0};
+}
+function _dcFormatWeaponTraitLineWithPep(s){
+const bonus=_dcPilotPepCalcBonuses().dmgSpecFx|0;
+const raw=String(s||'');
+if(!bonus)return esc(raw);
+return raw.split(/\r?\n/).map(line=>{
+const keys=_traitLineWeaponEffectKeys(line);
+if(!keys.has('dmg_spec'))return esc(line);
+let changed=false;
+const html=esc(line).replace(/(\d+)\s*%/,function(_,n){changed=true;return '<span class="weapon-acc-boost">'+((parseInt(n,10)||0)+bonus)+'%</span>';});
+if(!changed)return esc(line);
+return html+' <span class="weapon-trait-pep-note">(+' + bonus + '% Additional Increase)</span>';
+}).join('<br>');
+}
 function _dcParsePilotAbilBonuses(cd){
-const b={dmgDealt:0,critDmg:0,dmgTaken:0,atkPct:0,items:[]};
+const b={dmgDealt:0,critDmg:0,dmgTaken:0,atkPct:0,critRate:0,dmgSpecFx:0,items:[]};
 const ud=S.dc.atkUnitData;
 function parseFromResolved(resolved,src){
 if(!resolved)return;
@@ -24078,6 +24109,30 @@ if(m){const v=parseInt(m[1],10);b.items.push({label:`MP +${v} (starting vigor)`,
 m=txt.match(/[Ii]ncrease\s+(?:own\s+)?(?:Ranged|Melee|Awaken)\s+(?:and\s+(?:Ranged|Melee|Awaken)\s+)?by\s+(\d+)%/i);
 if(!m&&_dcIsZhCalcLang())m=txt.match(/自身(射擊值|格鬥值|覺醒值)((?:及(?:射擊值|格鬥值|覺醒值))*)提升(\d+)%/);
 if(m){const v=parseInt(m[m.length-1],10);b.atkPct+=isUnmet?0:v;b.items.push({label:`Attack Stat +${v}%`,val:v,key:'atkPct',cond:isUnmet,autoMet:hasCond&&condMet,name:dispName,abilityHasCond:hasCond,locked:true,src})}
+m=txt.match(/[Ii]ncrease\s+(?:own\s+)?[Cc]ritical\s+[Rr]ate\s+by\s+(\d+)\s*%/);
+if(!m)m=txt.match(/自身のクリティカル率が(\d+)%上昇/);
+if(!m)m=txt.match(/自身(?:的)?(?:爆擊率|暴擊率|暴击率)提升(\d+)%/);
+if(!m)m=txt.match(/자신의\s*크리티컬률이\s*(\d+)\s*%\s*상승/);
+if(m&&/piloting|搭乘|搭乗|탑승/i.test(txt)){
+const v=parseInt(m[1],10)||0;
+const vigorNeed=/supercharged|超一撃|超一擊|초일격/i.test(txt);
+const vigorOk=!vigorNeed||_dcNormMpLevel(S.dc.mpLevel)==='super';
+const unmet=isUnmet||!vigorOk;
+if(!unmet)b.critRate=Math.max(b.critRate||0,v);
+b.items.push({label:"Critical Rate +"+v+"%",val:v,key:'critRate',cond:unmet,autoMet:hasCond&&condMet&&vigorOk&&!unmet,name:dispName,abilityHasCond:hasCond,locked:true,src});
+}
+let wfx=txt.match(/add\s+(\d+)\s*%\s+to the weapon effect value for\s+increased special weapon damage taken/i);
+if(!wfx)wfx=txt.match(/特殊武装被ダメージ上昇の武装効果値が(\d+)%加算/);
+if(!wfx)wfx=txt.match(/特殊武裝攻擊時所受損傷提升的武裝效果值增加(\d+)%/);
+if(!wfx)wfx=txt.match(/특수\s*무장으로\s*받는\s*대미지\s*상승\s*무장\s*효과\s*수치가\s*(\d+)\s*%\s*가산/);
+if(wfx){
+const v=parseInt(wfx[1],10)||0;
+const vigorNeed=/supercharged|超一撃|超一擊|초일격/i.test(txt);
+const vigorOk=!vigorNeed||_dcNormMpLevel(S.dc.mpLevel)==='super';
+const unmet=isUnmet||!vigorOk;
+if(!unmet)b.dmgSpecFx=Math.max(b.dmgSpecFx||0,v);
+b.items.push({label:"Special Weapon Damage Taken effect +"+v+"%",val:v,key:'dmgSpecFx',cond:unmet,autoMet:hasCond&&condMet&&vigorOk&&!unmet,name:dispName,abilityHasCond:hasCond,locked:true,src});
+}
 if(src==='unit'&&!awakenFloorAdded&&_dcUnitAbilityTextIsAwakenFloor900(txt)){
 awakenFloorAdded=true;
 const st=_dcGetCharStats();
@@ -24840,7 +24895,7 @@ const traitBuckets=_dcWeaponTraitPowerBuckets(wt,_dcCurrentMpLevel());
 const autoTraitMax=_dcWpnTraitPowAutoMaxFromBuckets(traitBuckets);
 const combatPow=_dcEffectiveWeaponPowerWithOptionParts(cw,S.dc.wpnLv,S.dc.optionParts,ud);
 const powLabel=_dcWpnPowDisplayHtml(sheetPow,combatPow);
-h+=`<div class="dc-wpn-info"><span>${t('dc_power')}: <span class="val" id="dcWpnSheetPow">${powLabel}</span></span><span>${t('dc_range')}: <span class="val">${rangeStr}</span></span><span>${t('dc_accuracy')}: <span class="val">${ld.accuracy}%</span></span><span>${t('dc_critical')}: <span class="val">${ld.critical}%</span></span><span>${t('dc_en_cost')}: <span class="val">${ld.en}</span></span><span>${t('wp_type')}: <span class="val" style="display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px"><span class="dc-wpn-atk-icons">${atkTypeIconsHtml}</span>${attrHtml}</span>${exBadge}</span></div>`;
+h+=`<div class="dc-wpn-info"><span>${t('dc_power')}: <span class="val" id="dcWpnSheetPow">${powLabel}</span></span><span>${t('dc_range')}: <span class="val">${rangeStr}</span></span><span>${t('dc_accuracy')}: <span class="val">${ld.accuracy}%</span></span><span>${t('dc_critical')}: <span class="val">${(ld.critical|0)+(_dcPilotPepCalcBonuses().critRate|0)}%</span></span><span>${t('dc_en_cost')}: <span class="val">${ld.en}</span></span><span>${t('wp_type')}: <span class="val" style="display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px"><span class="dc-wpn-atk-icons">${atkTypeIconsHtml}</span>${attrHtml}</span>${exBadge}</span></div>`;
 if(autoTraitMax>0){
 h+=_dcWpnTraitPowSliderHtml(sheetPow,opWpnPct,autoTraitMax);
 }else if(opWpnPct){
@@ -24867,7 +24922,7 @@ if(wt.mpPowerMax)h+=`<div style="color:var(--text-muted)">${esc(t('dc_wpn_trait_
 if(wt.enPowerMax)h+=`<div style="color:var(--text-muted)">${esc(t('dc_wpn_trait_en')||'EN scaling')}: +${wt.enPowerMax}% (${esc(t('dc_wpn_trait_max_applied'))})</div>`;
 if((cw.ssp_traits||[]).length&&!_dcDcIncludeSspWeaponEffects())h+=`<div style="color:#eab308;margin-top:4px">${esc(t('dc_wpn_trait_ssp_hint'))}</div>`;
 }
-const trLines=(arr,prefix)=>{(arr||[]).forEach(tr=>{const s=String(tr||'').trim();if(!s)return;const hi=powHit&&powHit.has(s);const cls=hi?'dc-wpn-trait-line dc-wpn-trait-line--pow':'dc-wpn-trait-line';const pre=prefix?`<span style="display:inline-block;margin-right:6px;padding:0 5px;border-radius:3px;background:rgba(192,132,252,.25);font-size:9px;font-weight:800;color:#e9d5ff">SSP</span>`:'';h+=`<div class="${cls}">${pre}${esc(s)}</div>`;});};
+const trLines=(arr,prefix)=>{(arr||[]).forEach(tr=>{const s=String(tr||'').trim();if(!s)return;const hi=powHit&&powHit.has(s);const cls=hi?'dc-wpn-trait-line dc-wpn-trait-line--pow':'dc-wpn-trait-line';const pre=prefix?`<span style="display:inline-block;margin-right:6px;padding:0 5px;border-radius:3px;background:rgba(192,132,252,.25);font-size:9px;font-weight:800;color:#e9d5ff">SSP</span>`:'';h+=`<div class="${cls}">${pre}${_dcFormatWeaponTraitLineWithPep(s)}</div>`;});};
 if((ld.traits&&ld.traits.length)||(_dcDcIncludeSspWeaponEffects()&&(cw.ssp_traits||[]).length)){
 h+=`<div style="font-weight:700;color:var(--text-secondary);margin:8px 0 2px">${esc(t('dc_wpn_trait_lines'))}</div>`;
 trLines(ld.traits,false);
@@ -24891,7 +24946,7 @@ const traitBuckets=_dcWeaponTraitPowerBuckets(wt,_dcCurrentMpLevel());
 const autoTraitMax=_dcWpnTraitPowAutoMaxFromBuckets(traitBuckets);
 const combatPow=_dcEffectiveWeaponPowerWithOptionParts(cw,0,S.dc.optionParts,ud);
 const powLabel=_dcWpnPowDisplayHtml(sheetPow,combatPow);
-h+=`<div class="dc-wpn-info"><span>${t('dc_power')}: <span class="val" id="dcWpnSheetPow">${powLabel}</span></span><span>${t('dc_range')}: <span class="val">${rangeStr}</span></span><span>${t('dc_accuracy')}: <span class="val">${ld.accuracy}%</span></span><span>${t('dc_critical')}: <span class="val">${ld.critical}%</span></span><span>${t('dc_en_cost')}: <span class="val">${ld.en}</span></span><span>${t('wp_type')}: <span class="val" style="display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px"><span class="dc-wpn-atk-icons">${atkTypeIconsHtml}</span>${attrHtml}</span>${exBadge}</span></div>`;
+h+=`<div class="dc-wpn-info"><span>${t('dc_power')}: <span class="val" id="dcWpnSheetPow">${powLabel}</span></span><span>${t('dc_range')}: <span class="val">${rangeStr}</span></span><span>${t('dc_accuracy')}: <span class="val">${ld.accuracy}%</span></span><span>${t('dc_critical')}: <span class="val">${(ld.critical|0)+(_dcPilotPepCalcBonuses().critRate|0)}%</span></span><span>${t('dc_en_cost')}: <span class="val">${ld.en}</span></span><span>${t('wp_type')}: <span class="val" style="display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px"><span class="dc-wpn-atk-icons">${atkTypeIconsHtml}</span>${attrHtml}</span>${exBadge}</span></div>`;
 if(autoTraitMax>0){
 h+=_dcWpnTraitPowSliderHtml(sheetPow,opWpnPct,autoTraitMax);
 }else if(opWpnPct){
@@ -24918,7 +24973,7 @@ if(wt.mpPowerMax)h+=`<div style="color:var(--text-muted)">${esc(t('dc_wpn_trait_
 if(wt.enPowerMax)h+=`<div style="color:var(--text-muted)">${esc(t('dc_wpn_trait_en')||'EN scaling')}: +${wt.enPowerMax}% (${esc(t('dc_wpn_trait_max_applied'))})</div>`;
 if((cw.ssp_traits||[]).length&&!_dcDcIncludeSspWeaponEffects())h+=`<div style="color:#eab308;margin-top:4px">${esc(t('dc_wpn_trait_ssp_hint'))}</div>`;
 }
-const trLines2=(arr,prefix)=>{(arr||[]).forEach(tr=>{const s=String(tr||'').trim();if(!s)return;const hi=powHit&&powHit.has(s);const cls=hi?'dc-wpn-trait-line dc-wpn-trait-line--pow':'dc-wpn-trait-line';const pre=prefix?`<span style="display:inline-block;margin-right:6px;padding:0 5px;border-radius:3px;background:rgba(192,132,252,.25);font-size:9px;font-weight:800;color:#e9d5ff">SSP</span>`:'';h+=`<div class="${cls}">${pre}${esc(s)}</div>`;});};
+const trLines2=(arr,prefix)=>{(arr||[]).forEach(tr=>{const s=String(tr||'').trim();if(!s)return;const hi=powHit&&powHit.has(s);const cls=hi?'dc-wpn-trait-line dc-wpn-trait-line--pow':'dc-wpn-trait-line';const pre=prefix?`<span style="display:inline-block;margin-right:6px;padding:0 5px;border-radius:3px;background:rgba(192,132,252,.25);font-size:9px;font-weight:800;color:#e9d5ff">SSP</span>`:'';h+=`<div class="${cls}">${pre}${_dcFormatWeaponTraitLineWithPep(s)}</div>`;});};
 if((ld.traits&&ld.traits.length)||(_dcDcIncludeSspWeaponEffects()&&(cw.ssp_traits||[]).length)){
 h+=`<div style="font-weight:700;color:var(--text-secondary);margin:8px 0 2px">${esc(t('dc_wpn_trait_lines'))}</div>`;
 trLines2(ld.traits,false);
@@ -27651,7 +27706,13 @@ const isExWeapon=!!wpn.is_ex;
 const unitSkillDmgDealtPct=(S.dc.unitTurnBuffAtk&&ud&&!ud._manual)?(_dcGetDetectedUnitSkillDmgDealtUp(ud).pct|0):0;
 const userDmgIncreasePct=(S.dc.dmgIncrease||0)+(unitSkillDmgDealtPct|0);
 const userCritDmgUpPct=S.dc.critDmgUp||0;
-const dmgTakenUpPct=_dcWeaponDtuSumPct(wpn);
+let dmgTakenUpPct=_dcWeaponDtuSumPct(wpn);
+const _pepSpecFx=_dcPilotPepCalcBonuses().dmgSpecFx|0;
+if(_pepSpecFx&&(S.dc.dtuSpecial||0)>0){
+const _pepKeys=_dcWeaponAttributeKeys(wpn);
+if(_pepKeys.includes('special')||(!_pepKeys.includes('beam')&&!_pepKeys.includes('physical')))dmgTakenUpPct+=_pepSpecFx;
+}
+
 const dmgTakenUpTyped=dmgTakenUpPct||0;
 const dmgTakenUpGeneric=0;
 const dmgTakenDownPilotPct=_dcDefenderCharDmgTakenDownPct();
@@ -27708,7 +27769,7 @@ if(unitSkillInitialNull&&S.dc.defInitialNullStock===false)unitSkillInitialNull=f
 if(unitSkillInitialNull){normalDmg=0;critDmg=0}
 }
 const accuracy=lvData.accuracy;
-const critical=lvData.critical;
+const critical=(lvData.critical|0)+(_dcPilotPepCalcBonuses().critRate|0);
 
 const atkCharReaction=_dcFindStat(atkCharStats,'Reaction');
 const defUnitMob=defModMob!=null?defModMob:(defUnit?Math.max(0,Number(us.Mobility)||0):0);

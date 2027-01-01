@@ -4237,6 +4237,8 @@ def _ability_text_implies_pilot_weapon_effect_additive(txt):
     # Wufei Altron: "additively increase increased Special Damage taken weapon effects by 5%"
     if re.search(r'additively\s+increase\s+.+?\s+weapon effects by\s+\d+\s*%', txt, re.I):
         return True
+    if re.search(r'add\s+\d+\s*%\s+to the weapon effect value for\s+', txt, re.I):
+        return True
     if re.search(r'武装効果値が\d+%加算', txt):
         return True
     if re.search(r'武裝效果值增加\d+%|武裝效果.*?增加\d+%', txt):
@@ -4268,7 +4270,7 @@ def _ability_phrase_to_weapon_effect_keys(phrase):
         keys.add('dmg_phys')
     if re.search(
             r'special.*damage taken|damage taken.*special|特殊武装被ダメージ|特殊被ダメージ|'
-            r'特殊損傷|特殊损伤',
+            r'特殊損傷|特殊损伤|特殊武裝攻擊時所受損傷提升|特殊武装攻击时所受损伤提升',
             p + s, re.I):
         keys.add('dmg_spec')
     if re.search(r'def|防御力|防禦力', p + s) and re.search(r'decrease|down|減少', p + s, re.I):
@@ -4281,7 +4283,7 @@ def _ability_phrase_to_weapon_effect_keys(phrase):
         keys.add('acc_dn')
     if re.search(r'def|防御力|防禦力|방어력', p + s, re.I) and re.search(r'decrease|down|減少|감소', p + s, re.I):
         keys.add('def_dn')
-    if re.search(r'특수\s*대미지|특수\s*손상', s):
+    if re.search(r'특수\s*대미지|특수\s*손상|특수\s*무장으로\s*받는\s*대미지', s):
         keys.add('dmg_spec')
     if re.search(r'빔\s*대미지|물리\s*대미지', s):
         if '빔' in s:
@@ -4341,6 +4343,15 @@ def _parse_pilot_weapon_effect_additive_from_text(text, uid, ld, require_unit_ga
             continue
         for k in _ability_phrase_to_weapon_effect_keys(m.group(1)):
             bonuses[k] = max(bonuses.get(k, 0), pct)
+    re_en3 = re.compile(
+        r'add\s+(\d+)\s*%\s+to the weapon effect value for\s+(.+?)(?:\.|$)',
+        re.I)
+    for m in re_en3.finditer(s):
+        pct = int(m.group(1) or 0)
+        if not pct:
+            continue
+        for k in _ability_phrase_to_weapon_effect_keys(m.group(2)):
+            bonuses[k] = max(bonuses.get(k, 0), pct)
     re_ja = re.compile(r'(.+?)の武装効果値が(\d+)%加算')
     for m in re_ja.finditer(s):
         pct = int(m.group(2) or 0)
@@ -4356,7 +4367,7 @@ def _parse_pilot_weapon_effect_additive_from_text(text, uid, ld, require_unit_ga
         for k in _ability_phrase_to_weapon_effect_keys(m.group(1)):
             bonuses[k] = max(bonuses.get(k, 0), pct)
     # KR: 공격력 감소 무장 효과 수치가 5% 가산 / 받는 특수 대미지 상승 무장 효과치가 5% 가산
-    re_kr = re.compile(r'(.+?)\s*무장\s*효과(?:치|수치)?[가이]?\s*(\d+)\s*%\s*가산')
+    re_kr = re.compile(r'(.+?)\s*무장\s*효과\s*(?:치|수치)?\s*[가이]?\s*(\d+)\s*%\s*가산')
     for m in re_kr.finditer(s):
         pct = int(m.group(2) or 0)
         if not pct:
@@ -4403,7 +4414,7 @@ def _collect_pilot_weapon_effect_additive_bonuses(uid, ld, lc, stat_mode='normal
                 ability_targets_unit = True
                 unit_gated_ability = True
             if not re.search(
-                    r'when\s+piloting|搭乘|搭乗|탑승|weapon effects by|武装効果値が\d+%加算|武裝效果值增加\d+%|'
+                    r'when\s+piloting|搭乘|搭乗|탑승|weapon effects by|weapon effect value|武装効果値が\d+%加算|武裝效果值增加\d+%|'
                     r'武裝效果.*?增加\d+%|additively\s+increase|무장\s*효과.*가산',
                     txt, re.I):
                 continue
@@ -4638,7 +4649,7 @@ def _ability_text_has_pilot_tag_affinity_prefix(txt):
     if not txt or not isinstance(txt, str):
         return False
     return bool(re.search(
-        r'piloting units with (?:the )?specified tags(?:\s+or\s+series)?|'
+        r'piloting units with (?:(?:the|a) )?specified tags?(?:\s+or\s+series)?|'
         r'指定.*?タグ|指定.*?標籤|指定.*?标签|'
         r'含有上述「標籤」|含有上述「標籤／系列」|'
         r'搭乘單位含有上述「標籤」|搭乘單位含有上述「標籤／系列」|'
@@ -36459,7 +36470,7 @@ _AFFINITY_FACTION_LV_RE = re.compile(
 _AFFINITY_LINEAGE_CANONICAL = None
 _AFFINITY_PILOTING_TAG_RE = re.compile(
     # EN: "specified tags" / "the specified tags or series" (Argi EX update, etc.)
-    r'piloting units with (?:the )?specified tags(?:\s+or\s+series)?|'
+    r'piloting units with (?:(?:the|a) )?specified tags?(?:\s+or\s+series)?|'
     r'指定.*?タグ|指定.*?標籤|指定.*?标签|'
     r'含有上述「標籤」|含有上述「標籤／系列」|搭乘單位含有上述「標籤」|搭乘單位含有上述「標籤／系列」|'
     r'上記の「タグ」|搭乗ユニットが上記の「タグ」',
