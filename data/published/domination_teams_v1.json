@@ -3386,24 +3386,6 @@
       "created_at": "2026-12-28T05:17:56Z",
       "ip_hash": "ip_882565504b6e32db05027100"
     },
-    "3e1e039dfbd6cc46": {
-      "stage_id": "93010501",
-      "author": "w71358",
-      "note": "機體 SP SSP 無SP 300萬開單位技能 無SP\n角色 SP SP 無SP UR SP\n2號位必需三動\n不想交金天這地圖砲紅機的話換SP亥伯龍，SP也不想換就任意3動+閃避角色\n假如有回血艦，2號位可換無SP SSR卡池機 3號位換無SP SR正義之類數值不夠高，兩台在殘血後(應該?試過很多次才觸發一次)觸發艦回血技能，省下一個UR三動閃避角\n原來大天使號不是廢物",
-      "medals": 3,
-      "squad1": [],
-      "squad2": [],
-      "supporters": [],
-      "main_supporters": [],
-      "sub_supporters": [],
-      "reserves": [],
-      "panel": "3e1e039dfbd6cc46",
-      "delete_hash": "a454dd69c8348df5940863b6cc7219b12dabfe89d0faf041f9e031211fc71bd0",
-      "name_owner": true,
-      "id": "3e1e039dfbd6cc46",
-      "created_at": "2026-12-30T03:15:54Z",
-      "ip_hash": "ip_6baaf390641fa854d8fda3ce"
-    },
     "8890c0bbaf38da3a": {
       "stage_id": "93010401",
       "author": "kidding",
@@ -4537,7 +4519,8 @@
     "87b88785a5c49c26": "2026-12-30T17:16:32Z",
     "d29b16305f08de9b": "2026-12-31T10:42:25Z",
     "73188a8cc0e8a84f": "2027-01-01T06:59:20Z",
-    "473e76e30e430c13": "2027-01-01T08:02:04Z"
+    "473e76e30e430c13": "2027-01-01T08:02:04Z",
+    "3e1e039dfbd6cc46": "2027-01-01T10:13:13Z"
   },
   "name_claims": {
     "js-": "0eab46004606ccf79fa6fb79a88bcf06f4f0798f83cacabab49e40bb77e44184",
