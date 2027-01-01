@@ -4346,6 +4346,24 @@
       "id": "54a898385911f242",
       "created_at": "2027-01-01T12:35:55Z",
       "ip_hash": "ip_6ccef7b574033c1225c8662b"
+    },
+    "7330e766043ea852": {
+      "stage_id": "93010504",
+      "author": "ROSA",
+      "note": "很神奇第2回合會卡防打boss, 參考影片\nhttps://youtu.be/5fejRT5jnFY?si=1VtDJMo3A972MWUK",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "7330e766043ea852",
+      "delete_hash": "34ba4497c4b0cc861ef73354631b2f157c1f2ba5e64779ad700f48107da81a6e",
+      "name_owner": false,
+      "id": "7330e766043ea852",
+      "created_at": "2027-01-01T16:23:28Z",
+      "ip_hash": "ip_b4a1682783c86596cf0a26d7"
     }
   },
   "by_ip": {
@@ -4531,7 +4549,8 @@
       "2026-12-27T00:00:00Z"
     ],
     "ip_b4a1682783c86596cf0a26d7": [
-      "2026-12-27T00:00:00Z"
+      "2026-12-27T00:00:00Z",
+      "2027-01-01T00:00:00Z"
     ],
     "ip_6ccef7b574033c1225c8662b": [
       "2026-12-27T00:00:00Z",
