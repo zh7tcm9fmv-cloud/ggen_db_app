@@ -4309,7 +4309,10 @@
       "name_owner": true,
       "id": "f19480bd10cc3cbd",
       "created_at": "2027-01-01T12:33:44Z",
-      "ip_hash": "ip_6ccef7b574033c1225c8662b"
+      "ip_hash": "ip_6ccef7b574033c1225c8662b",
+      "likes": {
+        "ip_8e0a6b0e58c23bb2970906a1": "2027-01-01T16:48:59Z"
+      }
     },
     "4b41b4888a9b1e7f": {
       "stage_id": "93010518",
