@@ -9550,6 +9550,9 @@ try:
 except (TypeError, ValueError):
     _LIST_COLD_BUILD_SLOTS_N = 2
 _LIST_COLD_BUILD_SLOTS = threading.BoundedSemaphore(_LIST_COLD_BUILD_SLOTS_N)
+# Thread ids that currently hold a cold-build slot (diagnostic only; not a response field).
+_LIST_COLD_BUILD_HOLDERS = set()
+_LIST_COLD_BUILD_HOLDERS_LOCK = threading.Lock()
 
 
 def _single_flight_begin(cache_key):
@@ -9663,14 +9666,40 @@ def _single_flight_waiter_response(
 
 
 def _try_acquire_list_cold_build_slot():
-    """Leave at least one of 4 gthreads free for /health and /static."""
+    """Leave at least one of 4 gthreads free for /health and /static.
+
+    On success, records threading.get_ident() in _LIST_COLD_BUILD_HOLDERS.
+    The exception fallback still returns True (fail-open) but does not record a
+    holder and did not take a semaphore slot.
+    """
     try:
-        return bool(_LIST_COLD_BUILD_SLOTS.acquire(blocking=False))
+        got = bool(_LIST_COLD_BUILD_SLOTS.acquire(blocking=False))
+        if got:
+            with _LIST_COLD_BUILD_HOLDERS_LOCK:
+                _LIST_COLD_BUILD_HOLDERS.add(threading.get_ident())
+        return got
     except Exception:
         return True
 
 
+def _list_cold_build_holders_fragment():
+    """Comma-separated holder thread ids for build_slots_full logs, or '-'."""
+    try:
+        with _LIST_COLD_BUILD_HOLDERS_LOCK:
+            if not _LIST_COLD_BUILD_HOLDERS:
+                return '-'
+            return ','.join(str(t) for t in sorted(_LIST_COLD_BUILD_HOLDERS))
+    except Exception:
+        return '-'
+
+
 def _release_list_cold_build_slot():
+    tid = threading.get_ident()
+    try:
+        with _LIST_COLD_BUILD_HOLDERS_LOCK:
+            _LIST_COLD_BUILD_HOLDERS.discard(tid)
+    except Exception:
+        pass
     try:
         _LIST_COLD_BUILD_SLOTS.release()
     except ValueError:
@@ -39469,6 +39498,7 @@ def list_characters():
             'build_slots_full', ck=ck, scan_ck=scan_ck, kind='char',
             scan_present_after_wait=(_list_scan_cache_get(scan_ck) is not None),
             slots=_LIST_COLD_BUILD_SLOTS_N,
+            holders=_list_cold_build_holders_fragment(),
         )
         return _gthread_warming_up_response()
     try:
@@ -39670,6 +39700,166 @@ def _list_characters_build_response(
     )
 
 
+
+# When True, list_units may build a rarity-filtered scan from a cached unfiltered
+# rarity sort instead of a full cold walk. Backend-only; does not change response shape.
+_UNITS_RARITY_SUBSET_REUSE_ENABLED = True
+
+
+def _units_list_scan_cache_key(
+    lc, sb, sd, sort_chain_ck, sq, scope_ck, role_ck, rk, stat_mode,
+    cond_list, pilot_cond_list, uskill_ck, talt_ck, source_ck, lineage_ck,
+    series_ck, ability_ck, ability_effect_ck, terrain_ck, mov_ck,
+    weapon_debuff_ck, weapon_attr_ck, weapon_range_ck, weapon_range_non_map_ck,
+    map_weapon_range_ck, mechanism_ck, cbu, mechanism_combine,
+    tb_boost_ck, sbu_ck, rb_u_ck, esc_alt_ck, release_ck,
+    *,
+    sb_override=None, sd_override=None, sort_chain_ck_override=None, rk_override=None,
+):
+    """ul85scan_... key. Optional overrides only for (sb, sd, sort_chain_ck, rk)."""
+    if sb_override is not None:
+        sb = sb_override
+    if sd_override is not None:
+        sd = sd_override
+    if sort_chain_ck_override is not None:
+        sort_chain_ck = sort_chain_ck_override
+    if rk_override is not None:
+        rk = rk_override
+    return (
+        f"ul85scan_{lc}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_"
+        f"c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_"
+        f"{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_"
+        f"{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_"
+        f"{map_weapon_range_ck}_{mechanism_ck}_lop{cbu['lineage_combine']}_sop{cbu['series_combine']}_"
+        f"aop{cbu['ability_combine']}_top{cbu['terrain_combine']}_wop{cbu['weapon_debuff_combine']}_"
+        f"waop{cbu['weapon_attr_combine']}_wrop{cbu['weapon_range_combine']}_"
+        f"wrnmop{cbu['weapon_range_non_map_combine']}_mwrop{cbu['map_weapon_range_combine']}_"
+        f"mop{mechanism_combine}_{tb_boost_ck}_{sbu_ck}_{rb_u_ck}_{esc_alt_ck}_{release_ck}_"
+        f"{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+    )
+
+
+def _try_build_units_rarity_subset_scan(
+    *,
+    lc, sb, sd, sort_chain, sort_chain_ck, sq, scope_ck, role_ck, rk, rav, rarity_filter,
+    stat_mode, cond_list, pilot_cond_list, uskill_ck, talt_ck, source_ck, lineage_ck,
+    series_ck, ability_ck, ability_effect_ck, terrain_ck, mov_ck,
+    weapon_debuff_ck, weapon_attr_ck, weapon_range_ck, weapon_range_non_map_ck,
+    map_weapon_range_ck, mechanism_ck, cbu, mechanism_combine,
+    tb_boost_ck, sbu_ck, rb_u_ck, esc_alt_ck, release_ck,
+    role_filter, terrain_filter, weapon_range_filter, weapon_range_non_map_filter,
+    map_weapon_range_filter, weapon_debuff_filter, mechanism_filter, mov_filter,
+    release_from_d, release_to_d, tb_boost, want_stat_bounds_u, unit_valid_sorts,
+):
+    """Build a units scan from a cached rarity/all base scan, or return None.
+
+    Preconditions match the locked rarity-subset contract. Does not mutate the
+    cached base payload. Does not add response-only fields such as from_rarity_scan.
+    """
+    if not _UNITS_RARITY_SUBSET_REUSE_ENABLED:
+        return None
+    if sq:
+        return None
+    if tb_boost:
+        return None
+    # Six form-swap filters: row id/rarity fields must still be the original unit.
+    if (
+        role_filter
+        or terrain_filter
+        or weapon_range_filter
+        or weapon_range_non_map_filter
+        or map_weapon_range_filter
+        or weapon_debuff_filter
+    ):
+        return None
+    # Post-mechanism filters: mechanism_present includes units later dropped by these.
+    if mechanism_filter or mov_filter or release_from_d is not None or release_to_d is not None:
+        return None
+
+    key_kwargs = dict(
+        lc=lc, sb=sb, sd=sd, sort_chain_ck=sort_chain_ck, sq=sq, scope_ck=scope_ck,
+        role_ck=role_ck, rk=rk, stat_mode=stat_mode, cond_list=cond_list,
+        pilot_cond_list=pilot_cond_list, uskill_ck=uskill_ck, talt_ck=talt_ck,
+        source_ck=source_ck, lineage_ck=lineage_ck, series_ck=series_ck,
+        ability_ck=ability_ck, ability_effect_ck=ability_effect_ck, terrain_ck=terrain_ck,
+        mov_ck=mov_ck, weapon_debuff_ck=weapon_debuff_ck, weapon_attr_ck=weapon_attr_ck,
+        weapon_range_ck=weapon_range_ck, weapon_range_non_map_ck=weapon_range_non_map_ck,
+        map_weapon_range_ck=map_weapon_range_ck, mechanism_ck=mechanism_ck, cbu=cbu,
+        mechanism_combine=mechanism_combine, tb_boost_ck=tb_boost_ck, sbu_ck=sbu_ck,
+        rb_u_ck=rb_u_ck, esc_alt_ck=esc_alt_ck, release_ck=release_ck,
+    )
+
+    matched_sd = None
+    base_hit = None
+    for probe_sd in ('desc', 'asc'):
+        base_ck = _units_list_scan_cache_key(
+            **key_kwargs,
+            sb_override='rarity',
+            sd_override=probe_sd,
+            sort_chain_ck_override='-',
+            rk_override='all',
+        )
+        hit = _list_scan_cache_get(base_ck)
+        if hit is not None and isinstance(hit.get('rows'), list):
+            base_hit = hit
+            matched_sd = probe_sd
+            break
+    if base_hit is None:
+        return None
+
+    try:
+        rows = [dict(r) for r in base_hit['rows']]
+        filtered = []
+        passing_ids = []
+        for r in rows:
+            letter = r.get('rarity') or 'N'
+            lim = bool(r.get('is_limited_time'))
+            ult = bool(r.get('is_ultimate'))
+            if row_matches_rarity_filter(rarity_filter, letter, lim, ult):
+                filtered.append(r)
+                passing_ids.append(r.get('id'))
+
+        mechanism_union = set()
+        for uid in passing_ids:
+            mechanism_union |= set(UNIT_MECHANISM_MIDS_CACHE.get(uid, ()))
+        ld = get_lang_data(lc)
+        mech_rows = mechanism_list_filter_rows_from_ids(mechanism_union, ld)
+
+        need_resort = (
+            sb != 'rarity'
+            or sd != matched_sd
+            or (sort_chain_ck and sort_chain_ck != '-')
+        )
+        sort_priority_band = None
+        if need_resort:
+            filtered, sort_priority_band = sort_rows_with_priority_band(
+                filtered, sb, sd, unit_valid_sorts, sort_chain=sort_chain,
+            )
+        else:
+            sort_priority_band = None
+
+        stat_bounds = list_rows_stat_bounds(filtered, sb) if want_stat_bounds_u else None
+
+        meta = dict(base_hit.get('meta') or {})
+        meta['rarity_filter'] = rav
+        meta['sort'] = sb
+        meta['dir'] = sd
+        meta['sort_priority_band'] = sort_priority_band
+        meta['mechanism_present'] = mech_rows
+        meta['stat_bounds'] = stat_bounds
+
+        scan_payload = {
+            'rows': filtered,
+            'meta': meta,
+        }
+        if base_hit.get('transform_alt_browse_rows') is not None:
+            scan_payload['transform_alt_browse_rows'] = base_hit.get('transform_alt_browse_rows')
+        return scan_payload
+    except Exception as e:
+        print(f'units rarity-subset reuse skipped: {e}', flush=True)
+        return None
+
+
 @app.route('/api/units')
 def list_units():
     lc = validate_lang_code(request.args.get('lang', DEFAULT_LANG)); page = request_list_page()
@@ -39771,7 +39961,14 @@ def list_units():
     uskill_ck = 'usk1' if unit_skill_only else 'usk0'
     talt_ck = 'talt1' if transform_alt_only else 'talt0'
     ck = f"ul85_{lc}_{page}_{pp}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_{map_weapon_range_ck}_{mechanism_ck}_lop{_cbu['lineage_combine']}_sop{_cbu['series_combine']}_aop{_cbu['ability_combine']}_top{_cbu['terrain_combine']}_wop{_cbu['weapon_debuff_combine']}_waop{_cbu['weapon_attr_combine']}_wrop{_cbu['weapon_range_combine']}_wrnmop{_cbu['weapon_range_non_map_combine']}_mwrop{_cbu['map_weapon_range_combine']}_mop{mechanism_combine}_gs{1 if grid_skills_u else 0}_{tb_boost_ck}_{sbu_ck}_{rb_u_ck}_{esc_alt_ck}_{release_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
-    scan_ck_u = f"ul85scan_{lc}_{sb}_{sd}_{sort_chain_ck}_{sq}_{scope_ck}_{role_ck}_{rk}_{stat_mode}_c{1 if cond_list else 0}_pc{1 if pilot_cond_list else 0}_{uskill_ck}_{talt_ck}_{source_ck}_{lineage_ck}_{series_ck}_{ability_ck}_{ability_effect_ck}_{terrain_ck}_{mov_ck}_{weapon_debuff_ck}_{weapon_attr_ck}_{weapon_range_ck}_{weapon_range_non_map_ck}_{map_weapon_range_ck}_{mechanism_ck}_lop{_cbu['lineage_combine']}_sop{_cbu['series_combine']}_aop{_cbu['ability_combine']}_top{_cbu['terrain_combine']}_wop{_cbu['weapon_debuff_combine']}_waop{_cbu['weapon_attr_combine']}_wrop{_cbu['weapon_range_combine']}_wrnmop{_cbu['weapon_range_non_map_combine']}_mwrop{_cbu['map_weapon_range_combine']}_mop{mechanism_combine}_{tb_boost_ck}_{sbu_ck}_{rb_u_ck}_{esc_alt_ck}_{release_ck}_{lr_schedule_cache_key_fragment()}_{npc_view_cache_key_fragment()}"
+    scan_ck_u = _units_list_scan_cache_key(
+        lc, sb, sd, sort_chain_ck, sq, scope_ck, role_ck, rk, stat_mode,
+        cond_list, pilot_cond_list, uskill_ck, talt_ck, source_ck, lineage_ck,
+        series_ck, ability_ck, ability_effect_ck, terrain_ck, mov_ck,
+        weapon_debuff_ck, weapon_attr_ck, weapon_range_ck, weapon_range_non_map_ck,
+        map_weapon_range_ck, mechanism_ck, _cbu, mechanism_combine,
+        tb_boost_ck, sbu_ck, rb_u_ck, esc_alt_ck, release_ck,
+    )
     early = try_serve_preserialized(ck, public=True, max_age=3600)
     if early is not None:
         return early
@@ -39853,6 +40050,35 @@ def list_units():
                     )
                 except Exception as e:
                     print(f'units sort-from-rarity-scan skipped ({sb}): {e}', flush=True)
+    # Rarity-subset reuse: filter/re-sort a warm rarity/all scan (skips cold-build slot).
+    subset_scan = _try_build_units_rarity_subset_scan(
+        lc=lc, sb=sb, sd=sd, sort_chain=sort_chain, sort_chain_ck=sort_chain_ck,
+        sq=sq, scope_ck=scope_ck, role_ck=role_ck, rk=rk, rav=rav, rarity_filter=rarity_filter,
+        stat_mode=stat_mode, cond_list=cond_list, pilot_cond_list=pilot_cond_list,
+        uskill_ck=uskill_ck, talt_ck=talt_ck, source_ck=source_ck, lineage_ck=lineage_ck,
+        series_ck=series_ck, ability_ck=ability_ck, ability_effect_ck=ability_effect_ck,
+        terrain_ck=terrain_ck, mov_ck=mov_ck, weapon_debuff_ck=weapon_debuff_ck,
+        weapon_attr_ck=weapon_attr_ck, weapon_range_ck=weapon_range_ck,
+        weapon_range_non_map_ck=weapon_range_non_map_ck,
+        map_weapon_range_ck=map_weapon_range_ck, mechanism_ck=mechanism_ck,
+        cbu=_cbu, mechanism_combine=mechanism_combine,
+        tb_boost_ck=tb_boost_ck, sbu_ck=sbu_ck, rb_u_ck=rb_u_ck, esc_alt_ck=esc_alt_ck,
+        release_ck=release_ck,
+        role_filter=role_filter, terrain_filter=terrain_filter,
+        weapon_range_filter=weapon_range_filter,
+        weapon_range_non_map_filter=weapon_range_non_map_filter,
+        map_weapon_range_filter=map_weapon_range_filter,
+        weapon_debuff_filter=weapon_debuff_filter,
+        mechanism_filter=mechanism_filter, mov_filter=mov_filter,
+        release_from_d=release_from_d, release_to_d=release_to_d,
+        tb_boost=tb_boost, want_stat_bounds_u=want_stat_bounds_u,
+        unit_valid_sorts=_unit_valid_sorts,
+    )
+    if subset_scan is not None:
+        _list_scan_cache_put(scan_ck_u, subset_scan)
+        return _page_units_from_scan(
+            subset_scan, ck, page, pp, grid_skills_u, lc, stat_mode,
+        )
     is_leader_u, flight_ev_u = _single_flight_begin(scan_ck_u)
     if not is_leader_u:
         def _unit_waiter_scan_fallback():
@@ -39874,6 +40100,7 @@ def list_units():
             'build_slots_full', ck=ck, scan_ck=scan_ck_u, kind='unit',
             scan_present_after_wait=(_list_scan_cache_get(scan_ck_u) is not None),
             slots=_LIST_COLD_BUILD_SLOTS_N,
+            holders=_list_cold_build_holders_fragment(),
         )
         return _gthread_warming_up_response()
     try:
