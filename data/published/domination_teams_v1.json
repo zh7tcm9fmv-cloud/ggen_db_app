@@ -4189,6 +4189,24 @@
       "id": "d0570d80a2fcce65",
       "created_at": "2027-01-01T07:52:34Z",
       "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
+    },
+    "d0fabd8df761aeae": {
+      "stage_id": "93010505",
+      "author": "nao-T",
+      "note": "https://x.com/naotaka004/status/2138906779258077200",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "d0fabd8df761aeae",
+      "delete_hash": "17228750f880a46d31c02e43652f6e4c2dfde97cb93646e7ddcaa68b5c5eac26",
+      "name_owner": true,
+      "id": "d0fabd8df761aeae",
+      "created_at": "2027-01-01T08:58:53Z",
+      "ip_hash": "ip_264dd0d7d8a7473013c0a9d3"
     }
   },
   "by_ip": {
@@ -4199,6 +4217,7 @@
       "2026-12-26T00:00:00Z",
       "2026-12-30T00:00:00Z",
       "2026-12-31T00:00:00Z",
+      "2027-01-01T00:00:00Z",
       "2027-01-01T00:00:00Z",
       "2027-01-01T00:00:00Z"
     ],
@@ -4510,6 +4529,7 @@
     "one-shot-killer strat": "14261d28a33f0c1f03a1f9448f5139dc7ddc7a6e107b0322303614da349bcbf3",
     "白特約雲": "e185aaaa0d3b2c262fdb2c9626cce0101cfc8d5c940cbfb5e3db77426d75063a",
     "イグアス": "582a940a4a5848bd935a32f1b8e95e628076d247f43e26216c8ec9415baf22d7",
-    "rosa": "e6b2380c7522faa2558e9ab29af9573fe3ca839e6452ecb23ea42db229719b2e"
+    "rosa": "e6b2380c7522faa2558e9ab29af9573fe3ca839e6452ecb23ea42db229719b2e",
+    "nao-t": "0ff7f6c026770b8bf61ac35522fb7fed44bd9a0101959849bee1eec2188e6bd6"
   }
 }
