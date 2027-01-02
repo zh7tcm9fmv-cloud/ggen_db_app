@@ -3974,7 +3974,8 @@
       "created_at": "2026-12-31T02:34:14Z",
       "ip_hash": "ip_264dd0d7d8a7473013c0a9d3",
       "likes": {
-        "ip_9fddde341bd88bcdbb3b6c4e": "2027-01-02T03:12:45Z"
+        "ip_9fddde341bd88bcdbb3b6c4e": "2027-01-02T03:12:45Z",
+        "ip_4fd2bdea7b38aa0335abc510": "2027-01-02T05:58:28Z"
       }
     },
     "e9aab246bad67139": {
@@ -4251,7 +4252,10 @@
       "name_owner": true,
       "id": "947a193b019d74b3",
       "created_at": "2027-01-01T10:21:50Z",
-      "ip_hash": "ip_6baaf390641fa854d8fda3ce"
+      "ip_hash": "ip_6baaf390641fa854d8fda3ce",
+      "likes": {
+        "ip_4fd2bdea7b38aa0335abc510": "2027-01-02T05:58:30Z"
+      }
     },
     "b3f7a5c2467f6dd2": {
       "stage_id": "93010512",
