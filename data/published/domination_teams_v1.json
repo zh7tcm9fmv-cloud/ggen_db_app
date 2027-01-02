@@ -4464,6 +4464,24 @@
       "id": "2139d053276ce3b1",
       "created_at": "2027-01-02T11:53:25Z",
       "ip_hash": "ip_d32e3f0bd13c387d93b618c6"
+    },
+    "36604350241ced68": {
+      "stage_id": "93010505",
+      "author": "MAGATONMAN",
+      "note": "SP: 1, 2, 5\nULT Lv.: 1 (Both)\nNo Character SP\nAll ATK +12%, Except Neo Zeong DEF +12%",
+      "medals": 3,
+      "squad1": [],
+      "squad2": [],
+      "supporters": [],
+      "main_supporters": [],
+      "sub_supporters": [],
+      "reserves": [],
+      "panel": "36604350241ced68",
+      "delete_hash": "e3e1aebd83d079974bb8c4bf1ba9a07e0df6502e3e842c65da5b769f23383e31",
+      "name_owner": true,
+      "id": "36604350241ced68",
+      "created_at": "2027-01-02T14:16:30Z",
+      "ip_hash": "ip_dd094da9f8de56e0bd67c35f"
     }
   },
   "by_ip": {
@@ -4594,7 +4612,8 @@
       "2026-12-25T00:00:00Z",
       "2026-12-26T00:00:00Z",
       "2026-12-30T00:00:00Z",
-      "2026-12-31T00:00:00Z"
+      "2026-12-31T00:00:00Z",
+      "2027-01-02T00:00:00Z"
     ],
     "ip_be228b5aaf9f5c7e40066db0": [
       "2026-12-24T00:00:00Z"
