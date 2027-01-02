@@ -21,14 +21,14 @@ button,a,.nav-tab,.page-btn,.role-filter-btn,.role-filter-dd-btn,.rarity-filter-
 body{font-family:var(--font-body);background:var(--bg-primary);color:var(--text-primary);line-height:1.6;min-height:100vh;min-height:100dvh;overflow-x:visible;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 button,input,select,textarea,optgroup{font-family:inherit}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:var(--bg-primary)}::-webkit-scrollbar-thumb{background:var(--border-color);border-radius:4px}::-webkit-scrollbar-thumb:hover{background:var(--accent-blue)}
-/* Overlay scrollbars: hidden until scroll (JS sets .ggen-scrollbar-ready + .is-scrolling). No-JS keeps always-on bars above. */
+/* Overlay scrollbars: native page bar stays transparent; #ggen-page-sb is the visible thumb (opacity show/hide). */
 html.ggen-scrollbar-ready{scrollbar-width:thin;scrollbar-color:transparent transparent}
-html.ggen-scrollbar-ready.is-scrolling{scrollbar-color:var(--border-color) transparent}
-html.ggen-scrollbar-ready:not(.is-scrolling) ::-webkit-scrollbar-track{background:transparent}
-html.ggen-scrollbar-ready:not(.is-scrolling) ::-webkit-scrollbar-thumb{background:transparent}
-html.ggen-scrollbar-ready.is-scrolling ::-webkit-scrollbar-track{background:transparent}
-html.ggen-scrollbar-ready.is-scrolling ::-webkit-scrollbar-thumb{background:var(--border-color)}
-html.ggen-scrollbar-ready.is-scrolling ::-webkit-scrollbar-thumb:hover{background:var(--accent-blue)}
+html.ggen-scrollbar-ready::-webkit-scrollbar-track{background:transparent}
+html.ggen-scrollbar-ready::-webkit-scrollbar-thumb{background:transparent}
+#ggen-page-sb{position:fixed;top:0;right:0;bottom:0;width:8px;z-index:10050;pointer-events:none;opacity:0;transition:opacity .12s ease}
+#ggen-page-sb.is-visible{opacity:1}
+#ggen-page-sb-thumb{position:absolute;top:0;left:0;width:8px;min-height:32px;border-radius:4px;background:var(--border-color);will-change:transform;transform:translate3d(0,0,0)}
+#ggen-page-sb.is-visible #ggen-page-sb-thumb:hover{background:var(--accent-blue)}
 .bg-pattern{position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:var(--bg-primary);background-image:radial-gradient(ellipse at 18% 16%,rgba(0,212,255,0.055) 0%,transparent 52%),radial-gradient(ellipse at 82% 78%,rgba(201,169,98,0.045) 0%,transparent 50%); background-image:radial-gradient(ellipse at 18% 16% in oklch,rgba(0,212,255,0.055) 0%,transparent 52%),radial-gradient(ellipse at 82% 78% in oklch,rgba(201,169,98,0.045) 0%,transparent 50%)}
 .app-header{background-color:#111827;background-image:linear-gradient(180deg,#111827,#0a0e17); background-image:linear-gradient(180deg in oklch,#111827,#0a0e17);border-bottom:1px solid var(--border-color);position:sticky;top:0;z-index:100;isolation:isolate;box-shadow:var(--shadow-surface-drop)}
 .header-inner{max-width:1600px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -1844,8 +1844,8 @@ html.detail-close-scroll-hold.is-scrolling,
 html.ggen-scroll-pin.is-scrolling{
   scrollbar-color:transparent transparent;
 }
-html.detail-close-scroll-hold.is-scrolling ::-webkit-scrollbar-thumb,
-html.ggen-scroll-pin.is-scrolling ::-webkit-scrollbar-thumb{
+html.detail-close-scroll-hold.is-scrolling::-webkit-scrollbar-thumb,
+html.ggen-scroll-pin.is-scrolling::-webkit-scrollbar-thumb{
   background:transparent!important;
 }
 html.page-scroll-lock #detailModal,
@@ -6538,6 +6538,7 @@ display:flex;flex-direction:column;gap:12px;align-items:stretch;width:100%;min-w
 .list-grid-card--map-preview .list-grid-card-char-col,
 .list-grid-card--map-preview .list-grid-card-body{overflow:visible}
 .list-grid-card--map-preview .unit-map-preview-ammo{margin-top:2px;padding:0 2px}
+
 /* Filter-chip icons stay 40–58px. Unit-card MAP previews must show the full centered pattern without sideways crop. */
 .unit-map-preview .map-wrt-filter-icon-preview,
 .unit-map-preview .map-wrt-filter-icon-preview--toolbar{width:100%;min-width:0;height:auto;max-width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -10147,3 +10148,16 @@ html.ggen-offhost .dc-panel{
 .list-grid-crit-sort{margin-top:4px;font-size:12px;font-weight:700;color:var(--accent-cyan);line-height:1.3}
 
 .unit-map-preview .weapon-map-grid .map-cell--pou-origin .map-cell-marker-shell>img:not(.map-cell-step-marker){position:absolute;left:50%;top:50%;transform:translate(calc(-50% - 0.25px),-50%)}
+/* MAP list scroll: skip ~2k decorative preview nodes during pointer hit tests; clicks/prefetch still hit the card. */
+.list-grid-card .unit-map-preview,
+.list-grid-card .unit-map-preview-stack,
+.list-table .unit-map-preview,
+.list-table .unit-map-preview-stack{pointer-events:none}
+/* Isolate MAP preview layout/paint during scroll. Verify marker glow is not clipped. */
+.list-grid-card--map-preview .unit-map-preview{contain:layout style paint}
+
+
+
+/* Scroll lag with MAP previews: scrollbar-color inherits, so toggling it on html restyled every element. Stop that inheritance at body; the page scrollbar is on html and still shows while scrolling. Inner scrollers get .is-scrolling themselves. */
+body{scrollbar-color:transparent transparent}
+body .is-scrolling{scrollbar-color:var(--border-color) transparent}

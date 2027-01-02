@@ -1631,7 +1631,7 @@ function syncBrowseFilterSheetChrome(){
 const open=!!anyBrowseFilterPanelOpen();
 try{document.body.classList.toggle('browse-filter-sheet-open',open)}catch(_){}
 if(open){
-try{document.documentElement.style.setProperty('--list-thead-sticky-top','0px')}catch(_){}
+try{setListTheadStickyTopValue('0px')}catch(_){}
 }else{
 try{scheduleSyncListTheadStickyTop()}catch(_){}
 }
@@ -6621,7 +6621,7 @@ function renderUnitMapPreviewHtml(r){if(!unitMapWeaponPreviewActive())return '';
 function renderUnitTable(data){buildTableHeaders();const thSz=tableListThumbSize();browseKeyedReplace(document.getElementById('unitBody'),data.rows,(r,idx)=>`<tr data-detail-type="unit" data-detail-id="${escAttr(String(r.id))}" onclick="openDetail('unit','${r.id}')"><td class="col-thum">${renderListThumb(r,'unit',thSz,{eager:idx<BROWSE_THUMB_EAGER_COUNT})}</td><td class="col-name"><div class="name-cell"><span class="name-text">${esc(r.name)}</span><span class="name-special-icons">${(r.special_icons||[]).filter(ic=>ic&&!String(ic).includes('Source')).map(ic=>pictureRasterHtml(ic,{cls:'name-special-icon',loading:'lazy',alt:'',onerror:"this.style.display='none'",lazy:false})).join('')}</span></div>${renderScheduleShellBrowseIdHtml(r)}${renderUnitMapPreviewHtml(r)}</td>${browseReleaseTdHtml(r,'unit')}<td class="col-stat"><span class="stat-value">${fmtN(r.HP)}</span></td><td class="col-stat"><span class="stat-value">${fmtN(r.EN)}</span></td><td class="col-stat"><span class="stat-value">${fmtN(r.ATK)}</span></td><td class="col-stat"><span class="stat-value">${fmtN(r.DEF)}</span></td><td class="col-stat"><span class="stat-value">${fmtN(r.MOB)}</span></td><td class="col-stat"><span class="stat-value">${fmtN(r.MOV)}</span></td><td class="col-stat col-cp"><span class="stat-value">${fmtN(r.CP)}</span></td>${(S.units.sort==='CritAwaken'||S.units.sort==='CritPhysical'||S.units.sort==='CritRanged')?`<td class="col-stat"><span class="stat-value">${fmtN(r[S.units.sort])}</span></td>`:''}</tr>`,browseUnitRowPaintSig)}
 function renderUnitGrid(data){if(getListGridVariant('units')===2)return renderUnitGridSkills(data);return renderUnitGridStats(data)}
 function renderUnitGridStats(data){const grid=document.getElementById('unitGrid'),th=gridListThumbSize(),cmpLbl=escAttr(t('cmp_compare'));browseKeyedReplace(grid,data.rows,(r,idx)=>`<div class="list-grid-card list-grid-card--cmp${unitMapWeaponPreviewActive()?' list-grid-card--map-preview':''}" data-detail-type="unit" data-detail-id="${escAttr(String(r.id))}" onclick="openDetail('unit','${r.id}')"><div class="list-grid-card-thumb">${renderListThumb(r,'unit',th,{eager:idx<BROWSE_THUMB_EAGER_COUNT})}</div><div class="list-grid-card-body"><div class="list-grid-card-name">${esc(r.name)}</div>${renderScheduleShellBrowseIdHtml(r)}${browseCritSortBadge(r,'units')}<div class="list-grid-card-meta">${(r.special_icons||[]).filter(ic=>ic&&!String(ic).includes('Source')).map(ic=>pictureRasterHtml(ic,{cls:'name-special-icon',loading:'lazy',alt:'',onerror:"this.style.display='none'",lazy:false})).join('')}</div>${renderUnitMapPreviewHtml(r)}<div class="list-grid-card-stats">${t('col_hp')} ${fmtN(r.HP)} \u00b7 ${t('col_en')} ${fmtN(r.EN)} \u00b7 ${t('col_atk')} ${fmtN(r.ATK)} \u00b7 ${t('col_def')} ${fmtN(r.DEF)} \u00b7 ${t('col_mob')} ${fmtN(r.MOB)} \u00b7 ${t('col_mov')} ${fmtN(r.MOV)}</div></div><div class="list-grid-cmp-wrap" onclick="event.stopPropagation()" title="${cmpLbl}"><span class="list-grid-cmp-inner"><input type="checkbox" class="cmp-cb cmp-cb-grid" data-cmp-id="${escAttr(String(r.id))}" aria-label="${cmpLbl}"></span></div></div>`,browseUnitRowPaintSig);wireGridCompareCheckboxes('unitGrid','unit')}
-function renderUnitGridSkills(data){const grid=document.getElementById('unitGrid'),th=gridListThumbSize(),cmpLbl=escAttr(t('cmp_compare'));grid.innerHTML=data.rows.map((r,idx)=>{const strip=renderCharGridSkillStrip(r.grid_abilities||[]);return`<div class="list-grid-card list-grid-card--cmp list-grid-card--skills list-grid-card--unit-skills-v2${unitMapWeaponPreviewActive()?' list-grid-card--map-preview':''}" data-detail-type="unit" data-detail-id="${escAttr(String(r.id))}" onclick="openDetail('unit','${r.id}')"><div class="list-grid-card-main-row"><div class="list-grid-card-char-col"><div class="list-grid-card-thumb">${renderListThumb(r,'unit',th,{eager:idx<BROWSE_THUMB_EAGER_COUNT})}</div><div class="list-grid-card-body"><div class="list-grid-card-name">${esc(r.name)}</div>${renderScheduleShellBrowseIdHtml(r)}${browseCritSortBadge(r,'units')}${renderUnitMapPreviewHtml(r)}</div><div class="list-grid-card-skills-hr">${strip}</div></div></div><div class="list-grid-cmp-wrap" onclick="event.stopPropagation()" title="${cmpLbl}"><span class="list-grid-cmp-inner"><input type="checkbox" class="cmp-cb cmp-cb-grid" data-cmp-id="${escAttr(String(r.id))}" aria-label="${cmpLbl}"></span></div></div>`}).join('');wireGridCompareCheckboxes('unitGrid','unit')}
+function renderUnitGridSkills(data){const grid=document.getElementById('unitGrid'),th=gridListThumbSize(),cmpLbl=escAttr(t('cmp_compare'));browseKeyedReplace(grid,data.rows,(r,idx)=>{const strip=renderCharGridSkillStrip(r.grid_abilities||[]);return`<div class="list-grid-card list-grid-card--cmp list-grid-card--skills list-grid-card--unit-skills-v2${unitMapWeaponPreviewActive()?' list-grid-card--map-preview':''}" data-detail-type="unit" data-detail-id="${escAttr(String(r.id))}" onclick="openDetail('unit','${r.id}')"><div class="list-grid-card-main-row"><div class="list-grid-card-char-col"><div class="list-grid-card-thumb">${renderListThumb(r,'unit',th,{eager:idx<BROWSE_THUMB_EAGER_COUNT})}</div><div class="list-grid-card-body"><div class="list-grid-card-name">${esc(r.name)}</div>${renderScheduleShellBrowseIdHtml(r)}${browseCritSortBadge(r,'units')}${renderUnitMapPreviewHtml(r)}</div><div class="list-grid-card-skills-hr">${strip}</div></div></div><div class="list-grid-cmp-wrap" onclick="event.stopPropagation()" title="${cmpLbl}"><span class="list-grid-cmp-inner"><input type="checkbox" class="cmp-cb cmp-cb-grid" data-cmp-id="${escAttr(String(r.id))}" aria-label="${cmpLbl}"></span></div></div>`},browseUnitRowPaintSig);wireGridCompareCheckboxes('unitGrid','unit')}
 function renderUnitT(data){const tb=document.getElementById('unitBody'),em=document.getElementById('unitEmpty');if(!data.rows||!data.rows.length){tb.innerHTML='';const g=document.getElementById('unitGrid');if(g)g.innerHTML='';em.style.display='block';syncUnitListDetailHighlight();return}em.style.display='none';if(getListViewMode('units')==='grid'){tb.innerHTML='';renderUnitGrid(data)}else{const g=document.getElementById('unitGrid');if(g)g.innerHTML='';renderUnitTable(data)}syncUnitListDetailHighlight();_updateBrowseNavCache('unit',data,S.units.page||1);decorateBrowseEntityLinks(document.getElementById('unitBody'));decorateBrowseEntityLinks(document.getElementById('unitGrid'))}
 function renderSuppTable(data){buildTableHeaders();const thSz=tableListThumbSize();const body=document.getElementById('suppBody');browseKeyedReplace(body,data.rows,(r,idx)=>`<tr data-detail-type="supporter" data-detail-id="${escAttr(String(r.id))}" onclick="openDetail('supporter','${r.id}')"><td class="col-thum">${renderListThumb(r,'supp',thSz,{eager:idx<BROWSE_THUMB_EAGER_COUNT})}</td><td class="col-name"><div class="name-cell"><span class="name-text">${esc(r.name)}</span>${renderScheduleShellBrowseIdHtml(r)}</div></td>${browseReleaseTdHtml(r,'supp')}<td class="col-tag"><div class="detail-tags-row" style="margin-top:0;align-items:center;">${renderSkillTags(r.skill_tag_data)}</div></td><td class="col-boost"><div class="skill-summary" style="-webkit-line-clamp:3;white-space:pre-wrap;">${esc(r.boost)}</div></td><td class="col-skill">${r.active_icon?pictureRasterHtml(r.active_icon,{loading:'lazy',alt:'',extra:'style="width:44px;height:44px;border:none;background:transparent;object-fit:contain;margin:0 auto;display:block;"',onerror:"this.style.display='none'",lazy:false}):'<div style="text-align:center;color:var(--text-muted)">-</div>'}</td></tr>`,browseSuppRowPaintSig);scheduleSyncTagValueCrawlers(body)}
 function renderSuppGrid(data){const grid=document.getElementById('suppGrid'),th=gridListThumbSize();browseKeyedReplace(grid,data.rows,(r,idx)=>`<div class="list-grid-card" data-detail-type="supporter" data-detail-id="${escAttr(String(r.id))}" onclick="openDetail('supporter','${r.id}')"><div class="list-grid-card-thumb">${renderListThumb(r,'supp',th,{eager:idx<BROWSE_THUMB_EAGER_COUNT})}</div><div class="list-grid-card-body"><div class="list-grid-card-name">${esc(r.name)}</div>${renderScheduleShellBrowseIdHtml(r)}<div class="detail-tags-row" style="margin-top:0;align-items:center;justify-content:center;">${renderSkillTags(r.skill_tag_data)}</div><div class="list-grid-card-stats" style="font-size:12px;margin-top:4px;">${esc(r.boost||'')}</div>${r.active_icon?`<div style="margin-top:6px;">${pictureRasterHtml(r.active_icon,{loading:'lazy',alt:'',extra:'style="width:44px;height:44px;object-fit:contain;margin:0 auto;display:block;"',onerror:"this.style.display='none'",lazy:false})}</div>`:''}</div></div>`,browseSuppRowPaintSig);scheduleSyncTagValueCrawlers(grid)}
@@ -13790,11 +13790,22 @@ const el=document.querySelector('.app-header');
 if(!el)return 0;
 return Math.max(0,Math.round(el.getBoundingClientRect().bottom))
 }
+const _LIST_THEAD_STICKY_HOST_IDS=['charTableWrap','unitTableWrap','suppTableWrap','stageTableWrap','modTableWrap','panel-banner_timeline'];
+function setListTheadStickyTopValue(next){
+/* Keep --list-thead-sticky-top off html. Writing an inherited custom property on the root restyles the whole MAP list when the nav collapses. */
+for(const id of _LIST_THEAD_STICKY_HOST_IDS){
+const el=document.getElementById(id);
+if(!el)continue;
+if(el.style.getPropertyValue('--list-thead-sticky-top')===next)continue;
+el.style.setProperty('--list-thead-sticky-top',next);
+}
+}
 function syncListTheadStickyTop(){
 /* While detail locks the page, header is position:fixed off-screen → bottom≈0.
    Writing that into --list-thead-sticky-top makes browse chrome jump on Esc. */
 if(document.documentElement.classList.contains('page-scroll-lock')||document.body.classList.contains('detail-modal-open'))return;
-document.documentElement.style.setProperty('--list-thead-sticky-top',getAppHeaderBottomPx()+'px')
+const next=getAppHeaderBottomPx()+'px';
+setListTheadStickyTopValue(next);
 }
 const _BROWSE_TABLE_WRAP_IDS=['charTableWrap','unitTableWrap','suppTableWrap','stageTableWrap','modTableWrap'];
 function cleanupBrowseTableLayout(){
@@ -13832,12 +13843,13 @@ if(insetBottom>180)insetBottom=0;
 const root=document.documentElement.style;
 /* Prefer the larger of layout vs visual so body never collapses under the address bar */
 const stableH=Math.max(layoutH,visualH);
-root.setProperty('--layout-vh',stableH+'px');
-root.setProperty('--visual-vv-offset-top',offsetTop+'px');
-root.setProperty('--cmp-browser-inset-bottom',insetBottom+'px');
-root.setProperty('--dvh',visualH+'px');
-/* Keep --app-vh for overlays that need the visible frame, but do not drive body min-height */
-root.setProperty('--app-vh',visualH+'px');
+const v1=stableH+'px',v2=offsetTop+'px',v3=insetBottom+'px',v4=visualH+'px';
+if(root.getPropertyValue('--layout-vh')===v1&&root.getPropertyValue('--visual-vv-offset-top')===v2&&root.getPropertyValue('--cmp-browser-inset-bottom')===v3&&root.getPropertyValue('--dvh')===v4&&root.getPropertyValue('--app-vh')===v4)return;
+root.setProperty('--layout-vh',v1);
+root.setProperty('--visual-vv-offset-top',v2);
+root.setProperty('--cmp-browser-inset-bottom',v3);
+root.setProperty('--dvh',v4);
+root.setProperty('--app-vh',v4);
 }
 function scheduleUpdateCmpBrowserInset(){
 if(_cmpBrowserInsetRaf)return;
@@ -13857,7 +13869,17 @@ syncCmpMobilePickChrome();
 updateCompareUI();
 const onVV=()=>{scheduleUpdateCmpBrowserInset();scheduleSyncListTheadStickyTop()};
 const onResize=()=>{scheduleUpdateCmpBrowserInset();scheduleSyncListTheadStickyTop();updateCompareUI()};
-const onScroll=()=>{scheduleUpdateCmpBrowserInset();scheduleSyncListTheadStickyTop()};
+const onScroll=()=>{};
+/* Sticky thead tracks header height via ResizeObserver + nav-tabs collapse hooks —
+   not window scroll. Measuring getBoundingClientRect on every wheel tick forced
+   style/layout on the MAP-weapon list. */
+try{
+const _hdr=document.querySelector('.app-header');
+if(_hdr&&typeof ResizeObserver==='function'&&!_hdr._ggenStickyRO){
+_hdr._ggenStickyRO=new ResizeObserver(()=>{scheduleSyncListTheadStickyTop()});
+_hdr._ggenStickyRO.observe(_hdr);
+}
+}catch(_){}
 if(window.visualViewport){
 window.visualViewport.addEventListener('resize',onVV);
 window.visualViewport.addEventListener('scroll',onVV)

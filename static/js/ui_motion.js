@@ -26,24 +26,118 @@
     if (!root || root.dataset.ggenScrollbar === '1') return;
     root.dataset.ggenScrollbar = '1';
     root.classList.add('ggen-scrollbar-ready');
+
+    /* Custom page thumb: native bar stays transparent. Show/hide via opacity only —
+       never toggle html scrollbar-color (that restyled the whole MAP list). */
+    var track = document.createElement('div');
+    track.id = 'ggen-page-sb';
+    track.setAttribute('aria-hidden', 'true');
+    var thumb = document.createElement('div');
+    thumb.id = 'ggen-page-sb-thumb';
+    track.appendChild(thumb);
+    function mountTrack() {
+      if (document.body && track.parentNode !== document.body) document.body.appendChild(track);
+    }
+    mountTrack();
+    if (!document.body) document.addEventListener('DOMContentLoaded', mountTrack);
+
     var hideTimer = 0;
-    function onScroll() {
-      /* Detail Esc unlock restores Y under hold/pin — do not flash the overlay thumb then. */
-      if (
+    var rafPending = 0;
+    var lastThumbH = -1;
+    var lastThumbY = -1;
+    var metricsDirty = 1;
+    var cachedSH = 1;
+    var cachedCH = 1;
+    var cachedMax = 1;
+
+    function pageLocked() {
+      return (
         root.classList.contains('page-scroll-lock') ||
         root.classList.contains('detail-close-scroll-hold') ||
         root.classList.contains('ggen-scroll-pin')
-      ) {
+      );
+    }
+
+    function refreshMetrics() {
+      var se = document.scrollingElement || root;
+      cachedSH = se.scrollHeight || 1;
+      cachedCH = se.clientHeight || 1;
+      cachedMax = Math.max(1, cachedSH - cachedCH);
+      metricsDirty = 0;
+    }
+
+    function updatePageThumb() {
+      rafPending = 0;
+      if (pageLocked()) {
+        track.classList.remove('is-visible');
         return;
       }
-      root.classList.add('is-scrolling');
+      if (metricsDirty) refreshMetrics();
+      if (cachedSH <= cachedCH + 1) {
+        track.classList.remove('is-visible');
+        return;
+      }
+      var st = window.pageYOffset || window.scrollY || 0;
+      if (st < 0) st = 0;
+      if (st > cachedMax) {
+        metricsDirty = 1;
+        refreshMetrics();
+        if (st > cachedMax) st = cachedMax;
+      }
+      var thumbH = Math.max(32, Math.round((cachedCH / cachedSH) * cachedCH));
+      var maxY = Math.max(0, cachedCH - thumbH);
+      var thumbY = Math.round((st / cachedMax) * maxY);
+      if (thumbH !== lastThumbH) {
+        thumb.style.height = thumbH + 'px';
+        lastThumbH = thumbH;
+      }
+      if (thumbY !== lastThumbY) {
+        thumb.style.transform = 'translate3d(0,' + thumbY + 'px,0)';
+        lastThumbY = thumbY;
+      }
+      track.classList.add('is-visible');
+    }
+
+    function onScroll(ev) {
+      if (pageLocked()) {
+        track.classList.remove('is-visible');
+        return;
+      }
+      var t = ev && ev.target;
+      if (t && t.nodeType === 1 && t !== root && t !== document.body && t !== document) {
+        t.classList.add('is-scrolling');
+        if (t._ggenSbTimer) window.clearTimeout(t._ggenSbTimer);
+        t._ggenSbTimer = window.setTimeout(function () {
+          t._ggenSbTimer = 0;
+          t.classList.remove('is-scrolling');
+        }, SCROLLBAR_HIDE_MS);
+        return;
+      }
+      if (!rafPending) rafPending = window.requestAnimationFrame(updatePageThumb);
       if (hideTimer) window.clearTimeout(hideTimer);
       hideTimer = window.setTimeout(function () {
         hideTimer = 0;
-        root.classList.remove('is-scrolling');
+        track.classList.remove('is-visible');
       }, SCROLLBAR_HIDE_MS);
     }
+
     document.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    window.addEventListener(
+      'resize',
+      function () {
+        metricsDirty = 1;
+        lastThumbH = -1;
+        if (!rafPending) rafPending = window.requestAnimationFrame(updatePageThumb);
+      },
+      { passive: true }
+    );
+    try {
+      if (typeof ResizeObserver === 'function') {
+        var ro = new ResizeObserver(function () { metricsDirty = 1; });
+        ro.observe(root);
+        if (document.body) ro.observe(document.body);
+      }
+    } catch (eRO) {}
   }
   initOverlayScrollbars();
 
