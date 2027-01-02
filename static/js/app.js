@@ -801,10 +801,10 @@ Object.assign(T.TW,{dc_battle_stats:'戰鬥數值',dc_preset_database:'預設（
 Object.assign(T.HK,{dc_battle_stats:'戰鬥數值',dc_preset_database:'預設（資料庫）',dc_custom_stats:'自訂數值',dc_database_mode:'資料庫（單位＋駕駛）',dc_select_stage:'-- 選擇關卡 --',dc_terrain_normal:'一般',dc_terrain_halved:'減半（50%）',dc_terrain_penalty:'地形減益',dc_vigor_level:'戰意等級',dc_final_weapon_power:'最終武裝威力',dc_crit_dmg_up:'爆擊損傷上升 %',dc_dmg_dealt_up:'造成損傷上升 %',dc_def_debuff_pct:'守備力減益（目標）%',dc_total_debuffs:'負面效果合計 %',dc_dtd_char:'受到損傷減輕（角色）%',dc_dtd_unit:'受到損傷減輕（單位）%',dc_inflicted_debuffs:'賦予的負面效果類型',dc_attr_beam:'鐳射',dc_attr_physical:'物理',dc_attr_special:'特殊',dc_what_affects_dmg:'影響最終損傷的因素？',dc_copy_results:'複製結果',dc_bs_unit:'單位',dc_bs_pilot:'駕駛',dc_bs_ms_atk:'機體攻擊力',dc_bs_weapon:'武裝',dc_bs_weapon_power:'武裝威力',dc_bs_dmg_dealt_total:'造成損傷％合計',dc_bs_crit_rate_wpn:'爆擊率（武裝％）',dc_bs_vigor_state:'戰意狀態',dc_bs_active:'使用中',dc_bs_attacker_n:'攻擊方 {n}',dc_bs_damage_delta:'相對使用中的損傷差',dc_option_part_section:'選擇性零件',dc_supporter_section:'支援人員'});
 Object.assign(T.JA,{dc_battle_stats:'バトルステータス',dc_preset_database:'プリセット（データベース）',dc_custom_stats:'カスタム数値',dc_database_mode:'データベース（ユニット＋パイロット）',dc_select_stage:'-- ステージを選択 --',dc_terrain_normal:'通常',dc_terrain_halved:'半減（50%）',dc_terrain_penalty:'地形ペナルティ',dc_vigor_level:'テンション',dc_final_weapon_power:'最終武装威力',dc_crit_dmg_up:'クリティカルダメージ上昇 %',dc_dmg_dealt_up:'与ダメージ上昇 %',dc_def_debuff_pct:'防御力デバフ（対象）%',dc_total_debuffs:'デバフ合計 %',dc_dtd_char:'被ダメージ軽減（キャラ）%',dc_dtd_unit:'被ダメージ軽減（ユニット）%',dc_inflicted_debuffs:'付与するデバフ種別',dc_attr_beam:'ビーム',dc_attr_physical:'物理',dc_attr_special:'特殊',dc_what_affects_dmg:'最終ダメージに影響する要素',dc_copy_results:'結果をコピー',dc_bs_unit:'ユニット',dc_bs_pilot:'パイロット',dc_bs_ms_atk:'機体攻撃力',dc_bs_weapon:'武装',dc_bs_weapon_power:'武装威力',dc_bs_dmg_dealt_total:'与ダメージ％合計',dc_bs_crit_rate_wpn:'クリティカル率（武装％）',dc_bs_vigor_state:'テンション状態',dc_bs_active:'使用中',dc_bs_attacker_n:'攻撃側 {n}',dc_bs_damage_delta:'使用中とのダメージ差',dc_option_part_section:'オプションパーツ',dc_supporter_section:'サポーター'});
 Object.assign(T.JP,{dc_attr_beam:T.JA.dc_attr_beam,dc_attr_physical:T.JA.dc_attr_physical,dc_attr_special:T.JA.dc_attr_special});
-Object.assign(T.EN,{list_filter_unit_skills:'Unit Skills',list_filter_transform_alt:'Alternate Forms',dc_passive_bonuses:'Passive Bonuses',dc_skills:'Skills',dc_bonus_dmg_dealt:'Damage Dealt +{n}%',dc_bonus_dmg_taken:'Damage Taken -{n}%',dc_bonus_crit_dmg:'Critical Damage +{n}%',dc_bonus_crit_dmg_ms_atk:'Critical Damage +{n}% (MS ATK +{n}% on growth line)',dc_bonus_mp_start:'MP +{n} (starting vigor)',dc_bonus_atk_stat:'Attack Stat +{n}%',dc_bonus_awaken_floor:'Pilot Awaken minimum 900 (MS ability)',dc_tag_always:'(Always active)',dc_tag_matched:'(Tag Matched)',dc_tag_conditional:'(Conditional)',dc_tag_attack_role:'(Attack-role pilots only)',dc_tag_in_pilot_stats:'(Included in pilot stats)',dc_tag_not_in_stats:'(Not in stats — tags unmet)',dc_tag_in_auto_vigor:'(Included in auto vigor)',dc_tag_tags_unmet:'(Tags unmet)',dc_tag_awaken_gate:'(Pilot Awaken ≥ 900)',dc_tag_sp_pilot:'(SP pilot stats)',dc_unit_skill_1turn:'Unit skill (1 turn)',dc_unit_skill_mp:'Unit skill (MP)',dc_ms_atk_pct:'MS ATK +{n}%',dc_ms_def_pct:'MS DEF +{n}%',dc_ms_mob_pct:'MS MOB +{n}%',dc_dmg_dealt_pct:'Damage dealt +{n}%',dc_one_turn:'(1 turn)',dc_usk_mp_with:' (with unit skill — included in auto vigor)',dc_usk_mp_toggle:' (toggle unit skill above to include in auto vigor)',dc_usk_mp_incl:' (included in auto vigor)',dc_wpn_absolute_hit:'Absolute Hit',dc_wpn_attr_dr_null:'Ignore weapon attribute damage reduction',dc_vigor_auto_hint:'(Auto: {label} from starting MP bonus)',dc_dmg_eff_total:'Effective ⑨ total: {total}% ({user}% passive{vigPart}) — same value used in damage.',dc_dmg_eff_vig_part:' + {vig}% vigor',dc_dmg_eff_title:'Damage Dealt Up % passive plus vigor bonus share one pool; they are not applied twice.'});
-Object.assign(T.TW,{list_filter_unit_skills:'單位技能',list_filter_transform_alt:'替代形態',dc_passive_bonuses:'被動加成',dc_skills:'技能',dc_bonus_dmg_dealt:'造成的損傷 +{n}%',dc_bonus_dmg_taken:'受到的損傷 -{n}%',dc_bonus_crit_dmg:'爆擊損傷 +{n}%',dc_bonus_crit_dmg_ms_atk:'爆擊損傷 +{n}%（機體攻擊力成長列 +{n}%）',dc_bonus_mp_start:'MP +{n}（起始戰意）',dc_bonus_atk_stat:'攻擊能力值 +{n}%',dc_bonus_awaken_floor:'駕駛覺醒值下限 900（單位能力）',dc_tag_always:'（常時生效）',dc_tag_matched:'（標籤符合）',dc_tag_conditional:'（條件）',dc_tag_attack_role:'（僅限攻擊型駕駛）',dc_tag_in_pilot_stats:'（已含於駕駛能力值）',dc_tag_not_in_stats:'（未計入能力值 — 標籤未符合）',dc_tag_in_auto_vigor:'（已含於自動戰意）',dc_tag_tags_unmet:'（標籤未符合）',dc_tag_awaken_gate:'（駕駛覺醒值 ≥ 900）',dc_tag_sp_pilot:'（SP 駕駛能力值）',dc_unit_skill_1turn:'單位技能（1回合）',dc_unit_skill_mp:'單位技能（MP）',dc_ms_atk_pct:'機體攻擊力 +{n}%',dc_ms_def_pct:'機體守備力 +{n}%',dc_ms_mob_pct:'機體機動力 +{n}%',dc_dmg_dealt_pct:'造成的損傷 +{n}%',dc_one_turn:'（1回合）',dc_usk_mp_with:'（含單位技能 — 已含於自動戰意）',dc_usk_mp_toggle:'（請開啟上方單位技能以計入自動戰意）',dc_usk_mp_incl:'（已含於自動戰意）',dc_wpn_absolute_hit:'絕對命中',dc_wpn_attr_dr_null:'武裝屬性損傷減輕無效',dc_vigor_auto_hint:'（自動：依起始 MP 加成 → {label}）',dc_dmg_eff_total:'有效⑨合計：{total}%（被動 {user}%{vigPart}）— 與損傷計算相同。',dc_dmg_eff_vig_part:' + 戰意 {vig}%',dc_dmg_eff_title:'造成損傷上升％的被動與戰意加成共用同一池，不會重複計算。'});
-Object.assign(T.HK,{list_filter_unit_skills:'單位技能',list_filter_transform_alt:'替代形態',dc_passive_bonuses:'被動加成',dc_skills:'技能',dc_bonus_dmg_dealt:'造成的損傷 +{n}%',dc_bonus_dmg_taken:'受到的損傷 -{n}%',dc_bonus_crit_dmg:'爆擊損傷 +{n}%',dc_bonus_crit_dmg_ms_atk:'爆擊損傷 +{n}%（機體攻擊力成長列 +{n}%）',dc_bonus_mp_start:'MP +{n}（起始戰意）',dc_bonus_atk_stat:'攻擊能力值 +{n}%',dc_bonus_awaken_floor:'駕駛覺醒值下限 900（單位能力）',dc_tag_always:'（常時生效）',dc_tag_matched:'（標籤符合）',dc_tag_conditional:'（條件）',dc_tag_attack_role:'（僅限攻擊型駕駛）',dc_tag_in_pilot_stats:'（已含於駕駛能力值）',dc_tag_not_in_stats:'（未計入能力值 — 標籤未符合）',dc_tag_in_auto_vigor:'（已含於自動戰意）',dc_tag_tags_unmet:'（標籤未符合）',dc_tag_awaken_gate:'（駕駛覺醒值 ≥ 900）',dc_tag_sp_pilot:'（SP 駕駛能力值）',dc_unit_skill_1turn:'單位技能（1回合）',dc_unit_skill_mp:'單位技能（MP）',dc_ms_atk_pct:'機體攻擊力 +{n}%',dc_ms_def_pct:'機體守備力 +{n}%',dc_ms_mob_pct:'機體機動力 +{n}%',dc_dmg_dealt_pct:'造成的損傷 +{n}%',dc_one_turn:'（1回合）',dc_usk_mp_with:'（含單位技能 — 已含於自動戰意）',dc_usk_mp_toggle:'（請開啟上方單位技能以計入自動戰意）',dc_usk_mp_incl:'（已含於自動戰意）',dc_wpn_absolute_hit:'絕對命中',dc_wpn_attr_dr_null:'武裝屬性損傷減輕無效',dc_vigor_auto_hint:'（自動：依起始 MP 加成 → {label}）',dc_dmg_eff_total:'有效⑨合計：{total}%（被動 {user}%{vigPart}）— 與損傷計算相同。',dc_dmg_eff_vig_part:' + 戰意 {vig}%',dc_dmg_eff_title:'造成損傷上升％的被動與戰意加成共用同一池，不會重複計算。'});
-Object.assign(T.JA,{list_filter_unit_skills:'ユニットスキル',list_filter_transform_alt:'別形態',dc_passive_bonuses:'パッシブボーナス',dc_skills:'スキル',dc_bonus_dmg_dealt:'与ダメージ +{n}%',dc_bonus_dmg_taken:'被ダメージ -{n}%',dc_bonus_crit_dmg:'クリティカルダメージ +{n}%',dc_bonus_crit_dmg_ms_atk:'クリティカルダメージ +{n}%（機体攻撃力成長行 +{n}%）',dc_bonus_mp_start:'MP +{n}（開始テンション）',dc_bonus_atk_stat:'攻撃ステータス +{n}%',dc_bonus_awaken_floor:'パイロット覚醒値下限900（ユニットアビリティ）',dc_tag_always:'（常時発動）',dc_tag_matched:'（タグ一致）',dc_tag_conditional:'（条件）',dc_tag_attack_role:'（攻撃型パイロットのみ）',dc_tag_in_pilot_stats:'（パイロットステータスに含む）',dc_tag_not_in_stats:'（ステータス未反映 — タグ未達）',dc_tag_in_auto_vigor:'（自動テンションに含む）',dc_tag_tags_unmet:'（タグ未達）',dc_tag_awaken_gate:'（パイロット覚醒値 ≥ 900）',dc_tag_sp_pilot:'（SPパイロットステータス）',dc_unit_skill_1turn:'ユニットスキル（1ターン）',dc_unit_skill_mp:'ユニットスキル（MP）',dc_ms_atk_pct:'機体攻撃力 +{n}%',dc_ms_def_pct:'機体防御力 +{n}%',dc_ms_mob_pct:'機体機動力 +{n}%',dc_dmg_dealt_pct:'与ダメージ +{n}%',dc_one_turn:'（1ターン）',dc_usk_mp_with:'（ユニットスキル込み — 自動テンションに含む）',dc_usk_mp_toggle:'（上のユニットスキルをONで自動テンションに含む）',dc_usk_mp_incl:'（自動テンションに含む）',dc_wpn_absolute_hit:'絶対命中',dc_wpn_attr_dr_null:'武装属性ダメージ軽減無効',dc_vigor_auto_hint:'（自動：開始MPボーナス → {label}）',dc_dmg_eff_total:'有効⑨合計：{total}%（パッシブ {user}%{vigPart}）— ダメージ計算と同じ。',dc_dmg_eff_vig_part:' + テンション {vig}%',dc_dmg_eff_title:'与ダメージ上昇％のパッシブとテンション補正は同一プールで二重適用しません。'});
+Object.assign(T.EN,{list_filter_unit_skills:'Unit Skills',list_filter_transform_alt:'Alternate Forms',dc_passive_bonuses:'Passive Bonuses',dc_skills:'Skills',dc_bonus_dmg_dealt:'Damage Dealt +{n}%',dc_bonus_dmg_taken:'Damage Taken -{n}%',dc_bonus_crit_dmg:'Critical Damage +{n}%',dc_bonus_crit_dmg_ms_atk:'Critical Damage +{n}% (MS ATK +{n}% on growth line)',dc_bonus_mp_start:'MP +{n} (starting vigor)',dc_bonus_atk_stat:'Attack Stat +{n}%',dc_bonus_wpn_pow:'Weapon Power +{n}%',dc_bonus_awaken_floor:'Pilot Awaken minimum 900 (MS ability)',dc_tag_always:'(Always active)',dc_tag_matched:'(Tag Matched)',dc_tag_conditional:'(Conditional)',dc_tag_attack_role:'(Attack-role pilots only)',dc_tag_in_pilot_stats:'(Included in pilot stats)',dc_tag_not_in_stats:'(Not in stats — tags unmet)',dc_tag_in_auto_vigor:'(Included in auto vigor)',dc_tag_tags_unmet:'(Tags unmet)',dc_tag_awaken_gate:'(Pilot Awaken ≥ 900)',dc_tag_sp_pilot:'(SP pilot stats)',dc_unit_skill_1turn:'Unit skill (1 turn)',dc_unit_skill_mp:'Unit skill (MP)',dc_ms_atk_pct:'MS ATK +{n}%',dc_ms_def_pct:'MS DEF +{n}%',dc_ms_mob_pct:'MS MOB +{n}%',dc_dmg_dealt_pct:'Damage dealt +{n}%',dc_one_turn:'(1 turn)',dc_usk_mp_with:' (with unit skill — included in auto vigor)',dc_usk_mp_toggle:' (toggle unit skill above to include in auto vigor)',dc_usk_mp_incl:' (included in auto vigor)',dc_wpn_absolute_hit:'Absolute Hit',dc_wpn_attr_dr_null:'Ignore weapon attribute damage reduction',dc_vigor_auto_hint:'(Auto: {label} from starting MP bonus)',dc_dmg_eff_total:'Effective ⑨ total: {total}% ({user}% passive{vigPart}) — same value used in damage.',dc_dmg_eff_vig_part:' + {vig}% vigor',dc_dmg_eff_title:'Damage Dealt Up % passive plus vigor bonus share one pool; they are not applied twice.'});
+Object.assign(T.TW,{list_filter_unit_skills:'單位技能',list_filter_transform_alt:'替代形態',dc_passive_bonuses:'被動加成',dc_skills:'技能',dc_bonus_dmg_dealt:'造成的損傷 +{n}%',dc_bonus_dmg_taken:'受到的損傷 -{n}%',dc_bonus_crit_dmg:'爆擊損傷 +{n}%',dc_bonus_crit_dmg_ms_atk:'爆擊損傷 +{n}%（機體攻擊力成長列 +{n}%）',dc_bonus_mp_start:'MP +{n}（起始戰意）',dc_bonus_atk_stat:'攻擊能力值 +{n}%',dc_bonus_wpn_pow:'武裝POWER +{n}%',dc_bonus_awaken_floor:'駕駛覺醒值下限 900（單位能力）',dc_tag_always:'（常時生效）',dc_tag_matched:'（標籤符合）',dc_tag_conditional:'（條件）',dc_tag_attack_role:'（僅限攻擊型駕駛）',dc_tag_in_pilot_stats:'（已含於駕駛能力值）',dc_tag_not_in_stats:'（未計入能力值 — 標籤未符合）',dc_tag_in_auto_vigor:'（已含於自動戰意）',dc_tag_tags_unmet:'（標籤未符合）',dc_tag_awaken_gate:'（駕駛覺醒值 ≥ 900）',dc_tag_sp_pilot:'（SP 駕駛能力值）',dc_unit_skill_1turn:'單位技能（1回合）',dc_unit_skill_mp:'單位技能（MP）',dc_ms_atk_pct:'機體攻擊力 +{n}%',dc_ms_def_pct:'機體守備力 +{n}%',dc_ms_mob_pct:'機體機動力 +{n}%',dc_dmg_dealt_pct:'造成的損傷 +{n}%',dc_one_turn:'（1回合）',dc_usk_mp_with:'（含單位技能 — 已含於自動戰意）',dc_usk_mp_toggle:'（請開啟上方單位技能以計入自動戰意）',dc_usk_mp_incl:'（已含於自動戰意）',dc_wpn_absolute_hit:'絕對命中',dc_wpn_attr_dr_null:'武裝屬性損傷減輕無效',dc_vigor_auto_hint:'（自動：依起始 MP 加成 → {label}）',dc_dmg_eff_total:'有效⑨合計：{total}%（被動 {user}%{vigPart}）— 與損傷計算相同。',dc_dmg_eff_vig_part:' + 戰意 {vig}%',dc_dmg_eff_title:'造成損傷上升％的被動與戰意加成共用同一池，不會重複計算。'});
+Object.assign(T.HK,{list_filter_unit_skills:'單位技能',list_filter_transform_alt:'替代形態',dc_passive_bonuses:'被動加成',dc_skills:'技能',dc_bonus_dmg_dealt:'造成的損傷 +{n}%',dc_bonus_dmg_taken:'受到的損傷 -{n}%',dc_bonus_crit_dmg:'爆擊損傷 +{n}%',dc_bonus_crit_dmg_ms_atk:'爆擊損傷 +{n}%（機體攻擊力成長列 +{n}%）',dc_bonus_mp_start:'MP +{n}（起始戰意）',dc_bonus_atk_stat:'攻擊能力值 +{n}%',dc_bonus_wpn_pow:'武裝POWER +{n}%',dc_bonus_awaken_floor:'駕駛覺醒值下限 900（單位能力）',dc_tag_always:'（常時生效）',dc_tag_matched:'（標籤符合）',dc_tag_conditional:'（條件）',dc_tag_attack_role:'（僅限攻擊型駕駛）',dc_tag_in_pilot_stats:'（已含於駕駛能力值）',dc_tag_not_in_stats:'（未計入能力值 — 標籤未符合）',dc_tag_in_auto_vigor:'（已含於自動戰意）',dc_tag_tags_unmet:'（標籤未符合）',dc_tag_awaken_gate:'（駕駛覺醒值 ≥ 900）',dc_tag_sp_pilot:'（SP 駕駛能力值）',dc_unit_skill_1turn:'單位技能（1回合）',dc_unit_skill_mp:'單位技能（MP）',dc_ms_atk_pct:'機體攻擊力 +{n}%',dc_ms_def_pct:'機體守備力 +{n}%',dc_ms_mob_pct:'機體機動力 +{n}%',dc_dmg_dealt_pct:'造成的損傷 +{n}%',dc_one_turn:'（1回合）',dc_usk_mp_with:'（含單位技能 — 已含於自動戰意）',dc_usk_mp_toggle:'（請開啟上方單位技能以計入自動戰意）',dc_usk_mp_incl:'（已含於自動戰意）',dc_wpn_absolute_hit:'絕對命中',dc_wpn_attr_dr_null:'武裝屬性損傷減輕無效',dc_vigor_auto_hint:'（自動：依起始 MP 加成 → {label}）',dc_dmg_eff_total:'有效⑨合計：{total}%（被動 {user}%{vigPart}）— 與損傷計算相同。',dc_dmg_eff_vig_part:' + 戰意 {vig}%',dc_dmg_eff_title:'造成損傷上升％的被動與戰意加成共用同一池，不會重複計算。'});
+Object.assign(T.JA,{list_filter_unit_skills:'ユニットスキル',list_filter_transform_alt:'別形態',dc_passive_bonuses:'パッシブボーナス',dc_skills:'スキル',dc_bonus_dmg_dealt:'与ダメージ +{n}%',dc_bonus_dmg_taken:'被ダメージ -{n}%',dc_bonus_crit_dmg:'クリティカルダメージ +{n}%',dc_bonus_crit_dmg_ms_atk:'クリティカルダメージ +{n}%（機体攻撃力成長行 +{n}%）',dc_bonus_mp_start:'MP +{n}（開始テンション）',dc_bonus_atk_stat:'攻撃ステータス +{n}%',dc_bonus_wpn_pow:'武装POWER +{n}%',dc_bonus_awaken_floor:'パイロット覚醒値下限900（ユニットアビリティ）',dc_tag_always:'（常時発動）',dc_tag_matched:'（タグ一致）',dc_tag_conditional:'（条件）',dc_tag_attack_role:'（攻撃型パイロットのみ）',dc_tag_in_pilot_stats:'（パイロットステータスに含む）',dc_tag_not_in_stats:'（ステータス未反映 — タグ未達）',dc_tag_in_auto_vigor:'（自動テンションに含む）',dc_tag_tags_unmet:'（タグ未達）',dc_tag_awaken_gate:'（パイロット覚醒値 ≥ 900）',dc_tag_sp_pilot:'（SPパイロットステータス）',dc_unit_skill_1turn:'ユニットスキル（1ターン）',dc_unit_skill_mp:'ユニットスキル（MP）',dc_ms_atk_pct:'機体攻撃力 +{n}%',dc_ms_def_pct:'機体防御力 +{n}%',dc_ms_mob_pct:'機体機動力 +{n}%',dc_dmg_dealt_pct:'与ダメージ +{n}%',dc_one_turn:'（1ターン）',dc_usk_mp_with:'（ユニットスキル込み — 自動テンションに含む）',dc_usk_mp_toggle:'（上のユニットスキルをONで自動テンションに含む）',dc_usk_mp_incl:'（自動テンションに含む）',dc_wpn_absolute_hit:'絶対命中',dc_wpn_attr_dr_null:'武装属性ダメージ軽減無効',dc_vigor_auto_hint:'（自動：開始MPボーナス → {label}）',dc_dmg_eff_total:'有効⑨合計：{total}%（パッシブ {user}%{vigPart}）— ダメージ計算と同じ。',dc_dmg_eff_vig_part:' + テンション {vig}%',dc_dmg_eff_title:'与ダメージ上昇％のパッシブとテンション補正は同一プールで二重適用しません。'});
 STAT_NAME_MAP.JA={'Ranged':'射撃','Melee':'格闘','Awaken':'覚醒','Defense':'防御力','Reaction':'反応','HP':'HP','EN':'EN','Attack':'攻撃力','ATK':'攻撃力','DEF':'防御力','MOB':'機動力','Mobility':'機動力','Move':'移動力'};STAT_NAME_MAP.JP=STAT_NAME_MAP.JA;
 STAT_NAME_MAP.HR={'Ranged':'사격','Melee':'격투','Awaken':'각성','Defense':'방어력','Reaction':'반응','HP':'HP','EN':'EN','Attack':'공격력','ATK':'공격력','DEF':'방어력','MOB':'기동력','Mobility':'기동력','Move':'이동력'};STAT_NAME_MAP.KR=STAT_NAME_MAP.HR;
 STAT_NAME_MAP_CHAR.HR={'Ranged':'사격치','Melee':'격투치','Awaken':'각성치','Defense':'수비치','Reaction':'반응치','HP':'HP','EN':'EN','Attack':'공격력','ATK':'공격력','DEF':'수비치','MOB':'기동력','Mobility':'기동력','Move':'이동력'};STAT_NAME_MAP_CHAR.KR=STAT_NAME_MAP_CHAR.HR;
@@ -870,7 +870,7 @@ ml_calc_rematch_left:'Possible rematches remaining: {n}',
 ml_calc_rematch_reset_aria:'리셋',
 ml_calc_import:'스크린샷 가져오기',ml_calc_import_aria:'대전 상대 선택 스크린샷 가져오기 (전투력 5칸)',ml_calc_import_hint:'이 가져오기는 샘플과 같은 대전 상대 선택 화면(대전 상대 5칸)만 받습니다. 스크린샷을 드롭, 붙여넣기(Ctrl+V), 또는 찾아보세요. 전투력을 확인하세요.',ml_calc_import_drop:'게임 내 대전 상대 화면 스크린샷을 여기에 드롭 - 또는 붙여넣기 - 또는 찾아보기',ml_calc_import_browse:'파일 찾아보기',ml_calc_import_apply:'적용',ml_calc_import_cancel:'취소',ml_calc_import_working:'스크린샷을 읽는 중…',ml_calc_import_fail:'이 이미지에서 전투력을 읽지 못했습니다. 더 선명한 대전 상대 선택 화면을 사용하거나, 다시 붙여넣기/드롭해 주세요.',ml_calc_import_fail_engine:'이미지 읽기를 시작하지 못했습니다(스크립트/CDN이 차단됨). 다른 브라우저를 사용하거나 전투력을 직접 입력해 주세요.',ml_calc_import_reject_type:'이 가져오기는 대전 상대 선택 스크린샷(PNG, JPEG, 또는 WebP)만 받습니다.',ml_calc_import_reject_board:'대전 상대 선택 화면이 아닙니다. 샘플과 같은 스크린샷(대전 상대 5칸)을 올려 주세요.',ml_calc_import_sample_alt:'대전 상대 선택 화면 샘플',ml_calc_import_slot:'슬롯 {n}',});T.HR=T.KR;
 /* LANG m_help 무장 속성: 빔 / 물리 / 특수 */
-Object.assign(T.KR,{dc_attr_beam:'빔',dc_attr_physical:'물리',dc_attr_special:'특수'});T.HR=T.KR;
+Object.assign(T.KR,{dc_attr_beam:'빔',dc_attr_physical:'물리',dc_attr_special:'특수',dc_bonus_wpn_pow:'무장 POWER +{n}%'});T.HR=T.KR;
 Object.assign(T.KR,{
   mls_enemy:'적군',mls_ally:'아군',mls_enemy_forces:'적군',mls_your_forces:'아군',
   mls_sim_start:'배틀 시뮬레이션 시작',
@@ -16198,6 +16198,7 @@ if(it.key==='dmgTaken')return _dcFmtNTpl('dc_bonus_dmg_taken','Damage Taken -{n}
 if(it.key==='critDmg')return it.critWithMsAtk?_dcFmtNTpl('dc_bonus_crit_dmg_ms_atk','Critical Damage +{n}% (MS ATK +{n}% on growth line)',n):_dcFmtNTpl('dc_bonus_crit_dmg','Critical Damage +{n}%',n);
 if(it.key==='mpBonus')return _dcFmtNTpl('dc_bonus_mp_start','MP +{n} (starting vigor)',n);
 if(it.key==='atkPct')return _dcFmtNTpl('dc_bonus_atk_stat','Attack Stat +{n}%',n);
+if(it.key==='wpnPow')return _dcFmtNTpl('dc_bonus_wpn_pow','Weapon Power +{n}%',n);
 if(it.key==='awakenFloor900')return t('dc_bonus_awaken_floor')||'Pilot Awaken minimum 900 (MS ability)';
 return it.label||'';
 }
@@ -16587,7 +16588,15 @@ const traitLv=(w.levels&&w.levels.length)?Math.min(Math.max(0,lvIdx),w.levels.le
 const wt=_dcParseWeaponTraits(w,traitLv);
 return _dcWpnTraitPowAutoMaxFromBuckets(_dcWeaponTraitPowerBuckets(wt,_dcCurrentMpLevel()));
 }
-/** Combat weapon power used by damage: weapon traits + option-part weapon Power % stack additively on sheet PWR (in-game).
+/** Pilot tag/series affinity: "increase own Weapon Power by N%" when the piloted unit matches.
+ *  /cal must use the selected pilot, not the unit's recommend pilot (G-Self has none). */
+function _dcPilotAffinityWeaponPowerPct(atkUnitData){
+const cd=S.dc&&S.dc.atkCharData;
+if(!cd||cd._manual)return 0;
+const ud=atkUnitData||(S.dc&&S.dc.atkUnitData);
+return _dcParsePilotAbilBonuses(cd,ud).wpnPowPct|0;
+}
+/** Combat weapon power used by damage: weapon traits + option-part weapon Power % + matched pilot affinity Weapon Power % stack additively on sheet PWR (in-game).
  *  Versal Sword EX Lv5 8040 +20% dist +7% OP → floor(8040×127/100)=10210 — not multiply-after.
  *  Trait % can be dialed down via S.dc.wpnTraitPowPct (default = auto max). */
 function _dcEffectiveWeaponPowerWithOptionParts(wpn,lvIdx,optionParts,atkUnitData){
@@ -16600,7 +16609,8 @@ const wt=_dcParseWeaponTraits(wpn,traitLv);
 const b=_dcWeaponTraitPowerBuckets(wt,_dcCurrentMpLevel());
 const traitPct=_dcWpnTraitPowAppliedPct(_dcWpnTraitPowAutoMaxFromBuckets(b));
 const opPct=_dcOptionPartWeaponPowerPct(optionParts||[],wpn,atkUnitData)|0;
-return Math.floor(sheetPow*(100+traitPct+opPct)/100);
+const pilPct=_dcPilotAffinityWeaponPowerPct(atkUnitData)|0;
+return Math.floor(sheetPow*(100+traitPct+opPct+pilPct)/100);
 }
 function _dcRefreshFinalWpnPowPlaceholder(){
 const el=document.getElementById('dcFinalWpnPow');if(!el)return;
@@ -24358,7 +24368,7 @@ function _dcPilotPepCalcBonuses(){
 const cd=S.dc&&S.dc.atkCharData;
 if(!cd||cd._manual)return{critRate:0,dmgSpecFx:0};
 const b=_dcParsePilotAbilBonuses(cd);
-return{critRate:b.critRate||0,dmgSpecFx:b.dmgSpecFx||0};
+return{critRate:b.critRate||0,dmgSpecFx:b.dmgSpecFx||0,wpnPowPct:b.wpnPowPct||0};
 }
 function _dcFormatWeaponTraitLineWithPep(s){
 const bonus=_dcPilotPepCalcBonuses().dmgSpecFx|0;
@@ -24373,9 +24383,9 @@ if(!changed)return esc(line);
 return html+' <span class="weapon-trait-pep-note">(+' + bonus + '% Additional Increase)</span>';
 }).join('<br>');
 }
-function _dcParsePilotAbilBonuses(cd){
-const b={dmgDealt:0,critDmg:0,dmgTaken:0,atkPct:0,critRate:0,dmgSpecFx:0,items:[]};
-const ud=S.dc.atkUnitData;
+function _dcParsePilotAbilBonuses(cd,atkUd){
+const b={dmgDealt:0,critDmg:0,dmgTaken:0,atkPct:0,critRate:0,dmgSpecFx:0,wpnPowPct:0,items:[]};
+const ud=atkUd||S.dc.atkUnitData;
 function parseFromResolved(resolved,src){
 if(!resolved)return;
 const dispName=resolved.display_name||resolved.name||'';
@@ -24443,6 +24453,14 @@ const vigorOk=!vigorNeed||_dcNormMpLevel(S.dc.mpLevel)==='super';
 const unmet=isUnmet||!vigorOk;
 if(!unmet)b.dmgSpecFx=Math.max(b.dmgSpecFx||0,v);
 b.items.push({label:"Special Weapon Damage Taken effect +"+v+"%",val:v,key:'dmgSpecFx',cond:unmet,autoMet:hasCond&&condMet&&vigorOk&&!unmet,name:dispName,abilityHasCond:hasCond,locked:true,src});
+}
+/* Pilot affinity Weapon Power (Bellri EX and the same "own Weapon Power" class). Conditions already gated above. */
+if(src==='char'&&(_textImpliesPilotingTagAffinity(txt)||_textImpliesPilotingSeriesAffinity(txt))){
+const wpnPow=_extractPilotWeaponPowerPctFromText(txt);
+if(wpnPow>0){
+if(!isUnmet)b.wpnPowPct=Math.max(b.wpnPowPct||0,wpnPow);
+b.items.push({label:'Weapon Power +'+wpnPow+'%',val:wpnPow,key:'wpnPow',cond:isUnmet,autoMet:hasCond&&condMet&&!isUnmet,name:dispName,abilityHasCond:hasCond,locked:true,src});
+}
 }
 if(src==='unit'&&!awakenFloorAdded&&_dcUnitAbilityTextIsAwakenFloor900(txt)){
 awakenFloorAdded=true;
@@ -25884,7 +25902,8 @@ const sheetPow=_dcWpnSheetFlatPower(w,S.dc.wpnLv);
 const opPct=_dcOptionPartWeaponPowerPct(S.dc.optionParts,w,ud)|0;
 const max=_dcCurrentWpnTraitPowAutoMax();
 const applied=_dcWpnTraitPowAppliedPct(max);
-const combat=Math.floor(sheetPow*(100+applied+opPct)/100);
+const pilPct=_dcPilotAffinityWeaponPowerPct(ud)|0;
+const combat=Math.floor(sheetPow*(100+applied+opPct+pilPct)/100);
 const powEl=document.getElementById('dcWpnSheetPow');
 if(powEl)powEl.innerHTML=_dcWpnPowDisplayHtml(sheetPow,combat);
 const combatLab=document.getElementById('dcWpnTraitPowCombat');
@@ -25921,12 +25940,14 @@ function _dcWpnTraitPowSliderHtml(sheetPow,opPct,autoMax){
 const max=autoMax|0;
 if(max<=0)return'';
 const applied=_dcWpnTraitPowAppliedPct(max);
-const combat=Math.floor((sheetPow|0)*(100+applied+(opPct|0))/100);
+const pilPct=_dcPilotAffinityWeaponPowerPct(S.dc.atkUnitData)|0;
+const combat=Math.floor((sheetPow|0)*(100+applied+(opPct|0)+pilPct)/100);
 const p=max>0?applied/max:1;
 const atMax=applied>=max;
 const opBit=(opPct|0)?` · OP +${opPct|0}%`:'';
+const pilBit=pilPct?` · Pilot +${pilPct}%`:'';
 const noteVis=atMax?'':'display:none';
-const lab=`${esc(t('dc_wpn_trait_effects'))}: ${fmtN(sheetPow)} → <span id="dcWpnTraitPowCombat">${fmtN(combat)}</span> (<span id="dcWpnTraitPowPctLab">+${applied}%</span><span id="dcWpnTraitPowNoteSep" style="${noteVis}"> · </span><span id="dcWpnTraitPowNote" style="${noteVis}">${esc(t('dc_wpn_trait_max_applied'))}</span>${opBit})`;
+const lab=`${esc(t('dc_wpn_trait_effects'))}: ${fmtN(sheetPow)} → <span id="dcWpnTraitPowCombat">${fmtN(combat)}</span> (<span id="dcWpnTraitPowPctLab">+${applied}%</span><span id="dcWpnTraitPowNoteSep" style="${noteVis}"> · </span><span id="dcWpnTraitPowNote" style="${noteVis}">${esc(t('dc_wpn_trait_max_applied'))}</span>${opBit}${pilBit})`;
 const inner=_stackMsInnerHtml({p,dots:'',min:0,max,cur:applied,aria:t('dc_wpn_trait_effects'),fnName:'setDcWpnTraitPowPct'});
 return`<div id="dcWpnTraitPowRow" class="dc-wpn-trait-pow-row" style="margin-top:4px" onclick="event.stopPropagation()"><div style="font-size:11px;color:#4ade80;line-height:1.4">${lab}</div><div class="detail-pilot-stack-row is-open detail-pep-ms dc-wpn-trait-pow-slider" style="margin-top:4px;width:min(100%,220px)">${inner}<span class="detail-pilot-stack-val">+${applied}%</span></div></div>`;
 }
