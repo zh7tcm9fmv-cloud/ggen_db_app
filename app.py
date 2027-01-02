@@ -39900,18 +39900,27 @@ def _try_build_units_rarity_subset_scan(
 
     matched_sd = None
     base_hit = None
-    for probe_sd in ('desc', 'asc'):
-        base_ck = _units_list_scan_cache_key(
-            **key_kwargs,
-            sb_override='rarity',
-            sd_override=probe_sd,
-            sort_chain_ck_override='-',
-            rk_override='all',
-        )
-        hit = _list_scan_cache_get(base_ck)
-        if hit is not None and isinstance(hit.get('rows'), list):
-            base_hit = hit
-            matched_sd = probe_sd
+    # Prefer the request's sbd flag; sbd1 rarity-subset metadata can reuse a warm sbd0 base.
+    sbu_probes = [sbu_ck]
+    if want_stat_bounds_u and sbu_ck == 'sbd1' and 'sbd0' not in sbu_probes:
+        sbu_probes.append('sbd0')
+    for sbu_probe in sbu_probes:
+        key_probe = dict(key_kwargs)
+        key_probe['sbu_ck'] = sbu_probe
+        for probe_sd in ('desc', 'asc'):
+            base_ck = _units_list_scan_cache_key(
+                **key_probe,
+                sb_override='rarity',
+                sd_override=probe_sd,
+                sort_chain_ck_override='-',
+                rk_override='all',
+            )
+            hit = _list_scan_cache_get(base_ck)
+            if hit is not None and isinstance(hit.get('rows'), list):
+                base_hit = hit
+                matched_sd = probe_sd
+                break
+        if base_hit is not None:
             break
     if base_hit is None:
         return None
@@ -39966,6 +39975,236 @@ def _try_build_units_rarity_subset_scan(
         return scan_payload
     except Exception as e:
         print(f'units rarity-subset reuse skipped: {e}', flush=True)
+        return None
+
+
+
+_UNITS_DEFAULT_SCAN_DERIVE_ENABLED = True
+
+
+def _get_units_plain_default_rarity_scan(lc, stat_mode='normal'):
+    """Return (scan_payload, matched_sd) for the plain default rarity scan, or (None, None)."""
+    cbu = browse_combo_from_unit_args({})
+    for probe_sd in ('desc', 'asc'):
+        base_ck = _units_list_scan_cache_key(
+            lc, 'rarity', probe_sd, '-', '', 'n', 'all', 'all', stat_mode,
+            False, False, 'usk0', 'talt0', 'all', 'l0', 's0', 'a0', 'ae0', 't0',
+            'movALL', 'w0', 'wa0', 'wr0', 'wrnm0_sx0', 'mwr0', 'm0', cbu, 'and',
+            'tb0', 'sbd0', 'rb0', 'exa0', 'rf0',
+        )
+        hit = _list_scan_cache_get(base_ck)
+        if hit is not None and isinstance(hit.get('rows'), list):
+            return hit, probe_sd
+    return None, None
+
+
+def _try_build_units_default_scan_derived(
+    *,
+    lc, sb, sd, sort_chain, sort_chain_ck, sq, q_scope, scope_ck,
+    role_arg, role_ck, role_filter, rav, rk, rarity_filter,
+    stat_mode, cond_list, pilot_cond_list, uskill_ck, talt_ck,
+    source_arg, source_ck, source_filter, lineage_arg, lineage_ck, lineage_filter,
+    series_arg, series_ck, series_filter, ability_arg, ability_ck, ability_filter,
+    ability_effect_arg, ability_effect_ck, ability_effect_filter,
+    terrain_arg, terrain_ck, terrain_filter, mov_arg, mov_ck, mov_filter,
+    weapon_debuff_arg, weapon_debuff_ck, weapon_debuff_filter,
+    weapon_attr_ck, weapon_attr_filter, weapon_range_arg, weapon_range_ck, weapon_range_filter,
+    weapon_range_non_map_arg, weapon_range_non_map_ck, weapon_range_non_map_filter,
+    weapon_range_non_map_ssp_ex,
+    map_weapon_range_arg, map_weapon_range_ck, map_weapon_range_filter,
+    mechanism_arg, mechanism_ck, mechanism_filter, cbu, mechanism_combine,
+    tb_boost_ck, tb_boost, sbu_ck, rb_u_ck, ranking_bulk_u, esc_alt_ck, exclude_escape_alt,
+    release_ck, release_from_d, release_to_d, want_stat_bounds_u, unit_valid_sorts,
+    unit_skill_only, transform_alt_only,
+):
+    """Derive a units scan from the warm plain default rarity scan (skips cold-build slot).
+
+    Covers: map_weapon_range / terrain / role form-swap filters, and name_id search.
+    Returns None when ineligible or when the warm base scan is missing.
+    """
+    if not _UNITS_DEFAULT_SCAN_DERIVE_ENABLED:
+        return None
+    if tb_boost or ranking_bulk_u or exclude_escape_alt:
+        return None
+    if cond_list or pilot_cond_list or unit_skill_only or transform_alt_only:
+        return None
+    if mechanism_filter or mov_filter or release_from_d is not None or release_to_d is not None:
+        return None
+    if weapon_debuff_filter or weapon_attr_filter or weapon_range_filter or weapon_range_non_map_filter:
+        return None
+    if weapon_range_non_map_ssp_ex:
+        return None
+    if source_filter or lineage_filter or series_filter or ability_filter or ability_effect_filter:
+        return None
+    if stat_mode != 'normal':
+        return None
+
+    shape_active = bool(role_filter or terrain_filter or map_weapon_range_filter)
+    search_active = bool(sq)
+    if shape_active and search_active:
+        return None
+    if not shape_active and not search_active:
+        return None
+    if search_active and q_scope != 'name_id':
+        return None
+
+    base_hit, matched_sd = _get_units_plain_default_rarity_scan(lc, stat_mode)
+    if base_hit is None:
+        return None
+
+    try:
+        ld = get_lang_data(lc)
+        base_rows = base_hit.get('rows') or []
+        base_ids = set()
+        for br in base_rows:
+            bid = normalize_id(br.get('id'))
+            if bid:
+                base_ids.add(bid)
+
+        if search_active:
+            maybe_id = normalize_id(sq)
+            if maybe_id and maybe_id in unit_info_map and maybe_id not in base_ids:
+                # Transform-alt / non-main id seeks need the full cold walk.
+                return None
+
+        rows_out = []
+        passing_ids = []
+        _shape_kw = dict(
+            role_filter=role_filter,
+            terrain_filter=terrain_filter,
+            weapon_range_filter=None,
+            weapon_range_non_map_filter=None,
+            map_weapon_range_filter=map_weapon_range_filter,
+            weapon_range_non_map_ssp_ex=False,
+            terrain_combine=cbu['terrain_combine'],
+            weapon_range_combine=cbu['weapon_range_combine'],
+            weapon_range_non_map_combine=cbu['weapon_range_non_map_combine'],
+            map_weapon_range_combine=cbu['map_weapon_range_combine'],
+            cond_active=False,
+            pilot_cond_active=False,
+        )
+
+        for src in base_rows:
+            uid = normalize_id(src.get('id'))
+            if not uid:
+                continue
+            info = unit_info_map.get(uid)
+            if not info:
+                continue
+
+            if search_active:
+                id_seek = bool(sq and search_query_matches_entity_id(sq, uid))
+                alt_seek = bool(sq and _unit_transform_alt_search_match(uid, sq, ld, lc, q_scope))
+                direct_seek = id_seek or alt_seek
+                npc123_list = search_query_is_npc123_list_seek(sq)
+                if rarity_filter is not None:
+                    if not rarity_filter:
+                        continue
+                    if not (direct_seek or npc123_list):
+                        letter = src.get('rarity') or 'N'
+                        lim = bool(src.get('is_limited_time'))
+                        ult = bool(src.get('is_ultimate'))
+                        if not row_matches_rarity_filter(rarity_filter, letter, lim, ult):
+                            continue
+                name = src.get('name') or ''
+                ser_list = resolve_series(unit_ser_map.get(uid, ''), lc)
+                ser_names_lower = series_names_lower_for_search(ser_list)
+                ss = f'{name} {uid}'.strip()
+                ss = (ss + (UNIT_SEARCH_HAYSTACK_EXTRA_BY_ID.get(uid, ''))).strip().lower()
+                if not search_row_matches_query(
+                    sq, ss, ser_names_lower, ser_list,
+                    entity_id=uid, primary=True, schedule_shell_kind='unit',
+                ):
+                    continue
+                urow = dict(src)
+                urow.pop('map_weapon_previews', None)
+                urow.pop('map_weapon_preview', None)
+                rows_out.append(urow)
+                passing_ids.append(uid)
+                continue
+
+            # Shape filters: role / terrain / map_weapon_range (with form swap + map previews).
+            if rarity_filter is not None:
+                if not rarity_filter:
+                    continue
+                letter = src.get('rarity') or 'N'
+                lim = bool(src.get('is_limited_time'))
+                ult = bool(src.get('is_ultimate'))
+                if not row_matches_rarity_filter(rarity_filter, letter, lim, ult):
+                    continue
+            if not unit_matches_browse_form_filters(
+                    uid, info, ld, lc, stat_mode, **_shape_kw):
+                continue
+            urow = dict(src)
+            urow.pop('map_weapon_previews', None)
+            urow.pop('map_weapon_preview', None)
+            display_uid = _unit_browse_form_filter_display_id(
+                uid, info, ld, lc, stat_mode, **_shape_kw)
+            if display_uid != uid:
+                _unit_browse_list_row_apply_display_form(
+                    urow, display_uid, ld, lc, stat_mode, False)
+                urow.update(unit_browse_crit_sort_fields(
+                    display_uid, ld, lc, stat_mode, False))
+            if map_weapon_range_filter is not None:
+                _prev_uid = normalize_id(display_uid)
+                _map_prevs = build_unit_browse_map_weapon_previews(
+                    _prev_uid, stat_mode, ld, lc, map_weapon_range_filter,
+                )
+                if _map_prevs:
+                    urow['map_weapon_previews'] = _map_prevs
+                    urow['map_weapon_preview'] = _map_prevs[0]
+            rows_out.append(urow)
+            passing_ids.append(uid)
+
+        mechanism_union = set()
+        for uid in passing_ids:
+            mechanism_union |= set(UNIT_MECHANISM_MIDS_CACHE.get(uid, ()))
+        mech_rows = mechanism_list_filter_rows_from_ids(mechanism_union, ld)
+
+        need_resort = (
+            sb != 'rarity'
+            or sd != matched_sd
+            or (sort_chain_ck and sort_chain_ck != '-')
+        )
+        sort_priority_band = None
+        if need_resort:
+            rows_out, sort_priority_band = sort_rows_with_priority_band(
+                rows_out, sb, sd, unit_valid_sorts, sort_chain=sort_chain,
+            )
+
+        stat_bounds = list_rows_stat_bounds(rows_out, sb) if want_stat_bounds_u else None
+
+        meta = dict(base_hit.get('meta') or {})
+        meta['sort'] = sb
+        meta['dir'] = sd
+        meta['role_filter'] = role_arg
+        meta['rarity_filter'] = rav
+        meta['source_filter'] = source_arg
+        meta['lineage_filter'] = lineage_arg
+        meta['series_filter'] = series_arg
+        meta['ability_filter'] = ability_arg
+        meta['ability_effect'] = ability_effect_arg
+        meta['terrain_filter'] = terrain_arg
+        meta['mov_filter'] = mov_arg
+        meta['weapon_debuff'] = weapon_debuff_arg
+        meta['weapon_range'] = weapon_range_arg
+        meta['weapon_range_non_map'] = weapon_range_non_map_arg
+        meta['map_weapon_range'] = map_weapon_range_arg
+        meta['mechanism'] = mechanism_arg
+        meta['mechanism_present'] = mech_rows
+        meta['stat_bounds'] = stat_bounds
+        meta['sort_priority_band'] = sort_priority_band
+        meta.pop('from_rarity_scan', None)
+
+        scan_payload = {
+            'rows': rows_out,
+            'meta': meta,
+        }
+        if not search_active and base_hit.get('transform_alt_browse_rows') is not None:
+            scan_payload['transform_alt_browse_rows'] = base_hit.get('transform_alt_browse_rows')
+        return scan_payload
+    except Exception as e:
+        print(f'units default-scan derive skipped: {e}', flush=True)
         return None
 
 
@@ -40187,6 +40426,46 @@ def list_units():
         _list_scan_cache_put(scan_ck_u, subset_scan)
         return _page_units_from_scan(
             subset_scan, ck, page, pp, grid_skills_u, lc, stat_mode,
+        )
+    derived_scan = _try_build_units_default_scan_derived(
+        lc=lc, sb=sb, sd=sd, sort_chain=sort_chain, sort_chain_ck=sort_chain_ck,
+        sq=sq, q_scope=q_scope, scope_ck=scope_ck,
+        role_arg=role_arg, role_ck=role_ck, role_filter=role_filter,
+        rav=rav, rk=rk, rarity_filter=rarity_filter,
+        stat_mode=stat_mode, cond_list=cond_list, pilot_cond_list=pilot_cond_list,
+        uskill_ck=uskill_ck, talt_ck=talt_ck,
+        source_arg=source_arg, source_ck=source_ck, source_filter=source_filter,
+        lineage_arg=lineage_arg, lineage_ck=lineage_ck, lineage_filter=lineage_filter,
+        series_arg=series_arg, series_ck=series_ck, series_filter=series_filter,
+        ability_arg=ability_arg, ability_ck=ability_ck, ability_filter=ability_filter,
+        ability_effect_arg=ability_effect_arg, ability_effect_ck=ability_effect_ck,
+        ability_effect_filter=ability_effect_filter,
+        terrain_arg=terrain_arg, terrain_ck=terrain_ck, terrain_filter=terrain_filter,
+        mov_arg=mov_arg, mov_ck=mov_ck, mov_filter=mov_filter,
+        weapon_debuff_arg=weapon_debuff_arg, weapon_debuff_ck=weapon_debuff_ck,
+        weapon_debuff_filter=weapon_debuff_filter,
+        weapon_attr_ck=weapon_attr_ck, weapon_attr_filter=weapon_attr_filter,
+        weapon_range_arg=weapon_range_arg, weapon_range_ck=weapon_range_ck,
+        weapon_range_filter=weapon_range_filter,
+        weapon_range_non_map_arg=weapon_range_non_map_arg,
+        weapon_range_non_map_ck=weapon_range_non_map_ck,
+        weapon_range_non_map_filter=weapon_range_non_map_filter,
+        weapon_range_non_map_ssp_ex=weapon_range_non_map_ssp_ex,
+        map_weapon_range_arg=map_weapon_range_arg, map_weapon_range_ck=map_weapon_range_ck,
+        map_weapon_range_filter=map_weapon_range_filter,
+        mechanism_arg=mechanism_arg, mechanism_ck=mechanism_ck,
+        mechanism_filter=mechanism_filter, cbu=_cbu, mechanism_combine=mechanism_combine,
+        tb_boost_ck=tb_boost_ck, tb_boost=tb_boost, sbu_ck=sbu_ck,
+        rb_u_ck=rb_u_ck, ranking_bulk_u=ranking_bulk_u,
+        esc_alt_ck=esc_alt_ck, exclude_escape_alt=exclude_escape_alt,
+        release_ck=release_ck, release_from_d=release_from_d, release_to_d=release_to_d,
+        want_stat_bounds_u=want_stat_bounds_u, unit_valid_sorts=_unit_valid_sorts,
+        unit_skill_only=unit_skill_only, transform_alt_only=transform_alt_only,
+    )
+    if derived_scan is not None:
+        _list_scan_cache_put(scan_ck_u, derived_scan)
+        return _page_units_from_scan(
+            derived_scan, ck, page, pp, grid_skills_u, lc, stat_mode,
         )
     is_leader_u, flight_ev_u = _single_flight_begin(scan_ck_u)
     if not is_leader_u:
