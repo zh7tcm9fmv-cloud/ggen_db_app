@@ -22166,7 +22166,8 @@
     "ip_3841baf33bee15c9468876aa15890e1e:unit:1420000800:ssp": "up",
     "ip_3841baf33bee15c9468876aa15890e1e:unit:1420000500:ssp": "up",
     "ip_3841baf33bee15c9468876aa15890e1e:unit:1420005400:ssp": "up",
-    "ip_3841baf33bee15c9468876aa15890e1e:unit:1420006560:ssp": "up"
+    "ip_3841baf33bee15c9468876aa15890e1e:unit:1420006560:ssp": "up",
+    "ip_3841baf33bee15c9468876aa15890e1e:unit:1420000600:ssp": "up"
   },
   "targets": {
     "unit:1155000700:sp": {
@@ -33962,6 +33963,10 @@
       "down": 0
     },
     "unit:1420006560:ssp": {
+      "up": 1,
+      "down": 0
+    },
+    "unit:1420000600:ssp": {
       "up": 1,
       "down": 0
     }
