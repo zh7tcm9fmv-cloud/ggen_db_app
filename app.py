@@ -9352,8 +9352,41 @@ def _hydrate_default_browse_list_snapshots_from_path(path):
             f"from {path}",
             flush=True,
         )
+        try:
+            scans_loaded = _hydrate_default_scans(blob)
+            if scans_loaded:
+                print(
+                    f"Default list snapshot: hydrated {scans_loaded} default scan(s) "
+                    f"from {path}",
+                    flush=True,
+                )
+        except Exception as e:
+            print(f"Default list snapshot: default scan hydrate skipped ({e})", flush=True)
         return True
     return False
+
+
+def _hydrate_default_scans(snapshot_payload):
+    """Load saved plain default rarity scans (8 keys) into the scan cache, pinned.
+
+    Runs only for the snapshot that startup hydration actually loaded (fingerprint
+    matched). Older snapshots without default_scans return 0.
+    """
+    if not isinstance(snapshot_payload, dict):
+        return 0
+    raw_scans = snapshot_payload.get("default_scans")
+    if not isinstance(raw_scans, dict):
+        return 0
+    hydrated = 0
+    for scan_ck, scan_val in raw_scans.items():
+        key = str(scan_ck or "")
+        if not _is_plain_default_rarity_scan(key):
+            continue
+        if not isinstance(scan_val, dict):
+            continue
+        _list_scan_cache_put(key, scan_val, pin=True)
+        hydrated += 1
+    return hydrated
 
 
 def _hydrate_default_browse_list_snapshots():
@@ -9383,13 +9416,39 @@ def _persist_default_browse_list_snapshots(path=None):
             entries[ck] = payload
     if not entries:
         return False
+    fingerprint = _default_browse_list_data_fingerprint()
+    path = path or _default_browse_list_runtime_snapshot_path()
+    # Keep previously saved default scans from the same file being written, but
+    # only when that file's fingerprint matches the current data. A hydrated
+    # restart may not rebuild these scans, so do not wipe them with an empty set.
+    merged_default_scans = {}
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            existing_blob = json.load(f)
+    except Exception:
+        existing_blob = None
+    if (
+        isinstance(existing_blob, dict)
+        and str(existing_blob.get("fingerprint") or "") == fingerprint
+    ):
+        existing_default_scans = existing_blob.get("default_scans")
+        if isinstance(existing_default_scans, dict):
+            for scan_ck, scan_val in existing_default_scans.items():
+                key = str(scan_ck or "")
+                if _is_plain_default_rarity_scan(key) and isinstance(scan_val, dict):
+                    merged_default_scans[key] = scan_val
+    with _LIST_SCAN_CACHE_LOCK:
+        for scan_ck, scan_val in _LIST_SCAN_CACHE.items():
+            if _is_plain_default_rarity_scan(scan_ck) and isinstance(scan_val, dict):
+                merged_default_scans[scan_ck] = scan_val
     blob = {
         "version": 1,
-        "fingerprint": _default_browse_list_data_fingerprint(),
+        "fingerprint": fingerprint,
         "saved_at": int(time.time()),
         "entries": entries,
     }
-    path = path or _default_browse_list_runtime_snapshot_path()
+    if merged_default_scans:
+        blob["default_scans"] = merged_default_scans
     try:
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
         tmp = path + ".tmp"
@@ -9398,7 +9457,8 @@ def _persist_default_browse_list_snapshots(path=None):
         os.replace(tmp, path)
         _mark_default_browse_list_snapshot_ready(True)
         print(
-            f"Default list snapshot: saved {len(entries)} first-page response(s) -> {path}",
+            f"Default list snapshot: saved {len(entries)} first-page response(s), "
+            f"{len(merged_default_scans)} default scan(s) -> {path}",
             flush=True,
         )
         return True
@@ -9669,17 +9729,19 @@ def _try_acquire_list_cold_build_slot():
     """Leave at least one of 4 gthreads free for /health and /static.
 
     On success, records threading.get_ident() in _LIST_COLD_BUILD_HOLDERS.
-    The exception fallback still returns True (fail-open) but does not record a
-    holder and did not take a semaphore slot.
+    Returns (proceed, slot_acquired). The exception fallback still proceeds
+    (fail-open); slot_acquired says whether a semaphore slot was actually taken.
     """
+    acquired = False
     try:
         got = bool(_LIST_COLD_BUILD_SLOTS.acquire(blocking=False))
+        acquired = got
         if got:
             with _LIST_COLD_BUILD_HOLDERS_LOCK:
                 _LIST_COLD_BUILD_HOLDERS.add(threading.get_ident())
-        return got
+        return got, acquired
     except Exception:
-        return True
+        return True, acquired
 
 
 def _list_cold_build_holders_fragment():
@@ -9756,6 +9818,28 @@ def _list_scan_cache_pin_all_current():
         _LIST_SCAN_CACHE_PINNED.update(_LIST_SCAN_CACHE.keys())
 
 
+_DEFAULT_LOCALES = ("EN", "TW", "JA", "HK")
+
+_PLAIN_DEFAULT_UNIT_PREFIXES = tuple(
+    f"ul85scan_{lc}_rarity_desc_-__n_all_all_normal_c0_pc0_usk0_talt0_all_"
+    "l0_s0_a0_ae0_t0_movALL_w0_wa0_wr0_wrnm0_sx0_mwr0_m0_"
+    "lopand_sopor_aopand_topand_wopand_waopand_wropand_wrnmopand_mwropand_mopand_"
+    "tb0_sbd0_rb0_exa0_rf0_lr0_npc"
+    for lc in _DEFAULT_LOCALES
+)
+
+_PLAIN_DEFAULT_CHAR_PREFIXES = tuple(
+    f"cl46scan_{lc}_rarity_desc_-__n_all_all_sp0_c0_all_l0_s0_a0_a0_"
+    "lopand_sopor_skopand_abopand_sbd0_rb0_rf0_ts-_lr0_npc"
+    for lc in _DEFAULT_LOCALES
+)
+
+def _is_plain_default_rarity_scan(scan_ck: str) -> bool:
+    if scan_ck.startswith(_PLAIN_DEFAULT_UNIT_PREFIXES) or scan_ck.startswith(_PLAIN_DEFAULT_CHAR_PREFIXES):
+        return scan_ck.rsplit("_npc", 1)[-1].isdigit()
+    return False
+
+
 def _list_scan_cache_put(scan_ck, payload, *, pin=False):
     key = str(scan_ck or '')
     if not key or not isinstance(payload, dict):
@@ -9763,7 +9847,7 @@ def _list_scan_cache_put(scan_ck, payload, *, pin=False):
     with _LIST_SCAN_CACHE_LOCK:
         _LIST_SCAN_CACHE.pop(key, None)
         _LIST_SCAN_CACHE[key] = payload
-        if pin:
+        if pin or _is_plain_default_rarity_scan(key):
             _LIST_SCAN_CACHE_PINNED.add(key)
         while len(_LIST_SCAN_CACHE) > _LIST_SCAN_CACHE_MAX:
             victim = None
@@ -23934,6 +24018,12 @@ def _prewarm_default_browse_list_api_caches(include_stages=False, stages_only=Fa
             f'Browse list prewarm: {warmed} default API response(s) cached '
             f'(list_scan_keys={_list_scan_cache_len()}, pinned={len(_LIST_SCAN_CACHE_PINNED)})'
         )
+        try:
+            with _LIST_SCAN_CACHE_LOCK:
+                pinned_snapshot = sorted(_LIST_SCAN_CACHE_PINNED)
+            app.logger.warning("prewarm_pinned_keys=%s", pinned_snapshot)
+        except Exception:
+            pass
 
 
 def calculate_npc_character_self_bonus_pct(abilities, include_conditional_title_gated=False):
@@ -39492,7 +39582,8 @@ def list_characters():
             scan_fallback=_char_waiter_scan_fallback,
             log_ctx={'scan_ck': scan_ck},
         )
-    if not _try_acquire_list_cold_build_slot():
+    proceed, slot_acquired = _try_acquire_list_cold_build_slot()
+    if not proceed:
         _single_flight_end(scan_ck, flight_ev)
         _log_warming_up_branch(
             'build_slots_full', ck=ck, scan_ck=scan_ck, kind='char',
@@ -39501,9 +39592,12 @@ def list_characters():
             holders=_list_cold_build_holders_fragment(),
         )
         return _gthread_warming_up_response()
+    slot_t0 = time.perf_counter()
+    recheck_hit = False
     try:
         scan_hit = _list_scan_cache_get(scan_ck)
         if scan_hit is not None:
+            recheck_hit = True
             return _page_characters_from_scan(
                 scan_hit, ck, page, pp, grid_skills, sp_list, lc,
             )
@@ -39516,8 +39610,23 @@ def list_characters():
             release_from_d, release_to_d, top_stat, scan_ck,
         )
     finally:
-        _release_list_cold_build_slot()
+        if slot_acquired:
+            _release_list_cold_build_slot()
         _single_flight_end(scan_ck, flight_ev)
+        if slot_acquired:
+            try:
+                with _LIST_SCAN_CACHE_LOCK:
+                    in_cache_at_release = scan_ck in _LIST_SCAN_CACHE
+                app.logger.warning(
+                    "cold_build_slot_release kind=%s scan_ck=%s hold_ms=%.1f recheck_hit=%s in_cache_at_release=%s",
+                    "char",
+                    scan_ck,
+                    (time.perf_counter() - slot_t0) * 1000.0,
+                    recheck_hit,
+                    in_cache_at_release,
+                )
+            except Exception:
+                pass
 
 
 def _page_characters_from_scan(scan, ck, page, pp, grid_skills, sp_list, lc):
@@ -40094,7 +40203,8 @@ def list_units():
             scan_fallback=_unit_waiter_scan_fallback,
             log_ctx={'scan_ck': scan_ck_u},
         )
-    if not _try_acquire_list_cold_build_slot():
+    proceed, slot_acquired = _try_acquire_list_cold_build_slot()
+    if not proceed:
         _single_flight_end(scan_ck_u, flight_ev_u)
         _log_warming_up_branch(
             'build_slots_full', ck=ck, scan_ck=scan_ck_u, kind='unit',
@@ -40103,9 +40213,12 @@ def list_units():
             holders=_list_cold_build_holders_fragment(),
         )
         return _gthread_warming_up_response()
+    slot_t0 = time.perf_counter()
+    recheck_hit = False
     try:
         scan_hit_u = _list_scan_cache_get(scan_ck_u)
         if scan_hit_u is not None:
+            recheck_hit = True
             return _page_units_from_scan(
                 scan_hit_u, ck, page, pp, grid_skills_u, lc, stat_mode,
             )
@@ -40127,8 +40240,23 @@ def list_units():
             exclude_escape_alt, release_from_d, release_to_d, _cbu, scan_ck_u,
         )
     finally:
-        _release_list_cold_build_slot()
+        if slot_acquired:
+            _release_list_cold_build_slot()
         _single_flight_end(scan_ck_u, flight_ev_u)
+        if slot_acquired:
+            try:
+                with _LIST_SCAN_CACHE_LOCK:
+                    in_cache_at_release = scan_ck_u in _LIST_SCAN_CACHE
+                app.logger.warning(
+                    "cold_build_slot_release kind=%s scan_ck=%s hold_ms=%.1f recheck_hit=%s in_cache_at_release=%s",
+                    "unit",
+                    scan_ck_u,
+                    (time.perf_counter() - slot_t0) * 1000.0,
+                    recheck_hit,
+                    in_cache_at_release,
+                )
+            except Exception:
+                pass
 
 
 def _page_units_from_scan(scan, ck, page, pp, grid_skills_u, lc, stat_mode):
