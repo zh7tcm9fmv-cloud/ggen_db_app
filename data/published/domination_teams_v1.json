@@ -1130,7 +1130,10 @@
       "delete_hash": "4f8141353b28b6a01da32787fe8416bc85d003c30dc773cbb519c03920592b76",
       "id": "02b44aac3968ba06",
       "created_at": "2026-12-24T09:16:21Z",
-      "ip_hash": "ip_b4b2f4bc120bdaf4d81020a7"
+      "ip_hash": "ip_b4b2f4bc120bdaf4d81020a7",
+      "likes": {
+        "ip_06bc421c02f08dbcb45bb832": "2027-01-02T19:24:48Z"
+      }
     },
     "32cc174e7ea442e8": {
       "stage_id": "93010305",
