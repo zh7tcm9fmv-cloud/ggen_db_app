@@ -6546,6 +6546,58 @@ def char_instant_browse_facets(cid, info, ld, lc, include_sp=False):
     }
 
 
+
+def _unit_instant_browse_form_display(fid, ld, lc, stat_mode, cond_active=False):
+    """Display fields for a transform alternate that InstantBrowse should show instead of the main unit."""
+    fid = normalize_id(fid)
+    dinfo = unit_info_map.get(fid)
+    if not dinfo:
+        return None
+    dlid = ld['unit_id_map'].get(fid, '')
+    dname = ld['unit_text_map'].get(dlid, '') if dlid else ''
+    if not dname:
+        dname = f'Unknown ({fid})'
+    dri = dinfo.get('rarity', '1')
+    drole_id = dinfo.get('role', '0')
+    acq = str(dinfo.get('acquisition_route', '0'))
+    ai = ACQUISITION_ROUTE_ICONS.get(acq, '')
+    si = [ai] if ai else []
+    thum = find_list_thumb(dinfo.get('resource_ids', []), fid, 'images/unit_portraits')
+    fs = _unit_browse_list_stats_for_display(fid, stat_mode, cond_active)
+    out = {
+        'id': fid,
+        'name': dname,
+        'role': resolve_role_label(drole_id, lc),
+        'role_id': drole_id,
+        'role_sort': ROLE_SORT.get(drole_id, 3),
+        'role_icon': ROLE_ICON_MAP.get(drole_id, ''),
+        'rarity': RARITY_MAP.get(dri, 'N'),
+        'rarity_id': dri,
+        'rarity_sort': RARITY_SORT.get(dri, 4),
+        'special_icons': si,
+        'thum': thum or '',
+        'acquisition_icon': ai or '',
+        'is_ultimate': bool(dinfo.get('is_ultimate', False)),
+        'is_limited_time': fid in LIMITED_TIME_UNIT_IDS,
+        'ATK': fs.get('Attack', fs.get('ATK', 0)),
+        'DEF': fs.get('Defense', fs.get('DEF', 0)),
+        'MOB': fs.get('Mobility', fs.get('MOB', 0)),
+        'HP': fs.get('HP', 0),
+        'EN': fs.get('EN', 0),
+        'MOV': fs.get('Move', fs.get('MOV', 0)),
+        'CP': _browse_list_panel_cp_unit(fid, stat_mode),
+    }
+    try:
+        out.update(unit_browse_crit_sort_fields(fid, ld, lc, stat_mode, False))
+    except Exception:
+        pass
+    try:
+        out['grid_abilities'] = collect_unit_grid_abilities(fid, ld, get_calc_lang_data(), lc, stat_mode)
+    except Exception:
+        pass
+    return out
+
+
 def unit_instant_browse_facets(
         uid, info, ld, lc, stat_mode='normal', cond_active=False, pilot_cond_active=False, _debuff_memo=None):
     """Compact InstantBrowse facets for unit ranking_bulk rows (per-form shape OR)."""
@@ -6609,7 +6661,8 @@ def unit_instant_browse_facets(
                 fid, ld, lc, stat_mode, 'all', cond_active, pilot_cond_active)
         )
         mwr = sorted(str(x) for x in collect_unit_map_weapon_range_tags(fid, stat_mode, ld, lc))
-        forms.append({
+        form = {
+            'id': fid,
             'role': str(finfo.get('role', '0') or '0'),
             'terr': terr,
             'wdeb': wdeb,
@@ -6617,7 +6670,14 @@ def unit_instant_browse_facets(
             'wre': wre,
             'wra': wra,
             'mwr': mwr,
-        })
+        }
+        # InstantBrowse keeps the catalog row id. When a MAP range filter matches only
+        # the rearm/transform alternate, the client needs that form's display fields.
+        if fid != uid:
+            disp = _unit_instant_browse_form_display(fid, ld, lc, stat_mode, cond_active)
+            if disp:
+                form['display'] = disp
+        forms.append(form)
     # Unit-level exact WeaponAttributeSetIds (non-MAP; 8→4) — matches unit_matches_weapon_attr_filter.
     was = sorted(UNIT_WEAPON_ATTR_SET_IDS_CACHE.get(uid) or [])
     return {

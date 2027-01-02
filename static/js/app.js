@@ -5778,6 +5778,43 @@ if(roleSel&&roleSel.length&&roleSel.indexOf(String(f.role))<0)return false;
 return instantBrowseFormShapeOk(f,which);
 });
 }
+function instantBrowseFormMatchesActiveShape(form,which){
+const roleSuf=getRoleQuerySuffix(which);
+let roleSel=null;
+if(roleSuf&&roleSuf.indexOf('__NONE__')<0){
+const m=roleSuf.match(/[?&]role=([^&]*)/);
+if(m)roleSel=decodeURIComponent(m[1]||'').split(',').filter(Boolean);
+}
+if(roleSel&&roleSel.length&&roleSel.indexOf(String(form.role))<0)return false;
+return instantBrowseFormShapeOk(form,which);
+}
+function instantBrowseMapRangeDisplayRow(row,which){
+/* InstantBrowse catalog rows stay on the main unit id. The server list switches
+   to the transform/rearm form that actually matches the MAP weapon range filter. */
+if(!row||(which!=='unit'&&which!=='rankUnit'))return row;
+if(!instantBrowseMapWrSel(which).length)return row;
+const forms=(row.ib&&row.ib.forms)||[];
+if(forms.length<2)return row;
+const selfId=String(row.id||'');
+let selfForm=null;
+for(let i=0;i<forms.length;i++){
+if(forms[i]&&forms[i].id!=null&&String(forms[i].id)===selfId){selfForm=forms[i];break}
+}
+if(!selfForm)return row;
+if(instantBrowseFormMatchesActiveShape(selfForm,which))return row;
+for(let i=0;i<forms.length;i++){
+const f=forms[i];
+if(!f||f.id==null||String(f.id)===selfId)continue;
+if(!instantBrowseFormMatchesActiveShape(f,which))continue;
+const disp=f.display;
+if(!disp||disp.id==null)continue;
+const out=Object.assign({},row,disp);
+out.id=String(disp.id);
+out.ib=row.ib;
+return out;
+}
+return row;
+}
 function instantBrowseFacetsReady(tab){
 const st=_instantBrowse[tab];
 const r0=st&&st.rows&&st.rows[0];
@@ -6161,6 +6198,10 @@ const dirSign=s.dir==='asc'?1:-1;
 const banded=applySortPriorityBandFilter(pool,pri,dirSign);
 work=banded.rows;
 bandMeta=banded.meta;
+}
+if(tab==='units'||tab==='rankUnits'){
+const mapWhich=tab==='rankUnits'?'rankUnit':'unit';
+work=work.map(r=>instantBrowseMapRangeDisplayRow(r,mapWhich));
 }
 const sorted=instantBrowseSort(work,tab);
 const pp=instantBrowsePerPage(tab);
@@ -6616,13 +6657,217 @@ function renderCharGridStats(data){const grid=document.getElementById('charGrid'
 function renderCharGridSkills(data){const grid=document.getElementById('charGrid'),th=gridListThumbSize(),cmpLbl=escAttr(t('cmp_compare'));grid.innerHTML=data.rows.map((r,idx)=>{const strip=renderCharGridSkillStrip(r.grid_skills||[],3);const shellId=r.is_schedule_shell?`<div class="name-id-flag">${esc(String(r.id))} · ${esc(t('schedule_shell_flag'))}</div>`:'';return`<div class="list-grid-card list-grid-card--cmp list-grid-card--skills list-grid-card--char-skills-v2" data-detail-type="character" data-detail-id="${escAttr(String(r.id))}" onclick="openDetail('character','${r.id}')"><div class="list-grid-card-main-row"><div class="list-grid-card-char-col"><div class="list-grid-card-thumb">${renderListThumb(r,'char',th,{eager:idx<BROWSE_THUMB_EAGER_COUNT})}</div><div class="list-grid-card-body"><div class="list-grid-card-name">${esc(r.name)}</div>${shellId}${browseCritSortBadge(r,'characters')}</div><div class="list-grid-card-skills-hr">${strip}</div></div></div><div class="list-grid-cmp-wrap" onclick="event.stopPropagation()" title="${cmpLbl}"><span class="list-grid-cmp-inner"><input type="checkbox" class="cmp-cb cmp-cb-grid" data-cmp-id="${escAttr(String(r.id))}" aria-label="${cmpLbl}"></span></div></div>`}).join('');wireGridCompareCheckboxes('charGrid','character')}
 function renderCharT(data){const tb=document.getElementById('charBody'),em=document.getElementById('charEmpty');if(!data.rows||!data.rows.length){tb.innerHTML='';const g=document.getElementById('charGrid');if(g)g.innerHTML='';em.style.display='block';return}em.style.display='none';if(getListViewMode('characters')==='grid'){tb.innerHTML='';renderCharGrid(data)}else{const g=document.getElementById('charGrid');if(g)g.innerHTML='';renderCharTable(data)}_updateBrowseNavCache('character',data,S.characters.page||1);decorateBrowseEntityLinks(document.getElementById('charBody'));decorateBrowseEntityLinks(document.getElementById('charGrid'))}
 function unitMapWeaponPreviewActive(){const pfx=S.currentTab==='ranking'&&S.ranking&&S.ranking.mode==='units'?'rankUnit':'unit';const mwrKey=unitMapWeaponRangeStateKey();let mwr=Array.isArray(S[mwrKey])?S[mwrKey]:[];return mapWeaponFilterActiveForPfx(pfx)||mwr.length>0}
-function renderUnitMapPreviewBlock(p,r){if(!p)return '';const weapon={map_coords:p.map_coords||[],shooting_coords:p.shooting_coords||[],is_dash:!!p.is_dash,map_single_pou:!!p.map_single_pou,map_dash_dual_wide:!!p.map_dash_dual_wide,map_dash_dual_end_coords:p.map_dash_dual_end_coords||[],map_range_type:p.map_range_type||p.map_weapon_range_type||''};const unitData={is_large:!!(p.is_large||p.map_dash_dual_wide||Number(p.occupied_area_id)===2||(r&&(r.is_large||Number(r.occupied_area_id)===2))),occupied_area_id:(p.occupied_area_id!=null?p.occupied_area_id:(r&&r.occupied_area_id)),id:r.id,main_unit_id:r.id};const grid=renderMapGrid(weapon,unitData,{iconPreview:true,compact:false});const ammoVal=p.ammo!=null&&p.ammo!==''?Number(p.ammo):null;const ammo=(ammoVal!=null&&!Number.isNaN(ammoVal))?`<span class="unit-map-preview-ammo"><span class="unit-map-preview-ammo-label">${esc(t('unit_map_preview_ammo'))}</span><span class="unit-map-preview-ammo-val">${esc(String(ammoVal))}</span></span>`:'';return `<div class="unit-map-preview unit-map-preview--reveal">${grid}${ammo}</div>`}
+const _mapPreviewFlatCache=Object.create(null);
+const _mapPreviewSlotHtml=new Map();
+let _mapPreviewSlotSeq=0;
+const _mapPreviewAssetData=Object.create(null);
+let _mapPreviewFlatGen=0;
+let _mapPreviewFlatTimer=0;
+const _mapPreviewFlatProps=['display','position','top','left','right','bottom','width','height','max-width','max-height','min-width','min-height','margin','padding','border-top','border-right','border-bottom','border-left','border-radius','background-color','background-image','background-size','background-position','background-repeat','box-shadow','box-sizing','overflow','opacity','filter','transform','transform-origin','object-fit','object-position','z-index','gap','grid-template-columns','grid-template-rows','align-items','justify-items','flex','flex-direction','line-height','font-size','color','vertical-align'];
+let _mapPreviewFlatBusy=false;
+let _mapPreviewFlatAgain=false;
+function scheduleFlattenUnitMapPreviews(){
+if(_mapPreviewFlatBusy){_mapPreviewFlatAgain=true;return}
+if(_mapPreviewFlatTimer)return;
+_mapPreviewFlatTimer=setTimeout(()=>{_mapPreviewFlatTimer=0;runFlattenUnitMapPreviews()},0);
+}
+async function runFlattenUnitMapPreviews(){
+if(_mapPreviewFlatBusy){_mapPreviewFlatAgain=true;return}
+_mapPreviewFlatBusy=true;
+try{await flattenUnitMapPreviews(++_mapPreviewFlatGen)}finally{
+_mapPreviewFlatBusy=false;
+if(_mapPreviewFlatAgain){_mapPreviewFlatAgain=false;scheduleFlattenUnitMapPreviews()}
+}
+}
+function _mapPreviewInlineStyles(src,dst){
+const cs=getComputedStyle(src);
+let s='';
+for(let i=0;i<_mapPreviewFlatProps.length;i++){const p=_mapPreviewFlatProps[i];s+=p+':'+cs.getPropertyValue(p)+';'}
+dst.setAttribute('style',s);
+const sc=src.children,dc=dst.children;
+for(let i=0;i<sc.length;i++)_mapPreviewInlineStyles(sc[i],dc[i]);
+}
+async function _mapPreviewAssetDataUrl(url){
+if(_mapPreviewAssetData[url])return _mapPreviewAssetData[url];
+const res=await fetch(url);
+const blob=await res.blob();
+const data=await new Promise(resolve=>{const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.readAsDataURL(blob)});
+_mapPreviewAssetData[url]=data;
+return data;
+}
+async function _mapPreviewEnsureImage(cached){
+if(!cached)return null;
+if(cached.url&&cached.decoded)return cached.url;
+if(!cached.url){
+cached.url=await new Promise(resolve=>{
+if(!cached.canvas.toBlob){resolve(cached.canvas.toDataURL('image/png'));return}
+cached.canvas.toBlob(blob=>{resolve(blob?URL.createObjectURL(blob):cached.canvas.toDataURL('image/png'))},'image/png');
+});
+}
+const im=new Image();
+im.src=cached.url;
+try{if(im.decode)await im.decode(); else await new Promise(resolve=>{im.onload=resolve;im.onerror=resolve})}catch(e){}
+cached.decoded=true;
+return cached.url;
+}
+function _mapPreviewPlaceFlat(grid,cached){
+if(!grid||!grid.isConnected||!cached||!cached.url)return;
+const out=document.createElement('img');
+out.className='weapon-map-grid-flat';
+out.alt='';
+out.src=cached.url;
+out.style.width=cached.cssW+'px';
+out.style.height=cached.cssH+'px';
+out.style.display='block';
+out.setAttribute('aria-hidden','true');
+grid.replaceWith(out);
+}
+async function _mapPreviewRasterize(grid){
+const clone=grid.cloneNode(true);
+_mapPreviewInlineStyles(grid,clone);
+const imgs=clone.querySelectorAll('img');
+for(let i=0;i<imgs.length;i++){
+const im=imgs[i];
+const src=im.getAttribute('src');
+if(!src)continue;
+try{im.setAttribute('src',await _mapPreviewAssetDataUrl(new URL(src,location.href).href))}catch(e){}
+im.removeAttribute('onerror');
+}
+const gb=grid.getBoundingClientRect();
+const w=Math.round(gb.width), h=Math.round(gb.height);
+if(w<2||h<2)return null;
+const xhtml=new XMLSerializer().serializeToString(clone);
+const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><foreignObject x="0" y="0" width="'+w+'" height="'+h+'"><div xmlns="http://www.w3.org/1999/xhtml" style="margin:0;padding:0">'+xhtml+'</div></foreignObject></svg>';
+const img=new Image();
+const loaded=await new Promise(resolve=>{img.onload=()=>resolve(true);img.onerror=()=>resolve(false);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+if(!loaded)return null;
+const scale=Math.max(2,window.devicePixelRatio||1);
+const canvas=document.createElement('canvas');
+canvas.width=Math.max(1,Math.round(w*scale));
+canvas.height=Math.max(1,Math.round(h*scale));
+canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+return {canvas:canvas,width:canvas.width,height:canvas.height,cssW:gb.width,cssH:gb.height};
+}
+function _mapPreviewEnsureStage(){
+let stage=document.getElementById('map-preview-flat-stage');
+if(stage&&stage.isConnected)return stage;
+stage=document.createElement('div');
+stage.id='map-preview-flat-stage';
+stage.setAttribute('aria-hidden','true');
+stage.style.cssText='position:absolute;left:-14000px;top:0;width:176px;pointer-events:none;';
+stage.innerHTML='<div class="list-grid list-grid-wrap"><div class="list-grid-card list-grid-card--cmp list-grid-card--skills list-grid-card--unit-skills-v2 list-grid-card--map-preview"><div class="list-grid-card-main-row"><div class="list-grid-card-char-col"><div class="list-grid-card-body"><div class="unit-map-preview unit-map-preview--reveal"></div></div></div></div></div></div>';
+document.body.appendChild(stage);
+return stage;
+}
+function _mapPreviewMountSlot(slot){
+const html=_mapPreviewSlotHtml.get(slot.getAttribute('data-map-slot'));
+if(!html)return null;
+const stage=_mapPreviewEnsureStage();
+const host=stage.querySelector('.unit-map-preview');
+const card=slot.closest('.list-grid-card');
+if(card){
+const w=card.getBoundingClientRect().width;
+if(w>40)stage.style.width=w+'px';
+}
+host.innerHTML=html;
+return host.querySelector('.weapon-map-grid');
+}
+function _mapPreviewPendingNodes(){
+const nodes=[];
+document.querySelectorAll('.unit-map-preview .weapon-map-grid').forEach(grid=>nodes.push({node:grid,html:null}));
+document.querySelectorAll('.unit-map-preview .weapon-map-grid-slot').forEach(slot=>nodes.push({node:slot,html:_mapPreviewSlotHtml.get(slot.getAttribute('data-map-slot'))||''}));
+return nodes;
+}
+async function flattenUnitMapPreviews(gen){
+const slots=[...document.querySelectorAll('.unit-map-preview .weapon-map-grid-slot')];
+const grids=[...document.querySelectorAll('.unit-map-preview .weapon-map-grid')].filter(g=>!g.closest('#map-preview-flat-stage'));
+if(!slots.length&&!grids.length)return;
+for(let i=0;i<slots.length;i++){
+if(gen!==_mapPreviewFlatGen)break;
+const slot=slots[i];
+if(!slot.isConnected)continue;
+const html=_mapPreviewSlotHtml.get(slot.getAttribute('data-map-slot'))||'';
+if(!html)continue;
+const grid=_mapPreviewMountSlot(slot);
+if(!grid)continue;
+const gb=grid.getBoundingClientRect();
+if(gb.width<2||gb.height<2)continue;
+const key=html+'|'+Math.round(gb.width)+'x'+Math.round(gb.height)+'|'+(window.devicePixelRatio||1);
+let cached=_mapPreviewFlatCache[key];
+if(!cached){
+try{cached=await _mapPreviewRasterize(grid)}catch(e){cached=null}
+if(gen!==_mapPreviewFlatGen)break;
+if(!cached)continue;
+_mapPreviewFlatCache[key]=cached;
+await _mapPreviewEnsureImage(cached);
+}
+if(!cached.url)await _mapPreviewEnsureImage(cached);
+if(!slot.isConnected)continue;
+_mapPreviewPlaceFlat(slot,cached);
+if(i%2===1)await new Promise(r=>setTimeout(r,0));
+}
+for(let i=0;i<grids.length;i++){
+const grid=grids[i];
+const card=grid.closest('.list-grid-card--map-preview');
+if(card){
+const prev=card.style.contentVisibility;
+card.style.contentVisibility='visible';
+grid.__cvPrev=prev;
+grid.__cvCard=card;
+}
+const gb=grid.getBoundingClientRect();
+if(gb.width<2||gb.height<2)continue;
+const key=grid.outerHTML+'|'+Math.round(gb.width)+'x'+Math.round(gb.height)+'|'+(window.devicePixelRatio||1);
+if(_mapPreviewFlatCache[key]){await _mapPreviewEnsureImage(_mapPreviewFlatCache[key]);_mapPreviewPlaceFlat(grid,_mapPreviewFlatCache[key]);continue}
+let cached=null;
+try{cached=await _mapPreviewRasterize(grid)}catch(e){cached=null}
+if(gen!==_mapPreviewFlatGen)break;
+if(!cached)continue;
+_mapPreviewFlatCache[key]=cached;
+await _mapPreviewEnsureImage(cached);
+_mapPreviewPlaceFlat(grid,cached);
+}
+const cards=document.querySelectorAll('.list-grid-card--map-preview');
+for(let i=0;i<cards.length;i++){
+if(cards[i].style.contentVisibility==='visible')cards[i].style.contentVisibility='';
+}
+const flats=[...document.querySelectorAll('img.weapon-map-grid-flat')];
+await Promise.all(flats.map(im=>{
+if(im.complete)return Promise.resolve();
+return new Promise(resolve=>{im.addEventListener('load',resolve,{once:true});im.addEventListener('error',resolve,{once:true})});
+}));
+await Promise.all(flats.map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve()));
+for(let i=0;i<flats.length;i++){
+const im=flats[i];
+if(!im.naturalWidth||!im.naturalHeight)continue;
+try{
+const c=document.createElement('canvas');
+c.width=im.naturalWidth;
+c.height=im.naturalHeight;
+const ctx=c.getContext('2d');
+if(ctx)ctx.drawImage(im,0,0);
+}catch(e){}
+}
+await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+}
+function installUnitMapPreviewFlattenObserver(){
+if(window.__mapPreviewFlatObs||typeof MutationObserver==='undefined')return;
+const obs=new MutationObserver(()=>{
+if(document.querySelector('.unit-map-preview .weapon-map-grid, .unit-map-preview .weapon-map-grid-slot'))scheduleFlattenUnitMapPreviews();
+});
+obs.observe(document.documentElement,{childList:true,subtree:true});
+window.__mapPreviewFlatObs=obs;
+if(document.querySelector('.unit-map-preview .weapon-map-grid, .unit-map-preview .weapon-map-grid-slot'))scheduleFlattenUnitMapPreviews();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installUnitMapPreviewFlattenObserver);
+else installUnitMapPreviewFlattenObserver();
+function renderUnitMapPreviewBlock(p,r){if(!p)return '';const weapon={map_coords:p.map_coords||[],shooting_coords:p.shooting_coords||[],is_dash:!!p.is_dash,map_single_pou:!!p.map_single_pou,map_dash_dual_wide:!!p.map_dash_dual_wide,map_dash_dual_end_coords:p.map_dash_dual_end_coords||[],map_range_type:p.map_range_type||p.map_weapon_range_type||''};const unitData={is_large:!!(p.is_large||p.map_dash_dual_wide||Number(p.occupied_area_id)===2||(r&&(r.is_large||Number(r.occupied_area_id)===2))),occupied_area_id:(p.occupied_area_id!=null?p.occupied_area_id:(r&&r.occupied_area_id)),id:r.id,main_unit_id:r.id};const grid=renderMapGrid(weapon,unitData,{iconPreview:true,compact:false});const ammoVal=p.ammo!=null&&p.ammo!==''?Number(p.ammo):null;const ammo=(ammoVal!=null&&!Number.isNaN(ammoVal))?`<span class="unit-map-preview-ammo"><span class="unit-map-preview-ammo-label">${esc(t('unit_map_preview_ammo'))}</span><span class="unit-map-preview-ammo-val">${esc(String(ammoVal))}</span></span>`:'';const slot='s'+(++_mapPreviewSlotSeq);_mapPreviewSlotHtml.set(slot,grid);return `<div class="unit-map-preview unit-map-preview--reveal"><div class="weapon-map-grid-slot" data-map-slot="${slot}" aria-hidden="true"></div>${ammo}</div>`}
 function renderUnitMapPreviewHtml(r){if(!unitMapWeaponPreviewActive())return '';const previews=unitMapPreviewListForRow(r);if(!previews.length)return '';if(previews.length===1)return renderUnitMapPreviewBlock(previews[0],r);return `<div class="unit-map-preview-stack">${previews.map(p=>renderUnitMapPreviewBlock(p,r)).join('')}</div>`}
 function renderUnitTable(data){buildTableHeaders();const thSz=tableListThumbSize();browseKeyedReplace(document.getElementById('unitBody'),data.rows,(r,idx)=>`<tr data-detail-type="unit" data-detail-id="${escAttr(String(r.id))}" onclick="openDetail('unit','${r.id}')"><td class="col-thum">${renderListThumb(r,'unit',thSz,{eager:idx<BROWSE_THUMB_EAGER_COUNT})}</td><td class="col-name"><div class="name-cell"><span class="name-text">${esc(r.name)}</span><span class="name-special-icons">${(r.special_icons||[]).filter(ic=>ic&&!String(ic).includes('Source')).map(ic=>pictureRasterHtml(ic,{cls:'name-special-icon',loading:'lazy',alt:'',onerror:"this.style.display='none'",lazy:false})).join('')}</span></div>${renderScheduleShellBrowseIdHtml(r)}${renderUnitMapPreviewHtml(r)}</td>${browseReleaseTdHtml(r,'unit')}<td class="col-stat"><span class="stat-value">${fmtN(r.HP)}</span></td><td class="col-stat"><span class="stat-value">${fmtN(r.EN)}</span></td><td class="col-stat"><span class="stat-value">${fmtN(r.ATK)}</span></td><td class="col-stat"><span class="stat-value">${fmtN(r.DEF)}</span></td><td class="col-stat"><span class="stat-value">${fmtN(r.MOB)}</span></td><td class="col-stat"><span class="stat-value">${fmtN(r.MOV)}</span></td><td class="col-stat col-cp"><span class="stat-value">${fmtN(r.CP)}</span></td>${(S.units.sort==='CritAwaken'||S.units.sort==='CritPhysical'||S.units.sort==='CritRanged')?`<td class="col-stat"><span class="stat-value">${fmtN(r[S.units.sort])}</span></td>`:''}</tr>`,browseUnitRowPaintSig)}
 function renderUnitGrid(data){if(getListGridVariant('units')===2)return renderUnitGridSkills(data);return renderUnitGridStats(data)}
 function renderUnitGridStats(data){const grid=document.getElementById('unitGrid'),th=gridListThumbSize(),cmpLbl=escAttr(t('cmp_compare'));browseKeyedReplace(grid,data.rows,(r,idx)=>`<div class="list-grid-card list-grid-card--cmp${unitMapWeaponPreviewActive()?' list-grid-card--map-preview':''}" data-detail-type="unit" data-detail-id="${escAttr(String(r.id))}" onclick="openDetail('unit','${r.id}')"><div class="list-grid-card-thumb">${renderListThumb(r,'unit',th,{eager:idx<BROWSE_THUMB_EAGER_COUNT})}</div><div class="list-grid-card-body"><div class="list-grid-card-name">${esc(r.name)}</div>${renderScheduleShellBrowseIdHtml(r)}${browseCritSortBadge(r,'units')}<div class="list-grid-card-meta">${(r.special_icons||[]).filter(ic=>ic&&!String(ic).includes('Source')).map(ic=>pictureRasterHtml(ic,{cls:'name-special-icon',loading:'lazy',alt:'',onerror:"this.style.display='none'",lazy:false})).join('')}</div>${renderUnitMapPreviewHtml(r)}<div class="list-grid-card-stats">${t('col_hp')} ${fmtN(r.HP)} \u00b7 ${t('col_en')} ${fmtN(r.EN)} \u00b7 ${t('col_atk')} ${fmtN(r.ATK)} \u00b7 ${t('col_def')} ${fmtN(r.DEF)} \u00b7 ${t('col_mob')} ${fmtN(r.MOB)} \u00b7 ${t('col_mov')} ${fmtN(r.MOV)}</div></div><div class="list-grid-cmp-wrap" onclick="event.stopPropagation()" title="${cmpLbl}"><span class="list-grid-cmp-inner"><input type="checkbox" class="cmp-cb cmp-cb-grid" data-cmp-id="${escAttr(String(r.id))}" aria-label="${cmpLbl}"></span></div></div>`,browseUnitRowPaintSig);wireGridCompareCheckboxes('unitGrid','unit')}
 function renderUnitGridSkills(data){const grid=document.getElementById('unitGrid'),th=gridListThumbSize(),cmpLbl=escAttr(t('cmp_compare'));browseKeyedReplace(grid,data.rows,(r,idx)=>{const strip=renderCharGridSkillStrip(r.grid_abilities||[]);return`<div class="list-grid-card list-grid-card--cmp list-grid-card--skills list-grid-card--unit-skills-v2${unitMapWeaponPreviewActive()?' list-grid-card--map-preview':''}" data-detail-type="unit" data-detail-id="${escAttr(String(r.id))}" onclick="openDetail('unit','${r.id}')"><div class="list-grid-card-main-row"><div class="list-grid-card-char-col"><div class="list-grid-card-thumb">${renderListThumb(r,'unit',th,{eager:idx<BROWSE_THUMB_EAGER_COUNT})}</div><div class="list-grid-card-body"><div class="list-grid-card-name">${esc(r.name)}</div>${renderScheduleShellBrowseIdHtml(r)}${browseCritSortBadge(r,'units')}${renderUnitMapPreviewHtml(r)}</div><div class="list-grid-card-skills-hr">${strip}</div></div></div><div class="list-grid-cmp-wrap" onclick="event.stopPropagation()" title="${cmpLbl}"><span class="list-grid-cmp-inner"><input type="checkbox" class="cmp-cb cmp-cb-grid" data-cmp-id="${escAttr(String(r.id))}" aria-label="${cmpLbl}"></span></div></div>`},browseUnitRowPaintSig);wireGridCompareCheckboxes('unitGrid','unit')}
-function renderUnitT(data){const tb=document.getElementById('unitBody'),em=document.getElementById('unitEmpty');if(!data.rows||!data.rows.length){tb.innerHTML='';const g=document.getElementById('unitGrid');if(g)g.innerHTML='';em.style.display='block';syncUnitListDetailHighlight();return}em.style.display='none';if(getListViewMode('units')==='grid'){tb.innerHTML='';renderUnitGrid(data)}else{const g=document.getElementById('unitGrid');if(g)g.innerHTML='';renderUnitTable(data)}syncUnitListDetailHighlight();_updateBrowseNavCache('unit',data,S.units.page||1);decorateBrowseEntityLinks(document.getElementById('unitBody'));decorateBrowseEntityLinks(document.getElementById('unitGrid'))}
+function renderUnitT(data){const tb=document.getElementById('unitBody'),em=document.getElementById('unitEmpty');if(!data.rows||!data.rows.length){tb.innerHTML='';const g=document.getElementById('unitGrid');if(g)g.innerHTML='';em.style.display='block';syncUnitListDetailHighlight();return}em.style.display='none';if(getListViewMode('units')==='grid'){tb.innerHTML='';renderUnitGrid(data)}else{const g=document.getElementById('unitGrid');if(g)g.innerHTML='';renderUnitTable(data)}syncUnitListDetailHighlight();_updateBrowseNavCache('unit',data,S.units.page||1);decorateBrowseEntityLinks(document.getElementById('unitBody'));decorateBrowseEntityLinks(document.getElementById('unitGrid'));scheduleFlattenUnitMapPreviews()}
 function renderSuppTable(data){buildTableHeaders();const thSz=tableListThumbSize();const body=document.getElementById('suppBody');browseKeyedReplace(body,data.rows,(r,idx)=>`<tr data-detail-type="supporter" data-detail-id="${escAttr(String(r.id))}" onclick="openDetail('supporter','${r.id}')"><td class="col-thum">${renderListThumb(r,'supp',thSz,{eager:idx<BROWSE_THUMB_EAGER_COUNT})}</td><td class="col-name"><div class="name-cell"><span class="name-text">${esc(r.name)}</span>${renderScheduleShellBrowseIdHtml(r)}</div></td>${browseReleaseTdHtml(r,'supp')}<td class="col-tag"><div class="detail-tags-row" style="margin-top:0;align-items:center;">${renderSkillTags(r.skill_tag_data)}</div></td><td class="col-boost"><div class="skill-summary" style="-webkit-line-clamp:3;white-space:pre-wrap;">${esc(r.boost)}</div></td><td class="col-skill">${r.active_icon?pictureRasterHtml(r.active_icon,{loading:'lazy',alt:'',extra:'style="width:44px;height:44px;border:none;background:transparent;object-fit:contain;margin:0 auto;display:block;"',onerror:"this.style.display='none'",lazy:false}):'<div style="text-align:center;color:var(--text-muted)">-</div>'}</td></tr>`,browseSuppRowPaintSig);scheduleSyncTagValueCrawlers(body)}
 function renderSuppGrid(data){const grid=document.getElementById('suppGrid'),th=gridListThumbSize();browseKeyedReplace(grid,data.rows,(r,idx)=>`<div class="list-grid-card" data-detail-type="supporter" data-detail-id="${escAttr(String(r.id))}" onclick="openDetail('supporter','${r.id}')"><div class="list-grid-card-thumb">${renderListThumb(r,'supp',th,{eager:idx<BROWSE_THUMB_EAGER_COUNT})}</div><div class="list-grid-card-body"><div class="list-grid-card-name">${esc(r.name)}</div>${renderScheduleShellBrowseIdHtml(r)}<div class="detail-tags-row" style="margin-top:0;align-items:center;justify-content:center;">${renderSkillTags(r.skill_tag_data)}</div><div class="list-grid-card-stats" style="font-size:12px;margin-top:4px;">${esc(r.boost||'')}</div>${r.active_icon?`<div style="margin-top:6px;">${pictureRasterHtml(r.active_icon,{loading:'lazy',alt:'',extra:'style="width:44px;height:44px;object-fit:contain;margin:0 auto;display:block;"',onerror:"this.style.display='none'",lazy:false})}</div>`:''}</div></div>`,browseSuppRowPaintSig);scheduleSyncTagValueCrawlers(grid)}
 function renderSuppT(data){const tb=document.getElementById('suppBody'),em=document.getElementById('suppEmpty');if(!data.rows||!data.rows.length){tb.innerHTML='';const g=document.getElementById('suppGrid');if(g)g.innerHTML='';em.style.display='block';return}em.style.display='none';if(getListViewMode('supporters')==='grid'){tb.innerHTML='';renderSuppGrid(data)}else{const g=document.getElementById('suppGrid');if(g)g.innerHTML='';renderSuppTable(data)}_updateBrowseNavCache('supporter',data,S.supporters.page||1);decorateBrowseEntityLinks(document.getElementById('suppBody'));decorateBrowseEntityLinks(document.getElementById('suppGrid'))}
@@ -14939,38 +15184,43 @@ function renderMapGrid(weapon,unitData,opts){
         ie=ec.some(e=>e.x===cx&&e.y===cy)
       }
 
-      let bi=imgUrl('/static/images/UI/Sprite/UI_Common_Dialog_Block_Nomal.webp'),mh='',oh='';
+      let bi=imgUrl('/static/images/UI/Sprite/UI_Common_Dialog_Block_Nomal.webp'),mh='',oh='',markSrc='',markKind='',stepSrc='';
 
       if(t3){
         if(iocc){
           bi=imgUrl('/static/images/UI/Sprite/UI_Common_Dialog_Block_Nega.webp');
           if(mapSinglePou&&imrk){
             pouAnchorCls=' map-cell--pou-2x2-anchor';
+            markSrc=mapUsePosi; markKind='pou2x2';
             mh=`<span class=\"map-pou-2x2-marker\" aria-hidden=\"true\"><img src=\"${mapUsePosi}\" alt=\"\"${mapMkErr}></span>`
           }else if(imrk){
+            markSrc=mapUseMovingWebp; markKind='shell';
             mh=`<span class=\"map-cell-marker-shell\" aria-hidden=\"true\"><img src=\"${mapUseMovingWebp}\" alt=\"\"${mapMkErr}></span>`
           }
         }else if(ieb){
           bi=imgUrl('/static/images/UI/Sprite/UI_Common_Dialog_Block_Moving.webp');
-          if(iem)mh=`<span class=\"map-cell-marker-shell\" aria-hidden=\"true\"><img src=\"${mapUseMovingWebp}\" alt=\"\"${mapMkErr}></span>`
+          if(iem){ markSrc=mapUseMovingWebp; markKind='shell'; mh=`<span class=\"map-cell-marker-shell\" aria-hidden=\"true\"><img src=\"${mapUseMovingWebp}\" alt=\"\"${mapMkErr}></span>` }
         }else if(ie||(isp&&!mapDashDualWide)){
           bi=imgUrl('/static/images/UI/Sprite/UI_Common_Dialog_Block_Posi.webp')
         }
-
-        // Dash path step markers: center column, or both columns for 2×2 dual-line MAP.
         if(isp&&!iocc&&!ieb&&(mapDashDualWide?((cx===0||cx===1)&&ie):cx===0)){
+          stepSrc=step;
           oh=`<span class=\"map-cell-marker-shell map-cell-marker-shell--step\" aria-hidden=\"true\"><img class=\"map-cell-step-marker\" src=\"${step}\" alt=\"\"${mapMkErr}></span>`
         }
       }else if(t2){
         if(its){
           bi=imgUrl('/static/images/UI/Sprite/UI_Common_Dialog_Block_Posi.webp');
+          if(iocc){ markSrc=mapUseNega; markKind='shell'; }
+          markKind=markKind||'sel';
           mh=iocc?`<span class=\"map-cell-marker-shell\" aria-hidden=\"true\"><img src=\"${mapUseNega}\" alt=\"\"${mapMkErr}></span>`+mapSelHtml:mapSelHtml
         }else if(iocc){
           bi=imgUrl('/static/images/UI/Sprite/UI_Common_Dialog_Block_Nega.webp');
           if(mapSinglePou&&imrk){
             pouAnchorCls=' map-cell--pou-2x2-anchor';
+            markSrc=mapUsePosi; markKind='pou2x2';
             mh=`<span class=\"map-pou-2x2-marker\" aria-hidden=\"true\"><img src=\"${mapUsePosi}\" alt=\"\"${mapMkErr}></span>`
           }else if(imrk){
+            markSrc=mapUseNega; markKind='shell';
             mh=`<span class=\"map-cell-marker-shell\" aria-hidden=\"true\"><img src=\"${mapUseNega}\" alt=\"\"${mapMkErr}></span>`
           }
         }else if(ie){
@@ -14980,13 +15230,13 @@ function renderMapGrid(weapon,unitData,opts){
         }
       }else{
         if(iocc){
-          // Around / non-shooting MAP: in-game POU cell(s) are empty (Nomal), marker on top —
-          // 1×1 Posi triangle or 2×2 spanning Posi; not Nega under the marker.
           bi=imgUrl('/static/images/UI/Sprite/UI_Common_Dialog_Block_Nomal.webp');
           if(aroundPouSingle&&imrk){
             pouAnchorCls=' map-cell--pou-2x2-anchor';
+            markSrc=mapUsePosi; markKind='pou2x2';
             mh=`<span class=\"map-pou-2x2-marker\" aria-hidden=\"true\"><img src=\"${mapUsePosi}\" alt=\"\"${mapMkErr}></span>`
           }else if(imrk){
+            markSrc=isLarge?mapUseMovingWebp:(pouWraps?mapUsePosi:mapUseMovingWebp); markKind='shell';
             mh=`<span class=\"map-cell-marker-shell\" aria-hidden=\"true\"><img src=\"${isLarge?mapUseMovingWebp:(pouWraps?mapUsePosi:mapUseMovingWebp)}\" alt=\"\"${mapMkErr}></span>`
           }
         }else if(ie){

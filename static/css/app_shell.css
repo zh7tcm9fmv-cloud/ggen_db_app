@@ -10154,10 +10154,19 @@ html.ggen-offhost .dc-panel{
 .list-table .unit-map-preview,
 .list-table .unit-map-preview-stack{pointer-events:none}
 /* Isolate MAP preview layout/paint during scroll. Verify marker glow is not clipped. */
+.list-grid-card--map-preview{content-visibility:auto;contain-intrinsic-size:auto 360px}
 .list-grid-card--map-preview .unit-map-preview{contain:layout style paint}
+.unit-map-preview .unit-map-preview-flat,.map-wrt-filter-icon-preview .unit-map-preview-flat{display:flex;align-items:center;justify-content:center;width:100%}
+.unit-map-preview .weapon-map-grid-svg{display:block;max-width:100%;height:auto;flex:0 0 auto}
+
 
 
 
 /* Scroll lag with MAP previews: scrollbar-color inherits, so toggling it on html restyled every element. Stop that inheritance at body; the page scrollbar is on html and still shows while scrolling. Inner scrollers get .is-scrolling themselves. */
 body{scrollbar-color:transparent transparent}
 body .is-scrolling{scrollbar-color:var(--border-color) transparent}
+/* Match the original high-vis tile sprites inside the flattened SVG preview. */
+.weapon-map-grid-svg image.weapon-map-svg-tile--normal{filter:invert(1) hue-rotate(180deg) brightness(1.06) contrast(1.14) saturate(1.06)}
+.weapon-map-grid-svg image.weapon-map-svg-tile--posi,
+.weapon-map-grid-svg image.weapon-map-svg-tile--nega,
+.weapon-map-grid-svg image.weapon-map-svg-tile--moving{filter:brightness(1.32) contrast(1.22) saturate(1.28)}
